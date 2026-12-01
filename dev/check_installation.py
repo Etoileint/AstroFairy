@@ -30,7 +30,14 @@ def run(arguments: list[str], directory: Path, env: dict[str, str], data: Any = 
 
 
 def probe(
-    node: Path, cli: Path, directory: Path, agent: str, env: dict[str, str], *, python: Path
+    node: Path,
+    cli: Path,
+    directory: Path,
+    agent: str,
+    env: dict[str, str],
+    *,
+    python: Path,
+    source: str,
 ) -> dict[str, Any]:
     directory.mkdir()
     git = shutil.which("git")
@@ -42,7 +49,7 @@ def probe(
             str(node),
             str(cli),
             "add",
-            str(ROOT),
+            source,
             "--skill",
             "fairy",
             "--agent",
@@ -54,76 +61,93 @@ def probe(
         directory,
         env,
     )
-    launchers = list(directory.glob("**/skills/fairy/scripts/fairy.py"))
-    if len(launchers) != 1:
-        raise ValueError(f"Expected one copied skill for {agent}: {launchers}")
-    launcher = launchers[0]
-    home = directory / "state"
-    command = [str(python), "-I", str(launcher), "--home", str(home)]
-    doctor = run([*command, "doctor"], directory, env)
-    if not doctor["ready"] or home.exists():
-        raise ValueError("Read-only readiness check failed")
-    packet = run([*command, "start", "--request", "Create a brief installation result"], directory, env)
-    task = packet["task"]
+    installed = installation[0]["path"] if isinstance(installation, list) else installation["path"]
+    launcher = Path(installed) / "scripts/fairy.py"
+    if not launcher.is_file():
+        raise ValueError(f"Expected one copied launcher for {agent}: {launcher}")
+    with tempfile.TemporaryDirectory(prefix="astrofairy-installed-task-") as temporary:
+        runtime_directory = Path(temporary)
+        home = directory / "state"
+        command = [str(python), "-I", str(launcher), "--home", str(home)]
+        doctor = run([*command, "doctor"], runtime_directory, env)
+        if not doctor["ready"] or home.exists():
+            raise ValueError("Read-only readiness check failed")
+        packet = run(
+            [*command, "start", "--request", "Create a brief installation result"], runtime_directory, env
+        )
+        task = packet["task"]
 
-    def submit(data: dict[str, Any]) -> Any:
-        return run([*command, "submit", task], directory, env, data)
+        def submit(data: dict[str, Any]) -> Any:
+            return run([*command, "submit", task], runtime_directory, env, data)
 
-    submit(
-        {
-            "op": "revise",
-            "goal": packet["goal"],
-            "criteria": packet["criteria"],
-            "assumptions": packet["assumptions"],
-            "reason": "Refine the provisional agreement for this installation brief",
+        submit(
+            {
+                "op": "revise",
+                "goal": packet["goal"],
+                "criteria": packet["criteria"],
+                "assumptions": packet["assumptions"],
+                "reason": "Refine the provisional agreement for this installation brief",
+            }
+        )
+        request = submit({"op": "request", "purpose": "Write the installation brief"})
+        content = (
+            "The copied skill produced this brief using prepared runtime dependencies "
+            "outside its source checkout."
+        )
+        report = submit({"op": "report", "call": request["call"], "text": content, "path": "brief.md"})
+        ref = report["ref"]
+        submit(
+            {
+                "op": "publish",
+                "members": [
+                    {
+                        "ref": ref,
+                        "path": report["path"],
+                        "bytes": report["bytes"],
+                        "media_type": report["media_type"],
+                        "role": "report",
+                    }
+                ],
+            }
+        )
+        submit({"op": "check"})
+        submit(
+            {
+                "op": "review",
+                "criterion": "goal",
+                "verdict": "pass",
+                "basis": (
+                    "This scripted fixture requests a brief installation result and publishes that brief."
+                ),
+                "evidence": [ref],
+            }
+        )
+        closed = submit({"op": "close", "outcome": "complete"})
+        delivery = closed["delivery"]
+        if delivery.get("state") != "validated":
+            raise ValueError(f"Close did not validate delivery: {delivery}")
+        if Path(delivery["artifact_path"]).read_text(encoding="utf-8") != content:
+            raise ValueError("Delivered content does not match the fixture")
+        receipt = json.loads(Path(delivery["receipt_path"]).read_text(encoding="utf-8"))
+        if {review["producer"] for review in receipt["reviews"]} != {"model", "tool:nonempty"}:
+            raise ValueError("Receipt producer attribution is incorrect")
+        from bagit import Bag  # noqa: PLC0415 - lazy optional delivery dependency.
+
+        bag = Bag(delivery["bag_path"])
+        if not bag.validate():
+            raise ValueError("Upstream BagIt validation failed")
+        return {
+            "agent": agent,
+            "installation": installation,
+            "launcher": str(launcher),
+            "runtime_cwd": str(runtime_directory),
+            "doctor": doctor,
+            "close": closed,
+            "delivery": delivery,
+            "bag_validation": {"valid": True, "members": len(list(bag.payload_files()))},
+            "isolation": "Python -I; copied runtime with prepared dependencies",
+            "scope": "Installer layout and scripted protocol fixture; native agent/model not exercised",
         }
-    )
-    request = submit({"op": "request", "purpose": "Write the installation brief"})
-    content = (
-        "The copied skill produced this brief using prepared runtime dependencies "
-        "outside its source checkout."
-    )
-    report = submit({"op": "report", "call": request["call"], "text": content, "path": "brief.md"})
-    ref = report["ref"]
-    submit(
-        {
-            "op": "publish",
-            "members": [
-                {
-                    "ref": ref,
-                    "path": report["path"],
-                    "bytes": report["bytes"],
-                    "media_type": report["media_type"],
-                    "role": "report",
-                }
-            ],
-        }
-    )
-    submit({"op": "check"})
-    submit(
-        {
-            "op": "review",
-            "criterion": "goal",
-            "verdict": "pass",
-            "basis": "This scripted fixture requests a brief installation result and publishes that brief.",
-            "evidence": [ref],
-        }
-    )
-    delivery = submit({"op": "close", "outcome": "complete"})
-    if Path(delivery["artifact_path"]).read_text(encoding="utf-8") != content:
-        raise ValueError("Delivered content does not match the fixture")
-    receipt = json.loads(Path(delivery["receipt_path"]).read_text(encoding="utf-8"))
-    if {review["producer"] for review in receipt["reviews"]} != {"model", "tool:nonempty"}:
-        raise ValueError("Receipt producer attribution is incorrect")
-    return {
-        "agent": agent,
-        "installation": installation,
-        "launcher": str(launcher.relative_to(ROOT)),
-        "doctor": doctor,
-        "delivery": delivery,
-        "isolation": "Python -I; copied runtime with prepared dependencies",
-        "scope": "Installer layout and scripted protocol fixture; native agent/model not exercised",
-    }
 
 
 def main() -> None:
@@ -133,6 +157,7 @@ def main() -> None:
     parser.add_argument(
         "--python", type=Path, default=Path(sys.executable), help="Prepared runtime interpreter"
     )
+    parser.add_argument("--source", default=str(ROOT), help="Skill source path or fixed Git tag URL")
     parser.add_argument("--out", type=Path, default=ROOT / ".evaluation/installation")
     arguments = parser.parse_args()
     output = arguments.out.resolve()
@@ -159,6 +184,7 @@ def main() -> None:
                 agent,
                 env,
                 python=arguments.python.absolute(),
+                source=arguments.source,
             )
         )
         print(f"{agent}: installed copy and isolated task delivery passed", flush=True)

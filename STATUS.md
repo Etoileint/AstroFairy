@@ -1,6 +1,6 @@
 # 当前开发状态
 
-核对日期：2026-11-08。本文件是新接手者的导航；Issue 的实时状态以 GitHub 为准，
+核对日期：2026-12-01。本文件是新接手者的导航；Issue 的实时状态以 GitHub 为准，
 版本事实以标签、发布说明及其对应源码为准。它不代替协议或设计规范。
 
 ## 从这里接手
@@ -56,6 +56,12 @@
   后续已修正测试连接生命周期、工具发现及原生断言，不能再将旧失败表述为当前CI状态。
 
 ### 仍须推进的既有工作
+
+技术部分已备好[独立执行任务书](docs/validation/2026-11-postrelease/assignment.md)、
+[用例清单](docs/validation/2026-11-postrelease/cases.json)与
+[回交模板](docs/validation/2026-11-postrelease/return.template.json)，供其他agent执行后回原会话验收。
+Linux11格已回交并完成独立补证，见[查收记录](docs/audit/changes/2026-12-01_linux-technical-intake.md)。
+Windows15格按[执行入口](docs/validation/2026-11-postrelease/windows.md)从新交接分支取件；尚未通过，不改变已发布Alpha或旧验收结论。
 
 T10真实冷下载/中断恢复、T11独立进程缓存争用、Windows真实E5推理、完整skills CLI安装矩阵，
 以及T34真实宿主的准备/失败调查/交付恢复/学习。T32三制品独立运行部分通过，不替代完整安装矩阵。

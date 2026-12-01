@@ -1,0 +1,261 @@
+{
+  "format": 1,
+  "task": "postrelease-technical-20261109",
+  "state": "prepared_not_executed",
+  "product_tag": "v0.1.0a3",
+  "product_commit": "b31b1cc5266178f43785dc157538d72757863100",
+  "development_base": "89d55373107a5c2580e61d27c7d1e47b7a1f7ae2",
+  "platforms": {
+    "linux": "One available native Linux aarch64 or x86_64, CPython3.12",
+    "windows": "Native Windows x64, CPython3.12"
+  },
+  "installer_targets": [
+    "codex",
+    "claude-code",
+    "cursor",
+    "github-copilot",
+    "gemini-cli"
+  ],
+  "cases": [
+    {
+      "id": "BASE-LINUX",
+      "work_package": "baseline",
+      "platform": "linux",
+      "title": "环境、驱动与产品身份准备",
+      "expected": "记录原生平台/Python/SQLite/依赖/资源，校准协议11驱动，源Git blob身份正确；不依赖维护者缓存"
+    },
+    {
+      "id": "BASE-WINDOWS",
+      "work_package": "baseline",
+      "platform": "windows",
+      "title": "环境、驱动与产品身份准备",
+      "expected": "记录原生平台/Python/SQLite/依赖/资源，校准协议11驱动，源Git blob身份正确；不依赖维护者缓存"
+    },
+    {
+      "id": "DL-01",
+      "work_package": "download",
+      "platform": "linux",
+      "title": "小文件真实冷下载",
+      "expected": "固定来源/revision的实际SDK下载，初始缓存隔离，声明内文件大小/SHA256匹配",
+      "network": true
+    },
+    {
+      "id": "DL-02",
+      "work_package": "download",
+      "platform": "linux",
+      "title": "实际传输中断与重试",
+      "expected": "真实传输开始后结束本次子进程，保留部分缓存与时序，真实API重试恢复固定字节",
+      "network": true
+    },
+    {
+      "id": "DL-05",
+      "work_package": "download",
+      "platform": "windows",
+      "title": "空缓存普通发现与doctor",
+      "expected": "只读/普通空库查询没有下载或模型加载，副作用和SDK入口有实际观察",
+      "run_before": [
+        "DL-03"
+      ]
+    },
+    {
+      "id": "DL-03",
+      "work_package": "download",
+      "platform": "windows",
+      "title": "完整固定模型冷准备及空库refresh",
+      "expected": "未替换的产品路径真实取得并核验六文件，空库refresh保留准备结果且projection=empty",
+      "network": true,
+      "large_model": true,
+      "coexecute_with": [
+        "LOCK-NET-01"
+      ]
+    },
+    {
+      "id": "DL-04",
+      "work_package": "download",
+      "platform": "windows",
+      "title": "同进程显式复验与真实损坏恢复",
+      "expected": "独立物理副本同长损坏后显式verify重新发现，真实prepare恢复，原缓存不变",
+      "network": true,
+      "large_model": true
+    },
+    {
+      "id": "LOCK-LINUX-01",
+      "work_package": "process_cache",
+      "platform": "linux",
+      "title": "独立进程正常等待与接续",
+      "expected": "同缓存A确定持锁后B等待，A释放后B实际进入并完成验证，临界区不重叠"
+    },
+    {
+      "id": "LOCK-LINUX-02",
+      "work_package": "process_cache",
+      "platform": "linux",
+      "title": "发布实现原限值超时",
+      "expected": "独立进程在原model_prepare_lock_seconds限值上实际等待并返回search_busy与恢复信息",
+      "production_timeout_required": true
+    },
+    {
+      "id": "LOCK-LINUX-03",
+      "work_package": "process_cache",
+      "platform": "linux",
+      "title": "持锁者退出后接续",
+      "expected": "本次持锁子进程被回收后后继可取得原生锁并正确验证，无手工删除锁文件放行"
+    },
+    {
+      "id": "LOCK-WINDOWS-01",
+      "work_package": "process_cache",
+      "platform": "windows",
+      "title": "独立进程正常等待与接续",
+      "expected": "同缓存A确定持锁后B等待，A释放后B实际进入并完成验证，临界区不重叠"
+    },
+    {
+      "id": "LOCK-WINDOWS-02",
+      "work_package": "process_cache",
+      "platform": "windows",
+      "title": "发布实现原限值超时",
+      "expected": "独立进程在原model_prepare_lock_seconds限值上实际等待并返回search_busy与恢复信息",
+      "production_timeout_required": true
+    },
+    {
+      "id": "LOCK-WINDOWS-03",
+      "work_package": "process_cache",
+      "platform": "windows",
+      "title": "持锁者退出后接续",
+      "expected": "本次持锁子进程被回收后后继可取得原生锁并正确验证，无手工删除锁文件放行"
+    },
+    {
+      "id": "LOCK-NET-01",
+      "work_package": "process_cache",
+      "platform": "windows",
+      "title": "真实网络期间无SQLite长事务",
+      "expected": "在DL-03的真实网络窗口记录SQL/事务时序，独立连接于网络结束前取得同库写事务并rollback",
+      "setup_before": [
+        "DL-03"
+      ],
+      "coexecute_with": [
+        "DL-03"
+      ]
+    },
+    {
+      "id": "E5-WINDOWS-01",
+      "work_package": "e5",
+      "platform": "windows",
+      "title": "真实加载与向量计算",
+      "expected": "固定FastEmbed/ONNX模型真实执行passage和query，维度/有限值/归一化符合声明",
+      "large_model": true
+    },
+    {
+      "id": "E5-WINDOWS-02",
+      "work_package": "e5",
+      "platform": "windows",
+      "title": "真实索引与离线查询",
+      "expected": "合法采用合成资产后真实refresh/query，结果/profile/generation可核对，无新下载尝试",
+      "large_model": true
+    },
+    {
+      "id": "INSTALL-LINUX-codex",
+      "work_package": "installation",
+      "platform": "linux",
+      "title": "codex项目级复制安装及隔离任务",
+      "expected": "真实skills1.7.4+v0.1.0a3 tag安装，复制文件映射发布blob；仓库外隔离doctor/完整任务/上游BagIt验证通过",
+      "agent_target": "codex",
+      "installation_scope": "project-copy",
+      "network": true
+    },
+    {
+      "id": "INSTALL-LINUX-claude-code",
+      "work_package": "installation",
+      "platform": "linux",
+      "title": "claude-code项目级复制安装及隔离任务",
+      "expected": "真实skills1.7.4+v0.1.0a3 tag安装，复制文件映射发布blob；仓库外隔离doctor/完整任务/上游BagIt验证通过",
+      "agent_target": "claude-code",
+      "installation_scope": "project-copy",
+      "network": true
+    },
+    {
+      "id": "INSTALL-LINUX-cursor",
+      "work_package": "installation",
+      "platform": "linux",
+      "title": "cursor项目级复制安装及隔离任务",
+      "expected": "真实skills1.7.4+v0.1.0a3 tag安装，复制文件映射发布blob；仓库外隔离doctor/完整任务/上游BagIt验证通过",
+      "agent_target": "cursor",
+      "installation_scope": "project-copy",
+      "network": true
+    },
+    {
+      "id": "INSTALL-LINUX-github-copilot",
+      "work_package": "installation",
+      "platform": "linux",
+      "title": "github-copilot项目级复制安装及隔离任务",
+      "expected": "真实skills1.7.4+v0.1.0a3 tag安装，复制文件映射发布blob；仓库外隔离doctor/完整任务/上游BagIt验证通过",
+      "agent_target": "github-copilot",
+      "installation_scope": "project-copy",
+      "network": true
+    },
+    {
+      "id": "INSTALL-LINUX-gemini-cli",
+      "work_package": "installation",
+      "platform": "linux",
+      "title": "gemini-cli项目级复制安装及隔离任务",
+      "expected": "真实skills1.7.4+v0.1.0a3 tag安装，复制文件映射发布blob；仓库外隔离doctor/完整任务/上游BagIt验证通过",
+      "agent_target": "gemini-cli",
+      "installation_scope": "project-copy",
+      "network": true
+    },
+    {
+      "id": "INSTALL-WINDOWS-codex",
+      "work_package": "installation",
+      "platform": "windows",
+      "title": "codex项目级复制安装及隔离任务",
+      "expected": "真实skills1.7.4+v0.1.0a3 tag安装，复制文件映射发布blob；仓库外隔离doctor/完整任务/上游BagIt验证通过",
+      "agent_target": "codex",
+      "installation_scope": "project-copy",
+      "network": true
+    },
+    {
+      "id": "INSTALL-WINDOWS-claude-code",
+      "work_package": "installation",
+      "platform": "windows",
+      "title": "claude-code项目级复制安装及隔离任务",
+      "expected": "真实skills1.7.4+v0.1.0a3 tag安装，复制文件映射发布blob；仓库外隔离doctor/完整任务/上游BagIt验证通过",
+      "agent_target": "claude-code",
+      "installation_scope": "project-copy",
+      "network": true
+    },
+    {
+      "id": "INSTALL-WINDOWS-cursor",
+      "work_package": "installation",
+      "platform": "windows",
+      "title": "cursor项目级复制安装及隔离任务",
+      "expected": "真实skills1.7.4+v0.1.0a3 tag安装，复制文件映射发布blob；仓库外隔离doctor/完整任务/上游BagIt验证通过",
+      "agent_target": "cursor",
+      "installation_scope": "project-copy",
+      "network": true
+    },
+    {
+      "id": "INSTALL-WINDOWS-github-copilot",
+      "work_package": "installation",
+      "platform": "windows",
+      "title": "github-copilot项目级复制安装及隔离任务",
+      "expected": "真实skills1.7.4+v0.1.0a3 tag安装，复制文件映射发布blob；仓库外隔离doctor/完整任务/上游BagIt验证通过",
+      "agent_target": "github-copilot",
+      "installation_scope": "project-copy",
+      "network": true
+    },
+    {
+      "id": "INSTALL-WINDOWS-gemini-cli",
+      "work_package": "installation",
+      "platform": "windows",
+      "title": "gemini-cli项目级复制安装及隔离任务",
+      "expected": "真实skills1.7.4+v0.1.0a3 tag安装，复制文件映射发布blob；仓库外隔离doctor/完整任务/上游BagIt验证通过",
+      "agent_target": "gemini-cli",
+      "installation_scope": "project-copy",
+      "network": true
+    }
+  ],
+  "excluded": [
+    "real host adherence and usability",
+    "long-term learning benefit",
+    "new platform certification",
+    "product repair or release"
+  ]
+}
