@@ -18,6 +18,9 @@
   Git找不到同名分支。Windows任务改为先从GitHub固定检出回执SHA，核对HEAD和tracked文件，
   再传本地绝对目录给真实安装器；源码与复制件仍按Git blob完整SHA256对账。
   不新建标签，不以活动分支URL替代固定输入。
+- 随后核对复制件集合时，发现从开发checkout安装还会带上ignored editable egg-info生成物：
+  tracked文件内容一致也不足以证明整个输入集合一致。安装来源因此收敛到单独的干净detached worktree，
+  不在该来源构建/安装editable项目，继续用真实安装器copy及独立cwd任务；不用手工删除开发生成物或忽略额外产品文件来过门。
 
 ## 验证与证据
 
@@ -27,9 +30,16 @@
 类型/格式/锁/供应链/制品和文档门通过；原始输出为`followup-full-check.log`。
 新提交的远端结果由后续回执绑定。
 
+干净worktree方案已在固定`ee722fccc35c4692716c2501feb908ccb78871f0`实际执行：
+67件技能文件的来源与安装copy逐件、全集合对齐该提交Git blob（完整SHA256记录），
+运行后仅把明确列出的`__pycache__`视为解释器生成物；隔离cwd交付validated、独立Bag.validate通过。
+本次收口只更新任务与记录，产品输入不再改变；仍不替代Windows实测。
+
 原始日志保留于维护端ignored目录`.evaluation/repair-implementation-20261202/`：
 `windows-ci-failure.log`、`remote-install.log`、`source-install-diagnosis/`及
 `local-source-install.log`、`local-source-install-logs/`。
+固定干净来源通过原件为`clean-source-install.log`、`clean-source-install-logs/`及
+`clean-source-install-identity.json`；此前直接开发来源的额外egg-info发现不改写成集合通过。
 普通clone不包含这些维护端原件；CI日志通过上方链接获取。
 
 后续仍按[Windows任务](../../validation/2026-12-repair/windows.md)完成独立源码复核、

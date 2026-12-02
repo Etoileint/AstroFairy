@@ -63,17 +63,19 @@ $repairPython = (Resolve-Path .evaluation/repair-native/venv/Scripts/python.exe)
 使用[诊断驱动](../../../dev/diagnose_postrelease.py)，两次均显式提供已从GitHub取回、固定到回执SHA的本地检出目录；
 默认旧a3 URL不适用。skills1.7.4把GitHub tree URL中的引用传给`git clone --branch`，不能直接安装完整SHA。
 因此先通过Git固定源码，再让真实安装器从该目录执行copy；不新增标签，也不使用可漂移的分支URL。
-以下命令从候选checkout根运行，`$candidateSha`填维护端最新回执的完整SHA；先核对tracked文件无改动，
-并按下文Git blob清单确认源码和复制件身份。新夹具等ignored文件不作为源码身份基准。
+以下命令从候选checkout根运行，`$candidateSha`填维护端最新回执的完整SHA；安装来源另建固定提交的干净worktree，
+不在该worktree安装editable项目或运行构建。开发checkout中的ignored egg-info等生成物也可能被安装器复制，
+只核对tracked无改动不足以保证输入集合。按下文Git blob清单核对来源与复制件的完整集合及摘要。
 深路径复用原夹具层次、使用新的同长度末级名字（例如installation-repro5），不覆盖旧现场。
 若换了checkout路径，调节夹具层次使实际路径达到原失败深度；以原始审计日志为准，不能只报目录名“deep”。
 
 ```powershell
-$candidateSource = (git rev-parse --show-toplevel).Trim()
-if ($LASTEXITCODE -ne 0) { throw 'Cannot identify candidate checkout' }
-$actualSha = (git rev-parse HEAD).Trim()
+$candidateSource = Join-Path (Get-Location).Path '.evaluation/repair-native/install-source'
+git worktree add --detach $candidateSource $candidateSha
+if ($LASTEXITCODE -ne 0) { throw 'Cannot create clean pinned installation source' }
+$actualSha = (git -C $candidateSource rev-parse HEAD).Trim()
 if ($LASTEXITCODE -ne 0 -or $actualSha -ne $candidateSha) { throw 'Candidate SHA mismatch' }
-$trackedChanges = git status --porcelain --untracked-files=no
+$trackedChanges = git -C $candidateSource status --porcelain --untracked-files=no
 if ($LASTEXITCODE -ne 0 -or $trackedChanges) { throw 'Candidate tracked files changed' }
 & $repairPython -B dev/diagnose_postrelease.py installation --node PATH_TO_NODE --skills-cli PATH_TO_SKILLS_CLI --python $repairPython --source $candidateSource --out ORIGINAL_PARENT/installation-repro5 --logs .evaluation/repair-native/deep-logs
 & $repairPython -B dev/diagnose_postrelease.py installation --node PATH_TO_NODE --skills-cli PATH_TO_SKILLS_CLI --python $repairPython --source $candidateSource --out .evaluation/repair-short --logs .evaluation/repair-native/short-logs
