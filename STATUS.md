@@ -30,6 +30,8 @@
 无cwd依赖的BagIt1.0生成与受控百分号codec修正已实现。本机完整检查、真实SDK单成员恢复及E5推理已取得通过记录。
 **尚未发布，也不代表原生Windows修复验收通过。** 下一步按[Windows修复候选任务](docs/validation/2026-12-repair/windows.md)
 完成交付独立复核与原生实测；旧任务固定标签/提交保持历史基准，不以分支最新源码代替旧输入。
+首候选Windows CI暴露的分层诊断及故障注入路径身份问题已[定向修正](docs/audit/changes/2026-12-02_candidate-platform-followup.md)，
+交接安装改为Git固定SHA检出后交真实skills安装器复制；最新候选SHA与CI结果以PR #6回执为准。
 
 最新[Windows定向根因取证查收](docs/audit/changes/2026-12-02_windows-root-cause-intake.md)已完成：
 深路径已定位至staging245字符下的`mkstemp/os.open`，实际临时文件路径260字符、errno2；短路径交付通过。

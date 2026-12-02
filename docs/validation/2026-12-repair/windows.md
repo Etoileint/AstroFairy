@@ -10,7 +10,7 @@
 
 保护旧证据和工作树，不使用强制reset/clean。完整fetch后按回执SHA取件，记录实际HEAD；
 有未提交改动就保留并使用独立worktree/clone。读AGENTS.md、CONTRIBUTING.md、STATUS.md及上述ADR。
-允许本项目新夹具、独立venv、官方锁定依赖安装、真实标签/提交安装器及本次必要SDK小文件下载。
+允许本项目新夹具、独立venv、官方锁定依赖安装、固定提交检出后的真实安装器及本次必要SDK小文件下载。
 允许在PR #6回交本次报告/原件；不授权产品返工、改pin/系统设置/权限/注册表、main合并、Release或用户Issue变更。
 可编写独立取证程序并随原件回交；不得为使测试通过而修改产品、删除断言或扩大skip。
 失败也应回交，不擅自使断言通过。
@@ -60,13 +60,23 @@ $repairPython = (Resolve-Path .evaluation/repair-native/venv/Scripts/python.exe)
 
 ## C. 真实提交安装器深/短对照
 
-使用[诊断驱动](../../../dev/diagnose_postrelease.py)，两次均显式提供候选提交URL；默认旧a3 URL不适用。
+使用[诊断驱动](../../../dev/diagnose_postrelease.py)，两次均显式提供已从GitHub取回、固定到回执SHA的本地检出目录；
+默认旧a3 URL不适用。skills1.7.4把GitHub tree URL中的引用传给`git clone --branch`，不能直接安装完整SHA。
+因此先通过Git固定源码，再让真实安装器从该目录执行copy；不新增标签，也不使用可漂移的分支URL。
+以下命令从候选checkout根运行，`$candidateSha`填维护端最新回执的完整SHA；先核对tracked文件无改动，
+并按下文Git blob清单确认源码和复制件身份。新夹具等ignored文件不作为源码身份基准。
 深路径复用原夹具层次、使用新的同长度末级名字（例如installation-repro5），不覆盖旧现场。
 若换了checkout路径，调节夹具层次使实际路径达到原失败深度；以原始审计日志为准，不能只报目录名“deep”。
 
 ```powershell
-& $repairPython -B dev/diagnose_postrelease.py installation --node PATH_TO_NODE --skills-cli PATH_TO_SKILLS_CLI --python $repairPython --source https://github.com/Etoileint/AstroFairy/tree/CANDIDATE_SHA --out ORIGINAL_PARENT/installation-repro5 --logs .evaluation/repair-native/deep-logs
-& $repairPython -B dev/diagnose_postrelease.py installation --node PATH_TO_NODE --skills-cli PATH_TO_SKILLS_CLI --python $repairPython --source https://github.com/Etoileint/AstroFairy/tree/CANDIDATE_SHA --out .evaluation/repair-short --logs .evaluation/repair-native/short-logs
+$candidateSource = (git rev-parse --show-toplevel).Trim()
+if ($LASTEXITCODE -ne 0) { throw 'Cannot identify candidate checkout' }
+$actualSha = (git rev-parse HEAD).Trim()
+if ($LASTEXITCODE -ne 0 -or $actualSha -ne $candidateSha) { throw 'Candidate SHA mismatch' }
+$trackedChanges = git status --porcelain --untracked-files=no
+if ($LASTEXITCODE -ne 0 -or $trackedChanges) { throw 'Candidate tracked files changed' }
+& $repairPython -B dev/diagnose_postrelease.py installation --node PATH_TO_NODE --skills-cli PATH_TO_SKILLS_CLI --python $repairPython --source $candidateSource --out ORIGINAL_PARENT/installation-repro5 --logs .evaluation/repair-native/deep-logs
+& $repairPython -B dev/diagnose_postrelease.py installation --node PATH_TO_NODE --skills-cli PATH_TO_SKILLS_CLI --python $repairPython --source $candidateSource --out .evaluation/repair-short --logs .evaluation/repair-native/short-logs
 ```
 
 两组均应exit0且交付validated/独立BagIt检查有效。驱动现在还记录`tempfile.mkstemp`原始审计事件，

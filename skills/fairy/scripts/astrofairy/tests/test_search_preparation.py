@@ -176,6 +176,19 @@ class SearchPreparationTests(WorkshopTest):
             self.assertEqual(observations(cache)["model"]["state"], "present_unverified")
             self.assertEqual(observations(cache, verify=True)["model"]["state"], "invalid")
 
+    def test_missing_path_dependency_keeps_model_observation_unchecked(self) -> None:
+        absent = self.home / "uncreated-model-cache"
+        with patch(
+            "astrofairy._search.native_path",
+            side_effect=FairyError("runtime_setup_required", "Prepare the locked path validation dependency"),
+        ):
+            model = observations(absent, verify=True)["model"]
+        self.assertEqual(model["state"], "not_checked")
+        self.assertIsNone(model["path"])
+        self.assertEqual(model["verification"]["depth"], "none")
+        self.assertEqual(model["problem"]["error"], "runtime_setup_required")
+        self.assertFalse(absent.exists())
+
     def test_competing_preparations_serialize_on_one_cache(self) -> None:
         directory = ROOT / ".test-runs"
         directory.mkdir(exist_ok=True)

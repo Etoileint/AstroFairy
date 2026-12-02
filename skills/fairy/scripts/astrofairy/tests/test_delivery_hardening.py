@@ -12,6 +12,7 @@ from unittest.mock import patch
 
 from astrofairy import FairyError, Workshop, _delivery
 from astrofairy._cli import main
+from astrofairy._paths import public_path
 from astrofairy.tests._support import LiteralSearch, WorkshopTest, mock_capability
 
 
@@ -172,7 +173,7 @@ class DeliveryHardeningTests(WorkshopTest):
         observations = {"final_checks": 0}
 
         def fail_after_publication(root: Path, *args: Any, **kwargs: Any) -> None:
-            if root == bag:
+            if public_path(root) == bag:
                 observations["final_checks"] += 1
                 if observations["final_checks"] == 2:
                     raise FairyError("integrity", "controlled post-publication observation failure")
@@ -409,7 +410,7 @@ class DeliveryHardeningTests(WorkshopTest):
         walk = os.walk
 
         def denied(path: Any, *args: Any, **kwargs: Any) -> Any:
-            if Path(path) == bag:
+            if public_path(Path(path)) == bag:
                 kwargs["onerror"](PermissionError("controlled directory traversal denial"))
                 return iter(())
             return walk(path, *args, **kwargs)
@@ -433,7 +434,11 @@ class DeliveryHardeningTests(WorkshopTest):
         observed = {"postpublication": False}
 
         def failing_lstat(path: Path, *args: Any, **kwargs: Any) -> Any:
-            if path == bag and list(bag.parent.glob(".quarantine-*")) and (bag / "receipt.json").exists():
+            if (
+                public_path(path) == bag
+                and list(bag.parent.glob(".quarantine-*"))
+                and (bag / "receipt.json").exists()
+            ):
                 observed["postpublication"] = True
                 raise PermissionError("controlled final directory inspection failure")
             return original_lstat(path, *args, **kwargs)
@@ -460,7 +465,7 @@ class DeliveryHardeningTests(WorkshopTest):
         original_rename = Path.rename
 
         def failing_rename(path: Path, target: Path) -> Path:
-            if path == bag:
+            if public_path(path) == bag:
                 raise PermissionError("controlled quarantine rename failure")
             return original_rename(path, target)
 
@@ -524,7 +529,7 @@ class DeliveryHardeningTests(WorkshopTest):
         observations = {"final_checks": 0}
 
         def failing_verify(root: Path, *args: Any, **kwargs: Any) -> None:
-            if root == bag:
+            if public_path(root) == bag:
                 observations["final_checks"] += 1
                 if observations["final_checks"] == 2:
                     raise FairyError("integrity", "controlled final verification failure")

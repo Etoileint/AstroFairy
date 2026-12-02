@@ -1089,13 +1089,24 @@ class SearchIndex:
 
 
 def _model_observation(cache: Path, *, verify: bool) -> dict[str, Any]:
-    path = _model_path(native_path(cache.resolve()))
     observation: dict[str, Any] = {
         "model": MODEL_NAME,
         "revision": MODEL_REVISION,
-        "path": str(public_path(path)),
         "declared_files": sorted(MODEL_FILES),
     }
+    try:
+        path = _model_path(native_path(cache.resolve()))
+        observation["path"] = str(public_path(path))
+    except FairyError as exc:
+        if exc.code != "runtime_setup_required":
+            raise
+        return {
+            **observation,
+            "path": None,
+            "state": "not_checked",
+            "problem": exc.as_dict(),
+            "verification": {"depth": "none"},
+        }
     if not path.is_dir():
         return {**observation, "state": "absent", "verification": {"depth": "presence"}}
     problems: list[dict[str, Any]] = []
