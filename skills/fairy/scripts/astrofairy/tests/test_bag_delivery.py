@@ -58,8 +58,10 @@ class BagDeliveryTests(WorkshopTest):
                 "bagit.txt",
                 "data",
                 "manifest-sha256.txt",
+                "manifest-sha512.txt",
                 "receipt.json",
                 "tagmanifest-sha256.txt",
+                "tagmanifest-sha512.txt",
             ],
         )
         self.assertEqual(
@@ -122,11 +124,13 @@ class BagDeliveryTests(WorkshopTest):
         final = Path(delivery["bag_path"])
         shutil.rmtree(final)
         with (
-            patch("bagit.make_bag", side_effect=RuntimeError("fixture generation failure")),
+            patch("astrofairy._delivery.atomic_write", side_effect=OSError("fixture generation failure")),
             self.assertRaises(FairyError) as caught,
         ):
             self.workshop.deliver(task)
-        self.assertEqual(caught.exception.code, "integrity")
+        self.assertEqual(caught.exception.code, "storage_failed")
+        self.assertFalse(caught.exception.details["published"])
+        self.assertEqual(caught.exception.details["recovery"], f"deliver {task}")
         self.assertFalse(final.exists())
         self.assertEqual(list((self.home / "deliveries" / task).glob(".staging-*")), [])
         delivery = self.workshop.deliver(task)

@@ -1,0 +1,36 @@
+--- a/bagit.py
++++ b/bagit.py
+@@ -1391,7 +1391,7 @@
+             for hasher in hashers.values():
+                 hasher.update(block)
+ 
+-    decoded_filename = _decode_filename(filename)
++    decoded_filename = filename
+ 
+     # We'll generate a list of results in roughly manifest format but prefixed with the algorithm:
+     results = [
+@@ -1403,15 +1403,18 @@
+ 
+ 
+ def _encode_filename(s):
+-    s = s.replace("\r", "%0D")
+-    s = s.replace("\n", "%0A")
+-    return s
++    return s.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+ 
+ 
+ def _decode_filename(s):
+-    s = re.sub(r"%0D", "\r", s, re.IGNORECASE)
+-    s = re.sub(r"%0A", "\n", s, re.IGNORECASE)
+-    return s
++    if re.search(r"%(?!25|0[ad])", s, re.IGNORECASE):
++        raise BagError("Invalid percent-encoding in BagIt path")
++    return re.sub(
++        r"%(25|0[ad])",
++        lambda match: {"25": "%", "0D": "\r", "0A": "\n"}[match.group(1).upper()],
++        s,
++        flags=re.IGNORECASE,
++    )
+ 
+ 
+ # following code is used for command line program

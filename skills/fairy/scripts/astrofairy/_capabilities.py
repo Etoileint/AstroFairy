@@ -27,6 +27,7 @@ from astrofairy._contracts import (
 from astrofairy._errors import FairyError
 from astrofairy._library import KINDS, Library
 from astrofairy._limits import LIMITS
+from astrofairy._paths import native_path
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -220,6 +221,7 @@ def _prepare_write(context: Context, parameters: dict[str, Any]) -> None:
 
 
 def atomic_write(path: Path, data: bytes) -> None:
+    path = native_path(path)
     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     descriptor, temporary = tempfile.mkstemp(prefix=".fairy-", dir=path.parent)
     try:

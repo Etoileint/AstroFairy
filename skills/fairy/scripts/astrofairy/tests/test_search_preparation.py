@@ -11,8 +11,6 @@ from unittest.mock import patch
 from astrofairy import FairyError
 from astrofairy._library import Library
 from astrofairy._search import (
-    MODEL_CACHE_REPO,
-    MODEL_REVISION,
     CharTokenizer,
     FastEmbedder,
     SearchIndex,
@@ -35,7 +33,7 @@ SMALL_SIZES = {name: len(data) for name, data in SMALL.items()}
 
 def _cache(root: Path) -> Path:
     cache = root / "cache"
-    snapshot = cache / MODEL_CACHE_REPO / "snapshots" / MODEL_REVISION
+    snapshot = FastEmbedder(cache)._snapshot_path()
     snapshot.mkdir(parents=True)
     for name, data in SMALL.items():
         (snapshot / name).write_bytes(data)
@@ -43,7 +41,7 @@ def _cache(root: Path) -> Path:
 
 
 def _snapshot(cache: Path) -> Path:
-    return cache / MODEL_CACHE_REPO / "snapshots" / MODEL_REVISION
+    return FastEmbedder(cache)._snapshot_path()
 
 
 class PrepareCountingEmbedder(HashEmbedder):
@@ -181,7 +179,13 @@ class SearchPreparationTests(WorkshopTest):
     def test_competing_preparations_serialize_on_one_cache(self) -> None:
         directory = ROOT / ".test-runs"
         directory.mkdir(exist_ok=True)
-        with tempfile.TemporaryDirectory(dir=directory) as temporary:
+        with (
+            tempfile.TemporaryDirectory(dir=directory) as temporary,
+            patch.multiple("astrofairy._search", MODEL_FILES=SMALL_HASHES, MODEL_FILE_SIZES=SMALL_SIZES),
+            patch(
+                "huggingface_hub.hf_hub_download", side_effect=AssertionError("Valid files must not download")
+            ),
+        ):
             cache = _cache(Path(temporary))
             state = {"active": 0, "peak": 0}
             guard = threading.Lock()

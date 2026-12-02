@@ -6,6 +6,8 @@ import os
 import re
 import shutil
 import sqlite3
+import stat
+import tempfile
 import threading
 import uuid
 from contextlib import contextmanager
@@ -24,6 +26,7 @@ from astrofairy._contracts import (
 from astrofairy._errors import FairyError
 from astrofairy._limits import LIMITS
 from astrofairy._pagination import encode_cursor, offset_cursor
+from astrofairy._paths import native_path, public_path
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -51,7 +54,6 @@ MODEL_FILE_SIZES = {
 }
 MODEL_DIMENSION = 1024
 MODEL_MAX_TOKENS = 512
-MODEL_CACHE_REPO = "models--Qdrant--multilingual-e5-large-onnx"
 CHUNK_TOKENS = 480
 CANDIDATE_POOL = LIMITS.candidate_pool
 
@@ -190,54 +192,106 @@ def _model_error(message: str, **details: Any) -> FairyError:
     )
 
 
+def _model_path(cache: Path) -> Path:
+    identity = digest(
+        canonical(
+            {
+                "source": MODEL_SOURCE,
+                "revision": MODEL_REVISION,
+                "files": MODEL_FILES,
+                "sizes": MODEL_FILE_SIZES,
+            }
+        )
+    )
+    return cache / "models" / identity
+
+
 class FastEmbedder:
     dimension = MODEL_DIMENSION
 
     def __init__(self, cache_dir: Path, *, threads: int = 2) -> None:
-        self.cache_dir = cache_dir
+        self.cache_dir = native_path(cache_dir.resolve())
         self.threads = threads
         self._model: Any | None = None
         self._verified_dir: Path | None = None
-        self._verified_stats: tuple[tuple[str, int, int], ...] | None = None
+        self._verified_stats: tuple[tuple[str, int, int, int, int, int], ...] | None = None
 
     def _snapshot_path(self) -> Path:
-        return self.cache_dir / MODEL_CACHE_REPO / "snapshots" / MODEL_REVISION
+        return _model_path(self.cache_dir)
 
-    def _file_stats(self, path: Path) -> tuple[tuple[str, int, int], ...] | None:
+    def _bundle_directory(self, *, create: bool = False) -> Path:
+        path = self._snapshot_path()
+        for directory in (path.parent, path):
+            try:
+                info = directory.lstat()
+            except FileNotFoundError:
+                if not create:
+                    raise _model_error(
+                        "Prepare the fixed retrieval model before searching", state="absent"
+                    ) from None
+                directory.mkdir(mode=0o700)
+                info = directory.lstat()
+            if (
+                not stat.S_ISDIR(info.st_mode)
+                or directory.is_junction()
+                or getattr(info, "st_file_attributes", 0) & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0)
+            ):
+                raise _model_error(
+                    "The model directory is not a plain product-owned directory", state="unsafe_path"
+                )
+        unexpected = sorted({member.name for member in path.iterdir()} - MODEL_FILES.keys())
+        if unexpected:
+            raise _model_error("The model directory contains undeclared inputs", state="unsafe_path")
+        return path
+
+    def _verify_member(self, path: Path, name: str) -> dict[str, Any]:
+        file = path / name
+        try:
+            info = file.lstat()
+            if (
+                not stat.S_ISREG(info.st_mode)
+                or file.is_junction()
+                or getattr(info, "st_file_attributes", 0) & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0)
+            ):
+                raise _model_error(
+                    "A model member redirects or is not an ordinary file", state="unsafe_path", file=name
+                )
+            with file.open("rb") as stream:
+                actual = hashlib.file_digest(stream, "sha256").hexdigest()
+        except FileNotFoundError as exc:
+            raise _model_error(
+                "The fixed model revision is incomplete; prepare it explicitly", missing=name
+            ) from exc
+        except OSError as exc:
+            raise _model_error("A fixed model member cannot be read", state="unreadable", file=name) from exc
+        if actual != MODEL_FILES[name] or info.st_size != MODEL_FILE_SIZES[name]:
+            raise _model_error(
+                "The fixed model revision does not match the locked files",
+                file=name,
+                expected_sha256=MODEL_FILES[name],
+                observed_sha256=actual,
+                expected_bytes=MODEL_FILE_SIZES[name],
+                observed_bytes=info.st_size,
+            )
+        return {"bytes": info.st_size, "sha256": actual}
+
+    def _file_stats(self, path: Path) -> tuple[tuple[str, int, int, int, int, int], ...] | None:
         result = []
         for name in MODEL_FILES:
             try:
-                stat = (path / name).stat()
+                info = (path / name).lstat()
             except OSError:
                 return None
-            result.append((name, stat.st_size, stat.st_mtime_ns))
+            if not stat.S_ISREG(info.st_mode) or getattr(info, "st_file_attributes", 0) & getattr(
+                stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0
+            ):
+                return None
+            result.append((name, info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns))
         return tuple(result)
 
     def _verify_files(self, path: Path) -> dict[str, dict[str, Any]]:
-        files: dict[str, dict[str, Any]] = {}
-        for name, expected in MODEL_FILES.items():
-            file = path / name
-            try:
-                stat = file.stat()
-                if not file.is_file():
-                    raise IsADirectoryError(str(file))
-                with file.open("rb") as stream:
-                    actual = hashlib.file_digest(stream, "sha256").hexdigest()
-            except OSError as exc:
-                raise _model_error(
-                    "The fixed model revision is incomplete; prepare it explicitly", missing=name
-                ) from exc
-            if actual != expected or stat.st_size != MODEL_FILE_SIZES[name]:
-                raise _model_error(
-                    "The fixed model revision does not match the locked files",
-                    file=name,
-                    expected_sha256=expected,
-                    observed_sha256=actual,
-                    expected_bytes=MODEL_FILE_SIZES[name],
-                    observed_bytes=stat.st_size,
-                )
-            files[name] = {"bytes": stat.st_size, "sha256": actual}
-        return files
+        self._bundle_directory()
+        return {name: self._verify_member(path, name) for name in MODEL_FILES}
 
     @contextmanager
     def _cache_lock(self) -> Iterator[None]:
@@ -292,7 +346,7 @@ class FastEmbedder:
         return {
             "model": MODEL_NAME,
             "revision": MODEL_REVISION,
-            "path": str(path),
+            "path": str(public_path(path)),
             "profile": PROFILE_ID,
             "files": files,
             "verification": {"depth": "sha256", "at": datetime.now(UTC).isoformat()},
@@ -300,7 +354,7 @@ class FastEmbedder:
         }
 
     def model_dir(self) -> Path:
-        path = self._snapshot_path()
+        path = self._bundle_directory()
         current = self._file_stats(path) if path.is_dir() else None
         if self._verified_dir is not None and current is not None and current == self._verified_stats:
             return self._verified_dir
@@ -317,35 +371,79 @@ class FastEmbedder:
         with self._cache_lock():
             self._verified_dir = None
             self._verified_stats = None
-            path = self._snapshot_path()
-            if path.is_dir():
+            path = self._bundle_directory(create=True)
+            pending = []
+            for name in MODEL_FILES:
                 try:
-                    return self.verify()
-                except FairyError:
-                    pass
+                    self._verify_member(path, name)
+                except FairyError as exc:
+                    if (exc.details or {}).get("state") in {"unsafe_path", "unreadable"}:
+                        raise
+                    pending.append(name)
+            if not pending:
+                return self.verify()
             try:
-                from huggingface_hub import snapshot_download  # noqa: PLC0415 - lazy search dependency.
+                from huggingface_hub import hf_hub_download  # noqa: PLC0415 - lazy search dependency.
             except Exception as exc:
                 raise FairyError("search_not_ready", "Prepare the locked model download dependency") from exc
             try:
-                downloaded = snapshot_download(
-                    repo_id=MODEL_SOURCE,
-                    revision=MODEL_REVISION,
-                    cache_dir=str(self.cache_dir),
-                    allow_patterns=list(MODEL_FILES),
-                    local_files_only=False,
-                    force_download=path.is_dir(),
-                )
+                with self._download_area() as staging:
+                    for name in pending:
+                        downloaded = native_path(
+                            Path(
+                                hf_hub_download(
+                                    repo_id=MODEL_SOURCE,
+                                    revision=MODEL_REVISION,
+                                    filename=name,
+                                    local_dir=str(staging),
+                                    local_files_only=False,
+                                    force_download=True,
+                                )
+                            )
+                        )
+                        if downloaded != staging / name:
+                            raise _model_error(
+                                "The download returned an unexpected location", state="wrong_location"
+                            )
+                        self._verify_member(staging, name)
+                        downloaded.chmod(0o600)
+                        downloaded.replace(path / name)
+            except FairyError:
+                raise
             except Exception as exc:
                 raise _model_error(
                     "The fixed multilingual model could not be prepared; retry the explicit preparation",
                     state="download_failed",
                 ) from exc
-            if Path(downloaded) != path:
-                raise _model_error("The prepared model is not the fixed revision", state="wrong_revision")
             record = self.verify()
             record["downloaded"] = True
             return record
+
+    @contextmanager
+    def _download_area(self) -> Iterator[Path]:
+        staging = Path(tempfile.mkdtemp(prefix=".model-download-", dir=self.cache_dir))
+        failure: BaseException | None = None
+        try:
+            yield staging
+        except BaseException as exc:
+            failure = exc
+            raise
+        finally:
+            try:
+                shutil.rmtree(staging)
+            except OSError as exc:
+                if failure is None:
+                    raise _model_error(
+                        "Model download staging could not be removed", state="cleanup_failed"
+                    ) from exc
+                if isinstance(failure, FairyError):
+                    failure.details = {
+                        **(failure.details or {}),
+                        "cleanup": "failed",
+                        "staging": staging.name,
+                    }
+                else:
+                    failure.add_note("Model download staging cleanup also failed")
 
     def _load(self) -> Any:
         if self._model is not None:
@@ -991,11 +1089,11 @@ class SearchIndex:
 
 
 def _model_observation(cache: Path, *, verify: bool) -> dict[str, Any]:
-    path = cache / MODEL_CACHE_REPO / "snapshots" / MODEL_REVISION
+    path = _model_path(native_path(cache.resolve()))
     observation: dict[str, Any] = {
         "model": MODEL_NAME,
         "revision": MODEL_REVISION,
-        "path": str(path),
+        "path": str(public_path(path)),
         "declared_files": sorted(MODEL_FILES),
     }
     if not path.is_dir():

@@ -6,23 +6,37 @@ import ntpath
 import os
 import shutil
 import stat
-import threading
 import uuid
 from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
 from typing import TYPE_CHECKING, Any, cast
 
 from astrofairy._capabilities import atomic_write
-from astrofairy._contracts import canonical, object_value, relative_path
+from astrofairy._contracts import canonical, object_value, parse_json, relative_path
 from astrofairy._errors import FairyError
 from astrofairy._limits import LIMITS
+from astrofairy._paths import native_path, public_path, windows_logical_path
 
 if TYPE_CHECKING:
     from astrofairy._kernel import State
     from astrofairy._store import Store
 
 _DELIVERY_LOCK_TIMEOUT = LIMITS.delivery_lock_seconds
-_BAGIT_PROCESS_LOCK = threading.RLock()
+
+
+def _delivery_identity() -> dict[str, Any]:
+    from importlib.resources import files  # noqa: PLC0415 - delivery readiness remains lazy.
+
+    identity = object_value(
+        parse_json(files("astrofairy").joinpath("_delivery_dependency.json").read_text(encoding="utf-8"))
+    )
+    if (
+        identity.get("format") != 1
+        or identity.get("package") != "bagit"
+        or not isinstance(identity.get("version"), str)
+    ):
+        raise FairyError("integrity", "The packaged delivery dependency identity is invalid")
+    return identity
 
 
 def _bagit() -> Any:
@@ -30,22 +44,20 @@ def _bagit() -> Any:
         import logging  # noqa: PLC0415 - lazy delivery readiness probe.
         from importlib.metadata import version  # noqa: PLC0415 - lazy delivery readiness probe.
 
-        from bagit import (  # type: ignore[import-untyped]  # noqa: PLC0415 - lazy delivery import.
-            Bag,
-            BagValidationError,
-            make_bag,
-        )
+        from bagit import Bag  # type: ignore[import-untyped]  # noqa: PLC0415 - lazy delivery import.
+
+        expected_version = _delivery_identity()["version"]
     except Exception as exc:
         raise FairyError(
             "runtime_setup_required",
             "Prepare the vendored BagIt delivery wheel before exporting a bag",
         ) from exc
     logging.getLogger("bagit").setLevel(logging.CRITICAL)
-    if version("bagit") != "1.9.0":
+    if version("bagit") != expected_version:
         raise FairyError(
             "runtime_setup_required", "The installed BagIt version does not match the vendored wheel"
         )
-    return Bag, BagValidationError, make_bag
+    return Bag
 
 
 def _file_lock(path: Path) -> Any:
@@ -145,19 +157,17 @@ def _assert_plain_tree(root: Path) -> None:
         )
 
 
-def _manifest_identity(raw: str, root: Path) -> str:
+def _manifest_identity(raw: str, root: Path, *, rooted: bool = False) -> str:
     if not isinstance(raw, str) or not raw:
         raise FairyError("integrity", "BagIt manifests expose an empty path")
     windows_flavor = "\\" in raw or bool(ntpath.splitdrive(raw)[0])
     if windows_flavor:
-        if raw.startswith(("\\\\", "//")):
-            raise FairyError("integrity", "BagIt manifests expose a UNC path")
         drive, _rest = ntpath.splitdrive(raw)
-        if drive:
-            if os.name != "nt":
+        if drive or ntpath.isabs(raw):
+            if not rooted or os.name != "nt":
                 raise FairyError("integrity", "BagIt manifests expose a foreign absolute path")
             try:
-                normalized = ntpath.relpath(raw, str(root))
+                normalized = ntpath.relpath(windows_logical_path(raw), windows_logical_path(str(root)))
             except ValueError as exc:
                 raise FairyError("integrity", "BagIt manifest path is outside the bag root") from exc
             if ntpath.isabs(normalized) or normalized == ".." or normalized.startswith(".." + os.sep):
@@ -170,6 +180,8 @@ def _manifest_identity(raw: str, root: Path) -> str:
     else:
         normalized = PurePosixPath(raw).as_posix()
         if normalized.startswith("/"):
+            if not rooted:
+                raise FairyError("integrity", "BagIt manifests require relative member paths")
             try:
                 candidate = PurePosixPath(normalized).relative_to(root.as_posix()).as_posix()
             except ValueError as exc:
@@ -188,10 +200,10 @@ def _manifest_identity(raw: str, root: Path) -> str:
         ) from exc
 
 
-def _manifest_identities(keys: Any, root: Path) -> dict[str, str]:
+def _manifest_identities(keys: Any, root: Path, *, rooted: bool = False) -> dict[str, str]:
     result: dict[str, str] = {}
     for raw in keys:
-        identity = _manifest_identity(raw, root)
+        identity = _manifest_identity(raw, root, rooted=rooted)
         first = result.get(identity)
         if first is not None and first != raw:
             raise FairyError(
@@ -227,11 +239,17 @@ def _write_bagit_1(root: Path) -> None:
         and not path.relative_to(root).as_posix().startswith("data/")
         and not path.name.startswith("tagmanifest-")
     ]
-    lines = [
-        hashlib.sha256(path.read_bytes()).hexdigest() + " " + path.relative_to(root).as_posix()
-        for path in sorted(tag_files, key=lambda item: item.relative_to(root).as_posix())
-    ]
-    atomic_write(root / "tagmanifest-sha256.txt", ("\n".join(lines) + "\n").encode("utf-8"))
+    for algorithm in ("sha256", "sha512"):
+        lines = []
+        for path in sorted(tag_files, key=lambda item: item.relative_to(root).as_posix()):
+            with path.open("rb") as stream:
+                checksum = hashlib.file_digest(stream, algorithm).hexdigest()
+            lines.append(checksum + " " + _manifest_name(path.relative_to(root).as_posix()))
+        atomic_write(root / f"tagmanifest-{algorithm}.txt", ("\n".join(lines) + "\n").encode("utf-8"))
+
+
+def _manifest_name(name: str) -> str:
+    return name.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
 
 
 def _verify(
@@ -240,15 +258,19 @@ def _verify(
     store: Store | None = None,
     inspection: dict[str, Any] | None = None,
 ) -> None:
-    bag_type, _validation_error, _make_bag = _bagit()
+    root = native_path(root)
+    bag_type = _bagit()
     try:
         _assert_plain_tree(root)
         if _bag_version(root) != "1.0":
             raise FairyError("integrity", "BagIt delivery is not the promised 1.0 format")
-        with _BAGIT_PROCESS_LOCK:
-            bag = bag_type(str(root))
-            if not bag.validate():
-                raise FairyError("integrity", "BagIt delivery did not pass full validation")
+        bag = bag_type(str(root))
+        expected_payload = set(_manifest_identities(bag.payload_entries(), root))
+        entries = _manifest_identities(bag.entries, root)
+        expected_tags = {identity for identity in entries if not identity.startswith("data/")}
+        expected_tags |= set(_manifest_identities(bag.tagmanifest_files(), root, rooted=True))
+        if not bag.validate():
+            raise FairyError("integrity", "BagIt delivery did not pass full validation")
         payload = {
             relative_path(path.relative_to(root).as_posix())
             for path in (root / "data").rglob("*")
@@ -259,10 +281,6 @@ def _verify(
             for path in root.rglob("*")
             if path.is_file() and not path.is_relative_to(root / "data")
         }
-        expected_payload = set(_manifest_identities(bag.payload_entries(), root))
-        entries = _manifest_identities(bag.entries, root)
-        expected_tags = {identity for identity in entries if not identity.startswith("data/")}
-        expected_tags |= set(_manifest_identities(bag.tagmanifest_files(), root))
         if payload != expected_payload or tags != expected_tags:
             raise FairyError("integrity", "BagIt delivery file set differs from its manifests")
         if state is None:
@@ -297,6 +315,7 @@ def _verify(
 
 
 def _links(root: Path, state: State) -> dict[str, Any]:
+    root = public_path(root)
     snapshot = state.snapshot
     members = [] if snapshot is None else snapshot["members"]
     files = {member["path"]: str(root / "data" / member["path"]) for member in members}
@@ -373,6 +392,7 @@ def _readme(state: State) -> bytes:
             "BagIt-Version: 1.0; the receipt and snapshot binding are in receipt.json.",
             "Validate the bag from this directory with:",
             "  python -c \"import bagit; bagit.Bag('.').validate()\"",
+            "Windows validators need an extended-length absolute bag path for long names.",
             "This validates local payload/tag bytes.",
             "It is not an external authenticity or semantic-quality proof.",
             "",
@@ -382,45 +402,54 @@ def _readme(state: State) -> bytes:
 
 
 def _build_staging(staging: Path, state: State, store: Store, inspection: dict[str, Any]) -> None:
+    staging = native_path(staging)
+    (staging / "data").mkdir(mode=0o700)
     snapshot = state.snapshot
-    for member in [] if snapshot is None else snapshot["members"]:
-        target = staging / member["path"]
+    members = [] if snapshot is None else snapshot["members"]
+    manifests: dict[str, list[str]] = {"sha256": [], "sha512": []}
+    for member in sorted(members, key=lambda item: item["path"]):
+        target = staging / "data" / member["path"]
         size = store.copy_to_file(member["ref"], target)
         if size != member["bytes"]:
             raise FairyError("integrity", "Delivered member byte count does not match the snapshot")
-    _bag_type, _validation_error, make_bag = _bagit()
-    try:
-        with _BAGIT_PROCESS_LOCK:
-            bag = make_bag(
-                str(staging),
-                checksums=["sha256"],
-                bag_info={
-                    "Source-Organization": "AstroFairy",
-                    "External-Description": (
-                        "Task " + state.task + " snapshot " + (snapshot["ref"] if snapshot else "none")
-                    ),
-                    "Bagging-Date": datetime.now(UTC).date().isoformat(),
-                },
-            )
-            if not (staging / "manifest-sha256.txt").exists():
-                atomic_write(staging / "manifest-sha256.txt", b"")
-            atomic_write(staging / "receipt.json", canonical(_receipt(state, inspection)))
-            atomic_write(staging / "README.txt", _readme(state))
-            bag.save()
-            _write_bagit_1(staging)
-    except Exception as exc:
-        raise FairyError("integrity", "BagIt generation failed; delivery was not published") from exc
+        name = _manifest_name("data/" + member["path"])
+        manifests["sha256"].append(member["ref"] + " " + name)
+        with target.open("rb") as stream:
+            checksum = hashlib.file_digest(stream, "sha512").hexdigest()
+        manifests["sha512"].append(checksum + " " + name)
+    for algorithm, lines in manifests.items():
+        atomic_write(
+            staging / f"manifest-{algorithm}.txt",
+            ("\n".join(lines) + ("\n" if lines else "")).encode("utf-8"),
+        )
+    info = {
+        "Source-Organization": "AstroFairy",
+        "External-Description": "Task "
+        + state.task
+        + " snapshot "
+        + (snapshot["ref"] if snapshot else "none"),
+        "Bagging-Date": datetime.now(UTC).date().isoformat(),
+        "Bag-Software-Agent": "AstroFairy",
+        "Payload-Oxum": str(sum(member["bytes"] for member in members)) + "." + str(len(members)),
+    }
+    atomic_write(
+        staging / "bag-info.txt", "".join(f"{key}: {value}\n" for key, value in info.items()).encode("utf-8")
+    )
+    atomic_write(staging / "receipt.json", canonical(_receipt(state, inspection)))
+    atomic_write(staging / "README.txt", _readme(state))
+    _write_bagit_1(staging)
     _private_tree(staging)
     _verify(staging, state, store, inspection)
 
 
 def observe(home: Path, task: str, seq: int) -> dict[str, Any]:
+    home = native_path(home)
     target = home / "deliveries" / task / str(seq)
     observation: dict[str, Any] = {
         "state": "absent",
         "task": task,
         "seq": seq,
-        "target": str(target),
+        "target": str(public_path(target)),
         "validation": "not_checked",
     }
     try:
@@ -592,7 +621,7 @@ def deliver(
 ) -> dict[str, Any]:
     if state.outcome is None:
         raise FairyError("not_ready", "Close the task before exporting delivery")
-    home = home.resolve()
+    home = native_path(home.resolve())
     root = _delivery_root(home, state.task, create=True)
     reason = _link_reason(root / ".delivery.lock")
     if reason is not None:
@@ -615,7 +644,7 @@ def deliver(
             details = dict(failure.details or {})
             details.setdefault("lock_release", "failed")
             failure.details = details
-        if progress["completed"]:
+        if progress["completed"] or isinstance(failure, OSError):
             raise _progress_failure(failure, task=state.task, progress=progress) from failure
         raise failure
     if release_failure is not None:
@@ -625,7 +654,7 @@ def deliver(
 
 def status() -> dict[str, Any]:
     try:
-        _bag_type, _validation_error, _make_bag = _bagit()
+        _bagit()
     except FairyError as exc:
         return {"ready": False, **exc.as_dict()}
-    return {"ready": True, "version": "1.9.0", "bag": "bagit"}
+    return {"ready": True, "version": _delivery_identity()["version"], "bag": "bagit"}

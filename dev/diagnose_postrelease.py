@@ -49,6 +49,23 @@ def child(launcher: Path, home: str, task: str) -> int:
     runtime = importlib.import_module("astrofairy._runtime")
     cli = importlib.import_module("astrofairy._cli")
 
+    recording = False
+
+    def temporary_event(event: str, arguments: tuple[Any, ...]) -> None:
+        if recording and event == "tempfile.mkstemp":
+            path = os.fsdecode(arguments[0])
+            emit(
+                {
+                    "phase": "mkstemp",
+                    "event": "audit",
+                    "path": path,
+                    "length": len(path),
+                    "utf16_units": len(path.encode("utf-16-le", errors="surrogatepass")) // 2,
+                }
+            )
+
+    sys.addaudithook(temporary_event)
+
     def trace_call(name: str, function: Any) -> Any:
         @functools.wraps(function)
         def traced(*args: Any, **kwargs: Any) -> Any:
@@ -77,8 +94,12 @@ def child(launcher: Path, home: str, task: str) -> int:
         "_publish_repair",
     ):
         setattr(delivery, name, trace_call(name, getattr(delivery, name)))
-    with patch.object(runtime, "deliver_bag", trace_call("deliver", delivery.deliver)):
-        return int(cli.main(["--home", home, "submit", task]))
+    recording = True
+    try:
+        with patch.object(runtime, "deliver_bag", trace_call("deliver", delivery.deliver)):
+            return int(cli.main(["--home", home, "submit", task]))
+    finally:
+        recording = False
 
 
 def installation(args: argparse.Namespace) -> int:

@@ -30,7 +30,7 @@ class DeliveryBoundaryTests(WorkshopTest):
 
     def test_windows_manifest_representation_is_converted_before_classification(self) -> None:
         task, final = self.closed_task()
-        bag_type, validation_error, make_bag = _delivery._bagit()
+        bag_type = _delivery._bagit()
 
         class WindowsBag(bag_type):  # type: ignore[misc, valid-type]
             def __init__(self, path: str) -> None:
@@ -45,7 +45,7 @@ class DeliveryBoundaryTests(WorkshopTest):
 
         state = self.workshop.state(task)
         inspection = self.workshop._inspection(state)
-        with patch("astrofairy._delivery._bagit", return_value=(WindowsBag, validation_error, make_bag)):
+        with patch("astrofairy._delivery._bagit", return_value=WindowsBag):
             _delivery._verify(final, state, self.workshop.store, inspection)
 
     def test_converted_keys_must_not_collide(self) -> None:
@@ -67,7 +67,7 @@ class DeliveryBoundaryTests(WorkshopTest):
         state = self.workshop.state(task)
         inspection = self.workshop._inspection(state)
         with (
-            patch("astrofairy._delivery._bagit", return_value=(CollidingBag, Exception, None)),
+            patch("astrofairy._delivery._bagit", return_value=CollidingBag),
             self.assertRaisesRegex(FairyError, "collide"),
         ):
             _delivery._verify(final, state, self.workshop.store, inspection)

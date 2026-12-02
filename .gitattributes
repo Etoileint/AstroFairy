@@ -1,3 +1,5 @@
 * text=auto eol=lf
 dev/runtime_snapshots/*.source -text
 dev/search_snapshots/*.source -text
+# Unified diff context has a required prefix on otherwise empty lines.
+dev/vendor/bagit-1.9.0/*.patch whitespace=-blank-at-eol

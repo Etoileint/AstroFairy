@@ -21,8 +21,10 @@ in-memory SQLite materialized-CTE/window/callback/foreign-key probe through the 
 An unsupported SQLite build refuses before a persistent home/database is touched; select a Python build
 with those capabilities rather than changing an existing store or assuming a Python version proves them.
 The host protocol is documented [with the skill](../../skills/fairy/references/host.md).
-Delivery requires the vendored BagIt 1.9.0 wheel prepared from the skill's delivery lock; `doctor` reports
-`delivery.ready`. The runner writes an explicit BagIt 1.0 header and regenerates the tag manifest, builds
+Delivery requires the controlled BagIt wheel prepared from the skill's delivery lock; `doctor` reports
+its exact local version and `delivery.ready`. The checked vendor correction preserves RFC8493 percent
+encoding without changing accepted member names. The runner generates BagIt1.0 directly, with SHA256/SHA512
+payload and tag manifests and no process-cwd changes, builds
 in a private staging directory, performs full byte validation and publishes atomically to
 `deliveries/<task>/<seq>/`. Manifest paths are converted from the library's host representation to
 canonical POSIX identities before classification; every ancestor from the approved home through the
@@ -35,6 +37,21 @@ path objects (`unsafe_delivery`) are never moved or followed. A repair failure b
 publication reports its completed actions and quarantine identity. `files`
 links point directly into the bag's `data/`; the bag root and receipt remain available for full
 verification.
+
+Windows delivery I/O uses the documented native extended-path representation throughout staging,
+validation, publication and repair; public links keep logical absolute paths. Ambiguous/device paths and
+redirects remain refusals. This does not promise arbitrary-long paths in Explorer or every external tool;
+a standalone Windows validator must use a native extended-length absolute bag path for long members.
+Filesystem write failures report `storage_failed` and preserve recorded facts; invalid bytes remain `integrity`.
+
+Explicit model preparation owns `models/<file-manifest-identity>/` under ASTROFAIRY_MODEL_CACHE (or the
+normal home search model root). It verifies and reuses valid members, obtains only missing/corrupt files
+with the locked SDK in private staging, and publishes only verified bytes. This development layout does
+not read/migrate the old SDK cache; existing unrelated caches remain untouched. SDK metadata is not a model
+input. Explicit verification always rehashes; an in-process statistical cache is not a new byte proof on
+every query and does not protect against hostile external rewriting. A failed staging cleanup is reported
+without hiding the main error; interrupted temporary data may require administrative cleanup. Model bytes
+and index projections remain derived data, separate from task authority.
 
 The database and exported files use private permissions on POSIX. Attachments and published snapshot members
 retain their original bytes. File capture, hashing and export stream in 1 MiB chunks; a single content is

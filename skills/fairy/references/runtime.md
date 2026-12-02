@@ -39,7 +39,8 @@ wheel or hash mismatch is a preparation failure; do not disable hashes, build an
 install globally, or repeatedly attempt installation during ordinary tasks. Use an already provisioned
 wheelhouse with pip `--no-index --find-links <directory>` when working offline.
 
-BagIt delivery uses the vendored `bagit==1.9.0` wheel in the skill's `scripts/wheels` directory. Prepare it
+BagIt delivery uses the controlled wheel in the skill's `scripts/wheels` directory, at the exact version
+and hash in the delivery lock. Prepare it
 from the delivery lock once in the same prepared environment:
 
 ```sh
@@ -48,8 +49,9 @@ from the delivery lock once in the same prepared environment:
   -r <skill-directory>/scripts/requirements-delivery.lock
 ```
 
-The wheel is built from the official bagit 1.9.0 sdist with the fixed chain recorded in the development
-vendor manifest. `doctor` reports `delivery.ready`; missing or mismatched BagIt blocks delivery exports,
+The wheel is built from the official bagit 1.9.0 sdist plus the checked RFC8493 path-codec correction,
+with a distinct local version and the fixed chain recorded in the development vendor manifest.
+`doctor` reports its exact version and `delivery.ready`; missing or mismatched BagIt blocks delivery exports,
 while diagnosis and `schema` remain available. Do not build a replacement or install an unpinned bagit
 during an ordinary task.
 
@@ -68,6 +70,9 @@ no projection and runs no inference. `assets search --refresh` composes the same
 a projection rebuild. Set `ASTROFAIRY_MODEL_CACHE` to an approved persistent cache directory; otherwise
 the per-home `search/models` directory is used. The model is about 2.2 GB and may take time on first
 preparation; progress and failure are explicit, and competing preparations serialize on the shared cache.
+The prepared directory is product-owned: valid members are reused and only missing or damaged members
+are acquired in private staging, verified and published. Prepare this layout through `assets prepare`;
+leave prior SDK caches untouched. SDK metadata is not a consumed model input.
 Every explicit prepare/verify performs a new streamed verification; an earlier in-process success is not
 reused after file mutation. Ordinary search does not download or start the model and returns
 `search_not_ready` with the offending stage and recovery route. An explicit refresh on an empty active

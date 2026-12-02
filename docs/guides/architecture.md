@@ -141,8 +141,9 @@ requires the pointer G to equal G exactly and the profile/epoch to match, releas
 opens a separate table handle and selects the recorded version. Filters use exact asset refs; candidates
 and retired versions are excluded from ordinary discovery. Missing, stale, mismatched or unavailable
 indexes return `search_not_ready` with the offending stage and a preparation route; they never become an
-empty success. `assets prepare` is the shared explicit preparation service: it downloads the fixed revision
-when absent with the locked SDK, re-verifies every consumed file by streamed SHA-256 (bypassing an earlier
+empty success. `assets prepare` is the shared explicit preparation service: it publishes a product-owned
+fixed-revision file collection, reusing valid members and using the locked SDK's private local_dir acquisition
+only for missing/corrupt members. Returned shared-cache pointers are not edited. It re-verifies every consumed file by streamed SHA-256 (bypassing an earlier
 in-process verification), and builds no projection or inference. `assets search --refresh` composes that
 same service with projection refresh. An explicit refresh on an empty active library returns
 `projection.state=empty` together with the preparation result; a plain empty-library query neither loads

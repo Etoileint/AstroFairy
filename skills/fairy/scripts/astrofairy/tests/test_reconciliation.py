@@ -252,7 +252,7 @@ class ReconciliationTests(WorkshopTest):
         self.assertEqual(late["status"], "ok")
         self.assertEqual(late["delivery"]["state"], "failed")
         self.assertTrue(late["delivery"]["committed"])
-        self.assertEqual(late["delivery"]["error"]["error"], "integrity")
+        self.assertEqual(late["delivery"]["error"]["error"], "storage_failed")
         state = self.workshop.state(task)
         self.assertEqual(state.outcome, "complete")
         self.assertTrue(state.execution_conflicts())

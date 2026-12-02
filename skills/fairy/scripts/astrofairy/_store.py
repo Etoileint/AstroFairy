@@ -20,6 +20,7 @@ from astrofairy._contracts import (
 )
 from astrofairy._errors import FairyError
 from astrofairy._limits import LIMITS
+from astrofairy._paths import native_path
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -347,6 +348,7 @@ class Store:
             Path(temporary).unlink(missing_ok=True)
 
     def copy_to_file(self, ref: str, target: Path) -> int:
+        target = native_path(target)
         content_ref(ref)
         row = self.connection.execute(
             "SELECT rowid, length(data) FROM blobs WHERE ref = ?", (ref,)

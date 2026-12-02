@@ -1,7 +1,7 @@
 {
-  "format": 1,
+  "format": 2,
   "package": "bagit",
-  "version": "1.9.0",
+  "version": "1.9.0+astrofairy.1",
   "source": {
     "url": "https://files.pythonhosted.org/packages/a1/a0/8866b4c6f894af0eb10e4964157f3241dd4117700fc010e7825471d51a13/bagit-1.9.0.tar.gz",
     "metadata_url": "https://pypi.org/pypi/bagit/1.9.0/json",
@@ -11,9 +11,10 @@
     "sha256": "9455006c2d1df88be95ec1fccabc5ea623389589ea4c85b3d85bd256f29d7656"
   },
   "build": {
-    "command": "pip wheel --no-deps --no-build-isolation --wheel-dir dev/vendor/bagit-1.9.0 dev/vendor/bagit-1.9.0/bagit-1.9.0.tar.gz",
+    "command": "python dev/build_vendor.py --build",
     "environment": {
-      "SETUPTOOLS_SCM_PRETEND_VERSION_FOR_BAGIT": "1.9.0"
+      "SETUPTOOLS_SCM_PRETEND_VERSION_FOR_BAGIT": "1.9.0+astrofairy.1",
+      "SOURCE_DATE_EPOCH": "0"
     },
     "python": "3.12.13",
     "pip": "25.0.1",
@@ -24,10 +25,17 @@
     "packaging": "26.3"
   },
   "output": {
-    "file": "bagit-1.9.0-py3-none-any.whl",
-    "bytes": 34677,
-    "sha256": "9a0a023f5012e567a99bf2714020c42f562fb550a9cd8d4ffe85cb2061f0a7b6"
+    "file": "bagit-1.9.0+astrofairy.1-py3-none-any.whl",
+    "bytes": 35057,
+    "sha256": "3935bfcecc302823ed7204d37397f9eb167d6b526dd9a5cc9d7f429a7ff0ec80"
   },
-  "reason": "The official sdist declares version 1.9.0 and uses setuptools_scm without VCS metadata; the pinned build chain sets the declared sdist version explicitly and records every build input.",
-  "retrieved_at": "2026-11-02T19:23:29+00:00"
+  "reason": "Frozen official sdist plus the checked RFC8493 path-codec correction, distinct local package version, and pinned deterministic build inputs.",
+  "retrieved_at": "2026-11-02T19:23:29+00:00",
+  "patch": {
+    "file": "rfc8493-percent.patch",
+    "sha256": "b5c0b916ff75f931abf49ff62605ae200b9098af6c894090ce92775a898e1731",
+    "module_sha256": "4151a380779bae1d8f1d18800539cc55f3718e22994b4a34600bf49b6421640c",
+    "authority": "https://www.rfc-editor.org/rfc/rfc8493#section-2.1.3",
+    "reason": "Encode percent and decode only CR/LF/percent in one pass; preserve literal percent-escape-looking filenames."
+  }
 }

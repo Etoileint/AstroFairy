@@ -8,7 +8,7 @@ import bagit
 from astrofairy import FairyError
 from astrofairy._contracts import _require_portable_set, canonical, parse_json
 from astrofairy._search import FastEmbedder, SearchIndex, chunks_from_package
-from astrofairy.tests._support import ROOT, WorkshopTest
+from astrofairy.tests._support import WorkshopTest
 from astrofairy.tests.test_search_contracts import HashEmbedder
 
 
@@ -309,15 +309,16 @@ class ReworkContractTests(WorkshopTest):
             captured.update(kwargs)
             raise RuntimeError("fixture stops after argument capture")
 
-        with patch("huggingface_hub.snapshot_download", fake_download), self.assertRaises(FairyError):
+        with patch("huggingface_hub.hf_hub_download", fake_download), self.assertRaises(FairyError):
             FastEmbedder(Path(self.temporary.name) / "empty").prepare()
         self.assertEqual(captured["revision"], "ac6781cd1cf88b8306a536d7c9d18a5bd57cc14b")
         self.assertFalse(captured["local_files_only"])
-        self.assertIn("cache_dir", captured)
+        self.assertIn("local_dir", captured)
+        self.assertTrue(captured["force_download"])
 
-        cache = ROOT / ".cache/fastembed"
-        if not (cache / "models--Qdrant--multilingual-e5-large-onnx").is_dir():
-            self.skipTest("fixed model cache is not present")
+        cache = Path(self.temporary.name) / "loader-cache"
+        embedder = FastEmbedder(cache)
+        model = embedder._snapshot_path()
 
         class FakeEmbedding:
             def __init__(self, **kwargs: object) -> None:
@@ -325,12 +326,14 @@ class ReworkContractTests(WorkshopTest):
                 raise RuntimeError("fixture stops after argument capture")
 
         captured.clear()
-        with patch("fastembed.TextEmbedding", FakeEmbedding), self.assertRaises(FairyError):
-            FastEmbedder(cache)._load()
+        with (
+            patch("fastembed.TextEmbedding", FakeEmbedding),
+            patch.object(embedder, "model_dir", return_value=model),
+            self.assertRaises(FairyError),
+        ):
+            embedder._load()
         self.assertTrue(captured["local_files_only"])
-        self.assertTrue(
-            str(captured["specific_model_path"]).endswith("ac6781cd1cf88b8306a536d7c9d18a5bd57cc14b")
-        )
+        self.assertEqual(captured["specific_model_path"], str(model))
 
     def test_missing_fixed_model_is_not_downloaded_by_query(self) -> None:
         with (
