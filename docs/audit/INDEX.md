@@ -4,6 +4,9 @@
 
 | 日期 | 对象 | 技术状态 | 维护者裁定 |
 |---|---|---|---|
+| 2026-12-02 | [根因调查与Windows定向取证准备](changes/2026-12-02_root-cause-preparation.md) | 缓存机制已复现；深路径操作级证据待补；新增诊断工具与回归 | 产品未修改，整体方案未定稿；PR #6定向回交 |
+| 2026-12-02 | [Windows技术实测补件查收](changes/2026-12-02_windows-technical-supplement.md) | 五目标315条映射报告核验；网络原件确认缺失 | 两项失败未修复，整体验收仍不通过；转根因核实与方案 |
+| 2026-12-02 | [Windows发布后技术实测查收](changes/2026-12-02_windows-technical-intake.md) | 142原件及68产品/95开发输入核验；回交14 pass/1 fail | 整体未通过：损坏缓存恢复失败、深路径待定位及证据补件 |
 | 2026-12-01 | [Linux技术实测查收与Windows交接](changes/2026-12-01_linux-technical-intake.md) | 原件117件、产品128件核验；Linux11格含独立外部cwd补证通过 | Windows15格待执行；独立分支/草稿PR取件回交 |
 | 2026-11-09 | [发布后技术实测任务准备](changes/2026-11-09_technical-validation-assignment.md) | 四工作包、固定基准、用例与回交模板已备，材料一致性核对通过 | 待其他agent执行及原会话验收；尚未实测 |
 | 2026-11-08 | [0.1.0a3已发布](changes/2026-11-08_v0.1.0a3-published.md) | main/tag两平台CI、三制品新环境与正式安装器、公开附件下载校验通过 | 已公开Alpha预发布；后续观察与用户Issue状态分别保留 |
