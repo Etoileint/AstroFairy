@@ -11,7 +11,7 @@ from packaging.version import Version
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def render(root: Path) -> dict[Path, bytes]:
+def package_version(root: Path) -> Version:
     project = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))
     runtime = root / project["tool"]["setuptools"]["packages"]["find"]["where"][0] / "astrofairy"
     tree = ast.parse((runtime / "_version.py").read_text(encoding="utf-8"))
@@ -32,6 +32,12 @@ def render(root: Path) -> dict[Path, bytes]:
         or parsed.local is not None
     ):
         raise ValueError("Package version is outside the plugin release profile")
+    return parsed
+
+
+def render(root: Path) -> dict[Path, bytes]:
+    project = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))
+    parsed = package_version(root)
     plugin_version = ".".join(str(part) for part in parsed.release)
     if parsed.pre is not None:
         suffix, number = parsed.pre

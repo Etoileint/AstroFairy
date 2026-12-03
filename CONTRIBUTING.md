@@ -45,6 +45,8 @@ Keep task data separate from installed code and retain old data when changing de
 | Original decision rationale | [ADRs](docs/adr/), read with superseding decisions and current architecture |
 | Tool pins, test surfaces and mechanical gates | `requirements-dev.lock`, `pyproject.toml`, `governance.toml`, `dev/check.py` |
 | Publication | [release workflow](docs/guides/releasing.md) |
+| Evidence identities and acquisition | [Evidence guide](docs/development/evidence.md), [catalog](docs/development/evidence-catalog.md) |
+| Work context and continuation | [Developer notes](docs/development/notes/README.md), [topic index](docs/development/notes/INDEX.md) |
 
 ADRs and dated reviews retain their original baseline. For example, ADR-0002 describes the old
 `skills/astrofairy/` layout; the current skill is `skills/fairy/`. Old implementation handoffs do not
@@ -126,6 +128,9 @@ The helper exercises copied layouts and scripted protocol work, not native model
 For workflow YAML changes, also run actionlint as required by the release guide. Obtain these optional
 tools from their official distributions, verify supplied checksums where available and record versions.
 Neither `.tools/` nor the maintainer's prepared `.venv` is a checkout dependency.
+For release candidates, use `python -m dev.release` and the release guide: it freezes an explicit commit,
+checks complete artifact/source inventories and records isolated execution. A previous session's ignored
+helpers are not required. Explicitly acquire historical original evidence through `python -m dev.evidence`.
 
 ## External development organization
 
@@ -162,3 +167,10 @@ results, pending decisions and evidence locations. Update current status when wo
 changes; preserve dated records. Share necessary ignored evidence using its inventory and checksums,
 not an assumption that another checkout contains this machine's caches. A handoff should identify one
 concrete next action and the authority needed for it; it should not require this conversation.
+
+At meaningful milestones and before a normal end, write or finish the batch's
+[developer note](docs/development/notes/README.md). Include useful failed attempts and successful reasoning,
+not just a completion list. Capture the final changed source bytes, regenerate its topic index, and run
+the offline note check. A baseline commit alone does not identify uncommitted tested code; individual
+test receipts keep their own source binding. Promote lasting decisions/rules to ADRs/guides and mechanisms
+to tools/tests. Keep AGENTS.md stable. Abrupt interruption has no guaranteed host-independent end event.

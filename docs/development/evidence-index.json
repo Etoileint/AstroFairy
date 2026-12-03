@@ -1,52 +1,394 @@
 {
-  "format": 1,
-  "prepared_on": "2026-11-05",
-  "release": {
-    "tag": "v0.1.0a2",
-    "commit": "1574ce89dd2e29e9a3b0be5997302b32b0bfe335",
-    "url": "https://github.com/Etoileint/AstroFairy/releases/tag/v0.1.0a2",
-    "published_at": "2026-11-03T12:26:07Z"
-  },
-  "bundle": {
-    "name": "astrofairy-v0.1.0a2-evidence.zip",
-    "bytes": 22611447,
-    "sha256": "b79b9196c0f5ef40d371de67de47347a42b1b25ba487a2f35c5f693608e7c8f5",
-    "local_path": ".evaluation/development-handoff/2026-11-05/astrofairy-v0.1.0a2-evidence.zip",
-    "availability": "maintainer-held transfer bundle; not uploaded to a public release",
-    "inventory_entries": 320,
-    "source_snapshot_records": 194,
-    "source_snapshot_files": 191,
-    "scope": "Final optimization evidence seal, received targeted-rework package, release execution and published assets, plus all recorded and hashed source snapshots in the review/feedback/design catalogs.",
-    "excluded": [
-      "model weights",
-      "virtual environments",
-      "package/download caches",
-      "real task homes",
-      "private external development organization",
-      "older raw review/repair runs not included by the scoped seals or source catalogs"
-    ]
-  },
-  "sealed_acceptance": {
-    "source_manifest_sha256": "b04116016746aa462e88130e0ed56ed682f26e5ecdedde7cd3da4ef059b8bdfe",
-    "evidence_zip_sha256": "1f6a6016b7246a00494d59d8d554b72925a4a107286fe4df141afa20f71aa53a",
-    "source_files": 323,
-    "evidence_files": 50
-  },
-  "received_return": {
-    "source_manifest_sha256": "736b0fe3a14772bbe0c2c816b60d332e0ea728934ab96c721f468e78f8b0a612",
-    "evidence_files": 96
-  },
-  "public_checks": [
+  "format": 2,
+  "repository": "Etoileint/AstroFairy",
+  "current_release": "v0.1.0a4",
+  "records": [
     {
-      "branch": "main",
-      "url": "https://github.com/Etoileint/AstroFairy/actions/runs/41628414958",
-      "conclusion_at_release": "success"
+      "id": "release-a2",
+      "title": "v0.1.0a2 published artifacts",
+      "occurred_on": "2026-11-03",
+      "kind": "release",
+      "source_commit": "1574ce89dd2e29e9a3b0be5997302b32b0bfe335",
+      "scope": "Published wheel, sdist, portable skill and SHA256SUMS for v0.1.0a2",
+      "availability": "public",
+      "reports": [
+        "docs/audit/changes/2026-11-03_release-a2.md"
+      ],
+      "acquisition": {
+        "provider": "github-release",
+        "tag": "v0.1.0a2"
+      },
+      "artifacts": [
+        {
+          "name": "astrofairy-0.1.0a2-py3-none-any.whl",
+          "bytes": 83206,
+          "sha256": "cead78605c9e619a11e40f2a44d341d2316d5a042dd74d6bb3951b03e61cc0a7"
+        },
+        {
+          "name": "astrofairy-0.1.0a2.tar.gz",
+          "bytes": 1361418,
+          "sha256": "bb3a02c50a12366189f6d15140be7d42a0f7180a8430f6e3e8c0f4b03b641a0f"
+        },
+        {
+          "name": "fairy.zip",
+          "bytes": 178289,
+          "sha256": "9e3783bf3118015cfac644ec85f16e4e472d2c4dd531a8a8eb5c92f3322c6cab"
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 270,
+          "sha256": "1e5ba8aee23896ba0abc70515f0af2df6fee79224c8ae0a4cb5bb98c5d5b2f63"
+        }
+      ],
+      "limits": [
+        "Published bytes and source identity; native-host and long-term conclusions retain the report scope."
+      ]
     },
     {
-      "branch": "tag",
-      "url": "https://github.com/Etoileint/AstroFairy/actions/runs/41628640927",
-      "conclusion_at_release": "success"
+      "id": "release-a3",
+      "title": "v0.1.0a3 published artifacts",
+      "occurred_on": "2026-11-08",
+      "kind": "release",
+      "source_commit": "b31b1cc5266178f43785dc157538d72757863100",
+      "scope": "Published wheel, sdist, portable skill and SHA256SUMS for v0.1.0a3",
+      "availability": "public",
+      "reports": [
+        "docs/audit/changes/2026-11-08_v0.1.0a3-published.md"
+      ],
+      "acquisition": {
+        "provider": "github-release",
+        "tag": "v0.1.0a3"
+      },
+      "artifacts": [
+        {
+          "name": "astrofairy-0.1.0a3-py3-none-any.whl",
+          "bytes": 92488,
+          "sha256": "d4a46f8a8badb603ce7518667099fe793fccbde00f3918bd4ccdd1be02293c24"
+        },
+        {
+          "name": "astrofairy-0.1.0a3.tar.gz",
+          "bytes": 1513073,
+          "sha256": "00a87f471908f2af05f1dc6481683a947e475ee8aed6edb0121d7209f78c762c"
+        },
+        {
+          "name": "fairy.zip",
+          "bytes": 191393,
+          "sha256": "2ba6968b995568b906c8c6d00fe407fa6d2942d4d0081733ebd6b771b6ec0d25"
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 270,
+          "sha256": "cfafba2fd7b7fa8bb1ee703d32b4fa54fa6f5d6e90687184b1a04024309d2200"
+        }
+      ],
+      "limits": [
+        "Published bytes and source identity; native-host and long-term conclusions retain the report scope."
+      ]
+    },
+    {
+      "id": "release-a4",
+      "title": "v0.1.0a4 published artifacts",
+      "occurred_on": "2026-12-03",
+      "kind": "release",
+      "source_commit": "2c2829d01dff487ea590dd54b3a7485d6ddad748",
+      "scope": "Published wheel, sdist, portable skill and SHA256SUMS for v0.1.0a4",
+      "availability": "public",
+      "reports": [
+        "docs/audit/changes/2026-12-03_v0.1.0a4-published.md"
+      ],
+      "acquisition": {
+        "provider": "github-release",
+        "tag": "v0.1.0a4"
+      },
+      "artifacts": [
+        {
+          "name": "astrofairy-0.1.0a4-py3-none-any.whl",
+          "bytes": 95680,
+          "sha256": "2cafe381cb4c29f539bede3e8e180e40c3c4aea3a5513511ec631e303ca5b1ce"
+        },
+        {
+          "name": "astrofairy-0.1.0a4.tar.gz",
+          "bytes": 1620632,
+          "sha256": "01cc7f7d5179d190d74eaf80581972020aefd85d52fe5bcb16388caf5e993140"
+        },
+        {
+          "name": "fairy.zip",
+          "bytes": 194777,
+          "sha256": "09bfcca9604ab109d0130837aebef902db05eeaeff6a185cf5c8e635eb9fcb27"
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 270,
+          "sha256": "67d6641bdab1146faa4d196985e8bd0524ddde826e079fc6efb1e2946134e420"
+        }
+      ],
+      "limits": [
+        "Published bytes and source identity; native-host and long-term conclusions retain the report scope."
+      ]
+    },
+    {
+      "id": "windows-a3-round2",
+      "title": "Windows a3 preparation: original second-round return",
+      "occurred_on": "2026-11-08",
+      "kind": "validation",
+      "source_commit": "3645fc6a601b5e162f801d6e62b96c7ee1c8b025",
+      "scope": "Windows a3 preparation: original second-round return",
+      "availability": "public",
+      "reports": [
+        "docs/audit/changes/2026-11-08_windows-round2-acceptance.md"
+      ],
+      "acquisition": {
+        "provider": "github-comments",
+        "comments": [
+          6727609463,
+          6727609748,
+          6727610061
+        ],
+        "header": "AF_WINDOWS_EVIDENCE_V1",
+        "framing": "markdown-json"
+      },
+      "artifacts": [
+        {
+          "name": "windows-round2.zip",
+          "bytes": 69575,
+          "sha256": "1a73b09cf6a81bec53b1b73a18919b6bf4bf67f0485cea9d2594a2ea87681b50"
+        }
+      ],
+      "limits": [
+        "Archive programs are data; a verified hash does not establish the truth of every claim."
+      ],
+      "related_commits": {
+        "runtime": "c9824b24b1627dd10de70fbcfe028a0dc9dfcfd5",
+        "tests": "6ced5c9a1a59d0f615c0f324564f48955c58fed1"
+      }
+    },
+    {
+      "id": "windows-a3-postrelease",
+      "title": "Windows a3 postrelease technical run, including original failures",
+      "occurred_on": "2026-12-02",
+      "kind": "validation",
+      "source_commit": "b31b1cc5266178f43785dc157538d72757863100",
+      "scope": "Windows a3 postrelease technical run, including original failures",
+      "availability": "public",
+      "reports": [
+        "docs/audit/changes/2026-12-02_windows-technical-intake.md",
+        "docs/audit/changes/2026-12-02_windows-technical-supplement.md"
+      ],
+      "acquisition": {
+        "provider": "github-comments",
+        "comments": [
+          7331949326,
+          7331949998,
+          7331950702,
+          7331951402,
+          7331952180,
+          7331952818
+        ],
+        "header": "AF_TECHNICAL_EVIDENCE_V1",
+        "framing": "plain-json"
+      },
+      "artifacts": [
+        {
+          "name": "return.zip",
+          "bytes": 142720,
+          "sha256": "25837cafd6a33e2a433aecc3a38627657a9e52f4652ad55b16e107e54e1f798e"
+        }
+      ],
+      "limits": [
+        "Original run was not accepted as a whole; later supplements and repairs retain separate identities.",
+        "Original missing network-attempt evidence was not recreated."
+      ],
+      "related_commits": {
+        "driver": "441fc0f125724da0c26e0f469cb2c6023c3487eb"
+      }
+    },
+    {
+      "id": "windows-root-cause",
+      "title": "Windows native root-cause originals",
+      "occurred_on": "2026-12-02",
+      "kind": "validation",
+      "source_commit": "b31b1cc5266178f43785dc157538d72757863100",
+      "scope": "Windows native root-cause originals",
+      "availability": "public",
+      "reports": [
+        "docs/audit/changes/2026-12-02_windows-root-cause-intake.md"
+      ],
+      "acquisition": {
+        "provider": "github-comments",
+        "comments": [
+          7332978271,
+          7332978905
+        ],
+        "header": "AF_TECHNICAL_EVIDENCE_V1",
+        "framing": "plain-json"
+      },
+      "artifacts": [
+        {
+          "name": "root-cause-evidence.zip",
+          "bytes": 30241,
+          "sha256": "a6d51d8bb9d4de41d4a2cab26dfc8c2108574fc0b9e8c8d67a0542a83ea66b69"
+        }
+      ],
+      "limits": [
+        "Four outer raw files and a separate pre-run inventory were absent; do not present this as a fully closed archive."
+      ],
+      "related_commits": {
+        "driver": "59833e7e608d1ff2a69c49eaf9dedbbbdc5f5a8c"
+      }
+    },
+    {
+      "id": "windows-a4-repair",
+      "title": "Windows repair candidate A-D independent return",
+      "occurred_on": "2026-12-03",
+      "kind": "validation",
+      "source_commit": "2903cf65fe14c296ff3e8aa06c895c8467e39ebc",
+      "scope": "Windows repair candidate A-D independent return",
+      "availability": "public",
+      "reports": [
+        "docs/audit/changes/2026-12-03_windows-repair-acceptance.md"
+      ],
+      "acquisition": {
+        "provider": "github-comments",
+        "comments": [
+          7363285406,
+          7363286191,
+          7363286932,
+          7363287649
+        ],
+        "header": "AF_TECHNICAL_EVIDENCE_V1",
+        "framing": "plain-json"
+      },
+      "artifacts": [
+        {
+          "name": "repair-candidate-evidence.zip",
+          "bytes": 80709,
+          "sha256": "9740db533db8fd3e8d032438d7e399997179e6b2fd5ef55196f084c9dc2892d1"
+        }
+      ],
+      "limits": [
+        "Two wrong-home attempts were overwritten and excluded; only correct reruns support acceptance.",
+        "Incident cleanup JSON was absent; no independent cleanup confirmation.",
+        "UNC shares, device access, extreme paths and real power loss were not certified."
+      ]
+    },
+    {
+      "id": "optimization-a2-transfer",
+      "title": "a2 historical optimization evidence transfer capsule",
+      "occurred_on": "2026-11-05",
+      "kind": "archive",
+      "source_commit": "1574ce89dd2e29e9a3b0be5997302b32b0bfe335",
+      "scope": "Final optimization evidence seal, received targeted-rework package, release execution and published assets, plus all recorded and hashed source snapshots in the review/feedback/design catalogs.",
+      "availability": "maintainer-transfer",
+      "reports": [
+        "docs/development/history/2026-11-05-evidence-index.json",
+        "docs/optimization/2026-11-acceptance/final-2026-11-03/README.md"
+      ],
+      "acquisition": {
+        "provider": "maintainer-transfer",
+        "request": "Request the original a2 evidence capsule from the maintainer through an approved channel.",
+        "local_hint": ".evaluation/development-handoff/2026-11-05/astrofairy-v0.1.0a2-evidence.zip"
+      },
+      "artifacts": [
+        {
+          "name": "astrofairy-v0.1.0a2-evidence.zip",
+          "bytes": 22611447,
+          "sha256": "b79b9196c0f5ef40d371de67de47347a42b1b25ba487a2f35c5f693608e7c8f5"
+        }
+      ],
+      "limits": [
+        "Not uploaded to a public Release; a normal clone cannot acquire it automatically.",
+        "Scope and exclusions remain those of the original dated index."
+      ]
+    },
+    {
+      "id": "linux-a3-postrelease",
+      "title": "Linux a3 postrelease original return",
+      "occurred_on": "2026-12-01",
+      "kind": "validation",
+      "source_commit": "b31b1cc5266178f43785dc157538d72757863100",
+      "scope": "Eleven Linux technical cases; independent outside-checkout supplement is in the intake report",
+      "availability": "maintainer-transfer",
+      "reports": [
+        "docs/audit/changes/2026-12-01_linux-technical-intake.md"
+      ],
+      "acquisition": {
+        "provider": "maintainer-transfer",
+        "request": "Request the original Linux return ZIP from the maintainer; its original name is not an identity requirement."
+      },
+      "artifacts": [
+        {
+          "name": "linux-technical-return.zip",
+          "bytes": 134012,
+          "sha256": "e065d2e48198ba9ab29d2ee731e2416305690b4e7d69fd50043da3b364d0f80f"
+        }
+      ],
+      "limits": [
+        "Transfer availability is declared by the dated report, not a public download guarantee.",
+        "Original driver cwd gap was supplemented separately; the supplement does not rewrite the original ZIP."
+      ]
+    },
+    {
+      "id": "publication-a4-transfer",
+      "title": "a4 preparation and publication original records capsule",
+      "occurred_on": "2026-12-03",
+      "kind": "archive",
+      "source_commit": "2c2829d01dff487ea590dd54b3a7485d6ddad748",
+      "scope": "Sealed a4 build/source mapping, isolated probes, tag installs, CI and draft/public readback originals",
+      "availability": "maintainer-transfer",
+      "reports": [
+        "docs/audit/changes/2026-12-03_v0.1.0a4-published.md"
+      ],
+      "acquisition": {
+        "provider": "maintainer-transfer",
+        "request": "Request the sealed publication records capsule from the maintainer through an approved channel.",
+        "local_hint": ".evaluation/development-continuity-20261203/bundles/a4-publication-records.zip"
+      },
+      "artifacts": [
+        {
+          "name": "a4-publication-records.zip",
+          "bytes": 4006763,
+          "sha256": "53ab236b60753d4abb86d87bd06c1d96c6750153b1ff6e5cd3bd20056c77938f"
+        }
+      ],
+      "limits": [
+        "Not a public download; inspect transfer permissions before sharing raw execution records.",
+        "Does not include bulk installed fixtures, environments, model weights or all earlier design/review runs.",
+        "Original preparation seal refers to release-body.md at preparation time; its matching bytes are retained as release-body-prepared.md."
+      ]
+    },
+    {
+      "id": "development-continuity-transfer",
+      "title": "Development continuity implementation and verification",
+      "occurred_on": "2026-12-03",
+      "kind": "archive",
+      "source_commit": "51caed8acfb89ad9c73124e077c91599bd8e3a42",
+      "related_commits": {
+        "published_source": "2c2829d01dff487ea590dd54b3a7485d6ddad748"
+      },
+      "scope": "Development tools: final worktree snapshot, canonical checks and frozen a4 rehearsals; baseline is not the tested worktree",
+      "availability": "maintainer-transfer",
+      "reports": [
+        "docs/audit/changes/2026-12-03_development-continuity.md"
+      ],
+      "acquisition": {
+        "provider": "maintainer-transfer",
+        "request": "Request development-continuity-records.zip from the maintainer through an authorized channel.",
+        "local_hint": ".evaluation/development-continuity-20261203/bundles/development-continuity-records.zip"
+      },
+      "artifacts": [
+        {
+          "name": "development-continuity-records.zip",
+          "bytes": 11216401,
+          "sha256": "498d427c020ac64f90c0dd05dd08967c5e3db8919caaf0657f56882672b57a88"
+        }
+      ],
+      "limits": [
+        "The implementation snapshot is final worktree bytes, not a claim that earlier failed commands used it.",
+        "Final canonical gate covers this tool snapshot; release rehearsals bind the unchanged published product source.",
+        "Does not include environments, model weights, a full clone, external method texts or independent-agent transcripts.",
+        "The catalog/audit/note seal is outside this capsule to avoid self-reference; their authority remains repository history.",
+        "No native Windows/macOS or model-adherence certification; failed attempts remain failed observations."
+      ]
     }
-  ],
-  "interpretation": "Availability and byte identity only; historical findings retain their original baselines and limits. No new host/platform/semantic or long-term acceptance claim."
+  ]
 }

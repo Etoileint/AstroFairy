@@ -16,6 +16,8 @@ top = "."
 
 [checks]
 commands = [
+  ["-m", "dev.evidence", "check"],
+  ["-m", "dev.notes", "check"],
   ["dev/check_work_program.py"],
   ["dev/check_vendor.py"],
   ["dev/check_model_profile.py"],

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["format", "repository", "current_release", "records"],
+  "additionalProperties": false,
+  "properties": {
+    "format": {"const": 2},
+    "repository": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"},
+    "current_release": {"type": "string", "minLength": 1},
+    "records": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/record"}}
+  },
+  "$defs": {
+    "artifact": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "bytes", "sha256"],
+      "properties": {
+        "name": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]*$"},
+        "bytes": {"type": "integer", "minimum": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "acquisition": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["provider", "tag"],
+         "properties": {"provider": {"const": "github-release"}, "tag": {"type": "string", "pattern": "^v[0-9][A-Za-z0-9.+-]*$"}}},
+        {"type": "object", "additionalProperties": false, "required": ["provider", "comments", "header", "framing"],
+         "properties": {"provider": {"const": "github-comments"}, "comments": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 1}}, "header": {"enum": ["AF_TECHNICAL_EVIDENCE_V1", "AF_WINDOWS_EVIDENCE_V1"]}, "framing": {"enum": ["plain-json", "markdown-json"]}}},
+        {"type": "object", "additionalProperties": false, "required": ["provider", "request"],
+         "properties": {"provider": {"const": "maintainer-transfer"}, "request": {"type": "string", "minLength": 1}, "local_hint": {"type": "string", "minLength": 1}}}
+      ]
+    },
+    "record": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "title", "occurred_on", "kind", "source_commit", "scope", "availability", "reports", "acquisition", "artifacts", "limits"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+        "title": {"type": "string", "minLength": 1},
+        "occurred_on": {"type": "string", "format": "date"},
+        "kind": {"enum": ["release", "validation", "archive"]},
+        "source_commit": {"type": "string", "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"},
+        "related_commits": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"}},
+        "scope": {"type": "string", "minLength": 1},
+        "availability": {"enum": ["public", "maintainer-transfer"]},
+        "reports": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "acquisition": {"$ref": "#/$defs/acquisition"},
+        "artifacts": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/artifact"}},
+        "limits": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+      }
+    }
+  }
+}
