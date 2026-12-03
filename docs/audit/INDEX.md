@@ -4,6 +4,7 @@
 
 | 日期 | 对象 | 技术状态 | 维护者裁定 |
 |---|---|---|---|
+| 2026-12-03 | [Windows修复候选独立验收查收](changes/2026-12-03_windows-repair-acceptance.md) | ZIP/48原件、72产品/101开发及两套67文件核验；A–D技术通过，编码异常观察纠正 | 指定技术验收通过，无产品返工阻断；事故清理证明限界保留，未合并/发布 |
 | 2026-12-02 | [修复候选平台与交接修正](changes/2026-12-02_candidate-platform-followup.md) | 首候选Windows CI失败已定位；分层诊断、注入目标身份和固定提交安装输入修正 | 新提交CI及Windows独立原生验收待取得 |
 | 2026-12-02 | [缓存与原生交付修复候选](changes/2026-12-02_cache-native-delivery-repair.md) | 自有模型发布/native I/O/RFC codec已实现；本机门、真实SDK及E5有通过；模型独立复验关闭3项 | Windows候选及交付完整独立复核待执行；未发布 |
 | 2026-12-02 | [Windows定向根因取证查收](changes/2026-12-02_windows-root-cause-intake.md) | 16原件、68产品/97开发输入核验；定位245+15=260的mkstemp失败，短路径通过 | 定位目标达成，归档限界保留；转正式方案，产品未修复 |
