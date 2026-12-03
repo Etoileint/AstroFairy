@@ -25,6 +25,11 @@
 
 ## 当前收到的问题
 
+`0.1.0a4`进入[发布准备](docs/audit/changes/2026-12-03_v0.1.0a4-release-preparation.md)：
+版本及派生插件元数据、双语README/发布说明和项目讲解同步更新；
+最终版本提交的检查、Git归档制品和隔离安装按该记录执行。
+当前公开版本仍为上述a3；本次只准备，不合并main、不创建标签或GitHub Release。
+
 本批[Windows独立技术验收](docs/audit/changes/2026-12-03_windows-repair-acceptance.md)已通过，
 接受候选`2903cf65fe14c296ff3e8aa06c895c8467e39ebc`；无需要产品返工的阻断项。
 72产品/101开发输入与Git blob一致，两套安装各67件匹配；266运行收集（7条件skip）、44开发通过，
