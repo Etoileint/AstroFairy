@@ -29,4 +29,4 @@ jobs:
       - run: python dev/check.py
       - run: python dev/smoke_task.py
       - run: python -m build --no-isolation
-      - run: python dev/package_skill.py
+      - run: python dev/package_skill.py --out dist/fairy.zip

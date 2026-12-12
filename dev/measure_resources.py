@@ -4,7 +4,6 @@ import argparse
 import json
 import os
 import platform
-import resource
 import sqlite3
 import subprocess
 import sys
@@ -40,7 +39,11 @@ def _file(path: Path, size: int, seed: int = 0) -> None:
             remaining -= part
 
 
-def _peak_kb() -> int:
+def _peak_kb() -> int | None:
+    if sys.platform == "win32":
+        return None
+    import resource  # noqa: PLC0415 - Unix measurement only.
+
     return int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
 
 
@@ -288,6 +291,8 @@ def _worker(name: str, root: Path) -> dict[str, Any]:
 
 
 def _host() -> dict[str, Any]:
+    if sys.platform != "linux":
+        raise RuntimeError("Host measurements require Linux procfs and statvfs")
     meminfo = {}
     for line in Path("/proc/meminfo").read_text(encoding="utf-8").splitlines():
         key, value = line.split(":", 1)
@@ -317,6 +322,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path)
     parser.add_argument("--size", type=int)
     arguments = parser.parse_args(argv)
+    if sys.platform == "win32":
+        parser.error("Resource measurement requires Unix resource accounting")
     if arguments.worker is not None:
         if arguments.size is not None:
             os.environ["FAIRY_MEASURE_BYTES"] = str(arguments.size)

@@ -6,7 +6,6 @@ import json
 import math
 import os
 import platform
-import resource
 import sys
 import time
 from datetime import UTC, datetime
@@ -217,6 +216,10 @@ def _search_all(
 
 
 def _evaluate(root: Path) -> dict[str, Any]:
+    if sys.platform == "win32":
+        raise RuntimeError("Retrieval measurements require Unix resource accounting")
+    import resource  # noqa: PLC0415 - helpers remain importable without Unix resource accounting.
+
     corpus = json.loads(FIXTURE.read_text(encoding="utf-8"))
     model_cache = Path(os.environ.get("ASTROFAIRY_MODEL_CACHE", ".cache/fastembed")).resolve()
     run_root = root / datetime.now(UTC).strftime("run-%Y%m%dT%H%M%SZ")

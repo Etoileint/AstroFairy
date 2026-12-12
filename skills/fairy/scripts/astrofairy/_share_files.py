@@ -2,9 +2,10 @@ from __future__ import annotations
 
 import os
 import stat
+import sys
 import time
 from contextlib import contextmanager
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Protocol
 
 from astrofairy._errors import FairyError
 from astrofairy._graph import _read_operation
@@ -13,6 +14,29 @@ from astrofairy._limits import LIMITS
 if TYPE_CHECKING:
     from collections.abc import Iterator
     from pathlib import Path
+
+
+class _ProtectedIO(Protocol):
+    O_DIRECTORY: int
+    O_NOFOLLOW: int
+    O_NONBLOCK: int
+    O_PATH: int
+
+    def geteuid(self) -> int: ...
+    def fchmod(self, fd: int, mode: int, /) -> None: ...
+
+
+def _protected_io() -> _ProtectedIO:
+    if (
+        sys.platform == "win32"
+        or os.name != "posix"
+        or not all(
+            hasattr(os, name)
+            for name in ("O_NOFOLLOW", "O_NONBLOCK", "O_DIRECTORY", "O_PATH", "geteuid", "fchmod")
+        )
+    ):
+        raise FairyError("permission", "This platform cannot establish sharing output protection")
+    return os
 
 
 def _identity(value: os.stat_result) -> tuple[int, int]:
@@ -33,10 +57,11 @@ def _fingerprint(value: os.stat_result) -> tuple[int, ...]:
 
 
 def _private(value: os.stat_result) -> None:
+    native = _protected_io()
     if (
         not stat.S_ISREG(value.st_mode)
         or stat.S_IMODE(value.st_mode) != 0o600
-        or value.st_uid != os.geteuid()
+        or value.st_uid != native.geteuid()
         or value.st_nlink != 1
     ):
         raise FairyError("permission", "Sharing output must be an owned private regular file")
@@ -44,21 +69,18 @@ def _private(value: os.stat_result) -> None:
 
 @contextmanager
 def _parent(path: Path) -> Iterator[int]:
-    if os.name != "posix" or not all(
-        hasattr(os, name) for name in ("O_NOFOLLOW", "O_NONBLOCK", "O_DIRECTORY", "O_PATH")
-    ):
-        raise FairyError("permission", "This platform cannot establish sharing output protection")
+    native = _protected_io()
     if ".." in path.parts or len(os.fsencode(path)) > LIMITS.path_bytes:
         raise FairyError("invalid", "Sharing output path is outside its native path contract")
     absolute = path.absolute()
-    descriptor = os.open(absolute.anchor, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    descriptor = os.open(absolute.anchor, os.O_RDONLY | native.O_DIRECTORY | native.O_NOFOLLOW)
     try:
         for part in absolute.parent.parts[1:]:
-            child = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=descriptor)
+            child = os.open(part, os.O_RDONLY | native.O_DIRECTORY | native.O_NOFOLLOW, dir_fd=descriptor)
             os.close(descriptor)
             descriptor = child
         status = os.fstat(descriptor)
-        if status.st_uid != os.geteuid() or stat.S_IMODE(status.st_mode) & 0o022:
+        if status.st_uid != native.geteuid() or stat.S_IMODE(status.st_mode) & 0o022:
             raise FairyError(
                 "permission", "Sharing output requires an owned parent without shared write access"
             )
@@ -70,13 +92,14 @@ def _parent(path: Path) -> Iterator[int]:
 def _open_existing(parent: int, name: str, before: os.stat_result) -> int:
     # Pin without opening the device/FIFO for I/O even if the name changes after
     # lstat. Only a proven private regular inode is reopened through our own fd.
-    pinned = os.open(name, os.O_PATH | os.O_NOFOLLOW, dir_fd=parent)
+    native = _protected_io()
+    pinned = os.open(name, native.O_PATH | native.O_NOFOLLOW, dir_fd=parent)
     try:
         observed = os.fstat(pinned)
         _private(observed)
         if _fingerprint(before) != _fingerprint(observed):
             raise FairyError("conflict", "Sharing output changed before opening")
-        descriptor = os.open("/proc/self/fd/" + str(pinned), os.O_RDONLY | os.O_NONBLOCK)
+        descriptor = os.open("/proc/self/fd/" + str(pinned), os.O_RDONLY | native.O_NONBLOCK)
         try:
             opened = os.fstat(descriptor)
             _private(opened)
@@ -136,15 +159,16 @@ def write_bundle(path: Path, data: bytes) -> dict[str, Any]:
                     _private(before)  # Classify before open; a FIFO/device cannot block us.
                     descriptor = _open_existing(parent, path.name, before)
                 else:
+                    native = _protected_io()
                     creating = True
                     descriptor = os.open(
                         path.name,
-                        os.O_RDWR | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_NONBLOCK,
+                        os.O_RDWR | os.O_CREAT | os.O_EXCL | native.O_NOFOLLOW | native.O_NONBLOCK,
                         0o600,
                         dir_fd=parent,
                     )
                     created = True
-                    os.fchmod(descriptor, 0o600)
+                    native.fchmod(descriptor, 0o600)
                     _private(os.fstat(descriptor))
                     offset = 0
                     while offset < len(data):

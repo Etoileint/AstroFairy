@@ -20,7 +20,7 @@ from astrofairy._contracts import canonical, object_value, parse_json
 from astrofairy._errors import FairyError
 from astrofairy._graph import GraphRead
 from astrofairy._limits import LIMITS
-from astrofairy._share_files import _open_existing, _parent, _private
+from astrofairy._share_files import _open_existing, _parent, _private, _protected_io
 from astrofairy._sharing import _lease
 
 if TYPE_CHECKING:
@@ -39,11 +39,14 @@ class _Runtime:
     def __init__(self, home: Path) -> None:
         if not Path("/proc/self/fd").is_dir():
             raise FairyError("permission", "Protected native viewer handles are unavailable")
+        self.io = _protected_io()
         self.path = home.absolute() / "viewer_runtime"
         with _parent(self.path) as parent:
             with suppress(FileExistsError):
                 os.mkdir(self.path.name, mode=0o700, dir_fd=parent)
-            self.fd = os.open(self.path.name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
+            self.fd = os.open(
+                self.path.name, os.O_RDONLY | self.io.O_DIRECTORY | self.io.O_NOFOLLOW, dir_fd=parent
+            )
         try:
             self.check()
         except BaseException:
@@ -55,7 +58,7 @@ class _Runtime:
         named = self.path.lstat()
         if (value.st_dev, value.st_ino) != (named.st_dev, named.st_ino) or (
             not stat.S_ISDIR(value.st_mode)
-            or value.st_uid != os.geteuid()
+            or value.st_uid != self.io.geteuid()
             or stat.S_IMODE(value.st_mode) != 0o700
         ):
             raise FairyError("permission", "Viewer runtime requires a protected owned directory")
@@ -68,8 +71,10 @@ class _Runtime:
         fd = None
         try:
             try:
-                fd = os.open(name, os.O_RDWR | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=self.fd)
-                os.fchmod(fd, 0o600)
+                fd = os.open(
+                    name, os.O_RDWR | os.O_CREAT | os.O_EXCL | self.io.O_NOFOLLOW, 0o600, dir_fd=self.fd
+                )
+                self.io.fchmod(fd, 0o600)
                 _private(os.fstat(fd))
             except FileExistsError:
                 before = os.stat(name, dir_fd=self.fd, follow_symlinks=False)
@@ -129,9 +134,9 @@ class _Runtime:
     def write(self, value: dict[str, Any]) -> None:
         self.check()
         name = "descriptor-" + secrets.token_hex(16) + ".tmp"
-        fd = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=self.fd)
+        fd = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | self.io.O_NOFOLLOW, 0o600, dir_fd=self.fd)
         try:
-            os.fchmod(fd, 0o600)
+            self.io.fchmod(fd, 0o600)
             data = canonical(value)
             with os.fdopen(fd, "wb", closefd=False) as stream:
                 stream.write(data)
@@ -240,12 +245,12 @@ def _spawn(home: Path, runtime: _Runtime, source: dict[str, Any]) -> subprocess.
     suffix = secrets.token_hex(16)
     error_fd = os.open(
         "process-" + suffix + ".log",
-        os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+        os.O_WRONLY | os.O_CREAT | os.O_EXCL | runtime.io.O_NOFOLLOW,
         0o600,
         dir_fd=runtime.fd,
     )
     try:
-        os.fchmod(error_fd, 0o600)
+        runtime.io.fchmod(error_fd, 0o600)
         temp = runtime.path / ("tmp-" + suffix)
         temp.mkdir(mode=0o700)
         environment = dict(os.environ)

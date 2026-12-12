@@ -140,3 +140,23 @@ A separate inspection found two assertions comparing host path separators with r
 interface diagnostics. Both now use POSIX relative names, matching the checker. All five affected
 runtime methods and both documentation tests passed locally. Only test files and these records
 changed. The Windows observations and the final packages still require the new commit.
+
+## Packaging and native file protection
+
+The Ubuntu job on the [same run](https://github.com/Etoileint/AstroFairy/actions/runs/48961810442)
+passed the developer checks and Python build, then failed in the final step. The portable packager
+requires an explicit output. The workflow now supplies `--out dist/fairy.zip`. Actionlint and the
+corrected command passed on the isolated source.
+
+Platform checks also identified three developer tools importing the Unix resource module at startup.
+The small capture probe reports unavailable peak memory as null on Windows. Measurements requiring
+platform resources check support before collecting them. The viewer and sharing code check the
+required native operations before use, retaining private modes, ownership and handle checks.
+A missing capability prevents output creation. No Windows ACL backend was added.
+
+On the isolated changes, both mypy platform targets and ten focused tests passed. A Linux aarch64
+browser run verified the prepared tools, then rendered eight nodes and ten edges in Chromium
+149.0.7827.0. Selection, text display and retention of the graph on a read failure passed with
+zero external requests. These observations use a synthetic task. They do not cover native host
+integration or real-user comprehension. The runtime edits require a fresh build and installation
+checks at the final commit.

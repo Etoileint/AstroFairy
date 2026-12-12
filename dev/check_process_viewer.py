@@ -4,7 +4,6 @@ import argparse
 import http.client
 import json
 import os
-import resource
 import subprocess
 import sys
 import time
@@ -83,6 +82,10 @@ def main() -> None:
             [str(arguments.python), "-B", __file__, *sys.argv[1:]], env=environment, timeout=600, check=False
         )
         raise SystemExit(child.returncode)
+    if sys.platform != "linux":
+        parser.error("The browser check requires a prepared Linux environment")
+    import resource  # noqa: PLC0415 - only the prepared Linux browser run measures resources.
+
     from astrofairy import GraphRead, ViewerHost, Workshop  # noqa: PLC0415
     from astrofairy._contracts import canonical, digest  # noqa: PLC0415
     from astrofairy._viewer_runtime import _control, _spawn, present  # noqa: PLC0415

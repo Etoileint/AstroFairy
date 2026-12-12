@@ -18,6 +18,7 @@ from astrofairy._cli import main
 from astrofairy._contracts import canonical
 from astrofairy._errors import FairyError
 from astrofairy._limits import LIMITS
+from astrofairy._share_files import write_bundle
 from astrofairy._viewer import ViewerApplication
 from astrofairy._viewer_runtime import _control, _ControlInput, _Runtime, _start, _watch, present
 from astrofairy.tests._process_task_support import ProcessTaskCase
@@ -28,6 +29,19 @@ if TYPE_CHECKING:
 
 
 class ProcessViewerLifecycleTests(ProcessTaskCase):
+    def test_missing_native_protection_refuses_before_creating_files(self) -> None:
+        target = self.home / "bundle.json"
+        with patch("astrofairy._share_files.os", spec=["name"], name="incomplete") as native:
+            native.name = "posix"
+            with self.assertRaises(FairyError) as sharing:
+                write_bundle(target, b"{}")
+            with self.assertRaises(FairyError) as viewer:
+                _Runtime(self.home)
+        self.assertEqual(sharing.exception.code, "permission")
+        self.assertEqual(viewer.exception.code, "permission")
+        self.assertFalse(target.exists())
+        self.assertFalse((self.home / "viewer_runtime").exists())
+
     def test_control_closes_independent_response_on_acknowledgement_failure(self) -> None:
         descriptor = {"port": 12345, "control": "private", "instance": "instance"}
         for status, raw in (

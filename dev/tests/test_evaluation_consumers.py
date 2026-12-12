@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -35,3 +36,7 @@ class EvaluationConsumerTests(unittest.TestCase):
         ):
             result = _capture(Path(temporary))
             self.assertEqual(result["captured_bytes"], 1024)
+            if sys.platform == "win32":
+                self.assertIsNone(result["peak_rss_kb"])
+            else:
+                self.assertGreater(result["peak_rss_kb"], 0)
