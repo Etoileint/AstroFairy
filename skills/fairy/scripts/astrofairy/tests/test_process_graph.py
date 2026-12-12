@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import copy
+import os
 import sqlite3
+import stat
 import tempfile
 import time
 import unittest
@@ -166,7 +168,12 @@ class ProcessGraphTests(unittest.TestCase):
         self.assertFalse(tables.intersection({"events", "assets", "asset_events"}))
         for name in ("events", "append", "tasks"):
             self.assertFalse(hasattr(self.store, name))
-        self.assertEqual((self.home / "workshop.sqlite3").stat().st_mode & 0o777, 0o600)
+        database = (self.home / "workshop.sqlite3").stat()
+        self.assertTrue(stat.S_ISREG(database.st_mode))
+        if os.name == "nt":
+            self.assertFalse(database.st_file_attributes & stat.FILE_ATTRIBUTE_READONLY)
+        else:
+            self.assertEqual(stat.S_IMODE(database.st_mode), 0o600)
 
     def test_occurrences_canonical_replay_and_same_body_have_distinct_identity(self) -> None:
         body = intent_batch(self.store, self.owner)

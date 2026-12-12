@@ -124,3 +124,19 @@ The records retain local locations as text alongside repository navigation. Thei
 remain bound to the original versions. The corrected candidate requires new Git, CI, build, smoke,
 installation and download evidence. The old prepared checksums and release body are superseded for
 publication. The version, runtime, skill contents and product contracts are unchanged.
+
+## Windows test portability
+
+The [second main run](https://github.com/Etoileint/AstroFairy/actions/runs/48961810442)
+got past the document checks. The Windows runtime suite reported seven failures and three errors
+in five test methods. The temporary directory contained the Windows short name `RUNNER~1` while
+the store and restore code resolved it to the long name. Literal comparisons then missed injected
+workspace and restore failures and disagreed with the reported delivery target. The tests now resolve
+the temporary parent before constructing expectations. All failure, recovery and commit assertions
+remain. The graph test checks a regular file and the native read-only attribute on Windows. POSIX
+continues to require mode 0600. No Windows ACL guarantee follows from this attribute.
+
+A separate inspection found two assertions comparing host path separators with repository-format
+interface diagnostics. Both now use POSIX relative names, matching the checker. All five affected
+runtime methods and both documentation tests passed locally. Only test files and these records
+changed. The Windows observations and the final packages still require the new commit.

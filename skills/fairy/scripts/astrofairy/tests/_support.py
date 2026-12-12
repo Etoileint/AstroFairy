@@ -119,7 +119,7 @@ class WorkshopTest(unittest.TestCase):
     def setUp(self) -> None:
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
-        self.home = Path(self.temporary.name) / "state"
+        self.home = Path(self.temporary.name).resolve() / "state"
         self.workshop = Workshop(self.home, search=LiteralSearch(self.home))
         self.addCleanup(self.workshop.store.close)
 

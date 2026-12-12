@@ -63,9 +63,9 @@ class InterfaceDocTests(unittest.TestCase):
             path = root / "skills/fairy/references/host.md"
             original = path.read_text(encoding="utf-8")
             path.write_text(re.sub(r"(uses protocol )\d+", r"\g<1>0", original, count=1), encoding="utf-8")
-            self.assertTrue(any(str(path.relative_to(root)) in error for error in check(root)))
+            self.assertTrue(any(path.relative_to(root).as_posix() in error for error in check(root)))
             path.write_text(original + "\n" + original, encoding="utf-8")
-            self.assertTrue(any(str(path.relative_to(root)) in error for error in check(root)))
+            self.assertTrue(any(path.relative_to(root).as_posix() in error for error in check(root)))
             path.write_text(original, encoding="utf-8")
             path = root / "README.zh-CN.md"
             path.write_text("No current declaration", encoding="utf-8")
