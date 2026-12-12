@@ -1,0 +1,31 @@
+import hashlib
+import json
+import pathlib
+import urllib.request
+import zipfile
+from email.parser import BytesParser
+from concurrent.futures import ThreadPoolExecutor
+
+root = pathlib.Path('.evaluation/kernel-process/afkg-20261209')
+out = pathlib.Path('docs/plans/2026-12-kernel-process-upgrade/evidence/s0-procurement/dev-tools')
+out.mkdir(parents=True, exist_ok=True)
+
+def verify(path):
+    with zipfile.ZipFile(path) as archive:
+        metadata = BytesParser().parsebytes(archive.read(next(n for n in archive.namelist() if n.endswith('.dist-info/METADATA'))))
+    name, version = metadata['Name'], metadata['Version']
+    url = f'https://pypi.org/pypi/{name}/{version}/json'
+    raw = urllib.request.urlopen(url, timeout=45).read()
+    data = json.loads(raw)
+    selected = next(x for x in data['urls'] if x['filename'] == path.name)
+    actual = hashlib.sha256(path.read_bytes()).hexdigest()
+    assert actual == selected['digests']['sha256'] and path.stat().st_size == selected['size']
+    (out / (name + '.json')).write_bytes(raw)
+    return dict(name=name, version=version, filename=path.name, sha256=actual, size=path.stat().st_size, metadata_url=url, url=selected['url'])
+
+with ThreadPoolExecutor(max_workers=4) as pool:
+    rows = sorted(pool.map(verify, (root/'dev-wheels').glob('*.whl')), key=lambda r:r['name'].lower())
+assert len(rows) == 22
+(root/'s0/dev-hashed.lock').write_text(''.join(f"{r['name']}=={r['version']} --hash=sha256:{r['sha256']}\n" for r in rows), encoding='utf-8')
+(out/'manifest.json').write_text(json.dumps(dict(format=1, rows=rows), indent=2)+'\n', encoding='utf-8')
+print('Verified official hashes for', len(rows), 'pinned development wheels')

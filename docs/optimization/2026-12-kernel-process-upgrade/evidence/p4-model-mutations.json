@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "recorded_at": "2026-12-08T11:51:02.585481+00:00",
+  "source_sha256": "fda0c9b5bb1e547e2668b974ceae7f5363ece85ac8b7fc6aa546d753bb3307ae",
+  "kind": "finite-model-oracle-mutation-check",
+  "product_runtime_imported": false,
+  "results": [
+    {
+      "mutation": "ignore_expected_context",
+      "detected": true,
+      "error": "Guard result differs from the scenario-axis requirement table"
+    },
+    {
+      "mutation": "ignore_refined",
+      "detected": true,
+      "error": "Guard result differs from the scenario-axis requirement table"
+    },
+    {
+      "mutation": "ignore_pending",
+      "detected": true,
+      "error": "Guard result differs from the scenario-axis requirement table"
+    },
+    {
+      "mutation": "ignore_terminal",
+      "detected": true,
+      "error": "Guard result differs from the scenario-axis requirement table"
+    },
+    {
+      "mutation": "ignore_ack_epoch",
+      "detected": true,
+      "error": "Guard result differs from the scenario-axis requirement table"
+    },
+    {
+      "mutation": "clear_unrelated_question",
+      "detected": true,
+      "error": "A recorded abstract case failed"
+    },
+    {
+      "mutation": "allow_unactivated_preference",
+      "detected": true,
+      "error": "Standing preference escaped explicit activation"
+    },
+    {
+      "mutation": "never_exit_idle_viewer",
+      "detected": true,
+      "error": "Viewer timeout exceeded its finite envelope"
+    }
+  ],
+  "scope": "Deliberately weakened abstract predicates; this checks sensitivity of the design model oracle, not product mutation testing or independent verification."
+}

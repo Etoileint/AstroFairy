@@ -1,0 +1,9 @@
+from pathlib import Path
+import os,subprocess,json,time,sys
+root=Path.cwd();run=root/'.evaluation/kernel-process/afkg-20261209';python=run/'env/bin/python';cache=run/'pip-cache';tmp=run/'tmp';tmp.mkdir(exist_ok=True)
+env={k:v for k,v in os.environ.items() if not k.startswith(('PIP_','UV_','PYTHON')) and k not in {'VIRTUAL_ENV','CONDA_PREFIX','CONDA_DEFAULT_ENV'}};env.update({'PIP_CONFIG_FILE':os.devnull,'PYTHONDONTWRITEBYTECODE':'1','PYTHONNOUSERSITE':'1','TMPDIR':str(tmp)})
+commands=[['--index-url','https://pypi.org/simple','--require-hashes','--only-binary=:all:','-r','skills/fairy/scripts/requirements-runtime.lock'],['--no-index','--find-links','skills/fairy/scripts/wheels','--require-hashes','-r','skills/fairy/scripts/requirements-delivery.lock'],['--index-url','https://pypi.org/simple','--require-hashes','--only-binary=:all:','-r','skills/fairy/scripts/requirements-search.lock']];rows=[]
+for i,args in enumerate(commands,1):
+ started=time.monotonic();argv=[str(python),'-B','-m','pip','install','--cache-dir',str(cache),*args];result=subprocess.run(argv,cwd=root,env=env,capture_output=True,text=True,check=False,timeout=600);(run/f's0/install-{i}.log').write_text(result.stdout+'\n'+result.stderr);rows.append({'step':i,'arguments':args,'exit_code':result.returncode,'seconds':round(time.monotonic()-started,3),'log':f's0/install-{i}.log'});print('install profile',i,'exit',result.returncode,flush=True)
+ if result.returncode:break
+(run/'s0/runtime-install.json').write_text(json.dumps({'format':1,'python':'<new-root>/env/bin/python','cache':'<new-root>/pip-cache','rows':rows,'old_environment_modified':False},indent=2)+'\n');sys.exit(0 if len(rows)==3 and all(x['exit_code']==0 for x in rows) else 1)

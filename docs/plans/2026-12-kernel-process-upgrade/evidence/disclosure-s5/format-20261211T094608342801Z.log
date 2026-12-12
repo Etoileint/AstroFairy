@@ -1,0 +1,768 @@
+unformatted: File would be reformatted
+   --> dev/_process_viewer_browser.py:23:15
+    |
+22  |         raise ValueError("Browser test requires the explicitly supplied local origin")
+    -     result = {"format": 1, "scope": "Controlled local browser checks; no human usability certification",
+    -               "sandbox_requested": True, "external_requests": 0, "credential_in_network_url": False,
+    -               "authenticated_data_requests": 0, "CSP_violations_normal": [], "page_error_types": []}
+23  +     result = {
+24  +         "format": 1,
+25  +         "scope": "Controlled local browser checks; no human usability certification",
+26  +         "sandbox_requested": True,
+27  +         "external_requests": 0,
+28  +         "credential_in_network_url": False,
+29  +         "authenticated_data_requests": 0,
+30  +         "CSP_violations_normal": [],
+31  +         "page_error_types": [],
+32  +     }
+33  +
+34  |     def wait(page: object, expression: str, timeout: int = 15000) -> None:
+--------------------------------------------------------------------------------
+42  |     with sync_playwright() as playwright:
+    -         browser = playwright.chromium.launch(executable_path=parameters["browser"], headless=True,
+    -                                              chromium_sandbox=True, timeout=15000)
+43  +         browser = playwright.chromium.launch(
+44  +             executable_path=parameters["browser"], headless=True, chromium_sandbox=True, timeout=15000
+45  +         )
+46  |         try:
+47  |             result["actual_browser_version"] = browser.version
+    -             context = browser.new_context(viewport={"width": 1440, "height": 980},
+    -                                           service_workers="block", accept_downloads=False)
+48  +             context = browser.new_context(
+49  +                 viewport={"width": 1440, "height": 980}, service_workers="block", accept_downloads=False
+50  +             )
+51  +
+52  |             def admission(route: object) -> None:
+--------------------------------------------------------------------------------
+58  |                 route.continue_()
+59  +
+60  |             context.route("**/*", admission)
+61  |             page = context.new_page()
+62  |             page.on("pageerror", lambda error: result["page_error_types"].append(error.name))
+63  +
+64  |             def request_observation(request: object) -> None:
+65  |                 from urllib.parse import parse_qs
+66  +
+67  |                 secret = parse_qs(parsed.fragment)["token"][0]
+--------------------------------------------------------------------------------
+71  |                     result["authenticated_data_requests"] += 1
+72  +
+73  |             page.on("request", request_observation)
+    -             page.add_init_script("window.__viewerCSP=[];document.addEventListener('securitypolicyviolation',e=>window.__viewerCSP.push({directive:e.effectiveDirective,blocked:e.blockedURI}));")
+74  +             page.add_init_script(
+75  +                 "window.__viewerCSP=[];document.addEventListener('securitypolicyviolation',e=>window.__viewerCSP.push({directive:e.effectiveDirective,blocked:e.blockedURI}));"
+76  +             )
+77  |             page.goto(url, wait_until="networkidle", timeout=30000)
+--------------------------------------------------------------------------------
+83  |             wait(page, "document.getElementById('graph')._cyreg?.cy?.nodes().length>0")
+    -             result["rendered_nodes"] = page.evaluate("document.getElementById('graph')._cyreg.cy.nodes().length")
+    -             result["rendered_edges"] = page.evaluate("document.getElementById('graph')._cyreg.cy.edges().length")
+    -             position = page.evaluate("""() => {const n=document.getElementById('graph')._cyreg.cy.nodes().filter(n=>n.data('kind')==='plan')[0]; const p=n.renderedPosition(),r=document.getElementById('graph').getBoundingClientRect();return {x:r.x+p.x,y:r.y+p.y};}""")
+84  +             result["rendered_nodes"] = page.evaluate(
+85  +                 "document.getElementById('graph')._cyreg.cy.nodes().length"
+86  +             )
+87  +             result["rendered_edges"] = page.evaluate(
+88  +                 "document.getElementById('graph')._cyreg.cy.edges().length"
+89  +             )
+90  +             position = page.evaluate(
+91  +                 """() => {const n=document.getElementById('graph')._cyreg.cy.nodes().filter(n=>n.data('kind')==='plan')[0]; const p=n.renderedPosition(),r=document.getElementById('graph').getBoundingClientRect();return {x:r.x+p.x,y:r.y+p.y};}"""
+92  +             )
+93  |             page.mouse.click(position["x"], position["y"])
+    -             wait(page, "document.querySelector('#selection').textContent==='plan' && document.querySelector('#detail').textContent.length>0")
+94  +             wait(
+95  +                 page,
+96  +                 "document.querySelector('#selection').textContent==='plan' && document.querySelector('#detail').textContent.length>0",
+97  +             )
+98  |             result["actual_canvas_selection"] = page.locator("#selection").text_content()
+99  |             result["detail_is_text"] = page.locator("#detail").inner_text().startswith("{")
+100 |             page.get_by_role("button", name="Plan dependencies", exact=True).click()
+    -             wait(page, "document.querySelector('#plan').classList.contains('selected') && document.getElementById('graph')._cyreg.cy.edges().length===2 && document.getElementById('graph')._cyreg.cy.edges().every(e=>e.data('label')==='plan.depends_on')")
+101 +             wait(
+102 +                 page,
+103 +                 "document.querySelector('#plan').classList.contains('selected') && document.getElementById('graph')._cyreg.cy.edges().length===2 && document.getElementById('graph')._cyreg.cy.edges().every(e=>e.data('label')==='plan.depends_on')",
+104 +             )
+105 |             page.wait_for_timeout(500)
+    -             result["plan_edge_kinds"] = page.evaluate("document.getElementById('graph')._cyreg.cy.edges().map(e=>e.data('label'))")
+106 +             result["plan_edge_kinds"] = page.evaluate(
+107 +                 "document.getElementById('graph')._cyreg.cy.edges().map(e=>e.data('label'))"
+108 +             )
+109 |             if any(kind != "plan.depends_on" for kind in result["plan_edge_kinds"]):
+--------------------------------------------------------------------------------
+121 |             # Only this negative fixture changes the globals supplied to the verbatim vendor bytes.
+    -             forced = b"(function(globalThis,self){" + source + b";globalThis.cytoscape({headless:true,elements:[{data:{id:'probe'}}]});})({Object:null},{Object:null});"
+    -             result["forced_fallback_fixture"] = {"sha256": hashlib.sha256(forced).hexdigest(),
+    -                 "vendor_sha256": hashlib.sha256(source).hexdigest(), "bytes": len(forced),
+    -                 "method": "Verbatim vendor inside lexical global/self object mismatch fixture"}
+122 +             forced = (
+123 +                 b"(function(globalThis,self){"
+124 +                 + source
+125 +                 + b";globalThis.cytoscape({headless:true,elements:[{data:{id:'probe'}}]});})({Object:null},{Object:null});"
+126 +             )
+127 +             result["forced_fallback_fixture"] = {
+128 +                 "sha256": hashlib.sha256(forced).hexdigest(),
+129 +                 "vendor_sha256": hashlib.sha256(source).hexdigest(),
+130 +                 "bytes": len(forced),
+131 +                 "method": "Verbatim vendor inside lexical global/self object mismatch fixture",
+132 +             }
+133 |             negative = context.new_page()
+    -             negative.add_init_script("window.__viewerCSP=[];document.addEventListener('securitypolicyviolation',e=>window.__viewerCSP.push({directive:e.effectiveDirective,blocked:e.blockedURI}));")
+    -             negative.route("**/static/cytoscape.min.js", lambda route: route.fulfill(
+    -                 status=200, content_type="text/javascript; charset=utf-8", body=forced))
+134 +             negative.add_init_script(
+135 +                 "window.__viewerCSP=[];document.addEventListener('securitypolicyviolation',e=>window.__viewerCSP.push({directive:e.effectiveDirective,blocked:e.blockedURI}));"
+136 +             )
+137 +             negative.route(
+138 +                 "**/static/cytoscape.min.js",
+139 +                 lambda route: route.fulfill(
+140 +                     status=200, content_type="text/javascript; charset=utf-8", body=forced
+141 +                 ),
+142 +             )
+143 |             negative.goto(url, wait_until="networkidle", timeout=30000)
+--------------------------------------------------------------------------------
+151 |             result.setdefault("status", "failed")
+    -             Path(parameters["result"]).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+152 +             Path(parameters["result"]).write_text(
+153 +                 json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+154 +             )
+155 |             browser.close()
+    -     Path(parameters["result"]).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+156 +     Path(parameters["result"]).write_text(
+157 +         json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+158 +     )
+159 |     print("Controlled browser checks passed; results contain no bootstrap credentials")
+    |
+
+unformatted: File would be reformatted
+   --> dev/check_process_viewer.py:25:28
+    |
+24  |     try:
+    -         connection.request("GET", "/v1/frame?" + urlencode({"q": canonical({"kind": "issues"}).decode()}),
+    -                            headers={"Authorization": "Bearer " + token})
+25  +         connection.request(
+26  +             "GET",
+27  +             "/v1/frame?" + urlencode({"q": canonical({"kind": "issues"}).decode()}),
+28  +             headers={"Authorization": "Bearer " + token},
+29  +         )
+30  |         response = connection.getresponse()
+--------------------------------------------------------------------------------
+49  |     home = root / "home"
+    -     result = {"format": 1, "start_UTC": datetime.now(UTC).isoformat(),
+    -               "scope": "Synthetic controlled host, real SDK/HTTP/browser; no human understanding/SLO claim"}
+50  +     result = {
+51  +         "format": 1,
+52  +         "start_UTC": datetime.now(UTC).isoformat(),
+53  +         "scope": "Synthetic controlled host, real SDK/HTTP/browser; no human understanding/SLO claim",
+54  +     }
+55  |     with Workshop(home) as workshop:
+    -         task = workshop.start('<img id="injected-viewer-node" src=x onerror="alert(1)"> Inspect sources',
+    -             spec={"goal": "Check independently recorded sources", "criteria": [
+    -                 {"id": "faithful", "description": "Preserve original facts", "origin": "user"}]})
+56  +         task = workshop.start(
+57  +             '<img id="injected-viewer-node" src=x onerror="alert(1)"> Inspect sources',
+58  +             spec={
+59  +                 "goal": "Check independently recorded sources",
+60  +                 "criteria": [{"id": "faithful", "description": "Preserve original facts", "origin": "user"}],
+61  +             },
+62  +         )
+63  |         state = workshop.state(task)
+    -         workshop.submit(task, {"op": "plan", "expected_agreement": state.agreement, "base_plan": None,
+    -             "reason": "Inspect two sources before delivery", "intents": [
+    -                 {"key": key, "intention": "Inspect " + key} for key in ("a", "b", "c")],
+    -             "order": ["a", "b", "c"], "dependencies": [
+    -                 {"after": "c", "before": "a"}, {"after": "c", "before": "b"}]})
+64  +         workshop.submit(
+65  +             task,
+66  +             {
+67  +                 "op": "plan",
+68  +                 "expected_agreement": state.agreement,
+69  +                 "base_plan": None,
+70  +                 "reason": "Inspect two sources before delivery",
+71  +                 "intents": [{"key": key, "intention": "Inspect " + key} for key in ("a", "b", "c")],
+72  +                 "order": ["a", "b", "c"],
+73  +                 "dependencies": [{"after": "c", "before": "a"}, {"after": "c", "before": "b"}],
+74  +             },
+75  +         )
+76  |         before = workshop.state(task)
+77  |         with GraphRead.open(home, task=task) as reader:
+78  |             frame_before = reader.query({"kind": "issues"})
+79  |         old = {item["key"]: item["ref"] for item in before.plan["intents"]}
+    -         workshop.submit(task, {"op": "plan.patch", "expected_agreement": before.agreement,
+    -             "base_plan": before.plan["ref"], "reason": "Correct only source b",
+    -             "upsert": [{"key": "b", "intention": "Inspect corrected b", "revises": old["b"]}]})
+80  +         workshop.submit(
+81  +             task,
+82  +             {
+83  +                 "op": "plan.patch",
+84  +                 "expected_agreement": before.agreement,
+85  +                 "base_plan": before.plan["ref"],
+86  +                 "reason": "Correct only source b",
+87  +                 "upsert": [{"key": "b", "intention": "Inspect corrected b", "revises": old["b"]}],
+88  +             },
+89  +         )
+90  |         after = workshop.state(task)
+--------------------------------------------------------------------------------
+97  |                 raise AssertionError("Historical frame changed after local rework")
+    -         result["local_rework"] = {"scenarios": 1, "before_cut": frame_before["cut"],
+    -             "after_cut": frame_after["cut"], "reused_keys": ["a", "c"], "replaced_keys": ["b"],
+    -             "historical_frame_unchanged": True}
+98  +         result["local_rework"] = {
+99  +             "scenarios": 1,
+100 +             "before_cut": frame_before["cut"],
+101 +             "after_cut": frame_after["cut"],
+102 +             "reused_keys": ["a", "c"],
+103 +             "replaced_keys": ["b"],
+104 +             "historical_frame_unchanged": True,
+105 +         }
+106 |         expected_codes = sorted({issue["code"] for issue in after.mechanical_issues()})
+107 |         graph_codes = sorted({i["code"] for node in frame_after["nodes"] for i in node["indications"]})
+108 |         if graph_codes != expected_codes:
+109 |             raise AssertionError("Graph indications differ from the same-cut pure Task issue result")
+    -         result["issue_location"] = {"scenarios": 1, "cut": frame_after["cut"], "codes": graph_codes,
+    -             "graph_nodes_scanned": len(frame_after["nodes"]), "text_bytes": len(canonical(frame_after)),
+    -             "result": "Same mechanical issues localized; no human timing or preference measured"}
+110 +         result["issue_location"] = {
+111 +             "scenarios": 1,
+112 +             "cut": frame_after["cut"],
+113 +             "codes": graph_codes,
+114 +             "graph_nodes_scanned": len(frame_after["nodes"]),
+115 +             "text_bytes": len(canonical(frame_after)),
+116 +             "result": "Same mechanical issues localized; no human timing or preference measured",
+117 +         }
+118 |     before_bytes = (home / "workshop.sqlite3").read_bytes()
+--------------------------------------------------------------------------------
+132 |         registrations = [{"token": token}]
+    -         registrations.extend(_control(descriptor, "/control/register", {
+    -             "instance": descriptor["instance"], "task": task}) for _ in range(31))
+133 +         registrations.extend(
+134 +             _control(descriptor, "/control/register", {"instance": descriptor["instance"], "task": task})
+135 +             for _ in range(31)
+136 +         )
+137 |         start = time.monotonic()
+138 |         usage = resource.getrusage(resource.RUSAGE_SELF)
+139 |         with ThreadPoolExecutor(max_workers=4) as pool:
+    -             frames = list(pool.map(lambda registration: _request(descriptor["port"], registration["token"]),
+    -                                    registrations))
+140 +             frames = list(
+141 +                 pool.map(
+142 +                     lambda registration: _request(descriptor["port"], registration["token"]), registrations
+143 +                 )
+144 +             )
+145 |         end_usage = resource.getrusage(resource.RUSAGE_SELF)
+    -         result["readers"] = {"registered_clients": 32, "concurrent_requests": 4, "actual_requests": len(frames),
+146 +         result["readers"] = {
+147 +             "registered_clients": 32,
+148 +             "concurrent_requests": 4,
+149 +             "actual_requests": len(frames),
+150 |             "seconds": time.monotonic() - start,
+151 |             "parent_cpu_seconds": end_usage.ru_utime + end_usage.ru_stime - usage.ru_utime - usage.ru_stime,
+    -             "parent_maxrss_native_units": end_usage.ru_maxrss, "same_cut": all(
+    -                 frame["cut"] == frame_after["cut"] for frame in frames),
+    -             "limits": "One bounded case; parent cost is not server RSS/throughput or a scheduling guarantee"}
+    -         parameters = {"url": urls[0], "browser": str(arguments.browser.absolute()),
+    -             "screenshot": str(root / "viewer.png"), "result": str(root / "browser-result.json"),
+    -             "vendor": str(Path("skills/fairy/scripts/astrofairy/viewer_static/cytoscape.min.js").absolute())}
+152 +             "parent_maxrss_native_units": end_usage.ru_maxrss,
+153 +             "same_cut": all(frame["cut"] == frame_after["cut"] for frame in frames),
+154 +             "limits": "One bounded case; parent cost is not server RSS/throughput or a scheduling guarantee",
+155 +         }
+156 +         parameters = {
+157 +             "url": urls[0],
+158 +             "browser": str(arguments.browser.absolute()),
+159 +             "screenshot": str(root / "viewer.png"),
+160 +             "result": str(root / "browser-result.json"),
+161 +             "vendor": str(Path("skills/fairy/scripts/astrofairy/viewer_static/cytoscape.min.js").absolute()),
+162 +         }
+163 |         private = root / "browser-parameters.json"
+--------------------------------------------------------------------------------
+167 |         environment = dict(os.environ)
+    -         environment.update(ORT_DISABLE_TELEMETRY="1", PYTHONDONTWRITEBYTECODE="1",
+    -                            TMPDIR=str(root / "tmp"), PLAYWRIGHT_BROWSERS_PATH=str(arguments.browser_cache.absolute()))
+    -         argv = [str(arguments.browser_python), "-B", "dev/_process_viewer_browser.py", "--parameters", str(private)]
+168 +         environment.update(
+169 +             ORT_DISABLE_TELEMETRY="1",
+170 +             PYTHONDONTWRITEBYTECODE="1",
+171 +             TMPDIR=str(root / "tmp"),
+172 +             PLAYWRIGHT_BROWSERS_PATH=str(arguments.browser_cache.absolute()),
+173 +         )
+174 +         argv = [
+175 +             str(arguments.browser_python),
+176 +             "-B",
+177 +             "dev/_process_viewer_browser.py",
+178 +             "--parameters",
+179 +             str(private),
+180 +         ]
+181 |         child = subprocess.run(argv, env=environment, capture_output=True, timeout=120, check=False)
+182 |         (root / "browser.stdout").write_bytes(child.stdout)
+183 |         (root / "browser.stderr").write_bytes(child.stderr)
+    -         result["browser_process"] = {"argv": argv, "exit": child.returncode,
+    -             "stdout_sha256": digest(child.stdout), "stderr_sha256": digest(child.stderr)}
+184 +         result["browser_process"] = {
+185 +             "argv": argv,
+186 +             "exit": child.returncode,
+187 +             "stdout_sha256": digest(child.stdout),
+188 +             "stderr_sha256": digest(child.stderr),
+189 +         }
+190 |         if child.returncode != 0:
+    |
+
+unformatted: File would be reformatted
+   --> skills/fairy/scripts/astrofairy/_cli.py:294:32
+    |
+293 |             return present(
+    -                 arguments.home, arguments.task, host=viewer_host, no_open=arguments.no_open, stop=arguments.stop
+294 +                 arguments.home,
+295 +                 arguments.task,
+296 +                 host=viewer_host,
+297 +                 no_open=arguments.no_open,
+298 +                 stop=arguments.stop,
+299 |             )
+    |
+
+unformatted: File would be reformatted
+   --> skills/fairy/scripts/astrofairy/_viewer.py:367:38
+    |
+366 |                 raise FairyError("invalid_query", "Read requests have no body")
+    -             value = self.worker.call(lambda: self.worker.sessions[client].read(self.home, path, query, method))
+367 +             value = self.worker.call(
+368 +                 lambda: self.worker.sessions[client].read(self.home, path, query, method)
+369 +             )
+370 |             data = canonical(value)
+    |
+
+unformatted: File would be reformatted
+   --> skills/fairy/scripts/astrofairy/_viewer_runtime.py:323:34
+    |
+322 |                     url = (
+    -                         "http://" + LIMITS.http_host + ":" + str(descriptor["port"]) + "/#" + urlencode(registration)
+323 +                         "http://"
+324 +                         + LIMITS.http_host
+325 +                         + ":"
+326 +                         + str(descriptor["port"])
+327 +                         + "/#"
+328 +                         + urlencode(registration)
+329 |                     )
+    |
+
+unformatted: File would be reformatted
+  --> skills/fairy/scripts/astrofairy/tests/_viewer_support.py:33:1
+   |
+32 |             return process
+33 +
+34 |         with patch("astrofairy._viewer_runtime._spawn", side_effect=observed):
+--------------------------------------------------------------------------------
+59 |
+   -     def request(self, path: str, values: dict[str, Any] | None = None, *, method: str = "GET",
+   -                 token: str | None = None, body: bytes | None = None,
+   -                 headers: dict[str, str] | None = None) -> tuple[int, dict[str, str], bytes]:
+   -         query = urlencode({k: v if isinstance(v, str) else canonical(v).decode("utf-8")
+   -                            for k, v in (values or {}).items()})
+60 +     def request(
+61 +         self,
+62 +         path: str,
+63 +         values: dict[str, Any] | None = None,
+64 +         *,
+65 +         method: str = "GET",
+66 +         token: str | None = None,
+67 +         body: bytes | None = None,
+68 +         headers: dict[str, str] | None = None,
+69 +     ) -> tuple[int, dict[str, str], bytes]:
+70 +         query = urlencode(
+71 +             {k: v if isinstance(v, str) else canonical(v).decode("utf-8") for k, v in (values or {}).items()}
+72 +         )
+73 |         connection = http.client.HTTPConnection("127.0.0.1", self.descriptor["port"], timeout=15)
+--------------------------------------------------------------------------------
+78 |             response = connection.getresponse()
+   -             return response.status, {key.lower(): value for key, value in response.getheaders()}, response.read()
+79 +             return (
+80 +                 response.status,
+81 +                 {key.lower(): value for key, value in response.getheaders()},
+82 +                 response.read(),
+83 +             )
+84 |         finally:
+   |
+
+unformatted: File would be reformatted
+   --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py:48:55
+    |
+47  |         for method in ("GET", "HEAD"):
+    -             actual, response, raw = self.live.request("/v1/record", args, method=method,
+    -                 headers={"If-None-Match": headers["etag"]})
+48  +             actual, response, raw = self.live.request(
+49  +                 "/v1/record", args, method=method, headers={"If-None-Match": headers["etag"]}
+50  +             )
+51  |             self.assertEqual((actual, raw), (304, b""))
+--------------------------------------------------------------------------------
+55  |         self.assertEqual(warm["content-length"], headers["content-length"])
+    -         status, _h, raw = self.live.request("/v1/record", args, token="wrong",
+    -                                            headers={"If-None-Match": headers["etag"]})
+56  +         status, _h, raw = self.live.request(
+57  +             "/v1/record", args, token="wrong", headers={"If-None-Match": headers["etag"]}
+58  +         )
+59  |         self.assertEqual(status, 401)
+--------------------------------------------------------------------------------
+67  |         handle = json.loads(raw)["document"]
+    -         status, _headers, raw = self.live.request("/v1/document", {"document": handle["document"],
+    -             "cut": frame["cut"], "offset": "0", "limit": "10"})
+68  +         status, _headers, raw = self.live.request(
+69  +             "/v1/document",
+70  +             {"document": handle["document"], "cut": frame["cut"], "offset": "0", "limit": "10"},
+71  +         )
+72  |         self.assertEqual(status, 200)
+--------------------------------------------------------------------------------
+76  |         self.assertEqual(fragment["integrity"], "selected")
+    -         for values in [{"document": "0" * 64, "cut": frame["cut"]},
+    -                        {"document": handle["document"], "cut": frame["cut"], "limit": "24577"},
+    -                        {"document": handle["document"], "cut": None}]:
+77  +         for values in [
+78  +             {"document": "0" * 64, "cut": frame["cut"]},
+79  +             {"document": handle["document"], "cut": frame["cut"], "limit": "24577"},
+80  +             {"document": handle["document"], "cut": None},
+81  +         ]:
+82  |             status, _, _ = self.live.request("/v1/document", values)
+--------------------------------------------------------------------------------
+89  |             frame = live.frame({"kind": "record", "ref": ref})
+    -             status, _, raw = live.request("/v1/document", {"document": pair["document"]["document"],
+    -                 "cut": frame["cut"], "pointer": "/task"})
+90  +             status, _, raw = live.request(
+91  +                 "/v1/document",
+92  +                 {"document": pair["document"]["document"], "cut": frame["cut"], "pointer": "/task"},
+93  +             )
+94  |             self.assertEqual(status, 200)
+95  |             self.assertEqual(json.loads(json.loads(raw)["result"]["text"]), pair["source"].key)
+    -             status, _, _ = live.request("/v1/record", {"ref": pair["shared"].reference("decision").value(),
+    -                                                      "cut": frame["cut"]})
+96  +             status, _, _ = live.request(
+97  +                 "/v1/record", {"ref": pair["shared"].reference("decision").value(), "cut": frame["cut"]}
+98  +             )
+99  |             self.assertEqual(status, 404)
+--------------------------------------------------------------------------------
+121 |         old = next(item["ref"] for item in previous.plan["intents"] if item["key"] == "b")
+    -         self.send({"op": "plan.patch", "expected_agreement": previous.agreement,
+    -             "base_plan": previous.plan["ref"], "reason": "Only rework b",
+    -             "upsert": [{"key": "b", "intention": "Correct b", "revises": old}]})
+122 +         self.send(
+123 +             {
+124 +                 "op": "plan.patch",
+125 +                 "expected_agreement": previous.agreement,
+126 +                 "base_plan": previous.plan["ref"],
+127 +                 "reason": "Only rework b",
+128 +                 "upsert": [{"key": "b", "intention": "Correct b", "revises": old}],
+129 +             }
+130 +         )
+131 |         following = self.live.frame(query, cursor=cursor)
+132 |         self.assertEqual(frame["cut"], following["cut"])
+133 |         self.assertNotEqual(frame["cut"], self.live.frame()["cut"])
+    -         registration = _control(self.live.descriptor, "/control/register",
+    -                                {"instance": self.live.descriptor["instance"], "task": self.task})
+    -         status, _, raw = self.live.request("/v1/frame", {"q": query, "cursor": cursor},
+    -                                           token=registration["token"])
+134 +         registration = _control(
+135 +             self.live.descriptor,
+136 +             "/control/register",
+137 +             {"instance": self.live.descriptor["instance"], "task": self.task},
+138 +         )
+139 +         status, _, raw = self.live.request(
+140 +             "/v1/frame", {"q": query, "cursor": cursor}, token=registration["token"]
+141 +         )
+142 |         self.assertEqual((status, json.loads(raw)["error"]["code"]), (409, "cursor_stale"))
+143 |
+144 |     def test_wrong_host_origin_fetch_site_and_unauthorized_control_are_closed(self) -> None:
+    -         for headers in [{"Host": "attacker.invalid"}, {"Origin": "null"},
+    -                         {"Origin": "http://evil.invalid"}, {"Sec-Fetch-Site": "cross-site"},
+    -                         {"Host": "localhost:" + str(self.live.descriptor["port"])}]:
+    -             status, response, _raw = self.live.request("/v1/frame", {"q": {"kind": "issues"}}, headers=headers)
+145 +         for headers in [
+146 +             {"Host": "attacker.invalid"},
+147 +             {"Origin": "null"},
+148 +             {"Origin": "http://evil.invalid"},
+149 +             {"Sec-Fetch-Site": "cross-site"},
+150 +             {"Host": "localhost:" + str(self.live.descriptor["port"])},
+151 +         ]:
+152 +             status, response, _raw = self.live.request(
+153 +                 "/v1/frame", {"q": {"kind": "issues"}}, headers=headers
+154 +             )
+155 |             self.assertEqual(status, 403)
+--------------------------------------------------------------------------------
+161 |     def test_strict_query_types_duplicate_encoding_unknown_and_body_fields(self) -> None:
+    -         cases = [("/v1/frame?q=%GG", None), ("/v1/frame?q=%FF", None),
+    -                  ("/v1/frame?q=x&q=y", None), ("/v1/frame?q=null", None),
+    -                  ("/v1/frame", {"q": {}, "scope": "team"}),
+    -                  ("/v1/frame", {"q": {"kind": "issues"}, "cut": None}),
+    -                  ("/v1/record", {"ref": None, "cut": self.live.frame()["cut"]})]
+162 +         cases = [
+163 +             ("/v1/frame?q=%GG", None),
+164 +             ("/v1/frame?q=%FF", None),
+165 +             ("/v1/frame?q=x&q=y", None),
+166 +             ("/v1/frame?q=null", None),
+167 +             ("/v1/frame", {"q": {}, "scope": "team"}),
+168 +             ("/v1/frame", {"q": {"kind": "issues"}, "cut": None}),
+169 +             ("/v1/record", {"ref": None, "cut": self.live.frame()["cut"]}),
+170 +         ]
+171 |         for path, values in cases:
+--------------------------------------------------------------------------------
+187 |             self.assertEqual(headers["referrer-policy"], "no-referrer")
+    -         for path in ("/viewer_runtime/descriptor.json", "/static/../_viewer.py", "/v1/approve",
+    -                      "/v1/disclosure", "/%76%31/frame", "/static/manifest.json"):
+188 +         for path in (
+189 +             "/viewer_runtime/descriptor.json",
+190 +             "/static/../_viewer.py",
+191 +             "/v1/approve",
+192 +             "/v1/disclosure",
+193 +             "/%76%31/frame",
+194 +             "/static/manifest.json",
+195 +         ):
+196 |             status, _, _ = self.live.request(path)
+--------------------------------------------------------------------------------
+213 |         for _ in range(31):
+    -             registrations.append(_control(self.live.descriptor, "/control/register",
+    -                 {"instance": self.live.descriptor["instance"], "task": self.task}))
+214 +             registrations.append(
+215 +                 _control(
+216 +                     self.live.descriptor,
+217 +                     "/control/register",
+218 +                     {"instance": self.live.descriptor["instance"], "task": self.task},
+219 +                 )
+220 +             )
+221 |         with ThreadPoolExecutor(max_workers=4) as pool:
+    -             results = list(pool.map(lambda c: self.live.request("/v1/frame", {"q": {"kind": "issues"}},
+    -                                                                  token=c["token"])[0], registrations))
+222 +             results = list(
+223 +                 pool.map(
+224 +                     lambda c: self.live.request("/v1/frame", {"q": {"kind": "issues"}}, token=c["token"])[0],
+225 +                     registrations,
+226 +                 )
+227 +             )
+228 |         self.assertEqual(results, [200] * 32)
+229 |         with self.assertRaises(Exception):
+    -             _control(self.live.descriptor, "/control/register",
+    -                      {"instance": self.live.descriptor["instance"], "task": self.task})
+230 +             _control(
+231 +                 self.live.descriptor,
+232 +                 "/control/register",
+233 +                 {"instance": self.live.descriptor["instance"], "task": self.task},
+234 +             )
+235 |
+236 |     def test_raw_duplicate_host_and_transfer_body_never_gain_admission(self) -> None:
+237 |         port = self.live.descriptor["port"]
+    -         raw = ("GET /v1/frame HTTP/1.1\r\nHost: 127.0.0.1:" + str(port) +
+    -                "\r\nHost: evil.invalid\r\nConnection: close\r\n\r\n").encode()
+238 +         raw = (
+239 +             "GET /v1/frame HTTP/1.1\r\nHost: 127.0.0.1:"
+240 +             + str(port)
+241 +             + "\r\nHost: evil.invalid\r\nConnection: close\r\n\r\n"
+242 +         ).encode()
+243 |         with socket.create_connection(("127.0.0.1", port), timeout=5) as connection:
+--------------------------------------------------------------------------------
+254 |         value = {"instance": self.live.descriptor["instance"], "task": self.task, "scope": "team"}
+    -         status, _, _ = self.live.request("/control/register", method="POST", token=self.live.descriptor["control"],
+    -             body=canonical(value), headers={"Content-Type": "application/json"})
+255 +         status, _, _ = self.live.request(
+256 +             "/control/register",
+257 +             method="POST",
+258 +             token=self.live.descriptor["control"],
+259 +             body=canonical(value),
+260 +             headers={"Content-Type": "application/json"},
+261 +         )
+262 |         self.assertEqual(status, 401)
+--------------------------------------------------------------------------------
+277 |             start = time.monotonic()
+    -             status, _headers, _raw = self.live.request("/v1/record", {
+    -                 "ref": frame["nodes"][-1]["ref"], "cut": frame["cut"]})
+278 +             status, _headers, _raw = self.live.request(
+279 +                 "/v1/record", {"ref": frame["nodes"][-1]["ref"], "cut": frame["cut"]}
+280 +             )
+281 |             elapsed = time.monotonic() - start
+    |
+
+unformatted: File would be reformatted
+   --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_lifecycle.py:39:24
+    |
+38  |             previous = live.client
+    -             with patch("astrofairy._viewer_runtime._spawn", side_effect=AssertionError("No duplicate process")):
+39  +             with patch(
+40  +                 "astrofairy._viewer_runtime._spawn", side_effect=AssertionError("No duplicate process")
+41  +             ):
+42  |                 result = present(self.home, self.task, host=live.host)
+43  |             self.assertEqual(result["instance"], live.result["instance"])
+44  |             from urllib.parse import parse_qs, urlsplit  # noqa: PLC0415
+45  +
+46  |             current = parse_qs(urlsplit(live.urls[-1]).fragment)
+--------------------------------------------------------------------------------
+84  |             cut = reader.query({"kind": "issues"})["cut"]
+    -         app = ViewerApplication(self.home, instance="a" * 32, control="b" * 64,
+    -                                 store=cut["store"], model=cut["model"])
+85  +         app = ViewerApplication(
+86  +             self.home, instance="a" * 32, control="b" * 64, store=cut["store"], model=cut["model"]
+87  +         )
+88  |         try:
+--------------------------------------------------------------------------------
+101 |             cut = reader.query({"kind": "issues"})["cut"]
+    -         app = ViewerApplication(self.home, instance="a" * 32, control="b" * 64,
+    -                                 store=cut["store"], model=cut["model"])
+102 +         app = ViewerApplication(
+103 +             self.home, instance="a" * 32, control="b" * 64, store=cut["store"], model=cut["model"]
+104 +         )
+105 |         release, started = threading.Event(), threading.Event()
+    -         future = threading.Thread(target=lambda: app.worker.call(lambda: (started.set(), release.wait(15))),
+    -                                   daemon=True)
+106 +         future = threading.Thread(
+107 +             target=lambda: app.worker.call(lambda: (started.set(), release.wait(15))), daemon=True
+108 +         )
+109 |         future.start()
+--------------------------------------------------------------------------------
+114 |             with patch("astrofairy._viewer_runtime.os._exit", side_effect=exit_codes.append):
+    -                 monitor = threading.Thread(target=_watch, args=(app, lambda: release.wait(15), threading.Event()))
+115 +                 monitor = threading.Thread(
+116 +                     target=_watch, args=(app, lambda: release.wait(15), threading.Event())
+117 +                 )
+118 |                 start = time.monotonic()
+--------------------------------------------------------------------------------
+129 |     def test_bound_native_cli_has_no_token_in_output_and_no_host_falls_back_to_text(self) -> None:
+    -         source = '''import contextlib,sys
+130 +         source = """import contextlib,sys
+131 | from astrofairy import ViewerHost
+132 | from astrofairy._cli import main
+133 | host=ViewerHost(lambda home,action:contextlib.nullcontext())
+134 | raise SystemExit(main(["--home",sys.argv[1],"view",sys.argv[2],"--no-open"],viewer_host=host))
+    - '''
+    -         result = subprocess.run([sys.executable, "-B", "-c", source, str(self.home), self.task],
+    -                                 capture_output=True, timeout=30, check=False, env=dict(os.environ))
+135 + """
+136 +         result = subprocess.run(
+137 +             [sys.executable, "-B", "-c", source, str(self.home), self.task],
+138 +             capture_output=True,
+139 +             timeout=30,
+140 +             check=False,
+141 +             env=dict(os.environ),
+142 +         )
+143 |         try:
+--------------------------------------------------------------------------------
+152 |             self.assertIsNotNone(descriptor)
+    -             self.assertTrue(descriptor["control"].encode() not in result.stdout + result.stderr,
+    -                             "A credential appeared in native output")
+153 +             self.assertTrue(
+154 +                 descriptor["control"].encode() not in result.stdout + result.stderr,
+155 +                 "A credential appeared in native output",
+156 +             )
+157 |         finally:
+--------------------------------------------------------------------------------
+164 |                 _control(descriptor, "/control/stop")
+    -         result = subprocess.run([sys.executable, "-B", "-m", "astrofairy", "--home", str(self.home),
+    -                                  "view", self.task, "--no-open"], capture_output=True, timeout=30,
+    -                                 check=False, env=dict(os.environ))
+165 +         result = subprocess.run(
+166 +             [
+167 +                 sys.executable,
+168 +                 "-B",
+169 +                 "-m",
+170 +                 "astrofairy",
+171 +                 "--home",
+172 +                 str(self.home),
+173 +                 "view",
+174 +                 self.task,
+175 +                 "--no-open",
+176 +             ],
+177 +             capture_output=True,
+178 +             timeout=30,
+179 +             check=False,
+180 +             env=dict(os.environ),
+181 +         )
+182 |         self.assertEqual(result.returncode, 0)
+--------------------------------------------------------------------------------
+191 |                 return
+192 +
+193 |         with patch("astrofairy._viewer_runtime._start", side_effect=FairyError("permission", "Refused")):
+--------------------------------------------------------------------------------
+200 |         output = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
+    -         with patch("sys.stdout", output), patch("astrofairy._cli.Workshop", side_effect=AssertionError("No writer")):
+201 +         with (
+202 +             patch("sys.stdout", output),
+203 +             patch("astrofairy._cli.Workshop", side_effect=AssertionError("No writer")),
+204 +         ):
+205 |             code = main(["--home", str(self.home), "graph", self.task, "--query", str(query)])
+--------------------------------------------------------------------------------
+213 |             actual = _control
+214 +
+215 |             def lose_ack(*args: Any, **kwargs: Any) -> Any:
+216 |                 actual(*args, **kwargs)
+217 |                 raise OSError("Controlled response acknowledgement loss")
+218 +
+219 |             with patch("astrofairy._viewer_runtime._control", side_effect=lose_ack) as effect:
+--------------------------------------------------------------------------------
+229 |         before = (self.home / "workshop.sqlite3").read_bytes()
+    -         source = r'''import time
+230 +         source = r"""import time
+231 | from astrofairy._viewer import _Session
+--------------------------------------------------------------------------------
+239 | main()
+    - '''
+    -         process = subprocess.Popen([sys.executable,"-B","-c",source], stdin=subprocess.PIPE,
+    -             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=dict(os.environ))
+240 + """
+241 +         process = subprocess.Popen(
+242 +             [sys.executable, "-B", "-c", source],
+243 +             stdin=subprocess.PIPE,
+244 +             stdout=subprocess.DEVNULL,
+245 +             stderr=subprocess.DEVNULL,
+246 +             env=dict(os.environ),
+247 +         )
+248 |         self.assertIsNotNone(process.stdin)
+    -         process.stdin.write(canonical({"home":str(self.home),"store":cut["store"],"model":cut["model"]}))
+249 +         process.stdin.write(canonical({"home": str(self.home), "store": cut["store"], "model": cut["model"]}))
+250 |         process.stdin.close()
+251 |         runtime = _Runtime(self.home)
+252 |         try:
+    -             deadline = time.monotonic()+15
+253 +             deadline = time.monotonic() + 15
+254 |             descriptor = runtime.read()
+    -             while descriptor is None and time.monotonic()<deadline:
+255 +             while descriptor is None and time.monotonic() < deadline:
+256 |                 time.sleep(0.05)
+257 |                 descriptor = runtime.read()
+258 |             self.assertIsNotNone(descriptor)
+    -             registration = _control(descriptor,"/control/register",{
+    -                 "instance":descriptor["instance"],"task":self.task})
+    -             live = LiveViewer(self.home,self.task)
+    -             live.descriptor,live.client = descriptor,registration
+259 +             registration = _control(
+260 +                 descriptor, "/control/register", {"instance": descriptor["instance"], "task": self.task}
+261 +             )
+262 +             live = LiveViewer(self.home, self.task)
+263 +             live.descriptor, live.client = descriptor, registration
+264 +
+265 |             def blocked_request() -> None:
+266 |                 try:
+    -                     live.request("/v1/frame",{"q":{"kind":"issues"}})
+    -                 except (OSError,ValueError):
+267 +                     live.request("/v1/frame", {"q": {"kind": "issues"}})
+268 +                 except (OSError, ValueError):
+269 |                     return
+    -             request = threading.Thread(target=blocked_request,daemon=True)
+270 +
+271 +             request = threading.Thread(target=blocked_request, daemon=True)
+272 |             request.start()
+    -             marker=self.home/"viewer_runtime"/"fixture-reader-entered"
+    -             while not marker.exists() and time.monotonic()<deadline:
+273 +             marker = self.home / "viewer_runtime" / "fixture-reader-entered"
+274 +             while not marker.exists() and time.monotonic() < deadline:
+275 |                 time.sleep(0.05)
+276 |             self.assertTrue(marker.exists())
+    -             start=time.monotonic()
+277 +             start = time.monotonic()
+278 |             try:
+    -                 _control(descriptor,"/control/stop")
+    -             except (OSError,FairyError):
+279 +                 _control(descriptor, "/control/stop")
+280 +             except (OSError, FairyError):
+281 |                 pass
+    -             self.assertEqual(process.wait(timeout=5),0)
+    -             self.assertLess(time.monotonic()-start,4)
+282 +             self.assertEqual(process.wait(timeout=5), 0)
+283 +             self.assertLess(time.monotonic() - start, 4)
+284 |             request.join(3)
+    -             self.assertEqual(before,(self.home/"workshop.sqlite3").read_bytes())
+285 +             self.assertEqual(before, (self.home / "workshop.sqlite3").read_bytes())
+286 |         finally:
+    |
+
+8 files would be reformatted, 4 files already formatted

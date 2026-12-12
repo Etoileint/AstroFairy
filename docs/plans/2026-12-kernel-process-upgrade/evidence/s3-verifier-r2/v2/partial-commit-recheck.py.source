@@ -1,0 +1,169 @@
+from __future__ import annotations
+
+import io
+import json
+import os
+import sqlite3
+from contextlib import nullcontext
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from astrofairy import Workshop, _cli, _task_learning
+from astrofairy._contracts import canonical
+from astrofairy._errors import FairyError
+from astrofairy._presentation import controls, encode_response, read_document
+from astrofairy.tests._support import LiteralSearch
+
+BASE = Path(os.environ['AFKG_VERIFIER_RUN_ROOT'])
+observations = []
+
+class LostCommitAck:
+    def __init__(self, connection):
+        self.connection = connection
+        self.lost = False
+    def __getattr__(self, name):
+        return getattr(self.connection, name)
+    def execute(self, sql, *parameters):
+        if sql == 'COMMIT' and not self.lost:
+            self.connection.execute(sql, *parameters)
+            self.lost = True
+            raise sqlite3.OperationalError('Verifier controlled loss after real COMMIT')
+        return self.connection.execute(sql, *parameters)
+
+def setup(name):
+    home = BASE/name
+    home.mkdir(mode=0o700, exist_ok=False)
+    work = Workshop(home, search=LiteralSearch(home))
+    proposal = {'name': 'r2-compound-partial', 'scope': 'personal', 'kind': 'guide',
+                'summary': 'Record partial Commit truthfully', 'tags': ['r2'], 'content': 'Passive test data',
+                'evidence': [{'id': 'external', 'type': 'external', 'source': 'Synthetic sender', 'note': 'No local proof'}]}
+    path = home/'proposal.json'
+    with path.open('x', encoding='utf-8') as stream:
+        json.dump(proposal, stream)
+    path.chmod(0o600)
+    return home, work, path
+
+def command(work, home, *args, force_projection_failure=False):
+    stream = io.BytesIO()
+    with patch.object(_cli, 'Workshop', return_value=nullcontext(work)), patch.object(_cli.sys, 'stdout', SimpleNamespace(buffer=stream)):
+        if force_projection_failure:
+            with patch.object(_cli, 'encode_response', side_effect=OSError('Controlled response-boundary failure')):
+                code = _cli.main(['--home', str(home), *args])
+        else:
+            code = _cli.main(['--home', str(home), *args])
+    return code, json.loads(stream.getvalue())
+
+def packages(work):
+    return [r for r in work.store.graph().records() if r['kind'] == 'asset.package']
+
+def task_ids(work):
+    return {r['owner']['id'] for r in work.store.graph().records() if r['kind'] == 'task.created'}
+
+for projection in [False, True]:
+    home, work, proposal = setup('same-insert-failure-projection-'+str(projection))
+    original = _task_learning.task_record
+    def fail_child(*args, **kwargs):
+        work.store.connection.execute("CREATE TRIGGER verifier_fail_child BEFORE INSERT ON graph_commits "
+            "WHEN instr(CAST(NEW.payload AS TEXT), '\"kind\":\"task.created\"') > 0 "
+            "BEGIN SELECT RAISE(ABORT, 'controlled validation insert failure'); END")
+        return original(*args, **kwargs)
+    try:
+        try:
+            with patch.object(_task_learning, 'task_record', side_effect=fail_child):
+                code, reply = command(work, home, 'assets', 'propose', str(proposal), force_projection_failure=projection)
+        finally:
+            work.store.connection.execute('DROP TRIGGER IF EXISTS verifier_fail_child')
+        assert code == 1 and reply['committed'] is True and reply['partial'] is True
+        assert reply['error'] == ('projection_failed' if projection else 'storage_failed')
+        assert reply['validation']['committed'] is False
+        assert len(packages(work)) == 1 and task_ids(work) == set()
+        ref = reply['ref']
+        assert ref == packages(work)[0]['value']['package_ref']
+        assert work.library.get(ref)['version'] == 1 and work.library.status(ref) == 'candidate'
+        assert reply['recovery']['command'] == 'assets validate '+ref
+        assert reply['recovery']['repropose'] is False
+        library_head = work.store.graph().head({'type': 'library', 'scope': 'personal'})
+        recovery_code, recovery = command(work, home, *reply['recovery']['command'].split())
+        assert recovery_code == 0 and task_ids(work) == {recovery['validation_task']}
+        assert len(packages(work)) == 1 and work.library.get(ref)['version'] == 1
+        assert work.store.graph().head({'type': 'library', 'scope': 'personal'}) == library_head
+        child = work.state(recovery['validation_task'])
+        assert child.plan is None and not child.confirmation_satisfied
+        if not projection:
+            # Real large response-document path, independent of the forced fallback case.
+            large = {**reply, 'passive_padding': 'p'*80000}
+            deferred = json.loads(encode_response(home, large))
+            assert deferred['deferred'] is True
+            assert deferred['control']['ref'] == ref
+            assert deferred['control']['validation']['committed'] is False
+            assert deferred['control']['partial'] is True
+            fragment = read_document(home, deferred['document'], pointer='/ref')
+            assert json.loads(fragment['text']) == ref
+        observations.append({'case': 'same original SQLite child insert fault', 'projection_fallback_forced': projection,
+                             'code': code, 'reply': reply, 'recovery_code': recovery_code,
+                             'recovered_child': child.task, 'one_package_version1_only': True})
+    finally:
+        work.store.close()
+
+for first_phase in [False, True]:
+    home, work, proposal = setup('unknown-commit-first-'+str(first_phase))
+    real = work.store.connection
+    original = _task_learning.task_record
+    def install_ack_loss(*args, **kwargs):
+        work.store.connection = LostCommitAck(real)
+        return original(*args, **kwargs)
+    try:
+        try:
+            if first_phase:
+                work.store.connection = LostCommitAck(real)
+                code, reply = command(work, home, 'assets', 'propose', str(proposal))
+            else:
+                with patch.object(_task_learning, 'task_record', side_effect=install_ack_loss):
+                    code, reply = command(work, home, 'assets', 'propose', str(proposal))
+        finally:
+            work.store.connection = real
+        assert code == 1 and len(packages(work)) == 1
+        ref = reply['ref']
+        assert ref == packages(work)[0]['value']['package_ref']
+        if first_phase:
+            assert reply['committed'] == 'unknown'
+            assert task_ids(work) == set()
+            assert reply['recovery']['command'] == 'assets inspect '+ref
+        else:
+            assert reply['committed'] is True and reply['validation']['committed'] == 'unknown'
+            assert task_ids(work) == {reply['validation_task']}
+            assert work.state(reply['validation_task']).seq == 1
+            assert reply['recovery']['command'] == 'next '+reply['validation_task']
+        proof = work.store.graph().proof()
+        recovery_code, recovered = command(work, home, *reply['recovery']['command'].split())
+        assert recovery_code == 0 and work.store.graph().proof() == proof
+        observations.append({'case': 'real Commit acknowledgment lost', 'proposal_phase': first_phase,
+                             'code': code, 'reply': reply, 'recovery_code': recovery_code,
+                             'recovery_changed_no_fact': True})
+    finally:
+        work.store.close()
+
+home, work, proposal = setup('known-committed-workspace-failure')
+original_mkdir = Path.mkdir
+def deny_workspace(path, *args, **kwargs):
+    if path.parent == home/'workspaces':
+        raise PermissionError('Controlled workspace failure after child commit')
+    return original_mkdir(path, *args, **kwargs)
+try:
+    with patch.object(Path, 'mkdir', deny_workspace):
+        code, reply = command(work, home, 'assets', 'propose', str(proposal))
+    assert code == 1 and reply['committed'] is True and reply['validation']['committed'] is True
+    child = reply['validation_task']
+    assert task_ids(work) == {child} and work.state(child).seq == 1
+    assert not (home/'workspaces'/child).exists()
+    assert reply['recovery']['command'] == 'next '+child
+    assert reply['recovery']['repropose'] is False
+    observations.append({'case': 'known committed workspace failure', 'code': code, 'reply': reply})
+finally:
+    work.store.close()
+
+# Arbitrary nested payload fields remain non-authoritative to shared controls.
+assert controls({'result': {'ref': 'a'*64, 'validation_task': 'b'*32}, 'outputs': []}, None) == {}
+print(json.dumps({'status': 'verified', 'scenarios': len(observations), 'observations': observations,
+                  'boundary': 'Real CLI main/JSON exit and original SQLite/storage mechanisms; factory supplies actual Workshop; only fault sites/stdout capture are instrumented. Forced response fallback is fault injection, separate from actual large-document path.'}, ensure_ascii=False))

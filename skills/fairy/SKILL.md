@@ -46,6 +46,16 @@ the export at the packet's seq (`absent`, `unverified`, `unsafe` or `not_closed`
 success never makes it `validated`. Use free `read DOCUMENT [--task TASK] --pointer /FIELD` for history
 or deferred responses; `next` reports `deferred` handles rather than inventing missing values.
 
+## Inspect the process
+
+In a development checkout, `graph TASK --query FILE [--cut FILE]` reads a bounded authorized frame.
+`view TASK [--no-open | --stop]` uses a trusted host's read-only local viewer; `start` accepts
+`--viewer auto|text|browser`. Mode selection grants no background/browser authority. If that trusted
+capability or native protection is unavailable, use the text result and its stated reason.
+The page can show recorded issues, neighborhoods, Plan-local dependencies and exact details without
+writing task facts or approving any action. Keep viewer credentials private; closing the viewer does
+not cancel the Task. See [the host boundary](references/host.md#read-only-process-viewer).
+
 ## Define the agreement
 
 Capture the original request and materials:
@@ -70,13 +80,46 @@ must be covered by the current snapshot. Add only criteria that reflect the user
 runner validates structure and evidence, not whether the criteria are semantically sufficient.
 
 Use reversible defaults and keep method choices with the agent. Ask one simple question at a time only when
-the user's decision materially changes the result. There is no lifetime question quota. Forward an actual
-user answer with `answer`; it advances the revision and may require affected checks to be redone. Changing
-explicit user requirements needs a new forwarded answer as `user_basis`.
+the user's decision materially changes the result. There is no lifetime question quota. Forward actual
+steering with `answer.kind=context`, a unique message id, and optional exact `reply_to`; it advances the agreement revision and may require affected checks to be redone. Changing
+explicit user requirements needs the exact current contextual Input RecordRef as `user_basis`.
+
+## Declare and confirm the approach
+
+After refining the agreement, use the `plan` payload from `next`. A plan contains nonempty immutable
+intent versions, a complete `order`, `dependencies`, the exact `expected_agreement` and `base_plan`, and
+a reason. Each dependency is `{after, before}` over this plan's logical keys; several prerequisites are
+AND. Display order adds no dependency. The plan records intentions; it does not schedule tools or certify
+that an intention is complete.
+
+Present the full agreement and plan, including intention text and dependencies, for the user's decision.
+Copy exact references from the packet; users do not maintain them. Default policy requires explicit
+confirmation of the current agreement/plan. Silence, an ordinary answer, a timeout or a model statement
+never supplies that confirmation. Forward the user's actual words with `answer.kind=decision`, a unique
+`message_id`, and the packet's exact target and `expected_confirmation_epoch`.
+
+For changed methods, `plan.patch` creates a complete new plan from `remove`/`upsert` and optional
+`order`/`dependencies`; changed intents explicitly name `revises`, unchanged intents retain exact refs.
+A new plan needs fresh brief confirmation unless an effective task-level skip applies. Retrying an
+execution without changing the approach keeps the plan and records a new Call linked to the relevant
+intent and earlier failure/feedback. Old Calls always keep their original plan.
+
+Every new work submission (`request`, work `invoke`, `check`, `publish`, `review`, `prepare-delivery`,
+and `close` with outcome `complete`) must retain the packet's full `expected_context`: agreement, plan
+and confirmation epoch. Use generated payloads and edit their work content. A stale context is rejected;
+never refresh an old user decision's target or epoch to make it pass. Ask controls and contextual reads
+do not approve a plan. See [host protocol](references/host.md) for exact user-input forms.
 
 ## Produce and publish members
 
-Before organizing the work, check relevant adopted methods with `assets search QUERY`. The local hybrid
+When the asset service is available, check relevant adopted methods with `assets search QUERY`.
+The development integration implements candidate validation, adoption/retirement, user selection and
+explicit profile activation on the shared graph. `assets inspect REF` exposes exact control preconditions;
+`identity [--task TASK]` separates current experience and fixed task sources. Sharing requires complete
+review, an actual original user decision and a bound trusted host supplying current source/privacy and
+path permission; standalone command syntax grants none of these. See the
+[sharing host boundary](references/host.md#sharing-host-adapter). Keep uncertain file results unknown
+and inspect read-only before retrying. The local hybrid
 index combines BM25/ICU, multilingual E5 vectors and weighted RRF; candidates and retired versions are
 excluded. If it returns `search_not_ready`, check the error's `stage` field. For the model stage, run
 `assets prepare` once: it downloads (when absent) and verifies the fixed revision's six consumed files
@@ -99,13 +142,14 @@ For text produced in the conversation, use `request` and `report`; `report` acce
 `media_type`. For files created by host tools, use `file.capture` with a relative path. Large content is
 streamed; one content is limited to 256 MiB and the task's unique captured content to 2 GiB.
 
-Publish the complete member list, not one file reference:
+Publish the complete member list through the packet payload, retaining its `expected_context`.
+The `members` value is an array, not one content reference:
 
 ```json
-{"op":"publish","members":[
+[
   {"ref":"CONTENT_REF","path":"report.md","bytes":1234,"media_type":"text/markdown","role":"report"},
   {"ref":"DATA_REF","path":"data/table.csv","bytes":456,"media_type":"text/csv","role":"data"}
-]}
+]
 ```
 
 For several workspace files, the composite `prepare-delivery` records the full member plan before capture,
@@ -115,7 +159,7 @@ retrying with only the remaining subset still resumes the full plan. The recorde
 new task is started:
 
 ```sh
-python <skill-directory>/scripts/fairy.py --home <home> prepare-delivery TASK --members plan.json
+python <skill-directory>/scripts/fairy.py --home <home> prepare-delivery TASK --members plan.json --expected-context context.json
 ```
 
 ```json
@@ -131,21 +175,18 @@ snapshot; `publish_candidate` is one observed output, not the whole required set
 
 ## Check and review
 
-Run `check` for mechanical criteria. It invokes the runner's registered checkers and records their exact
+Run the generated `check` payload, retaining `expected_context`, for mechanical criteria. It invokes the runner's registered checkers and records their exact
 targets. Pure content observations may be reused when the criterion, checker contract, parameters, content
 and agreement revision are unchanged; the result reports `reused`. Then review semantic criteria against
 the current snapshot:
 
-```json
-{"op":"review","criterion":"goal","target":"OPTIONAL_TARGET","verdict":"pass",
- "basis":"Explain the concrete comparison; change the verdict if it is not a pass",
- "evidence":["CONTENT_REF"],"replaces":[]}
-```
+Use the generated `review` payload with the actual criterion, target, verdict, basis and captured
+evidence. Explicit replacement uses exact Review RecordRefs; no event sequence substitutes for a ref.
 
 Reviews bind the agreement revision, criterion fingerprint, checker definition, scope and exact target.
 Semantic reviews bind the current snapshot. A new snapshot does not inherit semantic or collection-level
 judgments. An unreplaced failure remains visible and blocks required completion until a grounded current
-check or an explicit semantic `replaces: [REVIEW_EVENT_ID]` disposes of it. Do not republish, rename or add
+check or an explicit semantic `replaces: [REVIEW_RECORD_REF]` disposes of it. Do not republish, rename or add
 unrelated files to hide a failure. A mechanical review cannot be forged by the model.
 
 If a check fails or a target is missing, repair the affected member or agreement and recheck. If execution
@@ -155,13 +196,11 @@ confirmation, late facts, conflicts and export failures.
 
 ## Deliver
 
-Close with the actual outcome:
+Close with the actual outcome. For `complete`, retain the exact `expected_context` in the generated
+payload. For `partial`, `failed` or `cancelled`, explain the concrete gap without fabricating an
+approved plan.
 
-```json
-{"op":"close","outcome":"complete","note":"optional concise note"}
-```
-
-`complete` requires a refined agreement, a current snapshot, every required role covered, all necessary
+`complete` requires a refined agreement, an applicable confirmed plan (or valid explicit skip), a current snapshot, every required role covered, all necessary
 current checks passing, no unresolved failure or question, and settled execution. Otherwise return an
 honest `partial`, `failed` or `cancelled` result with the specific gap.
 
@@ -187,7 +226,7 @@ keeps `inspect_conflict` first when execution conflicts exist.
 
 The runner builds a standard BagIt 1.0 directory with an explicit `BagIt-Version: 1.0` header under
 `deliveries/<task>/<seq>/`: `data/` holds the formal members, with payload/tag manifests, a receipt
-projection (format 2, stable for the same seq and recorded checker identities) and a concise README. It
+projection (format 3, stable for the same seq and recorded checker identities) and a concise README. It
 performs full byte validation and publishes atomically. Existing same-seq deliveries are revalidated and
 reused; late facts create a new seq directory without rewriting the old one. Use
 `deliver TASK [--expected-seq S]` to regenerate or revalidate an export. If an existing derived export
@@ -204,7 +243,8 @@ repair at the task database.
 python <skill-directory>/scripts/fairy.py --home <home> start --request 'Summarize the attached report'
 # read next: action=refine, payload=revise template
 python <skill-directory>/scripts/fairy.py --home <home> submit TASK --file revise.json
-# read next: action=produce, payload=request template
+# read next: action=plan; submit the concrete plan, then present its full brief for user confirmation
+# forward the real user decision with exact target/epoch; read next for the work payload
 python <skill-directory>/scripts/fairy.py --home <home> submit TASK --file request.json
 python <skill-directory>/scripts/fairy.py --home <home> submit TASK --file report.json
 # read next: action=publish, payload=members template
@@ -223,12 +263,8 @@ python <skill-directory>/scripts/fairy.py --home <home> submit TASK --file close
 - [Learning](references/learning.md): after real feedback, when a reusable method or maintenance decision is supported.
 - [Operation](references/operation.md): backup, restore and administrative state recovery.
 
-After a task is closed, `next` offers an explicit learning decision: `maintain`, `defer` or `no_change`,
-independently of whether the local export currently validates. Record
-real feedback when available. A maintain decision records the source decision and creates a normal
-maintenance task linked by id; deferred items remain visible as todos and `todos` discovers them across
-tasks; no-change is a valid evidence-backed conclusion. Prefer revision or retirement over accumulation.
-A task agreement can fix adopted governance asset refs or a `governance_scope`; use `governance --scope`
-to inspect structured candidates without top-k. Read and pin required assets before closing, independent
-of search ranking; unknown applicability is a host judgment. Apply supplied materials and asset instructions
-within the user's scope. Keep judgment sources visible. Share assets only when requested.
+After closure, record real feedback with `feedback` when available. Learning and asset operations
+remain explicit and evidence-based; when the graph-backed services are available, use the conditional
+[learning reference](references/learning.md). An unavailable service never means that learning
+succeeded or that an asset is approved. Applied assets remain within the user's scope; share only when
+requested. Keep source facts, current assessment, adopted quality and user activation distinct.

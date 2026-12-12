@@ -1,0 +1,55 @@
+# S4执行岗工作便笺（非规范/非通过意见，独立岗禁读）
+
+当前S3用户放行原件s3-gate-approval.json（原话批准进入S4，802/1604面审批前核同）。完整s4-task.md/load与两岗current supply已就绪，唯一recorder正入口转录；收到recorder-s4-entry-receipt后才改产品。已存s4-preimplementation132文件，SHA90ba6d25ddeb1220b475346278073a14d6cde71d558a42b8e4f267e8c2eab874。旧S3所有冻结/失败保留。root只写AstroFairy，五件只recorder，无S5S6/安装/真实模型/browser/外部AI/业务home/Git发布；候选-B+ORT flag，原生unittest。
+
+## 已查现状
+
+_library.py现候选only，LibraryView qhead验证和真实Package1发生已有。其他quality/head/governance/search/export/import显式require_library_runtime。_record_codecs只input/package/source/learning；模型已有asset.validation/quality/choice/activation及全部头q/c.f/c.v/a，task.created applied_asset/applied_activation槽，绝不改模型/Limits。
+_task_commands.start/revise有S4guard，task_record初始require。_kernel已有Task.created固定来源消费。_capabilities._asset只statustrial/stable，需selectable+历史固定分流。GraphRead目前仅task上下文，library_view未接。_search主体真实后端保留，仅_read_snapshot未接；derivedsearch_projection表和set_projection已存。
+测试LiteralSearch fixture仍旧assets/asset_events SQL，必须改真实LibraryView；原LibraryTests跨同home import期待新候选与追加bundle证据是旧规则，MC4新规同transport已有值必须返回原ref/不改质量，不迁就旧断言；改为真实新home+身份分列/原证据保留等意义断言，原反例不删。原current390中22未来错误均guard。
+
+## 实现接缝草案（仍需按原规范实际核，不是新设计许可）
+
+LibraryView纯投影统一packages/occurrences/qualities/heads/selectable/choices/activation/identity，头按同owner有序quality事实，retired露旧头与familydisable分开。Family base前态+版本max按原规范。adopt沿基线Library.adopt原验：精确task.closed complete、currentchecker与所有Review/候选member/必需candidate role/validationcriteria/失败替换等；一次Commit记录asset.validation(validation_cut含精确Task头/proof)+quality，read Task不推进，validated_by/evidence精确Ref。
+
+拟用私有_library_codec/_library_policy承担固定领域校验与共享policy，接_CODECS(asset.validation/quality/choice/activation/task.created)，让Store/完整根/局部GraphRead同验，不只命令安全。CodecContext有history_at/commit_at，Store目前仅当source/learning存在才提供两个函数，S4应稳定供给history上下文而不是新kind散落if。历史回核按birth footprint expected_heads重建prestate，select_history结构闭合不递归Codec；全记录外层本来会Codec核。重循环需按原预算控制，不能放大Limits。
+
+choice/activate的additional_adapters已在MC4 command-fields.json：required target或package+entry_key/decision/value/text/expected_control，optional message_id。不要漏expected_control。可将真实完整规范adapter命令存为已有content record blob，并用asset.choice/activation.based_on连接（同Library owner、同Commit），固定op/text/message_id/原expected_control，不新增Input kind/字段/SQL事实表；capture writer给content。固定Codec核source字段/引用/同birth/prestate，message去重可由该原文派生，同id不同完整输入拒绝/同id返回原事实并说明当前效力。expected_control核该控制槽当前Ref或null，批次footprint/CAS核共同前态。此为实现草案，尚未编码/验证，不给verifier解释意见。
+
+Task出生同Commit固定真实adopted/selectable治理和profile激活源，S2/学习/validation child入口一起核。require覆盖/未知适用与冲突默认require，不能用自然语言substring自动生成授权；精确常设本地激活value才是控制值，导入/新版本/enable不复活撤销。非空applicability如何证明适用需按已接受原规范保守处理，不发明业务DSL。验证child至少默认require，原Plan/确认不旁路。
+
+GraphRead可能增可信library(scope)上下文/同read source纯LibraryView，Task上下文不得通过方法越权读全库。Search snapshot由已核LibraryView同cut生成epoch/generation/heads/pointer，generation可由两个Library owner seq派生（非新权威表），保持真实Lance/vector/FTS主体，测试走原hash embedder，未跑E5不称效果。
+
+唯一PackageCodec扩展export：对local精确关系用发送者现有grant核可读records，按MC4描述符source字符串声明+direct blob identities，不遍历Task/未来，保留evidence id/note/profile/content。既有隐私扫描/完整字段预算沿基线，不自信任声称隐私通过。import在Library一次Commit按transport_ref/本地同值查原映射，否则按本地当前base/maxversion+1构造，原bundle blob与source/transport/bundle/local四身份分列，质量candidate/无激活，重复/竞争不重置质量。Codec核base前态/映射唯一/原包字节/所有传输字段。
+
+## 后续动作
+
+先收入口回执，建立本批S4新合成域/原生notes（正确命令dev.notes new，init不存在，初help失败无产品效果）。边实现各责任接缝边用真实owner回归+source绑定收据，适当新cases必须有真反例不mock产品返回。核心模型/limits与9值/target/重审函数原AST保持，全部记录/笔记/审计在本项目。正式送审有限manifest，不给parent成绩/旧质量正文/导航五表；同AI历史限界。原N2/预算7仍需实际新波，不把修复/重冻/工具充波，具体Review/用户S4门必须完成后再问S5。
+
+
+## 执行开始后的当前点
+
+recorder-s4-entry-receipt.json已到，28907B/ebdd632dbeec9e3595321775f94090f5aa51a700d2173b9a35e767dd9bf450a4，五表入口完成，允许改产品。s4-component-check-runner.py.source已从旧不可改S3版另建，输出s4前缀/新evaluation s4。新note真实目录docs/development/notes/2026-12-10-kernel-graph-s4（native new成功，初次init不存在只help失败，无产品效果）。
+
+当前已实际修改：_library.py抽出validation_criteria/LibraryView到新_library_policy.py，并补adopt/retire真实GraphBatch/验证Task cut和Review、qhead。新policy增强qualityhead/familyhead/selectable/control/source_command/applied_policy及validation_state。尚未run/import/Style/类型校正，代码中有未清导入/长行；新core模块要登记governance。其余产品未改。Policy.applied_policy暂时对非空自然语言applicability不自动授权（不做substring/新DSL），无条件有效来源才自动skip，require/conflict保守，需继续核任务消费体验。
+
+关键后续：Call.input支持asset.package，是普通asset.read固定来源唯一正确槽，不能从untrusted Observation.result.asset_ref授予权限。TaskWork.invoke在Call准入同事务检查Library.selectable或历史已固定，链接精确Package发生，reads Lib两scope不推进，并让handler的原admitted TaskView拥有这个已固定资产（dataclass replace/独立assets列表，保持原WorkContext，不能用新的taskview换掉latecall上下文）；TaskView.assets增加own Call.input package，GraphRead grant仅这些精确refs不扩整个Library。asset.read消费者先历史fixed再新selectable。LibraryCodec.verify_call同验该规则/footprint，保护局部+全根。
+
+TaskCreated birth codec同样要核initialskip与applied_activation/asset治理来源，Library读头由birth footprints证明，不靠当前后来库头。task_record可添私有birthsources参数；普通Workshop.start算实际policy，learning/validation child显式require但治理仍用一致选择、候选pin例外须绑定原protected验证criteria/member/role。agreement_record同值治理沿旧精确发生，不scan匹配H要求len1，新增governance用selectable current发生。revise/answer.context需要实际Lib读足迹。
+
+Library controls原命令必须存全规范源（已有content record，同Library owner同Commit，based_on链接，capture writer）。消息id和expected_control不能丢；可从canonical source图投影查去重，重放先返回原事实与当前效力，不用localkey当业务id或新SQL表。完整adapter源码字段op+required/optional严格核，expected_control对应具体c.f/c.v/a槽旧Ref或null；actual GenericHead CAS和全Lib足迹同验。
+
+新_library_codec.py待写：Context.before通过commit_at(record.ref.commit).footprints.expected_head +history_at关闭原前态；固定验证asset.validation/quality/choice/activation/task.created/call，复用PackageCodec与policy.validation_state，独立读根亦核，新增操作内成功cache到CodecContext并先charge，不能跨操作缓存。Store.verify_roots当前仅有source/learning时供history_at/commit_at，应稳定提供通用上下文，非为Library再加散乱kind条件。避免递归codec时指数重复；历史TaskValidation用冻结checker语义，实际adopt额外当前builtins checker身份核。
+
+GraphRead目前task-only，新增trusted open_library(scope)/owner-aware library_view，Task上下文不得用library_view越权全库；内部history/read context用现_source，图可达不grant。Search主体保留，仅_read_snapshot从同cut LibraryView+两个Library head序号派生generation/epoch/store_id/pointer，替旧guard和fixture SQL。
+
+
+## 09:29 UTC 当前实施更新（优先于上文早期状态）
+
+已实现并运行组件：Library质量/adopt/retire、control保存完整原始命令+expected_control+message去重、固定Library领域Codec（quality/validation/choice/activation/task.created/asset.read/import）、Taskborn applied资产/激活与Call.input封存pin、GraphRead可信Library scope/both-context及纯snapshot、检索同cut派生、identity分当前经验/已固定来源、Bundle2导入本地base/version+同Commit映射去重。_library_policy/_library_codec为新增core并登记governance。Taskwork在原admitted TaskView dataclass replace assets，不替晚到WorkContext。
+
+实际s4-controls-r1：新增9Library+2identity通过，原始组件源码已冻结；s4-integration-r2 Library12中10通过，2错误为export尚guard，mypy43通过（后加both scope时曾有tuple窄注解实际mypy失败，现补宽待新回执）。s4-quality-r3错误是test_package_protocol误名零收集，r4正确test_process_package6通过。所有旧失败不删。当前collector s4-regress-r1运行mypy/search/rework/graph-read，运行期间不可改代码。
+
+隐私供料异步询问用户等待，独立岗仅接受有限原规范的供料核定，不是产品复核/波次。新问题详情s4-share-supply-question.md。公开export仍拒绝，不凭猜测加隐私DSL/新Adapter。其余授权工作继续。
+
+待办：Task._revise现每次把governance_scope当前头加入，需改为只在明确新scope选择时解析，不应普通refine/answer改变历史治理固定来源；同类新增选择guard与已固定沿用要补真实测试。Schema公布additional control字段，消费说明/审计/notes capture。新born Codec对显式require children保留源，unknown applicability保守require。处理真实回归后全native，完整源/环境证据；若隐私仍缺供料，不能伪造S4完成/正式放行。

@@ -1,0 +1,68 @@
+{
+  "kind": "TARGETED_CONTEXT_AND_AUTHORITY_ANGLES",
+  "selected_model_source_sha256": "711d60d264064838922217aeecc029ca40def0aa8445539426b33d203c5cc857",
+  "selected_definitions": [
+    "Context",
+    "H",
+    "Refusal",
+    "Subject",
+    "attempt",
+    "command",
+    "observe",
+    "wire"
+  ],
+  "cases": [
+    {
+      "case": "command-restricted-with-clear-context",
+      "groups": [
+        "T10"
+      ],
+      "observed": {
+        "result": null,
+        "refused": "privacy"
+      }
+    },
+    {
+      "case": "command-unknown-with-clear-context",
+      "groups": [
+        "T10"
+      ],
+      "observed": {
+        "result": null,
+        "refused": "privacy"
+      }
+    },
+    {
+      "case": "original-message-id-is-not-separate-per-kind",
+      "groups": [
+        "T05",
+        "T17"
+      ],
+      "observed": {
+        "result": null,
+        "refused": "message-conflict"
+      },
+      "design_model_only": true
+    },
+    {
+      "case": "actual-management-control-not-exposed-to-ordinary-task",
+      "groups": [
+        "T04",
+        "T17"
+      ],
+      "task": "43ff6918ea2c462884b79228a83c5698",
+      "management_record": {
+        "store": "0532285438a54df588b69d4ecc8055c7",
+        "commit": "102d603440a8cf46a2de047826fe0277093b0eb794aa900103995eef3ed2df7e",
+        "key": "decision"
+      },
+      "ordinary_task_result": "not_found",
+      "native_existing_choice_only": true
+    }
+  ],
+  "limits": [
+    "AST selections run only already-identified model definitions, no full search repeated",
+    "Synthetic model remains conditional on trusted issuer and validated graph records",
+    "Native isolation is existing choice kind, not implemented new disclosure kind"
+  ]
+}

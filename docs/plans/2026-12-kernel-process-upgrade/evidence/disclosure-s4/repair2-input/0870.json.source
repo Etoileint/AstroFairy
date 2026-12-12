@@ -1,0 +1,49 @@
+{
+  "recorded_at_utc": "2026-12-11T07:23:12.870758+00:00",
+  "unit_identity": "/root/awm_intake_verifier",
+  "object": "AFKG-EX-DISCLOSURE-S4-001",
+  "wave": "same R1, repair1, not a new independent wave",
+  "input_manifest": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/review-manifest-repair1.json",
+    "bytes": 421608,
+    "sha256": "895c4faef300f78888970df32c15666d78c79abb2f86f361766672c8a1f1f2fe"
+  },
+  "source_image": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair1/source-image.json",
+    "bytes": 39386,
+    "sha256": "50116bd5d60d3cc85090110104e035c77d112fc27e994e021ee4cfe625e66ff0"
+  },
+  "specific_original_counterexamples": [
+    {
+      "id": "F-EX-DISCLOSURE-S4-01",
+      "actual": "Original precise outer-parent-final-close counterexample now returns unknown/read-only recovery, full private file preserved, same-value retake verified-existing",
+      "probe_exit": 0,
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair1/raw/outer-parent-close-run.json",
+        "bytes": 2476,
+        "sha256": "e1cd23ddc2564ac396099a74f7e91b1e87ab26bdfcf6194bcdc8c91b212afd0c"
+      },
+      "facts": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair1/raw/parent-close-facts.json",
+        "bytes": 872,
+        "sha256": "a7659fbcef6d393a8dda6d90bfb5fd345e2c388e078b610aa05e996d87d7c67c"
+      }
+    },
+    {
+      "id": "F-EX-DISCLOSURE-S4-02",
+      "actual": "Original absent-host prepare-share counterexample now permission-refuses with home still absent",
+      "probe_exit": 0,
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair1/raw/no-sharing-host-run.json",
+        "bytes": 2455,
+        "sha256": "73b561899821154f3e9757f9a271287b7c3add7314e683f201cb2a32d45a0eb4"
+      },
+      "facts": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair1/raw/no-host-facts.json",
+        "bytes": 363,
+        "sha256": "cb80d8dc423861e82c07b4903fb3088aa58a360ee22c669898c482979e43d9ef"
+      }
+    }
+  ],
+  "closure_limit": "These precise reproductions resolved; final closure/whole component acceptance remains pending affected18-target checks and new F03. Original OPEN pieces not modified; no user gate signed."
+}

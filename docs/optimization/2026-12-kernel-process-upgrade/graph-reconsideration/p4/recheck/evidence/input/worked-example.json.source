@@ -1,0 +1,518 @@
+{
+  "kind": "p3-structural-illustration",
+  "scope": "Updated G01/G02 structural illustration: two task writes with an explicit read-only empty Library witness during creation; per-slot changes unique. Not product schema, complete policy implementation or a real task/refine/confirmation trace. Fixed nonces are synthetic.",
+  "canonicalization": "UTF-8 JSON, ensure_ascii=False, sort_keys=True, separators=(comma,colon), allow_nan=False; hash body only.",
+  "batches": [
+    {
+      "digest": "d7c89705a8426f6998175fee26457e388c22b2c460411dea768865c5d8c7aa7e",
+      "body": {
+        "format": "p3-illustration-g01-g02",
+        "store": "fixture-store",
+        "nonce": "00000000000000000000000000000001",
+        "participants": [
+          {
+            "owner": "task:T",
+            "sequence": 1,
+            "previous": null,
+            "mode": "write"
+          },
+          {
+            "owner": "library:L",
+            "mode": "read",
+            "previous": null
+          }
+        ],
+        "nodes": [
+          {
+            "key": "created",
+            "kind": "task.created",
+            "owner": "task:T",
+            "fields": {
+              "request": "Write a report",
+              "origin": "host_report"
+            }
+          },
+          {
+            "key": "agreement",
+            "kind": "agreement",
+            "owner": "task:T",
+            "fields": {
+              "revision": 1,
+              "goal": "Provide a checked report"
+            }
+          },
+          {
+            "key": "A",
+            "kind": "intent",
+            "owner": "task:T",
+            "fields": {
+              "key": "A",
+              "intention": "Collect sources"
+            }
+          },
+          {
+            "key": "B",
+            "kind": "intent",
+            "owner": "task:T",
+            "fields": {
+              "key": "B",
+              "intention": "Analyze by region"
+            }
+          },
+          {
+            "key": "C",
+            "kind": "intent",
+            "owner": "task:T",
+            "fields": {
+              "key": "C",
+              "intention": "Write the report"
+            }
+          },
+          {
+            "key": "D",
+            "kind": "intent",
+            "owner": "task:T",
+            "fields": {
+              "key": "D",
+              "intention": "Prepare the references"
+            }
+          },
+          {
+            "key": "P1",
+            "kind": "plan",
+            "owner": "task:T",
+            "fields": {
+              "reason": "Initial declared approach",
+              "display_order": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ]
+            }
+          }
+        ],
+        "relations": [
+          {
+            "key": "initial-agreement",
+            "kind": "task.initial_agreement",
+            "anchor": {
+              "local": "created"
+            },
+            "source": {
+              "local": "created"
+            },
+            "target": {
+              "local": "agreement"
+            },
+            "fields": {}
+          },
+          {
+            "key": "p1-agreement",
+            "kind": "plan.agreement",
+            "anchor": {
+              "local": "P1"
+            },
+            "source": {
+              "local": "P1"
+            },
+            "target": {
+              "local": "agreement"
+            },
+            "fields": {}
+          },
+          {
+            "key": "p1-member-A",
+            "kind": "plan.has_intent",
+            "anchor": {
+              "local": "P1"
+            },
+            "source": {
+              "local": "P1"
+            },
+            "target": {
+              "local": "A"
+            },
+            "fields": {}
+          },
+          {
+            "key": "p1-member-B",
+            "kind": "plan.has_intent",
+            "anchor": {
+              "local": "P1"
+            },
+            "source": {
+              "local": "P1"
+            },
+            "target": {
+              "local": "B"
+            },
+            "fields": {}
+          },
+          {
+            "key": "p1-member-C",
+            "kind": "plan.has_intent",
+            "anchor": {
+              "local": "P1"
+            },
+            "source": {
+              "local": "P1"
+            },
+            "target": {
+              "local": "C"
+            },
+            "fields": {}
+          },
+          {
+            "key": "p1-member-D",
+            "kind": "plan.has_intent",
+            "anchor": {
+              "local": "P1"
+            },
+            "source": {
+              "local": "P1"
+            },
+            "target": {
+              "local": "D"
+            },
+            "fields": {}
+          },
+          {
+            "key": "p1-dependency-B-A",
+            "kind": "plan.depends_on",
+            "anchor": {
+              "local": "P1"
+            },
+            "source": {
+              "local": "B"
+            },
+            "target": {
+              "local": "A"
+            },
+            "fields": {}
+          },
+          {
+            "key": "p1-dependency-C-B",
+            "kind": "plan.depends_on",
+            "anchor": {
+              "local": "P1"
+            },
+            "source": {
+              "local": "C"
+            },
+            "target": {
+              "local": "B"
+            },
+            "fields": {}
+          },
+          {
+            "key": "p1-dependency-D-A",
+            "kind": "plan.depends_on",
+            "anchor": {
+              "local": "P1"
+            },
+            "source": {
+              "local": "D"
+            },
+            "target": {
+              "local": "A"
+            },
+            "fields": {}
+          }
+        ],
+        "head_changes": [
+          {
+            "owner": "task:T",
+            "slot": "agreement",
+            "expected": null,
+            "target": {
+              "local": "agreement"
+            },
+            "basis": {
+              "local": "created"
+            }
+          },
+          {
+            "owner": "task:T",
+            "slot": "plan",
+            "expected": null,
+            "target": {
+              "local": "P1"
+            },
+            "basis": {
+              "local": "P1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "digest": "fc0382006632bb966786026c1510718df926ba3f2caef30b8bfee95b879c6a2b",
+      "body": {
+        "format": "p3-illustration-g01-g02",
+        "store": "fixture-store",
+        "nonce": "00000000000000000000000000000002",
+        "participants": [
+          {
+            "owner": "task:T",
+            "sequence": 2,
+            "previous": {
+              "commit": "d7c89705a8426f6998175fee26457e388c22b2c460411dea768865c5d8c7aa7e",
+              "sequence": 1
+            },
+            "mode": "write"
+          }
+        ],
+        "nodes": [
+          {
+            "key": "B2",
+            "kind": "intent",
+            "owner": "task:T",
+            "fields": {
+              "key": "B",
+              "intention": "Analyze by industry"
+            }
+          },
+          {
+            "key": "P2",
+            "kind": "plan",
+            "owner": "task:T",
+            "fields": {
+              "reason": "Change one method while retaining the agreement",
+              "display_order": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ]
+            }
+          }
+        ],
+        "relations": [
+          {
+            "key": "b2-revises",
+            "kind": "intent.revises",
+            "anchor": {
+              "local": "B2"
+            },
+            "source": {
+              "local": "B2"
+            },
+            "target": {
+              "store": "fixture-store",
+              "commit": "d7c89705a8426f6998175fee26457e388c22b2c460411dea768865c5d8c7aa7e",
+              "key": "B"
+            },
+            "fields": {}
+          },
+          {
+            "key": "p2-revises",
+            "kind": "plan.revises",
+            "anchor": {
+              "local": "P2"
+            },
+            "source": {
+              "local": "P2"
+            },
+            "target": {
+              "store": "fixture-store",
+              "commit": "d7c89705a8426f6998175fee26457e388c22b2c460411dea768865c5d8c7aa7e",
+              "key": "P1"
+            },
+            "fields": {}
+          },
+          {
+            "key": "p2-agreement",
+            "kind": "plan.agreement",
+            "anchor": {
+              "local": "P2"
+            },
+            "source": {
+              "local": "P2"
+            },
+            "target": {
+              "store": "fixture-store",
+              "commit": "d7c89705a8426f6998175fee26457e388c22b2c460411dea768865c5d8c7aa7e",
+              "key": "agreement"
+            },
+            "fields": {}
+          },
+          {
+            "key": "p2-member-A",
+            "kind": "plan.has_intent",
+            "anchor": {
+              "local": "P2"
+            },
+            "source": {
+              "local": "P2"
+            },
+            "target": {
+              "store": "fixture-store",
+              "commit": "d7c89705a8426f6998175fee26457e388c22b2c460411dea768865c5d8c7aa7e",
+              "key": "A"
+            },
+            "fields": {}
+          },
+          {
+            "key": "p2-member-B",
+            "kind": "plan.has_intent",
+            "anchor": {
+              "local": "P2"
+            },
+            "source": {
+              "local": "P2"
+            },
+            "target": {
+              "local": "B2"
+            },
+            "fields": {}
+          },
+          {
+            "key": "p2-member-C",
+            "kind": "plan.has_intent",
+            "anchor": {
+              "local": "P2"
+            },
+            "source": {
+              "local": "P2"
+            },
+            "target": {
+              "store": "fixture-store",
+              "commit": "d7c89705a8426f6998175fee26457e388c22b2c460411dea768865c5d8c7aa7e",
+              "key": "C"
+            },
+            "fields": {}
+          },
+          {
+            "key": "p2-member-D",
+            "kind": "plan.has_intent",
+            "anchor": {
+              "local": "P2"
+            },
+            "source": {
+              "local": "P2"
+            },
+            "target": {
+              "store": "fixture-store",
+              "commit": "d7c89705a8426f6998175fee26457e388c22b2c460411dea768865c5d8c7aa7e",
+              "key": "D"
+            },
+            "fields": {}
+          },
+          {
+            "key": "p2-dependency-B-A",
+            "kind": "plan.depends_on",
+            "anchor": {
+              "local": "P2"
+            },
+            "source": {
+              "local": "B2"
+            },
+            "target": {
+              "store": "fixture-store",
+              "commit": "d7c89705a8426f6998175fee26457e388c22b2c460411dea768865c5d8c7aa7e",
+              "key": "A"
+            },
+            "fields": {}
+          },
+          {
+            "key": "p2-dependency-C-B",
+            "kind": "plan.depends_on",
+            "anchor": {
+              "local": "P2"
+            },
+            "source": {
+              "store": "fixture-store",
+              "commit": "d7c89705a8426f6998175fee26457e388c22b2c460411dea768865c5d8c7aa7e",
+              "key": "C"
+            },
+            "target": {
+              "local": "B2"
+            },
+            "fields": {}
+          },
+          {
+            "key": "p2-dependency-D-A",
+            "kind": "plan.depends_on",
+            "anchor": {
+              "local": "P2"
+            },
+            "source": {
+              "store": "fixture-store",
+              "commit": "d7c89705a8426f6998175fee26457e388c22b2c460411dea768865c5d8c7aa7e",
+              "key": "D"
+            },
+            "target": {
+              "store": "fixture-store",
+              "commit": "d7c89705a8426f6998175fee26457e388c22b2c460411dea768865c5d8c7aa7e",
+              "key": "A"
+            },
+            "fields": {}
+          }
+        ],
+        "head_changes": [
+          {
+            "owner": "task:T",
+            "slot": "plan",
+            "expected": {
+              "store": "fixture-store",
+              "commit": "d7c89705a8426f6998175fee26457e388c22b2c460411dea768865c5d8c7aa7e",
+              "key": "P1"
+            },
+            "target": {
+              "local": "P2"
+            },
+            "basis": {
+              "local": "P2"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "expected_reading": {
+    "P1": {
+      "store": "fixture-store",
+      "commit": "d7c89705a8426f6998175fee26457e388c22b2c460411dea768865c5d8c7aa7e",
+      "key": "P1"
+    },
+    "P2": {
+      "store": "fixture-store",
+      "commit": "fc0382006632bb966786026c1510718df926ba3f2caef30b8bfee95b879c6a2b",
+      "key": "P2"
+    },
+    "shared_intents": [
+      {
+        "store": "fixture-store",
+        "commit": "d7c89705a8426f6998175fee26457e388c22b2c460411dea768865c5d8c7aa7e",
+        "key": "A"
+      },
+      {
+        "store": "fixture-store",
+        "commit": "d7c89705a8426f6998175fee26457e388c22b2c460411dea768865c5d8c7aa7e",
+        "key": "C"
+      },
+      {
+        "store": "fixture-store",
+        "commit": "d7c89705a8426f6998175fee26457e388c22b2c460411dea768865c5d8c7aa7e",
+        "key": "D"
+      }
+    ],
+    "old_B": {
+      "store": "fixture-store",
+      "commit": "d7c89705a8426f6998175fee26457e388c22b2c460411dea768865c5d8c7aa7e",
+      "key": "B"
+    },
+    "new_B": {
+      "store": "fixture-store",
+      "commit": "fc0382006632bb966786026c1510718df926ba3f2caef30b8bfee95b879c6a2b",
+      "key": "B2"
+    },
+    "warning": "C keeps its intention identity but its Plan-local prerequisite changed. No result or review transfer is inferred.",
+    "read_only_library": {
+      "owner": "library:L",
+      "observed_head": null,
+      "advances_library_history": false
+    }
+  }
+}

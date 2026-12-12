@@ -1,0 +1,35 @@
+[
+  {
+    "command": "timeout 600 env PYTHONDONTWRITEBYTECODE=1 TMPDIR=<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s0-verifier-r1/tmp .evaluation/kernel-process/afkg-20261209/env/bin/python -B -m dev.run_tests skills/fairy/scripts/astrofairy/tests skills/fairy/scripts test_process_contracts.py",
+    "chunk_id": "b1e559",
+    "wall_time_seconds": 1.001999143,
+    "session_id": 42409,
+    "original_token_count": 48,
+    "output": "test_assessment_and_export_observation_require_real_utc_times (astrofairy.tests.test_process_contracts.ProcessContractTests.test_assessment_and_export_observation_require_real_utc_times) ... ",
+    "original_returned_command_text_sha256": "3e264e92f4b7c60b0d0d8f0c58380b72b358478a8c0481eb72744bc8e08f6127",
+    "original_returned_output_text_sha256": "4832c51854c2cfeefed6141959ba41a74e27e31d06720bf1374d6fa1c031b28e",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  },
+  {
+    "command": "timeout 600 env PYTHONDONTWRITEBYTECODE=1 TMPDIR=<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s0-verifier-r1/tmp .evaluation/kernel-process/afkg-20261209/env/bin/python -B -m dev.run_tests dev/tests . test_process_workflow.py",
+    "chunk_id": "ea2ed5",
+    "wall_time_seconds": 0.59960165,
+    "exit_code": 0,
+    "original_token_count": 449,
+    "output": "test_b_cv01_o02_missing_s003_cannot_pass_on_output_name_alone (dev.tests.test_process_workflow.ProcessWorkflowTests.test_b_cv01_o02_missing_s003_cannot_pass_on_output_name_alone) ... ok\ntest_complete_loading_and_step_bindings_pass (dev.tests.test_process_workflow.ProcessWorkflowTests.test_complete_loading_and_step_bindings_pass) ... ok\ntest_declared_requirements_cannot_shrink_the_frozen_policy (dev.tests.test_process_workflow.ProcessWorkflowTests.test_declared_requirements_cannot_shrink_the_frozen_policy) ... ok\ntest_missing_role_or_template_or_original_receipt_fails_closed (dev.tests.test_process_workflow.ProcessWorkflowTests.test_missing_role_or_template_or_original_receipt_fails_closed) ... ok\ntest_nonexistent_section_or_range_endpoint_fails (dev.tests.test_process_workflow.ProcessWorkflowTests.test_nonexistent_section_or_range_endpoint_fails) ... ok\ntest_offline_viewer_guard_detects_js_or_embedded_notice_loss (dev.tests.test_process_workflow.ProcessWorkflowTests.test_offline_viewer_guard_detects_js_or_embedded_notice_loss) ... ok\ntest_original_method_drift_fails (dev.tests.test_process_workflow.ProcessWorkflowTests.test_original_method_drift_fails) ... ok\ntest_public_offline_check_does_not_claim_original_verification (dev.tests.test_process_workflow.ProcessWorkflowTests.test_public_offline_check_does_not_claim_original_verification) ... ok\ntest_receipt_outside_frozen_input_or_modified_source_fails (dev.tests.test_process_workflow.ProcessWorkflowTests.test_receipt_outside_frozen_input_or_modified_source_fails) ... ok\ntest_source_path_cannot_escape_or_redirect (dev.tests.test_process_workflow.ProcessWorkflowTests.test_source_path_cannot_escape_or_redirect) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.536s\n\nOK\n",
+    "original_returned_command_text_sha256": "4a9a2a66523aea8507c50512c0963147e62258805d59d6137917385ae8519ad5",
+    "original_returned_output_text_sha256": "e887c77ac90483ecbd2db7f33aac2538fd593c43334c18337948227e31981c6a",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  },
+  {
+    "command": "timeout 600 env PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1 .evaluation/kernel-process/afkg-20261209/env/bin/python -B dev/lock_dependencies.py --check",
+    "chunk_id": "5efce1",
+    "wall_time_seconds": 0.791389932,
+    "exit_code": 0,
+    "original_token_count": 25,
+    "output": "Dependency profiles agree with their official snapshots: {'profiles': {'core': 11, 'search': 41}}\n",
+    "original_returned_command_text_sha256": "977a8abd691fb76b1aac064a3106048014460509280a055ce28c8cc494358b42",
+    "original_returned_output_text_sha256": "56e2ee59020dd970e658538bab5f1ac98208a2921667ed3e1beaee3559538841",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  }
+]

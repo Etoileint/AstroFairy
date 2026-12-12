@@ -1,0 +1,102 @@
+from __future__ import annotations
+import json
+import os
+from pathlib import Path
+from astrofairy import Workshop
+from astrofairy._contracts import canonical, parse_json
+from astrofairy._documents import freeze
+from astrofairy._errors import FairyError
+from astrofairy._graph import GraphRead, Owner
+from astrofairy._presentation import read_document
+from astrofairy.tests._support import LiteralSearch
+from astrofairy.tests.test_process_package import proposal
+
+base=Path(os.environ['AFKG_VERIFIER_RUN_ROOT'])
+home=base/'capability-matrix-home'
+assert not home.exists()
+rows=[]
+with Workshop(home,search=LiteralSearch(home)) as w:
+    source=w.start('Synthetic original source with fixed capture')
+    w.submit(source,{'op':'close','outcome':'cancelled'})
+    learned=w.submit(source,{'op':'learn'})
+    child=learned['learning_task']
+    child_view=w.state(child)
+    captured=child_view.captured_sources[0]
+    document=captured['document']
+    locator=child_view.inputs[0]['ref']
+    locator_bytes=w.store.get(locator)
+    f=base/'same-locator.json';f.write_bytes(locator_bytes);f.chmod(0o600)
+    ordinary=w.start('Only a byte-identical locator input',inputs=[f])
+    refs={}
+    for label,evidence in [
+        ('typed',[{'id':'capture','type':'local','records':[learned['source']],'note':'Exact typed capture'}]),
+        ('birth',[{'id':'birth','type':'local','records':[w.state(source).created],'note':'Birth Ref is not a captured source'}]),
+        ('external',[{'id':'external','type':'external','source':document,'note':'Same document hash declaration is not local authority'}]),
+    ]:
+        candidate=w.library.propose({**proposal(),'name':'r3-'+label,'evidence':evidence})
+        refs[label]=w.validation_task(candidate)
+    tasks={'source':source,'learning':child,'validation-typed':refs['typed'],'ordinary-locator':ordinary,'validation-birth':refs['birth'],'validation-external':refs['external']}
+    baseline=w.store.graph().proof()
+    for label,task in tasks.items():
+        expected=label in {'source','learning','validation-typed'}
+        try:
+            text=parse_json(read_document(home,document,task=task,pointer='/feedback')['text'])
+            assert expected and text==[],(label,text)
+            access=True
+        except FairyError as exc:
+            assert not expected and exc.code=='permission',(label,exc.code)
+            access=False
+        with GraphRead.open(home,task=task) as reader:
+            try:
+                resolved=reader.resolve(learned['source'])
+                assert label in {'learning','validation-typed'} and resolved['kind']=='source.captured',label
+                record=True
+            except FairyError as exc:
+                assert label not in {'learning','validation-typed'} and exc.code=='not_found',(label,exc.code)
+                record=False
+        rows.append({'task_kind':label,'document_read':access,'typed_record_resolve':record,'has_captured_sources':bool(w.state(task).captured_sources)})
+    assert w.store.graph().proof()==baseline
+    assert w.state(ordinary).inputs[0]['ref']==locator
+    source_head=w.store.graph().head(Owner('task',source).value())
+    tool_rows=[]
+    for label in ['learning','ordinary-locator','validation-typed']:
+        task=tasks[label]
+        result=w.invoke(task,'content.read',{'ref':locator})
+        allowed=label in {'learning','ordinary-locator'}
+        if allowed:
+            assert result['status']=='ok' and parse_json(result['result']['text'])['document']==document
+        else:
+            assert result['status']=='error' and result['result']['error']=='permission'
+        root_result=w.invoke(task,'content.read',{'ref':document})
+        assert root_result['status']=='error' and root_result['result']['error']=='permission'
+        tool_rows.append({'task_kind':label,'locator_blob_allowed':allowed,'root_hash_not_a_blob_grant':True,'actual_call':root_result['call'],'actual_observation':root_result['record']})
+    assert w.store.graph().head(Owner('task',source).value())==source_head
+    late=w.submit(source,{'op':'feedback','text':'Synthetic source FUTURE secret beyond captured cut'})['record']
+    future_doc=freeze(home,{'future':'Synthetic future private document'},task=source)['document']
+    same_value={'same':'Synthetic equal body across owners'}
+    owned_a=freeze(home,same_value,task=source)['document']
+    owned_b=freeze(home,same_value,task=ordinary)['document']
+    assert owned_a!=owned_b
+    assert parse_json(read_document(home,owned_b,task=ordinary)['text'])==same_value
+    read_only_proof=w.store.graph().proof()
+    future_rows=[]
+    for label in ['learning','validation-typed','ordinary-locator','validation-birth','validation-external']:
+        task=tasks[label]
+        for doc in [future_doc,owned_a]:
+            try:read_document(home,doc,task=task)
+            except FairyError as exc:assert exc.code=='permission',(label,exc.code)
+            else:raise AssertionError(('Uncaptured document leaked',label))
+        with GraphRead.open(home,task=task) as reader:
+            cut=reader.task_view().cut
+            for full in [False,True]:
+                try:reader.resolve(late,**({'cut':cut} if full else {}))
+                except FairyError as exc:assert exc.code=='not_found',(label,full,exc.code)
+                else:raise AssertionError(('Future Ref leaked',label,full))
+            if label in {'learning','validation-typed'}:
+                frame=reader.query({'kind':'neighborhood','roots':[learned['source']],'depth':1,'direction':'both'})
+                assert all(n['owner']!={'type':'task','id':source} for n in frame['nodes'])
+                assert any(r['kind']=='source.captured.captured_from' and r['target_visibility']=='reference-only' for r in frame['relations'])
+                assert parse_json(read_document(home,document,task=task,pointer='/feedback')['text'])==[]
+        future_rows.append({'task_kind':label,'local_and_full_future_ref_denied':True,'uncaptured_documents_denied':True})
+    assert w.store.graph().proof()==read_only_proof
+    print(json.dumps({'status':'verified','matrix':rows,'public_tool_calls':tool_rows,'future_boundaries':future_rows,'byte_identical_locator_not_document_grant':True,'equal_body_owner_roots_differ':True,'queries_no_fact_writes':True,'source_head_unchanged_by_child_tools':True,'boundary':'Actual public Workshop/GraphRead/read_document/content.read; no product return mocked. content.read legitimately grants captured blob bytes, distinct from typed source/document authority; calls produce their own real Call/Observation.'}))

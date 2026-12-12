@@ -1,0 +1,23 @@
+{
+  "step_id": "S3.01-05 affected component",
+  "name": "plan",
+  "source_inventory": "sources.json",
+  "input_inventory": "commands.json; approved MC4/S3 in s3-preimplementation plus current task",
+  "argv": [
+    "<project>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "dev.run_tests",
+    "skills/fairy/scripts/astrofairy/tests",
+    "skills/fairy/scripts",
+    "test_process_plan.py"
+  ],
+  "environment": "environment.json",
+  "started_at": "2026-12-09T22:34:00.501901+00:00",
+  "ended_at": "2026-12-09T22:34:40.175738+00:00",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_dependency_cycle_is_rejected_without_advancing_the_task (astrofairy.tests.test_process_plan.ProcessPlanTests.test_dependency_cycle_is_rejected_without_advancing_the_task) ... ok\ntest_empty_library_requires_an_explicit_plan_and_confirmation (astrofairy.tests.test_process_plan.ProcessPlanTests.test_empty_library_requires_an_explicit_plan_and_confirmation) ... ok\ntest_explicit_replacement_mapping_preserves_topology_when_a_key_changes (astrofairy.tests.test_process_plan.ProcessPlanTests.test_explicit_replacement_mapping_preserves_topology_when_a_key_changes) ... ok\ntest_maximum_plan_members_and_dependencies_are_supported_together (astrofairy.tests.test_process_plan.ProcessPlanTests.test_maximum_plan_members_and_dependencies_are_supported_together) ... ok\ntest_omitted_dependencies_drop_removed_incident_edges (astrofairy.tests.test_process_plan.ProcessPlanTests.test_omitted_dependencies_drop_removed_incident_edges) ... ok\ntest_patch_changes_only_b_and_reuses_a_c_with_plan_local_and_edges (astrofairy.tests.test_process_plan.ProcessPlanTests.test_patch_changes_only_b_and_reuses_a_c_with_plan_local_and_edges) ... ok\ntest_pure_reader_and_command_view_agree_at_the_same_cut (astrofairy.tests.test_process_plan.ProcessPlanTests.test_pure_reader_and_command_view_agree_at_the_same_cut) ... ok\ntest_same_key_does_not_implicitly_replace_an_intent (astrofairy.tests.test_process_plan.ProcessPlanTests.test_same_key_does_not_implicitly_replace_an_intent) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 39.424s\n\nOK\n",
+  "source_unchanged": true,
+  "limits": "Executor observation at exact source; not independent acceptance or user gate. Old failed/unknown observations remain."
+}

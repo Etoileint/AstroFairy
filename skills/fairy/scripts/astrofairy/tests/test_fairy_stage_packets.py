@@ -23,7 +23,7 @@ class FairyStagePacketTests(WorkshopTest):
     def test_next_stage_packet_templates_and_completion(self) -> None:
         task = self.workshop.start("Stage packet")
         packet = self.workshop.next(task)
-        self.assertEqual(packet["stage_packet_version"], 2)
+        self.assertEqual(packet["stage_packet_version"], 3)
         self.assertEqual(packet["action"], "refine")
         self.assertEqual(packet["payload"]["op"], "revise")
         self.assertFalse(packet["acceptance"]["provisional_refined"])
@@ -36,15 +36,19 @@ class FairyStagePacketTests(WorkshopTest):
                 "goal": packet["goal"],
                 "criteria": packet["criteria"],
                 "reason": "Refine for the actual task",
+                "expected_agreement": self.workshop.state(task).agreement,
             },
         )
+        packet = self.workshop.next(task)
+        self.assertEqual((packet["action"], packet["payload"]["op"]), ("plan", "plan"))
+        self.prepare_task(task)
         packet = self.workshop.next(task)
         self.assertEqual((packet["action"], packet["payload"]["op"]), ("produce", "request"))
         request = self.workshop.submit(task, packet["payload"])
         report = self.workshop.submit(
             task,
             {"op": "report", "call": request["call"], "text": "result", "path": "result.md"},
-        )
+        )["outputs"][0]
         packet = self.workshop.next(task)
         self.assertEqual((packet["action"], packet["payload"]["op"]), ("publish", "publish"))
         self.assertEqual(packet["payload"]["members"][0]["ref"], report["ref"])
@@ -74,7 +78,12 @@ class FairyStagePacketTests(WorkshopTest):
         self.assertEqual(packet["action"], "review")
         self.assertEqual(
             packet["payload"],
-            {"op": "check", "criterion": "usable", "expected_seq": packet["seq"]},
+            {
+                "op": "check",
+                "criterion": "usable",
+                "expected_seq": packet["seq"],
+                "expected_context": packet["expected_context"],
+            },
         )
 
     def test_prepare_delivery_captures_publishes_and_checks(self) -> None:
@@ -93,6 +102,7 @@ class FairyStagePacketTests(WorkshopTest):
                 "required_roles": ["report", "data"],
             },
         )
+        self.prepare_task(task)
         workspace = Path(self.workshop.next(task)["workspace"])
         (workspace / "report.md").write_text("report body", encoding="utf-8")
         (workspace / "data.csv").write_text("a,1\n", encoding="utf-8")
@@ -102,12 +112,16 @@ class FairyStagePacketTests(WorkshopTest):
                 {"path": "report.md", "role": "report"},
                 {"path": "data.csv", "role": "data", "media_type": "text/csv"},
             ),
+            expected_context=self.workshop.state(task).context,
         )
         self.assertEqual([member["role"] for member in result["members"]], ["report", "data"])
         self.assertEqual([check["result"]["verdict"] for check in result["checks"]], ["pass"])
         self.assertFalse(self.workshop.state(task).complete())
         self.semantic(task)
-        response = self.workshop.submit(task, {"op": "close", "outcome": "complete"})
+        response = self.workshop.submit(
+            task,
+            {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+        )
         delivery = response["delivery"]
         self.assertEqual(delivery["state"], "validated")
         self.assertEqual(sorted(delivery["files"]), ["data.csv", "report.md"])
@@ -117,6 +131,7 @@ class FairyStagePacketTests(WorkshopTest):
             "Resume preparation",
             spec={"criteria": [{"id": "goal", "description": "Relevant", "checker": "semantic"}]},
         )
+        self.prepare_task(task)
         workspace = Path(self.workshop.next(task)["workspace"])
         (workspace / "a.txt").write_text("a", encoding="utf-8")
         with self.assertRaises(FairyError) as caught:
@@ -126,10 +141,18 @@ class FairyStagePacketTests(WorkshopTest):
                     {"path": "a.txt", "role": "main"},
                     {"path": "b.txt", "role": "main"},
                 ),
+                expected_context=self.workshop.state(task).context,
             )
         self.assertEqual(caught.exception.details["completed"], ["a.txt"])
         self.assertEqual(caught.exception.details["remaining"], ["b.txt"])
         self.assertIn("seq", caught.exception.details)
+        with self.assertRaises(FairyError) as repeated:
+            self.workshop.prepare_delivery(
+                task,
+                self.plan({"path": "b.txt", "role": "main"}),
+                expected_context=self.workshop.state(task).context,
+            )
+        self.assertEqual(repeated.exception.details["completed"], ["a.txt"])
         (workspace / "b.txt").write_text("b", encoding="utf-8")
         calls = len(self.workshop.state(task).calls)
         result = self.workshop.prepare_delivery(
@@ -138,6 +161,7 @@ class FairyStagePacketTests(WorkshopTest):
                 {"path": "a.txt", "role": "main"},
                 {"path": "b.txt", "role": "main"},
             ),
+            expected_context=self.workshop.state(task).context,
         )
         self.assertEqual(result["reused_members"], ["a.txt"])
         self.assertEqual(len(self.workshop.state(task).calls), calls + 1)
@@ -148,12 +172,14 @@ class FairyStagePacketTests(WorkshopTest):
                     {"path": "a.txt", "role": "main"},
                     {"path": "b.txt", "role": "main"},
                 ),
+                expected_context=self.workshop.state(task).context,
             )["published"].get("reused"),
             True,
         )
 
     def test_prepare_delivery_rejects_invalid_plans_and_closed_tasks(self) -> None:
         task = self.workshop.start("Invalid plans")
+        self.prepare_task(task)
         workspace = Path(self.workshop.next(task)["workspace"])
         (workspace / "a.txt").write_text("a", encoding="utf-8")
         variants = [
@@ -171,11 +197,16 @@ class FairyStagePacketTests(WorkshopTest):
         ]
         for plan in variants:
             with self.subTest(plan=plan), self.assertRaises(FairyError):
-                self.workshop.prepare_delivery(task, plan)
+                self.workshop.prepare_delivery(task, plan, expected_context=self.workshop.state(task).context)
         closed = self.workshop.start("Closed")
+        self.prepare_task(task)
         self.workshop.submit(closed, {"op": "close", "outcome": "cancelled"})
         with self.assertRaises(FairyError):
-            self.workshop.prepare_delivery(closed, self.plan({"path": "a.txt", "role": "main"}))
+            self.workshop.prepare_delivery(
+                closed,
+                self.plan({"path": "a.txt", "role": "main"}),
+                expected_context=self.workshop.state(closed).context,
+            )
 
     def test_prepare_delivery_cli_uses_the_recorded_composite(self) -> None:
         task = self.workshop.start(
@@ -192,10 +223,13 @@ class FairyStagePacketTests(WorkshopTest):
                 ]
             },
         )
+        self.prepare_task(task)
         workspace = Path(self.workshop.next(task)["workspace"])
         (workspace / "report.md").write_text("content", encoding="utf-8")
         plan = Path(self.temporary.name) / "plan.json"
         plan.write_text(json.dumps({"members": [{"path": "report.md", "role": "report"}]}), encoding="utf-8")
+        context = plan.with_name("context.json")
+        context.write_text(json.dumps(self.workshop.state(task).context), encoding="utf-8")
         result = subprocess.run(
             [
                 sys.executable,
@@ -208,6 +242,8 @@ class FairyStagePacketTests(WorkshopTest):
                 task,
                 "--members",
                 str(plan),
+                "--expected-context",
+                str(context),
             ],
             cwd=ROOT,
             capture_output=True,
@@ -218,4 +254,4 @@ class FairyStagePacketTests(WorkshopTest):
         self.assertEqual(result.returncode, 0, result.stderr)
         payload = json.loads(result.stdout)
         self.assertEqual([member["path"] for member in payload["members"]], ["report.md"])
-        self.assertEqual(payload["next"]["action"], "review")
+        self.assertEqual(self.workshop.next(task)["action"], "review")

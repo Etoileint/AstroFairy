@@ -1,0 +1,23 @@
+{
+  "step_id": "S4.01-06 affected component",
+  "name": "native",
+  "source_inventory": "sources.json",
+  "input_inventory": "commands.json; approved MC4/S4 in s3-preimplementation plus current task",
+  "argv": [
+    "<project>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "dev.run_tests",
+    "skills/fairy/scripts/astrofairy/tests",
+    "skills/fairy/scripts",
+    "test*.py"
+  ],
+  "environment": "environment.json",
+  "started_at": "2026-12-10T09:35:28.683385+00:00",
+  "ended_at": "2026-12-10T09:35:28.915950+00:00",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Test discovery errors:\nFailed to import test module: astrofairy.tests\nTraceback (most recent call last):\n  File \"<base-python>/lib/python3.12/unittest/loader.py\", line 429, in _find_test_path\n    package = self._get_module_from_name(name)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<base-python>/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"<project>/skills/fairy/scripts/astrofairy/__init__.py\", line 7, in <module>\n    from astrofairy._runtime import Workshop\n  File \"<project>/skills/fairy/scripts/astrofairy/_runtime.py\", line 30, in <module>\n    from astrofairy._store import Store\n  File \"<project>/skills/fairy/scripts/astrofairy/_store.py\", line 25, in <module>\n    from astrofairy._graph import (\nImportError: cannot import name '_model' from 'astrofairy._graph' (<project>/skills/fairy/scripts/astrofairy/_graph.py)\n\n",
+  "source_unchanged": true,
+  "limits": "Executor observation at exact source; not independent acceptance or user gate. Old failed/unknown observations remain."
+}

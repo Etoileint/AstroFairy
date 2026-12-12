@@ -1,0 +1,70 @@
+from __future__ import annotations
+import json
+import os
+import uuid
+from copy import deepcopy
+from pathlib import Path
+from astrofairy import Workshop
+from astrofairy._contracts import canonical
+from astrofairy._errors import FairyError
+from astrofairy._graph import CommitAuthority,Owner,RecordRef,parse_commit
+from astrofairy._kernel import TaskView
+from astrofairy._sources import capture_source
+from astrofairy.tests._support import LiteralSearch
+
+base=Path(os.environ['AFKG_VERIFIER_RUN_ROOT']);rows=[]
+def snapshot(w):
+    history=w.store.graph();owners={canonical(r['owner']).decode():r['owner'] for r in history.records()}
+    counts={name:w.store.connection.execute('SELECT count(*) FROM "'+name.replace('"','""')+'"').fetchone()[0] for (name,) in w.store.connection.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").fetchall()}
+    return {'proof':history.proof(),'heads':{key:history.head(owner) for key,owner in sorted(owners.items())},'tasks':sorted({r['owner']['id'] for r in history.records() if r['kind']=='task.created'}),'counts':counts}
+for attack in ['stale-capture-cut','assessment-identity','cross-batch-capture','missing-child-pin','valid-control']:
+    home=base/('source-batch-'+attack);assert not home.exists()
+    with Workshop(home,search=LiteralSearch(home)) as w:
+        source=w.start('Synthetic source batch closed-contract attack')
+        w.submit(source,{'op':'close','outcome':'cancelled'})
+        original=w.submit(source,{'op':'learn'})
+        old_child=original['learning_task'];old_view=w.state(old_child)
+        old_locator=old_view.inputs[0]['ref'];old_capture=old_view.captured_sources[0]
+        w.submit(source,{'op':'feedback','text':'Synthetic changed source before new source batch'})
+        hist=w.store.graph();owner=Owner('task',source);head=hist.head(owner.value())
+        fixed=hist.close([{'owner':owner.value(),'head':head}],hist.budget)
+        historical=TaskView.from_history(fixed,source,w.store.get);current=w.state(source)
+        value,locator=capture_source(home,historical,{'checker_contracts':current.checker_contracts,'issues':current.issues(),'unresolved_failures':current.unresolved_failures(),'acceptance_complete':current.complete()})
+        encoded=canonical(locator);locator_ref=w.store.put(encoded)
+        body=hist.commits()[original['record']['commit']].value();body['nonce']=uuid.uuid4().hex
+        child=uuid.uuid4().hex
+        for footprint in body['footprints']:
+            if footprint['owner']==owner.value():footprint.update(expected_head=head,next_seq=head['seq']+1)
+            elif footprint['owner']=={'type':'task','id':old_child}:footprint['owner']={'type':'task','id':child}
+        for record in body['records']:
+            if record['owner']=={'type':'task','id':old_child}:record['owner']={'type':'task','id':child}
+            if record['kind']=='source.captured':record['value']=deepcopy(value)
+            if record['kind']=='content' and record['value']['ref']==old_locator:record['value']={'ref':locator_ref,'bytes':len(encoded)}
+        for change in body['heads']:
+            if change['owner']=={'type':'task','id':old_child}:change['owner']={'type':'task','id':child}
+        if attack=='stale-capture-cut':
+            for record in body['records']:
+                if record['kind']=='source.captured':record['value']={k:deepcopy(v) for k,v in old_capture.items() if k!='ref'}
+        elif attack=='assessment-identity':
+            for record in body['records']:
+                if record['kind']=='source.captured':record['value']['assessment_identity']='0'*64
+        elif attack=='cross-batch-capture':
+            for relation in body['relations']:
+                if relation['kind'] in {'learning.decision.captured_from','task.created.captured_source'}:relation['target']=original['source']
+        elif attack=='missing-child-pin':body['relations']=[r for r in body['relations'] if r['kind']!='task.created.captured_source']
+        before=snapshot(w)
+        authority=CommitAuthority(frozenset({'learn','start','capture'}),frozenset({Owner('library','personal'),Owner('library','team')}),frozenset({owner,Owner('task',child)}),records=frozenset({RecordRef.parse(original['source'])}))
+        try:commit=w.store.commit(lambda _history:parse_commit(body),authority=authority)
+        except FairyError as exc:
+            assert attack!='valid-control',('Valid neighboring control rejected',exc.code,exc.message)
+            assert exc.code=='integrity_failure',(attack,exc.code,exc.message)
+            assert snapshot(w)==before,('Rejected batch changed main logical state',attack)
+            rows.append({'attack':attack,'error':exc.code,'message':exc.message,'proof_allheads_taskset_main_table_counts_unchanged':True})
+        else:
+            assert attack=='valid-control',('Malformed batch admitted',attack)
+            actual=w.state(child)
+            assert actual.created['commit']==commit.digest and actual.captured_sources[0]['ref']['commit']==commit.digest
+            assert w.state(source).learning_decisions[-1]['learning_task']==child
+            assert w.state(source).seq==head['seq']+1
+            rows.append({'attack':attack,'accepted':True,'actual_parent_child_capture_same_commit':True})
+print(json.dumps({'status':'verified','rows':rows,'boundary':'Actual Store.commit/parse_commit domain admission with explicit trusted writer/owner/record authority, not proof ordinary callers may obtain it. Templates derive from a real successful public learn batch; neighboring valid control must actually commit. Authentic immutable document+locator prepared before each baseline, so rejection invariant concerns main logical state after preparation, not unreferenced staged archive/blob bytes or physical DB pages. No product return mocked.'}))

@@ -1,0 +1,35 @@
+{
+  "get_tight": {
+    "code": "limit",
+    "allocations": 0,
+    "factory_instances": 1,
+    "exhausted": true
+  },
+  "get_after_exhaustion": {
+    "code": "limit",
+    "allocations": 0
+  },
+  "management_positive": {
+    "store": 11,
+    "tasks": 0,
+    "owners": 1,
+    "commits": 1,
+    "records": 3,
+    "relations": 2,
+    "blobs": 3,
+    "assets": 1,
+    "document_nodes": 7,
+    "documents": 1,
+    "limits": {
+      "whole_store_rollback": "not_detectable_without_external_anchor"
+    }
+  },
+  "management_expired": {
+    "code": "deadline",
+    "late_completed_hashes": []
+  },
+  "archive_expired": {
+    "code": "deadline"
+  },
+  "post_failure_audit_reusable": true
+}

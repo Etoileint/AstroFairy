@@ -1,0 +1,170 @@
+from __future__ import annotations
+
+import uuid
+from copy import deepcopy
+from typing import TYPE_CHECKING, Any, Literal, overload
+
+from astrofairy._contracts import canonical, object_value
+from astrofairy._errors import FairyError
+from astrofairy._graph import Owner, model_identity, parse_commit
+
+if TYPE_CHECKING:
+    from astrofairy._graph import Commit, GraphHistory
+
+
+def ref_key(reference: dict[str, Any]) -> str:
+    return canonical(reference).decode("utf-8")
+
+
+class TaskFacts:
+    """One verified task cut and typed birth relations, never a separate fact store."""
+
+    def __init__(self, history: GraphHistory, task: str) -> None:
+        self.history = history
+        self.owner = Owner("task", task)
+        self.head = history.head(self.owner.value())
+        self.heads = history.semantic_heads(self.owner.value())
+        self._records = {ref_key(item["ref"]): item for item in history.records()}
+        self._roles: dict[str, dict[str, list[dict[str, Any]]]] = {}
+        for relation in history.relations():
+            anchor = ref_key(relation["anchor"])
+            self._roles.setdefault(anchor, {}).setdefault(relation["kind"], []).append(relation)
+        sequence = {
+            identity: footprint["next_seq"]
+            for identity, commit in history.commits().items()
+            for footprint in commit.value()["footprints"]
+            if footprint["owner"] == self.owner.value() and footprint["access"] == "write"
+        }
+        self.records = sorted(
+            (item for item in self._records.values() if item["owner"] == self.owner.value()),
+            key=lambda item: (sequence[item["ref"]["commit"]], item["key"]),
+        )
+        self.sequences = sequence
+
+    def _charge(self, count: int = 1) -> None:
+        self.history.consume(count)
+
+    def record(self, reference: dict[str, Any], kind: str | None = None) -> dict[str, Any]:
+        self._charge()
+        item = self._records.get(ref_key(reference))
+        if item is None or (kind is not None and item["kind"] != kind):
+            raise FairyError("integrity_failure", "Task relation does not name the required fact")
+        return deepcopy(item)
+
+    def own(self, reference: dict[str, Any], kind: str | None = None) -> dict[str, Any]:
+        item = self.record(reference, kind)
+        if item["owner"] != self.owner.value():
+            raise FairyError("permission", "Reference does not belong to this task")
+        return item
+
+    def of_kind(self, kind: str) -> list[dict[str, Any]]:
+        self._charge(len(self.records))
+        return [deepcopy(item) for item in self.records if item["kind"] == kind]
+
+    def relations(self, reference: dict[str, Any], role: str) -> list[dict[str, Any]]:
+        item = self.record(reference)
+        values = self._roles.get(ref_key(reference), {}).get(item["kind"] + "." + role, [])
+        self._charge(1 + len(values))
+        return deepcopy(values)
+
+    def targets(self, reference: dict[str, Any], role: str) -> list[dict[str, Any]]:
+        return [item["target"] for item in self.relations(reference, role)]
+
+    @overload
+    def one(
+        self, reference: dict[str, Any], role: str, *, optional: Literal[False] = False
+    ) -> dict[str, Any]: ...
+
+    @overload
+    def one(
+        self, reference: dict[str, Any], role: str, *, optional: Literal[True]
+    ) -> dict[str, Any] | None: ...
+
+    def one(self, reference: dict[str, Any], role: str, *, optional: bool = False) -> dict[str, Any] | None:
+        targets = self.targets(reference, role)
+        if len(targets) == 1:
+            return targets[0]
+        if not targets and optional:
+            return None
+        raise FairyError("integrity_failure", "Required task relation has invalid cardinality")
+
+    def value(self, reference: dict[str, Any], kind: str | None = None) -> dict[str, Any]:
+        return object_value(self.record(reference, kind)["value"])
+
+
+class TaskBatch:
+    """Private domain construction; Store.commit remains the sole fact writer."""
+
+    def __init__(self, history: GraphHistory, task: str, *, reads: tuple[Owner, ...] = ()) -> None:
+        self.facts = TaskFacts(history, task)
+        self.records: list[dict[str, Any]] = []
+        self.relations: list[dict[str, Any]] = []
+        self.heads: list[dict[str, Any]] = []
+        self.reads = reads
+        self.nonce = uuid.uuid4().hex
+
+    def add(self, key: str, kind: str, value: dict[str, Any]) -> dict[str, str]:
+        self.records.append(
+            {"key": key, "owner": self.facts.owner.value(), "kind": kind, "format": 1, "value": value}
+        )
+        return {"local": key}
+
+    def link(
+        self,
+        anchor: dict[str, Any],
+        role: str,
+        target: dict[str, Any],
+        *,
+        source: dict[str, Any] | None = None,
+    ) -> None:
+        record = next(item for item in self.records if item["key"] == anchor.get("local"))
+        self.relations.append(
+            {
+                "key": "edge-" + str(len(self.relations)),
+                "kind": record["kind"] + "." + role,
+                "format": 1,
+                "anchor": anchor,
+                "source": anchor if source is None else source,
+                "target": target,
+                "value": {},
+            }
+        )
+
+    def select(self, slot: str, target: dict[str, Any] | None, *, basis: list[dict[str, Any]]) -> None:
+        self.heads.append(
+            {
+                "owner": self.facts.owner.value(),
+                "slot": "task." + slot,
+                "expected": self.facts.heads.get("task." + slot),
+                "next": target,
+                "basis": basis,
+            }
+        )
+
+    def seal(self) -> Commit:
+        history = self.facts.history
+        head = self.facts.head
+        footprints = [
+            {
+                "owner": self.facts.owner.value(),
+                "access": "write",
+                "expected_head": head,
+                "next_seq": 1 if head is None else head["seq"] + 1,
+            },
+            *[
+                {"owner": owner.value(), "access": "read", "expected_head": history.head(owner.value())}
+                for owner in self.reads
+            ],
+        ]
+        return parse_commit(
+            {
+                "format": 1,
+                "model": model_identity(),
+                "store": history.store_id,
+                "nonce": self.nonce,
+                "footprints": footprints,
+                "records": self.records,
+                "relations": self.relations,
+                "heads": self.heads,
+            }
+        )

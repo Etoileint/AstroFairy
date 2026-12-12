@@ -1,0 +1,108 @@
+{
+  "kind": "independent_read_only_F02_repair_v2_increment",
+  "object": "AFKG-EX-DISCLOSURE-S6-001",
+  "unit_identity": "/root/awm_intake_verifier",
+  "recorded_at_utc": "2026-12-11T19:35:59.441532+00:00",
+  "phase": "Same R1; source/diagnostic/impact assessment only, no product effects",
+  "input": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/review-projection-index-annex-r1.json",
+    "bytes": 17398,
+    "sha256": "0fd12498f9fdd642b626ddfe80d79011815ad8a41a9665637478cf304a7d5ced"
+  },
+  "identity": "35 source/snapshot pairs verified2d672d/exit0 and end guard e93ba2/exit0, zero mismatches. Prior42/original finding and all failures remain unchanged.",
+  "previous_original": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/verifier-projection-assessment.json",
+    "bytes": 14237,
+    "sha256": "3ece0685b1bf9e34e0b9a4b39c70acb1026ef84ec402ae5bcf61b14256fffc16"
+  },
+  "finding": {
+    "id": "F-EX-DISCLOSURE-S6-02",
+    "severity": "medium",
+    "status": "OPEN",
+    "cluster": "Same unmet resource-combination calibration/avoidable projection cost; no new wave or reset of the actual failure.",
+    "judgment": "v2 is an implementation repair within adopted graph semantics; no new model/H/value identity, persistence authority, resource numeric or GraphRead grant/endpoint choice is introduced by the inspected diff. Actual required combination is still not established."
+  },
+  "independent_source_diff": {
+    "receipt": "fa12ef/exit0",
+    "graph": "Add GraphHistory.sequences(owner) over existing verified _streams and optional exact anchor+kind selection over existing _roles. Unfiltered relations, verification constructor/endpoints/roots and persisted bytes are unchanged in the supplied graph diff.",
+    "task": "TaskFacts stops rebuilding a complete relation-role map and copying every Commit merely to obtain footprint sequence numbers. It queries the same history owner stream and exact roles, after resolving the referenced record through its existing TaskFacts record check.",
+    "library": "LibraryView stops its second whole-history relation-role/footprint grouping. Personal/team owner streams and exact anchored-kind relations supply the same sequence/target data.",
+    "history": "TaskView.history remains the already assessed v1 exact-owned-Ref projection rewrite at H7e8de0bb...; not a new history body in v2.",
+    "test": "Two index-consumer owner regressions are added to the learning owner. They are mechanism-sensitive implementation guards, not new external performance thresholds."
+  },
+  "semantic_root_and_visibility_assessment": [
+    "GraphHistory constructor already validates sealed commits, fixed store, owner streams/prefixes, references/endpoints, ordering and values before consumers receive the instance. Reusing these local indexes does not substitute unchecked strings or a persisted second authority for verification.",
+    "sequences validates Owner and copies identity->sequence from that owner's write stream. The old footprint scan selected the same owner/write sequence. Task record ordering still sorts by sequence/key; Library scope selection remains personal/team.",
+    "relations(anchor,kind) parses exact RecordRef and calls _lookup before using canonical anchor and full kind. Its existing _roles was built from the same ordered expanded relations; deepcopy protects returned targets/source/anchor values. The kind-only form without an anchor explicitly refuses.",
+    "TaskFacts still resolves the record to determine its kind before constructing the full role name. Library.targets still resolves the record kind. Returned projections/heads/targets do not gain an unverified owner or grant.",
+    "No modification to public GraphRead framing/query admission is shown in this source diff. Internal access to verification-closure scopes is not a new permission to disclose them; final GraphRead/Task/Library/privacy negative tests remain required.",
+    "No new root/schema registration is needed for a purely derived index. Existing source/learning/asset/Offer/Bundle root validation and full historical closure must still run; no root shortcut is authorized."
+  ],
+  "budget_assessment": {
+    "important_distinction": "Do not claim every old constructor work count remains numerically identical. Work that is genuinely no longer performed can disappear from accounting; all remaining operations and required verification still consume the existing shared Budget/deadline.",
+    "sequences": "consume(1 + owner stream length) precedes allocating/returning a new dictionary; no full Commit.value copies or foreign-owner footprint scan.",
+    "exact_role_lookup": "GraphHistory._lookup charges1 and checks deadlines; consume(K) charges selectedK and checks deadlines before deepcopy. Absent-kind still charges anchor/check. Missing/corrupt Ref is rejected, not treated as an empty role.",
+    "task_role_query": "TaskFacts.record charges1, then GraphHistory exact lookup charges1+K: total2+K, matching the former record1 plus charge(1+K). Removed constructor-wide E copies/grouping and whole Commit copies are not secretly retained work.",
+    "library_role_query": "Library history.record charges1; exact lookup charges1+K: total2+K. This additionally accounts selected-edge work that previously followed the initial global grouping. Lower constructor cost does not imply all later queries are cheaper.",
+    "v1_history": "TaskView.history own-record and relation projection still charges N+2E as previously assessed. Do not confuse this local invariant with the now changed whole TaskFacts/Library constructor costs.",
+    "limits": "No numeric limits/deadline changes or second Budget factory are in the inspected diff. Exhaustion must still reject; observed whole-chain deadline failure cannot be reclassified as completion from the local test."
+  },
+  "previous_source_gaps": {
+    "inspection_script": {
+      "status": "RESOLVED_FOR_BOUNDED_STATE_ASSERTION",
+      "identity": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s6-next/inspect_joint_v2.py",
+        "bytes": 1266,
+        "sha256": "9b886e2773c069ac397e721c410a2560ba454d1eb8df1ecad6de3a64c47d53c8"
+      },
+      "observation": "Actual source scans verified full graph records, asserts exactly one task.created and zero learning.decision/source.captured, source complete, and unchanged main DB hash across inspection. This supports the supplied bounded poststate on that fixture, not syscall absence, arbitrary host/filesystem effects or an independent replay."
+    },
+    "original_red_green_oracle": {
+      "status": "RESOLVED_FOR_ORIGINAL_SENSITIVITY_BINDING",
+      "identity": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s6-next/source-images/4012a301e11434dae807ce3bb85cdb071bdc15ad83c5cc7db50476ca30c0eb8e",
+        "bytes": 14534,
+        "sha256": "4012a301e11434dae807ce3bb85cdb071bdc15ad83c5cc7db50476ca30c0eb8e"
+      },
+      "observation": "Explicitly allowed original14534B/H4012 is now hashed/read. The original red and green envelopes bind that same source. b85003 statically compares the history regression function AST across H4012, stage7 Hdae9a791 and current Ha8a1ed8f: equal. Earlier limitation is retained historically, not retroactively erased."
+    }
+  },
+  "actual_supplied_outcomes": {
+    "v1_joint": "joint-repair-20261211T191240111736Z.json exit1, UTC19:12:40.401877..19:13:00.801828. atomic-source-and-learning-child is still deadline after13.63035s. Trace advances to child TaskBatch/TaskFacts Owner validation; no completed source-child/asset/readers/recovery chain. This is a real failure, not a closed defect or whole-pipeline timing guarantee.",
+    "index_oracles": "Supplied frozen stage7 task/Library single regressions fail commits.call_count1 vs0. Current learning-index-repairs original raw reports13 methods OK, exit0, UTC19:22:21.009049..19:22:34.509120; graph/task/library runtime hashes bind the inspected current changes. Verifier did not execute them.",
+    "oracle_source_limit": "Current test Ha8a1ed8f differs from that13-method receipt Ha616f723. Red index cases also bind earlier evolving owner files. Current code and supplied raw can be inspected, but no byte-identical-current-owner execution claim is made until final exact evidence.",
+    "cold_fixture": "Allowed prepare_joint_cold.py asserts no referenced document roots/no learning/source, copies an owned synthetic original fact state without unreferenced derived archive/runtime files, then rechecks identical fact proof and absence of the derived archive. Preparation data reports identical main DB hashes. This is a controlled synthetic fork, not certified backup/restore, migration or authority to discard referenced documents.",
+    "stage8_later_failure": "Producer says a later cold joint still fails learn, but this new raw is not in35. Treat that as a disclosed pending failure statement, not independently inspected output. No linked/new root source followed.",
+    "SLO": "No latency/throughput/hard-real-time assertion or successful O16 sample follows from any local timing/lookup observation."
+  },
+  "required_reverification": [
+    "Keep F02 OPEN. Obtain final exact source and complete same-Store maximum legal Plan -> source+child -> real asset validation/adoption/application -> disclosure -> full required-history/readers/fault/recovery evidence. Preserve original failed runs and unchanged shared limits; no atomic splitting or integrity/root skipping.",
+    "Verify new sequences and exact role APIs against full verified-history projections for multiple task/library owners, same batch multi-owner/read-only footprints, absent owner/role, invalid/wrong-store/missing Ref, deterministic order and nested mutation isolation. Check exhausted budgets, deadline and incremental per-query cost; constructors must not build new global truth.",
+    "Rerun task/learning/source false-document/cut/assessment, stale/defer/no-change, source future-history isolation, atomic source/child birth and rollback/unknown. Check Library quality/choice/activation/status and exact source evidence for nonempty source/assets.",
+    "GraphHistory and LibraryView are common consumers: final current owner/native/static/type/resources/codec/backup/restore and applicable GraphRead/disclosure/HTTP/browser/TT2 need source-bound impact evidence, with the read wall respected. Old all-package byte-equality browser envelope is no longer current.",
+    "Bind final three artifacts and offline fixture delivery to final graph/task/library/kernel bytes. No new procurement, model inference, platform/native-human proof or global install inferred."
+  ],
+  "mechanicalization": {
+    "scope": "Extend F02 original candidate mechanism regression with precise owner-stream/exact-role equivalence, deep-copy and actual-budget negatives; bind final actual O16 and current-source affected consumers.",
+    "status": "Candidate test/source and supplier raw observed; no verifier actual execution or permanent-whole-gate claim.",
+    "classification_branch": "New permission/root/value/limit/transaction semantics choice would return to design/user; none identified in this local index reuse. Further encoding-cost repairs require their own exact frozen source and unchanged-semantic assessment, not automatic approval."
+  },
+  "tool_trace": {
+    "identity": "2d672d/0",
+    "actual_diff_and_sources": "fa12ef/0",
+    "source_gap_closure_and_raw": "b85003/0",
+    "final_identity": "e93ba2/0",
+    "private_tools": {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s6-next/verifier-r1/raw/projection-index-tools.private.json",
+      "bytes": 38826,
+      "sha256": "9612f1e671a6d9d16c77147c4f8120c5383f41d0abd6fea89778b521e6e70355"
+    },
+    "persistence": "f74319/0"
+  },
+  "boundaries": {
+    "three_axes": "Same original nonproducer verifier; finite allowed35/prior norms with disclosed producer hints, retained same-AI/history and partial isolation. No fresh/N2/new wave.",
+    "read_wall": "No old whole quality, producer aggregate, STATUS/run/notes/audit/five bodies or nested unlisted body.",
+    "effects": "Only byte/hash/stdlib AST/diff and source/receipt reading plus own evidence writes. No product import/test/SDK/CLI/browser/SQL/install/build/network/model.",
+    "gate": "No S6 acceptance/termination/posterior/publication claim; user remains arbiter."
+  }
+}

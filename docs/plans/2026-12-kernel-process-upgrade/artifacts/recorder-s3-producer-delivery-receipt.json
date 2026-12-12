@@ -1,0 +1,182 @@
+{
+  "artifact_type": "S3 producer delivery supplemental sole recorder receipt",
+  "unit_identity": "/root/awm_recorder",
+  "role": "same user-selected sole recorder",
+  "current_supply_available": true,
+  "recorded_at_utc": "2026-12-10T00:19:04.044764+00:00",
+  "source": {
+    "path": "artifacts/s3-execution-receipt-r1.json",
+    "sha256": "c784377419880d3d54aa1a26b994f9e9889977147919304f40fbbe15f2aece01",
+    "bytes": 11124,
+    "read_level": "only object/recorded_at_utc/executor/state/source_inventory metadata; no scores/receipt logs"
+  },
+  "source_metadata": {
+    "object": "AFKG-EX-S3 v1 R1",
+    "recorded_at_utc": "2026-12-10T00:17:22.101368+00:00",
+    "executor": "/root",
+    "state": "producer_delivered_pending_independent_review_and_user_gate",
+    "source_inventory": {
+      "current_formal_manifest": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-review-input-r1-v2/manifest.json",
+      "sha256": "7ea9a6d956de80cdd333a72931775eac53aa2bacd02be134bb7f63397bb3abdd",
+      "files": 393,
+      "actual_native_code_inventory": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-native-r2/sources.json",
+      "tested_rows": 132,
+      "all_tested_rows_match_current_frozen_code": true,
+      "limits": "Native collector proves its explicit Python/JSON/governance/pyproject inventory stability, not whole389. After native dev build, generated SOURCES drifted; independent stop/new393 preserved. No source result relabeled a whole-current-input pass."
+    }
+  },
+  "previous_receipt": {
+    "path": "artifacts/recorder-s3-dispatch-v2-receipt.json",
+    "sha256": "7ab41322cb06656be71f248a3e8899675499b1060ce1349eb630ba9862752c1b",
+    "bytes": 11480,
+    "unchanged": true
+  },
+  "method_loading": {
+    "current_four_methods": [
+      {
+        "document": "CLAUDE.md",
+        "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+        "bytes": 45685,
+        "read_level": "current byte identity only, original complete/recovery and later FORMATS full-read lineage retained; no new full reread"
+      },
+      {
+        "document": ".claude/skills/awm/SKILL.md",
+        "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+        "bytes": 7866,
+        "read_level": "current byte identity only, original complete/recovery and later FORMATS full-read lineage retained; no new full reread"
+      },
+      {
+        "document": ".claude/skills/awm/PROTOCOL.md",
+        "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+        "bytes": 14511,
+        "read_level": "current byte identity only, original complete/recovery and later FORMATS full-read lineage retained; no new full reread"
+      },
+      {
+        "document": ".claude/skills/awm/FORMATS.md",
+        "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+        "bytes": 25477,
+        "read_level": "current byte identity only, original complete/recovery and later FORMATS full-read lineage retained; no new full reread"
+      }
+    ],
+    "actual_current_check_tool": "72b316/exit0",
+    "level": "same turn retained original complete-load lineage and current identity check; no fresh full reread"
+  },
+  "tool_receipt": {
+    "chunk": "9986b6",
+    "exit_code": 0,
+    "scope": "producer source identity and authorized metadata only"
+  },
+  "records": {
+    "items": {
+      "path": "records/items.md",
+      "before_sha256": "a70d0106ef5a7911a3031add82f6a08a2a206c4f64e8590a2889cd43ddfb6bad",
+      "before_bytes": 162420,
+      "after_sha256": "6e497c8f6f7551d369fb27f7e4dba9ad8a9ab748e6a3ed98688c0750f7edf258",
+      "after_bytes": 163081,
+      "old_prefix_preserved": true,
+      "prefix_sha256": "a70d0106ef5a7911a3031add82f6a08a2a206c4f64e8590a2889cd43ddfb6bad",
+      "added_lines": [
+        1259,
+        1267
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "assignments": {
+      "path": "records/assignments.md",
+      "before_sha256": "69f489dcee763a572b0c0410f531c03ab718e6d88960c0653256c06674b338a2",
+      "before_bytes": 107481,
+      "after_sha256": "e7b3ba018222dd86b257715c4d8d7abce28bc8a7c6f5ce2b65e285e9946dbd42",
+      "after_bytes": 108123,
+      "old_prefix_preserved": true,
+      "prefix_sha256": "69f489dcee763a572b0c0410f531c03ab718e6d88960c0653256c06674b338a2",
+      "added_lines": [
+        816,
+        824
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "gates": {
+      "path": "records/gates.md",
+      "before_sha256": "4e6c0d01ac27b78ca8cf861e2c98071139aa7c25419617a0edf9f1e1ba9432b8",
+      "before_bytes": 126143,
+      "after_sha256": "7dbee43450b3512c8bf8d985a64a4cdc51ab7b6e885d3752a57c2a7c0ab315b9",
+      "after_bytes": 126737,
+      "old_prefix_preserved": true,
+      "prefix_sha256": "4e6c0d01ac27b78ca8cf861e2c98071139aa7c25419617a0edf9f1e1ba9432b8",
+      "added_lines": [
+        1174,
+        1182
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "reviews": {
+      "path": "records/reviews.md",
+      "before_sha256": "d2f87abaf1a2bd8669f40e3c77dfe0c672cf096e81bf01205cee1b3f9dfee277",
+      "before_bytes": 224613,
+      "after_sha256": "26fe59b2473f3604be07b2c763b0c391ace873d7d48df5bea069fa416a7cae99",
+      "after_bytes": 225366,
+      "old_prefix_preserved": true,
+      "prefix_sha256": "d2f87abaf1a2bd8669f40e3c77dfe0c672cf096e81bf01205cee1b3f9dfee277",
+      "added_lines": [
+        1714,
+        1722
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "trace": {
+      "path": "records/trace.md",
+      "before_sha256": "b99a39ef1e0b0a0408a94b781756da5e57fd4e59e94330c979460ef6d08dc60f",
+      "before_bytes": 195581,
+      "after_sha256": "2a44dc361d65ac610ab8060f16bc1ed92a869283e365a68757d862a512aae1ca",
+      "after_bytes": 196423,
+      "old_prefix_preserved": true,
+      "prefix_sha256": "b99a39ef1e0b0a0408a94b781756da5e57fd4e59e94330c979460ef6d08dc60f",
+      "added_lines": [
+        1412,
+        1420
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    }
+  },
+  "new_links_checked": [
+    {
+      "record": "items",
+      "target": "../artifacts/s3-execution-receipt-r1.json",
+      "exists": true
+    },
+    {
+      "record": "assignments",
+      "target": "../artifacts/s3-execution-receipt-r1.json",
+      "exists": true
+    },
+    {
+      "record": "gates",
+      "target": "../artifacts/s3-execution-receipt-r1.json",
+      "exists": true
+    },
+    {
+      "record": "reviews",
+      "target": "../artifacts/s3-execution-receipt-r1.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../artifacts/s3-execution-receipt-r1.json",
+      "exists": true
+    }
+  ],
+  "source_original_and_previous_receipt_unchanged": true,
+  "current_state": "producer delivered; independent final review and user gate pending; stop and 393 redispatch preserved",
+  "gate_state": "PENDING_USER",
+  "limits": [
+    "Producer 132-row source binding is only producer statement, not recorder independent check or full 393 pass",
+    "No product/tests/snapshots/selfcheck scores/logs or opinions read, no product tools",
+    "No S3 technical/user pass or S4 authorization; original roles and boundaries retained",
+    "New supplemental receipt preserves already written stop/redispatch receipt unchanged"
+  ]
+}

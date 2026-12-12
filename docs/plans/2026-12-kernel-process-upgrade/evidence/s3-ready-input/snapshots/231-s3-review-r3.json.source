@@ -1,0 +1,846 @@
+{
+  "object": "AFKG-EX-S3 v1",
+  "gate": "G-AFKG-EX-S3",
+  "review": "R3",
+  "status": "final_original",
+  "unit_identity": "/root/awm_intake_verifier",
+  "recorded_at_utc": "2026-12-10T02:44:23.071010+00:00",
+  "current_supply_available": true,
+  "current_supply_limits": "Actual this-wave availability/capabilities, not permanently available or authenticated absolute identity; original user selected seat unchanged.",
+  "roles": {
+    "executor": "/root",
+    "verifier": "/root/awm_intake_verifier",
+    "sole_recorder": "/root/awm_recorder",
+    "arbiter": "用户"
+  },
+  "input": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-review-input-r3/manifest.json",
+    "bytes": 113979,
+    "sha256": "130a5eaba025c263b68ad6ee776b5d08ee98a2081b76f210b2d72876e2eb5a5b",
+    "sources": 428,
+    "snapshots": 428,
+    "previous422_unchanged": true,
+    "four_side_comparisons": 1712,
+    "own_image": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r3/source-image"
+  },
+  "current_method_identity": [
+    {
+      "identity": "router",
+      "bytes": 45685,
+      "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+      "read_level": "current identity, retained actual original full read lineage; no fresh full reread claim"
+    },
+    {
+      "identity": "main",
+      "bytes": 7866,
+      "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+      "read_level": "current identity, retained actual original full read lineage; no fresh full reread claim"
+    },
+    {
+      "identity": "protocol",
+      "bytes": 14511,
+      "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+      "read_level": "current identity, retained actual original full read lineage; no fresh full reread claim"
+    },
+    {
+      "identity": "formats",
+      "bytes": 25477,
+      "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+      "read_level": "current identity, retained actual original full read lineage; no fresh full reread claim"
+    },
+    {
+      "identity": "verifier",
+      "bytes": 4852,
+      "sha256": "8294ced8222c27691d5975e248181ea7625cc4143a9c7e0e5c7c89cca428939f",
+      "read_level": "current identity, retained actual original full read lineage; no fresh full reread claim"
+    },
+    {
+      "identity": "template",
+      "bytes": 5434,
+      "sha256": "f8a26bda4361b1a3c7bdc26d55c3606e2ef2c4e47726258523e04c84437bb540",
+      "read_level": "current identity, retained actual original full read lineage; no fresh full reread claim"
+    },
+    {
+      "identity": "convergence",
+      "bytes": 16458,
+      "sha256": "99bfda52aa40d72269d595c7ac44f2193fbe26190a3cc6f93ef30a28c4e7c997",
+      "read_level": "current identity, retained actual original full read lineage; no fresh full reread claim"
+    }
+  ],
+  "full_read_lineage": {
+    "read_level": "Retained actual original full reads, currentSHA verified. This wave no newfullreread claim.",
+    "s3_supply_path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-verifier-supply.json",
+    "s3_supply_sha256": "5c6a37d11cd1b596c41f34250e7f674fc5cd40c6898c26e9d05ad33a8601adcb",
+    "recovery_load_path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-verifier-recovery-load.json",
+    "recovery_load_sha256": "d8fe05b82666cbc3395b59dd2cfdc2032db9272d039a92cc1244a9baf9a8370c",
+    "router_full": [
+      "f8e15e",
+      "0fa66d",
+      "b109da",
+      "eef1bc",
+      "00ba1f",
+      "61b335",
+      "7ba976"
+    ],
+    "main_full": [
+      "b6d500",
+      "8a6c2e",
+      "30d8fc"
+    ],
+    "protocol_full": [
+      "4d4097",
+      "5b465c",
+      "388d61"
+    ],
+    "formats_full": [
+      "b8fa20",
+      "b54512",
+      "b878e3",
+      "c6b4a7",
+      "8b3a90"
+    ],
+    "formats_section5": [
+      "fcafb9",
+      "517d3b"
+    ],
+    "verifier_full": [
+      "e96d05",
+      "30d8fc",
+      "2439eb",
+      "db1217"
+    ],
+    "template_full": [
+      "497395"
+    ],
+    "convergence_full": [
+      "063c26",
+      "0be4cb"
+    ],
+    "convergence_trigger": "cd67a8 main original conditional;16458B same99bf… identity retained; wave close obeys original N2/7-budget and severity/layer counts, no repeatedtests as waves.",
+    "TT1_limits": "Other-role original bindings verified by TT1 source/hashes and declared actual lineage, not proof of human/model understanding."
+  },
+  "three_axes": {
+    "structural": "Same user-selected independent nonproducer/nonrecorder/nonarbiter; no newunit",
+    "information": "Precise428/current originalmethods/ownnew evidence; oldwholequalitybody/parentresults/records/navigation forbidden",
+    "perspective": "Same AI continuing own previousphase/R1/R2 context, not fresh/cleared/differentmodel/permanentidentity",
+    "history": "Own intake/technology/plan/slices/convergence/S0/S1/S2/boundary/S3R1/R2 history remains; same generalAI, no newmodel/cleancontext/statisticalindependence claim.",
+    "incidental_prior_contact": "R2 resource list_agents incidentally exposed recorder administrative aggregate; no quality/report/recordsbody read. No such new lookup in R3; not productevidence."
+  },
+  "old_R2_originals": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-review-r2.md",
+      "bytes": 21076,
+      "sha256": "1c012d4d3122c09b97fe53725ee45a0dce367ad938608c623303ee241bcd112b",
+      "read_level": "byte identity only; no body decoded"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-review-r2.json",
+      "bytes": 107850,
+      "sha256": "95319d8c219ed0d96263b0b46165d4a139c19fab578b8623df969fd8636945ef",
+      "read_level": "byte identity only; no body decoded"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-review-r2-tools.json",
+      "bytes": 57810,
+      "sha256": "1d25e67c4683211fad8d287f618b1b62772dd33d836c9591de276a6a3841c066",
+      "read_level": "byte identity only; no body decoded"
+    }
+  ],
+  "actual_original_TT1": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/formal-original-method-loading.json",
+    "bytes": 2976,
+    "sha256": "b92f91ce994db582c9311335eb76db6cf6e98e9171b3514f352c38c2b64f971a"
+  },
+  "tools": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-review-r3-tools.json",
+    "bytes": 12003,
+    "sha256": "6f2e532a74df6032a65f54ad2e52251c0b2c874b0056a5d41f0dc7bc5d30fe2c"
+  },
+  "criteria": [
+    {
+      "id": "MS-C01",
+      "title": "前驱/相位/岗位/装载",
+      "judgment": "通过（本轮实证＋明确同源承接及限界）",
+      "reason": "当前428/原422逐字同，三岗绑定原方法TT1实际verified428；本岗当前可用/原选派同AI延续。S3已授、S4未授，方法原件只读与写面明确。",
+      "actual_R3": [
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/formal-original-method-loading.json",
+          "bytes": 2976,
+          "sha256": "b92f91ce994db582c9311335eb76db6cf6e98e9171b3514f352c38c2b64f971a"
+        }
+      ]
+    },
+    {
+      "id": "MS-C02",
+      "title": "动作/证据/失败分支与意图",
+      "judgment": "通过（本轮实证＋明确同源承接及限界）",
+      "reason": "全五步核面保留，本轮实做能力矩阵、跨视图assessment/诊断分页、成功callback控制三组新角度；不是旧owner重跑或修复重试改名。",
+      "actual_R3": [
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/capability-matrix.json",
+          "bytes": 5736,
+          "sha256": "51d83d7ffa4d8e113c87ccab63b44526e062fdcedaa9b6c9ed685adfb7ed9332"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/fixed-views-assessment.json",
+          "bytes": 3305,
+          "sha256": "446aebb3b3425007a7d5ea462eaad9ce51c01cbaff995ad1c11c9f81ad1a97c7"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/success-result-control.json",
+          "bytes": 3774,
+          "sha256": "5b9e4b9b78c63e33dd3d260baf79a5446e9e354af8246a56d656615add9d15a2"
+        }
+      ]
+    },
+    {
+      "id": "MS-C03",
+      "title": "O10–12/跨片/反向意图",
+      "judgment": "通过（本轮实证＋明确同源承接及限界）",
+      "reason": "O10 typed Package证据决定验证child固定capture；O11同一源文档/历史Ref和当前assessment分列；O12文本图精确问题依据。各输出有下表步骤，完整采用仍S4。",
+      "actual_R3": [
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/capability-matrix.json",
+          "bytes": 5736,
+          "sha256": "51d83d7ffa4d8e113c87ccab63b44526e062fdcedaa9b6c9ed685adfb7ed9332"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/fixed-views-assessment.json",
+          "bytes": 3305,
+          "sha256": "446aebb3b3425007a7d5ea462eaad9ce51c01cbaff995ad1c11c9f81ad1a97c7"
+        }
+      ]
+    },
+    {
+      "id": "MS-C04",
+      "title": "封闭契约/权限无新增弱化",
+      "judgment": "通过（本轮实证＋明确同源承接及限界）",
+      "reason": "428中原422产品/模型/Limits/MC4/RC2均同字节；新场景不修改字段/权限。locator相同字节只给该blob读权，不能授认证文档或源未来；不同合法接口不必有相同对象能力。",
+      "actual_R3": [
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/capability-matrix.json",
+          "bytes": 5736,
+          "sha256": "51d83d7ffa4d8e113c87ccab63b44526e062fdcedaa9b6c9ed685adfb7ed9332"
+        }
+      ]
+    },
+    {
+      "id": "MS-C05",
+      "title": "单一事实/引擎/纯派生",
+      "judgment": "通过（本轮实证＋明确同源承接及限界）",
+      "reason": "实际GraphRead/文本/inspect读同一Commit图；查询前后主事实proof不变，无第二State/issue表/旧asset_events复活。callback结果是普通数据，顶层恢复身份由实际核心产生。未变结构审读与R2判断按字节承接。",
+      "actual_R3": [
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/fixed-views-assessment.json",
+          "bytes": 3305,
+          "sha256": "446aebb3b3425007a7d5ea462eaad9ce51c01cbaff995ad1c11c9f81ad1a97c7"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/success-result-control.json",
+          "bytes": 3774,
+          "sha256": "5b9e4b9b78c63e33dd3d260baf79a5446e9e354af8246a56d656615add9d15a2"
+        }
+      ]
+    },
+    {
+      "id": "MS-C06",
+      "title": "关键正常/失败/恶意/恢复实证",
+      "judgment": "通过（本轮实证＋明确同源承接及限界）",
+      "reason": "六任务类型与五组未来Ref/文档拒绝、local/full两路、真实content.read Call/Observation、成功大body与强制fallback实做。R2四修复/223影响owner同产品字节承接，未假称R3新跑。",
+      "actual_R3": [
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/capability-matrix.json",
+          "bytes": 5736,
+          "sha256": "51d83d7ffa4d8e113c87ccab63b44526e062fdcedaa9b6c9ed685adfb7ed9332"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/success-result-control.json",
+          "bytes": 3774,
+          "sha256": "5b9e4b9b78c63e33dd3d260baf79a5446e9e354af8246a56d656615add9d15a2"
+        }
+      ]
+    },
+    {
+      "id": "MS-C07",
+      "title": "Ref/cut/grant/用户控制/质量激活",
+      "judgment": "通过（本轮实证＋明确同源承接及限界）",
+      "reason": "typedcapture与普通birth/external/locator清晰分开；固定文档不授未来history；捕获child仍无Plan/确认旁路（原同源实测承接）；新callback伪task/call/ref/partial不提升为正常/归档/回退控制。",
+      "actual_R3": [
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/capability-matrix.json",
+          "bytes": 5736,
+          "sha256": "51d83d7ffa4d8e113c87ccab63b44526e062fdcedaa9b6c9ed685adfb7ed9332"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/success-result-control.json",
+          "bytes": 3774,
+          "sha256": "5b9e4b9b78c63e33dd3d260baf79a5446e9e354af8246a56d656615add9d15a2"
+        }
+      ]
+    },
+    {
+      "id": "MS-C08",
+      "title": "预算/通知/效果后记录/范围",
+      "judgment": "通过（本轮实证＋明确同源承接及限界）",
+      "reason": "自然超response budget真正deferred、强制projectionfallback保留实际Call，callback假身份不成为档案owner；每路实际Observation1。R2 true/false/unknown/事务/分发/资源owner仅同源历史，满载SLO/平台未验。",
+      "actual_R3": [
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/success-result-control.json",
+          "bytes": 3774,
+          "sha256": "5b9e4b9b78c63e33dd3d260baf79a5446e9e354af8246a56d656615add9d15a2"
+        }
+      ]
+    },
+    {
+      "id": "MS-C09",
+      "title": "真实工具/源码/验证接线",
+      "judgment": "通过（本轮实证＋明确同源承接及限界）",
+      "reason": "本轮4真实工具原件/实际解释器/guard/93来源事件可查；无新产品/测试/依赖，原native入口与R2样式类型/owner按同字节继承。未新运行的检查明确标历史或未执行。",
+      "actual_R3": [
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/formal-original-method-loading.json",
+          "bytes": 2976,
+          "sha256": "b92f91ce994db582c9311335eb76db6cf6e98e9171b3514f352c38c2b64f971a"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/capability-matrix.json",
+          "bytes": 5736,
+          "sha256": "51d83d7ffa4d8e113c87ccab63b44526e062fdcedaa9b6c9ed685adfb7ed9332"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/fixed-views-assessment.json",
+          "bytes": 3305,
+          "sha256": "446aebb3b3425007a7d5ea462eaad9ce51c01cbaff995ad1c11c9f81ad1a97c7"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/success-result-control.json",
+          "bytes": 3774,
+          "sha256": "5b9e4b9b78c63e33dd3d260baf79a5446e9e354af8246a56d656615add9d15a2"
+        }
+      ]
+    },
+    {
+      "id": "MS-C10",
+      "title": "失败停止/补面/影响/恢复",
+      "judgment": "通过（本轮实证＋明确同源承接及限界）",
+      "reason": "当前无输入漂移/新失败需修；预设发现即保存原件停止对应链。旧R1守卫/R2四OPEN与修复谱系未覆盖；新428只加任务/冻结器/具体closure，不执行冻结器或采生产者分数。",
+      "actual_R3": [
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/formal-original-method-loading.json",
+          "bytes": 2976,
+          "sha256": "b92f91ce994db582c9311335eb76db6cf6e98e9171b3514f352c38c2b64f971a"
+        }
+      ]
+    },
+    {
+      "id": "MS-C11",
+      "title": "未履行义务/机械化/观察",
+      "judgment": "通过（本轮实证＋明确同源承接及限界）",
+      "reason": "R2四回归和原B-IN/B-PL/技术观察继续承担，未因本轮零新簇注销。新边界反例可机械化已落本岗固定source/raw；尚未写进产品owner，不假称永久工具已部署。采样收口仍仅1零新簇波。",
+      "actual_R3": [
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/capability-matrix.json",
+          "bytes": 5736,
+          "sha256": "51d83d7ffa4d8e113c87ccab63b44526e062fdcedaa9b6c9ed685adfb7ed9332"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/fixed-views-assessment.json",
+          "bytes": 3305,
+          "sha256": "446aebb3b3425007a7d5ea462eaad9ce51c01cbaff995ad1c11c9f81ad1a97c7"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/success-result-control.json",
+          "bytes": 3774,
+          "sha256": "5b9e4b9b78c63e33dd3d260baf79a5446e9e354af8246a56d656615add9d15a2"
+        }
+      ]
+    },
+    {
+      "id": "MS-C12",
+      "title": "输入/独立性/读禁读/原件可查",
+      "judgment": "通过（本轮实证＋明确同源承接及限界）",
+      "reason": "当前428四面1712身份吻合；原R2三件仅字节身份，未读旧质量/parent成绩/五表导航。三轴/历史同AI/非绝对认证/实际读级别与原命令均披露，独立初判不代用户门。",
+      "actual_R3": [
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/formal-original-method-loading.json",
+          "bytes": 2976,
+          "sha256": "b92f91ce994db582c9311335eb76db6cf6e98e9171b3514f352c38c2b64f971a"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "S3.01",
+      "output": "O10",
+      "judgment": "通过（必要底座）",
+      "current": "typed source evidence vs ordinarybirth/external exacthash候选生成的验证child真实对照，只有typed capture给固定文档授权。",
+      "inherited": "Package2/Bundle2/Profile1/owner/base/bytes/typedcodec及candidate非激活/唯一图R2同字节审读/223owner；非R3新执行。"
+    },
+    {
+      "id": "S3.02",
+      "output": "O11",
+      "judgment": "通过（固定源/评估分离）",
+      "current": "六任务文档/GraphRead/工具矩阵、local/full future拒绝；旧capture在checker改后不变，新capture单列false assessment/新identity，页cursor固定cut无未来append。",
+      "inherited": "认证结构损坏/错scope/全量与局部审计原机制按同字节R2保留。"
+    },
+    {
+      "id": "S3.03",
+      "output": "O11",
+      "judgment": "通过（原子来源/child）",
+      "current": "实际学习与验证child、本机Call+Observation、源头不被child读调用推进；新旧source与currentassessment产生独立合法capture，不改旧source。",
+      "inherited": "真实INSERT/COMMIT确认丢失/原子回滚/CAS/defer-nochange/newPlan准入及四具体修复R2同字节通过；本轮不冒充重跑。"
+    },
+    {
+      "id": "S3.04",
+      "output": "O12",
+      "judgment": "通过（精确派生）",
+      "current": "文本/GraphRead issues/inspect basis一致，普通合成模型responds_to报告不解除旧failure；4页与完整页节点/关系集合相等，旧cut无未来反馈。",
+      "inherited": "无issue权威表/根因事实及其他诊断ownerR2同字节承接。"
+    },
+    {
+      "id": "S3.05",
+      "output": "O10/O11/O12",
+      "judgment": "通过（当前公开入口）",
+      "current": "Workshop公开learn/validation/content.read及真实CLI main调用；small自然large-deferred/强制fallback均真实核心Call、Observation1、fake结果数据不提升；归档owner实查。",
+      "inherited": "4已闭合反例/CLI18与其他owner同字节承接；S4完整采用/选择/激活/检索与后片26仍未履行，未将其说已实现。"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "O10",
+      "judgment": "通过（当前底座/继承范围）",
+      "steps": [
+        "S3.01",
+        "S3.05"
+      ]
+    },
+    {
+      "id": "O11",
+      "judgment": "通过（固定源/原子child）",
+      "steps": [
+        "S3.02",
+        "S3.03",
+        "S3.05"
+      ]
+    },
+    {
+      "id": "O12",
+      "judgment": "通过（同cut派生问题）",
+      "steps": [
+        "S3.04",
+        "S3.05"
+      ]
+    }
+  ],
+  "actual_R3": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/formal-original-method-loading.json",
+      "bytes": 2976,
+      "sha256": "b92f91ce994db582c9311335eb76db6cf6e98e9171b3514f352c38c2b64f971a",
+      "name": "formal-original-method-loading",
+      "exit_code": 0,
+      "started_at_utc": "2026-12-10T02:33:40.969757+00:00",
+      "ended_at_utc": "2026-12-10T02:33:41.408170+00:00",
+      "elapsed_seconds": 0.438416738063097,
+      "manifest_sha256": "130a5eaba025c263b68ad6ee776b5d08ee98a2081b76f210b2d72876e2eb5a5b"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/capability-matrix.json",
+      "bytes": 5736,
+      "sha256": "51d83d7ffa4d8e113c87ccab63b44526e062fdcedaa9b6c9ed685adfb7ed9332",
+      "name": "capability-matrix",
+      "exit_code": 0,
+      "started_at_utc": "2026-12-10T02:37:11.734940+00:00",
+      "ended_at_utc": "2026-12-10T02:37:39.435479+00:00",
+      "elapsed_seconds": 27.70053390506655,
+      "manifest_sha256": "130a5eaba025c263b68ad6ee776b5d08ee98a2081b76f210b2d72876e2eb5a5b"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/fixed-views-assessment.json",
+      "bytes": 3305,
+      "sha256": "446aebb3b3425007a7d5ea462eaad9ce51c01cbaff995ad1c11c9f81ad1a97c7",
+      "name": "fixed-views-assessment",
+      "exit_code": 0,
+      "started_at_utc": "2026-12-10T02:38:47.482242+00:00",
+      "ended_at_utc": "2026-12-10T02:39:24.709617+00:00",
+      "elapsed_seconds": 37.22736460901797,
+      "manifest_sha256": "130a5eaba025c263b68ad6ee776b5d08ee98a2081b76f210b2d72876e2eb5a5b"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/success-result-control.json",
+      "bytes": 3774,
+      "sha256": "5b9e4b9b78c63e33dd3d260baf79a5446e9e354af8246a56d656615add9d15a2",
+      "name": "success-result-control",
+      "exit_code": 0,
+      "started_at_utc": "2026-12-10T02:39:24.784707+00:00",
+      "ended_at_utc": "2026-12-10T02:39:31.384891+00:00",
+      "elapsed_seconds": 6.600182861904614,
+      "manifest_sha256": "130a5eaba025c263b68ad6ee776b5d08ee98a2081b76f210b2d72876e2eb5a5b"
+    }
+  ],
+  "semantic_results": {
+    "capability-matrix": {
+      "status": "verified",
+      "matrix": [
+        {
+          "task_kind": "source",
+          "document_read": true,
+          "typed_record_resolve": false,
+          "has_captured_sources": false
+        },
+        {
+          "task_kind": "learning",
+          "document_read": true,
+          "typed_record_resolve": true,
+          "has_captured_sources": true
+        },
+        {
+          "task_kind": "validation-typed",
+          "document_read": true,
+          "typed_record_resolve": true,
+          "has_captured_sources": true
+        },
+        {
+          "task_kind": "ordinary-locator",
+          "document_read": false,
+          "typed_record_resolve": false,
+          "has_captured_sources": false
+        },
+        {
+          "task_kind": "validation-birth",
+          "document_read": false,
+          "typed_record_resolve": false,
+          "has_captured_sources": false
+        },
+        {
+          "task_kind": "validation-external",
+          "document_read": false,
+          "typed_record_resolve": false,
+          "has_captured_sources": false
+        }
+      ],
+      "public_tool_calls": [
+        {
+          "task_kind": "learning",
+          "locator_blob_allowed": true,
+          "root_hash_not_a_blob_grant": true,
+          "actual_call": {
+            "store": "ba4fbe2b220243f1bda449e80f2f35ac",
+            "commit": "5ef14f2f529a3b1f641827aa01b686a40c2512b2fab86d076aae4b26e35a3d1c",
+            "key": "call"
+          },
+          "actual_observation": {
+            "store": "ba4fbe2b220243f1bda449e80f2f35ac",
+            "commit": "a5851c8bf02383fbeb193e73a586b44b706bde11cadda86f44abaaef32d1bfca",
+            "key": "observation"
+          }
+        },
+        {
+          "task_kind": "ordinary-locator",
+          "locator_blob_allowed": true,
+          "root_hash_not_a_blob_grant": true,
+          "actual_call": {
+            "store": "ba4fbe2b220243f1bda449e80f2f35ac",
+            "commit": "4816a803bc52b175300158e11a153b6c9cfd9fc17fd5836a9ca9d993556c723e",
+            "key": "call"
+          },
+          "actual_observation": {
+            "store": "ba4fbe2b220243f1bda449e80f2f35ac",
+            "commit": "271b305ac9d04ee81beb03eb48ccf4384f3fd262d3e18cc69c2b60603c85a225",
+            "key": "observation"
+          }
+        },
+        {
+          "task_kind": "validation-typed",
+          "locator_blob_allowed": false,
+          "root_hash_not_a_blob_grant": true,
+          "actual_call": {
+            "store": "ba4fbe2b220243f1bda449e80f2f35ac",
+            "commit": "87a282218581bd91a6e676750a53675bc7057eb2d25f4b8fe66597ca16b4e22c",
+            "key": "call"
+          },
+          "actual_observation": {
+            "store": "ba4fbe2b220243f1bda449e80f2f35ac",
+            "commit": "6abf85b58e3c931234c5a0b47ba130c1a28926d378d32990dc0082fa1188641a",
+            "key": "observation"
+          }
+        }
+      ],
+      "future_boundaries": [
+        {
+          "task_kind": "learning",
+          "local_and_full_future_ref_denied": true,
+          "uncaptured_documents_denied": true
+        },
+        {
+          "task_kind": "validation-typed",
+          "local_and_full_future_ref_denied": true,
+          "uncaptured_documents_denied": true
+        },
+        {
+          "task_kind": "ordinary-locator",
+          "local_and_full_future_ref_denied": true,
+          "uncaptured_documents_denied": true
+        },
+        {
+          "task_kind": "validation-birth",
+          "local_and_full_future_ref_denied": true,
+          "uncaptured_documents_denied": true
+        },
+        {
+          "task_kind": "validation-external",
+          "local_and_full_future_ref_denied": true,
+          "uncaptured_documents_denied": true
+        }
+      ],
+      "byte_identical_locator_not_document_grant": true,
+      "equal_body_owner_roots_differ": true,
+      "queries_no_fact_writes": true,
+      "source_head_unchanged_by_child_tools": true,
+      "boundary": "Actual public Workshop/GraphRead/read_document/content.read; no product return mocked. content.read legitimately grants captured blob bytes, distinct from typed source/document authority; calls produce their own real Call/Observation."
+    },
+    "fixed-views-assessment": {
+      "status": "verified",
+      "current_checker_change_does_not_rewrite_fixed_graph_or_old_source": true,
+      "old_assessment_complete": true,
+      "new_assessment_complete": false,
+      "assessment_identities_differ": true,
+      "ordinary_synthetic_report_keeps_exact_unresolved_failure": {
+        "store": "ce13ac7a697f4bd79fb7c1baeb11e067",
+        "commit": "63fa881f13c9c234d0d1649600e622986e336a981161447a31d2181ad0d528e7",
+        "key": "review"
+      },
+      "text_graph_offline_basis_consistent": true,
+      "pagination_pages": 4,
+      "pagination_nodes": 4,
+      "future_append_excluded": true,
+      "readonly_queries_no_fact_writes": true,
+      "limits": "Synthetic user confirmation/model report only, no actual model service. Historical mechanical indications and independent current assessment deliberately differ; no root cause or solution fact inferred."
+    },
+    "success-result-control": {
+      "status": "verified",
+      "scenarios": [
+        {
+          "size": "small",
+          "forced_fallback": false,
+          "code": 0,
+          "deferred": false,
+          "actual_call": {
+            "commit": "80ae9a234b5d97de14db7e55d9b1db9e10f442f6ddf1edb0bafcc96dc8cdb9a1",
+            "key": "call",
+            "store": "70fc99b74d8647679830f80b2ac2daa1"
+          },
+          "fake_data_stays_nested": true,
+          "observations": 1
+        },
+        {
+          "size": "large",
+          "forced_fallback": false,
+          "code": 0,
+          "deferred": true,
+          "actual_call": {
+            "commit": "0710a0d01dd1b5989a62eecf0ddba0df18286182e692cd9aad2808458fd8898d",
+            "key": "call",
+            "store": "70fc99b74d8647679830f80b2ac2daa1"
+          },
+          "fake_data_stays_nested": true,
+          "observations": 1
+        },
+        {
+          "size": "large",
+          "forced_fallback": true,
+          "code": 1,
+          "deferred": false,
+          "actual_call": {
+            "commit": "b87fc5f84c514608a4b59c14449c213ae8957737e6cb62d83badac6df002cf73",
+            "key": "call",
+            "store": "70fc99b74d8647679830f80b2ac2daa1"
+          },
+          "fake_data_stays_nested": true,
+          "observations": 1
+        }
+      ],
+      "boundary": "Actual registered successful read callback and CLI main, real Call+Observation. Factory only delegates existing real Workshop; explicit fallback fault is not a natural encoding failure. No product return mocked. Callback additional result data remains diagnostic data even when body is naturally deferred."
+    }
+  },
+  "findings": [],
+  "retained_concrete_closures": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/F-EX-S3-01-closure.json",
+      "bytes": 2335,
+      "sha256": "92a478a5fc941f2a526ace9941b012db63f6d4df479ce0896629aa957aaf590c",
+      "id": "F-EX-S3-01",
+      "read_level": "Current allowlisted identity and own retained R2 actual closure history; not a new R3 finding/closure",
+      "status": "R2具体已闭合，产品字节不变，R3继承，不重置原OPEN"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/F-EX-S3-02-closure.json",
+      "bytes": 2339,
+      "sha256": "373af8dcddcdd996d54cbdae16094166331cdccce778c25d3e3464b803626130",
+      "id": "F-EX-S3-02",
+      "read_level": "Current allowlisted identity and own retained R2 actual closure history; not a new R3 finding/closure",
+      "status": "R2具体已闭合，产品字节不变，R3继承，不重置原OPEN"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/F-EX-S3-03-closure.json",
+      "bytes": 2625,
+      "sha256": "6d7c87b3c3101720209a4586451ce952489f75bd57a4b84cc1dfa5a2b094a033",
+      "id": "F-EX-S3-03",
+      "read_level": "Current allowlisted identity and own retained R2 actual closure history; not a new R3 finding/closure",
+      "status": "R2具体已闭合，产品字节不变，R3继承，不重置原OPEN"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/F-EX-S3-04-closure.json",
+      "bytes": 2389,
+      "sha256": "f44fa68f1d94f9a15882f64f1345de3d175e7148567232bbd239d94c71083e7b",
+      "id": "F-EX-S3-04",
+      "read_level": "Current allowlisted identity and own retained R2 actual closure history; not a new R3 finding/closure",
+      "status": "R2具体已闭合，产品字节不变，R3继承，不重置原OPEN"
+    }
+  ],
+  "inheritance": {
+    "source_comparison": {
+      "current428_all_match": true,
+      "R2original422_all_current_snapshot_unchanged": true,
+      "admission": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/admission-supply-image.json",
+        "bytes": 4418,
+        "sha256": "f2495520dc0ce6bff460b2fc4970603c94aabf47736a1ee2308c1d8299fa569b"
+      },
+      "final_guard": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/final-identity-origin-boundary.json",
+        "bytes": 103201,
+        "sha256": "993f8b9b1d89a9e6339aea9b4a17fccd1dcdddaadb449782c19ab865447542a9"
+      }
+    },
+    "R2_actual_native": {
+      "unit": "unique unittest method; no subtest count inflation",
+      "methods": 223,
+      "passed": 223,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "summary_path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/native-impact-summary.json",
+      "summary_sha256": "764a20d6257ba7f2db5b89f7e78819f2286e8a5624160b08a4ca99c0f5a8b87a",
+      "status": "retained own actual same-production-source history; not newly opened raw/quality body or R3 rerun"
+    },
+    "R2_patterns": {
+      "test_process_*.py": 107,
+      "test_cli.py": 18,
+      "test_presentation.py": 9,
+      "test_tool_contracts.py": 16,
+      "test_storage_errors.py": 3,
+      "test_reconciliation.py": 7,
+      "test_delivery_hardening.py": 22,
+      "test_delivery_recovery.py": 17,
+      "test_learning_admission.py": 5,
+      "test_maintenance.py": 15,
+      "test_resource_limits.py": 4
+    },
+    "R2_style_type": "Ruff no-cache configuredcheck and format120, mypy41 no-incremental owncache; exact prior422 includes unchanged code/config/lock/data. Historical only, no newR3score.",
+    "R1_actual_and_limits": "Complete380 historical356PASS22ERROR2SKIP;22S4guard, not current390 allgreen. Workflow/lock/assets/metadata historical only; R3 no newdependency/change. No oldwholequalitybody reread.",
+    "not_run_R3": "No native390/223 or forward26, no repeatedstyle/type/lock/assets/metadata/dev.check/build, no actual model/browser/HTTP/otherplatform/productionhome/maxSLO.",
+    "reason": "No product/config/test/dependency byte change from fully admitted R2 and no new defect/unknown affecting priorchecks; R3 different angle supplied fresh three-counterexample groups. No reason found to repeat costly unchangedowner."
+  },
+  "wave": {
+    "independent_angle": "R3 capability-boundary and derived-view cross-consistency, executed new adversarial fixturegroups",
+    "new_product_clusters": 0,
+    "new_supply_clusters": 0,
+    "old_cluster_new_instances_or_sharpenings": 0,
+    "new_findings": 0,
+    "new_observation_clusters": 0,
+    "history": {
+      "R1_supply_clusters": 1,
+      "R2_product_clusters": 2,
+      "R2_finding_items": 4,
+      "R2_additional_instances": 2,
+      "R2_concrete_closed": 4
+    },
+    "consecutive_zero_new_cluster_waves": 1,
+    "N": 2,
+    "zero_signal_satisfied": false,
+    "decision": "R3 is one actual zero-newcluster sample, insufficient N2 signal. Continue distinct-angle sampling within originalbudget or userexplicit finite-sample disposition. No forcedzero/nozero-necessaryuniversalproof.",
+    "not_waves": "Input re-freeze, toolgroups, repeatedoldowner, repair/recheck and producer wholepackage runs."
+  },
+  "mechanization": {
+    "new_defect_rows": "不适用：本波未确认新缺陷或旧簇新实例。",
+    "new_counterexamples": "可机械化：三份本岗固定source/raw实际落盘，精确输入/运行参数可复算；未写进产品owner，永久接线未实施不得称完成。",
+    "destinations": [
+      "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/capability-matrix.py.source",
+      "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/fixed-views-assessment.py.source",
+      "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/success-result-control.py.source"
+    ],
+    "semantic_judgment": "当前授权差别/assessment历史分离/新簇分类及停止合理性不可由纯计数替代，保留人工/用户裁定。"
+  },
+  "read_boundary": {
+    "identity": "All428 sources+snapshots and own image copies; original7methods SHA, oldR2 three originals bytes only. Hashing/copying not semantic fullread.",
+    "full_or_targeted_R3": "Task full; source/learning/diagnosis substance, document owner/select, GraphRead local/full grant+record/query/issue projection, Context knowncontent, full presentation response control/read_document, registered result schema, exact publicCLI and real fixture API. Exact ranges and truncation in host parts. No full_graph/all428fullsemanticclaim.",
+    "retained": "Samebyte P3/P5/MC4/RC2/TT1/sharedMS-C/S3 norms and original6+conditionalCONVERGENCE fullread lineage; no freshfullread claimed. R1/R2 own semantic/actual history retained, not qualitybody reread.",
+    "reverse_scan": {
+      "method": "Literal host commands/allowlist-before-read guards/new fixture paths/actualPython origin events; no OS-wide syscallaudit",
+      "prohibited_bodies_not_followed": "No parent selfchecks/results/logs, R1/R2 whole quality bodies, records/STATUS/run/navigation/audit/notes or unlisted linked sources",
+      "own_historical_R2_reports": "Byte identity only, no body decoding",
+      "source_copy": "Exact428 sources/snapshots+manifest only; added producer freezer copied but not executed or treated as authority",
+      "read_level": "Identity and AST/matching not fullsemanticreading. First broad staticoutput truncated; targeted source intervals reread separately; do not claim full_graph or all428fullread."
+    }
+  },
+  "write_boundary": {
+    "own_root": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r3",
+    "native_fixed_parent": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r3/source-image/.test-runs",
+    "native_owner_ran_this_wave": false,
+    "native_fixed_parent_entries": 0,
+    "own_evidence": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3",
+    "caches": "Own fresh BASE TMPDIR/PYTHONPYCACHEPREFIX/RUFF_CACHE_DIR, sourceimage and syntheticnewhomes only. No actual R3 nativeowner, .test-runs0entries; TMPDIR does not relocate fixed nativeparent.",
+    "SDK": "Every actual tool process -B and ORT_DISABLE_TELEMETRY=1 beforeimports. Historicalambientunknown and native/no-network not certified."
+  },
+  "observations_and_undecidable": [
+    {
+      "id": "U-S3-R3-CV",
+      "kind": "保留/收口不可判定",
+      "claim": "Whole-S3 absence of remainingclusters",
+      "reason": "Only1 consecutivezero R3 after R2new2; noN2signal, sameAI finite sample.",
+      "disposition": "升级/继续真实不同角度波或用户明确接受有限采样；不自行放行。",
+      "mechanical": "波次/簇账可机械核；语义新簇及收口不可机械裁定。"
+    },
+    {
+      "id": "U-S3-R3-ENV",
+      "kind": "原观察承接",
+      "claim": "Historicalambient no effects / allnativeexecutionidentity",
+      "reason": "ORTflag/sourceguard prospective bounded evidence, no native/syscall/network audit. OriginalS0/S1/S2/R1环境/原件时序限界不注销。",
+      "disposition": "显式标注，供应消费门实际验证；无新的产品偏差证据。"
+    },
+    {
+      "id": "U-S3-R3-PLATFORM",
+      "kind": "范围不可判定",
+      "claim": "Realmodel/otherOS/HTTP/browser/productionhome/longtermquality/wholemaxSLO/current390orforward26newrun",
+      "reason": "Not supplied/authorized/run inR3.",
+      "disposition": "显式标注留对应既定后片消费门，不由mock/计划冒通过。"
+    }
+  ],
+  "pressure_suggestions_and_changes": {
+    "presence": true,
+    "source": "Parent formal task/angle/resource/status and prior repair descriptions; no parentqualityscores/results read.",
+    "handling": "Autonomously chose six-task byteidentity vs typedgrant matrix, new historical/current source comparison, normal/naturaldeferred/forcedfallback successful callbackdata. Verified actual facts, not parent predicted0. No currentfailures/harnesscorrections hidden.",
+    "conclusion_changes": "No samebytes unexplained change in R3; tests completed as constructed without repair. R2 fourclosures inherited only after old422 equality and no observedregression; R2new2 not reset.",
+    "errors_corrections": "First two broad staticoutputs truncated; relevant missing source intervals separately reread. Not treated as completefullfile proof or productdefect/wave. No failed R3 productprobe or rewritten raw."
+  },
+  "technical_judgment": "带保留：限定核面MS-C12/12、S3五步5/5、O10–12三项3/3；本波无新确认缺陷/新簇/实例，旧四具体闭合同字节继承；只有1连续零新簇波，未达N2收口信号。",
+  "counts": {
+    "criteria_pass_with_limits": 12,
+    "criteria_total": 12,
+    "steps_pass_with_limits": 5,
+    "steps_total": 5,
+    "outputs_pass_with_limits": 3,
+    "outputs_total": 3,
+    "new_defects": 0,
+    "new_clusters": 0,
+    "new_instances": 0,
+    "open_product_defects": 0,
+    "actual_R3_tools": 4,
+    "actual_R3_native_methods": 0,
+    "retained_R2_native_methods": 223
+  },
+  "user_gate": "待用户裁定；非G-AFKG-EX-S3放行，非S4授权。",
+  "next_disposition": "交唯一recorder据原件转录；等待精确下一真实角度任务/用户采样裁定，不自行新增波或改产品/既有原件。"
+}

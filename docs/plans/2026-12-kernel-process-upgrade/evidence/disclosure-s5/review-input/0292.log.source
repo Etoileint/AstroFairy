@@ -1,0 +1,662 @@
+unformatted: File would be reformatted
+   --> skills/fairy/scripts/astrofairy/_cli.py:249:10
+    |
+248 |
+    - def _run(arguments: argparse.Namespace, *, sharing_host: SharingHost | None = None,
+    -          viewer_host: ViewerHost | None = None) -> dict[str, Any]:
+249 + def _run(
+250 +     arguments: argparse.Namespace,
+251 +     *,
+252 +     sharing_host: SharingHost | None = None,
+253 +     viewer_host: ViewerHost | None = None,
+254 + ) -> dict[str, Any]:
+255 |     if arguments.command == "schema":
+--------------------------------------------------------------------------------
+283 |         with GraphRead.open(arguments.home, task=arguments.task) as reader:
+    -             return reader.query(_input(arguments.query), cut=None if arguments.cut is None else _input(arguments.cut),
+    -                                 cursor=arguments.cursor)
+284 +             return reader.query(
+285 +                 _input(arguments.query),
+286 +                 cut=None if arguments.cut is None else _input(arguments.cut),
+287 +                 cursor=arguments.cursor,
+288 +             )
+289 |     if arguments.command == "view":
+290 |         from astrofairy._viewer_runtime import present  # noqa: PLC0415 - no implicit background composition.
+291 |
+    -         return present(arguments.home, arguments.task, host=viewer_host,
+    -                        no_open=arguments.no_open, stop=arguments.stop)
+292 +         return present(
+293 +             arguments.home, arguments.task, host=viewer_host, no_open=arguments.no_open, stop=arguments.stop
+294 +         )
+295 |     if arguments.command == "doctor":
+--------------------------------------------------------------------------------
+381 |                 except Exception:
+    -                     result["viewer"] = {"mode": "text", "reason": "Local viewer is unavailable",
+    -                                         "recovery": "view " + task}
+382 +                     result["viewer"] = {
+383 +                         "mode": "text",
+384 +                         "reason": "Local viewer is unavailable",
+385 +                         "recovery": "view " + task,
+386 +                     }
+387 |             return result
+--------------------------------------------------------------------------------
+478 |
+    - def main(argv: list[str] | None = None, *, sharing_host: SharingHost | None = None,
+    -          viewer_host: ViewerHost | None = None) -> int:
+479 + def main(
+480 +     argv: list[str] | None = None,
+481 +     *,
+482 +     sharing_host: SharingHost | None = None,
+483 +     viewer_host: ViewerHost | None = None,
+484 + ) -> int:
+485 |     arguments = _parser().parse_args(argv)
+    |
+
+unformatted: File would be reformatted
+    --> skills/fairy/scripts/astrofairy/_graph.py:1987:25
+     |
+1986 |             view = TaskView.from_history(
+     -                 history, self._owner.key,
+1987 +                 history,
+1988 +                 self._owner.key,
+1989 |                 lambda ref: self._store.read_blob(ref, budget=budget, deadline=deadline),
+--------------------------------------------------------------------------------
+1994 |                 "observed_at": datetime.now(UTC).isoformat(),
+     -                 "inputs": {"model": self._model_id, "checker_registry": None,
+     -                            "library_cut": None, "external_observation": None},
+     -                 "coverage": {"status": "partial", "scope": "authorized-projection",
+     -                              "history": "full-required", "node_set_complete": False,
+     -                              "relation_set_complete": False, "external_references": False,
+     -                              "boundaries": ["source-missing"], "returned_nodes": 0,
+     -                              "returned_relations": 0, "next_cursor": None},
+1995 +                 "inputs": {
+1996 +                     "model": self._model_id,
+1997 +                     "checker_registry": None,
+1998 +                     "library_cut": None,
+1999 +                     "external_observation": None,
+2000 +                 },
+2001 +                 "coverage": {
+2002 +                     "status": "partial",
+2003 +                     "scope": "authorized-projection",
+2004 +                     "history": "full-required",
+2005 +                     "node_set_complete": False,
+2006 +                     "relation_set_complete": False,
+2007 +                     "external_references": False,
+2008 +                     "boundaries": ["source-missing"],
+2009 +                     "returned_nodes": 0,
+2010 +                     "returned_relations": 0,
+2011 +                     "next_cursor": None,
+2012 +                 },
+2013 |                 "checks": [
+     -                     {"code": issue["code"], "targets": issue["targets"],
+     -                      "basis": issue["basis"], "applicable": None,
+     -                      "reason": "Current checker registry and external observations are not supplied"}
+2014 +                     {
+2015 +                         "code": issue["code"],
+2016 +                         "targets": issue["targets"],
+2017 +                         "basis": issue["basis"],
+2018 +                         "applicable": None,
+2019 +                         "reason": "Current checker registry and external observations are not supplied",
+2020 +                     }
+2021 |                     for issue in view.mechanical_issues()
+     |
+
+unformatted: File would be reformatted
+   --> skills/fairy/scripts/astrofairy/_presentation.py:192:28
+    |
+191 | ) -> dict[str, Any]:
+    -     with _documents.select(
+    -         home, ref, task=task, pointer=pointer, deadline=deadline, budget=budget
+    -     ) as (node, metadata):
+192 +     with _documents.select(home, ref, task=task, pointer=pointer, deadline=deadline, budget=budget) as (
+193 +         node,
+194 +         metadata,
+195 +     ):
+196 |         if offset > node.characters:
+    |
+
+unformatted: File would be reformatted
+   --> skills/fairy/scripts/astrofairy/_viewer.py:120:42
+    |
+119 |             if path == "/v1/frame":
+    -                 return self.reader.query(
+    -                     _json(values["q"]), cut=cut, cursor=values.get("cursor")
+    -                 )
+120 +                 return self.reader.query(_json(values["q"]), cut=cut, cursor=values.get("cursor"))
+121 |             if path == "/v1/assessment":
+--------------------------------------------------------------------------------
+138 |                     # Metadata is computable without creating a derived archive on HEAD.
+    -                     return {"format": 1, "cut": frame["cut"], "ref": ref,
+    -                             "coverage": frame["coverage"], "integrity": frame["integrity"]}
+    -                 return {"format": 1, "cut": frame["cut"], "ref": ref, "document": handle,
+    -                         "coverage": frame["coverage"], "integrity": frame["integrity"]}
+139 +                     return {
+140 +                         "format": 1,
+141 +                         "cut": frame["cut"],
+142 +                         "ref": ref,
+143 +                         "coverage": frame["coverage"],
+144 +                         "integrity": frame["integrity"],
+145 +                     }
+146 +                 return {
+147 +                     "format": 1,
+148 +                     "cut": frame["cut"],
+149 +                     "ref": ref,
+150 +                     "document": handle,
+151 +                     "coverage": frame["coverage"],
+152 +                     "integrity": frame["integrity"],
+153 +                 }
+154 |             document = content_ref(values["document"], "document")
+155 |             # Always reauthenticate the source/cut, including cached derivatives and HEAD.
+156 |             self.reader.query({"kind": "issues"}, cut=cut)
+157 |             cut_key = digest(canonical(cut))
+    -             handles = [v for (c, _r), v in self.documents.items()
+    -                        if c == cut_key and v["document"] == document]
+158 +             handles = [
+159 +                 v for (c, _r), v in self.documents.items() if c == cut_key and v["document"] == document
+160 +             ]
+161 |             owner = self.task if handles else self.reader.document_owner(document, cut=cut)
+--------------------------------------------------------------------------------
+168 |             result = _read_document_fragment(
+    -                 home, document, task=owner, pointer=values.get("pointer", ""),
+    -                 offset=offset, limit=limit, deadline=deadline, budget=budget,
+169 +                 home,
+170 +                 document,
+171 +                 task=owner,
+172 +                 pointer=values.get("pointer", ""),
+173 +                 offset=offset,
+174 +                 limit=limit,
+175 +                 deadline=deadline,
+176 +                 budget=budget,
+177 |             )
+--------------------------------------------------------------------------------
+306 |         try:
+307 +
+308 |             def register() -> None:
+309 |                 for old in expired:
+310 |                     self.worker.discard(old)
+311 |                 self.worker.register(client, task)
+312 +
+313 |             self.worker.call(register)
+--------------------------------------------------------------------------------
+321 |             self.last_active = now
+    -         return {"format": 1, "instance": self.instance, "client": client,
+    -                 "token": token, "task": task}
+322 +         return {"format": 1, "instance": self.instance, "client": client, "token": token, "task": task}
+323 |
+--------------------------------------------------------------------------------
+348 |             if name == "settings.js":
+    -                 settings = {key: getattr(LIMITS, key) for key in (
+    -                     "poll_seconds", "poll_backoff_seconds", "heartbeat_seconds"
+    -                 )}
+349 +                 settings = {
+350 +                     key: getattr(LIMITS, key)
+351 +                     for key in ("poll_seconds", "poll_backoff_seconds", "heartbeat_seconds")
+352 +                 }
+353 |                 data = b"window.astrofairySettings=Object.freeze(" + canonical(settings) + b");"
+--------------------------------------------------------------------------------
+401 |             status, media, etag_allowed = _STATUS[code], "application/json; charset=utf-8", False
+    -             data = canonical({"format": 1, "error": {"code": code,
+    -                 "message": "The requested view is unavailable", "retryable": code in {
+    -                     "source_unavailable", "view_unavailable", "deadline"}}, "coverage": None})
+402 +             data = canonical(
+403 +                 {
+404 +                     "format": 1,
+405 +                     "error": {
+406 +                         "code": code,
+407 +                         "message": "The requested view is unavailable",
+408 +                         "retryable": code in {"source_unavailable", "view_unavailable", "deadline"},
+409 +                     },
+410 +                     "coverage": None,
+411 +                 }
+412 +             )
+413 |         data = b"" if data is None else data
+    -         headers = [("Content-Type", media), ("Cache-Control", "no-store"),
+    -                    ("Content-Security-Policy", _CSP), ("X-Content-Type-Options", "nosniff"),
+    -                    ("Referrer-Policy", "no-referrer"), ("Cross-Origin-Resource-Policy", "same-origin")]
+414 +         headers = [
+415 +             ("Content-Type", media),
+416 +             ("Cache-Control", "no-store"),
+417 +             ("Content-Security-Policy", _CSP),
+418 +             ("X-Content-Type-Options", "nosniff"),
+419 +             ("Referrer-Policy", "no-referrer"),
+420 +             ("Cross-Origin-Resource-Policy", "same-origin"),
+421 +         ]
+422 |         if etag_allowed:
+--------------------------------------------------------------------------------
+426 |                 status = 304
+    -         cold_head = environment.get("REQUEST_METHOD") == "HEAD" and environment.get("PATH_INFO") == "/v1/record" and not etag_allowed and status == 200
+427 +         cold_head = (
+428 +             environment.get("REQUEST_METHOD") == "HEAD"
+429 +             and environment.get("PATH_INFO") == "/v1/record"
+430 +             and not etag_allowed
+431 +             and status == 200
+432 +         )
+433 |         if status != 304 and not cold_head:
+    |
+
+unformatted: File would be reformatted
+   --> skills/fairy/scripts/astrofairy/_viewer_runtime.py:55:44
+    |
+54  |         if (value.st_dev, value.st_ino) != (named.st_dev, named.st_ino) or (
+    -             not stat.S_ISDIR(value.st_mode) or value.st_uid != os.geteuid()
+55  +             not stat.S_ISDIR(value.st_mode)
+56  +             or value.st_uid != os.geteuid()
+57  |             or stat.S_IMODE(value.st_mode) != 0o700
+--------------------------------------------------------------------------------
+66  |         try:
+    -             fd = os.open(name, os.O_RDWR | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+    -                          0o600, dir_fd=self.fd)
+67  +             fd = os.open(name, os.O_RDWR | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=self.fd)
+68  |             os.fchmod(fd, 0o600)
+--------------------------------------------------------------------------------
+104 |         if set(value) != {"format", "instance", "host", "port", "control", "store", "model"} or (
+    -             type(value["format"]) is not int or value["format"] != 1
+105 +             type(value["format"]) is not int
+106 +             or value["format"] != 1
+107 |             or value["host"] != LIMITS.http_host
+    -             or type(value["port"]) is not int or not 0 < value["port"] < 65536
+108 +             or type(value["port"]) is not int
+109 +             or not 0 < value["port"] < 65536
+110 |             or any(not isinstance(value[k], str) for k in ("instance", "control", "store", "model"))
+    -             or len(value["instance"]) != 32 or len(value["control"]) != 64
+111 +             or len(value["instance"]) != 32
+112 +             or len(value["control"]) != 64
+113 |         ):
+--------------------------------------------------------------------------------
+166 |     suffix = secrets.token_hex(16)
+    -     error_fd = os.open("process-" + suffix + ".log", os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+    -                        0o600, dir_fd=runtime.fd)
+167 +     error_fd = os.open(
+168 +         "process-" + suffix + ".log",
+169 +         os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+170 +         0o600,
+171 +         dir_fd=runtime.fd,
+172 +     )
+173 |     temp = runtime.path / ("tmp-" + suffix)
+--------------------------------------------------------------------------------
+178 |         process = subprocess.Popen(
+    -             [sys.executable, "-B", "-c", "from astrofairy._viewer_runtime import main; main()"], stdin=subprocess.PIPE,
+    -             stdout=subprocess.DEVNULL, stderr=error_fd, env=environment, start_new_session=True,
+179 +             [sys.executable, "-B", "-c", "from astrofairy._viewer_runtime import main; main()"],
+180 +             stdin=subprocess.PIPE,
+181 +             stdout=subprocess.DEVNULL,
+182 +             stderr=error_fd,
+183 +             env=environment,
+184 +             start_new_session=True,
+185 |         )
+--------------------------------------------------------------------------------
+190 |     try:
+    -         process.stdin.write(canonical({"home": str(home.absolute()), "store": source["store"],
+    -                                       "model": source["model"]}))
+191 +         process.stdin.write(
+192 +             canonical({"home": str(home.absolute()), "store": source["store"], "model": source["model"]})
+193 +         )
+194 |         process.stdin.close()
+195 |     except OSError as exc:
+    -         raise FairyError("view_unavailable", "Viewer startup is unconfirmed; inspect before retrying") from exc
+196 +         raise FairyError(
+197 +             "view_unavailable", "Viewer startup is unconfirmed; inspect before retrying"
+198 +         ) from exc
+199 |     threading.Thread(target=process.wait, name="astrofairy-view-reaper", daemon=True).start()
+--------------------------------------------------------------------------------
+232 |                 time.sleep(LIMITS.watchdog_tick_seconds)
+    -             if descriptor is None or descriptor["store"] != source["store"] or descriptor["model"] != source["model"]:
+233 +             if (
+234 +                 descriptor is None
+235 +                 or descriptor["store"] != source["store"]
+236 +                 or descriptor["model"] != source["model"]
+237 +             ):
+238 |                 raise FairyError("view_unavailable", "Viewer source identity differs")
+    -             registration = _control(descriptor, "/control/register", {"instance": descriptor["instance"], "task": task})
+239 +             registration = _control(
+240 +                 descriptor, "/control/register", {"instance": descriptor["instance"], "task": task}
+241 +             )
+242 |             if set(registration) != {"format", "instance", "client", "token", "task"} or (
+    -                 registration["task"] != task or type(registration["format"]) is not int
+243 +                 registration["task"] != task
+244 +                 or type(registration["format"]) is not int
+245 |                 or registration["format"] != 1
+--------------------------------------------------------------------------------
+253 |
+    - def present(home: Path, task: str, *, host: ViewerHost | None, no_open: bool = False,
+    -             stop: bool = False) -> dict[str, Any]:
+254 + def present(
+255 +     home: Path, task: str, *, host: ViewerHost | None, no_open: bool = False, stop: bool = False
+256 + ) -> dict[str, Any]:
+257 |     with GraphRead.open(home, task=task) as reader:
+258 |         frame = reader.query({"kind": "issues"})
+    -     fallback: dict[str, Any] = {"mode": "text", "task": task, "frame": frame,
+    -                                 "reason": "Trusted background/browser authority is not supplied"}
+259 +     fallback: dict[str, Any] = {
+260 +         "mode": "text",
+261 +         "task": task,
+262 +         "frame": frame,
+263 +         "reason": "Trusted background/browser authority is not supplied",
+264 +     }
+265 |     if host is None:
+--------------------------------------------------------------------------------
+275 |                         return {"mode": "text", "task": task, "status": "not_running"}
+    -                     if descriptor["store"] != frame["cut"]["store"] or descriptor["model"] != frame["cut"]["model"]:
+276 +                     if (
+277 +                         descriptor["store"] != frame["cut"]["store"]
+278 +                         or descriptor["model"] != frame["cut"]["model"]
+279 +                     ):
+280 |                         raise FairyError("permission", "Viewer runtime belongs to another source")
+--------------------------------------------------------------------------------
+288 |                 descriptor, registration = _start(home, task, frame["cut"])
+    -                 observed = {"mode": "browser", "task": task, "status": "running",
+    -                             "instance": descriptor["instance"], "opened": False,
+    -                             "recovery": "view " + task + " --no-open"}
+289 +                 observed = {
+290 +                     "mode": "browser",
+291 +                     "task": task,
+292 +                     "status": "running",
+293 +                     "instance": descriptor["instance"],
+294 +                     "opened": False,
+295 +                     "recovery": "view " + task + " --no-open",
+296 +                 }
+297 |                 if not no_open and host.opener is not None:
+    -                     url = "http://" + LIMITS.http_host + ":" + str(descriptor["port"]) + "/#" + urlencode(registration)
+298 +                     url = (
+299 +                         "http://"
+300 +                         + LIMITS.http_host
+301 +                         + ":"
+302 +                         + str(descriptor["port"])
+303 +                         + "/#"
+304 +                         + urlencode(registration)
+305 +                     )
+306 |                     host.opener(url)
+307 |                     observed["opened"] = True
+308 |     except Exception:
+309 |         if observed is not None:
+    -             return {"mode": "text", "task": task, "status": "unknown",
+    -                     "reason": "Host completion was not confirmed", "recovery": "view " + task + " --no-open"}
+310 +             return {
+311 +                 "mode": "text",
+312 +                 "task": task,
+313 +                 "status": "unknown",
+314 +                 "reason": "Host completion was not confirmed",
+315 +                 "recovery": "view " + task + " --no-open",
+316 +             }
+317 |         raise
+--------------------------------------------------------------------------------
+345 |                 raise FairyError("view_unavailable", "Existing descriptor requires verified recovery")
+    -             application = ViewerApplication(home, instance=secrets.token_hex(16), control=secrets.token_hex(32),
+    -                                             store=store, model=model)
+346 +             application = ViewerApplication(
+347 +                 home, instance=secrets.token_hex(16), control=secrets.token_hex(32), store=store, model=model
+348 +             )
+349 |             socket_map: dict[Any, Any] = {}
+    -             options = {name.removeprefix("http_"): getattr(LIMITS, name) for name in (
+    -                 "http_host", "http_port", "http_threads", "http_connection_limit", "http_backlog",
+    -                 "http_cleanup_interval", "http_channel_timeout", "http_max_request_header_size",
+    -                 "http_max_request_body_size", "http_channel_request_lookahead",
+    -                 "http_clear_untrusted_proxy_headers", "http_expose_tracebacks", "http_log_socket_errors",
+    -                 "http_inbuf_overflow", "http_outbuf_overflow", "http_outbuf_high_watermark",
+    -             )}
+350 +             options = {
+351 +                 name.removeprefix("http_"): getattr(LIMITS, name)
+352 +                 for name in (
+353 +                     "http_host",
+354 +                     "http_port",
+355 +                     "http_threads",
+356 +                     "http_connection_limit",
+357 +                     "http_backlog",
+358 +                     "http_cleanup_interval",
+359 +                     "http_channel_timeout",
+360 +                     "http_max_request_header_size",
+361 +                     "http_max_request_body_size",
+362 +                     "http_channel_request_lookahead",
+363 +                     "http_clear_untrusted_proxy_headers",
+364 +                     "http_expose_tracebacks",
+365 +                     "http_log_socket_errors",
+366 +                     "http_inbuf_overflow",
+367 +                     "http_outbuf_overflow",
+368 +                     "http_outbuf_high_watermark",
+369 +                 )
+370 +             }
+371 |             for logger in ("waitress", "waitress.queue"):
+372 |                 logging.getLogger(logger).disabled = True
+373 |             server = create_server(application, map=socket_map, **options)
+374 |             application.origin = "http://" + LIMITS.http_host + ":" + str(server.effective_port)
+    -             descriptor = {"format": 1, "instance": application.instance, "host": LIMITS.http_host,
+    -                           "port": int(server.effective_port), "control": application.control,
+    -                           "store": store, "model": model}
+375 +             descriptor = {
+376 +                 "format": 1,
+377 +                 "instance": application.instance,
+378 +                 "host": LIMITS.http_host,
+379 +                 "port": int(server.effective_port),
+380 +                 "control": application.control,
+381 +                 "store": store,
+382 +                 "model": model,
+383 +             }
+384 |             finished = threading.Event()
+385 |             runtime.write(descriptor)
+    -             monitor = threading.Thread(target=_watch, args=(application,
+    -                 lambda: wasyncore.close_all(map=socket_map, ignore_all=True), finished),
+    -                 name="astrofairy-view-watchdog", daemon=True)
+386 +             monitor = threading.Thread(
+387 +                 target=_watch,
+388 +                 args=(application, lambda: wasyncore.close_all(map=socket_map, ignore_all=True), finished),
+389 +                 name="astrofairy-view-watchdog",
+390 +                 daemon=True,
+391 +             )
+392 |             monitor.start()
+    |
+
+unformatted: File would be reformatted
+  --> skills/fairy/scripts/astrofairy/tests/_viewer_support.py:32:1
+   |
+31 |             return process
+32 +
+33 |         with patch("astrofairy._viewer_runtime._spawn", side_effect=observed):
+--------------------------------------------------------------------------------
+57 |
+   -     def request(self, path: str, values: dict[str, Any] | None = None, *, method: str = "GET",
+   -                 token: str | None = None, body: bytes | None = None,
+   -                 headers: dict[str, str] | None = None) -> tuple[int, dict[str, str], bytes]:
+   -         query = urlencode({k: v if isinstance(v, str) else canonical(v).decode("utf-8")
+   -                            for k, v in (values or {}).items()})
+58 +     def request(
+59 +         self,
+60 +         path: str,
+61 +         values: dict[str, Any] | None = None,
+62 +         *,
+63 +         method: str = "GET",
+64 +         token: str | None = None,
+65 +         body: bytes | None = None,
+66 +         headers: dict[str, str] | None = None,
+67 +     ) -> tuple[int, dict[str, str], bytes]:
+68 +         query = urlencode(
+69 +             {k: v if isinstance(v, str) else canonical(v).decode("utf-8") for k, v in (values or {}).items()}
+70 +         )
+71 |         connection = http.client.HTTPConnection("127.0.0.1", self.descriptor["port"], timeout=15)
+   |
+
+unformatted: File would be reformatted
+   --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py:46:55
+    |
+45  |         for method in ("GET", "HEAD"):
+    -             actual, response, raw = self.live.request("/v1/record", args, method=method,
+    -                 headers={"If-None-Match": headers["ETag"]})
+46  +             actual, response, raw = self.live.request(
+47  +                 "/v1/record", args, method=method, headers={"If-None-Match": headers["ETag"]}
+48  +             )
+49  |             self.assertEqual((actual, raw), (304, b""))
+--------------------------------------------------------------------------------
+53  |         self.assertEqual(warm["Content-Length"], headers["Content-Length"])
+    -         status, _h, raw = self.live.request("/v1/record", args, token="wrong",
+    -                                            headers={"If-None-Match": headers["ETag"]})
+54  +         status, _h, raw = self.live.request(
+55  +             "/v1/record", args, token="wrong", headers={"If-None-Match": headers["ETag"]}
+56  +         )
+57  |         self.assertEqual(status, 401)
+--------------------------------------------------------------------------------
+65  |         handle = json.loads(raw)["document"]
+    -         status, _headers, raw = self.live.request("/v1/document", {"document": handle["document"],
+    -             "cut": frame["cut"], "offset": "0", "limit": "10"})
+66  +         status, _headers, raw = self.live.request(
+67  +             "/v1/document",
+68  +             {"document": handle["document"], "cut": frame["cut"], "offset": "0", "limit": "10"},
+69  +         )
+70  |         self.assertEqual(status, 200)
+--------------------------------------------------------------------------------
+74  |         self.assertEqual(fragment["integrity"], "selected")
+    -         for values in [{"document": "0" * 64, "cut": frame["cut"]},
+    -                        {"document": handle["document"], "cut": frame["cut"], "limit": "24577"},
+    -                        {"document": handle["document"], "cut": None}]:
+75  +         for values in [
+76  +             {"document": "0" * 64, "cut": frame["cut"]},
+77  +             {"document": handle["document"], "cut": frame["cut"], "limit": "24577"},
+78  +             {"document": handle["document"], "cut": None},
+79  +         ]:
+80  |             status, _, _ = self.live.request("/v1/document", values)
+--------------------------------------------------------------------------------
+87  |             frame = live.frame({"kind": "record", "ref": ref})
+    -             status, _, raw = live.request("/v1/document", {"document": pair["document"]["document"],
+    -                 "cut": frame["cut"], "pointer": "/task"})
+88  +             status, _, raw = live.request(
+89  +                 "/v1/document",
+90  +                 {"document": pair["document"]["document"], "cut": frame["cut"], "pointer": "/task"},
+91  +             )
+92  |             self.assertEqual(status, 200)
+93  |             self.assertEqual(json.loads(json.loads(raw)["result"]["text"]), pair["source"].key)
+    -             status, _, _ = live.request("/v1/record", {"ref": pair["shared"].reference("decision").value(),
+    -                                                      "cut": frame["cut"]})
+94  +             status, _, _ = live.request(
+95  +                 "/v1/record", {"ref": pair["shared"].reference("decision").value(), "cut": frame["cut"]}
+96  +             )
+97  |             self.assertEqual(status, 404)
+--------------------------------------------------------------------------------
+119 |         old = next(item["ref"] for item in previous.plan["intents"] if item["key"] == "b")
+    -         self.send({"op": "plan.patch", "expected_agreement": previous.agreement,
+    -             "base_plan": previous.plan["ref"], "reason": "Only rework b",
+    -             "upsert": [{"key": "b", "intention": "Correct b", "revises": old}]})
+120 +         self.send(
+121 +             {
+122 +                 "op": "plan.patch",
+123 +                 "expected_agreement": previous.agreement,
+124 +                 "base_plan": previous.plan["ref"],
+125 +                 "reason": "Only rework b",
+126 +                 "upsert": [{"key": "b", "intention": "Correct b", "revises": old}],
+127 +             }
+128 +         )
+129 |         following = self.live.frame(query, cursor=cursor)
+130 |         self.assertEqual(frame["cut"], following["cut"])
+131 |         self.assertNotEqual(frame["cut"], self.live.frame()["cut"])
+    -         registration = _control(self.live.descriptor, "/control/register",
+    -                                {"instance": self.live.descriptor["instance"], "task": self.task})
+    -         status, _, raw = self.live.request("/v1/frame", {"q": query, "cursor": cursor},
+    -                                           token=registration["token"])
+132 +         registration = _control(
+133 +             self.live.descriptor,
+134 +             "/control/register",
+135 +             {"instance": self.live.descriptor["instance"], "task": self.task},
+136 +         )
+137 +         status, _, raw = self.live.request(
+138 +             "/v1/frame", {"q": query, "cursor": cursor}, token=registration["token"]
+139 +         )
+140 |         self.assertEqual((status, json.loads(raw)["error"]["code"]), (409, "cursor_stale"))
+141 |
+142 |     def test_wrong_host_origin_fetch_site_and_unauthorized_control_are_closed(self) -> None:
+    -         for headers in [{"Host": "attacker.invalid"}, {"Origin": "null"},
+    -                         {"Origin": "http://evil.invalid"}, {"Sec-Fetch-Site": "cross-site"},
+    -                         {"Host": "localhost:" + str(self.live.descriptor["port"])}]:
+    -             status, response, _raw = self.live.request("/v1/frame", {"q": {"kind": "issues"}}, headers=headers)
+143 +         for headers in [
+144 +             {"Host": "attacker.invalid"},
+145 +             {"Origin": "null"},
+146 +             {"Origin": "http://evil.invalid"},
+147 +             {"Sec-Fetch-Site": "cross-site"},
+148 +             {"Host": "localhost:" + str(self.live.descriptor["port"])},
+149 +         ]:
+150 +             status, response, _raw = self.live.request(
+151 +                 "/v1/frame", {"q": {"kind": "issues"}}, headers=headers
+152 +             )
+153 |             self.assertEqual(status, 403)
+--------------------------------------------------------------------------------
+159 |     def test_strict_query_types_duplicate_encoding_unknown_and_body_fields(self) -> None:
+    -         cases = [("/v1/frame?q=%GG", None), ("/v1/frame?q=%FF", None),
+    -                  ("/v1/frame?q=x&q=y", None), ("/v1/frame?q=null", None),
+    -                  ("/v1/frame", {"q": {}, "scope": "team"}),
+    -                  ("/v1/frame", {"q": {"kind": "issues"}, "cut": None}),
+    -                  ("/v1/record", {"ref": None, "cut": self.live.frame()["cut"]})]
+160 +         cases = [
+161 +             ("/v1/frame?q=%GG", None),
+162 +             ("/v1/frame?q=%FF", None),
+163 +             ("/v1/frame?q=x&q=y", None),
+164 +             ("/v1/frame?q=null", None),
+165 +             ("/v1/frame", {"q": {}, "scope": "team"}),
+166 +             ("/v1/frame", {"q": {"kind": "issues"}, "cut": None}),
+167 +             ("/v1/record", {"ref": None, "cut": self.live.frame()["cut"]}),
+168 +         ]
+169 |         for path, values in cases:
+--------------------------------------------------------------------------------
+185 |             self.assertEqual(headers["Referrer-Policy"], "no-referrer")
+    -         for path in ("/viewer_runtime/descriptor.json", "/static/../_viewer.py", "/v1/approve",
+    -                      "/v1/disclosure", "/%76%31/frame", "/static/manifest.json"):
+186 +         for path in (
+187 +             "/viewer_runtime/descriptor.json",
+188 +             "/static/../_viewer.py",
+189 +             "/v1/approve",
+190 +             "/v1/disclosure",
+191 +             "/%76%31/frame",
+192 +             "/static/manifest.json",
+193 +         ):
+194 |             status, _, _ = self.live.request(path)
+--------------------------------------------------------------------------------
+211 |         for _ in range(31):
+    -             registrations.append(_control(self.live.descriptor, "/control/register",
+    -                 {"instance": self.live.descriptor["instance"], "task": self.task}))
+212 +             registrations.append(
+213 +                 _control(
+214 +                     self.live.descriptor,
+215 +                     "/control/register",
+216 +                     {"instance": self.live.descriptor["instance"], "task": self.task},
+217 +                 )
+218 +             )
+219 |         with ThreadPoolExecutor(max_workers=4) as pool:
+    -             results = list(pool.map(lambda c: self.live.request("/v1/frame", {"q": {"kind": "issues"}},
+    -                                                                  token=c["token"])[0], registrations))
+220 +             results = list(
+221 +                 pool.map(
+222 +                     lambda c: self.live.request("/v1/frame", {"q": {"kind": "issues"}}, token=c["token"])[0],
+223 +                     registrations,
+224 +                 )
+225 +             )
+226 |         self.assertEqual(results, [200] * 32)
+227 |         with self.assertRaises(Exception):
+    -             _control(self.live.descriptor, "/control/register",
+    -                      {"instance": self.live.descriptor["instance"], "task": self.task})
+228 +             _control(
+229 +                 self.live.descriptor,
+230 +                 "/control/register",
+231 +                 {"instance": self.live.descriptor["instance"], "task": self.task},
+232 +             )
+233 |
+234 |     def test_raw_duplicate_host_and_transfer_body_never_gain_admission(self) -> None:
+235 |         port = self.live.descriptor["port"]
+    -         raw = ("GET /v1/frame HTTP/1.1\r\nHost: 127.0.0.1:" + str(port) +
+    -                "\r\nHost: evil.invalid\r\nConnection: close\r\n\r\n").encode()
+236 +         raw = (
+237 +             "GET /v1/frame HTTP/1.1\r\nHost: 127.0.0.1:"
+238 +             + str(port)
+239 +             + "\r\nHost: evil.invalid\r\nConnection: close\r\n\r\n"
+240 +         ).encode()
+241 |         with socket.create_connection(("127.0.0.1", port), timeout=5) as connection:
+--------------------------------------------------------------------------------
+252 |         value = {"instance": self.live.descriptor["instance"], "task": self.task, "scope": "team"}
+    -         status, _, _ = self.live.request("/control/register", method="POST", token=self.live.descriptor["control"],
+    -             body=canonical(value), headers={"Content-Type": "application/json"})
+253 +         status, _, _ = self.live.request(
+254 +             "/control/register",
+255 +             method="POST",
+256 +             token=self.live.descriptor["control"],
+257 +             body=canonical(value),
+258 +             headers={"Content-Type": "application/json"},
+259 +         )
+260 |         self.assertEqual(status, 401)
+    |
+
+7 files would be reformatted, 1 file already formatted

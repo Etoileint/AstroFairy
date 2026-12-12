@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 import time
 from datetime import UTC, datetime
 from pathlib import Path
@@ -12,74 +13,61 @@ from astrofairy import Workshop
 from astrofairy._presentation import read_document
 from astrofairy._search import SearchIndex
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from dev._process_fixtures import finish, produce, ready  # noqa: E402 - standalone development entry resolves its own package.
+
 
 def _complete(
     workshop: Workshop, request: str, text: str, *, role: str = "main", read_asset: str | None = None
 ) -> tuple[str, dict[str, Any], dict[str, Any] | None]:
     task = workshop.start(request)
     packet = workshop.next(task)
-    asset_read = workshop.invoke(task, "asset.read", {"ref": read_asset}) if read_asset is not None else None
-    call = workshop.submit(task, {"op": "request", "purpose": "Produce a concise evidence-based result"})
-    output = workshop.submit(task, {"op": "report", "call": call["call"], "text": text, "path": "result.md"})
+    workshop.submit(
+        task,
+        {
+            "op": "revise",
+            "expected_agreement": packet["agreement"],
+            "goal": packet["goal"],
+            "criteria": packet["criteria"],
+            "reason": "Refine the explicit synthetic evaluation task",
+            "required_roles": [role],
+        },
+    )
+    ready(workshop, task)
+    asset_read = (
+        workshop.invoke(
+            task, "asset.read", {"ref": read_asset}, expected_context=workshop.state(task).context
+        )
+        if read_asset is not None
+        else None
+    )
+    output = produce(workshop, task, text, "result.md")
     workshop.submit(
         task,
         {
             "op": "publish",
+            "expected_context": workshop.state(task).context,
             "members": [
-                {
-                    "ref": output["ref"],
-                    "path": output["path"],
-                    "bytes": output["bytes"],
-                    "media_type": output["media_type"],
-                    "role": role,
-                }
+                {**{key: output[key] for key in ("ref", "path", "bytes", "media_type")}, "role": role}
             ],
         },
     )
-    if packet["provisional"]:
-        workshop.submit(
-            task,
-            {
-                "op": "revise",
-                "goal": packet["goal"],
-                "criteria": packet["criteria"],
-                "reason": "Refine the provisional agreement for this evaluation task",
-                "required_roles": [role],
-            },
-        )
-    workshop.submit(task, {"op": "check"})
-    workshop.submit(
-        task,
-        {
-            "op": "review",
-            "criterion": "goal",
-            "verdict": "pass",
-            "basis": "The recorded result answers the stated request; this is an evaluation fixture judgment",
-        },
-    )
-    workshop.submit(task, {"op": "close", "outcome": "complete"})
+    finish(workshop, task)
     return task, output, asset_read
 
 
 def _validate(workshop: Workshop, package: dict[str, Any]) -> tuple[str, str]:
     ref = workshop.library.propose(package)
     task = workshop.validation_task(ref)
-    workshop.submit(task, {"op": "check"})
-    workshop.submit(
-        task,
-        {
-            "op": "review",
-            "criterion": "asset-fitness",
-            "verdict": "pass",
-            "basis": "Evaluation fixture validated through the real adoption policy; not a user study",
-        },
-    )
-    workshop.submit(task, {"op": "close", "outcome": "complete"})
+    ready(workshop, task)
+    finish(workshop, task, "asset-fitness")
     workshop.library.adopt(ref, task, "stable")
     return ref, task
 
 
-def _package(name: str, content: str, summary: str, source_task: str) -> dict[str, Any]:
+def _package(name: str, content: str, summary: str, source: dict[str, Any]) -> dict[str, Any]:
     return {
         "name": name,
         "scope": "personal",
@@ -87,7 +75,9 @@ def _package(name: str, content: str, summary: str, source_task: str) -> dict[st
         "summary": summary,
         "tags": ["brief", "evidence"],
         "content": content,
-        "evidence": [{"source": f"task:{source_task}", "note": "Observed in the evaluation task"}],
+        "evidence": [
+            {"id": "observed", "type": "local", "records": [source], "note": "Captured evaluation source"}
+        ],
     }
 
 
@@ -105,15 +95,15 @@ def _run(root: Path) -> dict[str, Any]:
     workshop.submit(
         source, {"op": "feedback", "kind": "positive", "text": "The one-page structure worked for review"}
     )
-    maintenance = workshop.submit(source, {"op": "learn"})["learning_task"]
-    locator = workshop.state(maintenance).inputs[0]["source_document"]
-    page = read_document(workshop.store.home, locator["document"], task=source, pointer="/feedback/0")
+    maintenance = workshop.learning_task(source)
+    captured = workshop.state(maintenance).captured_sources[0]
+    page = read_document(workshop.store.home, captured["document"], task=maintenance, pointer="/feedback/0")
     feedback = json.loads(page["text"])
     package = _package(
         "source-brief-method",
         "Lead with audience and decision, then evidence, then limits. Keep the main brief to one page.",
         "One-page source brief method",
-        source,
+        captured["ref"],
     )
     asset, _validation = _validate(workshop, package)
     formed = time.perf_counter() - started
@@ -141,7 +131,7 @@ def _run(root: Path) -> dict[str, Any]:
                 "Keep the brief to one page."
             ),
             "One-page source brief method, revised",
-            source,
+            captured["ref"],
         ),
     )
     revised_page = workshop.library.search_page("one page source brief method", limit=8, refresh=True)
@@ -156,45 +146,27 @@ def _run(root: Path) -> dict[str, Any]:
 
     no_change_started = time.perf_counter()
     no_change = workshop.learning_task(source)
-    note_call = workshop.submit(
-        no_change, {"op": "request", "purpose": "Decide whether to change the method"}
-    )
-    note = workshop.submit(
+    ready(workshop, no_change)
+    note = produce(
+        workshop,
         no_change,
-        {
-            "op": "report",
-            "call": note_call["call"],
-            "text": "No change: the observed feedback supports the current method.",
-            "path": "decision.md",
-        },
+        "No change: the observed feedback supports the current method.",
+        "decision.md",
     )
     workshop.submit(
         no_change,
         {
             "op": "publish",
+            "expected_context": workshop.state(no_change).context,
             "members": [
-                {
-                    "ref": note["ref"],
-                    "path": note["path"],
-                    "bytes": note["bytes"],
-                    "media_type": note["media_type"],
-                    "role": "decision",
-                }
+                {**{key: note[key] for key in ("ref", "path", "bytes", "media_type")}, "role": "decision"}
             ],
         },
     )
-    workshop.submit(no_change, {"op": "check"})
-    workshop.submit(
-        no_change,
-        {
-            "op": "review",
-            "criterion": "grounded",
-            "verdict": "pass",
-            "basis": "The recorded feedback supports no change; this is an evaluation fixture judgment",
-        },
-    )
-    workshop.submit(no_change, {"op": "close", "outcome": "complete"})
+    finish(workshop, no_change, "grounded")
     no_change_seconds = time.perf_counter() - no_change_started
+    if read is None:
+        raise RuntimeError("The reuse fixture did not read its pinned asset")
     return {
         "format": 1,
         "evaluated_at": datetime.now(UTC).isoformat(),

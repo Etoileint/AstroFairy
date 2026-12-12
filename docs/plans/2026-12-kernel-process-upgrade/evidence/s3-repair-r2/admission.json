@@ -1,0 +1,23 @@
+{
+  "step_id": "S3.01-05 affected component",
+  "name": "admission",
+  "source_inventory": "sources.json",
+  "input_inventory": "commands.json; approved MC4/S3 in s3-preimplementation plus current task",
+  "argv": [
+    "<project>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "dev.run_tests",
+    "skills/fairy/scripts/astrofairy/tests",
+    "skills/fairy/scripts",
+    "test_learning_admission.py"
+  ],
+  "environment": "environment.json",
+  "started_at": "2026-12-09T23:52:29.627334+00:00",
+  "ended_at": "2026-12-09T23:53:12.848861+00:00",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_child_failure_rolls_back_summary_blob_and_events (astrofairy.tests.test_learning_admission.LearningAdmissionTests.test_child_failure_rolls_back_summary_blob_and_events) ... ok\ntest_learn_export_failure_keeps_decision_and_child (astrofairy.tests.test_learning_admission.LearningAdmissionTests.test_learn_export_failure_keeps_decision_and_child) ... ok\ntest_learning_decision_failure_rolls_back_child_and_allows_same_revision_retry (astrofairy.tests.test_learning_admission.LearningAdmissionTests.test_learning_decision_failure_rolls_back_child_and_allows_same_revision_retry) ... ok\ntest_learning_snapshot_child_and_decision_share_one_transaction (astrofairy.tests.test_learning_admission.LearningAdmissionTests.test_learning_snapshot_child_and_decision_share_one_transaction) ... ok\ntest_stale_learning_command_cannot_create_a_child_or_decision (astrofairy.tests.test_learning_admission.LearningAdmissionTests.test_stale_learning_command_cannot_create_a_child_or_decision) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 42.699s\n\nOK\n",
+  "source_unchanged": true,
+  "limits": "Executor observation at exact source; not independent acceptance or user gate. Old failed/unknown observations remain."
+}

@@ -1,0 +1,76 @@
+{
+  "artifact_type": "pre-execution convergence executor load and current supply",
+  "object": "AFKG-CV-001 v1",
+  "unit_identity": "/root",
+  "role": "executor and administrative scheduler; never verifier/recorder/user arbiter",
+  "recorded_at_utc": "2026-12-09T00:22:19.124078+00:00",
+  "loaded_external_sources": [
+    {
+      "identity": "authorized external router",
+      "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+      "current_sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6"
+    },
+    {
+      "identity": "awm/SKILL.md",
+      "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+      "current_sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297"
+    },
+    {
+      "identity": "awm/PROTOCOL.md",
+      "version": "v1.2.0",
+      "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+      "current_sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06"
+    },
+    {
+      "identity": "awm/FORMATS.md",
+      "version": "v0.2",
+      "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+      "current_sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce"
+    },
+    {
+      "identity": "awm-executor/SKILL.md",
+      "sha256": "341515636c2c4937321d60396c8f4360702dca4a5f94c2159f95c317b3319f55",
+      "current_sha256": "341515636c2c4937321d60396c8f4360702dca4a5f94c2159f95c317b3319f55"
+    },
+    {
+      "identity": "awm/TASKBOOK-TEMPLATE.md",
+      "version": "v0.2",
+      "sha256": "f8a26bda4361b1a3c7bdc26d55c3606e2ef2c4e47726258523e04c84437bb540",
+      "current_sha256": "f8a26bda4361b1a3c7bdc26d55c3606e2ef2c4e47726258523e04c84437bb540"
+    }
+  ],
+  "prior_full_load_receipts": [
+    "artifacts/executor-load.json",
+    "artifacts/plan-executor-load.json"
+  ],
+  "current_supply_available": true,
+  "current_read_receipts": [
+    {
+      "tool_chunk": "d2f1a3",
+      "exit_code": 0,
+      "read": "AWM main and protocol section3 present; combined output partly truncated, retained original full-read identity used, not claiming fresh full protocol read"
+    },
+    {
+      "tool_chunk": "d469f4",
+      "exit_code": 0,
+      "read": "FORMATS/executor/TASKBOOK full output within budget"
+    },
+    {
+      "tool_chunk": "5b476a",
+      "exit_code": 0,
+      "read": "PROTOCOL remaining sections8-11 and source hash checks; arbiter format source full read for actual user receipt capture only"
+    }
+  ],
+  "additional_administrative_source": {
+    "identity": "awm-arbiter/SKILL.md",
+    "sha256": "43b8a05cd606551604a56012e33d6fe023b94997c8d2f35b40184519632095b7",
+    "purpose": "format actual user approval artifact, not impersonating arbiter or extra required executor method"
+  },
+  "new_conditions": "Taskbook compilation and protocol section3 exact all-slices convergence activated. Review-wave CONVERGENCE/CAPACITY not triggered by this gate name; no review-wave convergence claim.",
+  "limits": [
+    "Router full original read retained under unchanged current SHA; hash does not prove understanding/identity.",
+    "Original method workspace read-only; no method body/private absolute paths copied.",
+    "No product coding/install/SQL/HTTP/browser/model/service/commit/push/release during preparation.",
+    "Current user approval only seven mechanical-plan gates and next convergence preparation."
+  ]
+}

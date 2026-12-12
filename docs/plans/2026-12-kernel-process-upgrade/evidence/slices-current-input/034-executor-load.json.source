@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "artifact_type": "executor-original-method-load-receipt",
+  "unit_identity": "/root",
+  "role": "executor and administrative scheduling",
+  "recorded_at": "2026-12-08T19:52:22.658Z",
+  "supplement_reason": "Independent entry verifier requested separately locatable actual executor loading evidence; earlier object and assignment contained only the loading statement.",
+  "loaded_external_sources": [
+    {
+      "identity": "authorized external router",
+      "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6"
+    },
+    {
+      "identity": "awm/SKILL.md",
+      "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297"
+    },
+    {
+      "identity": "awm/PROTOCOL.md",
+      "version": "v1.2.0",
+      "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06"
+    },
+    {
+      "identity": "awm/FORMATS.md",
+      "version": "v0.2",
+      "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce"
+    },
+    {
+      "identity": "awm-executor/SKILL.md",
+      "sha256": "341515636c2c4937321d60396c8f4360702dca4a5f94c2159f95c317b3319f55"
+    }
+  ],
+  "tool_receipt_metadata": [
+    {
+      "chunk_id": "bfb270",
+      "exit_code": 0,
+      "source_ids": [
+        "awm/SKILL.md",
+        "awm/PROTOCOL.md",
+        "awm/FORMATS.md",
+        "awm-executor/SKILL.md"
+      ],
+      "observation": "Original cat output returned; combined output truncated in formats, completed by standalone formats read."
+    },
+    {
+      "chunk_id": "79328c",
+      "exit_code": 0,
+      "source_ids": [
+        "awm/FORMATS.md"
+      ],
+      "observation": "Complete original formats text returned without truncation."
+    },
+    {
+      "chunk_id": "46334e",
+      "exit_code": 0,
+      "source_ids": [
+        "authorized external router"
+      ],
+      "observation": "Original router read in ranges 1-145 and 146-282 after combined response truncation; ranges together cover original."
+    },
+    {
+      "chunk_id": "7aba9e",
+      "exit_code": 0,
+      "source_ids": [
+        "authorized external router"
+      ],
+      "observation": "Original router read in ranges 1-145 and 146-282 after combined response truncation; ranges together cover original."
+    }
+  ],
+  "capability_floor": "Original required method, record-family and executor package texts have been loaded; current executor can produce scoped artifacts and original tool receipts. Supplemental load evidence has no candidate-check verdict.",
+  "limits": [
+    "Read provenance and raw source identity are declared/bound to host tool receipt chunk ids; not cryptographic identity, semantic-comprehension attestation or independent verification.",
+    "No method body or machine source path copied; no product or candidate self-check included.",
+    "No entry or execution gate claimed passed."
+  ]
+}

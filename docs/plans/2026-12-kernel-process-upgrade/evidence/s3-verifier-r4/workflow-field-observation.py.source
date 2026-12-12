@@ -1,0 +1,24 @@
+from __future__ import annotations
+import json
+import os
+from copy import deepcopy
+from pathlib import Path
+from astrofairy import Workshop
+from astrofairy._contracts import canonical,digest
+from astrofairy._package_codec import package_value
+from astrofairy.tests._support import LiteralSearch
+from astrofairy.tests.test_process_package import proposal
+
+base=Path(os.environ['AFKG_VERIFIER_RUN_ROOT']);home=base/'workflow-fields-home';assert not home.exists();rows=[]
+with Workshop(home,search=LiteralSearch(home)) as w:
+    base_value={**proposal(),'kind':'workflow','content':{'steps':[{'instruction':'Synthetic inspect fixed data','done':'Synthetic inspection result stated'}]}}
+    for case in ['control','extra-content-field','extra-step-field']:
+        value=deepcopy(base_value);value['name']='r4-workflow-'+case
+        if case=='extra-content-field':value['content']['unexpected']='Synthetic extra content key'
+        if case=='extra-step-field':value['content']['steps'][0]['unexpected']='Synthetic extra step key'
+        ref=w.library.propose(value);package=w.library.get(ref)
+        assert package_value(package)['content']==value['content']
+        assert w.store.get(ref)==canonical(package) and digest(canonical(package))==ref
+        assert w.library.status(ref)=='candidate'
+        rows.append({'case':case,'accepted':True,'canonical_package_ref':ref,'content':package['content'],'quality':'candidate'})
+    print(json.dumps({'status':'observed','rows':rows,'classification':'Pending exact normative workflow value-field boundary; acceptance observation alone is not default through or defect proof. No workflow instructions executed, no S4 adoption/activation.'}))

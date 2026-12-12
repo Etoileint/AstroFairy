@@ -1,0 +1,392 @@
+{
+  "artifact_type": "recorder-selection-r1-postreview-transcription-receipt",
+  "recorder": "/root/awm_recorder",
+  "recorded_at_utc": "2026-12-08T20:52:57.111697+00:00",
+  "object": "AFKG-TS-001 v1",
+  "criteria": "TS-C01-TS-C12 v1",
+  "record_family": "v0.2",
+  "sources": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/technical-selection.md",
+      "sha256": "6853399a6ebe795a92bd9658e567497b69c33a30eb308243c4fdda7040206497",
+      "bytes": 19401
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/selection-sources.md",
+      "sha256": "17bfecc2097ff02b01cd417c51c16f041752993ff10f501e0143c8cb48019dd8",
+      "bytes": 7161
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/selection-review-task.md",
+      "sha256": "593edc3633f796daae9270901cb4238bf98790a3c37656bc7f7ce38c778808bc",
+      "bytes": 4328
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/selection-r1-input/manifest.json",
+      "sha256": "ff8dc99f0f3f92727ff91b7ac9d147c33b6e45705e59ccd784001098dd1ad2cd",
+      "bytes": 21836
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/selection-review-r1.md",
+      "sha256": "a27bd47636982f5af34ffb4096e5ff61a08cec6720e1aeb8ce83aa347b609caa",
+      "bytes": 18494
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/selection-review-r1.json",
+      "sha256": "5d5760b8d6f4c79885247fd4bf9fe692da2117a4786dc27dbdfd620589a4d10a",
+      "bytes": 388830
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/selection-review-recovery.json",
+      "sha256": "75b7f1bfa049030fb6528faa7a07e85cd47bcdb2128499308bfbc5c2ee45c65b",
+      "bytes": 1433
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/selection-observation-handoff.md",
+      "sha256": "cd06e575ce43cdf6e64a6c6bedd0529bcf2f825b38008fc43fbb8cf10f2910ac",
+      "bytes": 1928
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/selection-executor-load.json",
+      "sha256": "768aad93ccbfb06ad6dc33bb9ceff8b73317c100ee7e0b6e915030f302e08727",
+      "bytes": 2199
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/selection-verifier-load.json",
+      "sha256": "2862d6a16d12dac95847032e99c63d7049069c99fe2924835b40542b5dd44c1d",
+      "bytes": 5160
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/selection-loading-policy.json",
+      "sha256": "0d8be478f326932f79e74e450ab8df4041d852b77328ab74c141415d7fa932e0",
+      "bytes": 1518
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-entry-gate-receipt.json",
+      "sha256": "3194649fd7013fcec03bff2f9bf133eae99d61e30929e040012688685909bffc",
+      "bytes": 8549
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-selection-intake-receipt.json",
+      "sha256": "570ee2c088daf1896d923ef0a38983abef143363499d5316b6d7ea922f0a37de",
+      "bytes": 4691
+    }
+  ],
+  "report_binding": {
+    "report_sha256": "a27bd47636982f5af34ffb4096e5ff61a08cec6720e1aeb8ce83aa347b609caa",
+    "receipt_sha256": "5d5760b8d6f4c79885247fd4bf9fe692da2117a4786dc27dbdfd620589a4d10a",
+    "receipt_bytes": 388830,
+    "command_count": 56,
+    "manifest_sha256": "ff8dc99f0f3f92727ff91b7ac9d147c33b6e45705e59ccd784001098dd1ad2cd",
+    "review_started_at": "2026-12-08T20:32:49.401635+00:00",
+    "review_completed_at": "2026-12-08T20:47:47.489210+00:00",
+    "final_identity_observed_at": "2026-12-08T20:49:32.075537+00:00"
+  },
+  "formal_input_preappend_identity_checks": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "304331adf8d58b222040e8f5a601734fc4df684bf8e5346e446758d82526b2c5",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "feb8b5aaf6e7310967022d3bf078fe03687802f69b56ae357ac0128b088a7d33",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "governance.toml",
+      "sha256": "7ce3886675f86d3141b106a767756ee620d71644e91155f8189eae9b81d29757",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "45e7817f409863fdfe7d69063fbbd3a8e6f5de50df938f3c9b16c0e1a65384be",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "requirements-dev.lock",
+      "sha256": "d2a1324257b3e6bc79d2cbcb9c0898eb44f5d3439a690f84c41d66a47a0350ed",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/technical-selection.md",
+      "sha256": "6853399a6ebe795a92bd9658e567497b69c33a30eb308243c4fdda7040206497",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/selection-sources.md",
+      "sha256": "17bfecc2097ff02b01cd417c51c16f041752993ff10f501e0143c8cb48019dd8",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/selection-review-task.md",
+      "sha256": "593edc3633f796daae9270901cb4238bf98790a3c37656bc7f7ce38c778808bc",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/producer-selection-v1-receipt.json",
+      "sha256": "fd75949e4c68f4f4feeb727c7a2769c3a407df93746bf2ccda8932956a32e71e",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/role-appointment.json",
+      "sha256": "4dff04afaccb3437f1e9df705eeacee1ec8bb7f5fa748b3f4cfa58ee62ee41dc",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/entry-gate-approval.json",
+      "sha256": "1695496ef8ae0eca9d0897af90e8d9293e296830e52fbf29dbe9d8b1b7930ab4",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/executor-load.json",
+      "sha256": "2e5f2174624ab62d9196e7483c21fff6d432ee7f09615441ac2395f0b4eab986",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/verifier-load.json",
+      "sha256": "c15fa20d0a6d8dbabd77e947cd91b27a78df67985490e7a598398214ad52de6d",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-load.json",
+      "sha256": "07356b2b9ba5b43707b26daa294ca995b0e5c18294b88102b207216c800c5dcf",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/selection-executor-load.json",
+      "sha256": "768aad93ccbfb06ad6dc33bb9ceff8b73317c100ee7e0b6e915030f302e08727",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/selection-verifier-load.json",
+      "sha256": "2862d6a16d12dac95847032e99c63d7049069c99fe2924835b40542b5dd44c1d",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-entry-gate-receipt.json",
+      "sha256": "3194649fd7013fcec03bff2f9bf133eae99d61e30929e040012688685909bffc",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-selection-intake-receipt.json",
+      "sha256": "570ee2c088daf1896d923ef0a38983abef143363499d5316b6d7ea922f0a37de",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/selection-loading-policy.json",
+      "sha256": "0d8be478f326932f79e74e450ab8df4041d852b77328ab74c141415d7fa932e0",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/selection-sources/catalog.json",
+      "sha256": "d362c122990f9d5b6b6115dce2aa6770d1ba771ae417ece1468a63b6da70a6e1",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/selection-sources/excerpts.json",
+      "sha256": "75217061fb43459458f29716ad289101645bb2587fa7252e198c5fa821ad39f9",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md",
+      "sha256": "aa10187d7f7260dfdb18d4481f7a64939f0673a39c3fddf3426f5d446a0efd4c",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/definitions.md",
+      "sha256": "38b7134fa73c6ff9e38bffab623d62f9bf78f7de73ff9d8abaec9af34aa89d26",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/consumers-and-verification.md",
+      "sha256": "5da19e6d1d4d6b6df838b9b158ceca78e3de253f15a90a4c8410c4bede3359b2",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/limits.json",
+      "sha256": "063891ea638ac348f26a39b60aaf49e4cc74afbcb7b37f2a205db6ff27f7f099",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/acceptance.md",
+      "sha256": "38672585c1dfe18305bdc3cb21a5fcbfcff3b5af72fb9c8314410ae76ecf4485",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/evidence/acceptance.json",
+      "sha256": "ec53827c879b168cfc37c0ee152b6d255f80201ef397b6ff1bed6013bf1c022a",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/implementation-plan.md",
+      "sha256": "12513f210bf59bdca80177d2031619f23941f0e66d7d46ed022ffa868006f319",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/closure.md",
+      "sha256": "c7fa3f4a6c17614712a94d428d1d2d70ef3afa83583f69e8c805d9769086d23e",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/evidence/final-input/manifest.json",
+      "sha256": "f5375425739b3bc52fea34d235abb20514aceb8b988f92cc2139ba52f82eac73",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+      "sha256": "9e32f825fd272556e3e3e2e1ffaabb6a3e5cf33b198d15153a29eab07240ab07",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/consumers.md",
+      "sha256": "b303b12c2e4e588689ef02a91e43453aaea2a61e623cf3421313a6ce5392a0d3",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/verification-plan.md",
+      "sha256": "5f33b3dd14c598093c6d34573a901d38376382ec92f7ebb4951da0f8f2794fa6",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_contracts.py",
+      "sha256": "0da5917a0cfe890c20905f42332de140afc1b49799ec8aa384544e4a96af15a7",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_store.py",
+      "sha256": "522b2c821c454755f5b594f3c362ef993b76a357572425f0d1704d06dc6b0680",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_limits.py",
+      "sha256": "b85aa3230ea3017e315533d53bef7bd4d339e155de68290db30815023a263d21",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_kernel.py",
+      "sha256": "4c227f32b64226838078efe990b70d05769448cc9d41c386fa7d94b280d6ab42",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_runtime.py",
+      "sha256": "48f57619552eba4bf79a9146a0af3784d6b49bf32d2e72e8dae0b5b2f32d587a",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_maintenance.py",
+      "sha256": "e1d55ba8cb39c5cfd6b0b014c9a35a284a7301b819ecf45d80dad4c4f42819a3",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_documents.py",
+      "sha256": "21f27bc91ce86fb647a4a0fc20611b32251715abff54636a9dc4e6d9568d7ba9",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_library.py",
+      "sha256": "4d91d20d1f5f1e458b91f5e3d6edf7f37e91d940471320ee7942692c3a9b8deb",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_search.py",
+      "sha256": "966f7a9ce20be3b91700ea0f7a704be8028622565b928580051a93815828f9f3",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/items.md",
+      "sha256": "106c78acd172fbdb54df7626545a8315499121d058dfeb41445a46ea581b18af",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/assignments.md",
+      "sha256": "75f5be12ed590e278014693bfe27e7c4ff14ac1be063bc3902d4f35670aeb1d3",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/gates.md",
+      "sha256": "985260db059cc56a1a9bae2945084214cb0560a90289189ee25d96ddff51ad1c",
+      "source_snapshot_unchanged_before_append": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/trace.md",
+      "sha256": "c965e6555bab8e05295e328abe094eb128582a484e218cb320bf2cc7cbc45653",
+      "source_snapshot_unchanged_before_append": true
+    }
+  ],
+  "formal_input_preappend_all46_unchanged": true,
+  "outputs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/items.md",
+      "sha256": "d37cf9a2e2e3166739416505972e866462ae5ead95c17834610fe97457f4a2f3",
+      "bytes": 14955,
+      "before_sha256": "106c78acd172fbdb54df7626545a8315499121d058dfeb41445a46ea581b18af",
+      "before_bytes": 12638,
+      "prefix_unchanged": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/assignments.md",
+      "sha256": "4e225d71f0247a42b0e654ca5cf3dc8aff5c56a90cf0f84bb13ef036f12c2762",
+      "bytes": 10556,
+      "before_sha256": "75f5be12ed590e278014693bfe27e7c4ff14ac1be063bc3902d4f35670aeb1d3",
+      "before_bytes": 8166,
+      "prefix_unchanged": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/gates.md",
+      "sha256": "2aa5a465cbe23ac3e81e54e594647167d2a05f251ea3b4309b4827df45ae80ce",
+      "bytes": 11636,
+      "before_sha256": "985260db059cc56a1a9bae2945084214cb0560a90289189ee25d96ddff51ad1c",
+      "before_bytes": 9098,
+      "prefix_unchanged": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/reviews.md",
+      "sha256": "668d8aed8f5dfc38a6eee82d674a3ba4f4a4b3992451a354733b2baf2dc94f17",
+      "bytes": 13563,
+      "before_sha256": "49e4fda82d05a13ff59e926ea95db01070aadee2a386aa70a75813f65c42f886",
+      "before_bytes": 8767,
+      "prefix_unchanged": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/trace.md",
+      "sha256": "49168be9394e1075f8f1df5c32851560ef24861a19302bf67debacdac9b0e839",
+      "bytes": 16273,
+      "before_sha256": "c965e6555bab8e05295e328abe094eb128582a484e218cb320bf2cc7cbc45653",
+      "before_bytes": 11441,
+      "prefix_unchanged": true
+    }
+  ],
+  "all_five_old_prefixes_unchanged": true,
+  "original_artifacts_not_modified": true,
+  "transcribed_review": {
+    "criteria_passed": 12,
+    "criteria_total": 12,
+    "blocking": 0,
+    "medium": 0,
+    "minor": 0,
+    "observations": 2,
+    "O-TS-01": "retained TS-B03 S0/S6; future license/asset/member/notice checks not completed",
+    "O-TS-02": "retained TS-B04/05 S5/S6; future monotonic lease/exit counterexamples not completed",
+    "B-IN-01": "independent 14 current identity/load coverage checks passed; generic automation remains backlog",
+    "formal46_plus_annex31_final_unchanged": "verifier-reported; 31 annex not re-reviewed by recorder",
+    "semantic_paths64_forbidden0": "verifier-reported explicit read ledger, not host audit"
+  },
+  "gate_state": "G-AFKG-TS-001 default non-release, only user arbitration pending; no user rejection or release invented",
+  "supply_and_recovery": {
+    "recorder": "available now, recording only",
+    "recorder_method_last_drift_check": "51e9b5 exit0; no drift",
+    "verifier": "same retained independent context restored at 2026-12-08T20:37:14.149225+00:00",
+    "administrative_recovery_source": "artifacts/selection-review-recovery.json",
+    "no_quota_diagnosis_by_recorder": true,
+    "export_failure": "os error7 process not started; split export later succeeded"
+  },
+  "limits": [
+    "only existing five normative records appended and this original receipt created",
+    "source/format binding only, no technical reverification or user arbitration",
+    "handoff is future commitment, not implementation closure",
+    "no product or third-party execution/installation/service/business data/commit/push/publication",
+    "new files remain untracked, not committed/pushed"
+  ],
+  "model_version": "unknown"
+}

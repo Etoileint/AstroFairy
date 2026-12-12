@@ -1,0 +1,206 @@
+{
+  "artifact_type": "recorder_recovery_load_receipt",
+  "recorder": "/root/awm_recorder",
+  "recorded_at_utc": "2026-12-09T02:11:38.419841+00:00",
+  "project": "AstroFairy",
+  "object": {
+    "id": "AFKG-EX-S0",
+    "version": "v1"
+  },
+  "gate": "G-AFKG-EX-S0",
+  "recovery": {
+    "trigger": "executor reports server restart; restore the previously user-appointed sole recorder seat",
+    "restart_time": "unknown",
+    "mode": "retained conversation full-reading lineage plus current identity checks and full reread of project rules/task/intake receipt",
+    "original_full_read_trajectory_retained": true,
+    "original_full_read_time_utc": "2026-12-08T19:44:27.678191+00:00",
+    "original_full_read_receipt": {
+      "path": "artifacts/recorder-load.json",
+      "sha256": "07356b2b9ba5b43707b26daa294ca995b0e5c18294b88102b207216c800c5dcf",
+      "bytes": 2766
+    },
+    "lineage": [
+      {
+        "path": "artifacts/recorder-load.json",
+        "sha256": "07356b2b9ba5b43707b26daa294ca995b0e5c18294b88102b207216c800c5dcf",
+        "bytes": 2766
+      },
+      {
+        "path": "artifacts/recorder-convergence-gate-receipt.json",
+        "sha256": "fb5803b185fcc188d8886373a805aa72246c463dafa4fe5f608ced59aaa9a74d",
+        "bytes": 30031
+      },
+      {
+        "path": "artifacts/recorder-s0-intake-receipt.json",
+        "sha256": "07f121cd718d142eb1d482e06931e44e9ede9e59b19a7ad8c55d272d305ec094",
+        "bytes": 8852
+      }
+    ],
+    "current_full_reread": [
+      "AGENTS.md",
+      "CONTRIBUTING.md",
+      "artifacts/s0/task.md",
+      "artifacts/recorder-s0-intake-receipt.json"
+    ],
+    "current_external_method_action": "SHA256 identity check, relying on retained original full reads; no claim of a new full reread",
+    "current_method_check_tool_chunk": "dc03ef",
+    "current_method_check_exit_code": 0
+  },
+  "methods": [
+    {
+      "document": "CLAUDE.md",
+      "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+      "owner": "authorized external method source",
+      "original_full_read_retained": true,
+      "current_identity_matches_original": true
+    },
+    {
+      "document": ".claude/skills/awm/SKILL.md",
+      "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+      "owner": "authorized external method source",
+      "original_full_read_retained": true,
+      "current_identity_matches_original": true
+    },
+    {
+      "document": ".claude/skills/awm/PROTOCOL.md",
+      "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+      "owner": "authorized external method source",
+      "original_full_read_retained": true,
+      "current_identity_matches_original": true
+    },
+    {
+      "document": ".claude/skills/awm/FORMATS.md",
+      "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+      "owner": "authorized external method source",
+      "original_full_read_retained": true,
+      "current_identity_matches_original": true
+    }
+  ],
+  "sources": {
+    "AGENTS.md": {
+      "sha256": "304331adf8d58b222040e8f5a601734fc4df684bf8e5346e446758d82526b2c5",
+      "bytes": 3438
+    },
+    "CONTRIBUTING.md": {
+      "sha256": "feb8b5aaf6e7310967022d3bf078fe03687802f69b56ae357ac0128b088a7d33",
+      "bytes": 12736
+    },
+    "artifacts/s0/task.md": {
+      "sha256": "fbb64806fd076ce9df28391c7a5982125f62b7fb4b45414c0f3c35012dffd4b2",
+      "bytes": 4963
+    },
+    "artifacts/recorder-load.json": {
+      "sha256": "07356b2b9ba5b43707b26daa294ca995b0e5c18294b88102b207216c800c5dcf",
+      "bytes": 2766
+    },
+    "artifacts/recorder-convergence-gate-receipt.json": {
+      "sha256": "fb5803b185fcc188d8886373a805aa72246c463dafa4fe5f608ced59aaa9a74d",
+      "bytes": 30031
+    },
+    "artifacts/recorder-s0-intake-receipt.json": {
+      "sha256": "07f121cd718d142eb1d482e06931e44e9ede9e59b19a7ad8c55d272d305ec094",
+      "bytes": 8852
+    }
+  },
+  "current_supply": {
+    "available_now": true,
+    "unit": "/root/awm_recorder",
+    "capacity": "receive exact original S0 production receipts and independent report; append factual v0.2 record family only after a separate transcription assignment",
+    "sole_records_writer": true,
+    "role_arrangement": "existing user-approved executor, independent verifier, sole recorder, user arbiter retained",
+    "executor": "/root",
+    "verifier": "/root/awm_intake_verifier",
+    "arbiter": "maintainer user",
+    "other_role_current_supply": "not revalidated by this recorder recovery action",
+    "availability_limit": "current receipt only; not permanent availability or authentication assurance"
+  },
+  "conditional_loading": {
+    "applicable": "retained AWM recorder duty and FORMATS record-family transcription constraints",
+    "not_triggered": "new taskbook compilation, technical review, executor/verifier/arbiter role packages, product actions",
+    "drift_or_new_scope": "stop dependent transcription and reload the relevant exact source before claiming supply"
+  },
+  "current_phase": {
+    "s0_implementation_authorized": true,
+    "authority_basis": "previously recorded user convergence approval and S0-specific authorization; preserved in S0 intake lineage",
+    "component_independent_preliminary": "not yet supplied to recorder in this recovery assignment",
+    "component_user_gate": "not adjudicated",
+    "component_gate_default": "suspended pending actual outputs, independent review and user decision",
+    "new_product_outputs_transcribed": false,
+    "historical_entry_observation": "original no-branch/no-new-root/no-product-change observation belongs to entry time; no present product state inferred"
+  },
+  "write_scope": {
+    "this_action": [
+      "artifacts/s0-recorder-recovery-load.json"
+    ],
+    "future_only_after_assignment": [
+      "records/items.md",
+      "records/assignments.md",
+      "records/gates.md",
+      "records/reviews.md",
+      "records/trace.md"
+    ],
+    "all_outputs_in": "AstroFairy current batch",
+    "external_method_organization": "read-only"
+  },
+  "records_before": {
+    "items": {
+      "sha256": "e3441f0d04c93b57e10d8ae0556c3b80a581372f9caf9735eae12cbf5d819f13",
+      "bytes": 100241
+    },
+    "assignments": {
+      "sha256": "e0be94e7eafe940e54b8cd065d17eaa912800c4244840ac24c5d44d0bbfbdef2",
+      "bytes": 59944
+    },
+    "gates": {
+      "sha256": "3aae4eceacd10af7d5d355432072c9116765f484493c869af8fbde0460e4bd33",
+      "bytes": 81651
+    },
+    "reviews": {
+      "sha256": "735d613268bc007a2277a41e654bedacdf3932e2e5442925e52d262fa85b842e",
+      "bytes": 107831
+    },
+    "trace": {
+      "sha256": "6d0f2718fa64c3e0c86de44a1f17629afb6a76dd0b0e2ed8d880050125d86644",
+      "bytes": 98782
+    }
+  },
+  "records_after": {
+    "items": {
+      "sha256": "e3441f0d04c93b57e10d8ae0556c3b80a581372f9caf9735eae12cbf5d819f13",
+      "bytes": 100241
+    },
+    "assignments": {
+      "sha256": "e0be94e7eafe940e54b8cd065d17eaa912800c4244840ac24c5d44d0bbfbdef2",
+      "bytes": 59944
+    },
+    "gates": {
+      "sha256": "3aae4eceacd10af7d5d355432072c9116765f484493c869af8fbde0460e4bd33",
+      "bytes": 81651
+    },
+    "reviews": {
+      "sha256": "735d613268bc007a2277a41e654bedacdf3932e2e5442925e52d262fa85b842e",
+      "bytes": 107831
+    },
+    "trace": {
+      "sha256": "6d0f2718fa64c3e0c86de44a1f17629afb6a76dd0b0e2ed8d880050125d86644",
+      "bytes": 98782
+    }
+  },
+  "all_five_unchanged": true,
+  "current_tools": {
+    "python_version": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:39:32) [GCC 14.3.0]",
+    "system": "Linux",
+    "machine_architecture": "aarch64",
+    "checks": "stdlib byte reads/SHA256/JSON; no product command, test, installation, network, browser or service action"
+  },
+  "model_version": "unknown",
+  "limits": [
+    "loading identity is not technical verification, user arbitration or product acceptance",
+    "S0 authorization is not evidence of action completion, test pass, installation or component exit acceptance",
+    "no new production artifacts or executor self-check used to substitute for independent evidence",
+    "no five-record write, no S1 execution or whole-product acceptance, installation/service/commit/push/release conclusion",
+    "worktree byte identities only; no Git blob freeze or new commit anchor asserted",
+    "method bodies and external machine paths are not copied into this artifact",
+    "actual server restart mechanics, exact time and OS process continuity not audited"
+  ]
+}

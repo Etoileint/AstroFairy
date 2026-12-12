@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "B-IN-01-selection-load-policy-v1",
+  "object": "AFKG-TS-001 v1",
+  "required_by_role": {
+    "executor": [
+      "authorized external router",
+      "awm/SKILL.md",
+      "awm/PROTOCOL.md",
+      "awm/FORMATS.md",
+      "awm-executor/SKILL.md"
+    ],
+    "verifier": [
+      "authorized external router",
+      "awm/SKILL.md",
+      "awm/PROTOCOL.md v1.2.0",
+      "awm/FORMATS.md v0.2",
+      "awm-verifier/SKILL.md"
+    ],
+    "recorder": [
+      "CLAUDE.md",
+      ".claude/skills/awm/SKILL.md",
+      ".claude/skills/awm/PROTOCOL.md",
+      ".claude/skills/awm/FORMATS.md"
+    ]
+  },
+  "current_receipts": {
+    "executor": "artifacts/selection-executor-load.json",
+    "verifier": "artifacts/selection-verifier-load.json",
+    "recorder": "artifacts/recorder-entry-gate-receipt.json"
+  },
+  "historical_full_load_receipts": {
+    "executor": "artifacts/executor-load.json",
+    "verifier": "artifacts/verifier-load.json",
+    "recorder": "artifacts/recorder-load.json"
+  },
+  "method_versions": {
+    "protocol": "v1.2.0",
+    "record_family": "v0.2"
+  },
+  "check": "Each required role source must have matching current SHA versus prior original full-load identity; source and receipt identities bound to frozen manifest. Missing or changed source / absent receipt / receipt not admitted to input blocks submission.",
+  "limits": "Bounded evidence check only; no permanent generic checker/product enforcement/host read attestation claimed. Total plan must carry integration backlog."
+}

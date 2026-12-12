@@ -1,0 +1,43 @@
+{
+  "name": "source-batch-rejection",
+  "argv": [
+    "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "<ASTROFAIRY_ROOT>/docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r4/source-batch-rejection.py.source"
+  ],
+  "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r4/source-image",
+  "environment": {
+    "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4/python-cache",
+    "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4/ruff-cache",
+    "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4/source-image/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4/source-image",
+    "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4/source-image",
+    "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4/origin-logs",
+    "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4",
+    "ORT_DISABLE_TELEMETRY": "1",
+    "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4/no-real-model"
+  },
+  "real_model_opt_in_removed": false,
+  "started_at_utc": "2026-12-10T02:53:21.882618+00:00",
+  "ended_at_utc": "2026-12-10T02:53:38.904257+00:00",
+  "elapsed_seconds": 17.02163885999471,
+  "timeout_seconds": 600,
+  "timed_out": false,
+  "exit_code": 0,
+  "stdout": "{\"status\": \"verified\", \"rows\": [{\"attack\": \"stale-capture-cut\", \"error\": \"integrity_failure\", \"message\": \"Record codec rejected authenticated content\", \"proof_allheads_taskset_main_table_counts_unchanged\": true}, {\"attack\": \"assessment-identity\", \"error\": \"integrity_failure\", \"message\": \"Record codec rejected authenticated content\", \"proof_allheads_taskset_main_table_counts_unchanged\": true}, {\"attack\": \"cross-batch-capture\", \"error\": \"integrity_failure\", \"message\": \"Record codec rejected authenticated content\", \"proof_allheads_taskset_main_table_counts_unchanged\": true}, {\"attack\": \"missing-child-pin\", \"error\": \"integrity_failure\", \"message\": \"Record codec rejected authenticated content\", \"proof_allheads_taskset_main_table_counts_unchanged\": true}, {\"attack\": \"valid-control\", \"accepted\": true, \"actual_parent_child_capture_same_commit\": true}], \"boundary\": \"Actual Store.commit/parse_commit domain admission with explicit trusted writer/owner/record authority, not proof ordinary callers may obtain it. Templates derive from a real successful public learn batch; neighboring valid control must actually commit. Authentic immutable document+locator prepared before each baseline, so rejection invariant concerns main logical state after preparation, not unreferenced staged archive/blob bytes or physical DB pages. No product return mocked.\"}\n",
+  "stderr": "",
+  "input": {
+    "manifest_sha256": "3c650b1713ee2e6a6b25e62c0e6207c4abdd5600e2a4790e356f4d6eabe8e9bc",
+    "sources": 429,
+    "snapshots": 429,
+    "four_sided_preflight": true
+  },
+  "module_origin_logs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r4/origins-29-a4cfaba1ba5f4ba6880808c722c90680.json",
+      "sha256": "a644be8b820fbb25685e2417b9090a20cb4d94e3631459a247ae242fa3a032fd"
+    }
+  ],
+  "limits": "Python guard not native/syscall/network or absolute execution identity. Prospective ORTflag not historicalambientzero. Own .test-runs distinct from TMPDIR."
+}

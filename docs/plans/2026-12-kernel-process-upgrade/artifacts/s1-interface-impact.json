@@ -1,0 +1,369 @@
+{
+  "purpose": "mechanical consumer inventory, not authority/slicing verdict; AST literal/call scan has declared interprocedural/dynamic limitations",
+  "recorded_at": "2026-12-09T08:45:47.655331+00:00",
+  "source_inventory": [
+    {
+      "path": "skills/fairy/scripts/astrofairy/__init__.py",
+      "sha256": "e5ac6d0f00da83522429a97d78e3c9dfbe075026763f65fe685ec7ace57a38c3"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__main__.py",
+      "sha256": "db51a12d73fb365cc546905883ebbae3607a0a4aa31c5a31840e487dc8892b57"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_capabilities.py",
+      "sha256": "6887a0836e7ad422ab9856491846f56e4e932cf9426b5d5e8087d4aeab6deef6"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_cli.py",
+      "sha256": "052bbb35818a7e7b5edcded9973ebfa0039d9d042b4b7247c49ba6211d06dc68"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_contracts.py",
+      "sha256": "6ed1145b99ab78f9e552f194aab49c1d97d83bf1b8cc6c0fbc4184314d623b6f"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_delivery.py",
+      "sha256": "1c105a344ebc0fbd5caf3e04f1a1a90a5f04553f41450798c79b69b9c4f1da53"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_documents.py",
+      "sha256": "21f27bc91ce86fb647a4a0fc20611b32251715abff54636a9dc4e6d9568d7ba9"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_errors.py",
+      "sha256": "c394a10c081969338c0b2d07d861b9b9170f9600a6ecfe7b06b24fc8cc5bf486"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_graph.py",
+      "sha256": "7641323da0d6c940ed78abb8e27837f6b2deca0dfdf1c0b16db9d4365a77a5c2"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_kernel.py",
+      "sha256": "4c227f32b64226838078efe990b70d05769448cc9d41c386fa7d94b280d6ab42"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_library.py",
+      "sha256": "4d91d20d1f5f1e458b91f5e3d6edf7f37e91d940471320ee7942692c3a9b8deb"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_limits.py",
+      "sha256": "9bf0f785a06a8da2ff1d9b972e1f766de21691f5a5f8cb7240d7561c4098887d"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_maintenance.py",
+      "sha256": "e1d55ba8cb39c5cfd6b0b014c9a35a284a7301b819ecf45d80dad4c4f42819a3"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_pagination.py",
+      "sha256": "d5e8abe14971390a856f6e82e73c66174b16168680bba45f3ed7e0a352d1d332"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_paths.py",
+      "sha256": "2b44ab9bd032d5c3a30998c352e62848fd306005daf42f2ffe3e7a18edfc2f49"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_presentation.py",
+      "sha256": "4563bf3cb21066036cfdead49ae6d5160ff9bece73ff22df43089aec59b5ea7a"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_runtime.py",
+      "sha256": "70fc48cab881578095e9ac8a7fdbbab22cbaaf3435ccb4eaa0d9498943c5e72d"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_search.py",
+      "sha256": "966f7a9ce20be3b91700ea0f7a704be8028622565b928580051a93815828f9f3"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_store.py",
+      "sha256": "522b2c821c454755f5b594f3c362ef993b76a357572425f0d1704d06dc6b0680"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_version.py",
+      "sha256": "fa8b6e27d39faefa4e561a8181ade431abdaa71c29c613ab26ee30e8e2f69715"
+    }
+  ],
+  "matches": [
+    {
+      "path": "skills/fairy/scripts/astrofairy/_library.py",
+      "line": 66,
+      "scope": "Library.status",
+      "surface": "SQL asset_events",
+      "expression": "SELECT status FROM asset_events WHERE ref = ? ORDER BY seq DESC LIMIT 1"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_library.py",
+      "line": 74,
+      "scope": "Library.head",
+      "surface": "SQL assets",
+      "expression": "SELECT a.ref FROM assets a JOIN asset_events e ON e.ref = a.ref WHERE a.scope = ? AND a.name = ? AND e.status IN ('trial', 'stable') AND e.seq = (SELECT MAX(x.seq) FROM asset_events x WHERE x.ref = a.ref) ORDER BY e.seq DESC LIMIT 1"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_library.py",
+      "line": 74,
+      "scope": "Library.head",
+      "surface": "SQL asset_events",
+      "expression": "SELECT a.ref FROM assets a JOIN asset_events e ON e.ref = a.ref WHERE a.scope = ? AND a.name = ? AND e.status IN ('trial', 'stable') AND e.seq = (SELECT MAX(x.seq) FROM asset_events x WHERE x.ref = a.ref) ORDER BY e.seq DESC LIMIT 1"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_library.py",
+      "line": 74,
+      "scope": "Library.head",
+      "surface": "SQL asset_events",
+      "expression": "SELECT a.ref FROM assets a JOIN asset_events e ON e.ref = a.ref WHERE a.scope = ? AND a.name = ? AND e.status IN ('trial', 'stable') AND e.seq = (SELECT MAX(x.seq) FROM asset_events x WHERE x.ref = a.ref) ORDER BY e.seq DESC LIMIT 1"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_library.py",
+      "line": 83,
+      "scope": "Library.get",
+      "surface": "SQL assets",
+      "expression": "SELECT ref FROM assets WHERE ref = ?"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_library.py",
+      "line": 94,
+      "scope": "Library.governance",
+      "surface": "SQL assets",
+      "expression": "WITH active AS ( SELECT a.ref, a.scope, a.name, a.kind, a.summary, e.seq AS adoption, e.status FROM assets a JOIN asset_events e ON e.ref = a.ref WHERE e.status IN ('trial', 'stable') AND e.seq = (SELECT MAX(x.seq) FROM asset_events x WHERE x.ref = a.ref)), ranked AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY scope, name ORDER BY adoption DESC) AS rank FROM active) SELECT ref, scope, name, kind, summary FROM ranked WHERE rank = 1"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_library.py",
+      "line": 94,
+      "scope": "Library.governance",
+      "surface": "SQL asset_events",
+      "expression": "WITH active AS ( SELECT a.ref, a.scope, a.name, a.kind, a.summary, e.seq AS adoption, e.status FROM assets a JOIN asset_events e ON e.ref = a.ref WHERE e.status IN ('trial', 'stable') AND e.seq = (SELECT MAX(x.seq) FROM asset_events x WHERE x.ref = a.ref)), ranked AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY scope, name ORDER BY adoption DESC) AS rank FROM active) SELECT ref, scope, name, kind, summary FROM ranked WHERE rank = 1"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_library.py",
+      "line": 94,
+      "scope": "Library.governance",
+      "surface": "SQL asset_events",
+      "expression": "WITH active AS ( SELECT a.ref, a.scope, a.name, a.kind, a.summary, e.seq AS adoption, e.status FROM assets a JOIN asset_events e ON e.ref = a.ref WHERE e.status IN ('trial', 'stable') AND e.seq = (SELECT MAX(x.seq) FROM asset_events x WHERE x.ref = a.ref)), ranked AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY scope, name ORDER BY adoption DESC) AS rank FROM active) SELECT ref, scope, name, kind, summary FROM ranked WHERE rank = 1"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_library.py",
+      "line": 175,
+      "scope": "Library.propose",
+      "surface": "SQL assets",
+      "expression": "SELECT MAX(version) FROM assets WHERE scope = ? AND name = ?"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_library.py",
+      "line": 182,
+      "scope": "Library.propose",
+      "surface": "SQL assets",
+      "expression": "INSERT INTO assets VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_library.py",
+      "line": 199,
+      "scope": "Library._event",
+      "surface": "SQL asset_events",
+      "expression": "INSERT INTO asset_events(ref, status, validation_task, created) VALUES (?, ?, ?, datetime('now'))"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_library.py",
+      "line": 210,
+      "scope": "Library.adopt",
+      "surface": "Store.events",
+      "expression": "self.store.events(task)"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_maintenance.py",
+      "line": 200,
+      "scope": "_assets",
+      "surface": "SQL assets",
+      "expression": "SELECT * FROM assets"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_maintenance.py",
+      "line": 217,
+      "scope": "_assets",
+      "surface": "SQL asset_events",
+      "expression": "SELECT * FROM asset_events"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_maintenance.py",
+      "line": 269,
+      "scope": "audit_state",
+      "surface": "Store.tasks",
+      "expression": "store.tasks()"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_maintenance.py",
+      "line": 271,
+      "scope": "audit_state",
+      "surface": "Store.events",
+      "expression": "store.events(task)"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_maintenance.py",
+      "line": 276,
+      "scope": "audit_state",
+      "surface": "Store.events",
+      "expression": "store.events(task)"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_maintenance.py",
+      "line": 415,
+      "scope": "restore_state",
+      "surface": "Store.tasks",
+      "expression": "store.tasks()"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_runtime.py",
+      "line": 189,
+      "scope": "Workshop.state",
+      "surface": "Store.events",
+      "expression": "self.store.events(task)"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_runtime.py",
+      "line": 195,
+      "scope": "Workshop._historical_state",
+      "surface": "Store.events",
+      "expression": "self.store.events(task)"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_runtime.py",
+      "line": 237,
+      "scope": "Workshop.todos",
+      "surface": "SQL events",
+      "expression": "SELECT DISTINCT task FROM events ORDER BY task"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_runtime.py",
+      "line": 269,
+      "scope": "Workshop._start",
+      "surface": "Store.append",
+      "expression": "self.store.append(task, 'created', {'spec': spec, 'inputs': inputs, 'origin': 'host_report'}, 0)"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_runtime.py",
+      "line": 283,
+      "scope": "Workshop._start",
+      "surface": "Store.append",
+      "expression": "self.store.append(task, 'published', {'format': 1, 'ref': snapshot['ref'], 'members': snapshot['members'], 'origin': 'library'}, 1)"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_runtime.py",
+      "line": 324,
+      "scope": "Workshop.start",
+      "surface": "Store.append",
+      "expression": "captured.append({'ref': ref, 'name': path.name, 'path': relative_path(path.name, 'input path'), 'bytes': size, 'media_type': mimetypes.guess_type(path.name)[0] or 'application/octet-stream'})"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_runtime.py",
+      "line": 336,
+      "scope": "Workshop._append",
+      "surface": "Store.append",
+      "expression": "self.store.append(state.task, kind, payload, state.seq)"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_runtime.py",
+      "line": 812,
+      "scope": "Workshop.submit",
+      "surface": "Store.events",
+      "expression": "self.store.events(task)"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_runtime.py",
+      "line": 1251,
+      "scope": "Workshop.next",
+      "surface": "Store.events",
+      "expression": "self.store.events(task)"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_runtime.py",
+      "line": 1369,
+      "scope": "Workshop.inspect",
+      "surface": "Store.events",
+      "expression": "self.store.events(task)"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_runtime.py",
+      "line": 1470,
+      "scope": "Workshop._learning_task",
+      "surface": "Store.events",
+      "expression": "self.store.events(source.task)"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_search.py",
+      "line": 613,
+      "scope": "_read_snapshot",
+      "surface": "SQL asset_events",
+      "expression": "SELECT COALESCE(MAX(seq), 0) FROM asset_events"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_search.py",
+      "line": 619,
+      "scope": "_read_snapshot",
+      "surface": "SQL assets",
+      "expression": "WITH active AS ( SELECT a.ref, a.scope, a.name, a.version, a.kind, a.summary, a.tags, e.seq AS adoption, e.status FROM assets a JOIN asset_events e ON e.ref = a.ref WHERE e.status IN ('trial', 'stable') AND e.seq = (SELECT MAX(x.seq) FROM asset_events x WHERE x.ref = a.ref)), ranked AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY scope, name ORDER BY adoption DESC) AS rank FROM active) SELECT ref, scope, name, version, kind, summary, tags, adoption, status FROM ranked WHERE rank = 1 ORDER BY scope, name"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_search.py",
+      "line": 619,
+      "scope": "_read_snapshot",
+      "surface": "SQL asset_events",
+      "expression": "WITH active AS ( SELECT a.ref, a.scope, a.name, a.version, a.kind, a.summary, a.tags, e.seq AS adoption, e.status FROM assets a JOIN asset_events e ON e.ref = a.ref WHERE e.status IN ('trial', 'stable') AND e.seq = (SELECT MAX(x.seq) FROM asset_events x WHERE x.ref = a.ref)), ranked AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY scope, name ORDER BY adoption DESC) AS rank FROM active) SELECT ref, scope, name, version, kind, summary, tags, adoption, status FROM ranked WHERE rank = 1 ORDER BY scope, name"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_search.py",
+      "line": 619,
+      "scope": "_read_snapshot",
+      "surface": "SQL asset_events",
+      "expression": "WITH active AS ( SELECT a.ref, a.scope, a.name, a.version, a.kind, a.summary, a.tags, e.seq AS adoption, e.status FROM assets a JOIN asset_events e ON e.ref = a.ref WHERE e.status IN ('trial', 'stable') AND e.seq = (SELECT MAX(x.seq) FROM asset_events x WHERE x.ref = a.ref)), ranked AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY scope, name ORDER BY adoption DESC) AS rank FROM active) SELECT ref, scope, name, version, kind, summary, tags, adoption, status FROM ranked WHERE rank = 1 ORDER BY scope, name"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_store.py",
+      "line": 143,
+      "scope": "Store._initialize",
+      "surface": "SQL events",
+      "expression": "\n            BEGIN IMMEDIATE;\n            CREATE TABLE IF NOT EXISTS metadata (version INTEGER NOT NULL);\n            CREATE TABLE IF NOT EXISTS blobs (ref TEXT PRIMARY KEY, data BLOB NOT NULL);\n            CREATE TABLE IF NOT EXISTS events (\n                task TEXT NOT NULL, seq INTEGER NOT NULL, kind TEXT NOT NULL,\n                payload TEXT NOT NULL, created TEXT NOT NULL, previous TEXT NOT NULL,\n                hash TEXT NOT NULL, PRIMARY KEY(task, seq)\n            );\n            CREATE TABLE IF NOT EXISTS assets (\n                ref TEXT PRIMARY KEY REFERENCES blobs(ref), scope TEXT NOT NULL,\n                name TEXT NOT NULL, version INTEGER NOT NULL, kind TEXT NOT NULL,\n                summary TEXT NOT NULL, tags TEXT NOT NULL, base TEXT,\n                UNIQUE(scope, name, version)\n            );\n            CREATE TABLE IF NOT EXISTS asset_events (\n                seq INTEGER PRIMARY KEY, ref TEXT NOT NULL REFERENCES assets(ref),\n                status TEXT NOT NULL, validation_task TEXT, created TEXT NOT NULL\n            );\n            CREATE INDEX IF NOT EXISTS asset_event_lookup ON asset_events(ref, seq DESC);\n            CREATE TABLE IF NOT EXISTS search_projection (\n                id INTEGER PRIMARY KEY CHECK (id = 1),\n                epoch TEXT NOT NULL, generation INTEGER NOT NULL,\n                profile TEXT NOT NULL, table_name TEXT NOT NULL,\n                lance_version INTEGER NOT NULL, updated TEXT NOT NULL\n            );\n        "
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_store.py",
+      "line": 143,
+      "scope": "Store._initialize",
+      "surface": "SQL assets",
+      "expression": "\n            BEGIN IMMEDIATE;\n            CREATE TABLE IF NOT EXISTS metadata (version INTEGER NOT NULL);\n            CREATE TABLE IF NOT EXISTS blobs (ref TEXT PRIMARY KEY, data BLOB NOT NULL);\n            CREATE TABLE IF NOT EXISTS events (\n                task TEXT NOT NULL, seq INTEGER NOT NULL, kind TEXT NOT NULL,\n                payload TEXT NOT NULL, created TEXT NOT NULL, previous TEXT NOT NULL,\n                hash TEXT NOT NULL, PRIMARY KEY(task, seq)\n            );\n            CREATE TABLE IF NOT EXISTS assets (\n                ref TEXT PRIMARY KEY REFERENCES blobs(ref), scope TEXT NOT NULL,\n                name TEXT NOT NULL, version INTEGER NOT NULL, kind TEXT NOT NULL,\n                summary TEXT NOT NULL, tags TEXT NOT NULL, base TEXT,\n                UNIQUE(scope, name, version)\n            );\n            CREATE TABLE IF NOT EXISTS asset_events (\n                seq INTEGER PRIMARY KEY, ref TEXT NOT NULL REFERENCES assets(ref),\n                status TEXT NOT NULL, validation_task TEXT, created TEXT NOT NULL\n            );\n            CREATE INDEX IF NOT EXISTS asset_event_lookup ON asset_events(ref, seq DESC);\n            CREATE TABLE IF NOT EXISTS search_projection (\n                id INTEGER PRIMARY KEY CHECK (id = 1),\n                epoch TEXT NOT NULL, generation INTEGER NOT NULL,\n                profile TEXT NOT NULL, table_name TEXT NOT NULL,\n                lance_version INTEGER NOT NULL, updated TEXT NOT NULL\n            );\n        "
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_store.py",
+      "line": 143,
+      "scope": "Store._initialize",
+      "surface": "SQL asset_events",
+      "expression": "\n            BEGIN IMMEDIATE;\n            CREATE TABLE IF NOT EXISTS metadata (version INTEGER NOT NULL);\n            CREATE TABLE IF NOT EXISTS blobs (ref TEXT PRIMARY KEY, data BLOB NOT NULL);\n            CREATE TABLE IF NOT EXISTS events (\n                task TEXT NOT NULL, seq INTEGER NOT NULL, kind TEXT NOT NULL,\n                payload TEXT NOT NULL, created TEXT NOT NULL, previous TEXT NOT NULL,\n                hash TEXT NOT NULL, PRIMARY KEY(task, seq)\n            );\n            CREATE TABLE IF NOT EXISTS assets (\n                ref TEXT PRIMARY KEY REFERENCES blobs(ref), scope TEXT NOT NULL,\n                name TEXT NOT NULL, version INTEGER NOT NULL, kind TEXT NOT NULL,\n                summary TEXT NOT NULL, tags TEXT NOT NULL, base TEXT,\n                UNIQUE(scope, name, version)\n            );\n            CREATE TABLE IF NOT EXISTS asset_events (\n                seq INTEGER PRIMARY KEY, ref TEXT NOT NULL REFERENCES assets(ref),\n                status TEXT NOT NULL, validation_task TEXT, created TEXT NOT NULL\n            );\n            CREATE INDEX IF NOT EXISTS asset_event_lookup ON asset_events(ref, seq DESC);\n            CREATE TABLE IF NOT EXISTS search_projection (\n                id INTEGER PRIMARY KEY CHECK (id = 1),\n                epoch TEXT NOT NULL, generation INTEGER NOT NULL,\n                profile TEXT NOT NULL, table_name TEXT NOT NULL,\n                lance_version INTEGER NOT NULL, updated TEXT NOT NULL\n            );\n        "
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_store.py",
+      "line": 382,
+      "scope": "Store.events",
+      "surface": "SQL events",
+      "expression": "SELECT * FROM events WHERE task = ? ORDER BY seq"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_store.py",
+      "line": 402,
+      "scope": "Store.append",
+      "surface": "SQL events",
+      "expression": "SELECT seq, hash FROM events WHERE task = ? ORDER BY seq DESC LIMIT 1"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_store.py",
+      "line": 416,
+      "scope": "Store.append",
+      "surface": "SQL events",
+      "expression": "INSERT INTO events VALUES (?, ?, ?, ?, ?, ?, ?)"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_store.py",
+      "line": 429,
+      "scope": "Store.tasks",
+      "surface": "SQL events",
+      "expression": "SELECT DISTINCT task FROM events ORDER BY task"
+    }
+  ],
+  "limits": "Only named direct calls and SQL literals; not exhaustive semantic consumer proof. Source version bound to unchanged 20 package modules."
+}

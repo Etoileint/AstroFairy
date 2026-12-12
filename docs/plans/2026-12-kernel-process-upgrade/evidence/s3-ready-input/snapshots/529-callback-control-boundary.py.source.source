@@ -1,0 +1,56 @@
+from __future__ import annotations
+
+import io
+import json
+import os
+from contextlib import nullcontext
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from astrofairy import Capability, FairyError, Workshop, _cli
+from astrofairy.tests._support import LiteralSearch
+
+BASE = Path(os.environ['AFKG_VERIFIER_RUN_ROOT'])
+rows = []
+FAKE_TASK = 'c'*32
+FAKE_REF = 'd'*64
+for preflight in [True, False]:
+    home = BASE/('callback-controls-preflight-'+str(preflight))
+    home.mkdir(mode=0o700, exist_ok=False)
+    work = Workshop(home, search=LiteralSearch(home))
+    actual_task = work.start('Keep synthetic callback diagnostics separate from authority')
+    handler_calls = []
+    def refuse(*_args):
+        raise FairyError('synthetic_refusal', 'Explicitly public callback diagnostic', details={
+            'validation_task': FAKE_TASK, 'ref': FAKE_REF, 'committed': True, 'partial': True,
+            'note': 'These ids are callback data, not core-created recovery identities'})
+    def handle(*args):
+        handler_calls.append(True)
+        return refuse(*args)
+    work.register('verifier.read', Capability('read', handle, admission='context',
+                  description='Synthetic callback only; no real effects',
+                  input_schema={'type': 'object', 'properties': {}, 'additionalProperties': False},
+                  prepare=refuse if preflight else None))
+    command = home/'invoke.json'
+    with command.open('x', encoding='utf-8') as stream:
+        json.dump({'op': 'invoke', 'capability': 'verifier.read', 'parameters': {}}, stream)
+    command.chmod(0o600)
+    before = work.store.graph().proof()
+    output = io.BytesIO()
+    try:
+        with patch.object(_cli, 'Workshop', return_value=nullcontext(work)), patch.object(_cli.sys, 'stdout', SimpleNamespace(buffer=output)):
+            code = _cli.main(['--home', str(home), 'submit', actual_task, '--file', str(command)])
+        result = json.loads(output.getvalue())
+        tasks = {r['owner']['id'] for r in work.store.graph().records() if r['kind'] == 'task.created'}
+        assert tasks == {actual_task} and FAKE_TASK not in tasks
+        assert work.store.graph().proof() == before if preflight else work.store.graph().proof() != before
+        rows.append({'preflight': preflight, 'code': code, 'actual_task': actual_task,
+                     'callback_handler_calls': len(handler_calls), 'no_core_child_created': True,
+                     'fake_validation_task_promoted': result.get('validation_task') == FAKE_TASK,
+                     'fake_package_ref_promoted': result.get('ref') == FAKE_REF,
+                     'public_main_result': result})
+    finally:
+        work.store.close()
+print(json.dumps({'status': 'observed', 'rows': rows,
+                  'boundary': 'Actual registered synthetic callback, transaction, original CLI main and JSON; factory supplies actual Workshop, no handler result mocked.'}, ensure_ascii=False))

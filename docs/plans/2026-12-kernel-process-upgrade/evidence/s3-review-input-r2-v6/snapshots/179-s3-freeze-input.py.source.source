@@ -1,0 +1,65 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+
+root = Path.cwd()
+base = Path("docs/plans/2026-12-kernel-process-upgrade")
+artifacts = base / "artifacts"
+target = base / "evidence" / sys.argv[1]
+target.mkdir()
+paths = set()
+for directory in (Path("skills/fairy"), Path("dev"), Path(".claude-plugin")):
+    paths.update(p for p in directory.rglob("*") if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc")
+for name in ("AGENTS.md", "CONTRIBUTING.md", "LICENSE", "MANIFEST.in", "pyproject.toml", "governance.toml", "requirements-dev.lock"):
+    paths.add(Path(name))
+paths.update(Path("docs/guides").glob("*.md"))
+paths.update(Path("docs/adr").glob("001[56]*.md"))
+old = json.loads((base / "evidence/s2-review-input-r1-v6/manifest.json").read_text())
+for row in old["files"]:
+    p = Path(row["path"])
+    if str(p).startswith("docs/optimization/"):
+        paths.add(p)
+for directory in ("mechanical-v4", "convergence-v2"):
+    paths.update(p for p in (artifacts / directory).rglob("*") if p.is_file())
+for name in ("total-plan-v2.md", "plan-outputs.json", "plan-traceability.json", "role-appointment.json",
+             "s2-gate-approval.json", "s3-task.md", "s3-review-task-r1.md", "s3-regression-scope.json",
+             "s3-executor-load.json", "s3-verifier-supply.json", "s3-recorder-supply.json",
+             "s3-component-current-load.json", "s3-loading-bindings.json", "s3-reference-bindings.json"):
+    paths.add(artifacts / name)
+loads = json.loads((artifacts / "s3-loading-bindings.json").read_text())
+for role in loads["roles"].values():
+    for key in ("unit_binding", "supply"):
+        paths.add(Path(role[key]["path"]))
+    for method in role["methods"]:
+        for key in ("current", "original", "full_read"):
+            paths.add(Path(method[key]["path"]))
+pre = base / "evidence/s3-preimplementation"
+paths.add(pre / "manifest.json")
+for row in json.loads((pre / "manifest.json").read_text())["files"]:
+    paths.add(pre / row["snapshot"])
+for row in old["files"]:
+    if "s2-original-value-" in row["path"] or "s1-review-input-r1-v7/snapshots/" in row["path"]:
+        paths.add(Path(row["path"]))
+paths.add(Path(__file__).relative_to(root) if Path(__file__).is_absolute() else Path(__file__))
+rows = []
+for number, path in enumerate(sorted(paths)):
+    assert not path.is_symlink() and path.is_file(), str(path)
+    assert not any(part in {"records", "notes", "audit"} for part in path.parts), str(path)
+    data = path.read_bytes()
+    relative = Path("snapshots") / (f"{number:03d}-" + path.name + ".source")
+    (target / relative).parent.mkdir(parents=True, exist_ok=True)
+    with (target / relative).open("xb") as stream:
+        stream.write(data)
+    rows.append({"path": str(path), "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "snapshot": str(relative)})
+manifest = {"format": 1, "object": "AFKG-EX-S3 v1 R1", "created_at": datetime.now(UTC).isoformat(),
+            "baseline_commit": "83e5806831068a8ad2e06ab599da65c134d3bb01", "coverage_scope": ["S3"],
+            "limits": "Frozen product/normative/loading inputs only. No executor test results/opinions, old review opinion bodies, five records, STATUS/run/audit/notes. Links do not extend the read grant. No independent or user pass claim.",
+            "files": rows}
+with (target / "manifest.json").open("x", encoding="utf-8") as stream:
+    json.dump(manifest, stream, ensure_ascii=False, indent=2)
+    stream.write("\n")
+print(json.dumps({"path": str(target / "manifest.json"), "files": len(rows), "sha256": hashlib.sha256((target / "manifest.json").read_bytes()).hexdigest()}))

@@ -1,0 +1,45 @@
+{
+  "name": "probe-pinned-reconciler-recheck",
+  "argv": [
+    "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/probe_pinned_reconciler.py"
+  ],
+  "cwd": ".evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/source-image",
+  "environment": {
+    "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/python-cache",
+    "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/ruff-cache",
+    "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/origin-hooks-v2:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/source-image/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/source-image",
+    "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/source-image",
+    "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/origin-logs",
+    "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6",
+    "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/model-cache-no-real-model",
+    "ORT_DISABLE_TELEMETRY": "1"
+  },
+  "real_model_opt_in_removed": false,
+  "inherited_model_cache_overridden_without_opening_external_path": false,
+  "source_inventory": {
+    "manifest_sha256": "b22996c73dd6fc8e9f9396735f23470b52ab339b0338ecdc1f0c0544750afb37",
+    "current_sources": 341,
+    "snapshot_sides": 341,
+    "live_snapshot_image_preflight": true,
+    "source_image_identity": "source-image-identity.json"
+  },
+  "started_at_utc": "2026-12-09T19:44:06.677639+00:00",
+  "ended_at_utc": "2026-12-09T19:44:13.799963+00:00",
+  "elapsed_seconds": 7.122331356047653,
+  "timeout_seconds": 60,
+  "timed_out": false,
+  "exit_code": 0,
+  "stdout": "{\"source_role\": \"independent fresh synthetic fixture; no real external write/model/HTTP\", \"pre_pin_ordinary_context_positive\": \"ok\", \"writer_observation\": \"unknown\", \"pinned_reference\": {\"store\": \"51ee3f215fe54a1ab6069e07f7a38e4e\", \"commit\": \"5d740333ade4bbe6c542cd172cd92e9e2c554916a66842f0bb75c92f8e5ce5bf\", \"key\": \"call\"}, \"cases\": [{\"case\": \"missing-call\", \"parameters\": {}, \"contract_expected\": \"reject_before_Call_or_handler\", \"observed\": \"permission\", \"seq_before\": 7, \"seq_after\": 7, \"handler_calls\": 0, \"new_call_reconciles\": null}, {\"case\": \"extra-field\", \"parameters\": {\"call\": {\"store\": \"51ee3f215fe54a1ab6069e07f7a38e4e\", \"commit\": \"5d740333ade4bbe6c542cd172cd92e9e2c554916a66842f0bb75c92f8e5ce5bf\", \"key\": \"call\"}, \"extra\": true}, \"contract_expected\": \"reject_before_Call_or_handler\", \"observed\": \"permission\", \"seq_before\": 7, \"seq_after\": 7, \"handler_calls\": 0, \"new_call_reconciles\": null}, {\"case\": \"wrong-kind-call\", \"parameters\": {\"call\": {\"store\": \"51ee3f215fe54a1ab6069e07f7a38e4e\", \"commit\": \"8fa78f0cfdf43caaf0481580e2d3e5fd87180c26fb6debd799c4ac417864eae8\", \"key\": \"created\"}}, \"contract_expected\": \"reject_before_Call_or_handler\", \"observed\": \"permission\", \"seq_before\": 7, \"seq_after\": 7, \"handler_calls\": 0, \"new_call_reconciles\": null}], \"valid_exact_recovery_positive\": \"ok\", \"writer_unknown_remains_unsettled\": true, \"violations\": []}\n",
+  "stderr": "",
+  "module_origin_logs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/origins-6-5e218453b4504ae5b70de154e9184d89.json",
+      "sha256": "678415426a7114440ac04d562294f3b6f0f015b8adb767b8b76d29d553bc3f88"
+    }
+  ],
+  "origin_limit": "Custom import guard enforces original image source for non-isolated product/dev module loads. Isolated -I-S-B commands statically use verified image paths; no whole-host source/bytecode or subject identity attestation."
+}

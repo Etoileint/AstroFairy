@@ -1,0 +1,14 @@
+{
+  "number": 74,
+  "host_tool_receipt": {
+    "purpose": "static offline lock --check direct-call write/network reachability before actual run",
+    "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport ast,json\np=Path('.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v4/source-image/dev/lock_dependencies.py');t=ast.parse(p.read_text());defs={n.name:n for n in t.body if isinstance(n,ast.FunctionDef)};seen=set();todo=['check']\nwhile todo:\n n=todo.pop()\n if n in seen:continue\n seen.add(n)\n for x in ast.walk(defs[n]):\n  if isinstance(x,ast.Call) and isinstance(x.func,ast.Name) and x.func.id in defs:todo.append(x.func.id)\nops=[]\nfor name in sorted(seen):\n for n in ast.walk(defs[name]):\n  if isinstance(n,ast.Call):\n   f=ast.unparse(n.func)\n   if any(x in f for x in ['write','urlopen','subprocess','unlink','mkdir','replace','open']):ops.append({'function':name,'line':n.lineno,'call':f})\nprint(json.dumps({'offline_check_reachable_functions':sorted(seen),'selected_side_effect_name_candidates':ops,'scope':'Static direct-call closure, not interprocedural whole-host proof'}))\nPY",
+    "workdir": "<PROJECT>",
+    "chunk_id": "1a799d",
+    "wall_time_seconds": 0.042186318,
+    "exit_code": 0,
+    "original_token_count": 169,
+    "output": "{\"offline_check_reachable_functions\": [\"_active\", \"_all_hashes\", \"_audit_closure\", \"_core_roots\", \"_cross_profile_consistency\", \"_dev_tool_pin\", \"_diagnostics_body\", \"_digest\", \"_environment_selections\", \"_environments\", \"_file_roots\", \"_input_digest\", \"_metadata\", \"_parse_lock\", \"_policy_digest\", \"_profiles\", \"_read_config\", \"_read_profile_lock\", \"_reject_unsupported_marker\", \"_requires_python\", \"_root_inputs\", \"_roots\", \"_snapshot_manifest\", \"_validate_manifest_sources\", \"_validate_source_url\", \"_verify_pin_artifacts\", \"_wheel_hashes\", \"check\"], \"selected_side_effect_name_candidates\": [], \"scope\": \"Static direct-call closure, not interprocedural whole-host proof\"}\n"
+  },
+  "limits": "Actual host receipt; raw output truncation and uncaptured host UTC are not inferred. Product run dual-time/environment/output receipts are separate bound artifacts."
+}

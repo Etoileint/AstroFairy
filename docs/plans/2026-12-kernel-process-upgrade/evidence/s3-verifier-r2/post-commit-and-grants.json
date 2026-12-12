@@ -1,0 +1,43 @@
+{
+  "name": "post-commit-and-grants",
+  "argv": [
+    "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "<ASTROFAIRY_ROOT>/docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/post-commit-and-grants.py.source"
+  ],
+  "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image",
+  "environment": {
+    "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/python-cache",
+    "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/ruff-cache",
+    "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image",
+    "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image",
+    "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/origin-logs",
+    "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2",
+    "ORT_DISABLE_TELEMETRY": "1",
+    "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/no-real-model"
+  },
+  "real_model_opt_in_removed": false,
+  "started_at_utc": "2026-12-10T00:51:50.091797+00:00",
+  "ended_at_utc": "2026-12-10T00:52:05.418117+00:00",
+  "elapsed_seconds": 15.326313760015182,
+  "timeout_seconds": 600,
+  "timed_out": false,
+  "exit_code": 0,
+  "stdout": "{\"status\": \"verified\", \"observations\": [{\"injected\": \"workspace after real Commit\", \"error\": \"storage_failed\", \"details\": {\"committed\": true, \"commit\": \"44398d2f304d6d740359ea48c1fdd47623d0007b101ec0f9f4f3214a68494241\", \"task\": \"73a50cc1f9a64192a37a1e2874f91ff6\", \"source\": \"0684f676724046b09ecaa3c4cd15bce0\", \"stage\": \"post_commit\", \"repeats_effect\": false}, \"new_child_present\": true, \"workspace_absent\": true}, {\"injected\": \"workspace after real Commit\", \"error\": \"storage_failed\", \"details\": {\"committed\": true, \"commit\": \"29d50bdd2acf7ec865ab812a8103d616a6117986ad6b0e34a3f51c4d96559ffe\", \"task\": \"c877a2d3cdc64375979d42cfb25a0336\", \"source\": null, \"stage\": \"post_commit\", \"repeats_effect\": false}, \"new_child_present\": true, \"workspace_absent\": true}, {\"no_implicit_document_grant\": \"55472c09a19b4aa29c3be4a711311d21\", \"code\": \"permission\"}, {\"no_implicit_document_grant\": \"6600aeaf78c848a9b7a7c9b1af713aff\", \"code\": \"permission\"}, {\"wrong_store_local_ref_rejected\": \"integrity_failure\"}, {\"deepcopy_and_canonical_package_stable\": \"44134b5ddb06ec108ce874c3001f9977a23645c4bbd08621ba8fff1d58c86209\", \"source_seq_unchanged_by_validation\": 5, \"validation_readonly_library_head\": {\"commit\": \"7636e2fe0e8febac3d1752f52e84127dc98a3a2c0a0675c528cd2e9900aa7a2a\", \"seq\": 1}, \"learn_child\": \"73a50cc1f9a64192a37a1e2874f91ff6\", \"validation_child\": \"c877a2d3cdc64375979d42cfb25a0336\", \"source_document\": \"a571f1fc0cd072f45bc768d94c71d9064db08284625e36b887108bee603373af\", \"facts_committed_once_per_failed_operation\": true}]}\n",
+  "stderr": "",
+  "input": {
+    "manifest_sha256": "aec2de5dcc98229bca95ac54f34deb04bcd85670bd5187278fb7716db2d4eda1",
+    "sources": 394,
+    "snapshots": 394,
+    "four_sided_preflight": true
+  },
+  "module_origin_logs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/origins-4-f5d6802655fd45aa8eb85b70b8fafe76.json",
+      "sha256": "6e37f70c35ff7e683a3a52dd808ee5f3a70d0da7f774489886d8bfb46d968951"
+    }
+  ],
+  "limits": "Guarded Python origins, not absolute execution/native syscall identity. SDK flag prospective only; old ambient unknown. Fixed native .test-runs in own image is distinct from TMPDIR."
+}

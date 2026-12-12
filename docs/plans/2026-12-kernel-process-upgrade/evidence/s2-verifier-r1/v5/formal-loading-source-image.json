@@ -1,0 +1,55 @@
+{
+  "name": "formal-loading-source-image",
+  "argv": [
+    "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "dev/check_process_plan_evidence.py",
+    "--input",
+    "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-review-input-r1-v5/manifest.json",
+    "--role-loads",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/s2-loading-bindings.json",
+    "--references",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/s2-reference-bindings.json",
+    "--method-source",
+    "<AUTHORIZED_EXTERNAL_METHOD_ROOT>",
+    "--require-original",
+    "--out",
+    "<ASTROFAIRY_ROOT>/docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v5/formal-loading-image-result.json"
+  ],
+  "cwd": ".evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v5/source-image",
+  "environment": {
+    "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v5/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v5/python-cache",
+    "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v5/ruff-cache",
+    "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v5/origin-hooks-v2:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v5/source-image/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v5/source-image",
+    "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v5/source-image",
+    "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v5/origin-logs",
+    "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v5",
+    "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v5/model-cache-no-real-model"
+  },
+  "real_model_opt_in_removed": false,
+  "inherited_model_cache_overridden_without_opening_external_path": false,
+  "source_inventory": {
+    "manifest_sha256": "5955ebf601aa8a6886447b5a51b8f80b6d3b503f25ac316a2927be4975ecd985",
+    "current_sources": 338,
+    "snapshot_sides": 338,
+    "live_snapshot_image_preflight": true,
+    "source_image_identity": "source-image-identity.json"
+  },
+  "started_at_utc": "2026-12-09T19:23:31.473011+00:00",
+  "ended_at_utc": "2026-12-09T19:23:31.947682+00:00",
+  "elapsed_seconds": 0.4746707739541307,
+  "timeout_seconds": 60,
+  "timed_out": false,
+  "exit_code": 0,
+  "stdout": "{\"status\": \"verified\", \"exit_code\": 0}\n",
+  "stderr": "",
+  "module_origin_logs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v5/origins-4-172f6961acad4aeda554649a059bd6b7.json",
+      "sha256": "59da6638c4d0655f35133c899a5702e202989b0da96ee0e1f9bfd78b2982e914"
+    }
+  ],
+  "origin_limit": "Custom import guard enforces original image source for non-isolated product/dev module loads. Isolated -I-S-B commands statically use verified image paths; no whole-host source/bytecode or subject identity attestation."
+}

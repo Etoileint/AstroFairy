@@ -1,0 +1,120 @@
+{
+  "artifact_type": "mechanical-slices-verifier-load-and-current-supply-receipt",
+  "unit_identity": "/root/awm_intake_verifier",
+  "role": "verifier only",
+  "recorded_at_utc": "2026-12-08T22:25:43.085451+00:00",
+  "objects": [
+    "AFKG-MS-S0",
+    "AFKG-MS-S1",
+    "AFKG-MS-S2",
+    "AFKG-MS-S3",
+    "AFKG-MS-S4",
+    "AFKG-MS-S5",
+    "AFKG-MS-S6"
+  ],
+  "current_supply_available": true,
+  "supply_scope": "Present same-unit independent supply for the seven scoped slice-plan reviews when formally submitted; no permanent/parallel availability promise; each slice needs its own exact input, review and user gate.",
+  "review_started": false,
+  "phase": {
+    "current": "S0-S6 mechanical slice preparation",
+    "predecessor_gate": "G-AFKG-PL-001 released total-plan v2",
+    "required_after_preparation": "Each slice independent review/user gate, then separate execution-before-convergence gate",
+    "forbidden_before_convergence": "Product execution including S0, dependency installation, services or business data; no current commit/push/publication authority"
+  },
+  "predecessor_source": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-gate-approval.json",
+    "sha256": "b0c841ca5472b55345e76fe99f318b8c98b3e2383ac94680a84ef2e323c1ba56",
+    "user_response": "批准",
+    "gate_id": "G-AFKG-PL-001",
+    "decision": "release",
+    "accepted_plan_sha256": "b07655bd38bdb3c607028dd4172ad46fcc68bd9e6c98c828d450603b52c71216",
+    "accepted_independent_report_sha256": "fba3b5ddb2f76493a86f1e9f8e14054ab5c0e3b91a562af1fbe27a14ebbe9735",
+    "tool_chunk": "61c024",
+    "exit_code": 0,
+    "limits": "Executor-captured conversational maintainer approval, not cryptographic identity or any mechanical-slice/convergence gate release."
+  },
+  "method_identities": [
+    {
+      "identity": "authorized external router",
+      "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+      "matches_prior_complete_load": true
+    },
+    {
+      "identity": "awm/SKILL.md",
+      "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+      "matches_prior_complete_load": true
+    },
+    {
+      "identity": "awm/PROTOCOL.md",
+      "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+      "matches_prior_complete_load": true
+    },
+    {
+      "identity": "awm/FORMATS.md",
+      "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+      "matches_prior_complete_load": true
+    },
+    {
+      "identity": "awm-verifier/SKILL.md",
+      "sha256": "8294ced8222c27691d5975e248181ea7625cc4143a9c7e0e5c7c89cca428939f",
+      "matches_prior_complete_load": true
+    },
+    {
+      "identity": "awm/TASKBOOK-TEMPLATE.md",
+      "sha256": "f8a26bda4361b1a3c7bdc26d55c3606e2ef2c4e47726258523e04c84437bb540",
+      "matches_prior_complete_load": true
+    }
+  ],
+  "versions": {
+    "protocol": "v1.2.0",
+    "record_family": "v0.2",
+    "taskbook_template": "v0.2"
+  },
+  "current_method_check": {
+    "tool_chunk": "c645c3",
+    "exit_code": 0,
+    "drift": false,
+    "load_action": "Retained unchanged prior full original loads; current source SHA verified. No unrelated full reread."
+  },
+  "load_lineage": [
+    "artifacts/verifier-load.json: original full router/AWM/protocol/formats/verifier reads",
+    "artifacts/plan-verifier-load.json: condition-triggered original taskbook template full read, edb743 exit0; unchanged template retained"
+  ],
+  "new_conditional_references": {
+    "triggered_now": [],
+    "retained_applicable": "Original taskbook template for slice taskbook preparation/review remains loaded.",
+    "limits": "Other conditional branches not triggered at this supply-only action; if a later exact task triggers one, load and declare then."
+  },
+  "three_axes": {
+    "structural_distance": "Same originally isolated verifier context continued, not a new reset; not producer of mechanical slices or common specs.",
+    "information_isolation": "Contains own entry/technical/total-plan review and accepted normative history, including retained obligations/observations; earlier passes are not evidence that a new slice plan conforms. No in-production slice/common spec, producer self-check or other slice review read. Await exact permitted/prohibited submission.",
+    "perspective": "Same general-purpose AI technical perspective; no different-model, cryptographic identity, complete read-comprehension or absolute host-isolation guarantee."
+  },
+  "capability_floor": "Loaded original role/method/template identities remain available; can independently check exact slice plans, seven required slice fields, frozen cross-slice contract decisions and evidence without producing the plans or signing user gates.",
+  "focus_after_submission": "Check concrete contract/field/format/HTTP decisions and steps before coding; identify interfaces or decisions incorrectly deferred to coding. Current action has not reviewed these surfaces.",
+  "roles": {
+    "executor": "/root",
+    "verifier": "/root/awm_intake_verifier",
+    "recorder": "/root/awm_recorder",
+    "arbiter_and_appointment_authority": "maintainer user"
+  },
+  "read_delta": [
+    "Plan user-gate source complete text",
+    "Six original router/method/template source SHA metadata only",
+    "Own gate-source bytes for receipt identity"
+  ],
+  "unread_pending": [
+    "All currently in-production mechanical slice plans and common specifications",
+    "All current producer self-checks and other slice reviews",
+    "Formal per-slice review tasks, exact allowed/forbidden lists, immutable versions and report destinations"
+  ],
+  "limits": [
+    "Current supply confirmation is time-bounded; reconfirm per gate and on interruption/reentry.",
+    "No mechanical review, new network/technical investigation, third-party or product execution, installation, service, business-data access or publication performed.",
+    "Only own loading receipt written; no records, products, design or prior reports changed.",
+    "User plan release starts preparation; no mechanical-slice/convergence/execution result is preapproved."
+  ],
+  "write_scope": [
+    "artifacts/slices-verifier-load.json only"
+  ]
+}

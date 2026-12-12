@@ -1,0 +1,35 @@
+[
+  {
+    "command": "timeout 600 python3 - <<'PY'\nfrom pathlib import Path\nimport json,hashlib,difflib\np=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/s0-review-input-r1-v4/manifest.json');raw=p.read_bytes();assert hashlib.sha256(raw).hexdigest()=='1fb2cc366e49137cad2c822331068e089e4987006887a28eebf066c2691271e5';m=json.loads(raw.decode());bad=[]\nfor kind,rows in [('source',m['files']),('attachment',m['attachments'])]:\n for r in rows:\n  for side,q in ([('source',Path(r['path'])),('snapshot',p.parent/r['snapshot'])] if kind=='source' else [('attachment',Path(r['path']))]):\n   h=hashlib.sha256();n=0\n   with q.open('rb') as f:\n    while b:=f.read(4*1024*1024):h.update(b);n+=len(b)\n   if h.hexdigest()!=r['sha256'] or n!=r['bytes']:bad.append({'path':r['path'],'side':side})\nold=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/s0-review-input-r1-v3');a={r['path']:r for r in json.loads((old/'manifest.json').read_text())['files']};b={r['path']:r for r in m['files']};changed=[r for r in a if a[r]['sha256']!=b[r]['sha256']];print(json.dumps({'sources':len(m['files']),'source_snapshot_sides':len(m['files'])*2,'attachments':len(m['attachments']),'all_match':not bad,'bad':bad,'changed_from_v3':changed,'added':sorted(set(b)-set(a))},ensure_ascii=False));assert not bad\nname='skills/fairy/scripts/astrofairy/tests/test_process_contracts.py';print('\\n'.join(difflib.unified_diff((old/a[name]['snapshot']).read_text().splitlines(),(p.parent/b[name]['snapshot']).read_text().splitlines(),fromfile='v3/'+name,tofile='v4/'+name,n=3)))\nPY",
+    "chunk_id": "95fab4",
+    "wall_time_seconds": 0.62463129,
+    "exit_code": 0,
+    "original_token_count": 496,
+    "output": "{\"sources\": 496, \"source_snapshot_sides\": 992, \"attachments\": 60, \"all_match\": true, \"bad\": [], \"changed_from_v3\": [\"skills/fairy/scripts/astrofairy/tests/test_process_contracts.py\"], \"added\": [\"docs/plans/2026-12-kernel-process-upgrade/artifacts/s0/repair-r1-v4.json\"]}\n--- v3/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py\n\n+++ v4/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py\n\n@@ -333,17 +333,35 @@\n\n                 validate(\"Coverage\", {**complete, **change})\n \n     def test_current_assessment_cannot_be_injected_into_historical_frame(self) -> None:\n+        identity = model_identity()\n         frame = {\n             \"format\": 1,\n-            \"cut\": {},\n+            \"cut\": {\"format\": 1, \"store\": \"b\" * 32, \"model\": identity, \"heads\": [], \"proof\": \"c\" * 64},\n             \"nodes\": [],\n             \"relations\": [],\n-            \"coverage\": {},\n-            \"integrity\": {},\n-            \"assessment\": {},\n+            \"coverage\": {\n+                \"status\": \"complete\",\n+                \"scope\": \"authorized-projection\",\n+                \"history\": \"full-required\",\n+                \"node_set_complete\": True,\n+                \"relation_set_complete\": True,\n+                \"external_references\": False,\n+                \"boundaries\": [],\n+                \"returned_nodes\": 0,\n+                \"returned_relations\": 0,\n+                \"next_cursor\": None,\n+            },\n+            \"integrity\": {\n+                \"status\": \"verified\",\n+                \"model\": identity,\n+                \"cut_proof\": \"c\" * 64,\n+                \"verification\": \"full-required-history\",\n+                \"reasons\": [],\n+            },\n         }\n-        with self.assertRaises(FairyError):\n-            validate(\"ProcessFrame\", frame)\n+        validate(\"ProcessFrame\", frame)\n+        with self.assertRaises(FairyError):\n+            validate(\"ProcessFrame\", {**frame, \"assessment\": {}})\n         validate(\n             \"ReadError\",\n             {\n",
+    "original_returned_command_text_sha256": "cd59da8cb77676f542839fc321d9351b704b3d4fe263650ad86de36a9d61bd92",
+    "original_returned_output_text_sha256": "04da0c5ac105caba2a894b43e1e34426a8c85ee6f169c430bcb81d5c7d72e719",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  },
+  {
+    "command": "timeout 600 env PYTHONDONTWRITEBYTECODE=1 TMPDIR=<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s0-verifier-r1/tmp .evaluation/kernel-process/afkg-20261209/env/bin/python -B -m dev.run_tests skills/fairy/scripts/astrofairy/tests skills/fairy/scripts test_process_contracts.py",
+    "chunk_id": "b30c35",
+    "wall_time_seconds": 1.001951863,
+    "session_id": 58058,
+    "original_token_count": 48,
+    "output": "test_assessment_and_export_observation_require_real_utc_times (astrofairy.tests.test_process_contracts.ProcessContractTests.test_assessment_and_export_observation_require_real_utc_times) ... ",
+    "original_returned_command_text_sha256": "3e264e92f4b7c60b0d0d8f0c58380b72b358478a8c0481eb72744bc8e08f6127",
+    "original_returned_output_text_sha256": "4832c51854c2cfeefed6141959ba41a74e27e31d06720bf1374d6fa1c031b28e",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  },
+  {
+    "command": "timeout 600 env PYTHONDONTWRITEBYTECODE=1 .evaluation/kernel-process/afkg-20261209/env/bin/python -B -m ruff check --no-cache skills/fairy/scripts/astrofairy/tests/test_process_contracts.py",
+    "chunk_id": "52f551",
+    "wall_time_seconds": 6.979e-05,
+    "exit_code": 0,
+    "original_token_count": 5,
+    "output": "All checks passed!\n",
+    "original_returned_command_text_sha256": "aac32740763e162e8c5569dff53db5920c17c16472029403dde5eed958386647",
+    "original_returned_output_text_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  }
+]

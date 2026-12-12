@@ -1,0 +1,20 @@
+{
+  "step_id": "S4.01-06 affected component",
+  "name": "mypy",
+  "source_inventory": "sources.json",
+  "input_inventory": "commands.json; approved MC4/S4 in s3-preimplementation plus current task",
+  "argv": [
+    "<project>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "mypy"
+  ],
+  "environment": "environment.json",
+  "started_at": "2026-12-10T09:35:29.067772+00:00",
+  "ended_at": "2026-12-10T09:35:30.480110+00:00",
+  "exit_code": 1,
+  "stdout": "skills/fairy/scripts/astrofairy/_graph.py:191: error: Name \"_model\" is not defined  [name-defined]\nskills/fairy/scripts/astrofairy/_graph.py:244: error: Name \"_model_bytes\" is not defined  [name-defined]\nskills/fairy/scripts/astrofairy/_graph.py:248: error: Name \"_model_bytes\" is not defined  [name-defined]\nskills/fairy/scripts/astrofairy/_graph.py:398: error: Name \"_model\" is not defined  [name-defined]\nskills/fairy/scripts/astrofairy/_graph.py:400: error: Name \"_model\" is not defined  [name-defined]\nskills/fairy/scripts/astrofairy/_graph.py:466: error: Name \"_model\" is not defined  [name-defined]\nskills/fairy/scripts/astrofairy/_graph.py:529: error: Name \"_model\" is not defined  [name-defined]\nskills/fairy/scripts/astrofairy/_graph.py:547: error: Name \"_model\" is not defined  [name-defined]\nskills/fairy/scripts/astrofairy/_graph.py:602: error: Name \"_model\" is not defined  [name-defined]\nskills/fairy/scripts/astrofairy/_graph.py:623: error: Name \"_model\" is not defined  [name-defined]\nskills/fairy/scripts/astrofairy/_graph.py:639: error: Name \"_model\" is not defined  [name-defined]\nskills/fairy/scripts/astrofairy/_graph.py:1166: error: Name \"_model\" is not defined  [name-defined]\nskills/fairy/scripts/astrofairy/_store.py:25: error: Module \"astrofairy._graph\" has no attribute \"_model\"  [attr-defined]\nFound 13 errors in 2 files (checked 43 source files)\n",
+  "stderr": "",
+  "source_unchanged": true,
+  "limits": "Executor observation at exact source; not independent acceptance or user gate. Old failed/unknown observations remain."
+}

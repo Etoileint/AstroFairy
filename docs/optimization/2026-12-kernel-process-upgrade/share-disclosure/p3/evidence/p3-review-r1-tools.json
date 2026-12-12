@@ -1,0 +1,991 @@
+{
+  "artifact_type": "independent_P3_tool_ledger",
+  "object": "AFKG-SH-P3",
+  "review": "R1",
+  "unit_identity": "/root/awm_intake_verifier",
+  "input_manifests": [
+    {
+      "path": "evidence/review-input-r1/manifest.json",
+      "bytes": 22691,
+      "sha256": "ead5b5ee5068810e3d91c1d9cadb18f4b5884e8f78537ff057d86c0e0b082a87",
+      "sources": 62
+    },
+    {
+      "path": "evidence/review-supplement-r1/manifest.json",
+      "bytes": 759,
+      "sha256": "aa008720ebce3981d594e8f2daa74a2313eabc166765364351aa1db8b7890325",
+      "sources": 1
+    },
+    {
+      "path": "evidence/review-repair-r1/manifest.json",
+      "bytes": 2491,
+      "sha256": "a34573e5f19d7454d4169f25b8a38e1b8a65c417f6d027ec4f19e872c80bc269",
+      "sources": 6
+    }
+  ],
+  "commands": [
+    {
+      "purpose": "Exact manifest62 dual identity and original10 current method guard, then formal task fullread",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,hashlib,datetime\nb=Path('docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3');p=b/'evidence/review-input-r1/manifest.json';raw=p.read_bytes();assert len(raw)==22691 and hashlib.sha256(raw).hexdigest()=='ead5b5ee5068810e3d91c1d9cadb18f4b5884e8f78537ff057d86c0e0b082a87';m=json.loads(raw);assert len(m['files'])==62\nfor x in m['files']:\n for z in [Path(x['path']),p.parent/x['snapshot']]:\n  d=z.read_bytes();assert not z.is_symlink() and len(d)==x['bytes'] and hashlib.sha256(d).hexdigest()==x['sha256'],x['path']\ns=json.loads((b/'evidence/verifier-supply.json').read_text());r=Path('<AUTHORIZED_EXTERNAL_METHOD_ROOT>')\nfor x in s['method_sources']:assert hashlib.sha256((r/x['document']).read_bytes()).hexdigest()==x['sha256']\nprint(json.dumps({'observed_at_utc':datetime.datetime.now(datetime.UTC).isoformat(),'manifest_sha256':hashlib.sha256(raw).hexdigest(),'current_snapshot_pairs':62,'original_method_identities_unchanged':10,'current_supply_available':True,'files':m['files']},ensure_ascii=False))\nprint('TASK_FULL_READ');print((b/'evidence/p3-task.md').read_text())\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "host_requested_at_utc": "2026-12-10T12:43:56.753Z",
+      "host_returned_at_utc": "2026-12-10T12:43:56.889Z",
+      "chunk_id": "5aaf1e",
+      "wall_time_seconds": 0.000063016,
+      "exit_code": 0,
+      "original_token_count": 5666,
+      "output": "{\"observed_at_utc\": \"2026-12-10T12:43:56.857997+00:00\", \"manifest_sha256\": \"ead5b5ee5068810e3d91c1d9cadb18f4b5884e8f78537ff057d86c0e0b082a87\", \"current_snapshot_pairs\": 62, \"original_method_identities_unchanged\": 10, \"current_supply_available\": true, \"files\": [{\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p1-scope.md\", \"bytes\": 13615, \"sha256\": \"c93d6c2d5013a881060e43ef97c9ae02bd712baa0d582a4c05047d4bf4380e2d\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p1-scope.md.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/sources.md\", \"bytes\": 3060, \"sha256\": \"939f2b309cc81874da83d7eda93f4074743be89c2cf71df4fad21b724bce0db9\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/sources.md.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/research.md\", \"bytes\": 10548, \"sha256\": \"74b3abb098185ae1b2d6ba2c0649b3d87f843ac1652dbd101018a1e50788bdab\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/research.md.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/alternatives.md\", \"bytes\": 3281, \"sha256\": \"3e1aa3b1573314d959a6ecef79f090353f7635a318ee19bee941e1105b6c5d83\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/alternatives.md.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/fetch_sources.py.source\", \"bytes\": 3354, \"sha256\": \"79e8cc0c7f992203f950fe2245836ac5290ebbdd54602eee90f2b600342f783a\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/fetch_sources.py.source.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-index.json\", \"bytes\": 3669, \"sha256\": \"0f53c93962cdd863b092ee100a7eabefde76c1c4bc7e47955b14349086090c2a\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-index.json.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes.md\", \"bytes\": 1558, \"sha256\": \"48eec53c90fc4c52e572d6a5585fc52887b0fc24613b4ad8bc94133dbd6efa9c\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes.md.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes.py.source\", \"bytes\": 6790, \"sha256\": \"1c06db5c235b054f9ed3c6737f5c6b9342529ee0a43560ab35bd1cf102261528\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes.py.source.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/owasp-authorization.source\", \"bytes\": 31021, \"sha256\": \"fb8b6e5c60ed783025beefb5049142fd9da02d01f5c95de18a19d26479737975\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/owasp-authorization.source.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/owasp-commit.source\", \"bytes\": 8775, \"sha256\": \"3f053d116549e60bc7d52b1518df9a40ff418b9da44d1b6774b370fb0ec65176\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/owasp-commit.source.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/owasp-license.source\", \"bytes\": 18637, \"sha256\": \"2b47ecdd5078e948395bc5980226933854228ff688f10d1dd059208be4956084\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/owasp-license.source.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/owasp-secrets.source\", \"bytes\": 37309, \"sha256\": \"201bf1c6e751123d3f256d5bc83e040394e48ba38f85c13a64f5b0c34e07bc1a\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/owasp-secrets.source.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/owasp-transaction.source\", \"bytes\": 17935, \"sha256\": \"27d1895544522c0185f2d5b91adf45b7d946f015d69b37b1e4d135254752a828\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/owasp-transaction.source.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/receipt.json\", \"bytes\": 5853, \"sha256\": \"9316cba21a3b908991e45c31ba6cd60cd45bf893e447db485cc63519950c733e\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/receipt.json.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/rfc8785.source\", \"bytes\": 41879, \"sha256\": \"63d52294eb0e3f0014174288186d388b4ddbf2c67d1ce8af1d9726eb0c3ab240\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/rfc8785.source.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_capabilities.py.source\", \"bytes\": 19462, \"sha256\": \"d3565b7c84b32bb03fa0d08eae192ecb535cb2e716ae9ae264ef88781b9c3964\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_capabilities.py.source.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_contracts.py.source\", \"bytes\": 29939, \"sha256\": \"c06a9fd0a3428469b1e234382292c37ef73b36e3d6b480fef8bd0ffc8e57e3ee\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_contracts.py.source.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_documents.py.source\", \"bytes\": 28312, \"sha256\": \"3bef8e81e9f062ebd3975614d0a0e35611176a712a657255ac7ab27c399632b9\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_documents.py.source.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_graph.py.source\", \"bytes\": 88089, \"sha256\": \"46a48c19713fadcf0bc8f717ed27a81bd79d67f0cf8b3337a1ada97d9a9e9e15\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_graph.py.source.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_graph_batch.py.source\", \"bytes\": 3917, \"sha256\": \"fe01f9b45fa61a491b18eacdf804f1f54bf4536ec174149e89f9d18ed7206211\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_graph_batch.py.source.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_library.py.source\", \"bytes\": 16054, \"sha256\": \"59c5e3c6c6a10b8be76d7faf39875b5bae96d036ab9d80250cc02702350198ee\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_library.py.source.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_library_policy.py.source\", \"bytes\": 16669, \"sha256\": \"dcd5ee9a0e04a040ee6313ffa6665a96eff5759fe486640357c4e2bdc024ef5f\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_library_policy.py.source.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_limits.py.source\", \"bytes\": 12821, \"sha256\": \"626d07f01dbe4266e99964a176b5688e0a398decd8a4e3ee9d7a5deb4361b6c0\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_limits.py.source.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_package_codec.py.source\", \"bytes\": 11114, \"sha256\": \"1dcaf2beaf048a177658938986b7110361609705ccd8e57b07df882caf5dc5e6\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_package_codec.py.source.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_presentation.py.source\", \"bytes\": 7178, \"sha256\": \"0c6f662e37046a0f7039c6f62cee87402bdb05bacc3c51a1f52d6cb325540b17\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_presentation.py.source.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_process_model.json.source\", \"bytes\": 129091, \"sha256\": \"60f1c3cbcf99dec28109131745c862575b135c451a910df2c4657c7473ffd00f\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_process_model.json.source.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_store.py.source\", \"bytes\": 38602, \"sha256\": \"e46ff79d3c096fc2f933d29f1e22f044c89118340a0efdb5ba429d6095966436\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_store.py.source.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_task_commands.py.source\", \"bytes\": 22129, \"sha256\": \"2d05243eb97db309ff52ad8e883d0cbdc2c720a6cc86dd1480016389f5b45a82\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_task_commands.py.source.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_task_input.py.source\", \"bytes\": 1784, \"sha256\": \"6132a3c0469e6dced993fdf1caa6469957a0fbbbc240f37172c18f1d91c42ab6\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_task_input.py.source.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r1/probes.py.source\", \"bytes\": 6754, \"sha256\": \"64ce54064f352159699ea304ab34d871d9a2b300cc4e7809ea2739f28bf77827\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r1/probes.py.source.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r1/receipt.json\", \"bytes\": 13929, \"sha256\": \"0557a4dbf31e70a435d4b91cd7c66b32c73901543a61b606084c8266c53d6b6e\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r1/receipt.json.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r1/stderr.txt\", \"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r1/stderr.txt.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r1/stdout.txt\", \"bytes\": 6214, \"sha256\": \"cff4da191b70edf43d259daed273af93755af64900f3cf87f141234e9c0feda2\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r1/stdout.txt.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r2/probes.py.source\", \"bytes\": 6790, \"sha256\": \"1c06db5c235b054f9ed3c6737f5c6b9342529ee0a43560ab35bd1cf102261528\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r2/probes.py.source.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r2/receipt.json\", \"bytes\": 14143, \"sha256\": \"65b51f63643f611bc25ea717d1d6078cc607e7774a52122cf6e8bb03e1d507e2\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r2/receipt.json.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r2/stderr.txt\", \"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r2/stderr.txt.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r2/stdout.txt\", \"bytes\": 5927, \"sha256\": \"06cf9a8fa5b049ee6efc6f758bc74763b42f00629b6fda060a10e5f636d90c74\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r2/stdout.txt.source\"}, {\"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md\", \"bytes\": 27254, \"sha256\": \"7794cb0f5c093236c4c9f336c9766b833f86e3037901510d6d0bfab214fedb31\", \"snapshot\": \"snapshots/docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md.source\"}, {\"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/domain-fields.json\", \"bytes\": 23092, \"sha256\": \"b3ee5de42b5afe88bcd81762c783d1938a6376515f078276f37c5f73e01fb394\", \"snapshot\": \"snapshots/docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/domain-fields.json.source\"}, {\"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/command-fields.json\", \"bytes\": 7543, \"sha256\": \"a178825466b1d9c2f6e2aa179f3da6aac4c0eb63ec1a446f716d94af82952a63\", \"snapshot\": \"snapshots/docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/command-fields.json.source\"}, {\"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/resources.json\", \"bytes\": 2777, \"sha256\": \"6a111eee9e5efc22bf1ebca10341687d7c4d9c33142a7f7316dc8ff6903df9ee\", \"snapshot\": \"snapshots/docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/resources.json.source\"}, {\"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md\", \"bytes\": 5703, \"sha256\": \"fb428ef44bade1d2a0d62766fffd748dfd12798ad02b1d90f6b47082571911ea\", \"snapshot\": \"snapshots/docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/consumers.md\", \"bytes\": 19625, \"sha256\": \"b303b12c2e4e588689ef02a91e43453aaea2a61e623cf3421313a6ce5392a0d3\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/consumers.md.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md\", \"bytes\": 22983, \"sha256\": \"aa10187d7f7260dfdb18d4481f7a64939f0673a39c3fddf3426f5d446a0efd4c\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md.source\"}, {\"path\": \"docs/guides/architecture.md\", \"bytes\": 12598, \"sha256\": \"56a215aa61bcc54cefc91b9591290d1edd59fff2c70890bd59a362d6ff08bec7\", \"snapshot\": \"snapshots/docs/guides/architecture.md.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/architecture.md\", \"bytes\": 14211, \"sha256\": \"b31ead6bbae49bcf103316b0850a9e7230704c179a36280f5beedeb34e53191d\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/architecture.md.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/contract-candidate.json\", \"bytes\": 6910, \"sha256\": \"9f24dd6cac7f02e8468115a015798fa68d47eca6911eb06e1547de6a2f17124b\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/contract-candidate.json.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/decision-notes.md\", \"bytes\": 4178, \"sha256\": \"f73e029fe462c84779be335a28463d0cb39bec8cb0db50a5565a475445c76ebc\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/decision-notes.md.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/traceability.md\", \"bytes\": 6705, \"sha256\": \"7349e3128982af67a396c43066fedb23bed30807006f46c994f95bc1c1b1da85\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/traceability.md.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/p4-plan.md\", \"bytes\": 3604, \"sha256\": \"9eaf3a16cc043927ab539d7a54b9ec653827806c16727a5bba21ffb13fd74cf0\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/p4-plan.md.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/p3-task.md\", \"bytes\": 2223, \"sha256\": \"451ba5da8f818b6c80e1a7970e2f89842b5bbec5c2da51057023734ad65d5b1c\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/p3-task.md.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/p2-gate-approval.json\", \"bytes\": 1510, \"sha256\": \"dad76d0b32572e79e844b9294b30c108410dcae4fbb4965e12d7d91634dd5bcd\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/p2-gate-approval.json.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/executor-load.json\", \"bytes\": 2160, \"sha256\": \"c1120df1a41e20c8d87c4de02b872d89be73e666de1d9564f1a5a7c959e0caaa\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/executor-load.json.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/verifier-supply.json\", \"bytes\": 9752, \"sha256\": \"0d0b5e7098811d4f9f54be2e11a2d1125f03f1ab423d2b5b229037157ed2184f\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/verifier-supply.json.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/recorder-supply.json\", \"bytes\": 6534, \"sha256\": \"0a11f9f0fa4747b7afff1a75f89f34a72d6197b309029c686ccc223cef4f861a\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/recorder-supply.json.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/python-open-doc.txt\", \"bytes\": 6086, \"sha256\": \"19982161bd107670448805301c1b830461f93fbe1eb5bcbf2c3b4c394a7c6543\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/python-open-doc.txt.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/python-open-doc-receipt.json\", \"bytes\": 555, \"sha256\": \"5ba3040d808c7eec5eb371b4d4c7f26c0e88dc7544d1e4bcb1228c6619b07566\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/python-open-doc-receipt.json.source\"}, {\"path\": \"skills/fairy/scripts/astrofairy/_library_codec.py\", \"bytes\": 17570, \"sha256\": \"0415a2b7542a282214bf5469303b6492c5574bdbcb70e2832b4256797c6978ca\", \"snapshot\": \"snapshots/skills/fairy/scripts/astrofairy/_library_codec.py.source\"}, {\"path\": \"skills/fairy/scripts/astrofairy/_cli.py\", \"bytes\": 18714, \"sha256\": \"d728459492f70733114492c82c37c16edd175e653b8619dc44761acda362d401\", \"snapshot\": \"snapshots/skills/fairy/scripts/astrofairy/_cli.py.source\"}, {\"path\": \"skills/fairy/scripts/astrofairy/_paths.py\", \"bytes\": 3103, \"sha256\": \"2b44ab9bd032d5c3a30998c352e62848fd306005daf42f2ffe3e7a18edfc2f49\", \"snapshot\": \"snapshots/skills/fairy/scripts/astrofairy/_paths.py.source\"}, {\"path\": \"skills/fairy/scripts/astrofairy/_maintenance.py\", \"bytes\": 14790, \"sha256\": \"750e3346653d4e6f3ac647d8586e29e3d1a905928c069f5ddf6375d00680ea4c\", \"snapshot\": \"snapshots/skills/fairy/scripts/astrofairy/_maintenance.py.source\"}, {\"path\": \"skills/fairy/scripts/astrofairy/_record_codecs.py\", \"bytes\": 3531, \"sha256\": \"cbe91c9b0f04c8e9de51902dcd31a67f04cceebbdd5432fc4a11d4e57dbb1d62\", \"snapshot\": \"snapshots/skills/fairy/scripts/astrofairy/_record_codecs.py.source\"}]}\nTASK_FULL_READ\n# AFKG-SH-P3：分享披露局部构链\n\n用户已放行P2 E及具体P3请求。沿用已批准SH-R01–14和P2材料/实证/备选域，在统一图/唯一Codec下构建最小完整机制。执行/root，独立/root/awm_intake_verifier，唯一记录/root/awm_recorder，裁定user；当前供给另有回执。\n\n产出：方案/必要性推导与备选取舍、精确接口/状态/权限/拒绝与恢复、需求→机制→正反例→影响双向追踪、共享模型/命令/资源/CLI-host/导入-备份恢复/切片-汇合影响，以及P4可执行反例计划。P3不是产品实施；原产品/MC4/模型/Limits/旧冻结不改。不能把“有用户许可”当成已客观证明无私密或合法权利。\n\n操作判据（不重定义原METHOD）：D01每项机制有明确前提与必要性、合理载体/生命周期备选取舍；D02对象/完整实际表示/原输入/唯一事实权威与原始身份自洽，不串质量-选用-激活-读-披露；D03准入/权限/有界预览与全字段/最终执行绑定可执行；D04状态/寿命/重放/撤回/并发/拒绝/部分及未知恢复推导成立、无跨DB文件恰好一次虚称；D05隐私可判范围/信任假设/仍需用户裁定的承诺改变明确，不偷降保证或扩域；D06十四需求双向贯穿机制/正反例/实际影响，受影响既有门/消费者可回验；D07结构/原D/F2/H声明与事实依据/现有代码/实验限界对应，P4计划不冒已执行；D08岗位/有限输入/记录写权/阶段/后续义务与停止回边真实，不自签D/P4/S4。\n\n仅设计/证据/普通导航写入；如需规范变更，提出具体新候选及影响，依批准范围原件不改。域或保证需重判时，明确条件/断点并呈用户，不以设计假设当批准。当前不新增安装/联网采购/模型/HTTP服务/浏览器/真实home/实际发送/Git提交。P4反例仅编制计划，不运行产品验收或新策略实现。\n\n正式独立送检另给有限冻结manifest，禁止读root成绩/STATUS/run/五表/旧质量/P4产物；只能原方法及有限材料，申报同AI/自身P1-P2历史/三轴和真实工具。不得由执行侧自审，独立结果交唯一recorder，用户D门之前不进入P4。\n\n"
+    },
+    {
+      "purpose": "P3 architecture whole candidate with exact lines",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\np=Path('docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/architecture.md')\nfor i,l in enumerate(p.read_text().splitlines(),1):print(f'{i}: {l}')\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "host_requested_at_utc": "2026-12-10T12:44:10.658Z",
+      "host_returned_at_utc": "2026-12-10T12:44:10.818Z",
+      "chunk_id": "98630e",
+      "wall_time_seconds": 0.000061976,
+      "exit_code": 0,
+      "original_token_count": 3664,
+      "output": "1: # 分享披露P3：一份表示、一项决定、一个受控出口（候选v1）\n2: \n3: 当前仅P3构链，用户已[放行P2及具体P3范围](evidence/p2-gate-approval.json)。字段唯一候选为[contract-candidate.json](contract-candidate.json)，不改产品/MC4。下面是推导与语义，未执行P4测试。B01保证接口须用户明确采纳；未采纳时原出口继续拒绝，不能用本候选宣布隐私已获证明。\n4: \n5: ## 1. 简明结构\n6: \n7: ```mermaid\n8: flowchart LR\n9:  P[确切资产发生] --> O[冻结本次完整Bundle与用途]\n10:  G[独立读取权限] --> O\n11:  O --> V[有界完整审阅]\n12:  V --> U[实际用户输入与上下文披露判定]\n13:  U --> D[同一图内的披露决定]\n14:  D --> E[重新核当前效力、权限与全部字节]\n15:  E --> B[返回这一份Bundle字节]\n16:  B --> F[宿主获准路径上的本地文件]\n17: ```\n18: \n19: 底层仍是一张封存图。准备件是已有内容库中的不可变值，预览是现有认证文档；唯一新增事实kind为`asset.disclosure`，关联原用户输入、准备件和确切资产发生。选用、质量、激活保持各自含义。输出文件是事实之外的实际效果，不新建平行审批库或把文件存在冒充许可。\n20: \n21: 主流程是有前提的短链；图关系保留“决定依据哪个输入/哪份表示/哪个资产”。同一资产可以有多个独立准备件和决定，互不借许可；只撤回一个准备件的许可，不重做任务计划，也不改变资产内容。\n22: \n23: ## 2. 前提与必要性\n24: \n25: |前提/证据|推导|反例|\n26: |---|---|---|\n27: |P2 X01：source_ref可变但包摘要不变；note不同而正文相同|许可须绑定完整Bundle，不只package ref/正文|批准后偷偷换来源声明必须失败|\n28: |P1 R01/05，本次用途与资产明确|Offer以nonce区分本次，绑定store/model/资产发生/whole Bundle/purpose|同值包另一用途/另一store/新准备件不继承许可|\n29: |P2 X03：现有文档可分片，阅读不是人类证明|复用认证文档；控制区显式标全量/片段及目标，不记“已读”事实|只呈摘要仍不能要求用户确认未呈全部对象|\n30: |P2 X04：引用不是grant，原命令机制已存在|先独立grant，再转换；复用同图原命令/幂等/CAS，不复用choice含义|包里多写一个Task Ref不能自授读取|\n31: |现有领域分工与R08/R12|新增独立披露kind，不扩Task answer语义或质量/激活|质量stable/skip不能成为本次披露许可|\n32: |导出在本域生成本地内容，实际发送另授权|内核输出确切值；文件效果由适配器如实报告|导出成功不等于已发给收件人，图提交也不等于文件写成|\n33: \n34: [备选取舍](decision-notes.md)另比较宿主仅前置、现有事实、持久新事实、临时能力、只外部来源和自动分类。选择不是为了多建节点：删除这个新事实将使当前许可、撤回、跨进程原输入和依据分散到宿主各自保存；删除额外执行日志/TTL服务不影响本域输出正确性，故不增。\n35: \n36: ## 3. 准备与完整审阅\n37: \n38: `prepare_share`是明确的管理操作，取得精确本地Package发生，不以family最新头悄悄替换。candidate/trial/stable/retired均可经管理性审阅分享；不是质量推荐，正常Task selectable仍不变。坏结构/来源/预算先拒绝。\n39: \n40: 读取上下文必须由可信调用适配器独立供应：普通Task只用其既有固定来源grant；管理CLI只有宿主先授权这个管理操作及home读取权时，才能由受信内部入口供应管理read context。管理grant不是从包的引用或模型JSON产生，也不开放viewer或任意Task参数切换管理身份。没有上下文、没有相应来源权、跨store或source缺损都拒绝。实际权限边界仍是合作式宿主；命令名称或字符串“user”不是身份凭据。\n41: \n42: 唯一PackageCodec按原MC4§5逐local条目保留id/note，核全部精确Ref，收集可信模型登记的直接blob身份，再形成sender-declared external描述符。不跟文本URL/hash读附件，不展开整个源Task/批/未来流，不复制Task原文/profile文档/viewer秘密。原Package及版本/质量/激活不写回。冻结完整Bundle2及Offer规范字节；Offer中的package Ref和bundle blob必须在领域codec登记，禁止藏在普通文字里逃过闭包核验。\n43: \n44: Offer只存内容库，不构成已获许可；准备失败最多留下无权威孤儿内容。完整审阅文档包含Offer、实际Bundle全部字段、source/transport/whole Bundle三身份、此次purpose，以及B01与重复读取/撤回/文件发送界限。大表示经已有认证文档pointer/分页取值，注明选择范围与是否完整，不能用摘要代替审阅入口；wrapper不进入Bundle、不含将来批准/图Ref/令牌。\n45: \n46: Bundle与Offer分别受原blob预算；Bundle超过原预算即拒绝，不以“包本身刚好没超”豁免外层。所有来源解析/字节/工作量/深度/期限在一个操作共享计数，不按证据/reader重置。既有GraphRead消费点需承接同一Budget/截止时间的内部接口，不提供模型改预算参数。预算影响见[影响表](traceability.md)。\n47: \n48: ## 4. 决定与唯一权威\n49: \n50: 宿主必须把实际用户对这个Offer/全字段/用途的输入如实交给专用管理决定入口。模型生成的候选命令、质量、choice、activation、沉默或超时不是用户决定。原话保留为text，message_id来自实际输入转交，完整规范命令保存为content并与typed关系逐字核一致，不只存摘要。\n51: \n52: 所有Library用户控制按登记的kind集合共用message_id冲突检查：同一完整输入返回原提交，并另算当前效力；同id不同输入拒绝。这个检查先于当前头/权限效力检查，旧allow在撤回后重传只返回旧事实和`effective:false`，不复活。需再次allow时必须新实际输入/id，并明确当前expected_control。\n53: \n54: 每Offer一个`d.<offer_ref>`语义头，expected_control核同一准入前态；无头为null。allow要求当前身份/表示/来源grant/B01 clear/实际同意均满足；deny/revoke仅需合法原对象和实际用户控制来源，不强迫重新打开已不可读的私人源才能关权限。三者均保留原输入和因果链，deny/revoke使有效许可为false；并发相反决定不能无条件覆盖。旧输入原样重放不会重做任何文件效果。\n55: \n56: 一批只写所属Library owner，content/offer/决定/关系/头经既有GraphBatch与Store.commit提交。源Task只读，不推进；依据引用和必要内容根在同一领域codec核验，完整备份/局部读取均复用，不另开审批事实表。有效性由图中的当前头和上下文派生，不存另一份可独立修改permission缓存。\n57: \n58: ## 5. B01：需要明确采纳的隐私保证接口\n59: \n60: 原MC4§5“有私人文字/不允许公开的来源身份则拒绝”的禁止政策继续。结构与摘要、用户说“允许”、模型检测分数都不能证明文本客观不私密或用户真有第三方披露权。P2的相同字节/不同外部背景反例表明：缺上下文的纯文本判据不足。故本候选明确提出下列保证接口，不能说先前已获采纳：\n61: \n62: - 机械保证：封闭schema/身份/全字段表示/预算/读grant/实际许可来源与当前效力缺一即拒；已知禁止的类型化载体不得进入Bundle。`privacy=restricted/unknown`绝不能产生有效allow。原包文字不静默删改，判不清可另建明确新候选并重新验证。\n63: - 语义供给：`privacy=clear`是可信宿主在实际用户审阅背景下对这一份全字段和用途所供应的判断，不是内核从“用户批准”自动推导。它声明本次内容未含不得披露的私人文字/凭据/不公开来源身份，具有所需披露权。已知禁止、用户自身存疑、宿主缺背景或判断来源不可信均必须给restricted/unknown并拒绝。\n64: - 不承诺：内核能够完判任意自由文字、识别欺骗宿主/错误人类判断、证明真实阅读/合法权利。不会通过读取全机秘密库来“扫描保证”，也不引进未采购的分类器/正则权威。\n65: - 当前出口还要由可信宿主重新核其现行披露限制；原clear不是无视后来已知禁令的理由。这个上下文判断不得由模型参数自填或由旧许可自我证明。无现行可信判断则拒绝，不把未知写成clear。\n66: \n67: B01实质上把原无实现依据的绝对识别暗示改为“内核机械保证＋明确可信上下文供给及责任”，需要用户明确接受这一保证表述和宿主责任。它不允许已知私密、不把未知当许可、不声明合成验证替真人权利。若用户不接受，当前分享出口继续not_ready，保留原义务，回P1/P2寻找更强可兑现前提；不暗自宣布目标完成。\n68: \n69: 本P3结构的相关推导显式以B01获用户裁定为条件。D/F2可独立核条件链，不代签该条件；未采纳B01不得进入把出口当可放行实现的后续阶段。域变化若超此明确边界，另回用户。\n70: \n71: ## 6. 出口、寿命与并发\n72: \n73: `export`接精确决定Ref，不再裸资产Ref。重新核same store/model、当前头仍为该allow/clear、当前宿主许可、原资产/Offer/所有根。重新在独立grant内执行原转换，核Bundle全部字节等于冻结值。缺权限或不一致一律拒绝，不用prepare的旧cut或缓存冒充当前效力。\n74: \n75: 可信上下文由发放者在本次准入期间供应有效且有来源的读取/隐私判断；内核不声称其与外部现实原子同步，无法建立该前提就拒绝。准备/大表示重算在最终短准入之前完成，准入后只交出已经核定的不可变字节，不在等用户或序列化大文档时持有主库事务。\n76: \n77: 有效性线性化点是出口最终一致读准入：在同一受控当前读取里核头/权限与精确字节后，才向适配器交出该值。之前的revoke阻断；之后的revoke阻断后续准入，但不能撤回已经准入/交出的字节或文件。源grant按其既有固定上下文语义，宿主动态限制在这个点供应；不承诺跨OS/file/db的瞬时原子撤回。\n78: \n79: 寿命按对象/用途/当前控制限定，直到显式deny/revoke、身份变化或必需grant/上下文失效。无任意固定TTL/新计时服务；同一有效许可允许为恢复重新读取同一字节，不授权新Offer/版本/用途或发送动作。用户审阅时必须明示这一重复读取语义，不能称每个文件复制都“单次不可重放”。新准备nonce必须新明确许可；改内容/来源/用途必须新Offer。\n80: \n81: 恢复同一备份会恢复其明确选定的历史事实；不自动导出、不继承外来许可。旧备份可能只含allow、不含后来revoke，当前系统无外部回滚锚，不能证明未见撤回不存在。要明确提示该限界并仍要求新的来源grant/现行宿主披露判断；不得由恢复动作自造“用户刚批准”。若需要绝对防回滚，属新增前提/域，不能隐式加epoch批准库。\n82: \n83: ## 7. 文件效果与失败恢复\n84: \n85: CLI的目标路径授权与披露许可分开，未获宿主路径权限不写。新导出采用排他创建（Python运行时文档明确x在已存在时失败，见[已装运行时原文](evidence/python-open-doc.txt)），以私有文件权限创建、写完/flush/fsync并核实际字节；不用当前atomic_write的replace去覆盖未知目标。路径规范化、可信父目录及实际平台私有保护由现有宿主/平台边界核，无法核安全路径则拒绝。没有声明新跨平台实现已验证。\n86: \n87: 已存在目标不截断/覆盖；在合法只读打开实际普通文件并核大小/全摘要/隐私和路径身份后，可报告`verified-existing`，与`created`区分；不同、重定向或无法稳定核定则conflict/unknown。检查与创建分开也不能靠exists免竞争，实际创建必须排他；丢竞争后走已有文件核验，不能转成replace。\n88: \n89: 文件创建/写入失败可能留下私有半文件，明确`failed/unknown`、目标与预期whole Bundle摘要，不报告success，不盲删不确定文件/重发/覆盖。恢复默认只核现有目标；匹配才报已核存在，缺失/不同/不可判保持unknown或冲突，用户可明确选择另一个获准路径重新取同值；不自动执行网络发送。错误输出限既有预算且不泄漏正文或宿主令牌。\n90: \n91: 图只记录实际披露决定，不记录“文件肯定写成”的权威状态。出口返回值是已核字节；CLI成功仅指本次实际文件观察，不证明断电持久性、目录fsync或第三方收到。若宿主在Task中执行，可按既有真实Call/Observation记录实际效果，不伪造Library执行日志。数据库未知须先按message_id找原决定，不盲目再写allow；文件未知按文件证据恢复，不能拿图提交代替效果证据。\n92: \n93: ## 8. 状态与边界表\n94: \n95: |时点/状态|可执行|拒绝/恢复|\n96: |---|---|---|\n97: |无准备件/坏根|无导出|重做准备，不猜目标|\n98: |只有Offer/预览|可有界读/用户决定|无allow不能导出，不记已读|\n99: |当前allow clear|按最终准入取确切字节|grant/现行判断缺失拒绝，不扩大对象|\n100: |deny/revoke|可历史查阅/新实际决定|旧allow重传不恢复效力|\n101: |决定提交unknown|先查原message_id/提交|未核不得进入文件效果|\n102: |出口前控制变化|拒绝或按新明确输入|不自动更新expected后重发|\n103: |准入后撤回|停止后续准入|不谎称能撤回已交出结果|\n104: |文件部分/未知|只核实际文件|不同/不明不覆盖；旧许可不是成功凭据|\n105: |导入Bundle|外部声明→本地candidate|完全不含Offer/本地许可，不重置质量/激活|\n106: |备份恢复|原历史事实、全根/codec校验|不自动执行/不声称反回滚；现行host限制仍需满足|\n107: \n108: ## 9. 验证与后续\n109: \n110: [逐需求/影响](traceability.md)和[P4计划](p4-plan.md)给出后续可执行反例，尚未运行。本候选须独立D/F2和用户裁定，B01未采纳则保留断点；P4/P5及受影响MC/机械片/汇合/正式S4接受另门。原产品两个export错误、S4.05/.06/O13、同AI/起源/历史native与跨平台真实效果限界继续，不能用设计成绩注销。\n"
+    },
+    {
+      "purpose": "P3 exact candidate data, decision rationale, trace and unexecuted P4 plan whole files",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nb=Path('docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3')\nfor n in ['contract-candidate.json','decision-notes.md','traceability.md','p4-plan.md']:\n print('FILE',n)\n for i,l in enumerate((b/n).read_text().splitlines(),1):print(f'{i}: {l}')\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "host_requested_at_utc": "2026-12-10T12:44:10.659Z",
+      "host_returned_at_utc": "2026-12-10T12:44:10.815Z",
+      "chunk_id": "f90629",
+      "wall_time_seconds": 0.000054684,
+      "exit_code": 0,
+      "original_token_count": 5609,
+      "output": "FILE contract-candidate.json\n1: {\n2:   \"candidate\": \"AFKG-SH-P3-v1\",\n3:   \"status\": \"DRAFT_NOT_PRODUCT_OR_MC\",\n4:   \"schema_policy\": \"closed exact fields; named existing H/U/RecordRef/NAME/text and LIMITS validators reused; duplicate keys/bool-as-int rejected by existing mechanisms\",\n5:   \"offer\": {\n6:     \"fields\": {\n7:       \"format\": \"literal 1\",\n8:       \"store\": \"U\",\n9:       \"model\": \"H\",\n10:       \"nonce\": \"U generated per prepare, not a Package field\",\n11:       \"package\": \"exact local asset.package RecordRef\",\n12:       \"bundle_ref\": \"H of entire canonical Bundle2\",\n13:       \"purpose\": \"nonempty bounded text\"\n14:     },\n15:     \"identity\": \"H(canonical(offer)); content-only, not an approval fact\"\n16:   },\n17:   \"command\": {\n18:     \"op\": \"assets.disclosure\",\n19:     \"required\": [\n20:       \"offer_ref\",\n21:       \"decision\",\n22:       \"privacy\",\n23:       \"text\",\n24:       \"message_id\",\n25:       \"expected_control\"\n26:     ],\n27:     \"optional\": [],\n28:     \"decision\": [\n29:       \"allow\",\n30:       \"deny\",\n31:       \"revoke\"\n32:     ],\n33:     \"privacy\": [\n34:       \"clear\",\n35:       \"restricted\",\n36:       \"unknown\"\n37:     ],\n38:     \"offer_ref\": \"H\",\n39:     \"text\": \"complete actual user original bounded text, not model summary\",\n40:     \"message_id\": \"required stable NAME from actual user input relay\",\n41:     \"expected_control\": \"RecordRef|null; current per-offer disclosure head\"\n42:   },\n43:   \"record\": {\n44:     \"kind\": \"asset.disclosure\",\n45:     \"owner\": \"same Library Owner as exact package occurrence\",\n46:     \"format\": 1,\n47:     \"fields\": {\n48:       \"offer_ref\": \"H\",\n49:       \"decision\": \"allow|deny|revoke\",\n50:       \"privacy\": \"clear|restricted|unknown\",\n51:       \"text\": \"exact command.text\"\n52:     },\n53:     \"raw_input\": \"existing content record of canonical command, via based_on\",\n54:     \"offer_content\": \"existing content record of canonical Offer; registered typed refs and blob roots decoded by same domain codec\",\n55:     \"writers\": [\n56:       \"disclose\"\n57:     ],\n58:     \"safe_display\": \"management-only full original text; ordinary Task/viewer grant must not gain Library history\",\n59:     \"export_category\": \"local control fact, not part of portable Bundle\",\n60:     \"policy\": \"trusted disclosure-control-v1 checks raw input/Offer/typed roles/birth head and roots; no code or policy from asset text\"\n61:   },\n62:   \"relations\": [\n63:     {\n64:       \"role\": \"based_on\",\n65:       \"source\": \"new asset.disclosure\",\n66:       \"target\": \"same-batch original-input content\",\n67:       \"cardinality\": \"exactly 1\",\n68:       \"anchor\": \"same new asset.disclosure\",\n69:       \"owner\": \"anchor Library owner\"\n70:     },\n71:     {\n72:       \"role\": \"disclosure_offer\",\n73:       \"source\": \"new asset.disclosure\",\n74:       \"target\": \"same-batch offer content\",\n75:       \"cardinality\": \"exactly 1\",\n76:       \"anchor\": \"same new asset.disclosure\",\n77:       \"owner\": \"anchor Library owner\"\n78:     },\n79:     {\n80:       \"role\": \"package\",\n81:       \"source\": \"new asset.disclosure\",\n82:       \"target\": \"exact Offer.package asset.package\",\n83:       \"cardinality\": \"exactly 1\",\n84:       \"anchor\": \"same new asset.disclosure\",\n85:       \"owner\": \"anchor Library owner\"\n86:     }\n87:   ],\n88:   \"head\": {\n89:     \"slot\": \"d.<offer_ref>\",\n90:     \"expected\": \"command.expected_control\",\n91:     \"next\": \"new disclosure Ref\",\n92:     \"basis\": [\n93:       \"same-batch original-input content\",\n94:       \"same-batch offer content\",\n95:       \"exact package occurrence\"\n96:     ],\n97:     \"authority\": \"existing Store.commit, same Library write footprint, no Task source write\"\n98:   },\n99:   \"ports\": {\n100:     \"prepare_share\": \"(package_ref, purpose, trusted_read_context) -> offer_ref + full bounded review document\",\n101:     \"disclosure\": \"(canonical command, trusted actual-user relay) -> decision Ref + duplicate/current_effective\",\n102:     \"export\": \"(decision Ref, fresh trusted_read_context) -> exact canonical Bundle bytes; no file-write success fact\",\n103:     \"cli_export\": \"explicit decision Ref + host-authorized out path, exclusive create; no overwrite or blind retry\"\n104:   },\n105:   \"admission_order\": [\n106:     \"validate sizes/schema/source/model/store and trusted caller role\",\n107:     \"for decision command: identify message_id across registered Library original user controls before current-effect tests; exact replay returns original fact plus current effect without changing head\",\n108:     \"decode Offer + exact package/bundle through single Codec and registered roots/typed relations\",\n109:     \"for allow/export: independent read grant resolves every required local evidence record, collect only direct declared blob identities, deterministically reproduce full Bundle; byte hash and actual bytes must match frozen bundle\",\n110:     \"for allow: B01 trusted contextual privacy judgment clear + explicit whole-object user consent; known restricted/unknown fail closed\",\n111:     \"compare exact current per-offer head/expected; decision only one same-owner Commit with original command and typed roots\",\n112:     \"for export: final fresh coherent read admission observes supplied decision as current allow/clear, no stale-preview cut; copy only already-verified exact bytes\",\n113:     \"file adapter requires separate current host path permission; exclusive-create and verify/fsync; report actual outcome only\"\n114:   ],\n115:   \"lifetime\": \"fixed offer/store/model/purpose/representation, until explicit deny/revoke/current head change or required grant/context fails; repeat reads of identical allowed bytes allowed, no new publication or changed object\",\n116:   \"restore\": \"history stays original; no automatic export, imports never import this permission. Restored selected history can contain old allow; without external rollback anchor cannot prove unseen revocation absent. Fresh grants/host disclosure policy still required; do not promise anti-rollback.\",\n117:   \"privacy_boundary\": \"B01 is proposed guarantee-interface clarification requiring explicit user decision; not adopted by prior P1/P2 approvals or this draft\",\n118:   \"active_product_versions_changed\": false,\n119:   \"trusted_context_contract\": {\n120:     \"issuer\": \"trusted adapter, separately authorized management home access or existing fixed Task GraphRead; never a JSON-selected principal/grant\",\n121:     \"read\": \"resolve exact granted local Ref, supply only trusted declared direct blob identities under one shared operation Budget/deadline\",\n122:     \"privacy\": \"supply current clear/restricted/unknown from trusted contextual assessment, not by reusing old allow as proof\",\n123:     \"withholding\": \"no issuer or unknown/current restriction -> refuse\",\n124:     \"cli\": \"management command itself must be authorized by host; arbitrary shell/file access is host authority, not an inner Task grant\",\n125:     \"consistency\": \"issuer supplies a context valid for this admission; snapshot judgment is as-of that admission, not atomic proof of external reality; if stability/authority cannot be established refuse\"\n126:   },\n127:   \"candidate_versions\": {\n128:     \"protocol\": \"12 -> 13 proposed\",\n129:     \"model\": \"manifest layout1 remains; new trusted definitions produce new model H\",\n130:     \"store\": \"layout11 unchanged; unknown/old model rejected, no migration\",\n131:     \"backup\": \"layout2 unchanged; new typed roots and current model required\",\n132:     \"Package_Bundle_Profile\": \"2/2/1 unchanged\",\n133:     \"Offer\": \"new1\"\n134:   }\n135: }\nFILE decision-notes.md\n1: # P3备选与选择理由\n2: \n3: 判据来自SH-R01–14、原统一图/MC4及[P2供料](../p2/research.md)，不以实现行数证明优雅。候选字段单源见[契约](contract-candidate.json)，本件不另定义字段。\n4: \n5: |备选|优点|不能独自满足的条件/处置|\n6: |---|---|---|\n7: |A 仅宿主前置|入口最少，用户语义仍在宿主|内核无精确本次许可/撤回/原输入权威，跨进程各宿主保存状态易分叉；只适合明确缩减内核承诺，本域不选|\n8: |B Task answer或choice/activation直接承载|已有codec/图/幂等，可利用机制|answer依赖Task Agreement/Plan/epoch，choice是选择、activation是常设任务指令，均不等于披露；扩为万能输入会牵动Task全生命周期。只复用content/based_on/原输入/提交/CAS机制，不冒用原kind|\n9: |C1 同图最小披露事实（选择）|原输入、对象、当前决定/撤回均在唯一图，Library与Task分层不变；跨CLI仍可追溯|代价是1个新kind、Offer codec、head/关系/命令/根/权限与消费者受影响；逐项列入影响表而非零成本。Offer/预览是不可变值，不是第二权威|\n10: |C2 进程临时能力|进程消失即失效，避免持久许可误当新决定|用户审阅通常跨CLI进程，要么强制交互驻留，要么保存令牌/密钥/lease/恢复元数据；签发/撤回仍需权威，新增平行运行资源/计时与备份排除更重。本域不选；以后真实有进程租约需求另设计|\n11: |C3 新Library执行状态日志/把通用Call扩大到Library|可以记录每次文件操作|现Call依赖Task上下文，泛化会扩本次范围；文件本就由CLI/host执行，图中许可不是写成事实。沿既有真实Call/Observation按需记录实际工具效果，不造另一套执行状态机|\n12: |D 仅外部来源包|免部分local解析|external不是公开许可，note/来源仍私密；丢掉原local转换义务，本域不裁剪|\n13: |E 完全自动分类|可辅助风险提示|P2未供应完判算法/权利背景，不能替实际用户及上下文判断；不把关键词或模型分数变准入证明。B01把可信供给责任明说，须用户决定|\n14: \n15: 寿命比较：\n16: \n17: - 固定TTL需要选择时间/回退/跨进程/备份语义，没有用户时间需求或已供风险参数，不能凭OWASP银行例子抄一个数。\n18: - 一次消费在DB提交与字节/file效果之间仍有unknown；消费前失败会丢恢复、消费后失败需新许可或第二执行状态链。既然本域只准同值读取，且已交出字节本就能复制，一次性不提供“阻止再次传播”的保证。\n19: - 因此选固定Offer/用途、至明确撤回或必需前提失效的可重复同值读取。它必须在用户审阅中明示，不包装成单次不可重放。新Offer/内容/用途永远重新许可；现行宿主限制仍检查。\n20: \n21: 文件策略比较：现atomic_write replace会覆盖目标，仅先exists检查仍有竞争；另建原子no-replace平台后端会增FFI/平台维护。选择导出专用排他创建，承认部分文件/unknown并给只读恢复；既有其他atomic_write调用不变。Python已装运行时的x模式原文为本地权威材料，未称文件后端已实现或跨平台验收。\n22: \n23: 反回滚比较：增全局授权epoch/外部不可变锚可以检测更多历史变化，但会改变备份/身份和授权权威，超出本局部现有前提。沿原无外锚限界，恢复不自动执行，并重新要求现行host限制/来源grant；是否以后需要更强防回滚由真实需求触发，不静默藏新元状态。\n24: \n25: 删除检验：新披露事实若删，原输入/对象/当前许可只能散落宿主，失去本域机制；Offer中的nonce防新准备偷继承、purpose防跨用途、whole Bundle摘要防source_ref漏绑、package发生保留本地依据，均有具体反例。为同一值再加持久“已读”“已写成”或独立批准缓存不能提供本域真实证据，故不加。\n26: \n27: B01不是自动分类备选的变体：它声明已有信任域中哪些语义由谁供给，以及机器能核什么。没有可信供给就拒绝；其保证界面须明确采纳，不能说不变更承诺就已解决原缺口。\nFILE traceability.md\n1: # P3需求→机制→反例→影响\n2: \n3: 机制单源为[结构](architecture.md)及[字段契约](contract-candidate.json)；反例计划见[P4](p4-plan.md)。本表不把计划当实际结果。\n4: \n5: |需求|机制与依据|必要正/反例|实际影响|\n6: |---|---|---|---|\n7: |R01|Offer固定单资产/purpose；输出值与宿主写文件/实际发送分权|同资产另一purpose/新Offer、未经授权发送不得借许可|新Offer/管理入口/host说明|\n8: |R02|whole Bundle冻结、Codec转换后完整文档|仅正文相同但note/source_ref不同必须拒|PackageCodec、认证预览/CLI|\n9: |R03|现有pointer/offset分页、完整对象身份/片段说明；不存已读|大包全字段可取；单pointer读完不能冒全已读|_presentation/_documents适配与预算|\n10: |R04|可信实际用户入口、完整原输入/id、typed关系|模型自填clear/allow或旧skip/质量不得入权威|_library/control codec/host边界|\n11: |R05|Offer store/model/nonce/发生/purpose/whole Bundle，当前头+最终准入|改来源、同内容新nonce、撤回前后竞争、旧allow重放|新kind/head/原输入/Store只读准入|\n12: |R06|独立注入grant，精确Ref，只直接登记blob；重算转换|Library引用Task仍无grant；多嵌引用/缺源/未来流不得展开|GraphRead可信管理入口/共享Budget|\n13: |R07|B01机械硬拒+可信上下文语义供给，restricted/unknown拒|实际clear来源不可得或后来已知禁令，allow仍不能通过|原MC5保证说明/宿主责任；须用户先采纳|\n14: |R08|管理分享可candidate/retired，不改变Task selectable；披露独立|stable/activation代许可失败；导入无本地披露/激活|LibraryView/导入说明/Task创建回归|\n15: |R09|唯一Codec不改Package/Bundle2值；新值身份分列|local转换保留id/profile/知识字段，记录/描述符不得混真证据|Codec闭包与导入回归|\n16: |R10|先核原id，再CAS决定；最终当前读；exclusive文件创建/只读恢复|提交unknown、写半截、已有不同/同值、撤回后旧输入重传|Store/CLI导出适配，原替换primitive不改|\n17: |R11|无分享无常驻步骤/服务；Offer值+1类事实；复用文档/批次|普通任务不新增确认；大包不重复逐字段问；不新增安装|组件边界/预算与可读说明|\n18: |R12|一个图、一个提交、独立kind、typed根/关系、派生许可|造choice假批准/独立批准表/缓存替权威均拒|可信manifest、领域codec、LibraryView|\n19: |R13|下述共享影响矩阵，原S4和跨片均承接|共享模型/权限变更不能仅跑export例即收口|机械契约/切片/汇合/正式S4复核|\n20: |R14|既有P2实证和本轮静态推导分列，B01条件与限界保留|不能用设计D或计划例替产品/真人/平台接受|独立D/F2、P4/P5、S4/S6与评估|\n21: \n22: 反向：Offer→R01/02/05/09；grant/转换/共享计数→R06/09/11；全量预览→R02/03/04；新事实/原输入/head→R04/05/08/10/12；B01→R07/14；输出/恢复→R01/05/10；影响和验证分层→R11/13/14。新增机械码/安全显示/根扫描若无行承接须回本表，不称14行存在即完备。\n23: \n24: ## 拟共享契约变化（候选，不改原MC或产品）\n25: \n26: |面|候选变化/保持|为何必要与重验落点|\n27: |---|---|---|\n28: |协议|建议protocol12→13；新Offer格式1/原命令类型；旧裸ref export不放行|入口/字段语义变化；S0 schema/parser/CLI/host及下游固定合同重验|\n29: |可信模型|manifest格式1与图通用载体不变；新增asset.disclosure、disclosure_offer、d.head及writer/安全显示/typed根；model摘要必变|新kind不是旧模型合法字节；S0/S1结构/权限/模型一致、S2/S3引用消费者重验|\n30: |Store|结构版本11保持，model不符直接拒绝，无旧库迁移/兼容|未加SQL事实表/metadata权限epoch；新库/恢复旧model诚实拒绝；S1/S6|\n31: |值|Package2/Bundle2/Profile1/既有canonical/hash/member/snapshot算法不变；Offer另有值身份|避免为许可污染资产内容；S3/S4值/导入/来源身份回归|\n32: |codec|PackageCodec唯一转换；Library控制codec新增typed Offer/原输入/三关系/出生头前态核；Bundle根与package Ref登记可重算|备份/根审计/局部读不能漏；S1/S3/S4/S6|\n33: |Library|新增prepare/disclosure/精确许可export、原用户控制登记集合去重/纯View效力|选择/激活不串权；S4及S2非空策略/S3固定引用重验|\n34: |读grant|普通Task固定上下文不扩大；受信管理入口可注入已授权home读面，普通参数不能变身份|授权来源必须独立；GraphRead/RC2安全显示/跨Task泄漏反例，S1/S3/S5|\n35: |预算|沿原Limits的command/text/blob/response/文档/graph read工作/引用/期限；整次转换与重算共享，不逐证据重置；不增任意TTL数字|实现必须把已有Budget/期限传到消费点；S0资源表、S1读取、S4超限、S5展示重验|\n36: |CLI/host|新审阅/实际用户决定/许可export；outfile排他创建、实际结果分态、只读核恢复；原atomic_write他用保持|拒覆盖竞争和假成功；CLI/平台/host遵循；S4/S6|\n37: |导入/备份恢复|Bundle严格不含Offer/披露事实，导入不移植许可；backup格式2布局保持、current model及新typed根全核；恢复不自动执行/不承诺防回滚|新根不得漏，旧许可限界不可隐瞒；S4/S6|\n38: |可视化/身份/学习|管理grant可显示披露事实与依据；普通Task来源不捕获整Library控制；披露不加质量分/常设skip，不自生成新经验|安全投影/身份区分，S2/S3/S4/S5|\n39: |机械计划/汇合|P5采用后另存受影响MC/命令/领域/资源/RC/机械片/汇合新版本，不手改旧v4|影响至少S0/S1共享模型与读、S4.05/.06/O13、S6恢复和发布；S2/S3/S5由消费点证据判定，非执行侧自报零级联|\n40: \n41: 上述是设计影响候选，不能拿执行侧此表替独立影响裁定。原S4已实现部分不凭此全推翻，但模型改变后实际受影响消费者必须在新同源基线上复验；不能用旧403结果为新model背书。\n42: \n43: ## 断点、义务与边界\n44: \n45: B01是具体待用户决策的保证接口，不记为已满足。若不接受，出口继续拒绝并回定形/供料，原分享义务保留。若接受，P3用户D门之后的P4才执行反例；P5采用后再回机械契约/汇合与实际S4工作。/root承接P2-O01/02/03和独立O-SH-P2-01/02，触发/证据沿原[接受件](../p2/evidence/obligations-acceptance.json)；本轮供结构映射，不注销原两export错误或S4.05/.06/O13。\n46: \n47: 同AI/P1-P2自身历史、无外部回滚锚、用户身份/理解/真实披露权未认证、历史native与平台/实际宿主未知仍然在册。新命令/模型/CLI原语尚未实现、无P4/产品成绩，S5/S6未获实施授权。\nFILE p4-plan.md\n1: # P4检验计划（未执行、待用户门）\n2: \n3: 前提：用户明确采纳B01并放行P3 D；原P2材料/本P3候选冻结，三岗位及唯一记录可得。仅在获准P4后做设计对抗/有界模型观测；不能以模型代产品/真人。实际实现验证待P5和AWM受影响机械契约/汇合许可。\n4: \n5: |组/需求|正例与最小反例|预期判据/后续实证|\n6: |---|---|---|\n7: |T01 R01/05|同Offer同值同purpose；另一purpose/nonce/store/model/发生|只前者可原样重取；后者必须新审阅/许可|\n8: |T02 R02/09|改source_ref、note、依赖、profile条目；正文不变|whole Bundle绑定检出，禁止仅比package/正文|\n9: |T03 R02/03|大Bundle逐pointer/片段完整重组；只读正文或摘要|机制可全取；不得生成已读/理解事实|\n10: |T04 R04/08/12|真实转交vs模型草稿、choice/activation/quality/skip|无真实本次输入不能形成有效披露|\n11: |T05 R04/05/10|同id同规范输入、同id异输入；撤回后重放旧allow|返回原提交/当前false，异输入冲突；不复活/不重写文件|\n12: |T06 R05/10|allow/deny/revoke各排列，两个expected相同并发提交|一前态不能无条件都成功覆盖，明确stale/原重放效力|\n13: |T07 R05|revoke在最终准入之前/之后|之前拒；之后只阻断后续，明确在途边界|\n14: |T08 R06/09|Library无Task grant、跨store、坏Ref/缺blob、文本伪Ref、引用未来流|先grant，严格类型，直接blob集闭合，不扩读|\n15: |T09 R06/11|多证据/多reader累计预算、过大外层Bundle、期限|共享预算/消费点拒绝，不按条目刷新额度|\n16: |T10 R07|clear实际可信供给；restricted/unknown/来源不可信/后来禁令|后四种都拒绝，即使有allow；clear不冒客观权利证明|\n17: |T11 R08/09|candidate/retired管理分享vs普通Task选用；同Bundle重复导入|管理分享不加采用/激活；导入仍candidate/保留已有质量，不移植许可|\n18: |T12 R09/13|local转换保留id/note/profile/知识字段、source/transport/bundle/local四身份|唯一Codec、逐原值核；不能删字段或写回原包|\n19: |T13 R10|决定commit已成但回执丢失、commit未知/rollback|先按原id识别，不造新allow或把unknown报成功|\n20: |T14 R10|新文件、已有同值/异值、竞争创建、重定向目标|排他创建；已有合法同值仅verified-existing；异值/无法核不覆盖|\n21: |T15 R10/14|创建后部分写/flush异常、效果已成响应丢失|保留失败/unknown与预期身份，只读核；不盲删/重写/发送|\n22: |T16 R08/13|完整备份/新typed根漏失、恢复旧allow无revoke|漏根/错model拒；恢复不自动执行、反回滚限界明示、现行host gate仍必须|\n23: |T17 R12/13|把Offer缓存/文件/派生状态当许可；Task/HTTP想取管理grant|唯一图头权威，普通入口不能扩大scope或读管理原话|\n24: |T18 R11/13/14|新model同源回验Task/学习/identity/CLI/备份读面|不能以旧回执冒新版本，原S4两错误和历史未知实际承接|\n25: \n26: P4动作要保存实际代码/输入/版本/环境/argv/UTC/exit/输出，原失败不抹；反例若推翻字段/权限/保证则回P3，若破域回P1。设计P4的覆盖起点为上述18组与SH-R01–14，不能据18个通过称穷尽。用户已给未来成本/清晰要求，若新机制无具体需求或新消费者无承接即结构返工。\n27: \n28: 原P2实证X01–05只作它们已执行范围的历史依据，不以本计划改写其r1失败/r2成功；本轮没有运行这些新策略/文件后端/并发反例。P4具体执行范围/资源和正式独立供给另核，产品全链和真实平台由后续实际切片供应。\n"
+    },
+    {
+      "purpose": "Actual gate/supply/method metadata plus bounded installed-runtime open-x documentation and original receipt",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,ast\nb=Path('docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3')\nfor n in ['evidence/p2-gate-approval.json','evidence/executor-load.json','evidence/recorder-supply.json','evidence/python-open-doc-receipt.json','evidence/python-open-doc.txt']:\n print('FILE',n)\n for i,l in enumerate((b/n).read_text().splitlines(),1):print(f'{i}: {l}')\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "host_requested_at_utc": "2026-12-10T12:45:41.618Z",
+      "host_returned_at_utc": "2026-12-10T12:45:41.751Z",
+      "chunk_id": "8bbe60",
+      "wall_time_seconds": 0.000061455,
+      "exit_code": 0,
+      "original_token_count": 4594,
+      "output": "FILE evidence/p2-gate-approval.json\n1: {\n2:   \"recorded_at_utc\": \"2026-12-10T12:32:48.343421+00:00\",\n3:   \"user_words\": \"批准\",\n4:   \"occurred_at_utc\": null,\n5:   \"time_limit\": \"Actual utterance UTC not supplied; record time is not occurrence time.\",\n6:   \"arbitration\": \"User releases local P2 E and authorizes exact presented P3 construction scope\",\n7:   \"scope_sources\": [\n8:     {\n9:       \"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/p2-gate-request.md\",\n10:       \"bytes\": 2610,\n11:       \"sha256\": \"98de172eed2f56e7fe6e329612ce5bb55123263da7c781bb2c2bbf93a4dd73a7\"\n12:     },\n13:     {\n14:       \"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/p3-next-request.md\",\n15:       \"bytes\": 2193,\n16:       \"sha256\": \"14168d601cc67f899c562e7e7d7e66ee9bfa7cbd673995a91f95a5a82226652d\"\n17:     },\n18:     {\n19:       \"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/finalization-check.json\",\n20:       \"bytes\": 9883,\n21:       \"sha256\": \"f7b49019556f0da0167fd404e5784c99265639f5371cebbaddaa88890131c164\"\n22:     }\n23:   ],\n24:   \"not_authorized\": [\n25:     \"P3 D exit/P4 entry\",\n26:     \"product or original MC changes\",\n27:     \"S4 acceptance/S5/S6 implementation\",\n28:     \"install/business data/model/service/outbound send/Git publication\"\n29:   ],\n30:   \"roles\": {\n31:     \"executor\": \"/root\",\n32:     \"verifier\": \"/root/awm_intake_verifier\",\n33:     \"sole_recorder\": \"/root/awm_recorder\",\n34:     \"arbiter\": \"user\"\n35:   },\n36:   \"identity_limit\": \"Cooperative-host relay of actual conversation; not independent authentication of identity/understanding.\"\n37: }\nFILE evidence/executor-load.json\n1: {\n2:   \"recorded_at_utc\": \"2026-12-10T12:32:48.343421+00:00\",\n3:   \"executor\": \"/root\",\n4:   \"branch\": \"FDP A/P3 D/F2 creation checkpoint\",\n5:   \"version\": \"1.1.0\",\n6:   \"current_originals\": [\n7:     {\n8:       \"source\": \"<AUTHORIZED_EXTERNAL_METHOD_ROOT>/.agents/skills/fdp/SKILL.md\",\n9:       \"bytes\": 9301,\n10:       \"sha256\": \"7ee5c321a4d35e1bc64d40c842b2741ae4fa97cc2f22d7010c5ce6fca2254d2b\",\n11:       \"read\": \"retained original full-method load; current SKILL and METHOD excerpts incl §§4.2–4.7/5–8 reread; CHANGELOG top retained, not falsely new full read\"\n12:     },\n13:     {\n14:       \"source\": \"<AUTHORIZED_EXTERNAL_METHOD_ROOT>/.agents/skills/fdp/METHOD.md\",\n15:       \"bytes\": 33438,\n16:       \"sha256\": \"42659d870d42cb5d77268dce92c17d42480f36773e677f590dc63d02404cd657\",\n17:       \"read\": \"retained original full-method load; current SKILL and METHOD excerpts incl §§4.2–4.7/5–8 reread; CHANGELOG top retained, not falsely new full read\"\n18:     },\n19:     {\n20:       \"source\": \"<AUTHORIZED_EXTERNAL_METHOD_ROOT>/.agents/skills/fdp/CHANGELOG.md\",\n21:       \"bytes\": 8861,\n22:       \"sha256\": \"174f16b0f00f604b9df81d6b8d21e3434711ee90bd97297f979e032e74bef012\",\n23:       \"read\": \"retained original full-method load; current SKILL and METHOD excerpts incl §§4.2–4.7/5–8 reread; CHANGELOG top retained, not falsely new full read\"\n24:     },\n25:     {\n26:       \"source\": \"<AUTHORIZED_EXTERNAL_METHOD_ROOT>/.agents/skills/fdp/REFERENCES.md\",\n27:       \"bytes\": 1207,\n28:       \"sha256\": \"2a64b4fb15c3d379ffab0f01679c4ced7de2929a77971fe0fa170323ff637932\",\n29:       \"read\": \"retained original full-method load; current SKILL and METHOD excerpts incl §§4.2–4.7/5–8 reread; CHANGELOG top retained, not falsely new full read\"\n30:     }\n31:   ],\n32:   \"retained_awm_load\": {\n33:     \"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/executor-load.json\",\n34:     \"bytes\": 1909,\n35:     \"sha256\": \"d80a68a7ee6ddcab3366ac595d525b6ab41e46c9887e7a4bd33b4675d44e47df\"\n36:   },\n37:   \"limits\": \"Some large combined reread outputs truncated; full original method loading lineage retained from prior stages; no private method bodies copied. Current source identities do not prove cognition. Current verifier/recorder supply separate.\"\n38: }\nFILE evidence/recorder-supply.json\n1: {\n2:   \"artifact_type\": \"P3 upcoming sole recorder current supply, metadata only\",\n3:   \"unit_identity\": \"/root/awm_recorder\",\n4:   \"current_supply_available\": true,\n5:   \"recorded_at_utc\": \"2026-12-10T12:27:40.081074+00:00\",\n6:   \"roles\": {\n7:     \"executor\": \"/root\",\n8:     \"verifier\": \"/root/awm_intake_verifier\",\n9:     \"sole_recorder\": \"/root/awm_recorder\",\n10:     \"arbiter_consumer_L2_and_selection\": \"user\"\n11:   },\n12:   \"status\": \"available now; waiting exact P2 approval/P3 formal entry task and finite manifest for later sole factual transcription\",\n13:   \"current_method_identities\": [\n14:     {\n15:       \"document\": \"CLAUDE.md\",\n16:       \"bytes\": 45685,\n17:       \"sha256\": \"4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6\"\n18:     },\n19:     {\n20:       \"document\": \".claude/skills/awm/SKILL.md\",\n21:       \"bytes\": 7866,\n22:       \"sha256\": \"bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297\"\n23:     },\n24:     {\n25:       \"document\": \".claude/skills/awm/PROTOCOL.md\",\n26:       \"bytes\": 14511,\n27:       \"sha256\": \"811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06\"\n28:     },\n29:     {\n30:       \"document\": \".claude/skills/awm/FORMATS.md\",\n31:       \"bytes\": 25477,\n32:       \"sha256\": \"f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce\"\n33:     },\n34:     {\n35:       \"document\": \".claude/skills/fdp/SKILL.md\",\n36:       \"bytes\": 9301,\n37:       \"sha256\": \"7ee5c321a4d35e1bc64d40c842b2741ae4fa97cc2f22d7010c5ce6fca2254d2b\"\n38:     },\n39:     {\n40:       \"document\": \".claude/skills/fdp/METHOD.md\",\n41:       \"bytes\": 33438,\n42:       \"sha256\": \"42659d870d42cb5d77268dce92c17d42480f36773e677f590dc63d02404cd657\"\n43:     },\n44:     {\n45:       \"document\": \".claude/skills/fdp/CHANGELOG.md\",\n46:       \"bytes\": 8861,\n47:       \"sha256\": \"174f16b0f00f604b9df81d6b8d21e3434711ee90bd97297f979e032e74bef012\"\n48:     },\n49:     {\n50:       \"document\": \".claude/skills/fdp/REFERENCES.md\",\n51:       \"bytes\": 1207,\n52:       \"sha256\": \"2a64b4fb15c3d379ffab0f01679c4ced7de2929a77971fe0fa170323ff637932\"\n53:     }\n54:   ],\n55:   \"actual_read_level\": \"This action current SHA identity only. Retained original AWM full/recovery/later FORMATS full trajectory; FDP SKILL/METHOD/REFERENCES full earlier reading, CHANGELOG top1-55 only. Detailed actual chunks and lineage in immutable own receipts below; no new full reread or hash-as-understanding claim.\",\n56:   \"retained_loading_sources\": [\n57:     {\n58:       \"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/recorder-supply.json\",\n59:       \"bytes\": 15040,\n60:       \"sha256\": \"81874dbbd080a0287fe6e67803d02b5a00e1fd3d49437fe4eb9ee526e1706082\"\n61:     },\n62:     {\n63:       \"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/recorder-postreview-supply.json\",\n64:       \"bytes\": 19884,\n65:       \"sha256\": \"097818df681ea7d4ba25ee3bfe44bf4d5710fd8c5b13c7f43cb42ab77f471fff\"\n66:     },\n67:     {\n68:       \"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/recorder-postreview-receipt.json\",\n69:       \"bytes\": 112394,\n70:       \"sha256\": \"7c37708d363d606836670edf5e8b6fdcb562129c9ffd04622d8a990a0fdc8bf0\"\n71:     }\n72:   ],\n73:   \"five_record_baselines\": {\n74:     \"items\": {\n75:       \"path\": \"docs/plans/2026-12-kernel-process-upgrade/records/items.md\",\n76:       \"bytes\": 222600,\n77:       \"sha256\": \"99477545ab8090f46e3fb71ced06e58537866ee2d3221d99ffd810db4e906324\",\n78:       \"unchanged\": true,\n79:       \"format_v0_2_count\": 1\n80:     },\n81:     \"assignments\": {\n82:       \"path\": \"docs/plans/2026-12-kernel-process-upgrade/records/assignments.md\",\n83:       \"bytes\": 172096,\n84:       \"sha256\": \"8c5b0c2ce17e5bec6f287859440aad278dbb3cb4d38cea0ab540ae0d0c406d60\",\n85:       \"unchanged\": true,\n86:       \"format_v0_2_count\": 1\n87:     },\n88:     \"gates\": {\n89:       \"path\": \"docs/plans/2026-12-kernel-process-upgrade/records/gates.md\",\n90:       \"bytes\": 170994,\n91:       \"sha256\": \"9b8c7d69524f3ece836e177dac588a515abf595e348a3215de2a70497ba488d8\",\n92:       \"unchanged\": true,\n93:       \"format_v0_2_count\": 1\n94:     },\n95:     \"reviews\": {\n96:       \"path\": \"docs/plans/2026-12-kernel-process-upgrade/records/reviews.md\",\n97:       \"bytes\": 381611,\n98:       \"sha256\": \"d930c27b64886052abc0e4ddd2552f111991956c7227b6e82d03197e96e13cda\",\n99:       \"unchanged\": true,\n100:       \"format_v0_2_count\": 1\n101:     },\n102:     \"trace\": {\n103:       \"path\": \"docs/plans/2026-12-kernel-process-upgrade/records/trace.md\",\n104:       \"bytes\": 291621,\n105:       \"sha256\": \"aa5a200cc998a0a09add0b774d5c01f5eb1819fac57a9d6ab6755fafd16489f3\",\n106:       \"unchanged\": true,\n107:       \"format_v0_2_count\": 1\n108:     }\n109:   },\n110:   \"all_five_unchanged\": true,\n111:   \"format_family\": \"v0.2, one standalone format marker per canonical record\",\n112:   \"actual_tool_scope\": \"This single stdlib command guards current method/source identities, own prior receipt and five-byte baselines, exclusively creates this new file and rechecks five unchanged; exact returned chunk delivered separately. No product/runtime or network commands.\",\n113:   \"current_capability\": \"UTF8/JSON/SHA/UTC, finite-original factual transcription, append-prefix/single-format/new-relative-link verification; current-only commitment, no permanent availability or identity/understanding certification\",\n114:   \"three_axes\": \"Original sole recorder separate from executor/independent verifier/user arbiter. Own metadata and method identity only. SameAI and retained own history; not fresh cleared context, other model or statistical independence.\",\n115:   \"not_read\": [\n116:     \"P3 outputs or unfinished reports\",\n117:     \"product/test/source snapshots\",\n118:     \"root research/selfchecks or old quality bodies\"\n119:   ],\n120:   \"authorization_notice\": \"Parent relays current user approval of P2 exit and presented P3 scope; exact administrative originals pending. No gate/approval transcription in this supply action and no fabricated user occurrence UTC.\",\n121:   \"next_required\": \"exact P2 approval carrier, formal P3 task/criterion scope and finite entry manifest\",\n122:   \"write_domain\": \"Only this new supply artifact in AstroFairy; canonical five unchanged, external organization read-only\",\n123:   \"limits\": [\n124:     \"No P3 D or S4 user gate decision, P3 result or product acceptance inferred\",\n125:     \"Original failures/unknown times/source-origin/runtime-closure/nativeambient/sameAI/noexternalGitanchor limits remain; O-SH-P2-01/02 and P2-O01–03 are future obligations\",\n126:     \"S4.05/.06/O13 unfinished, B-S3-R1-01/02 retained; no S5/S6 authorization\",\n127:     \"No product/MC/report/old artifact/audit/notes/navigation mutation; no product/test/network/install/Git/SQL/browser/model/service/businessdata/newagent/sibling write\",\n128:     \"No private method body or external machine absolute path copied\"\n129:   ],\n130:   \"python_actual\": \"3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:39:32) [GCC 14.3.0]\",\n131:   \"model_version\": \"unknown\"\n132: }\nFILE evidence/python-open-doc-receipt.json\n1: {\n2:   \"argv\": [\n3:     \".evaluation/kernel-process/afkg-20261209/env/bin/python\",\n4:     \"-B\",\n5:     \"-c\",\n6:     \"import builtins,sys; print(sys.version); print(builtins.open.__doc__)\"\n7:   ],\n8:   \"started_at_utc\": \"2026-12-10T12:39:00.905938+00:00\",\n9:   \"ended_at_utc\": \"2026-12-10T12:39:00.923950+00:00\",\n10:   \"exit\": 0,\n11:   \"output_bytes\": 6086,\n12:   \"output_sha256\": \"19982161bd107670448805301c1b830461f93fbe1eb5bcbf2c3b4c394a7c6543\",\n13:   \"stderr\": \"\",\n14:   \"scope\": \"Installed Python builtin documentation read only, not an output writer test or new official network procurement\"\n15: }\nFILE evidence/python-open-doc.txt\n1: 3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:39:32) [GCC 14.3.0]\n2: Open file and return a stream.  Raise OSError upon failure.\n3: \n4: file is either a text or byte string giving the name (and the path\n5: if the file isn't in the current working directory) of the file to\n6: be opened or an integer file descriptor of the file to be\n7: wrapped. (If a file descriptor is given, it is closed when the\n8: returned I/O object is closed, unless closefd is set to False.)\n9: \n10: mode is an optional string that specifies the mode in which the file\n11: is opened. It defaults to 'r' which means open for reading in text\n12: mode.  Other common values are 'w' for writing (truncating the file if\n13: it already exists), 'x' for creating and writing to a new file, and\n14: 'a' for appending (which on some Unix systems, means that all writes\n15: append to the end of the file regardless of the current seek position).\n16: In text mode, if encoding is not specified the encoding used is platform\n17: dependent: locale.getencoding() is called to get the current locale encoding.\n18: (For reading and writing raw bytes use binary mode and leave encoding\n19: unspecified.) The available modes are:\n20: \n21: ========= ===============================================================\n22: Character Meaning\n23: --------- ---------------------------------------------------------------\n24: 'r'       open for reading (default)\n25: 'w'       open for writing, truncating the file first\n26: 'x'       create a new file and open it for writing\n27: 'a'       open for writing, appending to the end of the file if it exists\n28: 'b'       binary mode\n29: 't'       text mode (default)\n30: '+'       open a disk file for updating (reading and writing)\n31: ========= ===============================================================\n32: \n33: The default mode is 'rt' (open for reading text). For binary random\n34: access, the mode 'w+b' opens and truncates the file to 0 bytes, while\n35: 'r+b' opens the file without truncation. The 'x' mode implies 'w' and\n36: raises an `FileExistsError` if the file already exists.\n37: \n38: Python distinguishes between files opened in binary and text modes,\n39: even when the underlying operating system doesn't. Files opened in\n40: binary mode (appending 'b' to the mode argument) return contents as\n41: bytes objects without any decoding. In text mode (the default, or when\n42: 't' is appended to the mode argument), the contents of the file are\n43: returned as strings, the bytes having been first decoded using a\n44: platform-dependent encoding or using the specified encoding if given.\n45: \n46: buffering is an optional integer used to set the buffering policy.\n47: Pass 0 to switch buffering off (only allowed in binary mode), 1 to select\n48: line buffering (only usable in text mode), and an integer > 1 to indicate\n49: the size of a fixed-size chunk buffer.  When no buffering argument is\n50: given, the default buffering policy works as follows:\n51: \n52: * Binary files are buffered in fixed-size chunks; the size of the buffer\n53:   is chosen using a heuristic trying to determine the underlying device's\n54:   \"block size\" and falling back on `io.DEFAULT_BUFFER_SIZE`.\n55:   On many systems, the buffer will typically be 4096 or 8192 bytes long.\n56: \n57: * \"Interactive\" text files (files for which isatty() returns True)\n58:   use line buffering.  Other text files use the policy described above\n59:   for binary files.\n60: \n61: encoding is the name of the encoding used to decode or encode the\n62: file. This should only be used in text mode. The default encoding is\n63: platform dependent, but any encoding supported by Python can be\n64: passed.  See the codecs module for the list of supported encodings.\n65: \n66: errors is an optional string that specifies how encoding errors are to\n67: be handled---this argument should not be used in binary mode. Pass\n68: 'strict' to raise a ValueError exception if there is an encoding error\n69: (the default of None has the same effect), or pass 'ignore' to ignore\n70: errors. (Note that ignoring encoding errors can lead to data loss.)\n71: See the documentation for codecs.register or run 'help(codecs.Codec)'\n72: for a list of the permitted encoding error strings.\n73: \n74: newline controls how universal newlines works (it only applies to text\n75: mode). It can be None, '', '\\n', '\\r', and '\\r\\n'.  It works as\n76: follows:\n77: \n78: * On input, if newline is None, universal newlines mode is\n79:   enabled. Lines in the input can end in '\\n', '\\r', or '\\r\\n', and\n80:   these are translated into '\\n' before being returned to the\n81:   caller. If it is '', universal newline mode is enabled, but line\n82:   endings are returned to the caller untranslated. If it has any of\n83:   the other legal values, input lines are only terminated by the given\n84:   string, and the line ending is returned to the caller untranslated.\n85: \n86: * On output, if newline is None, any '\\n' characters written are\n87:   translated to the system default line separator, os.linesep. If\n88:   newline is '' or '\\n', no translation takes place. If newline is any\n89:   of the other legal values, any '\\n' characters written are translated\n90:   to the given string.\n91: \n92: If closefd is False, the underlying file descriptor will be kept open\n93: when the file is closed. This does not work when a file name is given\n94: and must be True in that case.\n95: \n96: A custom opener can be used by passing a callable as *opener*. The\n97: underlying file descriptor for the file object is then obtained by\n98: calling *opener* with (*file*, *flags*). *opener* must return an open\n99: file descriptor (passing os.open as *opener* results in functionality\n100: similar to passing None).\n101: \n102: open() returns a file object whose type depends on the mode, and\n103: through which the standard file operations such as reading and writing\n104: are performed. When open() is used to open a file in a text mode ('w',\n105: 'r', 'wt', 'rt', etc.), it returns a TextIOWrapper. When used to open\n106: a file in a binary mode, the returned class varies: in read binary\n107: mode, it returns a BufferedReader; in write binary and append binary\n108: modes, it returns a BufferedWriter, and in read/write mode, it returns\n109: a BufferedRandom.\n110: \n111: It is also possible to use a string or bytearray as a file for both\n112: reading and writing. For strings StringIO can be used like a file\n113: opened in a text mode, and for bytes a BytesIO can be used like a file\n114: opened in a binary mode.\n"
+    },
+    {
+      "purpose": "Original MC4/consumer sharing obligations plus current admitted path/record-codec contracts for candidate impact countercheck",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\np=Path('docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md')\nfor i,l in enumerate(p.read_text().splitlines(),1):\n if 169<=i<=209:print(f'CONTRACT {i}: {l}')\np=Path('docs/optimization/2026-12-kernel-process-upgrade/consumers.md')\nfor i,l in enumerate(p.read_text().splitlines(),1):\n if 168<=i<=195:print(f'CONSUMER {i}: {l}')\nfor n in ['skills/fairy/scripts/astrofairy/_paths.py','skills/fairy/scripts/astrofairy/_record_codecs.py']:\n print('FILE',n)\n for i,l in enumerate(Path(n).read_text().splitlines(),1):print(f'{i}: {l}')\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "host_requested_at_utc": "2026-12-10T12:46:01.749Z",
+      "host_returned_at_utc": "2026-12-10T12:46:01.906Z",
+      "chunk_id": "129fad",
+      "wall_time_seconds": 0.00005781,
+      "exit_code": 0,
+      "original_token_count": 3910,
+      "output": "CONTRACT 169: ## 5. 资产、来源及分享\nCONTRACT 170: \nCONTRACT 171: Package格式2保留name/scope/kind/summary/tags/content/evidence/version/base和原可选applicability/dependencies/invalidation字段；\nCONTRACT 172: 类型/计数/名称等沿既有值校验，format固定2。scope仍personal/team，不是账号权限。\nCONTRACT 173: evidence是带id的封闭联合：external=`{id,type:\"external\",source,note}`；local=`{id,type:\"local\",records:[RecordRef],note}`。\nCONTRACT 174: 所有local引用由唯一PackageCodec正规化关系/核原字节；不可解析/越权引用不得以文本声明冒充本地可信关系。\nCONTRACT 175: profile.content=`{format:1,entries:[...]}`，entry有key/guidance/applicability/evidence_ids/nature，\nCONTRACT 176: nature为recommendation或standing_user_instruction；evidence_ids必须属于本包且local可解析，结构通过不等于语义有效/已获用户激活。\nCONTRACT 177: \nCONTRACT 178: Library质量candidate/验证/trial/stable/retired与选择enable/disable及条目activation/revoke是不同事实。\nCONTRACT 179: family目标是scope/name，version目标是精确package ref；条目激活固定精确已采用Package和entry_key、真实用户来源/future_tasks/plan_confirmation值及原控制前提。\nCONTRACT 180: created只在仍adopted/selectable、存在本地明确激活、适用无冲突时固定初始skip来源；否则默认确认，task require优先。\nCONTRACT 181: 导入/新版本不继承激活，停用阻断未来选择/已固定历史不被删，重新enable不重建已撤销激活。\nCONTRACT 182: 共享底座S3先于学习source/child，S4补其余质量/选择/身份并回验S2非空创建，不固定返回空库。\nCONTRACT 183: \nCONTRACT 184: 便携bundle格式2为`{format:2,source_ref:H,ref:H,package:<Package2>}`：source_ref是发送者原canonical包身份，\nCONTRACT 185: ref是实际传输package的规范字节摘要，逐字核验；两者不能混称。source_ref只是一项发送者来源声明，不是接收者已证明的包或质量。\nCONTRACT 186: 外部证据包无需改值时两摘要相同；有本地证据时，唯一PackageCodec按以下确定转换，不改变发送端原Package/质量/选择/激活：\nCONTRACT 187: \nCONTRACT 188: 1. 用发送者现有可信grant解析每个local条目的全部精确RecordRefs，并核原Package/证据id及其字节；没有该权限或来源缺损先拒绝。\nCONTRACT 189: 2. 保留该条目的id与note，将type变为external、移去records；source取UTF-8规范JSON字符串，封闭描述符为\nCONTRACT 190:    `{format:1,claim:\"sender-declared\",package_ref:source_ref,evidence_id:NAME,record_refs:[RecordRef],content_refs:[H],locally_verifiable:false}`。\nCONTRACT 191:    record_refs按规范字节排序/去重，仅作发送者声明文本，不登记成本地图关系；content_refs仅为这些获准记录直接登记的blob值身份，\nCONTRACT 192:    按规范顺序去重，不遍历原始Task/共享批/未来流，不将hash视为读权限。没有直接blob则空数组，不编造内容；原证据note也仍是发送者声明。\nCONTRACT 193: 3. 其余包字段、profile.content及evidence id完全保持，原内容字节和身份不因转换漂移；转换后的包有新ref，\nCONTRACT 194:    原version/base只作为该传输值的发送者谱系保留，不谎称新ref已继承原本地质量，也不无痕写回原包。\nCONTRACT 195: 4. 导出前核所有实际传输字段（含name/summary/content/provenance/note/描述符/依赖/base等），仅分享用户明确请求的资产；\nCONTRACT 196:    默认不夹带Task原文/附件/ProcessFrame/私人profile/viewer凭据，不因省附件就宣称隐私已证。\nCONTRACT 197:    有私人文字/不允许公开的来源身份/超原字段或总量预算则拒绝，不静默删改后保留旧摘要；可另提出明确新候选供本地验证再分享。\nCONTRACT 198: \nCONTRACT 199: 接收端先完整核bundle字段/摘要/Package2结构及全部evidence/profile引用，传输包只允许external证据；\nCONTRACT 200: 未转换的foreign local仍拒绝。sender-declared描述符只是不可本地核验的来源文字，不能自动解引用、扩大grant或升格成本地证据。\nCONTRACT 201: 发送方身份/来源真实性并未由摘要证明；界面和候选说明保留来源/限界，不产空白“验证通过”。\nCONTRACT 202: 导入仍走既有本地propose语义：保留实际传输的内容/条目/evidence及可选任务知识字段，\nCONTRACT 203: 在同一Library前态用本地当前family质量头作为base、该family已发生最大version+1构造新的canonical Package2候选；\nCONTRACT 204: 不将发送者base写成本地base关系，不拿外部version冒充本地顺序。仅format/version/base因本地构造确定变化，\nCONTRACT 205: 发送者原source_ref、传输ref和完整bundle_ref存入新asset.package的import_source，三者与本地candidate ref分列；\nCONTRACT 206: bundle_ref为本地不可变内容根，原外部声明可追溯，绝不声称四种身份相同。新候选仍须精确本地验证/采用，无激活继承。\nCONTRACT 207: 若传输ref已是本地同值Package，返回该既有ref并保留原质量；否则以Library owner内的精确transport ref查询已封存import_source映射，\nCONTRACT 208: 已有映射返回原本地候选ref，不重建版本/重置质量/激活。新导入映射随candidate在一次Commit封存，竞争只允许一个，\nCONTRACT 209: 投影可由图重建；需要rebase时另走明确的新候选动作并重新验证，不能用重复import暗中刷新base。\nCONSUMER 168: ### 4.3 采用与允许选择分开，停用不另造记忆库\nCONSUMER 169: \nCONSUMER 170: 现有 retire 单个版本可能露出旧头，不能承诺“停用整个偏好”只靠退役最新版完成。\nCONSUMER 171: 在 Library 原有生命周期中增加有来源的选择决定，目标为精确版本或 `{scope, name}` 家族，\nCONSUMER 172: 决定为 enable/disable。默认未禁用；家族 disable 后即便产生新采用版本也不自行解除。\nCONSUMER 173: 查询、检索、身份卡和新的普通资产选择共用一处有效选择函数；历史固定引用仍可读取。\nCONSUMER 174: asset.read 对新任务的新选择同样检查该函数，不能通过已知 ref 绕过停用；\nCONSUMER 175: 任务已固定/已纳入约定的来源可继续读取。管理性查看原包不等于重新选择它影响任务。\nCONSUMER 176: \nCONSUMER 177: 这是资产库的通用选择职责，不进入任务内核，也不另设用户配置文件。\nCONSUMER 178: 选择决定记录实际用户指令及来源；直接停用是管理既有选择权，不是把新知识免验证地采用。\nCONSUMER 179: 重新启用也需要明确决定。采用候选仍必须满足原有验证规则，不能用选择开关绕过。\nCONSUMER 180: 库外的内核政策不可停用，已固定在任务约定中的治理要求不能因库选择变化静默解除。\nCONSUMER 181: \nCONSUMER 182: 对当前任务的即时纠正沿 answer/context 或 require 落账；停用影响后续选择，\nCONSUMER 183: 不回写已创建任务的初始策略。用户要求当前也停止时，宿主明确转发该任务的覆盖决定，\nCONSUMER 184: 不能只停用未来选择却声称当前决定已撤销。\nCONSUMER 185: 历史输出和固定来源不被抹除。严格删除、外部副本和备份清除不属于退役/停用保证，界面不得混称。\nCONSUMER 186: \nCONSUMER 187: ### 4.4 便携分享\nCONSUMER 188: \nCONSUMER 189: 默认只导出用户请求分享的资产，不附带任务事件、原附件、ProcessFrame、viewer令牌或私人profile。\nCONSUMER 190: 本地类型化证据跨库不能冒充对方可验证的本地事实：导出时明确转为发送者声明的来源描述，\nCONSUMER 191: 保留内容身份与限界，导入仍是待本地验证候选。对方无法解析的来源必须标为不可本地核验，不能伪造空白通过。\nCONSUMER 192: 分享前核对包内 provenance 文字也可能含私人资料，不能只检查结构化附件是否被省略。\nCONSUMER 193: \nCONSUMER 194: ## 5. 全消费链与格式影响\nCONSUMER 195: \nFILE skills/fairy/scripts/astrofairy/_paths.py\n1: from __future__ import annotations\n2: \n3: import ntpath\n4: import os\n5: import sys\n6: from functools import cache\n7: from pathlib import Path\n8: from typing import TYPE_CHECKING\n9: \n10: from astrofairy._errors import FairyError\n11: \n12: if TYPE_CHECKING:\n13:     from pathvalidate import FileNameValidator\n14: \n15: \n16: @cache\n17: def _windows_syntax_validator(*, reserved: bool = True) -> FileNameValidator:\n18:     try:\n19:         from pathvalidate import FileNameValidator  # noqa: PLC0415 - preserve dependency-free startup diagnostics.\n20:     except Exception as exc:\n21:         raise FairyError(\"runtime_setup_required\", \"Prepare the locked path validation dependency\") from exc\n22: \n23:     class WindowsSyntaxValidator(FileNameValidator):\n24:         @property\n25:         def max_len(self) -> int:\n26:             return sys.maxsize\n27: \n28:     return WindowsSyntaxValidator(platform=\"Windows\", check_reserved=reserved)\n29: \n30: \n31: def windows_logical_path(value: str) -> str:\n32:     if value.startswith(\"\\\\\\\\?\\\\UNC\\\\\"):\n33:         value = \"\\\\\\\\\" + value[8:]\n34:     elif value.startswith(\"\\\\\\\\?\\\\\"):\n35:         value = value[4:]\n36:         if not ntpath.splitdrive(value)[0].endswith(\":\"):\n37:             raise ValueError(\"Unsupported Windows device namespace\")\n38:     if value.startswith(\"\\\\\\\\.\\\\\") or \"/\" in value:\n39:         raise ValueError(\"Unsupported Windows path representation\")\n40:     drive, tail = ntpath.splitdrive(value)\n41:     if not drive or not ntpath.isabs(value) or not tail.startswith(\"\\\\\"):\n42:         raise ValueError(\"Windows filesystem paths must be fully qualified\")\n43:     if not drive.startswith(\"\\\\\\\\\") and (len(drive) != 2 or not drive[0].isascii() or not drive[0].isalpha()):\n44:         raise ValueError(\"Invalid Windows drive\")\n45:     remote = drive[2:].split(\"\\\\\") if drive.startswith(\"\\\\\\\\\") else []\n46:     if remote and (len(remote) != 2 or not all(remote)):\n47:         raise ValueError(\"UNC paths require both a server and a share\")\n48:     components = [(part, False) for part in remote] + [(part, True) for part in tail[1:].split(\"\\\\\")]\n49:     for component, reserved in components:\n50:         if component:\n51:             if component in {\".\", \"..\"} or component.endswith((\".\", \" \")):\n52:                 raise ValueError(\"Ambiguous Windows path component\")\n53:             _windows_syntax_validator(reserved=reserved).validate(component)\n54:     if value != ntpath.normpath(value) and value != drive + \"\\\\\":\n55:         raise ValueError(\"Windows filesystem paths must be canonical\")\n56:     return value\n57: \n58: \n59: def windows_native_path(value: str) -> str:\n60:     logical = windows_logical_path(value)\n61:     result = \"\\\\\\\\?\\\\UNC\\\\\" + logical[2:] if logical.startswith(\"\\\\\\\\\") else \"\\\\\\\\?\\\\\" + logical\n62:     if len(result.encode(\"utf-16-le\")) // 2 + 1 > 32767:\n63:         raise ValueError(\"Windows extended path exceeds its UTF16 limit\")\n64:     return result\n65: \n66: \n67: def native_path(path: Path) -> Path:\n68:     if os.name != \"nt\":\n69:         return path\n70:     try:\n71:         return Path(windows_native_path(str(path.absolute())))\n72:     except ValueError as exc:\n73:         raise FairyError(\"invalid\", \"The Windows filesystem path is not canonical or usable\") from exc\n74: \n75: \n76: def public_path(path: Path) -> Path:\n77:     return Path(windows_logical_path(str(path))) if os.name == \"nt\" else path\nFILE skills/fairy/scripts/astrofairy/_record_codecs.py\n1: from __future__ import annotations\n2: \n3: from dataclasses import dataclass, field\n4: from typing import TYPE_CHECKING, Any\n5: \n6: from astrofairy._contracts import canonical, object_value, parse_json\n7: from astrofairy._errors import FairyError\n8: from astrofairy._task_input import verify_input\n9: \n10: if TYPE_CHECKING:\n11:     from collections.abc import Callable\n12:     from pathlib import Path\n13: \n14:     from astrofairy._graph import Commit, GraphHistory\n15:     from astrofairy._limits import Budget\n16: \n17: \n18: @dataclass(frozen=True)\n19: class CodecContext:\n20:     read: Callable[[str], bytes]\n21:     resolve: Callable[[dict[str, Any]], dict[str, Any]]\n22:     home: Path\n23:     history_at: Callable[[list[dict[str, Any]]], GraphHistory] | None\n24:     commit_at: Callable[[str], Commit] | None\n25:     budget: Budget | None = None\n26:     deadline: float | None = None\n27:     verified_sources: set[bytes] = field(default_factory=set, repr=False, compare=False)\n28:     verified_library: set[bytes] = field(default_factory=set, repr=False, compare=False)\n29:     verifying_library: set[bytes] = field(default_factory=set, repr=False, compare=False)\n30: \n31: \n32: def _input(record: dict[str, Any], relations: list[dict[str, Any]], context: CodecContext) -> None:\n33:     value = record[\"value\"]\n34:     raw = context.read(value[\"canonical_input_ref\"])\n35:     command = object_value(parse_json(raw.decode(\"utf-8\")))\n36:     if raw != canonical(command):\n37:         raise FairyError(\"integrity_failure\", \"InputCodec requires canonical original command bytes\")\n38:     roles = {relation[\"kind\"].removeprefix(\"input.\"): relation[\"target\"] for relation in relations}\n39:     verify_input(command, value, roles)\n40: \n41: \n42: def _package(record: dict[str, Any], relations: list[dict[str, Any]], context: CodecContext) -> None:\n43:     _library(record, relations, context)\n44: \n45: \n46: def _source(record: dict[str, Any], relations: list[dict[str, Any]], context: CodecContext) -> None:\n47:     from astrofairy._sources import verify_source  # noqa: PLC0415 - fixed domain codec needs verified task projection.\n48: \n49:     verify_source(record, relations, context)\n50: \n51: \n52: def _learning(record: dict[str, Any], relations: list[dict[str, Any]], context: CodecContext) -> None:\n53:     from astrofairy._sources import verify_learning  # noqa: PLC0415 - fixed learning/source birth contract.\n54: \n55:     verify_learning(record, relations, context)\n56: \n57: \n58: def _library(record: dict[str, Any], relations: list[dict[str, Any]], context: CodecContext) -> None:\n59:     from astrofairy._library_codec import verify_library  # noqa: PLC0415 - fixed domain codecs consume the shared read context.\n60: \n61:     verify_library(record, relations, context)\n62: \n63: \n64: _CODECS = {\n65:     \"input\": _input,\n66:     \"task.created\": _library,\n67:     \"call\": _library,\n68:     \"asset.package\": _package,\n69:     \"asset.validation\": _library,\n70:     \"asset.quality\": _library,\n71:     \"asset.choice\": _library,\n72:     \"asset.activation\": _library,\n73:     \"source.captured\": _source,\n74:     \"learning.decision\": _learning,\n75: }\n76: \n77: \n78: def codec_kinds() -> frozenset[str]:\n79:     return frozenset(_CODECS)\n80: \n81: \n82: def verify_record(record: dict[str, Any], relations: list[dict[str, Any]], context: CodecContext) -> None:\n83:     codec = _CODECS.get(record[\"kind\"])\n84:     if codec is None:\n85:         return\n86:     try:\n87:         codec(record, relations, context)\n88:     except FairyError as exc:\n89:         if exc.code in {\"limit\", \"deadline\", \"storage_busy\", \"view_unavailable\"}:\n90:             raise\n91:         raise FairyError(\"integrity_failure\", \"Record codec rejected authenticated content\") from exc\n92:     except UnicodeError as exc:\n93:         raise FairyError(\"integrity_failure\", \"Record codec rejected authenticated content\") from exc\n"
+    },
+    {
+      "purpose": "Static function indexes for admitted existing codec/backup/CLI and exact granted-read/Bundle/current-export seams; no imports",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport ast,json\nfor n in ['skills/fairy/scripts/astrofairy/_library_codec.py','skills/fairy/scripts/astrofairy/_maintenance.py','skills/fairy/scripts/astrofairy/_cli.py']:\n t=ast.parse(Path(n).read_text());print(n,json.dumps([{'name':x.name,'start':x.lineno,'end':x.end_lineno} for x in ast.walk(t) if isinstance(x,ast.FunctionDef)],ensure_ascii=False))\nb=Path('docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources')\nfor n,names in {'_graph.py.source':{'open','open_library','_grant'},'_package_codec.py.source':{'bundle_value'},'_library.py.source':{'export','control'}}.items():\n ls=(b/n).read_text().splitlines()\n for x in ast.walk(ast.parse('\\n'.join(ls))):\n  if isinstance(x,ast.FunctionDef) and x.name in names:\n   print('SEAM',n,x.name)\n   if x.end_lineno-x.lineno>85:print('range indexed only',x.lineno,x.end_lineno)\n   else:\n    for i in range(x.lineno,x.end_lineno+1):print(f'{i}: {ls[i-1]}')\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "host_requested_at_utc": "2026-12-10T12:47:18.594Z",
+      "host_returned_at_utc": "2026-12-10T12:47:18.788Z",
+      "chunk_id": "56f4d6",
+      "wall_time_seconds": 0.009325664,
+      "exit_code": 0,
+      "original_token_count": 2511,
+      "output": "skills/fairy/scripts/astrofairy/_library_codec.py [{\"name\": \"_resolve\", \"start\": 16, \"end\": 17}, {\"name\": \"_birth\", \"start\": 20, \"end\": 23}, {\"name\": \"_relations\", \"start\": 26, \"end\": 39}, {\"name\": \"_targets\", \"start\": 42, \"end\": 43}, {\"name\": \"_before\", \"start\": 46, \"end\": 54}, {\"name\": \"_package\", \"start\": 57, \"end\": 69}, {\"name\": \"_validation\", \"start\": 72, \"end\": 97}, {\"name\": \"_verify_selection\", \"start\": 100, \"end\": 102}, {\"name\": \"_quality\", \"start\": 105, \"end\": 157}, {\"name\": \"_control\", \"start\": 160, \"end\": 210}, {\"name\": \"_task_birth\", \"start\": 213, \"end\": 270}, {\"name\": \"_asset_call\", \"start\": 273, \"end\": 299}, {\"name\": \"_import_birth\", \"start\": 302, \"end\": 327}, {\"name\": \"verify_library\", \"start\": 330, \"end\": 357}]\nskills/fairy/scripts/astrofairy/_maintenance.py [{\"name\": \"_invalid\", \"start\": 34, \"end\": 35}, {\"name\": \"_require\", \"start\": 38, \"end\": 40}, {\"name\": \"_regular\", \"start\": 43, \"end\": 44}, {\"name\": \"_fingerprint\", \"start\": 47, \"end\": 52}, {\"name\": \"_new_directory\", \"start\": 55, \"end\": 62}, {\"name\": \"_copy_database\", \"start\": 65, \"end\": 101}, {\"name\": \"_manifest_schema\", \"start\": 105, \"end\": 155}, {\"name\": \"_inventory\", \"start\": 158, \"end\": 172}, {\"name\": \"_inspect\", \"start\": 175, \"end\": 214}, {\"name\": \"audit_state\", \"start\": 217, \"end\": 218}, {\"name\": \"backup_state\", \"start\": 221, \"end\": 281}, {\"name\": \"_manifest\", \"start\": 284, \"end\": 315}, {\"name\": \"_verify\", \"start\": 318, \"end\": 327}, {\"name\": \"verify_backup\", \"start\": 330, \"end\": 331}, {\"name\": \"restore_state\", \"start\": 334, \"end\": 374}, {\"name\": \"progress\", \"start\": 83, \"end\": 87}]\nskills/fairy/scripts/astrofairy/_cli.py [{\"name\": \"_input\", \"start\": 34, \"end\": 42}, {\"name\": \"_failure\", \"start\": 45, \"end\": 58}, {\"name\": \"_candidate_validation\", \"start\": 61, \"end\": 110}, {\"name\": \"_parser\", \"start\": 113, \"end\": 226}, {\"name\": \"_run\", \"start\": 229, \"end\": 387}, {\"name\": \"main\", \"start\": 390, \"end\": 429}]\nSEAM _graph.py.source open\n1299:     def open(cls, home: Path, *, task: str) -> GraphRead:\n1300:         return cls(home, task=task)\nSEAM _graph.py.source open_library\n1303:     def open_library(cls, home: Path, *, scope: str | None = None) -> GraphRead:\n1304:         reader = cls(home, scope=\"personal\" if scope is None else scope)\n1305:         if scope is None:\n1306:             reader._context_owners = (Owner(\"library\", \"personal\"), Owner(\"library\", \"team\"))\n1307:         return reader\nSEAM _graph.py.source _grant\n1426:     def _grant(self, history: GraphHistory) -> frozenset[bytes]:\n1427:         own = {\n1428:             canonical(record[\"ref\"])\n1429:             for record in history.records()\n1430:             if Owner.parse(record[\"owner\"]) in self._context_owners\n1431:         }\n1432:         created = [\n1433:             record\n1434:             for record in history.records()\n1435:             if Owner.parse(record[\"owner\"]) in self._context_owners and record[\"kind\"] == \"task.created\"\n1436:         ]\n1437:         if len(created) > 1:\n1438:             raise FairyError(\"integrity_failure\", \"The task has ambiguous fixed sources\")\n1439:         if created:\n1440:             anchor = created[0][\"ref\"]\n1441:             for relation in history.relations():\n1442:                 if relation[\"anchor\"] == anchor and relation[\"kind\"] in {\n1443:                     \"task.created.applied_asset\",\n1444:                     \"task.created.applied_activation\",\n1445:                     \"task.created.captured_source\",\n1446:                     \"task.created.input\",\n1447:                 }:\n1448:                     own.add(canonical(relation[\"target\"]))\n1449:         for record in history.records():\n1450:             if Owner.parse(record[\"owner\"]) in self._context_owners and record[\"kind\"] in {\n1451:                 \"call\",\n1452:                 \"agreement\",\n1453:             }:\n1454:                 for relation in history.relations(anchor=record[\"ref\"]):\n1455:                     if (\n1456:                         relation[\"kind\"] in {\"call.input\", \"agreement.governance\"}\n1457:                         and history.record(relation[\"target\"])[\"kind\"] == \"asset.package\"\n1458:                     ):\n1459:                         own.add(canonical(relation[\"target\"]))\n1460:         return frozenset(own)\nSEAM _package_codec.py.source bundle_value\n187: def bundle_value(value: Any) -> dict[str, Any]:\n188:     body = _fields(value, {\"format\", \"source_ref\", \"ref\", \"package\"})\n189:     if type(body[\"format\"]) is not int or body[\"format\"] != BUNDLE_FORMAT:\n190:         raise FairyError(\"invalid\", \"Only portable bundle format 2 is accepted\")\n191:     package = package_value(body[\"package\"])\n192:     ref = content_ref(body[\"ref\"], \"transport package reference\")\n193:     if ref != digest(canonical(package)):\n194:         raise FairyError(\"integrity_failure\", \"Transported package differs from its canonical identity\")\n195:     if any(item[\"type\"] != \"external\" for item in package[\"evidence\"]):\n196:         raise FairyError(\"permission\", \"Portable packages cannot carry foreign local proof references\")\n197:     return {\n198:         \"format\": BUNDLE_FORMAT,\n199:         \"source_ref\": content_ref(body[\"source_ref\"]),\n200:         \"ref\": ref,\n201:         \"package\": package,\n202:     }\nSEAM _library.py.source control\n228:     def control(self, operation: str, value: dict[str, Any]) -> dict[str, Any]:\n229:         command = control_command(operation, value)\n230:         result: dict[str, Any] = {}\n231:         initial = self.view()\n232:         target = command.get(\"target\", {\"package_ref\": command.get(\"package\")})\n233:         scope = initial.get(target[\"package_ref\"])[\"scope\"] if \"package_ref\" in target else target[\"scope\"]\n234:         owner = Owner(\"library\", scope)\n235:         entry_key = command.get(\"entry_key\")\n236: \n237:         def build(history: GraphHistory) -> Commit:\n238:             view = self.view(history)\n239:             if \"message_id\" in command:\n240:                 for record in history.records():\n241:                     if record[\"owner\"] != owner.value() or record[\"kind\"] not in {\n242:                         \"asset.choice\",\n243:                         \"asset.activation\",\n244:                     }:\n245:                         continue\n246:                     original = view.source_command(record[\"ref\"])\n247:                     if original.get(\"message_id\") != command[\"message_id\"]:\n248:                         continue\n249:                     if original != command:\n250:                         raise FairyError(\n251:                             \"conflict\", \"Message identity already binds a different original decision\"\n252:                         )\n253:                     result.update(\n254:                         record=record[\"ref\"],\n255:                         duplicate=True,\n256:                         original_effective=view.control(target, entry_key) == record[\"ref\"],\n257:                     )\n258:                     return history.commits()[record[\"ref\"][\"commit\"]]\n259:             if view.control(target, entry_key) != command[\"expected_control\"]:\n260:                 raise FairyError(\"stale\", \"Library control differs from the exact original precondition\")\n261:             if entry_key is not None:\n262:                 package = view.get(command[\"package\"])\n263:                 entries = package[\"content\"][\"entries\"] if package[\"kind\"] == \"profile\" else []\n264:                 if not any(\n265:                     e[\"key\"] == entry_key and e[\"nature\"] == \"standing_user_instruction\" for e in entries\n266:                 ):\n267:                     raise FairyError(\n268:                         \"invalid\", \"Activation requires an exact standing user instruction entry\"\n269:                     )\n270:                 if command[\"decision\"] == \"activate\" and not view.selectable(command[\"package\"]):\n271:                     raise FairyError(\"not_ready\", \"Activation requires a locally selectable adopted package\")\n272:             batch = GraphBatch(history, writes=(owner,))\n273:             raw = canonical(command)\n274:             source = batch.add(\n275:                 owner, \"original-input\", \"content\", {\"ref\": self.store.put(raw), \"bytes\": len(raw)}\n276:             )\n277:             if entry_key is None:\n278:                 kind = \"asset.choice\"\n279:                 decision = {key: command[key] for key in (\"decision\", \"target\", \"text\")}\n280:                 prefix = \"c.v\" if \"package_ref\" in target else \"c.f\"\n281:                 selector = target\n282:             else:\n283:                 kind = \"asset.activation\"\n284:                 decision = {key: command[key] for key in (\"decision\", \"entry_key\", \"value\", \"text\")}\n285:                 decision[\"scope\"] = \"future_tasks\"\n286:                 prefix, selector = \"a\", {**target, \"entry_key\": entry_key}\n287:             record = batch.add(owner, \"decision\", kind, decision)\n288:             batch.link(record, \"based_on\", source)\n289:             if \"package_ref\" in target:\n290:                 batch.link(record, \"package\", view.record(target[\"package_ref\"])[\"ref\"])\n291:             batch.select(owner, library_slot(prefix, selector), record, basis=[source])\n292:             commit = batch.seal()\n293:             result.update(\n294:                 record={\"store\": history.store_id, \"commit\": commit.digest, \"key\": \"decision\"},\n295:                 duplicate=False,\n296:                 original_effective=True,\n297:             )\n298:             return commit\n299: \n300:         self.store.commit(\n301:             build,\n302:             authority=CommitAuthority(\n303:                 frozenset({\"capture\", \"choice\" if entry_key is None else \"activate\", \"revoke\"}),\n304:                 frozenset(),\n305:                 frozenset({owner}),\n306:             ),\n307:         )\n308:         return result\nSEAM _library.py.source export\n356:     def export(self, ref: str) -> bytes:\n357:         self.get(ref)\n358:         raise FairyError(\"not_ready\", \"Sharing is waiting for an explicit field-level disclosure contract\")\n"
+    },
+    {
+      "purpose": "Exact requested single obligation-acceptance supplement/current-snapshot identities and actual O03 owner/trigger content, not parent quality",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,hashlib,datetime\nb=Path('docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3');p=b/'evidence/review-supplement-r1/manifest.json';raw=p.read_bytes();assert len(raw)==759 and hashlib.sha256(raw).hexdigest()=='aa008720ebce3981d594e8f2daa74a2313eabc166765364351aa1db8b7890325';m=json.loads(raw);print('MANIFEST',json.dumps(m,ensure_ascii=False))\nfor x in m['files']:\n for z in [Path(x['path']),p.parent/x['snapshot']]:\n  d=z.read_bytes();assert len(d)==x['bytes'] and hashlib.sha256(d).hexdigest()==x['sha256']\n print('SOURCE',x['path']);print(Path(x['path']).read_text())\nprint('OBSERVED_AT_UTC',datetime.datetime.now(datetime.UTC).isoformat())\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "host_requested_at_utc": "2026-12-10T12:48:22.653Z",
+      "host_returned_at_utc": "2026-12-10T12:48:22.778Z",
+      "chunk_id": "399cf5",
+      "wall_time_seconds": 0.000056769,
+      "exit_code": 0,
+      "original_token_count": 810,
+      "output": "MANIFEST {\"recorded_at_utc\": \"2026-12-10T12:47:25.602296+00:00\", \"reason\": \"Independent D08 exact obligation-source supplement request; does not change 62 originals or scores\", \"files\": [{\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/obligations-acceptance.json\", \"bytes\": 2355, \"sha256\": \"54b210eaf150f7c7c47a2e875112d172f26a53aea5907c54ecb91eb498880095\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/obligations-acceptance.json.source\"}], \"read_limit\": \"Only this one original and its snapshot additionally allowed; preserve finite role isolation; original forward obligation acceptance is not P2 quality/parent grade.\"}\nSOURCE docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/obligations-acceptance.json\n{\n  \"recorded_at_utc\": \"2026-12-10T11:18:45.376572+00:00\",\n  \"accepting_owner\": \"/root\",\n  \"not_completion_or_user_gate\": true,\n  \"obligations\": [\n    {\n      \"id\": \"P2-O01\",\n      \"requirement\": \"SH-R01–14 materials/options to mechanism/counterexample/actual impact mapping\",\n      \"trigger\": \"user releases P2 E / authorizes P3\",\n      \"owner\": \"/root\",\n      \"evidence\": \"P3 requirement-mechanism-counterexample-impact table and independent D/F2; carry into P4/P5 and affected AWM contracts\",\n      \"inherited\": \"O-P1-01; materials-layer mapping supplied, full obligation not discharged\"\n    },\n    {\n      \"id\": \"P2-O02\",\n      \"requirement\": \"actual export/whole representation/source grant/tamper/refusal/unknown recovery verification\",\n      \"trigger\": \"local design accepted and affected AWM implementation authorized\",\n      \"owner\": \"/root\",\n      \"evidence\": \"source-bound S4 tests incl original two failures, formal independent product report and user S4 gate\",\n      \"inherited\": \"S4.05/.06/O13; no present implementation acceptance\"\n    },\n    {\n      \"id\": \"P2-O03\",\n      \"requirement\": \"identity/read/rights/provenance-time/native history/platform limits declared per gate\",\n      \"trigger\": \"each subsequent design and implementation gate\",\n      \"owner\": \"/root\",\n      \"evidence\": \"gate explicit limits/actual tool receipts and named handoff; never infer real human or unseen effects\",\n      \"inherited\": \"O-P1-02 and B-S3-R1-01/02 unchanged\"\n    }\n  ],\n  \"scope\": \"future executor obligations accepted; user remains arbiter; no enlargement or cancellation\",\n  \"independent_observations_acceptance\": [\n    {\n      \"id\": \"O-SH-P2-01\",\n      \"owner\": \"/root\",\n      \"disposition\": \"Retain historical source/actual runtime origin, r1 pre-execution snapshot and finite closure limits. If future replay required, obtain exact input closure and fresh fixture evidence; do not backfill old proof. No claim all_system side effects authenticated.\",\n      \"completion\": false\n    },\n    {\n      \"id\": \"O-SH-P2-02\",\n      \"owner\": \"/root\",\n      \"disposition\": \"P2-O01/02 explicitly accepted above, conditional on user E/P3 and later P5/AWM authorizations. Keep all original privacy, full-field, grant, unknown recovery and S4 failure obligations.\",\n      \"completion\": false\n    }\n  ],\n  \"updated_at_utc\": \"2026-12-10T11:27:00.227318+00:00\"\n}\n\nOBSERVED_AT_UTC 2026-12-10T12:48:22.746111+00:00\n"
+    },
+    {
+      "purpose": "Actual codec birth/raw-input/head validation and backup/restore current-model/roots plus CLI export primitive; source-only comparison",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport ast\nsel={'skills/fairy/scripts/astrofairy/_library_codec.py':{'_before','_control','verify_library'},'skills/fairy/scripts/astrofairy/_maintenance.py':{'_inspect','_verify','restore_state'}}\nfor n,names in sel.items():\n ls=Path(n).read_text().splitlines();print('FILE',n)\n for x in ast.walk(ast.parse('\\n'.join(ls))):\n  if isinstance(x,ast.FunctionDef) and x.name in names:\n   for i in range(x.lineno,x.end_lineno+1):print(f'{i}: {ls[i-1]}')\np=Path('skills/fairy/scripts/astrofairy/_cli.py')\nfor i,l in enumerate(p.read_text().splitlines(),1):\n if 340<=i<=375:print(f'CLI {i}: {l}')\nfor n in ['docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_contracts.py.source','docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_store.py.source','skills/fairy/scripts/astrofairy/_maintenance.py']:\n for i,l in enumerate(Path(n).read_text().splitlines(),1):\n  if any(z in l for z in ['PROTOCOL_VERSION','STORE_VERSION','BACKUP_VERSION','SCHEMA_VERSION']):print(n,i,l)\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "host_requested_at_utc": "2026-12-10T12:49:36.782Z",
+      "host_returned_at_utc": "2026-12-10T12:49:36.939Z",
+      "chunk_id": "9ed576",
+      "wall_time_seconds": 0.000061457,
+      "exit_code": 0,
+      "original_token_count": 3460,
+      "output": "FILE skills/fairy/scripts/astrofairy/_library_codec.py\n46: def _before(record: dict[str, Any], context: CodecContext) -> GraphHistory:\n47:     if context.history_at is None:\n48:         raise FairyError(\"integrity_failure\", \"Library codec requires an authenticated prestate\")\n49:     return context.history_at(\n50:         [\n51:             {\"owner\": entry[\"owner\"], \"head\": entry[\"expected_head\"]}\n52:             for entry in _birth(record, context)[\"footprints\"]\n53:         ]\n54:     )\n160: def _control(record: dict[str, Any], relations: list[dict[str, Any]], context: CodecContext) -> None:\n161:     sources = _targets(relations, record[\"kind\"] + \".based_on\")\n162:     if len(sources) != 1:\n163:         raise FairyError(\"integrity_failure\", \"Library decision requires one original user command\")\n164:     source = _resolve(sources[0], context)\n165:     if (\n166:         source[\"kind\"] != \"content\"\n167:         or source[\"owner\"] != record[\"owner\"]\n168:         or source[\"ref\"][\"commit\"] != record[\"ref\"][\"commit\"]\n169:     ):\n170:         raise FairyError(\"integrity_failure\", \"User command must be captured in the decision admission\")\n171:     raw = context.read(source[\"value\"][\"ref\"])\n172:     operation = \"assets.choice\" if record[\"kind\"] == \"asset.choice\" else \"assets.activate\"\n173:     command = control_command(operation, parse_json(raw.decode(\"utf-8\")))\n174:     if canonical(command) != raw:\n175:         raise FairyError(\"integrity_failure\", \"Library user command must retain canonical original bytes\")\n176:     before = LibraryView(_before(record, context), context.read)\n177:     _verify_selection(before, context)\n178:     target = command.get(\"target\", {\"package_ref\": command.get(\"package\")})\n179:     entry_key = command.get(\"entry_key\")\n180:     scope = before.get(target[\"package_ref\"])[\"scope\"] if \"package_ref\" in target else target[\"scope\"]\n181:     if record[\"owner\"] != Owner(\"library\", scope).value() or command[\"expected_control\"] != before.control(\n182:         target, entry_key\n183:     ):\n184:         raise FairyError(\"integrity_failure\", \"Library user source must match the exact control precondition\")\n185:     if entry_key is None:\n186:         expected = {key: command[key] for key in (\"decision\", \"target\", \"text\")}\n187:         prefix, selector = (\"c.v\" if \"package_ref\" in target else \"c.f\"), target\n188:     else:\n189:         package = before.get(command[\"package\"])\n190:         entries = package[\"content\"][\"entries\"] if package[\"kind\"] == \"profile\" else []\n191:         if not any(e[\"key\"] == entry_key and e[\"nature\"] == \"standing_user_instruction\" for e in entries):\n192:             raise FairyError(\"integrity_failure\", \"Only a standing user entry can be activated\")\n193:         if command[\"decision\"] == \"activate\" and not before.selectable(command[\"package\"]):\n194:             raise FairyError(\"integrity_failure\", \"Activation requires local adopted selectable quality\")\n195:         expected = {key: command[key] for key in (\"decision\", \"entry_key\", \"value\", \"text\")}\n196:         expected[\"scope\"] = \"future_tasks\"\n197:         prefix, selector = \"a\", {**target, \"entry_key\": entry_key}\n198:     if record[\"value\"] != expected:\n199:         raise FairyError(\"integrity_failure\", \"Library decision changed its original user command\")\n200:     packages = _targets(relations, record[\"kind\"] + \".package\")\n201:     wanted = [before.record(target[\"package_ref\"])[\"ref\"]] if \"package_ref\" in target else []\n202:     if packages != wanted:\n203:         raise FairyError(\"integrity_failure\", \"Library decision must bind the exact selected package\")\n204:     changes = [\n205:         h\n206:         for h in _birth(record, context)[\"heads\"]\n207:         if h[\"owner\"] == record[\"owner\"] and h[\"slot\"] == library_slot(prefix, selector)\n208:     ]\n209:     if len(changes) != 1 or changes[0][\"next\"] != {\"local\": record[\"ref\"][\"key\"]}:\n210:         raise FairyError(\"integrity_failure\", \"Library decision must select its exact control head\")\n330: def verify_library(record: dict[str, Any], relations: list[dict[str, Any]], context: CodecContext) -> None:\n331:     if context.budget is not None:\n332:         context.budget.charge(\"read_records_and_relations\")\n333:     identity = canonical(record[\"ref\"])\n334:     if identity in context.verified_library:\n335:         return\n336:     if identity in context.verifying_library:\n337:         raise FairyError(\"integrity_failure\", \"Library verification cannot depend on itself\")\n338:     context.verifying_library.add(identity)\n339:     try:\n340:         if record[\"kind\"] == \"task.created\":\n341:             _task_birth(record, relations, context)\n342:         elif record[\"kind\"] == \"call\":\n343:             _asset_call(record, relations, context)\n344:         elif record[\"kind\"] == \"asset.package\":\n345:             verify_package(record, relations, context.read, context.resolve)\n346:             _import_birth(record, context)\n347:         elif record[\"kind\"] == \"asset.validation\":\n348:             _validation(record, relations, context)\n349:         elif record[\"kind\"] == \"asset.quality\":\n350:             _quality(record, relations, context)\n351:         elif record[\"kind\"] in {\"asset.choice\", \"asset.activation\"}:\n352:             _control(record, relations, context)\n353:         else:\n354:             raise FairyError(\"integrity_failure\", \"Library codec kind is not registered\")\n355:         context.verified_library.add(identity)\n356:     finally:\n357:         context.verifying_library.remove(identity)\nFILE skills/fairy/scripts/astrofairy/_maintenance.py\n175: def _inspect(home: Path, *, allow_pending: bool = False) -> tuple[dict[str, Any], dict[str, Any]]:\n176:     store = Store._read_only(home, allow_pending=allow_pending)  # noqa: SLF001 - only explicit restore management may audit its pending target.\n177:     try:\n178:         store.connection.execute(\"BEGIN\")\n179:         _require([tuple(row) for row in store.connection.execute(\"PRAGMA integrity_check\")] == [(\"ok\",)])\n180:         _require(not store.connection.execute(\"PRAGMA foreign_key_check\").fetchall())\n181:         history = store.graph()\n182:         budget = history.budget\n183:         if budget is None:\n184:             raise FairyError(\"invalid_contract\", \"Management verification requires one operation budget\")\n185:         budget.measure(\"read_scopes\", len(history.heads()))\n186:         blobs = 0\n187:         for row in store.connection.execute(\"SELECT ref FROM blobs\"):\n188:             content_ref(row[0])\n189:             store.hash_ref(row[0], budget=budget)\n190:             blobs += 1\n191:         document_counts = {\"document_nodes\": 0, \"documents\": 0}\n192:         if os.path.lexists(store.home / _FILES[1]):\n193:             _regular(store.home / _FILES[1])\n194:             document_counts = audit_archive(store.home, budget=budget)\n195:         records = history.records()\n196:         counts = {\n197:             \"store\": STORE_VERSION,\n198:             \"tasks\": sum(entry[\"owner\"][\"type\"] == \"task\" for entry in history.heads()),\n199:             \"owners\": len(history.heads()),\n200:             \"commits\": len(history.sealed()),\n201:             \"records\": len(records),\n202:             \"relations\": len(history.relations()),\n203:             \"blobs\": blobs,\n204:             \"assets\": len(\n205:                 {record[\"value\"][\"package_ref\"] for record in records if record[\"kind\"] == \"asset.package\"}\n206:             ),\n207:             **document_counts,\n208:             \"limits\": {\"whole_store_rollback\": \"not_detectable_without_external_anchor\"},\n209:         }\n210:         return counts, _inventory(store, history)\n211:     except sqlite3.Error as exc:\n212:         raise FairyError(\"integrity_failure\", \"The stored graph could not be audited\") from exc\n213:     finally:\n214:         store.close()\n318: def _verify(directory: Path, manifest: dict[str, Any]) -> dict[str, Any]:\n319:     for name, expected in manifest[\"files\"].items():\n320:         _require(_fingerprint(directory / name) == expected)\n321:     _require({path.name for path in directory.iterdir()} == {\"manifest.json\", *manifest[\"files\"]})\n322:     counts, inventory = _inspect(directory)\n323:     _require(all(manifest[key] == value for key, value in inventory.items()))\n324:     _require((directory / \"manifest.json\").read_bytes() == canonical(manifest))\n325:     for name, expected in manifest[\"files\"].items():\n326:         _require(_fingerprint(directory / name) == expected)\n327:     return {\"verified\": True, \"counts\": counts, \"excludes\": list(_EXCLUDES)}\n334: def restore_state(directory: Path, target: Path) -> dict[str, Any]:\n335:     manifest = _manifest(directory)\n336:     _verify(directory, manifest)\n337:     destination = _new_directory(target, directory)\n338:     marker = destination / \"restore.pending\"\n339:     atomic_write(marker, b\"Restore incomplete; preserve this directory until investigated.\\n\")\n340:     for name, expected in manifest[\"files\"].items():\n341:         _regular(directory / name)\n342:         with (directory / name).open(\"rb\") as incoming, (destination / name).open(\"xb\") as outgoing:\n343:             (destination / name).chmod(0o600)\n344:             state = hashlib.sha256()\n345:             size = 0\n346:             while chunk := incoming.read(LIMITS.restore_chunk_bytes):\n347:                 outgoing.write(chunk)\n348:                 state.update(chunk)\n349:                 size += len(chunk)\n350:             outgoing.flush()\n351:             os.fsync(outgoing.fileno())\n352:         _require({\"bytes\": size, \"sha256\": state.hexdigest()} == expected)\n353:     _require((directory / \"manifest.json\").read_bytes() == canonical(manifest))\n354:     counts, inventory = _inspect(destination, allow_pending=True)\n355:     _require(all(manifest[key] == value for key, value in inventory.items()))\n356:     workspace_root = destination / \"workspaces\"\n357:     workspace_root.mkdir(mode=0o700)\n358:     for entry in inventory[\"cut\"][\"heads\"]:\n359:         if entry[\"owner\"][\"type\"] == \"task\":\n360:             (workspace_root / entry[\"owner\"][\"id\"]).mkdir(mode=0o700)\n361:     connection = sqlite3.connect(destination / _FILES[0])\n362:     try:\n363:         if (\n364:             connection.execute(\n365:                 \"SELECT 1 FROM sqlite_master WHERE type='table' AND name='search_projection'\"\n366:             ).fetchone()\n367:             is not None\n368:         ):\n369:             connection.execute(\"DELETE FROM search_projection WHERE id = 1\")\n370:             connection.commit()\n371:     finally:\n372:         connection.close()\n373:     marker.unlink()\n374:     return {\"home\": str(destination), \"restored\": True, \"counts\": counts, \"excludes\": list(_EXCLUDES)}\nCLI 340:                 \"preparation\": library.prepare(),\nCLI 341:                 \"projection\": {\"state\": \"not_built\"},\nCLI 342:                 \"recovery\": \"assets search --refresh\",\nCLI 343:             }\nCLI 344:         if operation in {\"choice\", \"activate\"}:\nCLI 345:             return library.control(\"assets.\" + operation, object_value(_input(arguments.file)))\nCLI 346:         if operation == \"search\":\nCLI 347:             return library.search_page(\nCLI 348:                 arguments.query,\nCLI 349:                 arguments.limit,\nCLI 350:                 arguments.scope,\nCLI 351:                 arguments.kind,\nCLI 352:                 arguments.cursor,\nCLI 353:                 refresh=arguments.refresh,\nCLI 354:             )\nCLI 355:         if operation == \"propose\":\nCLI 356:             ref = library.propose(object_value(_input(arguments.file)))\nCLI 357:             return _candidate_validation(workshop, ref)\nCLI 358:         if operation == \"import\":\nCLI 359:             with arguments.file.open(\"rb\") as stream:\nCLI 360:                 data = stream.read(LIMITS.command_json_bytes + 1)\nCLI 361:             if len(data) > LIMITS.command_json_bytes:\nCLI 362:                 raise FairyError(\"limit\", \"Asset import exceeds its byte budget\")\nCLI 363:             ref = library.import_bundle(data)\nCLI 364:             return {\nCLI 365:                 \"ref\": ref,\nCLI 366:                 \"status\": library.status(ref),\nCLI 367:                 \"validation\": {\"command\": \"assets validate \" + ref},\nCLI 368:             }\nCLI 369:         if operation == \"inspect\":\nCLI 370:             view = library.view()\nCLI 371:             return {\nCLI 372:                 \"package\": view.get(arguments.ref),\nCLI 373:                 \"status\": view.status(arguments.ref),\nCLI 374:                 \"selection\": view.metadata(arguments.ref),\nCLI 375:             }\ndocs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_contracts.py.source 25 PROTOCOL_VERSION = 12\ndocs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_contracts.py.source 466         \"protocol_version\": PROTOCOL_VERSION,\ndocs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_store.py.source 47 STORE_VERSION = 11\ndocs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_store.py.source 273             if len(rows) != 1 or rows[0][0] != STORE_VERSION or rows[0][3] != \"integer\":\ndocs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_store.py.source 328                 \"INSERT INTO metadata VALUES (?, ?, ?)\", (STORE_VERSION, self.store_id, self.model)\nskills/fairy/scripts/astrofairy/_maintenance.py 18 from astrofairy._store import STORE_VERSION, Store, sqlite_source\nskills/fairy/scripts/astrofairy/_maintenance.py 119         \"store\": {\"const\": STORE_VERSION, \"type\": \"integer\"},\nskills/fairy/scripts/astrofairy/_maintenance.py 197             \"store\": STORE_VERSION,\nskills/fairy/scripts/astrofairy/_maintenance.py 270         \"store\": STORE_VERSION,\n"
+    },
+    {
+      "purpose": "Own in-progress JSON finding original; explicitly no final judgment",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,datetime,hashlib\nx=json.loads(\"{\\\"artifact_type\\\":\\\"independent_P3_review_working_original\\\",\\\"object\\\":\\\"AFKG-SH-P3-v1\\\",\\\"review\\\":\\\"R1\\\",\\\"unit_identity\\\":\\\"/root/awm_intake_verifier\\\",\\\"status\\\":\\\"IN_PROGRESS_NO_FINAL_JUDGMENT\\\",\\\"input_manifest_sha256\\\":\\\"ead5b5ee5068810e3d91c1d9cadb18f4b5884e8f78537ff057d86c0e0b082a87\\\",\\\"findings\\\":[{\\\"id\\\":\\\"F-SH-P3-01\\\",\\\"severity\\\":\\\"medium\\\",\\\"status\\\":\\\"OPEN\\\",\\\"affected_criteria\\\":[\\\"D03\\\",\\\"D07\\\"],\\\"object_version\\\":\\\"AFKG-SH-P3-v1\\\",\\\"locations\\\":[\\\"contract-candidate.json:100–102\\\",\\\"contract-candidate.json:109–110\\\",\\\"architecture.md:40/50–54\\\"],\\\"evidence\\\":\\\"disclosure is declared (canonical command, trusted actual-user relay), while allow independently requires current read grant/complete local-source resolution and B01 contextual clear. No mapping declares relay contains that read/privacy operation context; prepare/export explicitly name it.\\\",\\\"counterexample\\\":\\\"Fresh actual-user relay and an Offer with local evidence, but no current trusted read/semantic context at decision invocation. Reusing prepare state or a global/cached context is excluded by the same draft; the two-argument port cannot uniquely supply required allow checks.\\\",\\\"impact\\\":\\\"Permission/input port contract not closed; coding would have to choose unlisted context supply or omit mandatory checks.\\\",\\\"requested_disposition\\\":\\\"Explicitly supply the existing required operation context (separate argument or named unified trusted-context fields), including ownership/source/budget/deadline and allow-versus-deny/revoke requirements. Preserve B01 as pending user decision and original numerical/scope boundaries.\\\",\\\"mechanical_conversion\\\":\\\"Future interface/dependency check + P4 missing/stale context negative for allow, legal deny/revoke with unavailable source; no tool or product fix implemented here.\\\",\\\"prompt_contact\\\":\\\"Parent later sent the same port ambiguity as a target question, not a score. This actual hint contact is disclosed; finding is grounded in the admitted literal port/admission text, not the parent message.\\\"}],\\\"supply_gap\\\":{\\\"subject\\\":\\\"P2 obligation acceptance absent from original62\\\",\\\"status\\\":\\\"exact supplemental source read399cf5; source identity/owner/trigger supported, not discharged\\\",\\\"manifest_sha256\\\":\\\"aa008720ebce3981d594e8f2daa74a2313eabc166765364351aa1db8b7890325\\\"},\\\"B01\\\":\\\"User decision pending; no verifier adoption\\\",\\\"remaining\\\":\\\"Final reverse trace/actual revision closure if supplied; no final D gate conclusion yet.\\\"}\");x['recorded_at_utc']=datetime.datetime.now(datetime.UTC).isoformat();p=Path('docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/p3-review-r1.json');b=(json.dumps(x,ensure_ascii=False,indent=2)+'\\n').encode()\nwith p.open('xb') as f:f.write(b)\np.chmod(0o600);print(json.dumps({'working_report':str(p),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}))\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "chunk_id": "4f992c",
+      "wall_time_seconds": 0.000062498,
+      "exit_code": 0,
+      "original_token_count": 53,
+      "output": "{\"working_report\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/p3-review-r1.json\", \"bytes\": 2687, \"sha256\": \"6dd3303fe3a94c9a8043646cc94c3de3ab72b17ee95d6cf4016f370ec67dd223\"}\n"
+    },
+    {
+      "purpose": "Exact6 repair supplement双面/realv1-v2 diff and revision/B01 summary wholetext; no producer pass adopted",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,json,difflib,datetime\nb=Path('docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3');p=b/'evidence/review-repair-r1/manifest.json';raw=p.read_bytes();assert len(raw)==2491 and hashlib.sha256(raw).hexdigest()=='a34573e5f19d7454d4169f25b8a38e1b8a65c417f6d027ec4f19e872c80bc269';m=json.loads(raw);print('MANIFEST',json.dumps(m,ensure_ascii=False))\nfor x in m['files']:\n for z in [Path(x['path']),p.parent/x['snapshot']]:\n  d=z.read_bytes();assert len(d)==x['bytes'] and hashlib.sha256(d).hexdigest()==x['sha256']\nfor old,new in [('architecture.md','architecture-v2.md'),('contract-candidate.json','contract-candidate-v2.json'),('decision-notes.md','decision-notes-v2.md'),('traceability.md','traceability-v2.md')]:\n print('DIFF',old,new);print(''.join(difflib.unified_diff((b/old).read_text().splitlines(True),(b/new).read_text().splitlines(True),fromfile=old,tofile=new)))\nfor x in m['files']:\n if Path(x['path']).name not in {'architecture-v2.md','contract-candidate-v2.json','decision-notes-v2.md','traceability-v2.md'}:print('EXTRA',x['path']);print(Path(x['path']).read_text())\nprint('OBSERVED_AT_UTC',datetime.datetime.now(datetime.UTC).isoformat())\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "host_requested_at_utc": "2026-12-10T12:50:47.553Z",
+      "host_returned_at_utc": "2026-12-10T12:50:47.692Z",
+      "chunk_id": "a400a1",
+      "wall_time_seconds": 0.000065623,
+      "exit_code": 0,
+      "original_token_count": 3703,
+      "output": "MANIFEST {\"recorded_at_utc\": \"2026-12-10T12:50:03.102212+00:00\", \"object\": \"P3 R1 repair supplement; original62+1 unchanged; active v2 four structure pieces, same original unexecuted P4 plan\", \"files\": [{\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/architecture-v2.md\", \"bytes\": 14669, \"sha256\": \"75ed72ff81c5e8544ca8a8c89a75e5322528202e9ff753a10260c8e7e7c4625e\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/architecture-v2.md.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/contract-candidate-v2.json\", \"bytes\": 7369, \"sha256\": \"66a756aabd3698e6cb7193f136fea418ac8ce9454347e3598f0ae2f5537ca5a7\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/contract-candidate-v2.json.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/decision-notes-v2.md\", \"bytes\": 4181, \"sha256\": \"8ec86a12966c69e1f2e45da8cccbcb2f266016c8ecab5c4387101b381412576b\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/decision-notes-v2.md.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/traceability-v2.md\", \"bytes\": 6988, \"sha256\": \"b50902ce2150ae2b3324c51da31a30d0cbf38b5fe78c3e1e42b85fd52691ba67\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/traceability-v2.md.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/revision-r1.md\", \"bytes\": 1254, \"sha256\": \"d9da54aeb643451af715dc500b30e223f4f1f0cbc9e4fbc49e9863a5f1e18dac\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/revision-r1.md.source\"}, {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/b01-user-decision.md\", \"bytes\": 1520, \"sha256\": \"e5d9ce9db9d3775b3e7f3f620c6295b14c3109e740203102c85f78adf4c0b83f\", \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/b01-user-decision.md.source\"}], \"limits\": \"No root grade, implementation or B01/user D/P4 adoption; independent closure required. This is same P3/R1 repair, not new wave.\"}\nDIFF architecture.md architecture-v2.md\n--- architecture.md\n+++ architecture-v2.md\n@@ -1,6 +1,6 @@\n-# 分享披露P3：一份表示、一项决定、一个受控出口（候选v1）\n+# 分享披露P3：一份表示、一项决定、一个受控出口（候选v2）\n \n-当前仅P3构链，用户已[放行P2及具体P3范围](evidence/p2-gate-approval.json)。字段唯一候选为[contract-candidate.json](contract-candidate.json)，不改产品/MC4。下面是推导与语义，未执行P4测试。B01保证接口须用户明确采纳；未采纳时原出口继续拒绝，不能用本候选宣布隐私已获证明。\n+当前仅P3构链，用户已[放行P2及具体P3范围](evidence/p2-gate-approval.json)。字段唯一候选为[contract-candidate.json](contract-candidate-v2.json)，不改产品/MC4。下面是推导与语义，未执行P4测试。B01保证接口须用户明确采纳；未采纳时原出口继续拒绝，不能用本候选宣布隐私已获证明。\n \n ## 1. 简明结构\n \n@@ -31,7 +31,7 @@\n |现有领域分工与R08/R12|新增独立披露kind，不扩Task answer语义或质量/激活|质量stable/skip不能成为本次披露许可|\n |导出在本域生成本地内容，实际发送另授权|内核输出确切值；文件效果由适配器如实报告|导出成功不等于已发给收件人，图提交也不等于文件写成|\n \n-[备选取舍](decision-notes.md)另比较宿主仅前置、现有事实、持久新事实、临时能力、只外部来源和自动分类。选择不是为了多建节点：删除这个新事实将使当前许可、撤回、跨进程原输入和依据分散到宿主各自保存；删除额外执行日志/TTL服务不影响本域输出正确性，故不增。\n+[备选取舍](decision-notes-v2.md)另比较宿主仅前置、现有事实、持久新事实、临时能力、只外部来源和自动分类。选择不是为了多建节点：删除这个新事实将使当前许可、撤回、跨进程原输入和依据分散到宿主各自保存；删除额外执行日志/TTL服务不影响本域输出正确性，故不增。\n \n ## 3. 准备与完整审阅\n \n@@ -43,9 +43,11 @@\n \n Offer只存内容库，不构成已获许可；准备失败最多留下无权威孤儿内容。完整审阅文档包含Offer、实际Bundle全部字段、source/transport/whole Bundle三身份、此次purpose，以及B01与重复读取/撤回/文件发送界限。大表示经已有认证文档pointer/分页取值，注明选择范围与是否完整，不能用摘要代替审阅入口；wrapper不进入Bundle、不含将来批准/图Ref/令牌。\n \n-Bundle与Offer分别受原blob预算；Bundle超过原预算即拒绝，不以“包本身刚好没超”豁免外层。所有来源解析/字节/工作量/深度/期限在一个操作共享计数，不按证据/reader重置。既有GraphRead消费点需承接同一Budget/截止时间的内部接口，不提供模型改预算参数。预算影响见[影响表](traceability.md)。\n+Bundle与Offer分别受原blob预算；Bundle超过原预算即拒绝，不以“包本身刚好没超”豁免外层。所有来源解析/字节/工作量/深度/期限在一个操作共享计数，不按证据/reader重置。既有GraphRead消费点需承接同一Budget/截止时间的内部接口，不提供模型改预算参数。预算影响见[影响表](traceability-v2.md)。\n \n ## 4. 决定与唯一权威\n+\n+决定端口显式为`disclosure(command, actual_user_relay, trusted_read_context=None)`。allow必须给非空、对本次准入有效的可信上下文，由其独立供来源reader/现行B01判断/共享Budget与期限；原输入relay只负责真实来源和原输入，不暗含这些权力。deny/revoke允许context为None，不要求重开来源或得到clear。不能用旧prepare上下文、全局权限或模型JSON补这个依赖。\n \n 宿主必须把实际用户对这个Offer/全字段/用途的输入如实交给专用管理决定入口。模型生成的候选命令、质量、choice、activation、沉默或超时不是用户决定。原话保留为text，message_id来自实际输入转交，完整规范命令保存为content并与typed关系逐字核一致，不只存摘要。\n \n@@ -107,4 +109,4 @@\n \n ## 9. 验证与后续\n \n-[逐需求/影响](traceability.md)和[P4计划](p4-plan.md)给出后续可执行反例，尚未运行。本候选须独立D/F2和用户裁定，B01未采纳则保留断点；P4/P5及受影响MC/机械片/汇合/正式S4接受另门。原产品两个export错误、S4.05/.06/O13、同AI/起源/历史native与跨平台真实效果限界继续，不能用设计成绩注销。\n+[逐需求/影响](traceability-v2.md)和[P4计划](p4-plan.md)给出后续可执行反例，尚未运行。本候选须独立D/F2和用户裁定，B01未采纳则保留断点；P4/P5及受影响MC/机械片/汇合/正式S4接受另门。原产品两个export错误、S4.05/.06/O13、同AI/起源/历史native与跨平台真实效果限界继续，不能用设计成绩注销。\n\nDIFF contract-candidate.json contract-candidate-v2.json\n--- contract-candidate.json\n+++ contract-candidate-v2.json\n@@ -1,5 +1,5 @@\n {\n-  \"candidate\": \"AFKG-SH-P3-v1\",\n+  \"candidate\": \"AFKG-SH-P3-v2\",\n   \"status\": \"DRAFT_NOT_PRODUCT_OR_MC\",\n   \"schema_policy\": \"closed exact fields; named existing H/U/RecordRef/NAME/text and LIMITS validators reused; duplicate keys/bool-as-int rejected by existing mechanisms\",\n   \"offer\": {\n@@ -98,7 +98,7 @@\n   },\n   \"ports\": {\n     \"prepare_share\": \"(package_ref, purpose, trusted_read_context) -> offer_ref + full bounded review document\",\n-    \"disclosure\": \"(canonical command, trusted actual-user relay) -> decision Ref + duplicate/current_effective\",\n+    \"disclosure\": \"(canonical command, trusted actual-user relay, trusted_read_context=None) -> decision Ref + duplicate/current_effective; allow requires non-None fresh context; deny/revoke do not require source reread or clear\",\n     \"export\": \"(decision Ref, fresh trusted_read_context) -> exact canonical Bundle bytes; no file-write success fact\",\n     \"cli_export\": \"explicit decision Ref + host-authorized out path, exclusive create; no overwrite or blind retry\"\n   },\n@@ -122,7 +122,8 @@\n     \"privacy\": \"supply current clear/restricted/unknown from trusted contextual assessment, not by reusing old allow as proof\",\n     \"withholding\": \"no issuer or unknown/current restriction -> refuse\",\n     \"cli\": \"management command itself must be authorized by host; arbitrary shell/file access is host authority, not an inner Task grant\",\n-    \"consistency\": \"issuer supplies a context valid for this admission; snapshot judgment is as-of that admission, not atomic proof of external reality; if stability/authority cannot be established refuse\"\n+    \"consistency\": \"issuer supplies a context valid for this admission; snapshot judgment is as-of that admission, not atomic proof of external reality; if stability/authority cannot be established refuse\",\n+    \"decision_port\": \"allow must receive this context explicitly, valid for admission, and use its independently authorized source reader/current B01 judgment/shared Budget-deadline; actual-user relay supplies only provenance/original input, never implicit read or privacy authority. deny/revoke may use None; no source reread requirement.\"\n   },\n   \"candidate_versions\": {\n     \"protocol\": \"12 -> 13 proposed\",\n\nDIFF decision-notes.md decision-notes-v2.md\n--- decision-notes.md\n+++ decision-notes-v2.md\n@@ -1,6 +1,6 @@\n # P3备选与选择理由\n \n-判据来自SH-R01–14、原统一图/MC4及[P2供料](../p2/research.md)，不以实现行数证明优雅。候选字段单源见[契约](contract-candidate.json)，本件不另定义字段。\n+判据来自SH-R01–14、原统一图/MC4及[P2供料](../p2/research.md)，不以实现行数证明优雅。候选字段单源见[契约](contract-candidate-v2.json)，本件不另定义字段。\n \n |备选|优点|不能独自满足的条件/处置|\n |---|---|---|\n\nDIFF traceability.md traceability-v2.md\n--- traceability.md\n+++ traceability-v2.md\n@@ -1,6 +1,6 @@\n # P3需求→机制→反例→影响\n \n-机制单源为[结构](architecture.md)及[字段契约](contract-candidate.json)；反例计划见[P4](p4-plan.md)。本表不把计划当实际结果。\n+机制单源为[结构](architecture-v2.md)及[字段契约](contract-candidate-v2.json)；反例计划见[P4](p4-plan.md)。本表不把计划当实际结果。\n \n |需求|机制与依据|必要正/反例|实际影响|\n |---|---|---|---|\n@@ -45,3 +45,7 @@\n B01是具体待用户决策的保证接口，不记为已满足。若不接受，出口继续拒绝并回定形/供料，原分享义务保留。若接受，P3用户D门之后的P4才执行反例；P5采用后再回机械契约/汇合与实际S4工作。/root承接P2-O01/02/03和独立O-SH-P2-01/02，触发/证据沿原[接受件](../p2/evidence/obligations-acceptance.json)；本轮供结构映射，不注销原两export错误或S4.05/.06/O13。\n \n 同AI/P1-P2自身历史、无外部回滚锚、用户身份/理解/真实披露权未认证、历史native与平台/实际宿主未知仍然在册。新命令/模型/CLI原语尚未实现、无P4/产品成绩，S5/S6未获实施授权。\n+\n+## v2修正\n+\n+F-SH-P3-01：仅将决定端口的可信读取/披露判断/共享预算上下文显式列入，并区分allow必需与deny/revoke可缺；B01/寿命/数值/范围及P4计划均不改变。v1和其62件冻结保留，修正不是产品实施或新的复核波。\n\nEXTRA docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/revision-r1.md\n# P3 v1→v2：决定端口上下文依赖修正\n\n原62件与补1均不改。独立F-SH-P3-01中等：v1的prepare/export列trusted_read_context，而disclosure只列command+actual-user relay；正文却要求allow重新独立读grant并取得B01 clear和共享计数。最小反例是local证据Offer的新决定调用没有可用的现行上下文，不能靠旧prepare/cached/global权限补足。root发现同点疑义并向独立岗提示，独立岗有自己的接口对照/反例；不声称这个目标完全盲读。\n\nv2仅修改决定端口与明确条件：allow必须显式取得当前有效trusted_read_context，提供独立来源reader/现行隐私判断/共享Budget与期限；实际用户relay只管原始输入/来源，不自动带权。deny/revoke可无该context，不要求重新读取源或clear。新增正文解释与链接/候选版本同步；无B01、状态/寿命、数值/范围变化。\n\n当前结构单源转为architecture-v2/contract-candidate-v2/decision-notes-v2/traceability-v2；p4-plan未变、仍未执行。v1保留作为原发现/冻结历史，不与v2并行有效。6件补面含本修正说明和同语义B01用户决策摘要，须独立核实际diff/影响后才可称此发现闭合，不由root自判。\n\nEXTRA docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/b01-user-decision.md\n# B01：请维护者明确裁定的保证边界\n\n本件是[候选结构§5](../architecture-v2.md)的用户决策摘要，不是已接受的新承诺，也不代替原结构的独立复核。\n\n建议采纳：内核强制核验完整表示、读取权限、实际许可来源、当前效力和预算；私密/真实披露权的语义判断由可信宿主结合实际用户及上下文供给。内核不宣称能自动识别所有自由文字隐私、证明真实阅读/理解或第三方权利。明确禁止、权限不足、判断未知或供给不可信时，一律拒绝。\n\n原“不得披露私人文字/不公开来源身份”的政策保留；用户单说允许、模型评分或hash相同不自动证明无私密。宿主不得把未知填clear，原clear不覆盖后来已知禁令。这是保证供给界面的明确修订，不能说此前批准已包含采纳。\n\n相关P3范围同时明确：许可只针对这一份完整Bundle及用途；撤回前可重新取得同一字节用于恢复，新内容/用途/准备件必须重审，实际发送/发布和文件路径授权另由宿主控制。撤回不能收回已交出内容；旧备份无外部锚时不能证明未丢后来撤回，恢复不自动导出，仍须现行host判断与读取grant。\n\n若采纳，在独立D/F2结论可支持时，可连同P3结构出口批准进入P4设计检验；尚非产品/MC改动或S4接受。若不采纳，分享出口继续拒绝，保留原义务，回局部定形/供料寻找更强前提，不擅自放行。\n\nOBSERVED_AT_UTC 2026-12-10T12:50:47.658909+00:00\n"
+    },
+    {
+      "purpose": "Final69双侧+10method identity; exact v1-v2 JSON paths and14/18 trace-plan static checks, not runtime",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,hashlib,re,datetime\nb=Path('docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3');files=[]\nfor rel,sha in [('evidence/review-input-r1/manifest.json','ead5b5ee5068810e3d91c1d9cadb18f4b5884e8f78537ff057d86c0e0b082a87'),('evidence/review-supplement-r1/manifest.json','aa008720ebce3981d594e8f2daa74a2313eabc166765364351aa1db8b7890325'),('evidence/review-repair-r1/manifest.json','a34573e5f19d7454d4169f25b8a38e1b8a65c417f6d027ec4f19e872c80bc269')]:\n p=b/rel;assert hashlib.sha256(p.read_bytes()).hexdigest()==sha\n for x in json.loads(p.read_text())['files']:\n  for z in [Path(x['path']),p.parent/x['snapshot']]:\n   data=z.read_bytes();assert not z.is_symlink() and len(data)==x['bytes'] and hashlib.sha256(data).hexdigest()==x['sha256']\n  files.append(x)\na=json.loads((b/'contract-candidate.json').read_text());v=json.loads((b/'contract-candidate-v2.json').read_text())\ndef diff(x,y,p=''):\n if isinstance(x,dict) and isinstance(y,dict):\n  out=[]\n  for k in sorted(x.keys()|y.keys()):\n   if k not in x or k not in y:out.append(p+'/'+k)\n   else:out.extend(diff(x[k],y[k],p+'/'+k))\n  return out\n return [] if x==y else [p]\nchanges=diff(a,v);assert set(changes)=={'/candidate','/ports/disclosure','/trusted_context_contract/decision_port'}\nrows=[]\nfor i,l in enumerate((b/'traceability-v2.md').read_text().splitlines(),1):\n if re.match(r'^\\|R\\d{2}\\|',l):\n  c=l.strip('|').split('|');rows.append({'id':c[0],'line':i,'mechanism':c[1],'counterexample_plan':c[2],'impact':c[3]})\nassert [x['id'] for x in rows]==[f'R{i:02d}' for i in range(1,15)]\nplans=[]\nfor i,l in enumerate((b/'p4-plan.md').read_text().splitlines(),1):\n if re.match(r'^\\|T\\d{2} ',l):\n  c=l.strip('|').split('|');s=c[0].split(' ',1);raw=s[1];ids=['R'+n for n in raw.removeprefix('R').split('/')];plans.append({'id':s[0],'line':i,'requirements':ids,'scenario':c[1],'expected':c[2],'executed':False})\nassert [x['id'] for x in plans]==[f'T{i:02d}' for i in range(1,19)] and {k for p in plans for k in p['requirements']}=={r['id'] for r in rows}\nsupply=json.loads((b/'evidence/verifier-supply.json').read_text());r=Path('<AUTHORIZED_EXTERNAL_METHOD_ROOT>')\nfor row in supply['method_sources']:assert hashlib.sha256((r/row['document']).read_bytes()).hexdigest()==row['sha256']\nprint(json.dumps({'observed_at_utc':datetime.datetime.now(datetime.UTC).isoformat(),'all_current_snapshot_pairs_match':len(files),'input_original62_unchanged':True,'exact_candidate_json_delta':changes,'requirements':rows,'unexecuted_P4_plan':plans,'methods_unchanged':10,'mechanical_limit':'Static identity/table/JSON-diff checks only. No implementation/model experiment, dynamic concurrency, I/O or product test.'},ensure_ascii=False,indent=2))\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "host_requested_at_utc": "2026-12-10T12:52:00.693Z",
+      "host_returned_at_utc": "2026-12-10T12:52:00.829Z",
+      "chunk_id": "4c2523",
+      "wall_time_seconds": 0.00005729,
+      "exit_code": 0,
+      "original_token_count": 2536,
+      "output": "{\n  \"observed_at_utc\": \"2026-12-10T12:52:00.804059+00:00\",\n  \"all_current_snapshot_pairs_match\": 69,\n  \"input_original62_unchanged\": true,\n  \"exact_candidate_json_delta\": [\n    \"/candidate\",\n    \"/ports/disclosure\",\n    \"/trusted_context_contract/decision_port\"\n  ],\n  \"requirements\": [\n    {\n      \"id\": \"R01\",\n      \"line\": 7,\n      \"mechanism\": \"Offer固定单资产/purpose；输出值与宿主写文件/实际发送分权\",\n      \"counterexample_plan\": \"同资产另一purpose/新Offer、未经授权发送不得借许可\",\n      \"impact\": \"新Offer/管理入口/host说明\"\n    },\n    {\n      \"id\": \"R02\",\n      \"line\": 8,\n      \"mechanism\": \"whole Bundle冻结、Codec转换后完整文档\",\n      \"counterexample_plan\": \"仅正文相同但note/source_ref不同必须拒\",\n      \"impact\": \"PackageCodec、认证预览/CLI\"\n    },\n    {\n      \"id\": \"R03\",\n      \"line\": 9,\n      \"mechanism\": \"现有pointer/offset分页、完整对象身份/片段说明；不存已读\",\n      \"counterexample_plan\": \"大包全字段可取；单pointer读完不能冒全已读\",\n      \"impact\": \"_presentation/_documents适配与预算\"\n    },\n    {\n      \"id\": \"R04\",\n      \"line\": 10,\n      \"mechanism\": \"可信实际用户入口、完整原输入/id、typed关系\",\n      \"counterexample_plan\": \"模型自填clear/allow或旧skip/质量不得入权威\",\n      \"impact\": \"_library/control codec/host边界\"\n    },\n    {\n      \"id\": \"R05\",\n      \"line\": 11,\n      \"mechanism\": \"Offer store/model/nonce/发生/purpose/whole Bundle，当前头+最终准入\",\n      \"counterexample_plan\": \"改来源、同内容新nonce、撤回前后竞争、旧allow重放\",\n      \"impact\": \"新kind/head/原输入/Store只读准入\"\n    },\n    {\n      \"id\": \"R06\",\n      \"line\": 12,\n      \"mechanism\": \"独立注入grant，精确Ref，只直接登记blob；重算转换\",\n      \"counterexample_plan\": \"Library引用Task仍无grant；多嵌引用/缺源/未来流不得展开\",\n      \"impact\": \"GraphRead可信管理入口/共享Budget\"\n    },\n    {\n      \"id\": \"R07\",\n      \"line\": 13,\n      \"mechanism\": \"B01机械硬拒+可信上下文语义供给，restricted/unknown拒\",\n      \"counterexample_plan\": \"实际clear来源不可得或后来已知禁令，allow仍不能通过\",\n      \"impact\": \"原MC5保证说明/宿主责任；须用户先采纳\"\n    },\n    {\n      \"id\": \"R08\",\n      \"line\": 14,\n      \"mechanism\": \"管理分享可candidate/retired，不改变Task selectable；披露独立\",\n      \"counterexample_plan\": \"stable/activation代许可失败；导入无本地披露/激活\",\n      \"impact\": \"LibraryView/导入说明/Task创建回归\"\n    },\n    {\n      \"id\": \"R09\",\n      \"line\": 15,\n      \"mechanism\": \"唯一Codec不改Package/Bundle2值；新值身份分列\",\n      \"counterexample_plan\": \"local转换保留id/profile/知识字段，记录/描述符不得混真证据\",\n      \"impact\": \"Codec闭包与导入回归\"\n    },\n    {\n      \"id\": \"R10\",\n      \"line\": 16,\n      \"mechanism\": \"先核原id，再CAS决定；最终当前读；exclusive文件创建/只读恢复\",\n      \"counterexample_plan\": \"提交unknown、写半截、已有不同/同值、撤回后旧输入重传\",\n      \"impact\": \"Store/CLI导出适配，原替换primitive不改\"\n    },\n    {\n      \"id\": \"R11\",\n      \"line\": 17,\n      \"mechanism\": \"无分享无常驻步骤/服务；Offer值+1类事实；复用文档/批次\",\n      \"counterexample_plan\": \"普通任务不新增确认；大包不重复逐字段问；不新增安装\",\n      \"impact\": \"组件边界/预算与可读说明\"\n    },\n    {\n      \"id\": \"R12\",\n      \"line\": 18,\n      \"mechanism\": \"一个图、一个提交、独立kind、typed根/关系、派生许可\",\n      \"counterexample_plan\": \"造choice假批准/独立批准表/缓存替权威均拒\",\n      \"impact\": \"可信manifest、领域codec、LibraryView\"\n    },\n    {\n      \"id\": \"R13\",\n      \"line\": 19,\n      \"mechanism\": \"下述共享影响矩阵，原S4和跨片均承接\",\n      \"counterexample_plan\": \"共享模型/权限变更不能仅跑export例即收口\",\n      \"impact\": \"机械契约/切片/汇合/正式S4复核\"\n    },\n    {\n      \"id\": \"R14\",\n      \"line\": 20,\n      \"mechanism\": \"既有P2实证和本轮静态推导分列，B01条件与限界保留\",\n      \"counterexample_plan\": \"不能用设计D或计划例替产品/真人/平台接受\",\n      \"impact\": \"独立D/F2、P4/P5、S4/S6与评估\"\n    }\n  ],\n  \"unexecuted_P4_plan\": [\n    {\n      \"id\": \"T01\",\n      \"line\": 7,\n      \"requirements\": [\n        \"R01\",\n        \"R05\"\n      ],\n      \"scenario\": \"同Offer同值同purpose；另一purpose/nonce/store/model/发生\",\n      \"expected\": \"只前者可原样重取；后者必须新审阅/许可\",\n      \"executed\": false\n    },\n    {\n      \"id\": \"T02\",\n      \"line\": 8,\n      \"requirements\": [\n        \"R02\",\n        \"R09\"\n      ],\n      \"scenario\": \"改source_ref、note、依赖、profile条目；正文不变\",\n      \"expected\": \"whole Bundle绑定检出，禁止仅比package/正文\",\n      \"executed\": false\n    },\n    {\n      \"id\": \"T03\",\n      \"line\": 9,\n      \"requirements\": [\n        \"R02\",\n        \"R03\"\n      ],\n      \"scenario\": \"大Bundle逐pointer/片段完整重组；只读正文或摘要\",\n      \"expected\": \"机制可全取；不得生成已读/理解事实\",\n      \"executed\": false\n    },\n    {\n      \"id\": \"T04\",\n      \"line\": 10,\n      \"requirements\": [\n        \"R04\",\n        \"R08\",\n        \"R12\"\n      ],\n      \"scenario\": \"真实转交vs模型草稿、choice/activation/quality/skip\",\n      \"expected\": \"无真实本次输入不能形成有效披露\",\n      \"executed\": false\n    },\n    {\n      \"id\": \"T05\",\n      \"line\": 11,\n      \"requirements\": [\n        \"R04\",\n        \"R05\",\n        \"R10\"\n      ],\n      \"scenario\": \"同id同规范输入、同id异输入；撤回后重放旧allow\",\n      \"expected\": \"返回原提交/当前false，异输入冲突；不复活/不重写文件\",\n      \"executed\": false\n    },\n    {\n      \"id\": \"T06\",\n      \"line\": 12,\n      \"requirements\": [\n        \"R05\",\n        \"R10\"\n      ],\n      \"scenario\": \"allow/deny/revoke各排列，两个expected相同并发提交\",\n      \"expected\": \"一前态不能无条件都成功覆盖，明确stale/原重放效力\",\n      \"executed\": false\n    },\n    {\n      \"id\": \"T07\",\n      \"line\": 13,\n      \"requirements\": [\n        \"R05\"\n      ],\n      \"scenario\": \"revoke在最终准入之前/之后\",\n      \"expected\": \"之前拒；之后只阻断后续，明确在途边界\",\n      \"executed\": false\n    },\n    {\n      \"id\": \"T08\",\n      \"line\": 14,\n      \"requirements\": [\n        \"R06\",\n        \"R09\"\n      ],\n      \"scenario\": \"Library无Task grant、跨store、坏Ref/缺blob、文本伪Ref、引用未来流\",\n      \"expected\": \"先grant，严格类型，直接blob集闭合，不扩读\",\n      \"executed\": false\n    },\n    {\n      \"id\": \"T09\",\n      \"line\": 15,\n      \"requirements\": [\n        \"R06\",\n        \"R11\"\n      ],\n      \"scenario\": \"多证据/多reader累计预算、过大外层Bundle、期限\",\n      \"expected\": \"共享预算/消费点拒绝，不按条目刷新额度\",\n      \"executed\": false\n    },\n    {\n      \"id\": \"T10\",\n      \"line\": 16,\n      \"requirements\": [\n        \"R07\"\n      ],\n      \"scenario\": \"clear实际可信供给；restricted/unknown/来源不可信/后来禁令\",\n      \"expected\": \"后四种都拒绝，即使有allow；clear不冒客观权利证明\",\n      \"executed\": false\n    },\n    {\n      \"id\": \"T11\",\n      \"line\": 17,\n      \"requirements\": [\n        \"R08\",\n        \"R09\"\n      ],\n      \"scenario\": \"candidate/retired管理分享vs普通Task选用；同Bundle重复导入\",\n      \"expected\": \"管理分享不加采用/激活；导入仍candidate/保留已有质量，不移植许可\",\n      \"executed\": false\n    },\n    {\n      \"id\": \"T12\",\n      \"line\": 18,\n      \"requirements\": [\n        \"R09\",\n        \"R13\"\n      ],\n      \"scenario\": \"local转换保留id/note/profile/知识字段、source/transport/bundle/local四身份\",\n      \"expected\": \"唯一Codec、逐原值核；不能删字段或写回原包\",\n      \"executed\": false\n    },\n    {\n      \"id\": \"T13\",\n      \"line\": 19,\n      \"requirements\": [\n        \"R10\"\n      ],\n      \"scenario\": \"决定commit已成但回执丢失、commit未知/rollback\",\n      \"expected\": \"先按原id识别，不造新allow或把unknown报成功\",\n      \"executed\": false\n    },\n    {\n      \"id\": \"T14\",\n      \"line\": 20,\n      \"requirements\": [\n        \"R10\"\n      ],\n      \"scenario\": \"新文件、已有同值/异值、竞争创建、重定向目标\",\n      \"expected\": \"排他创建；已有合法同值仅verified-existing；异值/无法核不覆盖\",\n      \"executed\": false\n    },\n    {\n      \"id\": \"T15\",\n      \"line\": 21,\n      \"requirements\": [\n        \"R10\",\n        \"R14\"\n      ],\n      \"scenario\": \"创建后部分写/flush异常、效果已成响应丢失\",\n      \"expected\": \"保留失败/unknown与预期身份，只读核；不盲删/重写/发送\",\n      \"executed\": false\n    },\n    {\n      \"id\": \"T16\",\n      \"line\": 22,\n      \"requirements\": [\n        \"R08\",\n        \"R13\"\n      ],\n      \"scenario\": \"完整备份/新typed根漏失、恢复旧allow无revoke\",\n      \"expected\": \"漏根/错model拒；恢复不自动执行、反回滚限界明示、现行host gate仍必须\",\n      \"executed\": false\n    },\n    {\n      \"id\": \"T17\",\n      \"line\": 23,\n      \"requirements\": [\n        \"R12\",\n        \"R13\"\n      ],\n      \"scenario\": \"把Offer缓存/文件/派生状态当许可；Task/HTTP想取管理grant\",\n      \"expected\": \"唯一图头权威，普通入口不能扩大scope或读管理原话\",\n      \"executed\": false\n    },\n    {\n      \"id\": \"T18\",\n      \"line\": 24,\n      \"requirements\": [\n        \"R11\",\n        \"R13\",\n        \"R14\"\n      ],\n      \"scenario\": \"新model同源回验Task/学习/identity/CLI/备份读面\",\n      \"expected\": \"不能以旧回执冒新版本，原S4两错误和历史未知实际承接\",\n      \"executed\": false\n    }\n  ],\n  \"methods_unchanged\": 10,\n  \"mechanical_limit\": \"Static identity/table/JSON-diff checks only. No implementation/model experiment, dynamic concurrency, I/O or product test.\"\n}\n"
+    },
+    {
+      "purpose": "Final precise CLI export actual branch and backup-format declaration; bounded existing source-only check",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nfor n,a,z in [('skills/fairy/scripts/astrofairy/_cli.py',375,387),('skills/fairy/scripts/astrofairy/_maintenance.py',1,34)]:\n print('FILE',n)\n for i,l in enumerate(Path(n).read_text().splitlines(),1):\n  if a<=i<=z:print(f'{i}: {l}')\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "host_requested_at_utc": "2026-12-10T12:53:54.858Z",
+      "host_returned_at_utc": "2026-12-10T12:53:54.988Z",
+      "chunk_id": "1daaf6",
+      "wall_time_seconds": 0.000105727,
+      "exit_code": 0,
+      "original_token_count": 486,
+      "output": "FILE skills/fairy/scripts/astrofairy/_cli.py\n375:             }\n376:         if operation == \"validate\":\n377:             return {\"validation_task\": workshop.validation_task(arguments.ref)}\n378:         if operation == \"adopt\":\n379:             library.adopt(arguments.ref, arguments.task, arguments.status)\n380:             return {\"ref\": arguments.ref, \"status\": library.status(arguments.ref)}\n381:         if operation == \"retire\":\n382:             library.retire(arguments.ref)\n383:             return {\"ref\": arguments.ref, \"status\": \"retired\"}\n384:         if operation == \"export\":\n385:             atomic_write(arguments.out, library.export(arguments.ref))\n386:             return {\"path\": str(arguments.out), \"ref\": arguments.ref}\n387:     raise FairyError(\"invalid\", \"Unknown operation\")\nFILE skills/fairy/scripts/astrofairy/_maintenance.py\n1: from __future__ import annotations\n2: \n3: import hashlib\n4: import math\n5: import os\n6: import sqlite3\n7: import time\n8: from datetime import UTC, datetime\n9: from functools import cache\n10: from typing import TYPE_CHECKING, Any\n11: \n12: from astrofairy._capabilities import atomic_write\n13: from astrofairy._contracts import SchemaContract, canonical, content_ref, object_value, parse_json\n14: from astrofairy._documents import audit_archive\n15: from astrofairy._errors import FairyError\n16: from astrofairy._graph import GraphHistory, model_identity, schema_for, validate\n17: from astrofairy._limits import LIMITS\n18: from astrofairy._store import STORE_VERSION, Store, sqlite_source\n19: \n20: if TYPE_CHECKING:\n21:     from pathlib import Path\n22:     from typing import NoReturn\n23: \n24: _FILES = (\"workshop.sqlite3\", \"documents.sqlite3\")\n25: _EXCLUDES = [\n26:     \"uncaptured_workspace_files\",\n27:     \"exported_deliveries\",\n28:     \"uncaptured_environment_and_credentials\",\n29:     \"external_service_state\",\n30:     \"viewer_runtime\",\n31: ]\n32: \n33: \n34: def _invalid() -> NoReturn:\n"
+    }
+  ],
+  "source_inventory": [
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p1-scope.md",
+      "bytes": 13615,
+      "sha256": "c93d6c2d5013a881060e43ef97c9ae02bd712baa0d582a4c05047d4bf4380e2d",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p1-scope.md.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/sources.md",
+      "bytes": 3060,
+      "sha256": "939f2b309cc81874da83d7eda93f4074743be89c2cf71df4fad21b724bce0db9",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/sources.md.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/research.md",
+      "bytes": 10548,
+      "sha256": "74b3abb098185ae1b2d6ba2c0649b3d87f843ac1652dbd101018a1e50788bdab",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/research.md.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/alternatives.md",
+      "bytes": 3281,
+      "sha256": "3e1aa3b1573314d959a6ecef79f090353f7635a318ee19bee941e1105b6c5d83",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/alternatives.md.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/fetch_sources.py.source",
+      "bytes": 3354,
+      "sha256": "79e8cc0c7f992203f950fe2245836ac5290ebbdd54602eee90f2b600342f783a",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/fetch_sources.py.source.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-index.json",
+      "bytes": 3669,
+      "sha256": "0f53c93962cdd863b092ee100a7eabefde76c1c4bc7e47955b14349086090c2a",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-index.json.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes.md",
+      "bytes": 1558,
+      "sha256": "48eec53c90fc4c52e572d6a5585fc52887b0fc24613b4ad8bc94133dbd6efa9c",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes.md.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes.py.source",
+      "bytes": 6790,
+      "sha256": "1c06db5c235b054f9ed3c6737f5c6b9342529ee0a43560ab35bd1cf102261528",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes.py.source.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/owasp-authorization.source",
+      "bytes": 31021,
+      "sha256": "fb8b6e5c60ed783025beefb5049142fd9da02d01f5c95de18a19d26479737975",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/owasp-authorization.source.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/owasp-commit.source",
+      "bytes": 8775,
+      "sha256": "3f053d116549e60bc7d52b1518df9a40ff418b9da44d1b6774b370fb0ec65176",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/owasp-commit.source.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/owasp-license.source",
+      "bytes": 18637,
+      "sha256": "2b47ecdd5078e948395bc5980226933854228ff688f10d1dd059208be4956084",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/owasp-license.source.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/owasp-secrets.source",
+      "bytes": 37309,
+      "sha256": "201bf1c6e751123d3f256d5bc83e040394e48ba38f85c13a64f5b0c34e07bc1a",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/owasp-secrets.source.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/owasp-transaction.source",
+      "bytes": 17935,
+      "sha256": "27d1895544522c0185f2d5b91adf45b7d946f015d69b37b1e4d135254752a828",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/owasp-transaction.source.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/receipt.json",
+      "bytes": 5853,
+      "sha256": "9316cba21a3b908991e45c31ba6cd60cd45bf893e447db485cc63519950c733e",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/receipt.json.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/rfc8785.source",
+      "bytes": 41879,
+      "sha256": "63d52294eb0e3f0014174288186d388b4ddbf2c67d1ce8af1d9726eb0c3ab240",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/rfc8785.source.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_capabilities.py.source",
+      "bytes": 19462,
+      "sha256": "d3565b7c84b32bb03fa0d08eae192ecb535cb2e716ae9ae264ef88781b9c3964",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_capabilities.py.source.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_contracts.py.source",
+      "bytes": 29939,
+      "sha256": "c06a9fd0a3428469b1e234382292c37ef73b36e3d6b480fef8bd0ffc8e57e3ee",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_contracts.py.source.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_documents.py.source",
+      "bytes": 28312,
+      "sha256": "3bef8e81e9f062ebd3975614d0a0e35611176a712a657255ac7ab27c399632b9",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_documents.py.source.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_graph.py.source",
+      "bytes": 88089,
+      "sha256": "46a48c19713fadcf0bc8f717ed27a81bd79d67f0cf8b3337a1ada97d9a9e9e15",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_graph.py.source.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_graph_batch.py.source",
+      "bytes": 3917,
+      "sha256": "fe01f9b45fa61a491b18eacdf804f1f54bf4536ec174149e89f9d18ed7206211",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_graph_batch.py.source.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_library.py.source",
+      "bytes": 16054,
+      "sha256": "59c5e3c6c6a10b8be76d7faf39875b5bae96d036ab9d80250cc02702350198ee",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_library.py.source.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_library_policy.py.source",
+      "bytes": 16669,
+      "sha256": "dcd5ee9a0e04a040ee6313ffa6665a96eff5759fe486640357c4e2bdc024ef5f",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_library_policy.py.source.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_limits.py.source",
+      "bytes": 12821,
+      "sha256": "626d07f01dbe4266e99964a176b5688e0a398decd8a4e3ee9d7a5deb4361b6c0",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_limits.py.source.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_package_codec.py.source",
+      "bytes": 11114,
+      "sha256": "1dcaf2beaf048a177658938986b7110361609705ccd8e57b07df882caf5dc5e6",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_package_codec.py.source.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_presentation.py.source",
+      "bytes": 7178,
+      "sha256": "0c6f662e37046a0f7039c6f62cee87402bdb05bacc3c51a1f52d6cb325540b17",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_presentation.py.source.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_process_model.json.source",
+      "bytes": 129091,
+      "sha256": "60f1c3cbcf99dec28109131745c862575b135c451a910df2c4657c7473ffd00f",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_process_model.json.source.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_store.py.source",
+      "bytes": 38602,
+      "sha256": "e46ff79d3c096fc2f933d29f1e22f044c89118340a0efdb5ba429d6095966436",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_store.py.source.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_task_commands.py.source",
+      "bytes": 22129,
+      "sha256": "2d05243eb97db309ff52ad8e883d0cbdc2c720a6cc86dd1480016389f5b45a82",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_task_commands.py.source.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_task_input.py.source",
+      "bytes": 1784,
+      "sha256": "6132a3c0469e6dced993fdf1caa6469957a0fbbbc240f37172c18f1d91c42ab6",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_task_input.py.source.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r1/probes.py.source",
+      "bytes": 6754,
+      "sha256": "64ce54064f352159699ea304ab34d871d9a2b300cc4e7809ea2739f28bf77827",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r1/probes.py.source.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r1/receipt.json",
+      "bytes": 13929,
+      "sha256": "0557a4dbf31e70a435d4b91cd7c66b32c73901543a61b606084c8266c53d6b6e",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r1/receipt.json.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r1/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r1/stderr.txt.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r1/stdout.txt",
+      "bytes": 6214,
+      "sha256": "cff4da191b70edf43d259daed273af93755af64900f3cf87f141234e9c0feda2",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r1/stdout.txt.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r2/probes.py.source",
+      "bytes": 6790,
+      "sha256": "1c06db5c235b054f9ed3c6737f5c6b9342529ee0a43560ab35bd1cf102261528",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r2/probes.py.source.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r2/receipt.json",
+      "bytes": 14143,
+      "sha256": "65b51f63643f611bc25ea717d1d6078cc607e7774a52122cf6e8bb03e1d507e2",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r2/receipt.json.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r2/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r2/stderr.txt.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r2/stdout.txt",
+      "bytes": 5927,
+      "sha256": "06cf9a8fa5b049ee6efc6f758bc74763b42f00629b6fda060a10e5f636d90c74",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r2/stdout.txt.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md",
+      "bytes": 27254,
+      "sha256": "7794cb0f5c093236c4c9f336c9766b833f86e3037901510d6d0bfab214fedb31",
+      "snapshot": "snapshots/docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/domain-fields.json",
+      "bytes": 23092,
+      "sha256": "b3ee5de42b5afe88bcd81762c783d1938a6376515f078276f37c5f73e01fb394",
+      "snapshot": "snapshots/docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/domain-fields.json.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/command-fields.json",
+      "bytes": 7543,
+      "sha256": "a178825466b1d9c2f6e2aa179f3da6aac4c0eb63ec1a446f716d94af82952a63",
+      "snapshot": "snapshots/docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/command-fields.json.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/resources.json",
+      "bytes": 2777,
+      "sha256": "6a111eee9e5efc22bf1ebca10341687d7c4d9c33142a7f7316dc8ff6903df9ee",
+      "snapshot": "snapshots/docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/resources.json.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+      "bytes": 5703,
+      "sha256": "fb428ef44bade1d2a0d62766fffd748dfd12798ad02b1d90f6b47082571911ea",
+      "snapshot": "snapshots/docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/consumers.md",
+      "bytes": 19625,
+      "sha256": "b303b12c2e4e588689ef02a91e43453aaea2a61e623cf3421313a6ce5392a0d3",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/consumers.md.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md",
+      "bytes": 22983,
+      "sha256": "aa10187d7f7260dfdb18d4481f7a64939f0673a39c3fddf3426f5d446a0efd4c",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/guides/architecture.md",
+      "bytes": 12598,
+      "sha256": "56a215aa61bcc54cefc91b9591290d1edd59fff2c70890bd59a362d6ff08bec7",
+      "snapshot": "snapshots/docs/guides/architecture.md.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/architecture.md",
+      "bytes": 14211,
+      "sha256": "b31ead6bbae49bcf103316b0850a9e7230704c179a36280f5beedeb34e53191d",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/architecture.md.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/contract-candidate.json",
+      "bytes": 6910,
+      "sha256": "9f24dd6cac7f02e8468115a015798fa68d47eca6911eb06e1547de6a2f17124b",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/contract-candidate.json.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/decision-notes.md",
+      "bytes": 4178,
+      "sha256": "f73e029fe462c84779be335a28463d0cb39bec8cb0db50a5565a475445c76ebc",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/decision-notes.md.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/traceability.md",
+      "bytes": 6705,
+      "sha256": "7349e3128982af67a396c43066fedb23bed30807006f46c994f95bc1c1b1da85",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/traceability.md.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/p4-plan.md",
+      "bytes": 3604,
+      "sha256": "9eaf3a16cc043927ab539d7a54b9ec653827806c16727a5bba21ffb13fd74cf0",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/p4-plan.md.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/p3-task.md",
+      "bytes": 2223,
+      "sha256": "451ba5da8f818b6c80e1a7970e2f89842b5bbec5c2da51057023734ad65d5b1c",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/p3-task.md.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/p2-gate-approval.json",
+      "bytes": 1510,
+      "sha256": "dad76d0b32572e79e844b9294b30c108410dcae4fbb4965e12d7d91634dd5bcd",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/p2-gate-approval.json.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/executor-load.json",
+      "bytes": 2160,
+      "sha256": "c1120df1a41e20c8d87c4de02b872d89be73e666de1d9564f1a5a7c959e0caaa",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/executor-load.json.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/verifier-supply.json",
+      "bytes": 9752,
+      "sha256": "0d0b5e7098811d4f9f54be2e11a2d1125f03f1ab423d2b5b229037157ed2184f",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/verifier-supply.json.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/recorder-supply.json",
+      "bytes": 6534,
+      "sha256": "0a11f9f0fa4747b7afff1a75f89f34a72d6197b309029c686ccc223cef4f861a",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/recorder-supply.json.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/python-open-doc.txt",
+      "bytes": 6086,
+      "sha256": "19982161bd107670448805301c1b830461f93fbe1eb5bcbf2c3b4c394a7c6543",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/python-open-doc.txt.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/python-open-doc-receipt.json",
+      "bytes": 555,
+      "sha256": "5ba3040d808c7eec5eb371b4d4c7f26c0e88dc7544d1e4bcb1228c6619b07566",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/python-open-doc-receipt.json.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_library_codec.py",
+      "bytes": 17570,
+      "sha256": "0415a2b7542a282214bf5469303b6492c5574bdbcb70e2832b4256797c6978ca",
+      "snapshot": "snapshots/skills/fairy/scripts/astrofairy/_library_codec.py.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_cli.py",
+      "bytes": 18714,
+      "sha256": "d728459492f70733114492c82c37c16edd175e653b8619dc44761acda362d401",
+      "snapshot": "snapshots/skills/fairy/scripts/astrofairy/_cli.py.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_paths.py",
+      "bytes": 3103,
+      "sha256": "2b44ab9bd032d5c3a30998c352e62848fd306005daf42f2ffe3e7a18edfc2f49",
+      "snapshot": "snapshots/skills/fairy/scripts/astrofairy/_paths.py.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_maintenance.py",
+      "bytes": 14790,
+      "sha256": "750e3346653d4e6f3ac647d8586e29e3d1a905928c069f5ddf6375d00680ea4c",
+      "snapshot": "snapshots/skills/fairy/scripts/astrofairy/_maintenance.py.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_record_codecs.py",
+      "bytes": 3531,
+      "sha256": "cbe91c9b0f04c8e9de51902dcd31a67f04cceebbdd5432fc4a11d4e57dbb1d62",
+      "snapshot": "snapshots/skills/fairy/scripts/astrofairy/_record_codecs.py.source",
+      "input_manifest": "evidence/review-input-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/obligations-acceptance.json",
+      "bytes": 2355,
+      "sha256": "54b210eaf150f7c7c47a2e875112d172f26a53aea5907c54ecb91eb498880095",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/obligations-acceptance.json.source",
+      "input_manifest": "evidence/review-supplement-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/architecture-v2.md",
+      "bytes": 14669,
+      "sha256": "75ed72ff81c5e8544ca8a8c89a75e5322528202e9ff753a10260c8e7e7c4625e",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/architecture-v2.md.source",
+      "input_manifest": "evidence/review-repair-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/contract-candidate-v2.json",
+      "bytes": 7369,
+      "sha256": "66a756aabd3698e6cb7193f136fea418ac8ce9454347e3598f0ae2f5537ca5a7",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/contract-candidate-v2.json.source",
+      "input_manifest": "evidence/review-repair-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/decision-notes-v2.md",
+      "bytes": 4181,
+      "sha256": "8ec86a12966c69e1f2e45da8cccbcb2f266016c8ecab5c4387101b381412576b",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/decision-notes-v2.md.source",
+      "input_manifest": "evidence/review-repair-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/traceability-v2.md",
+      "bytes": 6988,
+      "sha256": "b50902ce2150ae2b3324c51da31a30d0cbf38b5fe78c3e1e42b85fd52691ba67",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/traceability-v2.md.source",
+      "input_manifest": "evidence/review-repair-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/revision-r1.md",
+      "bytes": 1254,
+      "sha256": "d9da54aeb643451af715dc500b30e223f4f1f0cbc9e4fbc49e9863a5f1e18dac",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/revision-r1.md.source",
+      "input_manifest": "evidence/review-repair-r1/manifest.json"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/b01-user-decision.md",
+      "bytes": 1520,
+      "sha256": "e5d9ce9db9d3775b3e7f3f620c6295b14c3109e740203102c85f78adf4c0b83f",
+      "snapshot": "snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/b01-user-decision.md.source",
+      "input_manifest": "evidence/review-repair-r1/manifest.json"
+    }
+  ],
+  "static_check": {
+    "observed_at_utc": "2026-12-10T12:52:00.804059+00:00",
+    "all_current_snapshot_pairs_match": 69,
+    "input_original62_unchanged": true,
+    "exact_candidate_json_delta": [
+      "/candidate",
+      "/ports/disclosure",
+      "/trusted_context_contract/decision_port"
+    ],
+    "requirements": [
+      {
+        "id": "R01",
+        "line": 7,
+        "mechanism": "Offer固定单资产/purpose；输出值与宿主写文件/实际发送分权",
+        "counterexample_plan": "同资产另一purpose/新Offer、未经授权发送不得借许可",
+        "impact": "新Offer/管理入口/host说明"
+      },
+      {
+        "id": "R02",
+        "line": 8,
+        "mechanism": "whole Bundle冻结、Codec转换后完整文档",
+        "counterexample_plan": "仅正文相同但note/source_ref不同必须拒",
+        "impact": "PackageCodec、认证预览/CLI"
+      },
+      {
+        "id": "R03",
+        "line": 9,
+        "mechanism": "现有pointer/offset分页、完整对象身份/片段说明；不存已读",
+        "counterexample_plan": "大包全字段可取；单pointer读完不能冒全已读",
+        "impact": "_presentation/_documents适配与预算"
+      },
+      {
+        "id": "R04",
+        "line": 10,
+        "mechanism": "可信实际用户入口、完整原输入/id、typed关系",
+        "counterexample_plan": "模型自填clear/allow或旧skip/质量不得入权威",
+        "impact": "_library/control codec/host边界"
+      },
+      {
+        "id": "R05",
+        "line": 11,
+        "mechanism": "Offer store/model/nonce/发生/purpose/whole Bundle，当前头+最终准入",
+        "counterexample_plan": "改来源、同内容新nonce、撤回前后竞争、旧allow重放",
+        "impact": "新kind/head/原输入/Store只读准入"
+      },
+      {
+        "id": "R06",
+        "line": 12,
+        "mechanism": "独立注入grant，精确Ref，只直接登记blob；重算转换",
+        "counterexample_plan": "Library引用Task仍无grant；多嵌引用/缺源/未来流不得展开",
+        "impact": "GraphRead可信管理入口/共享Budget"
+      },
+      {
+        "id": "R07",
+        "line": 13,
+        "mechanism": "B01机械硬拒+可信上下文语义供给，restricted/unknown拒",
+        "counterexample_plan": "实际clear来源不可得或后来已知禁令，allow仍不能通过",
+        "impact": "原MC5保证说明/宿主责任；须用户先采纳"
+      },
+      {
+        "id": "R08",
+        "line": 14,
+        "mechanism": "管理分享可candidate/retired，不改变Task selectable；披露独立",
+        "counterexample_plan": "stable/activation代许可失败；导入无本地披露/激活",
+        "impact": "LibraryView/导入说明/Task创建回归"
+      },
+      {
+        "id": "R09",
+        "line": 15,
+        "mechanism": "唯一Codec不改Package/Bundle2值；新值身份分列",
+        "counterexample_plan": "local转换保留id/profile/知识字段，记录/描述符不得混真证据",
+        "impact": "Codec闭包与导入回归"
+      },
+      {
+        "id": "R10",
+        "line": 16,
+        "mechanism": "先核原id，再CAS决定；最终当前读；exclusive文件创建/只读恢复",
+        "counterexample_plan": "提交unknown、写半截、已有不同/同值、撤回后旧输入重传",
+        "impact": "Store/CLI导出适配，原替换primitive不改"
+      },
+      {
+        "id": "R11",
+        "line": 17,
+        "mechanism": "无分享无常驻步骤/服务；Offer值+1类事实；复用文档/批次",
+        "counterexample_plan": "普通任务不新增确认；大包不重复逐字段问；不新增安装",
+        "impact": "组件边界/预算与可读说明"
+      },
+      {
+        "id": "R12",
+        "line": 18,
+        "mechanism": "一个图、一个提交、独立kind、typed根/关系、派生许可",
+        "counterexample_plan": "造choice假批准/独立批准表/缓存替权威均拒",
+        "impact": "可信manifest、领域codec、LibraryView"
+      },
+      {
+        "id": "R13",
+        "line": 19,
+        "mechanism": "下述共享影响矩阵，原S4和跨片均承接",
+        "counterexample_plan": "共享模型/权限变更不能仅跑export例即收口",
+        "impact": "机械契约/切片/汇合/正式S4复核"
+      },
+      {
+        "id": "R14",
+        "line": 20,
+        "mechanism": "既有P2实证和本轮静态推导分列，B01条件与限界保留",
+        "counterexample_plan": "不能用设计D或计划例替产品/真人/平台接受",
+        "impact": "独立D/F2、P4/P5、S4/S6与评估"
+      }
+    ],
+    "unexecuted_P4_plan": [
+      {
+        "id": "T01",
+        "line": 7,
+        "requirements": [
+          "R01",
+          "R05"
+        ],
+        "scenario": "同Offer同值同purpose；另一purpose/nonce/store/model/发生",
+        "expected": "只前者可原样重取；后者必须新审阅/许可",
+        "executed": false
+      },
+      {
+        "id": "T02",
+        "line": 8,
+        "requirements": [
+          "R02",
+          "R09"
+        ],
+        "scenario": "改source_ref、note、依赖、profile条目；正文不变",
+        "expected": "whole Bundle绑定检出，禁止仅比package/正文",
+        "executed": false
+      },
+      {
+        "id": "T03",
+        "line": 9,
+        "requirements": [
+          "R02",
+          "R03"
+        ],
+        "scenario": "大Bundle逐pointer/片段完整重组；只读正文或摘要",
+        "expected": "机制可全取；不得生成已读/理解事实",
+        "executed": false
+      },
+      {
+        "id": "T04",
+        "line": 10,
+        "requirements": [
+          "R04",
+          "R08",
+          "R12"
+        ],
+        "scenario": "真实转交vs模型草稿、choice/activation/quality/skip",
+        "expected": "无真实本次输入不能形成有效披露",
+        "executed": false
+      },
+      {
+        "id": "T05",
+        "line": 11,
+        "requirements": [
+          "R04",
+          "R05",
+          "R10"
+        ],
+        "scenario": "同id同规范输入、同id异输入；撤回后重放旧allow",
+        "expected": "返回原提交/当前false，异输入冲突；不复活/不重写文件",
+        "executed": false
+      },
+      {
+        "id": "T06",
+        "line": 12,
+        "requirements": [
+          "R05",
+          "R10"
+        ],
+        "scenario": "allow/deny/revoke各排列，两个expected相同并发提交",
+        "expected": "一前态不能无条件都成功覆盖，明确stale/原重放效力",
+        "executed": false
+      },
+      {
+        "id": "T07",
+        "line": 13,
+        "requirements": [
+          "R05"
+        ],
+        "scenario": "revoke在最终准入之前/之后",
+        "expected": "之前拒；之后只阻断后续，明确在途边界",
+        "executed": false
+      },
+      {
+        "id": "T08",
+        "line": 14,
+        "requirements": [
+          "R06",
+          "R09"
+        ],
+        "scenario": "Library无Task grant、跨store、坏Ref/缺blob、文本伪Ref、引用未来流",
+        "expected": "先grant，严格类型，直接blob集闭合，不扩读",
+        "executed": false
+      },
+      {
+        "id": "T09",
+        "line": 15,
+        "requirements": [
+          "R06",
+          "R11"
+        ],
+        "scenario": "多证据/多reader累计预算、过大外层Bundle、期限",
+        "expected": "共享预算/消费点拒绝，不按条目刷新额度",
+        "executed": false
+      },
+      {
+        "id": "T10",
+        "line": 16,
+        "requirements": [
+          "R07"
+        ],
+        "scenario": "clear实际可信供给；restricted/unknown/来源不可信/后来禁令",
+        "expected": "后四种都拒绝，即使有allow；clear不冒客观权利证明",
+        "executed": false
+      },
+      {
+        "id": "T11",
+        "line": 17,
+        "requirements": [
+          "R08",
+          "R09"
+        ],
+        "scenario": "candidate/retired管理分享vs普通Task选用；同Bundle重复导入",
+        "expected": "管理分享不加采用/激活；导入仍candidate/保留已有质量，不移植许可",
+        "executed": false
+      },
+      {
+        "id": "T12",
+        "line": 18,
+        "requirements": [
+          "R09",
+          "R13"
+        ],
+        "scenario": "local转换保留id/note/profile/知识字段、source/transport/bundle/local四身份",
+        "expected": "唯一Codec、逐原值核；不能删字段或写回原包",
+        "executed": false
+      },
+      {
+        "id": "T13",
+        "line": 19,
+        "requirements": [
+          "R10"
+        ],
+        "scenario": "决定commit已成但回执丢失、commit未知/rollback",
+        "expected": "先按原id识别，不造新allow或把unknown报成功",
+        "executed": false
+      },
+      {
+        "id": "T14",
+        "line": 20,
+        "requirements": [
+          "R10"
+        ],
+        "scenario": "新文件、已有同值/异值、竞争创建、重定向目标",
+        "expected": "排他创建；已有合法同值仅verified-existing；异值/无法核不覆盖",
+        "executed": false
+      },
+      {
+        "id": "T15",
+        "line": 21,
+        "requirements": [
+          "R10",
+          "R14"
+        ],
+        "scenario": "创建后部分写/flush异常、效果已成响应丢失",
+        "expected": "保留失败/unknown与预期身份，只读核；不盲删/重写/发送",
+        "executed": false
+      },
+      {
+        "id": "T16",
+        "line": 22,
+        "requirements": [
+          "R08",
+          "R13"
+        ],
+        "scenario": "完整备份/新typed根漏失、恢复旧allow无revoke",
+        "expected": "漏根/错model拒；恢复不自动执行、反回滚限界明示、现行host gate仍必须",
+        "executed": false
+      },
+      {
+        "id": "T17",
+        "line": 23,
+        "requirements": [
+          "R12",
+          "R13"
+        ],
+        "scenario": "把Offer缓存/文件/派生状态当许可；Task/HTTP想取管理grant",
+        "expected": "唯一图头权威，普通入口不能扩大scope或读管理原话",
+        "executed": false
+      },
+      {
+        "id": "T18",
+        "line": 24,
+        "requirements": [
+          "R11",
+          "R13",
+          "R14"
+        ],
+        "scenario": "新model同源回验Task/学习/identity/CLI/备份读面",
+        "expected": "不能以旧回执冒新版本，原S4两错误和历史未知实际承接",
+        "executed": false
+      }
+    ],
+    "methods_unchanged": 10,
+    "mechanical_limit": "Static identity/table/JSON-diff checks only. No implementation/model experiment, dynamic concurrency, I/O or product test."
+  },
+  "original_open_finding": {
+    "id": "F-SH-P3-01",
+    "severity": "medium",
+    "status": "OPEN",
+    "affected_criteria": [
+      "D03",
+      "D07"
+    ],
+    "object_version": "AFKG-SH-P3-v1",
+    "locations": [
+      "contract-candidate.json:100–102",
+      "contract-candidate.json:109–110",
+      "architecture.md:40/50–54"
+    ],
+    "evidence": "disclosure is declared (canonical command, trusted actual-user relay), while allow independently requires current read grant/complete local-source resolution and B01 contextual clear. No mapping declares relay contains that read/privacy operation context; prepare/export explicitly name it.",
+    "counterexample": "Fresh actual-user relay and an Offer with local evidence, but no current trusted read/semantic context at decision invocation. Reusing prepare state or a global/cached context is excluded by the same draft; the two-argument port cannot uniquely supply required allow checks.",
+    "impact": "Permission/input port contract not closed; coding would have to choose unlisted context supply or omit mandatory checks.",
+    "requested_disposition": "Explicitly supply the existing required operation context (separate argument or named unified trusted-context fields), including ownership/source/budget/deadline and allow-versus-deny/revoke requirements. Preserve B01 as pending user decision and original numerical/scope boundaries.",
+    "mechanical_conversion": "Future interface/dependency check + P4 missing/stale context negative for allow, legal deny/revoke with unavailable source; no tool or product fix implemented here.",
+    "prompt_contact": "Parent later sent the same port ambiguity as a target question, not a score. This actual hint contact is disclosed; finding is grounded in the admitted literal port/admission text, not the parent message."
+  },
+  "time_policy": "Actual host request-return bounds or script observation timestamps retained where captured; middle own working-write event has no independently captured exact UTC. Do not invent precise OS execution times.",
+  "private_policy": "Private method bodies omitted; machine roots normalized to declared aliases, actual tool chunks locate original command/output. Complete returned text kept once here.",
+  "scope": "Static reading/parsing/identity only; no product imports, new implementation, synthetic experiment, model/state-machine execution or network.",
+  "recorded_at_utc": "2026-12-10T12:57:32.255Z"
+}

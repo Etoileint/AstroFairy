@@ -1,0 +1,34 @@
+[
+  [
+    "notes",
+    [
+      "-m",
+      "dev.notes",
+      "check"
+    ]
+  ],
+  [
+    "evidence",
+    [
+      "-m",
+      "dev.evidence",
+      "check"
+    ]
+  ],
+  [
+    "structure",
+    [
+      "-c",
+      "import sys; from dev.check import structural_checks; errors=structural_checks(); print(errors); sys.exit(bool(errors))"
+    ]
+  ],
+  [
+    "skill",
+    [
+      "-m",
+      "skills_ref.cli",
+      "validate",
+      "skills/fairy"
+    ]
+  ]
+]

@@ -1,0 +1,63 @@
+Public output projection: ${PROJECT}/${STDLIB} replace project/provider roots; raw remains in task-owned ignored root.
+I001 [*] Import block is un-sorted or un-formatted
+  --> skills/fairy/scripts/astrofairy/_store.py:1:1
+   |
+ 1 | / from __future__ import annotations
+ 2 | |
+ 3 | | import hashlib
+ 4 | | import os
+ 5 | | import sqlite3
+ 6 | | import tempfile
+ 7 | | import time
+ 8 | | import uuid
+ 9 | | from contextlib import contextmanager
+10 | | from datetime import UTC, datetime
+11 | | from pathlib import Path
+12 | | from typing import TYPE_CHECKING, Any
+13 | |
+14 | | from astrofairy._contracts import (
+15 | |     MAX_CONTENT_BYTES,
+16 | |     STREAM_CHUNK_BYTES,
+17 | |     canonical,
+18 | |     content_ref,
+19 | |     digest,
+20 | |     member_value,
+21 | |     parse_json,
+22 | |     strings,
+23 | | )
+24 | | from astrofairy._errors import FairyError, _CoreError
+25 | | from astrofairy._graph import (
+26 | |     Commit,
+27 | |     CommitAuthority,
+28 | |     GraphHistory,
+29 | |     _commit_work,
+30 | |     _model,
+31 | |     _READ_DEADLINE,
+32 | |     _read_operation,
+33 | |     _work,
+34 | |     capture_heads,
+35 | |     expand_reference,
+36 | |     model_identity,
+37 | |     parse_commit,
+38 | |     select_history,
+39 | |     validate_authority,
+40 | | )
+41 | | from astrofairy._limits import LIMITS, Budget
+42 | | from astrofairy._paths import native_path
+   | |_________________________________________^
+43 |
+44 |   if TYPE_CHECKING:
+   |
+help: Organize imports
+   |
+25 | from astrofairy._graph import (
+26 +     _READ_DEADLINE,
+27 |     Commit,
+--------------------------------------------------------------------------------
+31 |     _model,
+   -     _READ_DEADLINE,
+32 |     _read_operation,
+   |
+
+Found 1 error.
+[*] 1 fixable with `--fix`.

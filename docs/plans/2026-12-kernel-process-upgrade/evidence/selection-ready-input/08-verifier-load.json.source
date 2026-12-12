@@ -1,0 +1,68 @@
+{
+  "artifact_type": "verifier-method-load-receipt",
+  "unit_identity": "/root/awm_intake_verifier",
+  "role": "verifier",
+  "time_utc": "2026-12-08T19:44:47.541766+00:00",
+  "state": "ready-for-formal-review-input; review-not-started",
+  "project_head_at_load": "83e5806831068a8ad2e06ab599da65c134d3bb01",
+  "external_method_head_at_load": "a5d0bda5d541e78fd9eef9c5237d645383fdb5be",
+  "loaded_project_governance": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "304331adf8d58b222040e8f5a601734fc4df684bf8e5346e446758d82526b2c5"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "feb8b5aaf6e7310967022d3bf078fe03687802f69b56ae357ac0128b088a7d33"
+    }
+  ],
+  "loaded_external_method": [
+    {
+      "identity": "authorized external router",
+      "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6"
+    },
+    {
+      "identity": "awm/SKILL.md",
+      "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297"
+    },
+    {
+      "identity": "awm/PROTOCOL.md",
+      "version": "v1.2.0",
+      "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06"
+    },
+    {
+      "identity": "awm/FORMATS.md",
+      "version": "v0.2",
+      "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce"
+    },
+    {
+      "identity": "awm-verifier/SKILL.md",
+      "sha256": "8294ced8222c27691d5975e248181ea7625cc4143a9c7e0e5c7c89cca428939f"
+    }
+  ],
+  "three_axis_predeclaration": {
+    "structural_distance": "New isolated child context; not the object producer; no implementation or prior review context inherited.",
+    "information_isolation": "Only assigned governance/method sources read; no submitted object or other review/self-check read. Final allow/deny list and reverse scan pending formal input.",
+    "perspective": "Same general-purpose AI technical perspective explicitly declared; no different-model independence claimed."
+  },
+  "role_separation": {
+    "executor": "/root",
+    "recorder": "/root/awm_recorder",
+    "arbiter": "maintainer user"
+  },
+  "capability_floor": "Loaded original method and verifier package and can execute the prescribed bounded review workflow.",
+  "limits": [
+    "Role approval is not entry-gate approval.",
+    "Formal task, object/version anchor, criteria, allow/deny surface and report destination pending.",
+    "STATUS.md deliberately deferred until the formal permitted surface to avoid prior-review contamination; no implementation performed.",
+    "No optional conditional source triggered at this load-only stage; method definition and other role packages not read.",
+    "Identity authenticity and independence remain declared properties, not host-attested proof.",
+    "No formal records, design, product, service, business data, installation, commit or publication changed."
+  ],
+  "read_trajectory": [
+    "AGENTS.md + CONTRIBUTING.md: complete original text",
+    "AWM method and verifier originals: initial combined tool response truncated; method/protocol re-read completely, formats completed using full and tail reads",
+    "External router: original read completed in two ranges, 1-145 and 146-282",
+    "Git revision and method checksum metadata only; no diff or working-tree content beyond the listed files"
+  ]
+}

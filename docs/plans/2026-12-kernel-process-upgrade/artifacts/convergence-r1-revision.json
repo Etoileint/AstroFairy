@@ -1,0 +1,81 @@
+{
+  "format": 1,
+  "recorded_at_utc": "2026-12-09T00:40:09.386969+00:00",
+  "object": "AFKG-CV-001 v2",
+  "base_manifest_sha256": "de9b96bb3d1752e9a643dcf5094f610e37e04226c0eaf9824c6af49a57ed95ca",
+  "loading_supplement_sha256": "0178855305d5297effc4fbebc3847f8b7ba9306bc34fd202f3dd2946e80f994f",
+  "finding": {
+    "id": "F-CV-01",
+    "severity": "minor",
+    "location": "convergence/forward-coverage.json O02 and corresponding md row",
+    "problem": "O02 includes explicit HTTP configuration but forward steps listed procurement/browser only; approved S0.03 actual parameter implementation was missing from the evidence row",
+    "repair": "convergence-v2 forward O02 adds exact S0.03 L19 with original action/check text; md/json synchronized",
+    "affected": "forward-coverage O02; independent convergence reassesses the whole eight-criterion judgement, no producer-minimized scope",
+    "mechanization": "B-CV-01 -> O03/S0.03 output-step/path/owner/line identity checks and omitted required mapping negative fixture; semantic coverage remains independent human/AI review",
+    "independent_state": "candidate repair, not yet independently closed"
+  },
+  "unchanged": "all86 old sources/snapshots, old12 candidates, approved7 mechanical-v4 files/shared specs, output inventory and requirements remain byte identical; v2 other differences only current object version text",
+  "current_files": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence-v2/README.md",
+      "bytes": 4516,
+      "sha256": "b30c10ced5305365959fd528ca31dbf1992fc2a5e0a69cf5bdfa39c85e23ba90"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence-v2/execution-supply.json",
+      "bytes": 7590,
+      "sha256": "a91f31a293b569cc8a1893154f5425887127c6c4c1ad90ae9fc900fd9d04fdc4"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence-v2/execution-supply.md",
+      "bytes": 5840,
+      "sha256": "9ad0116e17d55969e90526fa863dd2332d1d266af523b76abea24cf53e4de29c"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence-v2/forward-coverage.json",
+      "bytes": 44702,
+      "sha256": "07e164d198172b0aef8cacd624f667d96769e194457b2ebe9b847eb3af6c57c0"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence-v2/forward-coverage.md",
+      "bytes": 4177,
+      "sha256": "4df7f2018420e281a8b426bf1f37ec4a19dc4b882810b0f1946e769b84c27a65"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence-v2/interfaces.json",
+      "bytes": 146098,
+      "sha256": "f61a2be01789e5118aef58af41416a1a9e6126791777fa6d05c5da843b3b48c4"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence-v2/interfaces.md",
+      "bytes": 14562,
+      "sha256": "4f4b597663a5a6faeab28cece687f455e1e3e508a345f7904c05ba6e7992a74f"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence-v2/obligations.json",
+      "bytes": 13188,
+      "sha256": "84dc384587a6809fe8d83254b4516e406b726b7ac555494380c5d9facf2a054b"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence-v2/obligations.md",
+      "bytes": 5133,
+      "sha256": "4c752b05aee9fd4308484d7b821c4c45e6bc54c213dd090125af9b2be2df25e8"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence-v2/reverse-anchors.json",
+      "bytes": 31192,
+      "sha256": "323a9178c408746a61b04ec53bf8706f70760695fa6a408706a111c74593ead8"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence-v2/reverse-anchors.md",
+      "bytes": 2747,
+      "sha256": "7a0b4c866c777a57c9a14ef952cea0690e97ee2c604e133937331f5e06235156"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence-v2/task.md",
+      "bytes": 4598,
+      "sha256": "b2e1e43ed8541a57c7802e047f569e3d5253de2c0c60a5e726fade74ac634af2"
+    }
+  ],
+  "gate_scope": "G-AFKG-CV-001/user S0 authorization still pending; no product/installs/services"
+}

@@ -1,0 +1,12 @@
+unformatted: File would be reformatted
+   --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py:142:44
+    |
+141 |         self.store.connection.execute("DELETE FROM graph_relations")
+    -         status, _, raw = self.live.request(
+    -             "/v1/record", args, headers={"If-None-Match": headers["etag"]}
+    -         )
+142 +         status, _, raw = self.live.request("/v1/record", args, headers={"If-None-Match": headers["etag"]})
+143 |         self.assertEqual((status, json.loads(raw)["error"]["code"]), (503, "integrity_failure"))
+    |
+
+1 file would be reformatted, 13 files already formatted

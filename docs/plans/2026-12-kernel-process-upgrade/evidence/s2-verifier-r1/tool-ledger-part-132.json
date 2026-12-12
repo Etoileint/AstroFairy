@@ -1,0 +1,14 @@
+{
+  "number": 132,
+  "host_tool_receipt": {
+    "purpose": "current v6 bounded remaining native workflow/offline assets/locks/metadata/version/no-cache Ruff and full configured mypy own-cache chain, sequential to avoid origin-ledger races",
+    "cmd": "python3 -B - <<'PY'\nimport runpy\nfrom pathlib import Path\nr=runpy.run_path('.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/run_tool_v6.py');base=Path.cwd()/'.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6';cache=base/'mypy-cache-current';assert not cache.exists()\njobs=[('native-dev-workflow',['-m','dev.run_tests','dev/tests','.','test_process_workflow.py'],180),('offline-assets-check',['dev/check_process_assets.py'],60),('offline-lock-check',['dev/lock_dependencies.py','--check'],180),('metadata-check',['dev/sync_metadata.py','--check'],60),('ruff-version',['-m','ruff','--version'],60),('mypy-version',['-m','mypy','--version'],60),('ruff-check-no-cache',['-m','ruff','check','--no-cache','skills/fairy/scripts','dev'],120),('ruff-format-no-cache',['-m','ruff','format','--check','--no-cache','skills/fairy/scripts','dev'],120),('mypy-current-own-cache',['-m','mypy','--no-incremental','--cache-dir',str(cache)],180)]\nfor name,args,timeout in jobs:\n row=r['run'](name,args,timeout=timeout)\n if row['exit_code']!=0:print('ACTUAL_NONZERO_'+name,flush=True)\nPY",
+    "workdir": "<PROJECT>",
+    "chunk_id": "f03f87",
+    "wall_time_seconds": 1.001765475,
+    "session_id": 81656,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "limits": "Actual host receipt. Truncated output and uncaptured host UTC are not inferred; product dual-time/env/output originals are separately bound. Private method text is not copied."
+}

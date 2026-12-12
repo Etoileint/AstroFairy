@@ -1,0 +1,37 @@
+[
+  {
+    "command": "timeout 600 env PYTHONDONTWRITEBYTECODE=1 .evaluation/kernel-process/afkg-20261209/env/bin/python -B dev/check_process_plan_evidence.py --input docs/plans/2026-12-kernel-process-upgrade/evidence/s0-review-input-r1-v4/manifest.json --role-loads docs/plans/2026-12-kernel-process-upgrade/artifacts/s0/loading-bindings.json --references docs/plans/2026-12-kernel-process-upgrade/artifacts/s0/reference-bindings.json --method-source <AUTHORIZED_EXTERNAL_METHOD_ROOT> --require-original --out docs/plans/2026-12-kernel-process-upgrade/evidence/s0-verifier-r1/formal-loading-v4.json",
+    "private_root_alias_required": true,
+    "chunk_id": "7244dd",
+    "wall_time_seconds": 0.213385812,
+    "exit_code": 0,
+    "original_token_count": 10,
+    "output": "{\"status\": \"verified\", \"exit_code\": 0}\n",
+    "original_returned_command_text_sha256": "fb279c28e38e95a74e316b29c799f2c9047c0d8c9d303e175264966dcc30181e",
+    "original_returned_output_text_sha256": "658a56b1b450e9a682e12d9f7c42453a03093d5edd07f853fe5d44d5208f0102",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  },
+  {
+    "command": "timeout 600 python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib,json,stat\np=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/s0-review-input-r1-v4/manifest.json');d=json.loads(p.read_text());bad=[]\nfor kind,rows in [('source',d['files']),('attachment',d['attachments'])]:\n for r in rows:\n  for side,q in ([('source',Path(r['path'])),('snapshot',p.parent/r['snapshot'])] if kind=='source' else [('attachment',Path(r['path']))]):\n   h=hashlib.sha256();size=0\n   with q.open('rb') as f:\n    while b:=f.read(4*1024*1024):h.update(b);size+=len(b)\n   if h.hexdigest()!=r['sha256'] or size!=r['bytes'] or q.is_symlink() or not stat.S_ISREG(q.lstat().st_mode):bad.append({'path':str(q),'side':side})\nprint(json.dumps({'final_manifest_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'sources':len(d['files']),'source_snapshot_sides':len(d['files'])*2,'attachments':len(d['attachments']),'bad':bad,'component_execution_not_implied':True}));assert not bad\nPY",
+    "private_root_alias_required": false,
+    "chunk_id": "378231",
+    "wall_time_seconds": 0.719472965,
+    "exit_code": 0,
+    "original_token_count": 53,
+    "output": "{\"final_manifest_sha256\": \"1fb2cc366e49137cad2c822331068e089e4987006887a28eebf066c2691271e5\", \"sources\": 496, \"source_snapshot_sides\": 992, \"attachments\": 60, \"bad\": [], \"component_execution_not_implied\": true}\n",
+    "original_returned_command_text_sha256": "b3dc855e32e20c6aec94643c34509be65144d84d381cd86cf3f1c4a454a3d7c8",
+    "original_returned_output_text_sha256": "97dfaf92c7ead125302d7d09088995b3aec252290d60f751b3378df53e138763",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  },
+  {
+    "command": "timeout 600 env PYTHONDONTWRITEBYTECODE=1 .evaluation/kernel-process/afkg-20261209/env/bin/python -B - <<'PY'\nfrom pathlib import Path\nfrom packaging.requirements import Requirement\nfrom importlib.metadata import version\nimport json\nrows=[]\nfor line in Path('requirements-dev.lock').read_text(encoding='utf-8').splitlines():\n text=line.strip()\n if not text or text.startswith('#'):continue\n req=Requirement(text)\n if req.marker is None or req.marker.evaluate():\n  installed=version(req.name);rows.append({'requirement':text,'installed':installed,'matches':installed in req.specifier})\nprint(json.dumps({'active_declared_dev_roots':rows,'all_matches':all(r['matches'] for r in rows)}));assert all(r['matches'] for r in rows)\nPY",
+    "chunk_id": "ba7247",
+    "wall_time_seconds": 0.044999605,
+    "exit_code": 0,
+    "original_token_count": 439,
+    "output": "{\"active_declared_dev_roots\": [{\"requirement\": \"ast_serialize==0.13.1\", \"installed\": \"0.13.1\", \"matches\": true}, {\"requirement\": \"build==1.6.1\", \"installed\": \"1.6.1\", \"matches\": true}, {\"requirement\": \"click==8.5.0\", \"installed\": \"8.5.0\", \"matches\": true}, {\"requirement\": \"librt==0.16.0\", \"installed\": \"0.16.0\", \"matches\": true}, {\"requirement\": \"mypy==2.4.0\", \"installed\": \"2.4.0\", \"matches\": true}, {\"requirement\": \"mypy_extensions==1.1.0\", \"installed\": \"1.1.0\", \"matches\": true}, {\"requirement\": \"packaging==26.3\", \"installed\": \"26.3\", \"matches\": true}, {\"requirement\": \"pathspec==1.1.1\", \"installed\": \"1.1.1\", \"matches\": true}, {\"requirement\": \"pip==25.0.1\", \"installed\": \"25.0.1\", \"matches\": true}, {\"requirement\": \"pyproject_hooks==1.3.3\", \"installed\": \"1.3.3\", \"matches\": true}, {\"requirement\": \"python-dateutil==4.0.0\", \"installed\": \"4.0.0\", \"matches\": true}, {\"requirement\": \"ruff==0.17.3\", \"installed\": \"0.17.3\", \"matches\": true}, {\"requirement\": \"setuptools==84.2.1\", \"installed\": \"84.2.1\", \"matches\": true}, {\"requirement\": \"setuptools-scm==10.3.4\", \"installed\": \"10.3.4\", \"matches\": true}, {\"requirement\": \"six==1.17.0\", \"installed\": \"1.17.0\", \"matches\": true}, {\"requirement\": \"skills-ref==0.1.1\", \"installed\": \"0.1.1\", \"matches\": true}, {\"requirement\": \"strictyaml==1.7.3\", \"installed\": \"1.7.3\", \"matches\": true}, {\"requirement\": \"types-jsonschema==4.26.0.20261006\", \"installed\": \"4.26.0.20261006\", \"matches\": true}, {\"requirement\": \"tzdata==2026.6\", \"installed\": \"2026.6\", \"matches\": true}, {\"requirement\": \"uv==0.13.7\", \"installed\": \"0.13.7\", \"matches\": true}, {\"requirement\": \"vcs-versioning==2.6.0\", \"installed\": \"2.6.0\", \"matches\": true}, {\"requirement\": \"wheel==0.48.0\", \"installed\": \"0.48.0\", \"matches\": true}], \"all_matches\": true}\n",
+    "original_returned_command_text_sha256": "1f10de5739e267fea1d3e70f90bd6af57f86cba19160e86ba01aa86dacc5679e",
+    "original_returned_output_text_sha256": "94c8bbbe7609b2f6348ec2955923477927b3b14d83a4f15996fc329d69e1846b",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  }
+]

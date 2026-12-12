@@ -1,0 +1,12 @@
+E501 Line too long (112 > 110)
+   --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_lifecycle.py:389:111
+    |
+387 |             patch("time.monotonic", side_effect=lambda: clock[0]),
+388 |             patch("threading.Thread", side_effect=lambda target, **_kwargs: SimpleNamespace(start=target)),
+389 |             patch("astrofairy._viewer_runtime.os._exit", side_effect=lambda _code: exit_times.append(clock[0])),
+    |                                                                                                               ^^
+390 |         ):
+391 |             _watch(app, lambda: close_times.append(clock[0]), Unfinished())
+    |
+
+Found 1 error.

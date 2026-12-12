@@ -59,11 +59,11 @@ behavior, resolve the design question, and update current guidance without rewri
 | Responsibility | Owner |
 |---|---|
 | Main skill and conditional instructions | `skills/fairy/SKILL.md`, `skills/fairy/references/` |
-| Protocol parsing and state/admission | `_contracts.py`, `_kernel.py` |
-| Durable events, content and runtime composition | `_store.py`, `_runtime.py` |
-| Delivery projection and BagIt integration | `_delivery.py` |
+| Protocol parsing and task admission | `_contracts.py`, `_kernel.py`, `_task_commands.py`, `_task_work.py` |
+| Sealed graph facts, content and runtime composition | `_graph.py`, `_store.py`, `_runtime.py` |
+| Delivery preparation, projection and BagIt | `_task_delivery.py`, `_delivery.py` |
 | Reusable assets and derived retrieval | `_library.py`, `_search.py` |
-| Response documents, selected reads and state recovery | `_documents.py`, `_presentation.py`, `_maintenance.py` |
+| Task packets, documents, selected reads and recovery | `_task_presentation.py`, `_documents.py`, `_presentation.py`, `_maintenance.py` |
 | Explicit resource safeguards | `_limits.py` and ResourcePolicy |
 | Runtime regression tests | `skills/fairy/scripts/astrofairy/tests/` |
 | Build, lock, metadata and development checks | `dev/`, `dev/tests/` |
@@ -120,6 +120,12 @@ an empty-library response still does not prove that the real fixed model was dow
 works. Set `ASTROFAIRY_MODEL_CACHE` for learning evaluation too. Real E5 has substantial disk/memory cost; see
 the measured [release limits](docs/releases/v0.1.0a2.md). The evaluation scripts currently use Unix
 resource accounting. Do not infer Windows/macOS or native-agent coverage from these Linux runs.
+
+The current retrieval corpus is `dev/retrieval_eval/af-retrieval-v2.json`; its typed external fixture
+claims preserve v1's text, queries and labels. The original v1 remains historical data. Current graph
+budgets apply together with inherited payload limits: earlier measurements do not prove that every
+individual ceiling can be reached simultaneously. Contract tests of the evaluation adapters exercise
+synthetic tasks and typed Library facts; they do not execute or certify the real E5 model.
 
 For installation integration, install the verified skills CLI locally following the version and Node
 requirements in the README, then use `dev/check_installation.py --help`. Pass actual `--node`,

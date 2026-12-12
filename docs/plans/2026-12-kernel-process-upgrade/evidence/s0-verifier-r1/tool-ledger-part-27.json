@@ -1,0 +1,35 @@
+[
+  {
+    "command": "timeout 600 env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s0-verifier-r1/frozen-v1-package .evaluation/kernel-process/afkg-20261209/env/bin/python -B - <<'PY'\nfrom pathlib import Path\nimport subprocess,sys,json\nhome=Path('.evaluation/kernel-process/afkg-20261209/s0-verifier-r1/cli-guard/audit-home');p=subprocess.run([sys.executable,'-B','-m','astrofairy','--home',str(home),'audit-state'],capture_output=True,timeout=30,check=False);print(json.dumps({'correction':'previous audit token was verifier argv error; actual native command is audit-state','exit_code':p.returncode,'stdout':p.stdout.decode(),'stderr':p.stderr.decode(),'home_exists':home.exists()}))\nPY",
+    "chunk_id": "046717",
+    "wall_time_seconds": 0.150807437,
+    "exit_code": 0,
+    "original_token_count": 98,
+    "output": "{\"correction\": \"previous audit token was verifier argv error; actual native command is audit-state\", \"exit_code\": 1, \"stdout\": \"{\\\"details\\\":{\\\"creates_store\\\":false,\\\"required\\\":\\\"S1/S2 integration\\\",\\\"stage\\\":\\\"S0\\\"},\\\"error\\\":\\\"not_ready\\\",\\\"message\\\":\\\"Process graph contracts are prepared; storage and task runtime integration is not complete\\\"}\\n\", \"stderr\": \"\", \"home_exists\": false}\n",
+    "original_returned_command_text_sha256": "a9f063d983f06ec31a2f5635f5a60f050c57a8658bb928d526742ad1af133362",
+    "original_returned_output_text_sha256": "91b769418c74600a7ec9e20d93eda35015b89f444d932d365211727e2597feb4",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  },
+  {
+    "command": "timeout 600 python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-review-r1.md')\nwith p.open('a',encoding='utf-8') as f:\n f.write('\\nF-EX-S0-02，中等，S0-E06：固定Chromium采购完整三方通知尚缺当前一手载体；主许可与ffmpeg COPYING不足以证明全部组件覆盖。ZIP/cache逐字比对无差，3个pak分解检索有界未取得完整通知，不能外推全二进制绝对不存在。精确补证已请求。\\n\\nF-EX-S0-03，中等，S0-E04：helper删除整个coverage仍正式exit0；同时删除required行及mapping且冻结policy保留原必需行也exit0。后者工具140ef8/exit0，原v1 helper.snapshot与全新合成fixture，无暂停live读取。可机械化：必填coverage且将必需集合绑定已批准policy，补两类删除负例。\\n\\nF-EX-S0-04，轻微，S0-E08：RC2两个UTC字段仅utf8-text；实际Assessment observed_at=not-a-time接受（a5eed0）。可机械化：明示UTC类型及有效/非法日期/无时区/非UTC反例。不要求提前实现assessment引擎。\\n\\n当前按执行者请求暂停5个live源（model、graph、两owner测试及plan-evidence helper），等精确修订补面。补面前定向契约探针仅用原423快照核SHA派生的新独立包副本；测试模块__file__已核。\\n\\n原v1两owner15+9项通过；独立51个schema形式合法、52预算值匹配、47数字边界拒绝；静态原件/完整Cytoscape与Waitress内嵌通知离线校验通过。全部均有限核面，不代当前待修字段/采购供给或整版产品通过。\\n')\nprint('Progress and four open findings persisted; final opinion pending')\nPY",
+    "chunk_id": "217616",
+    "wall_time_seconds": 6.8746e-05,
+    "exit_code": 0,
+    "original_token_count": 17,
+    "output": "Progress and four open findings persisted; final opinion pending\n",
+    "original_returned_command_text_sha256": "69f46ed8b5d018d44740fae394ef95fefd624c885cdb0dca9250209a19448681",
+    "original_returned_output_text_sha256": "54f8c91f5639a4b2b18f141b80bf0b8e8f2febf529c9556c8f82f2145b602c7b",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  },
+  {
+    "command": "timeout 600 python3 - <<'PY'\nfrom pathlib import Path,PurePosixPath\nimport json,os,stat\nroot=Path('.').resolve();base=root/'docs/plans/2026-12-kernel-process-upgrade/evidence/s0-review-input-r1';d=json.loads((base/'manifest.json').read_text());bad=[];seen=set();sides=0\nfor kind,rows in [('source',d['files']),('attachment',d['attachments'])]:\n for row in rows:\n  if (kind,row['path']) in seen:bad.append(['duplicate',row['path']])\n  seen.add((kind,row['path']))\n  for anchor,name in [(root,row['path'])]+([(base,row['snapshot'])] if kind=='source' else []):\n   rel=PurePosixPath(name)\n   if rel.is_absolute() or '..' in rel.parts or '\\\\' in name:bad.append(['invalid path',name]);continue\n   target=anchor\n   for part in rel.parts:\n    target=target/part\n    if target.is_symlink():bad.append(['symlink',name])\n   if not stat.S_ISREG(target.lstat().st_mode):bad.append(['not regular',name])\n   sides+=1\nprint(json.dumps({'lexical_and_lstat_sides':sides,'unique_source_paths':len(d['files']),'bad':bad,'content_read':'none; metadata-only path audit, including intentionally paused live paths'}))\nassert not bad\nPY",
+    "chunk_id": "35d59f",
+    "wall_time_seconds": 0.015720987,
+    "exit_code": 0,
+    "original_token_count": 42,
+    "output": "{\"lexical_and_lstat_sides\": 898, \"unique_source_paths\": 423, \"bad\": [], \"content_read\": \"none; metadata-only path audit, including intentionally paused live paths\"}\n",
+    "original_returned_command_text_sha256": "cccb0514b0f51c8081c967b1d9a9908de4f79f7b0f413a13e98a574360c35918",
+    "original_returned_output_text_sha256": "791f71e2c16886a759b6a4a13b63723ef906c37c1666d4cad4fd66533bf1432a",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  }
+]

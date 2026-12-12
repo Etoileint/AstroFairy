@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "recorded_at": "2026-12-08T11:39:33.220130+00:00",
+  "kind": "current-runtime-synthetic-full-replay-baseline",
+  "attempt": 2,
+  "source_files": [
+    {
+      "path": "skills/fairy/scripts/astrofairy/_store.py",
+      "sha256": "522b2c821c454755f5b594f3c362ef993b76a357572425f0d1704d06dc6b0680"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_kernel.py",
+      "sha256": "4c227f32b64226838078efe990b70d05769448cc9d41c386fa7d94b280d6ab42"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_contracts.py",
+      "sha256": "0da5917a0cfe890c20905f42332de140afc1b49799ec8aa384544e4a96af15a7"
+    }
+  ],
+  "samples": [
+    {
+      "events": 100,
+      "seconds": [
+        0.015989814011845738,
+        0.01438036299077794,
+        0.012609967030584812
+      ],
+      "median_seconds": 0.01438036299077794,
+      "peak_tracemalloc_bytes": 170653
+    },
+    {
+      "events": 1000,
+      "seconds": [
+        0.14194833603687584,
+        0.18134289601584896,
+        0.14294838398927823
+      ],
+      "median_seconds": 0.14294838398927823,
+      "peak_tracemalloc_bytes": 1489906
+    },
+    {
+      "events": 5000,
+      "seconds": [
+        0.791118766006548,
+        0.8338278429582715,
+        0.7924413430155255
+      ],
+      "median_seconds": 0.7924413430155255,
+      "peak_tracemalloc_bytes": 7348205
+    }
+  ],
+  "limits": "Single process, same synthetic transaction, warm local storage, tracemalloc enabled; old runtime full chain validation and replay only. Not new graph/HTTP/UI performance, cold-disk behavior, concurrency or product latency guarantees."
+}

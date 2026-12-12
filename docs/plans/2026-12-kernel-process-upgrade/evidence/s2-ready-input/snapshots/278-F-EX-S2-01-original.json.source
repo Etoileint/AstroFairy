@@ -1,0 +1,163 @@
+{
+  "artifact_type": "Independent S2 actual finding original; not formal five-record format",
+  "object": "AFKG-EX-S2 v1",
+  "review_round": "R1",
+  "id": "F-EX-S2-01",
+  "unit_identity": "/root/awm_intake_verifier",
+  "severity": "medium",
+  "status": "OPEN_CONFIRMED_ON_CURRENT_V3",
+  "criteria": [
+    "MS-C04",
+    "MS-C06",
+    "MS-C07"
+  ],
+  "steps": [
+    "S2.04"
+  ],
+  "outputs": [
+    "O08"
+  ],
+  "classification": "ordinary implementation deviation under already approved strict recovery admission; no new field/permission/numeric/splitting choice requested",
+  "normative_anchors": [
+    {
+      "path": "skills/fairy/references/tools.md",
+      "lines": "80–81",
+      "rule": "Once this task pins a reconciler name, extra/missing input cannot downgrade it to an ordinary read; exact target and frozen authority required."
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md",
+      "lines": "148–154",
+      "rule": "Recovery parameters strictly only call exact sealed same-Task writer, matching pinned name/hash; no read-name downgrade or provenance rewrite."
+    }
+  ],
+  "implementation_location": {
+    "path": "skills/fairy/scripts/astrofairy/_task_work.py",
+    "sha256": "b3515236c7ab98cf281c3fe56dfceae2f9c3298a7bd2f38c0d11a90945f6bc0a",
+    "lines": "284–316",
+    "failure": "Only parameters exactly containing dictionary call and a found call with reconciler enter strict branch. Missing/additional/wrong-kind target falls to original=None and ordinary context/work admission."
+  },
+  "actual_fixture": "New real synthetic Store/TaskCommands/TaskWork accurate core path, actual sealed writer/read Calls and Observations. Broad but fixed valid read schema accepts actual candidate call-only input and other declared inputs. Before pin ordinary context read positive works; writer produces controlled unknown. No real business/model/HTTP/external write. This receipt does not claim a CLI run.",
+  "actual_observation": {
+    "source_role": "independent fresh synthetic fixture; no real external write/model/HTTP",
+    "pre_pin_ordinary_context_positive": "ok",
+    "writer_observation": "unknown",
+    "pinned_reference": {
+      "store": "1204d6f6de40465aa5793001acaff654",
+      "commit": "5844203086fa04ba2a1dad3abd605bdff8dc318393021c2754a4d357b7afa897",
+      "key": "call"
+    },
+    "cases": [
+      {
+        "case": "missing-call",
+        "parameters": {},
+        "contract_expected": "reject_before_Call_or_handler",
+        "observed": "accepted",
+        "seq_before": 7,
+        "seq_after": 9,
+        "handler_calls": 1,
+        "new_call_reconciles": null
+      },
+      {
+        "case": "extra-field",
+        "parameters": {
+          "call": {
+            "store": "1204d6f6de40465aa5793001acaff654",
+            "commit": "5844203086fa04ba2a1dad3abd605bdff8dc318393021c2754a4d357b7afa897",
+            "key": "call"
+          },
+          "extra": true
+        },
+        "contract_expected": "reject_before_Call_or_handler",
+        "observed": "accepted",
+        "seq_before": 9,
+        "seq_after": 11,
+        "handler_calls": 1,
+        "new_call_reconciles": null
+      },
+      {
+        "case": "wrong-kind-call",
+        "parameters": {
+          "call": {
+            "store": "1204d6f6de40465aa5793001acaff654",
+            "commit": "efcd63cc485e6fc2b4b7edd17257662544e37336821b11757a48440366e056ee",
+            "key": "created"
+          }
+        },
+        "contract_expected": "reject_before_Call_or_handler",
+        "observed": "accepted",
+        "seq_before": 11,
+        "seq_after": 13,
+        "handler_calls": 1,
+        "new_call_reconciles": null
+      }
+    ],
+    "valid_exact_recovery_positive": "ok",
+    "writer_unknown_remains_unsettled": true,
+    "violations": [
+      "missing-call",
+      "extra-field",
+      "wrong-kind-call"
+    ]
+  },
+  "impact": "Malformed pinned-reconciler requests execute the read handler and create ordinary Call/Observation without reconciles relation. They do NOT falsely settle the writer here; original unknown remains. Defect is strict admission/frozen-authority fallback, not a claim of forged final confirmation or new write permission.",
+  "raw_evidence": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v3/probe-pinned-reconciler-recheck.json",
+    "bytes": 4193,
+    "sha256": "133657a5bfa0ee2cdfd8aec7498f705e5233a1994db8cfd12a593e88c8c45281",
+    "input_manifest_sha256": "a9b61f6dc35b629b1e2a0ce7ceeba41d8176e01c025de478e1084ce7e641e106",
+    "host_launch": "c3b163",
+    "host_completion": "f564e3",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-09T18:59:34.216291+00:00",
+    "ended_at_utc": "2026-12-09T18:59:42.238900+00:00",
+    "source_image_identity": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v3/source-image-identity.json",
+      "sha256": "e3a2149a309fbc54289c83283efe93a22aaced962a78904c7e71f8677f272b5d"
+    },
+    "origin_monitor_variant": {
+      "path": ".evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v3/origin-hooks-v2/sitecustomize.py",
+      "sha256": "f8cd166cd254127f41b1dc28401303ed9236b5ddce955f08f616535656748e10"
+    },
+    "module_origins": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v3/origins-4-375c2e98e3244cdca332d56293399af5.json",
+      "sha256": "b7f42a5d4361663c2234a2887f9d1a56d79e9499dce80f5f267a2dc2599236f1",
+      "actual_events": 22,
+      "task_work_origin": {
+        "module": "astrofairy._task_work",
+        "relative_origin": "skills/fairy/scripts/astrofairy/_task_work.py",
+        "sha256": "b3515236c7ab98cf281c3fe56dfceae2f9c3298a7bd2f38c0d11a90945f6bc0a"
+      }
+    },
+    "probe_source": {
+      "path": ".evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v3/probe_pinned_reconciler_b.py",
+      "sha256": "1b1a05bbfb710ca77f5c15effc003063979e25808c112c4c9bd9d29ea2b08226"
+    },
+    "source_image_current_and_snapshot_postcheck": {
+      "sources": 331,
+      "snapshot_sides": 331,
+      "bad": []
+    }
+  },
+  "earlier_own_receipt_error": {
+    "first_probe_completion": "49ab77/exit0, same product behavior observed but origin logger atexit collided on repeated tool PID4, so not used as complete origin evidence",
+    "original_raw_retained": ".evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v3/retained-original-probe-pinned-reconciler.json",
+    "original_raw_sha256": "88c948a14ee4aaf3fe135a3d0c226ff5a64be45ca6238db645293fb8bdeeb9f2",
+    "public_redacted_copy": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v3/probe-pinned-reconciler-public.json",
+    "privacy_note": "Only machine absolute base-prefix path from logger traceback aliased in derivative; original bytes retained privately, no source/behavior hidden. Old monitor/runner/home untouched; fixed unique logger and fresh home independently reran."
+  },
+  "mechanization": {
+    "class": "mechanizable",
+    "required_disposition": "Owner regression with permissive read input contract that actually accepts missing/additional shapes, not only schema rejection; after a writer pins name require before-Call/handler rejection for missing/extra/wrong-owner/kind or authority mismatch, with pre-pin ordinary positive and exact recovery positive and original unknown unchanged. Executor repairs under existing contract, freezes source, verifier repeats on new home; no producer closure signature."
+  },
+  "remaining_limits": [
+    "Synthetic accurate core entry; no CLI/human/model/whole-product assertion",
+    "Module guard/hash and source-image checks are not full host syscall/real identity proof; stdlib/dependency caches still read-only trust boundary",
+    "Full native owner not started; no S2 score or user gate pass"
+  ],
+  "coordination": {
+    "product_tool_sessions_alive": false,
+    "live_source_reads_and_product_imports_paused_for_repair": true,
+    "full_owner": "deferred until repaired frozen revision as parent requested"
+  },
+  "recorded_at_utc": "2026-12-09T19:01:39.021538+00:00"
+}

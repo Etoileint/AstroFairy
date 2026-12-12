@@ -1,0 +1,129 @@
+{
+  "kind": "independent_read_only_literal_child_flag_closure",
+  "object": "AFKG-EX-DISCLOSURE-S6-001",
+  "unit_identity": "/root/awm_intake_verifier",
+  "recorded_at_utc": "2026-12-11T20:19:20.597901+00:00",
+  "phase": "Same R1; no product/native/test/build/browser effects",
+  "input": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/review-child-flags-annex-r1.json",
+    "bytes": 15706,
+    "sha256": "ed7f2d158a9f3cde7a55e1d91b25ee33d38fe543d4523669d624b5b64da90801"
+  },
+  "identity": "24 stable actual-original/snapshot pairs independently matched0be986/exit0 and final477126/exit0. origin_at_capture labels were not followed to root or stage10. Prior stage3 baselines were read only via their already authorized frozen snapshots.",
+  "original_finding": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s6-next/verifier-r1/F-EX-DISCLOSURE-S6-01-open.json",
+    "bytes": 5158,
+    "sha256": "bb612b9db41a18acf118557c42713c20ab2b527bbd993f5c0d1ea68fae55f7fc"
+  },
+  "finding": {
+    "id": "F-EX-DISCLOSURE-S6-01",
+    "severity": "light",
+    "status": "CLOSED",
+    "closure_scope": "Only the original concrete explicit-B absence in the inspected frozen source callers, at this stage10 source inventory. Source-level independent closure, not a proof all descendant processes/ambient writes obey every task condition.",
+    "basis": "Exact current source prefixes contain literal-B before the Python entrypoint; original fourteen residual stage3 missing-B instances are reproducibly caught by an independent stdlib AST check; current guard and supplied raw are consistent with the source repair. No product execution is necessary to establish presence of these literal tokens.",
+    "not_closed_by_this": "F02 remains OPEN. No whole-S6 acceptance, all-child provenance, zero-cache-write, ORT/SDK/browser behavior, source isolation, termination, posterior or user gate claim."
+  },
+  "specific_repair_mapping": [
+    {
+      "source": "dev/check.py:94",
+      "observation": "Dispatcher now passes[sys.executable,-B,*arguments]; owner/module/check arguments cannot move the inserted flag behind the script entrypoint."
+    },
+    {
+      "sources": [
+        "dev/lock_dependencies.py:266,324-326",
+        "dev/tests/test_dependency_lock.py:232,246,260"
+      ],
+      "observation": "Python UV candidate uses-I,-B,-m uv; resolution recognizes that exact new prefix and launches command[0] with-I,-B,-c. Isolated dependency probes and expected-prefix assertion preserve the added token."
+    },
+    {
+      "source": "dev/tests/test_package_skill.py:35,55,87,124",
+      "observation": "Build and three isolated source/installed-skill probes all place-B before-m/-c/script, retaining-I isolation where present."
+    },
+    {
+      "sources": [
+        "dev/_release.py explicit Python lists",
+        "dev/build_vendor.py:83",
+        "dev/tests/test_release_verification.py explicit Python lists"
+      ],
+      "observation": "Original stage3 eight release/one vendor/five release-owner missing prefixes are replaced by explicit-B in the current bodies. Current release has additional adjacent import/pip/smoke lists with-B; Run.run forwards arguments unchanged, and later command appends add only script arguments."
+    },
+    {
+      "sources": [
+        "dev/check_installation.py:71",
+        "dev/diagnose_postrelease.py:116-117",
+        "dev/tests/test_diagnostic_capture.py:28"
+      ],
+      "observation": "Installed-launcher base command is[python,-I,-B,launcher,...]; diagnostic unpacking now includes the bytecode token, its child command retains-I,-B, and corresponding synthetic argv fixture has the same arity."
+    },
+    {
+      "sources": [
+        "dev/measure_resources.py worker lists",
+        "dev/tests/test_test_execution.py fixture launcher"
+      ],
+      "observation": "Adjacent worker and native-test fixture prefixes in the finite supplied set also contain-B before their Python script/module entry."
+    }
+  ],
+  "independent_mechanical_check": {
+    "receipt": "5fa7e6/exit0",
+    "artifact": {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s6-next/verifier-r1/raw/child-flags-mechanical.json",
+      "bytes": 14045,
+      "sha256": "9b6b82be3109fdbd17aa56774624c801b3bd9ed25f4b020891efad0b4e8b358f"
+    },
+    "current": "30 matching literal ast.List nodes in the supplied dev sources contain-B in the interpreter-option prefix. This counts syntax nodes, including expected-data lists, not30 subprocess executions or30 independently observed runtimes.",
+    "baseline": "Three exact previously allowed stage3 source snapshots reproduce14 missing prefixes in _release/build_vendor/test_release_verification; none is rewritten. This is independent source sensitivity, not a rerun of the archived product/test processes.",
+    "synthetic_sensitivity": "Nine own syntax-only cases: missing-B for sys.executable/python/str(python), late-B after-m, correct-I/-B and dispatcher/star-args; explicit alias/string-executable/tuple examples are classified outside the pattern. No code contained in these snippets was evaluated as product Python.",
+    "implementation": "Own stdlib ast parser reimplements the inspected guard predicate and walks only finite allowed files, not a project directory traversal. Commands/source/clock/output/exit are retained in the private ledger."
+  },
+  "permanent_guard_assessment": {
+    "source": "dev/tests/test_test_execution.py:16-34, frozenH19e60dec4a48a12cac5cbd23cc0695e830d0c61ef5fe513ecd2b824f82a02b71",
+    "positive_scope": "Owner guard AST-parses dev and skills/fairy/scripts Python files, excluding model_profiles and __pycache__. For ast.List starting exactly sys.executable/python/str(python), it scans contiguous literal interpreter options until-m/-c/script/dynamic element and requires literal-B. This covers the original named prefixes and detects the known erroneous late-B placement.",
+    "hardening_level": "partial",
+    "gaps": [
+      "Other executable aliases, string executables such as python/python3, tuples, call-return or computed/concatenated argv, shell/shebang invocations and dataflow from configuration are not comprehensively classified.",
+      "List syntax is checked even when used as expected test data rather than a launch; conversely a dynamic actual launch may be outside the predicate.",
+      "Combined/interpreter options with non-option value arguments may fall outside this simple prefix grammar; it is not a complete Python argv parser.",
+      "The guard does not certify executable identity/venv preservation, ORT environment, import origin, native/third-party grandchildren, ambient activity or absence of cache access/writes."
+    ],
+    "disposition": "These limits are retained explicitly, not promoted to full enforcement or an additional repaired-defect count. Any future active caller outside the matched grammar still owes task flags and pre-use verification. No broad process hardening is declared completed here."
+  },
+  "actual_supplier_precheck": {
+    "receipt_origin_label": "precheck-stage10-r2-20261211T195827969591Z.json",
+    "sha256": "07d7cb4acba82d72697f305e85f25c646553c804b57b098378121c5bfce6abad",
+    "UTC": "2026-12-11T19:58:28.239856+00:00",
+    "UTC_end": "2026-12-11T19:59:58.798864+00:00",
+    "exit": 0,
+    "relevant_raw": "Actual stderr includes the literal-prefix owner test marked OK and Ran96 tests/OK; stdout enumerates subsequent configured checks. Check/owner/governance/program source hashes match the supplied originals.",
+    "environment": "Envelope declares ORT_DISABLE_TELEMETRY=1 and PYTHONDONTWRITEBYTECODE=1 before child initialization; precheck source inserts-B before child arguments. A source/environment envelope is bounded provenance data, not zero-ambient or arbitrary-descendant proof.",
+    "not_independently_run": "Verifier did not run this precheck, its96 native methods, configured notes/evidence/structural checks, install/build/vendor/release tasks or any child interpreter. The raw/source sample supports the literal source assessment only; it is not an independent whole-S6 result."
+  },
+  "mechanicalization": {
+    "implemented_candidate": "Permanent owner AST guard is present in the frozen supplied source and has a supplier actual raw sample. Independent finite AST check validates its intended known-failure sensitivity.",
+    "retained_obligations": "Later final candidate changes require exact source/impact binding. Broader dynamic/env/grandchild checks remain outside this closure and must not inherit an absolute no-write claim. Original missing-B does not prove any past cache write actually occurred.",
+    "recording": "This separate original supplies the bounded closure; the original OPEN file, partial-stage3 addendum and all historical failures stay immutable. Sole recorder alone may transcribe; user still arbitrates S6."
+  },
+  "tools": {
+    "identity": "0be986/0",
+    "guard_and_literal_sources": "603379/0",
+    "calls_and_actual_precheck_metadata": "79eb7a/0",
+    "independent_AST": "5fa7e6/0",
+    "adjacent_forwarding_semantics": "903c25/0",
+    "final_pair_guard": "477126/0",
+    "private_ledger": {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s6-next/verifier-r1/raw/child-flags-tools.private.json",
+      "bytes": 57718,
+      "sha256": "9076d8fe112d577bebec145839ac1cc7b44fefcc2e160ee827baf6554d0441ab"
+    },
+    "ledger_persistence": [
+      "7257ca/0",
+      "f4bb56/0"
+    ]
+  },
+  "three_axes_and_read_wall": {
+    "structural": "Same original selected nonproducer verifier; no new unit/agent.",
+    "information": "Finite24 and original already-allowed baseline source snapshots only; exact code/raw permitted. Producer prompts/status/results disclosed, not adopted as gate authority. No whole-project scan or forbidden Markdown/old quality/five-record body read.",
+    "perspective": "Same general AI and retained original history/partial isolation, not fresh or N2/new wave.",
+    "effects": "Only stdlib byte/hash/AST/source/actual raw inspection and own evidence writes. No product import, native test, SDK/CLI/browser/build/install/network/SQL/model effect.",
+    "authority": "Technical source-level F01 closure only; F02/S6/user gates remain untouched. No five formal records or product files written."
+  }
+}

@@ -46,6 +46,7 @@ class SearchContractTests(WorkshopTest):
     def approved(self, **changes: Any) -> str:
         ref = self.workshop.library.propose({**self.proposal(), **changes})
         task = self.workshop.validation_task(ref)
+        self.prepare_task(task)
         self.finish(task, "asset-fitness")
         self.workshop.library.adopt(ref, task)
         return ref

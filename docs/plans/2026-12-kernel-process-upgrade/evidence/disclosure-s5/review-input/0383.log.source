@@ -1,0 +1,12 @@
+unformatted: File would be reformatted
+   --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_lifecycle.py:389:19
+    |
+388 |             patch("threading.Thread", side_effect=lambda target, **_kwargs: SimpleNamespace(start=target)),
+    -             patch("astrofairy._viewer_runtime.os._exit", side_effect=lambda _code: exit_times.append(clock[0])),
+389 +             patch(
+390 +                 "astrofairy._viewer_runtime.os._exit", side_effect=lambda _code: exit_times.append(clock[0])
+391 +             ),
+392 |         ):
+    |
+
+1 file would be reformatted, 11 files already formatted

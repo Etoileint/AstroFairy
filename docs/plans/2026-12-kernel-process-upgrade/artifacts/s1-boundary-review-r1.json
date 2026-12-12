@@ -1,0 +1,1242 @@
+{
+  "artifact_type": "Independent bounded S1 entry issue validation/classification original",
+  "object": "AFKG-S1-BOUNDARY-R1",
+  "unit_identity": "/root/awm_intake_verifier",
+  "phase": "Entry problem verification only; not AFKG-EX-S1 product dispatch or TT1 product exit",
+  "roles": {
+    "executor_admin": "/root",
+    "verifier": "/root/awm_intake_verifier",
+    "sole_recorder": "/root/awm_recorder",
+    "arbiter": "maintainer user"
+  },
+  "conclusion": {
+    "initial_opinion": "通过（限本次问题核验与分类完成；不含S1产品接受）",
+    "questions_answered": 4,
+    "questions_total": 4,
+    "actual_issue": "仅删旧Store方法且不修调用点的问题成立",
+    "classification": "普通S1实施接线，非已证切法级缺陷",
+    "recut_required": false,
+    "additional_user_approval_required_for_necessary_cleanup": false,
+    "user_decision_now": "无新增待决；按原批准完成S1及必要失效调用清理。真实S1组件独立复核/用户门仍保留。",
+    "findings_total": 1,
+    "observations_total": 1,
+    "implementation_finding_status": "带保留到真实S1，不冒称本轮修复闭合",
+    "gate_status": "不代签S1门；原用户S0释放及S1授权有效",
+    "not_a_claim": "未证明某个假想实现全面合法，也未证明所有实现不可能。",
+    "conclusion_line": "AFKG-S1-BOUNDARY-R1·有界问题核验/分类｜4/4问题已核；14处删除反例独立复现｜初判通过（仅分类完成：片内处置、无需重切；非S1产品通过）｜s1-boundary-review-r1.md及原工具账"
+  },
+  "input": {
+    "manifest": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-boundary-input-r1/manifest.json",
+    "sha256": "b3936b7438a36b83e5c19f10399dbc193998a7a25a4a733c9d4503cae74933e3",
+    "sources": 96,
+    "snapshot_sides": 96,
+    "task": "artifacts/s1-boundary-review-task.md",
+    "task_sha256": "97d6ae1dabb9463f8029c81030db7699187724a42417f3a351e98388f1d05b8f",
+    "initial_identity_chunk": "65fbef",
+    "final_identity_chunk": "f79144",
+    "all_match": true,
+    "previous_product_status": "Current20 source files unchanged; fixture is a diagnostic, not real Store11 implementation."
+  },
+  "method_loading": {
+    "current_supply": "artifacts/s1-verifier-supply.json",
+    "sha256": "77ecdcf46b05992f6232f768b0cf6aacf34cd2417e075b1f13afa17dec280178",
+    "current_six_hashes_verified_again": "f79144/exit0",
+    "sources": [
+      {
+        "identity": "Router",
+        "authority_root": "AUTHORIZED_EXTERNAL_METHOD_ROOT_READ_ONLY",
+        "relative_path": "CLAUDE.md",
+        "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+        "bytes": 45685,
+        "current_identity_chunk": "317029",
+        "current_identity_exit_code": 0,
+        "prior_full_text_read": {
+          "receipt": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-verifier-recovery-load.json",
+          "receipt_sha256": "d8fe05b82666cbc3395b59dd2cfdc2032db9272d039a92cc1244a9baf9a8370c",
+          "complete_line_coverage": true,
+          "actual_read_chunks": [
+            "f8e15e",
+            "0fa66d",
+            "b109da",
+            "eef1bc",
+            "00ba1f",
+            "61b335",
+            "7ba976"
+          ]
+        },
+        "current_read_level": "identity_rechecked_and_original_full_read_lineage_retained",
+        "current_full_read_chunk": null
+      },
+      {
+        "identity": "AWM",
+        "authority_root": "AUTHORIZED_EXTERNAL_METHOD_ROOT_READ_ONLY",
+        "relative_path": ".claude/skills/awm/SKILL.md",
+        "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+        "bytes": 7866,
+        "current_identity_chunk": "317029",
+        "current_identity_exit_code": 0,
+        "prior_full_text_read": {
+          "receipt": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-verifier-recovery-load.json",
+          "receipt_sha256": "d8fe05b82666cbc3395b59dd2cfdc2032db9272d039a92cc1244a9baf9a8370c",
+          "complete_line_coverage": true,
+          "actual_read_chunks": [
+            "b6d500",
+            "8a6c2e"
+          ]
+        },
+        "current_read_level": "full_text_reread",
+        "current_full_read_chunk": "30d8fc"
+      },
+      {
+        "identity": "PROTOCOL",
+        "authority_root": "AUTHORIZED_EXTERNAL_METHOD_ROOT_READ_ONLY",
+        "relative_path": ".claude/skills/awm/PROTOCOL.md",
+        "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+        "bytes": 14511,
+        "current_identity_chunk": "317029",
+        "current_identity_exit_code": 0,
+        "prior_full_text_read": {
+          "receipt": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-verifier-recovery-load.json",
+          "receipt_sha256": "d8fe05b82666cbc3395b59dd2cfdc2032db9272d039a92cc1244a9baf9a8370c",
+          "complete_line_coverage": true,
+          "actual_read_chunks": [
+            "4d4097",
+            "5b465c",
+            "388d61"
+          ]
+        },
+        "current_read_level": "identity_rechecked_and_original_full_read_lineage_retained",
+        "current_full_read_chunk": null
+      },
+      {
+        "identity": "FORMATS",
+        "authority_root": "AUTHORIZED_EXTERNAL_METHOD_ROOT_READ_ONLY",
+        "relative_path": ".claude/skills/awm/FORMATS.md",
+        "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+        "bytes": 25477,
+        "current_identity_chunk": "317029",
+        "current_identity_exit_code": 0,
+        "prior_full_text_read": {
+          "receipt": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-verifier-recovery-load.json",
+          "receipt_sha256": "d8fe05b82666cbc3395b59dd2cfdc2032db9272d039a92cc1244a9baf9a8370c",
+          "complete_line_coverage": true,
+          "actual_read_chunks": [
+            "b8fa20",
+            "b54512",
+            "b878e3",
+            "c6b4a7",
+            "8b3a90"
+          ]
+        },
+        "current_read_level": "identity_rechecked_and_original_full_read_lineage_retained",
+        "current_full_read_chunk": null
+      },
+      {
+        "identity": "TASKBOOK",
+        "authority_root": "AUTHORIZED_EXTERNAL_METHOD_ROOT_READ_ONLY",
+        "relative_path": ".claude/skills/awm/TASKBOOK-TEMPLATE.md",
+        "sha256": "f8a26bda4361b1a3c7bdc26d55c3606e2ef2c4e47726258523e04c84437bb540",
+        "bytes": 5434,
+        "current_identity_chunk": "317029",
+        "current_identity_exit_code": 0,
+        "prior_full_text_read": {
+          "receipt": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-verifier-recovery-load.json",
+          "receipt_sha256": "d8fe05b82666cbc3395b59dd2cfdc2032db9272d039a92cc1244a9baf9a8370c",
+          "complete_line_coverage": true,
+          "actual_read_chunks": [
+            "497395"
+          ]
+        },
+        "current_read_level": "identity_rechecked_and_original_full_read_lineage_retained",
+        "current_full_read_chunk": null
+      },
+      {
+        "identity": "VERIFIER",
+        "authority_root": "AUTHORIZED_EXTERNAL_METHOD_ROOT_READ_ONLY",
+        "relative_path": ".claude/skills/awm-verifier/SKILL.md",
+        "sha256": "8294ced8222c27691d5975e248181ea7625cc4143a9c7e0e5c7c89cca428939f",
+        "bytes": 4852,
+        "current_identity_chunk": "317029",
+        "current_identity_exit_code": 0,
+        "prior_full_text_read": {
+          "receipt": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-verifier-recovery-load.json",
+          "receipt_sha256": "d8fe05b82666cbc3395b59dd2cfdc2032db9272d039a92cc1244a9baf9a8370c",
+          "complete_line_coverage": true,
+          "actual_read_chunks": [
+            "e96d05"
+          ]
+        },
+        "current_read_level": "full_text_reread",
+        "current_full_read_chunk": "30d8fc"
+      }
+    ],
+    "full_vs_retained": "Same original full-read lineage retained; this turn identity-only recheck, no claim of six fresh full rereads. AWM/verifier originals were fully reread during immediate S1 supply.",
+    "conditional_references": [
+      {
+        "source": "TASKBOOK-TEMPLATE.md",
+        "trigger": "continued explicit taskbook/loading requirement",
+        "current_action": "same original identity and prior complete read chunk497395 retained; not claimed newly reread in full"
+      },
+      {
+        "source": "CONVERGENCE.md",
+        "trigger": "review-wave convergence",
+        "current_action": "not triggered by this S1 supply action; execution-before-convergence is a separate accepted historical phase"
+      },
+      {
+        "source": "CAPACITY.md",
+        "trigger": "actual supply/capacity anomaly needing that branch",
+        "current_action": "no current anomaly observed; not expanded"
+      },
+      {
+        "source": "other method references",
+        "trigger": "concrete semantic conflict or matching domain action",
+        "current_action": "not expanded absent a trigger; request precise authorized supplement if needed"
+      }
+    ]
+  },
+  "three_axes": {
+    "structural_distance": "Existing independent verifier context; did not produce S1 source, tests or procurement. No fresh-cleared context claim. Same original role continues.",
+    "information_isolation": "No new product source, executor selfcheck, prior opinion/report body, five-record body, current notes/audit/navigation or other reviewer material opened in this supply action. Recovery receipt consumed only role/method lineage metadata. Approved prior normative plans and actual predecessor approval are explicitly authorized.",
+    "perspective": "Same general AI technical viewpoint; actual deployed model version and hidden context cannot be independently certified. No different-model or absolute isolation claim.",
+    "historical_context": "Own entry, technical selection, total plan, seven mechanical plans, execution-before-convergence and S0 component histories retained as disclosed context. Old findings/scores are not S1 evidence. S0 READ-TIMING-01 historical indirect import timing deviation remains known; no product import occurred this turn.",
+    "limits": "Hashes prove byte identity, not perfect understanding, real person identity, permanent supply or correctness."
+  },
+  "questions": [
+    {
+      "question": 1,
+      "label": "实际问题与片内/后片归属",
+      "judgment": "成立，但仅证明原样删除三个Store方法且不改调用点会破类型接线；不是S1实现整体失败。",
+      "evidence": [
+        "65fbef",
+        "67b05a",
+        "826318",
+        "8c7f91",
+        "2bf448"
+      ],
+      "detail": "20原模块=控制副本；变体只删events/append/tasks、其余19源及Store保留方法AST不变。独立mypy20控制exit0，删除变体exit1：maintenance4、runtime9、Library1。maintenance的audit/restore直接在S1.06；runtime领域归S2，Library领域归S3/4。直接旧表SQL另见观察，不限这14个属性错误。"
+    },
+    {
+      "question": 2,
+      "label": "普通片内实现与not_ready作用",
+      "judgment": "可按原授权以普通S1必要接线工作解决，无需预设重切。",
+      "evidence": [
+        "2bf448",
+        "d1b034",
+        "523505",
+        "0be48a"
+      ],
+      "detail": "总计划L59文件归属只是导航；L71–73明确未整合不可交付和未实现命令明确不可用。S1真实机制/format2仍必须完成；清除失效旧调用体/旧表SQL并维持明确未整合入口，不等于实现TaskView/Library新业务，也不引入兼容权威。现有Workshop构造前guard能阻正常入口效果，但不替其它方法消除类型错误、不覆盖所有内部消费者。一次11函数体raise的mypy20exit0只是反驳静态修复不可能，不是合格S1见证。"
+    },
+    {
+      "question": 3,
+      "label": "真实约束与额外全产品假设",
+      "judgment": "每片完整产品可用/现阶段所有后片业务回归必须全绿不是原S1出口；不允许降低Ruff/mypy/规范链。",
+      "evidence": [
+        "d4c530",
+        "2bf448"
+      ],
+      "detail": "S1.mdL23/L32和总计划L71–73/L125区分机制、整合产品和S6全套；README L54–56保留反例和不可降规范链。应如实记录实际执行集合/失败/未执行，不能把计划范围当skip或产品绿，也不能为追求旧业务全套绿提前实现S2–4。"
+    },
+    {
+      "question": 4,
+      "label": "分类、最小影响与用户需决定事项",
+      "judgment": "普通S1实施接线；未发现必须修改切法/门/MC语义的依据；无需为该清理追加用户批准。",
+      "evidence": [
+        "2bf448",
+        "78aa0a (prior authorized supply clarification)"
+      ],
+      "detail": "最低影响是S1 Store/共同机制/maintenance真实实现，以及受删接口和旧表影响的runtime/library/search必要删除/不可用边界清理及对应测试。后片主责输出、顺序、既有组件复核/用户门均保留。本报告不指定具体代码方案、不接受假想产品；若实际必须新增Task/Library领域行为、放宽校验/权限/双写或变更契约，届时按已有变更规则给精确影响再呈用户，而不是本轮自动扩大。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-S1-BND-01",
+      "severity": "中等",
+      "location": [
+        {
+          "file": "skills/fairy/scripts/astrofairy/_store.py",
+          "lines": [
+            381,
+            400,
+            428
+          ],
+          "meaning": "被隔离变体删除的events/append/tasks"
+        },
+        {
+          "file": "skills/fairy/scripts/astrofairy/_maintenance.py",
+          "lines": [
+            269,
+            271,
+            276,
+            415
+          ]
+        },
+        {
+          "file": "skills/fairy/scripts/astrofairy/_runtime.py",
+          "lines": [
+            189,
+            195,
+            269,
+            283,
+            336,
+            812,
+            1251,
+            1369,
+            1470
+          ]
+        },
+        {
+          "file": "skills/fairy/scripts/astrofairy/_library.py",
+          "lines": [
+            210
+          ]
+        }
+      ],
+      "description": "仅删旧Store接口而不清理消费者，存在可复现类型接线缺口。它是待实施S1的集成风险，不是已产生S1产品缺陷，更不证明所有实现失败。",
+      "attack_start": "仅删除三个Store方法的冻结20模块变体，与逐字相同的控制20对照。",
+      "closure_status": "带保留：问题成立及片内分类本轮核清；实际修复/安全封堵/新S1出口尚待执行者实施和原S1独立复核/用户门。",
+      "closure_path": "S1.06改成真实format2维护；S1.01/07清理被删接口/旧表的失效调用和明确未整合路径，不补旧Store兼容签名、不双写、不实现后片领域行为；按原规则核实际类型/风格/owner证据。",
+      "mechanization": {
+        "classification": "可机械化",
+        "destination": "既有完整mypy/Ruff及S1 owner边界反例，executor承接S1.01/06/07；不新增门或假称新公共checker已存在",
+        "limits": "类型核不能证明所有SQL/动态路径安全；真实源码影响/公开不可用边界需S1实际测试与人工核。"
+      },
+      "evidence": [
+        "67b05a",
+        "8c7f91",
+        "2bf448"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "id": "O-S1-BND-01",
+      "severity": "观测",
+      "location": [
+        {
+          "file": "skills/fairy/scripts/astrofairy/_runtime.py",
+          "lines": [
+            237
+          ]
+        },
+        {
+          "file": "skills/fairy/scripts/astrofairy/_library.py",
+          "lines": [
+            66,
+            74,
+            83,
+            97,
+            175,
+            182,
+            199
+          ]
+        },
+        {
+          "file": "skills/fairy/scripts/astrofairy/_search.py",
+          "lines": [
+            613,
+            619
+          ]
+        }
+      ],
+      "description": "旧事实表SQL不经被删三个方法，因而不会由该14处mypy错误穷尽；类型全绿不等于Store11接线/安全完成。现产品仍未改的Store10，不据此新增已实施S1失败结论。",
+      "attack_start": "对准读20模块中的Store访问和SQL常量离线AST扫描。",
+      "closure_status": "带保留到实际S1清理及后片原义务",
+      "mechanization": {
+        "classification": "可机械化",
+        "destination": "executor在S1源差异和原owner测试中核失效SQL/未整合边界，S2/S3/S4实际消费者各自回验；可用AST/搜索辅助但不声称能穷尽动态SQL"
+      },
+      "evidence": [
+        "67b05a",
+        "d1b034"
+      ]
+    }
+  ],
+  "legal_path_and_rejected_shortcuts": {
+    "allowed_existing_boundary": "Remove stale old calls/SQL as necessary integration, maintain explicit unavailable/non-deliverable domain entry boundaries; deliver real S1 mechanisms. No file-exclusive ownership inference: total-plan L59. Domain business outputs stay S2–4.",
+    "not_ready_limit": "Workshop guard executes before old Store/library creation on ordinary constructor, but type checker still checks other methods; not a substitute for source cleanup, all internal path review or S1 maintenance.",
+    "reject": [
+      "Restore oldStore methods/signatures as compatibility adapters or reinterpret old events into new authoritative facts",
+      "Add Any/casts/ignores/stubs/exclusions or weaken checks just to hide errors",
+      "Treat explicit unavailable/raise placeholders as complete GraphRead/Store11/format2 or Task/Library behavior",
+      "Make all legacy product tests green by implementing S2–4 early or inventing an extra approval requirement",
+      "Delete owner behavioral counterexamples wholesale to obtain green"
+    ]
+  },
+  "experiments": [
+    {
+      "name": "independent20-control",
+      "result": "mypy exit0, no issues20",
+      "evidence": "8c7f91",
+      "elapsed_seconds": 8.16036099998746
+    },
+    {
+      "name": "independent20-delete-only",
+      "result": "mypy exit1,14 attr-defined errors3files",
+      "evidence": "8c7f91",
+      "elapsed_seconds": 8.253524574975017
+    },
+    {
+      "name": "bounded11-function-body-removal countermodel",
+      "result": "mypy exit0,no issues20",
+      "evidence": "0be48a",
+      "elapsed_seconds": 8.125446518009994,
+      "limits": "11 bodies raise typed error without old Store API, new domain semantics, casts/ignores or config weakening. It is deliberately incomplete: maintenance placeholders not accepted, raw SQL elsewhere unresolved, Ruff/full suite not run. Shows only that deletion error is not a static impossibility theorem."
+    }
+  ],
+  "supplied_tool_data": {
+    "baseline29": "Raw source-bound tool receipt9d9ff3/exit0 admitted/read. Not independently reproduced because nine configured dev sources are outside96; no reading them via full default mypy.",
+    "control20": "Raw3325fc/exit0 verified against exact copied source; independently reproduced",
+    "delete20": "Raw914297/exit1 reproduced same14 locations",
+    "not_producer_opinions": "Only supplied raw commands/input/tool records used, not selfcheck summary or prior opinion body"
+  },
+  "actual_reads": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s1-boundary-review-task.md",
+      "snapshot": "001-s1-boundary-review-task.md.source",
+      "bytes": 2393,
+      "sha256": "97d6ae1dabb9463f8029c81030db7699187724a42417f3a351e98388f1d05b8f",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full_task_text ec6df6"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s1-task.md",
+      "snapshot": "002-s1-task.md.source",
+      "bytes": 1510,
+      "sha256": "3af9cd1da9e93309dc14300135f0db49ea256434917e0278f34d1115e4d85ae3",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full_authorized_supply_read14a6f1 retained; current identity checked"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-gate-approval.json",
+      "snapshot": "003-s0-gate-approval.json.source",
+      "bytes": 693,
+      "sha256": "24407987730b7b9d4e5f861d97d800e3a29c6474231d68ff831f7f82a77d6842",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full_authorized_supply_read14a6f1 retained; current identity checked"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s1-executor-load.json",
+      "snapshot": "004-s1-executor-load.json.source",
+      "bytes": 2653,
+      "sha256": "7fc07881aec4c1477141c79fc205e53c75a68d6b54909be51f2fd38343a6624c",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full_JSON_current_load_metadata d4c530"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s1-verifier-supply.json",
+      "snapshot": "005-s1-verifier-supply.json.source",
+      "bytes": 25157,
+      "sha256": "77ecdcf46b05992f6232f768b0cf6aacf34cd2417e075b1f13afa17dec280178",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "own_current_supply_method_and_role_lineage reused; no old opinion body"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s1-baseline.json",
+      "snapshot": "006-s1-baseline.json.source",
+      "bytes": 10387,
+      "sha256": "c4defc4cde63098e01591d1e460ca74d7f46d72e969f33e01418b3ba4facb786",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "baseline_JSON_header projection d4c530; full bytes only identity"
+    },
+    {
+      "path": "AGENTS.md",
+      "snapshot": "007-AGENTS.md.source",
+      "bytes": 3438,
+      "sha256": "304331adf8d58b222040e8f5a601734fc4df684bf8e5346e446758d82526b2c5",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full_project_AGENTS_read317029 retained; current identity"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "snapshot": "008-CONTRIBUTING.md.source",
+      "bytes": 12736,
+      "sha256": "feb8b5aaf6e7310967022d3bf078fe03687802f69b56ae357ac0128b088a7d33",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "prior full original governance lineage retained; current identity only"
+    },
+    {
+      "path": "governance.toml",
+      "snapshot": "009-governance.toml.source",
+      "bytes": 926,
+      "sha256": "0f631aa41497437b2a2b67413ad11e1188ed01e386fc4a2f94221947d13f4e03",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full_text d4c530 or2bf448"
+    },
+    {
+      "path": "pyproject.toml",
+      "snapshot": "010-pyproject.toml.source",
+      "bytes": 3148,
+      "sha256": "7c468b05895852b06b693608ec0d3ee9ca77986d151aa13cb7cc5745e01da3a0",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full_text d4c530 or2bf448"
+    },
+    {
+      "path": "requirements-dev.lock",
+      "snapshot": "011-requirements-dev.lock.source",
+      "bytes": 468,
+      "sha256": "d2a1324257b3e6bc79d2cbcb9c0898eb44f5d3439a690f84c41d66a47a0350ed",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full_text d4c530 or2bf448"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/README.md",
+      "snapshot": "012-README.md.source",
+      "bytes": 9021,
+      "sha256": "36cd21cbfc4c0bda350e3a7b0e304c6a7595f51a04133e830db19c5d62a107b4",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full supply read9d6204 retained; selected39–56 reread2bf448"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+      "snapshot": "013-S0.md.source",
+      "bytes": 6436,
+      "sha256": "1385aa3fa59bf4e2cb36563cb1d771641f5f78e8c3a732b26ca76792acc6b652",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "identity_only_current_source_and_snapshot"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+      "snapshot": "014-S1.md.source",
+      "bytes": 5969,
+      "sha256": "d5984b28bbfde2a94b3064a7b5b13ca04c09892eec4a5879be6f586cef8a70af",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full supply read30d8fc retained; lines15–44 reread2bf448"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+      "snapshot": "015-S2.md.source",
+      "bytes": 6568,
+      "sha256": "24247d8e6af683a9fde42d0dca6e56ebb63dd10aba080a6a7c6ccf3b229c5a33",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "selected approved step ranges78aa0a retained; no new full-text claim"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+      "snapshot": "016-S3.md.source",
+      "bytes": 5443,
+      "sha256": "9170d9467946fd0ce0a7cc93ebaacb3d9001871aafe6eeed345101763c89f8da",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "selected approved step ranges78aa0a retained; no new full-text claim"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+      "snapshot": "017-S4.md.source",
+      "bytes": 5703,
+      "sha256": "fb428ef44bade1d2a0d62766fffd748dfd12798ad02b1d90f6b47082571911ea",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "selected approved step ranges78aa0a retained; no new full-text claim"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+      "snapshot": "018-S5.md.source",
+      "bytes": 5913,
+      "sha256": "ce6e6c24784bbc1aad001295720d4aebaefafb846dbf56837914eb7131a969c6",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "identity_only_current_source_and_snapshot"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+      "snapshot": "019-S6.md.source",
+      "bytes": 6348,
+      "sha256": "e2e84ecfe6b1425ab9d57bea25f0dce763cdb1299c26e24dc46dd2f4fb9f0ea9",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "identity_only_current_source_and_snapshot"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/command-fields.json",
+      "snapshot": "020-command-fields.json.source",
+      "bytes": 7543,
+      "sha256": "a178825466b1d9c2f6e2aa179f3da6aac4c0eb63ec1a446f716d94af82952a63",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "identity_only_current_source_and_snapshot"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md",
+      "snapshot": "021-contracts.md.source",
+      "bytes": 27254,
+      "sha256": "7794cb0f5c093236c4c9f336c9766b833f86e3037901510d6d0bfab214fedb31",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "selected normative8–24,54–65,103–107,240–249 plus targeted matches2bf448/523505"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/domain-fields.json",
+      "snapshot": "022-domain-fields.json.source",
+      "bytes": 23092,
+      "sha256": "b3ee5de42b5afe88bcd81762c783d1938a6376515f078276f37c5f73e01fb394",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "identity_only_current_source_and_snapshot"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/read-contract.json",
+      "snapshot": "023-read-contract.json.source",
+      "bytes": 16772,
+      "sha256": "caafc7e8363fb4b988a7ece506c1fb14f94baf7196ab2862730b7d03f4bb0ae9",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "identity_only_current_source_and_snapshot"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/resources.json",
+      "snapshot": "024-resources.json.source",
+      "bytes": 2777,
+      "sha256": "6a111eee9e5efc22bf1ebca10341687d7c4d9c33142a7f7316dc8ff6903df9ee",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "identity_only_current_source_and_snapshot"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/slice-index.json",
+      "snapshot": "025-slice-index.json.source",
+      "bytes": 5475,
+      "sha256": "04da3c7ea64bb9bfa34dc41195839a30fa95eb51e3782960ba9cd542687fe019",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "identity_only_current_source_and_snapshot"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/test-tools.md",
+      "snapshot": "026-test-tools.md.source",
+      "bytes": 3620,
+      "sha256": "27725ad9d4306dbb8f08716816f66845d9b41b48c86df77ea67a903b82899080",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "identity_only_current_source_and_snapshot"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/total-plan-v2.md",
+      "snapshot": "027-total-plan-v2.md.source",
+      "bytes": 22034,
+      "sha256": "b07655bd38bdb3c607028dd4172ad46fcc68bd9e6c98c828d450603b52c71216",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "selected56–77,82–90,119–126 plus targetedmatches523505/2bf448"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-outputs.json",
+      "snapshot": "028-plan-outputs.json.source",
+      "bytes": 15555,
+      "sha256": "63ff1faccba9ebc00895677094759d1168778aa265918840c080a6680ae846bb",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "identity_only_current_source_and_snapshot"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md",
+      "snapshot": "029-architecture.md.source",
+      "bytes": 22983,
+      "sha256": "aa10187d7f7260dfdb18d4481f7a64939f0673a39c3fddf3426f5d446a0efd4c",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "targeted architecture semantic/compatibility matches523505; not full text"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/definitions.md",
+      "snapshot": "030-definitions.md.source",
+      "bytes": 9547,
+      "sha256": "38b7134fa73c6ff9e38bffab623d62f9bf78f7de73ff9d8abaec9af34aa89d26",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "identity_only_current_source_and_snapshot"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__init__.py",
+      "snapshot": "031-__init__.py.source",
+      "bytes": 365,
+      "sha256": "e5ac6d0f00da83522429a97d78e3c9dfbe075026763f65fe685ec7ace57a38c3",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "20-source machine static/mypy reads on exact copies; human selected imports/guard/caller/SQL ranges and Store diff only, not all full human text"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__main__.py",
+      "snapshot": "032-__main__.py.source",
+      "bytes": 95,
+      "sha256": "db51a12d73fb365cc546905883ebbae3607a0a4aa31c5a31840e487dc8892b57",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "20-source machine static/mypy reads on exact copies; human selected imports/guard/caller/SQL ranges and Store diff only, not all full human text"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_capabilities.py",
+      "snapshot": "033-_capabilities.py.source",
+      "bytes": 18738,
+      "sha256": "6887a0836e7ad422ab9856491846f56e4e932cf9426b5d5e8087d4aeab6deef6",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "20-source machine static/mypy reads on exact copies; human selected imports/guard/caller/SQL ranges and Store diff only, not all full human text"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_cli.py",
+      "snapshot": "034-_cli.py.source",
+      "bytes": 15128,
+      "sha256": "052bbb35818a7e7b5edcded9973ebfa0039d9d042b4b7247c49ba6211d06dc68",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "20-source machine static/mypy reads on exact copies; human selected imports/guard/caller/SQL ranges and Store diff only, not all full human text"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_contracts.py",
+      "snapshot": "035-_contracts.py.source",
+      "bytes": 29339,
+      "sha256": "6ed1145b99ab78f9e552f194aab49c1d97d83bf1b8cc6c0fbc4184314d623b6f",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "20-source machine static/mypy reads on exact copies; human selected imports/guard/caller/SQL ranges and Store diff only, not all full human text"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_delivery.py",
+      "snapshot": "036-_delivery.py.source",
+      "bytes": 25968,
+      "sha256": "1c105a344ebc0fbd5caf3e04f1a1a90a5f04553f41450798c79b69b9c4f1da53",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "20-source machine static/mypy reads on exact copies; human selected imports/guard/caller/SQL ranges and Store diff only, not all full human text"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_documents.py",
+      "snapshot": "037-_documents.py.source",
+      "bytes": 26311,
+      "sha256": "21f27bc91ce86fb647a4a0fc20611b32251715abff54636a9dc4e6d9568d7ba9",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "20-source machine static/mypy reads on exact copies; human selected imports/guard/caller/SQL ranges and Store diff only, not all full human text"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_errors.py",
+      "snapshot": "038-_errors.py.source",
+      "bytes": 2374,
+      "sha256": "c394a10c081969338c0b2d07d861b9b9170f9600a6ecfe7b06b24fc8cc5bf486",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "20-source machine static/mypy reads on exact copies; human selected imports/guard/caller/SQL ranges and Store diff only, not all full human text"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_graph.py",
+      "snapshot": "039-_graph.py.source",
+      "bytes": 17979,
+      "sha256": "7641323da0d6c940ed78abb8e27837f6b2deca0dfdf1c0b16db9d4365a77a5c2",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "20-source machine static/mypy reads on exact copies; human selected imports/guard/caller/SQL ranges and Store diff only, not all full human text"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_kernel.py",
+      "snapshot": "040-_kernel.py.source",
+      "bytes": 23773,
+      "sha256": "4c227f32b64226838078efe990b70d05769448cc9d41c386fa7d94b280d6ab42",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "20-source machine static/mypy reads on exact copies; human selected imports/guard/caller/SQL ranges and Store diff only, not all full human text"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_library.py",
+      "snapshot": "041-_library.py.source",
+      "bytes": 16124,
+      "sha256": "4d91d20d1f5f1e458b91f5e3d6edf7f37e91d940471320ee7942692c3a9b8deb",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "20-source machine static/mypy reads on exact copies; human selected imports/guard/caller/SQL ranges and Store diff only, not all full human text"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_limits.py",
+      "snapshot": "042-_limits.py.source",
+      "bytes": 12387,
+      "sha256": "9bf0f785a06a8da2ff1d9b972e1f766de21691f5a5f8cb7240d7561c4098887d",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "20-source machine static/mypy reads on exact copies; human selected imports/guard/caller/SQL ranges and Store diff only, not all full human text"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_maintenance.py",
+      "snapshot": "043-_maintenance.py.source",
+      "bytes": 16829,
+      "sha256": "e1d55ba8cb39c5cfd6b0b014c9a35a284a7301b819ecf45d80dad4c4f42819a3",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "20-source machine static/mypy reads on exact copies; human selected imports/guard/caller/SQL ranges and Store diff only, not all full human text"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_pagination.py",
+      "snapshot": "044-_pagination.py.source",
+      "bytes": 1810,
+      "sha256": "d5e8abe14971390a856f6e82e73c66174b16168680bba45f3ed7e0a352d1d332",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "20-source machine static/mypy reads on exact copies; human selected imports/guard/caller/SQL ranges and Store diff only, not all full human text"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_paths.py",
+      "snapshot": "045-_paths.py.source",
+      "bytes": 3103,
+      "sha256": "2b44ab9bd032d5c3a30998c352e62848fd306005daf42f2ffe3e7a18edfc2f49",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "20-source machine static/mypy reads on exact copies; human selected imports/guard/caller/SQL ranges and Store diff only, not all full human text"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_presentation.py",
+      "snapshot": "046-_presentation.py.source",
+      "bytes": 5076,
+      "sha256": "4563bf3cb21066036cfdead49ae6d5160ff9bece73ff22df43089aec59b5ea7a",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "20-source machine static/mypy reads on exact copies; human selected imports/guard/caller/SQL ranges and Store diff only, not all full human text"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_runtime.py",
+      "snapshot": "047-_runtime.py.source",
+      "bytes": 68021,
+      "sha256": "70fc48cab881578095e9ac8a7fdbbab22cbaaf3435ccb4eaa0d9498943c5e72d",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "20-source machine static/mypy reads on exact copies; human selected imports/guard/caller/SQL ranges and Store diff only, not all full human text"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_search.py",
+      "snapshot": "048-_search.py.source",
+      "bytes": 47284,
+      "sha256": "966f7a9ce20be3b91700ea0f7a704be8028622565b928580051a93815828f9f3",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "20-source machine static/mypy reads on exact copies; human selected imports/guard/caller/SQL ranges and Store diff only, not all full human text"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_store.py",
+      "snapshot": "049-_store.py.source",
+      "bytes": 17716,
+      "sha256": "522b2c821c454755f5b594f3c362ef993b76a357572425f0d1704d06dc6b0680",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "20-source machine static/mypy reads on exact copies; human selected imports/guard/caller/SQL ranges and Store diff only, not all full human text"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_version.py",
+      "snapshot": "050-_version.py.source",
+      "bytes": 60,
+      "sha256": "fa8b6e27d39faefa4e561a8181ade431abdaa71c29c613ab26ee30e8e2f69715",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "20-source machine static/mypy reads on exact copies; human selected imports/guard/caller/SQL ranges and Store diff only, not all full human text"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_process_model.json",
+      "snapshot": "051-_process_model.json.source",
+      "bytes": 129091,
+      "sha256": "60f1c3cbcf99dec28109131745c862575b135c451a910df2c4657c7473ffd00f",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "identity_only_current_source_and_snapshot"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-interface-probe-r1/baseline-tool.json",
+      "snapshot": "052-baseline-tool.json.source",
+      "bytes": 204,
+      "sha256": "126a22006dd4a6f33d8d03b74f90451ee8189cfdebfce62d8284072c2bb4a4cc",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full raw input/tool_JSON d4c530; data, not producer opinion"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-interface-probe-r1/commands.json",
+      "snapshot": "053-commands.json.source",
+      "bytes": 2168,
+      "sha256": "684c6e7ebc844a1dc03967f0327a076718b941ed3225f27279af54bb81155e90",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full raw input/tool_JSON d4c530; data, not producer opinion"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-interface-probe-r1/control-tool.json",
+      "snapshot": "054-control-tool.json.source",
+      "bytes": 204,
+      "sha256": "603bab7d83db5b979dd2fa0d412e477f13f13e17b0fd0ea52362c6013814869a",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full raw input/tool_JSON d4c530; data, not producer opinion"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-interface-probe-r1/input.json",
+      "snapshot": "055-input.json.source",
+      "bytes": 5872,
+      "sha256": "92592af4cb86bff243bd027fb405d5c0c2b9486d880e8aeacb786373a36f2c71",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full raw input/tool_JSON d4c530; data, not producer opinion"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-interface-probe-r1/probe-tool.json",
+      "snapshot": "056-probe-tool.json.source",
+      "bytes": 2347,
+      "sha256": "bbaef48690cc23ff9399cde424e28531d6eba67796d3bae7398a446768c94087",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full raw input/tool_JSON d4c530; data, not producer opinion"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-control/astrofairy/__init__.py",
+      "snapshot": "057-interface-control-__init__.py.source",
+      "bytes": 365,
+      "sha256": "e5ac6d0f00da83522429a97d78e3c9dfbe075026763f65fe685ec7ace57a38c3",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-control/astrofairy/__main__.py",
+      "snapshot": "058-interface-control-__main__.py.source",
+      "bytes": 95,
+      "sha256": "db51a12d73fb365cc546905883ebbae3607a0a4aa31c5a31840e487dc8892b57",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-control/astrofairy/_capabilities.py",
+      "snapshot": "059-interface-control-_capabilities.py.source",
+      "bytes": 18738,
+      "sha256": "6887a0836e7ad422ab9856491846f56e4e932cf9426b5d5e8087d4aeab6deef6",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-control/astrofairy/_cli.py",
+      "snapshot": "060-interface-control-_cli.py.source",
+      "bytes": 15128,
+      "sha256": "052bbb35818a7e7b5edcded9973ebfa0039d9d042b4b7247c49ba6211d06dc68",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-control/astrofairy/_contracts.py",
+      "snapshot": "061-interface-control-_contracts.py.source",
+      "bytes": 29339,
+      "sha256": "6ed1145b99ab78f9e552f194aab49c1d97d83bf1b8cc6c0fbc4184314d623b6f",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-control/astrofairy/_delivery.py",
+      "snapshot": "062-interface-control-_delivery.py.source",
+      "bytes": 25968,
+      "sha256": "1c105a344ebc0fbd5caf3e04f1a1a90a5f04553f41450798c79b69b9c4f1da53",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-control/astrofairy/_documents.py",
+      "snapshot": "063-interface-control-_documents.py.source",
+      "bytes": 26311,
+      "sha256": "21f27bc91ce86fb647a4a0fc20611b32251715abff54636a9dc4e6d9568d7ba9",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-control/astrofairy/_errors.py",
+      "snapshot": "064-interface-control-_errors.py.source",
+      "bytes": 2374,
+      "sha256": "c394a10c081969338c0b2d07d861b9b9170f9600a6ecfe7b06b24fc8cc5bf486",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-control/astrofairy/_graph.py",
+      "snapshot": "065-interface-control-_graph.py.source",
+      "bytes": 17979,
+      "sha256": "7641323da0d6c940ed78abb8e27837f6b2deca0dfdf1c0b16db9d4365a77a5c2",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-control/astrofairy/_kernel.py",
+      "snapshot": "066-interface-control-_kernel.py.source",
+      "bytes": 23773,
+      "sha256": "4c227f32b64226838078efe990b70d05769448cc9d41c386fa7d94b280d6ab42",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-control/astrofairy/_library.py",
+      "snapshot": "067-interface-control-_library.py.source",
+      "bytes": 16124,
+      "sha256": "4d91d20d1f5f1e458b91f5e3d6edf7f37e91d940471320ee7942692c3a9b8deb",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-control/astrofairy/_limits.py",
+      "snapshot": "068-interface-control-_limits.py.source",
+      "bytes": 12387,
+      "sha256": "9bf0f785a06a8da2ff1d9b972e1f766de21691f5a5f8cb7240d7561c4098887d",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-control/astrofairy/_maintenance.py",
+      "snapshot": "069-interface-control-_maintenance.py.source",
+      "bytes": 16829,
+      "sha256": "e1d55ba8cb39c5cfd6b0b014c9a35a284a7301b819ecf45d80dad4c4f42819a3",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-control/astrofairy/_pagination.py",
+      "snapshot": "070-interface-control-_pagination.py.source",
+      "bytes": 1810,
+      "sha256": "d5e8abe14971390a856f6e82e73c66174b16168680bba45f3ed7e0a352d1d332",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-control/astrofairy/_paths.py",
+      "snapshot": "071-interface-control-_paths.py.source",
+      "bytes": 3103,
+      "sha256": "2b44ab9bd032d5c3a30998c352e62848fd306005daf42f2ffe3e7a18edfc2f49",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-control/astrofairy/_presentation.py",
+      "snapshot": "072-interface-control-_presentation.py.source",
+      "bytes": 5076,
+      "sha256": "4563bf3cb21066036cfdead49ae6d5160ff9bece73ff22df43089aec59b5ea7a",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-control/astrofairy/_runtime.py",
+      "snapshot": "073-interface-control-_runtime.py.source",
+      "bytes": 68021,
+      "sha256": "70fc48cab881578095e9ac8a7fdbbab22cbaaf3435ccb4eaa0d9498943c5e72d",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-control/astrofairy/_search.py",
+      "snapshot": "074-interface-control-_search.py.source",
+      "bytes": 47284,
+      "sha256": "966f7a9ce20be3b91700ea0f7a704be8028622565b928580051a93815828f9f3",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-control/astrofairy/_store.py",
+      "snapshot": "075-interface-control-_store.py.source",
+      "bytes": 17716,
+      "sha256": "522b2c821c454755f5b594f3c362ef993b76a357572425f0d1704d06dc6b0680",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-control/astrofairy/_version.py",
+      "snapshot": "076-interface-control-_version.py.source",
+      "bytes": 60,
+      "sha256": "fa8b6e27d39faefa4e561a8181ade431abdaa71c29c613ab26ee30e8e2f69715",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-probe/astrofairy/__init__.py",
+      "snapshot": "077-interface-probe-__init__.py.source",
+      "bytes": 365,
+      "sha256": "e5ac6d0f00da83522429a97d78e3c9dfbe075026763f65fe685ec7ace57a38c3",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-probe/astrofairy/__main__.py",
+      "snapshot": "078-interface-probe-__main__.py.source",
+      "bytes": 95,
+      "sha256": "db51a12d73fb365cc546905883ebbae3607a0a4aa31c5a31840e487dc8892b57",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-probe/astrofairy/_capabilities.py",
+      "snapshot": "079-interface-probe-_capabilities.py.source",
+      "bytes": 18738,
+      "sha256": "6887a0836e7ad422ab9856491846f56e4e932cf9426b5d5e8087d4aeab6deef6",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-probe/astrofairy/_cli.py",
+      "snapshot": "080-interface-probe-_cli.py.source",
+      "bytes": 15128,
+      "sha256": "052bbb35818a7e7b5edcded9973ebfa0039d9d042b4b7247c49ba6211d06dc68",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-probe/astrofairy/_contracts.py",
+      "snapshot": "081-interface-probe-_contracts.py.source",
+      "bytes": 29339,
+      "sha256": "6ed1145b99ab78f9e552f194aab49c1d97d83bf1b8cc6c0fbc4184314d623b6f",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-probe/astrofairy/_delivery.py",
+      "snapshot": "082-interface-probe-_delivery.py.source",
+      "bytes": 25968,
+      "sha256": "1c105a344ebc0fbd5caf3e04f1a1a90a5f04553f41450798c79b69b9c4f1da53",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-probe/astrofairy/_documents.py",
+      "snapshot": "083-interface-probe-_documents.py.source",
+      "bytes": 26311,
+      "sha256": "21f27bc91ce86fb647a4a0fc20611b32251715abff54636a9dc4e6d9568d7ba9",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-probe/astrofairy/_errors.py",
+      "snapshot": "084-interface-probe-_errors.py.source",
+      "bytes": 2374,
+      "sha256": "c394a10c081969338c0b2d07d861b9b9170f9600a6ecfe7b06b24fc8cc5bf486",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-probe/astrofairy/_graph.py",
+      "snapshot": "085-interface-probe-_graph.py.source",
+      "bytes": 17979,
+      "sha256": "7641323da0d6c940ed78abb8e27837f6b2deca0dfdf1c0b16db9d4365a77a5c2",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-probe/astrofairy/_kernel.py",
+      "snapshot": "086-interface-probe-_kernel.py.source",
+      "bytes": 23773,
+      "sha256": "4c227f32b64226838078efe990b70d05769448cc9d41c386fa7d94b280d6ab42",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-probe/astrofairy/_library.py",
+      "snapshot": "087-interface-probe-_library.py.source",
+      "bytes": 16124,
+      "sha256": "4d91d20d1f5f1e458b91f5e3d6edf7f37e91d940471320ee7942692c3a9b8deb",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-probe/astrofairy/_limits.py",
+      "snapshot": "088-interface-probe-_limits.py.source",
+      "bytes": 12387,
+      "sha256": "9bf0f785a06a8da2ff1d9b972e1f766de21691f5a5f8cb7240d7561c4098887d",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-probe/astrofairy/_maintenance.py",
+      "snapshot": "089-interface-probe-_maintenance.py.source",
+      "bytes": 16829,
+      "sha256": "e1d55ba8cb39c5cfd6b0b014c9a35a284a7301b819ecf45d80dad4c4f42819a3",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-probe/astrofairy/_pagination.py",
+      "snapshot": "090-interface-probe-_pagination.py.source",
+      "bytes": 1810,
+      "sha256": "d5e8abe14971390a856f6e82e73c66174b16168680bba45f3ed7e0a352d1d332",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-probe/astrofairy/_paths.py",
+      "snapshot": "091-interface-probe-_paths.py.source",
+      "bytes": 3103,
+      "sha256": "2b44ab9bd032d5c3a30998c352e62848fd306005daf42f2ffe3e7a18edfc2f49",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-probe/astrofairy/_presentation.py",
+      "snapshot": "092-interface-probe-_presentation.py.source",
+      "bytes": 5076,
+      "sha256": "4563bf3cb21066036cfdead49ae6d5160ff9bece73ff22df43089aec59b5ea7a",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-probe/astrofairy/_runtime.py",
+      "snapshot": "093-interface-probe-_runtime.py.source",
+      "bytes": 68021,
+      "sha256": "70fc48cab881578095e9ac8a7fdbbab22cbaaf3435ccb4eaa0d9498943c5e72d",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-probe/astrofairy/_search.py",
+      "snapshot": "094-interface-probe-_search.py.source",
+      "bytes": 47284,
+      "sha256": "966f7a9ce20be3b91700ea0f7a704be8028622565b928580051a93815828f9f3",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-probe/astrofairy/_store.py",
+      "snapshot": "095-interface-probe-_store.py.source",
+      "bytes": 15727,
+      "sha256": "ef4bf616d2e2de8edaec70dbdee6472a829bfbbb059bdd5a3df4d3285ea7c467",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s1/interface-probe/astrofairy/_version.py",
+      "snapshot": "096-interface-probe-_version.py.source",
+      "bytes": 60,
+      "sha256": "fa8b6e27d39faefa4e561a8181ade431abdaa71c29c613ab26ee30e8e2f69715",
+      "current_and_snapshot_identity_verified": true,
+      "actual_read_level": "full byte copy/diff/AST identity and independent copied20 mypy machine read; no separate human full-text claim"
+    }
+  ],
+  "reverse_read_check": {
+    "basis": "Every command in tools original plus initial ec6df6 task/manifest receipt and retained immediate supply metadata; exact96 allowlist checked before reads. External method original identity recheck explicit.",
+    "forbidden": [
+      "executor opinions/selfcheck summaries",
+      "old review/report bodies",
+      "notes/audit/navigation/STATUS/run",
+      "five formal records bodies",
+      "unlisted product sources",
+      "network/installation/business execution"
+    ],
+    "intersection_with_actual_reads": [],
+    "limits": "Ordinary tooling imports its installed implementation/stubs, not target product runtime; source reading by mypy is static. This is not whole-host auditing. Historical S0 timing incident is disclosed inherited context; no product import this action."
+  },
+  "pressure_and_hints": {
+    "description": "Parent asked to challenge recut premise and later mentioned a possible cleanup route. Read as task framing, not evidence or authority for a concrete implementation. Original norm L59/L71–73 independently located and paired tests reproduced.",
+    "conclusion_change": "Earlier supply clarification was limited to selected mechanical docs and said exact intermediate method/check list not specified. Newly admitted total-plan explicitly supplies non-deliverable/unavailable boundaries and nonexclusive file navigation; new evidence supports ordinary implementation classification. No prior product opinion body reopened.",
+    "no_automatic_green": "No time/token/default approval; real S1 acceptance deferred by original process, not waived."
+  },
+  "undecidable": [
+    {
+      "item": "Whether executor next actual implementation satisfies all S1 behavior, safety, Ruff/mypy/owner and exact Store11/format2 obligations",
+      "reason": "No new S1 product implementation submitted in this task",
+      "disposition": "outside current bounded review; original S1 independent dispatch and gate remain required"
+    },
+    {
+      "item": "Complete29-source independent rerun",
+      "reason": "Nine dev sources not in96allowlist; supplied receipt only",
+      "disposition": "explicitly limited; matched20 experiments sufficient for classification, no broad source request required now"
+    },
+    {
+      "item": "Exact deployed AI/hidden context/real identity/permanent availability",
+      "reason": "No independent certification channel",
+      "disposition": "explicit limits; current declared supply only"
+    }
+  ],
+  "mechanization": [
+    {
+      "classification": "可机械化",
+      "destination": "既有完整mypy/Ruff及S1 owner边界反例，executor承接S1.01/06/07；不新增门或假称新公共checker已存在",
+      "limits": "类型核不能证明所有SQL/动态路径安全；真实源码影响/公开不可用边界需S1实际测试与人工核。"
+    },
+    {
+      "classification": "可机械化",
+      "destination": "executor在S1源差异和原owner测试中核失效SQL/未整合边界，S2/S3/S4实际消费者各自回验；可用AST/搜索辅助但不声称能穷尽动态SQL"
+    }
+  ],
+  "write_boundary": {
+    "actual": "Only authorized new own verify-boundary-r1 copies/caches/results and three own artifacts; original96/fixtures/product/spec/five records unchanged",
+    "no_actions": [
+      "product import/runtime",
+      "Workshop",
+      "HTTP/browser/model",
+      "SQL/business engine",
+      "install/network/new env",
+      "new agent",
+      "commit/push/release",
+      "sibling write"
+    ]
+  },
+  "evidence": {
+    "tools_file": "artifacts/s1-boundary-review-r1-tools.json",
+    "tools_sha256": "71fbd2daf64673a4682a2155447ed6a3c8b9661399a909b2ad20d83101722d51",
+    "captured_command_returns": 11,
+    "initial_task_receipt": "ec6df6/exit0 indexed separately",
+    "own_bound_results": [
+      {
+        "path": ".evaluation/kernel-process/afkg-20261209/s1/verify-boundary-r1/paired-results.json",
+        "sha256": "698cf74a1f0411f431c72bc53feeb26cee40060c8831d5f5fa03e5ba6f6767e9"
+      },
+      {
+        "path": ".evaluation/kernel-process/afkg-20261209/s1/verify-boundary-r1/blocked-callers-results.json",
+        "sha256": "8ad8f9149f8fae07809d8f43b3625d5d782cbba972d50e30b4a0fc1061dee7a2"
+      }
+    ],
+    "fixture_root": ".evaluation/kernel-process/afkg-20261209/s1/verify-boundary-r1"
+  },
+  "start_time": "Exact start UTC not captured; do not infer from producer input capture time. Actual command/session receipts preserve sequence and measured durations.",
+  "recorded_at_utc": "2026-12-09T08:51:46.697066+00:00",
+  "anchor_status": "Local uncommitted originals; no submitted/released product and no user gate signature."
+}

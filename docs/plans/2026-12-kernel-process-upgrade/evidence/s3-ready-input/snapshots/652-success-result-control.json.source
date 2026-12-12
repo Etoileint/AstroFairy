@@ -1,0 +1,43 @@
+{
+  "name": "success-result-control",
+  "argv": [
+    "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "<ASTROFAIRY_ROOT>/docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/success-result-control.py.source"
+  ],
+  "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r3/source-image",
+  "environment": {
+    "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/python-cache",
+    "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/ruff-cache",
+    "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/source-image/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/source-image",
+    "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/source-image",
+    "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/origin-logs",
+    "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3",
+    "ORT_DISABLE_TELEMETRY": "1",
+    "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/no-real-model"
+  },
+  "real_model_opt_in_removed": false,
+  "started_at_utc": "2026-12-10T02:39:24.784707+00:00",
+  "ended_at_utc": "2026-12-10T02:39:31.384891+00:00",
+  "elapsed_seconds": 6.600182861904614,
+  "timeout_seconds": 600,
+  "timed_out": false,
+  "exit_code": 0,
+  "stdout": "{\"status\": \"verified\", \"scenarios\": [{\"size\": \"small\", \"forced_fallback\": false, \"code\": 0, \"deferred\": false, \"actual_call\": {\"commit\": \"80ae9a234b5d97de14db7e55d9b1db9e10f442f6ddf1edb0bafcc96dc8cdb9a1\", \"key\": \"call\", \"store\": \"70fc99b74d8647679830f80b2ac2daa1\"}, \"fake_data_stays_nested\": true, \"observations\": 1}, {\"size\": \"large\", \"forced_fallback\": false, \"code\": 0, \"deferred\": true, \"actual_call\": {\"commit\": \"0710a0d01dd1b5989a62eecf0ddba0df18286182e692cd9aad2808458fd8898d\", \"key\": \"call\", \"store\": \"70fc99b74d8647679830f80b2ac2daa1\"}, \"fake_data_stays_nested\": true, \"observations\": 1}, {\"size\": \"large\", \"forced_fallback\": true, \"code\": 1, \"deferred\": false, \"actual_call\": {\"commit\": \"b87fc5f84c514608a4b59c14449c213ae8957737e6cb62d83badac6df002cf73\", \"key\": \"call\", \"store\": \"70fc99b74d8647679830f80b2ac2daa1\"}, \"fake_data_stays_nested\": true, \"observations\": 1}], \"boundary\": \"Actual registered successful read callback and CLI main, real Call+Observation. Factory only delegates existing real Workshop; explicit fallback fault is not a natural encoding failure. No product return mocked. Callback additional result data remains diagnostic data even when body is naturally deferred.\"}\n",
+  "stderr": "",
+  "input": {
+    "manifest_sha256": "130a5eaba025c263b68ad6ee776b5d08ee98a2081b76f210b2d72876e2eb5a5b",
+    "sources": 428,
+    "snapshots": 428,
+    "four_sided_preflight": true
+  },
+  "module_origin_logs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/origins-32-5a7777ff1be34089b2b806dcc9dafc24.json",
+      "sha256": "d50ec78311a72f8075bd259b9024bd581bef25bf4920cb1716dc5834364107d7"
+    }
+  ],
+  "limits": "Python source/origin guard not absolute native execution or host syscall audit. Prospective ORT flag does not prove historical ambient effects absent. Own image .test-runs distinct from TMPDIR."
+}

@@ -4,7 +4,6 @@ import base64
 import json
 import os
 import shutil
-import sqlite3
 import subprocess
 import tempfile
 import unittest
@@ -13,6 +12,7 @@ from typing import Any
 
 from astrofairy import Workshop
 from astrofairy._capabilities import Capability
+from astrofairy._graph import GraphRead
 
 
 def mock_capability(effect: str, handler: Any, template: Capability | None = None) -> Capability:
@@ -49,23 +49,14 @@ class LiteralSearch:
         refresh: bool = False,
     ) -> dict[str, Any]:
         del refresh
-        connection = sqlite3.connect(self.home / "workshop.sqlite3")
-        connection.row_factory = sqlite3.Row
+        from astrofairy._library_policy import LibraryView  # noqa: PLC0415 - verified native fixture.
+        from astrofairy._store import Store  # noqa: PLC0415
+
+        store = Store.read_only(self.home)
         try:
-            rows = connection.execute(
-                "WITH active AS ("
-                " SELECT a.ref, a.scope, a.name, a.version, a.kind, a.summary, a.tags,"
-                " e.seq AS adoption, e.status"
-                " FROM assets a JOIN asset_events e ON e.ref = a.ref"
-                " WHERE e.status IN ('trial', 'stable')"
-                " AND e.seq = (SELECT MAX(x.seq) FROM asset_events x WHERE x.ref = a.ref)),"
-                " ranked AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY scope, name"
-                " ORDER BY adoption DESC) AS rank FROM active)"
-                " SELECT ref, scope, name, version, kind, summary, tags"
-                " FROM ranked WHERE rank = 1 ORDER BY scope, name"
-            ).fetchall()
+            rows = LibraryView(store.graph(), store.get).governance(scope, kind)
         finally:
-            connection.close()
+            store.close()
         words = query.casefold().split()
         result = []
         for row in rows:
@@ -73,7 +64,7 @@ class LiteralSearch:
                 continue
             if kind is not None and row["kind"] != kind:
                 continue
-            tags = json.loads(row["tags"])
+            tags = row["tags"]
             text = " ".join([row["name"], row["summary"], *tags]).casefold()
             score = sum(word in text for word in words)
             if words and score == 0:
@@ -116,10 +107,17 @@ class LiteralSearch:
 
 
 class WorkshopTest(unittest.TestCase):
+    def task_ids(self) -> list[str]:
+        return sorted(
+            {
+                item["owner"]["id"]
+                for item in self.workshop.store.graph().records()
+                if item["kind"] == "task.created"
+            }
+        )
+
     def setUp(self) -> None:
-        directory = ROOT / ".test-runs"
-        directory.mkdir(exist_ok=True)
-        self.temporary = tempfile.TemporaryDirectory(dir=directory)
+        self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
         self.home = Path(self.temporary.name) / "state"
         self.workshop = Workshop(self.home, search=LiteralSearch(self.home))
@@ -172,6 +170,62 @@ class WorkshopTest(unittest.TestCase):
                 )
             raise
 
+    def prepare_task(self, task: str) -> None:
+        self.refine(task)
+        state = self.workshop.state(task)
+        if state.plan is None:
+            intents = [{"key": "produce", "intention": "Produce the specified test result"}]
+            order = ["produce"]
+            dependencies = []
+            if state.plan_head is not None:
+                with GraphRead.open(self.home, task=task) as reader:
+                    previous = reader.resolve(state.plan_head)
+                    links = previous["relations"]
+                    members = [link["target"] for link in links if link["kind"] == "plan.has_intent"]
+                    keys = {
+                        json.dumps(ref, sort_keys=True): reader.resolve(ref)["value"]["key"]
+                        for ref in members
+                    }
+                    intents = members
+                    order = previous["value"]["order"]
+                    dependencies = [
+                        {
+                            "after": keys[json.dumps(link["source"], sort_keys=True)],
+                            "before": keys[json.dumps(link["target"], sort_keys=True)],
+                        }
+                        for link in links
+                        if link["kind"] == "plan.depends_on"
+                    ]
+            self.workshop.submit(
+                task,
+                {
+                    "op": "plan",
+                    "expected_agreement": state.agreement,
+                    "base_plan": state.plan_head,
+                    "reason": "Explicit synthetic work fixture",
+                    "intents": intents,
+                    "order": order,
+                    "dependencies": dependencies,
+                },
+            )
+        state = self.workshop.state(task)
+        if not state.confirmation_satisfied:
+            self.workshop.submit(
+                task,
+                {
+                    "op": "answer",
+                    "kind": "decision",
+                    "message_id": "fixture-confirm-" + str(state.seq),
+                    "text": "Synthetic user explicitly approves this exact fixture plan",
+                    "decision": {
+                        "action": "accept",
+                        "scope": "brief",
+                        "target": {"agreement": state.agreement, "plan": state.plan["ref"]},
+                        "expected_confirmation_epoch": state.confirmation_epoch,
+                    },
+                },
+            )
+
     def produce(
         self,
         task: str,
@@ -181,10 +235,18 @@ class WorkshopTest(unittest.TestCase):
         path: str = "result.md",
         role: str = "main",
     ) -> dict[str, Any]:
-        request = self.workshop.submit(task, {"op": "request", "purpose": "Produce useful content"})
+        self.prepare_task(task)
+        request = self.workshop.submit(
+            task,
+            {
+                "op": "request",
+                "purpose": "Produce useful content",
+                "expected_context": self.workshop.state(task).context,
+            },
+        )
         output = self.workshop.submit(
             task, {"op": "report", "call": request["call"], "text": text, "path": path}
-        )
+        )["outputs"][0]
         if publish:
             self.publish(task, [output], roles=[role])
         return output
@@ -203,7 +265,9 @@ class WorkshopTest(unittest.TestCase):
                     "role": roles[index] if roles is not None else "main",
                 }
             )
-        return self.workshop.submit(task, {"op": "publish", "members": members})
+        return self.workshop.submit(
+            task, {"op": "publish", "members": members, "expected_context": self.workshop.state(task).context}
+        )
 
     def refine(self, task: str) -> None:
         packet = self.workshop.next(task)
@@ -212,6 +276,7 @@ class WorkshopTest(unittest.TestCase):
                 task,
                 {
                     "op": "revise",
+                    "expected_agreement": packet["agreement"],
                     "goal": packet["goal"],
                     "criteria": packet["criteria"],
                     "reason": "Refine the provisional agreement for the actual task",
@@ -223,6 +288,7 @@ class WorkshopTest(unittest.TestCase):
             task,
             {
                 "op": "review",
+                "expected_context": self.workshop.state(task).context,
                 "criterion": criterion,
                 "verdict": verdict,
                 "basis": "Compared the actual content with the stated criterion",
@@ -232,9 +298,12 @@ class WorkshopTest(unittest.TestCase):
 
     def finish(self, task: str, criterion: str = "goal") -> dict[str, Any]:
         self.refine(task)
-        self.workshop.submit(task, {"op": "check"})
+        self.workshop.submit(task, {"op": "check", "expected_context": self.workshop.state(task).context})
         self.semantic(task, criterion)
-        response = self.workshop.submit(task, {"op": "close", "outcome": "complete"})
+        response = self.workshop.submit(
+            task,
+            {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+        )
         delivery = response.get("delivery")
         if not isinstance(delivery, dict) or delivery.get("state") != "validated":
             raise AssertionError(f"close did not validate its delivery: {response}")
@@ -248,5 +317,12 @@ class WorkshopTest(unittest.TestCase):
             "summary": "Evidence-based summaries",
             "tags": ["summary", "evidence"],
             "content": content,
-            "evidence": [{"source": "task:example", "note": "Reviewer found claims easier to inspect"}],
+            "evidence": [
+                {
+                    "id": "fixture-evidence",
+                    "type": "external",
+                    "source": "task:example",
+                    "note": "Reviewer found claims easier to inspect",
+                }
+            ],
         }

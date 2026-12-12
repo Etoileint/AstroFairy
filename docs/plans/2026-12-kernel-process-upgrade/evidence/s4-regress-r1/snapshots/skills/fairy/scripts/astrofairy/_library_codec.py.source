@@ -1,0 +1,345 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
+from astrofairy._contracts import canonical, parse_json
+from astrofairy._errors import FairyError
+from astrofairy._graph import Owner, expand_reference, library_slot
+from astrofairy._library_policy import LibraryView, control_command, validation_criteria, validation_state
+from astrofairy._package_codec import package_value, verify_package
+
+if TYPE_CHECKING:
+    from astrofairy._graph import GraphHistory
+    from astrofairy._record_codecs import CodecContext
+
+
+def _resolve(reference: dict[str, Any], context: CodecContext) -> dict[str, Any]:
+    return {**context.resolve(reference), "ref": reference}
+
+
+def _birth(record: dict[str, Any], context: CodecContext) -> dict[str, Any]:
+    if context.commit_at is None:
+        raise FairyError("integrity_failure", "Library codec requires its sealed birth batch")
+    return context.commit_at(record["ref"]["commit"]).value()
+
+
+def _relations(record: dict[str, Any], context: CodecContext) -> list[dict[str, Any]]:
+    body = _birth(record, context)
+    identity = record["ref"]["commit"]
+    return [
+        {
+            **edge,
+            **{
+                key: expand_reference(edge[key], body["store"], identity)
+                for key in ("anchor", "source", "target")
+            },
+        }
+        for edge in body["relations"]
+        if edge["anchor"] == {"local": record["ref"]["key"]}
+    ]
+
+
+def _targets(relations: list[dict[str, Any]], kind: str) -> list[dict[str, Any]]:
+    return [edge["target"] for edge in relations if edge["kind"] == kind]
+
+
+def _before(record: dict[str, Any], context: CodecContext) -> GraphHistory:
+    if context.history_at is None:
+        raise FairyError("integrity_failure", "Library codec requires an authenticated prestate")
+    return context.history_at(
+        [
+            {"owner": entry["owner"], "head": entry["expected_head"]}
+            for entry in _birth(record, context)["footprints"]
+        ]
+    )
+
+
+def _package(
+    record: dict[str, Any], relations: list[dict[str, Any]], context: CodecContext
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    kind = record["kind"]
+    targets = _targets(relations, kind + ".package")
+    if len(targets) != 1:
+        raise FairyError("integrity_failure", "Library decision requires an exact package occurrence")
+    occurrence = _resolve(targets[0], context)
+    if occurrence["kind"] != "asset.package" or occurrence["owner"] != record["owner"]:
+        raise FairyError("integrity_failure", "Library decision package has a different owner")
+    verify_package(occurrence, _relations(occurrence, context), context.read, context.resolve)
+    package = package_value(parse_json(context.read(occurrence["value"]["package_ref"]).decode("utf-8")))
+    return occurrence, package
+
+
+def _validation(record: dict[str, Any], relations: list[dict[str, Any]], context: CodecContext) -> None:
+    package, _value = _package(record, relations, context)
+    tasks = _targets(relations, "asset.validation.task")
+    if len(tasks) != 1 or context.history_at is None:
+        raise FairyError("integrity_failure", "Validation requires its exact task and history")
+    created = _resolve(tasks[0], context)
+    owner = Owner("task", created["owner"]["id"])
+    cut = record["value"]["validation_cut"]
+    footprints = [f for f in _birth(record, context)["footprints"] if f["owner"] == owner.value()]
+    expected = (
+        [{"owner": owner.value(), "head": footprints[0]["expected_head"]}]
+        if len(footprints) == 1 and footprints[0]["access"] == "read"
+        else None
+    )
+    if cut["heads"] != expected or expected is None or expected[0]["head"] is None:
+        raise FairyError("integrity_failure", "Validation cut must equal its read-only task precondition")
+    fixed = context.history_at(cut["heads"])
+    if fixed.proof() != cut["proof"]:
+        raise FairyError("integrity_failure", "Validation proof differs from its exact cut")
+    view, evidence = validation_state(fixed, context.read, owner.key, package["value"]["package_ref"])
+    if view.created != tasks[0] or {canonical(x) for x in evidence} != {
+        canonical(x) for x in _targets(relations, "asset.validation.evidence")
+    }:
+        raise FairyError(
+            "integrity_failure", "Validation must retain its exact task birth and passing evidence"
+        )
+
+
+def _quality(record: dict[str, Any], relations: list[dict[str, Any]], context: CodecContext) -> None:
+    occurrence, package = _package(record, relations, context)
+    body = _birth(record, context)
+    changes = [
+        head
+        for head in body["heads"]
+        if head["owner"] == record["owner"]
+        and head["slot"] == library_slot("q", {"package_ref": occurrence["value"]["package_ref"]})
+    ]
+    if len(changes) != 1 or changes[0]["next"] != {"local": record["ref"]["key"]}:
+        raise FairyError(
+            "integrity_failure", "A quality decision must select its exact canonical package head"
+        )
+    previous = changes[0]["expected"]
+    if previous is not None:
+        old = _resolve(previous, context)
+        verify_library(old, _relations(old, context), context)
+    status = record["value"]["status"]
+    validation = _targets(relations, "asset.quality.validated_by")
+    if status == "candidate":
+        if (
+            validation
+            or occurrence["ref"]["commit"] != record["ref"]["commit"]
+            or (previous is not None and context.resolve(previous)["value"]["status"] != "candidate")
+        ):
+            raise FairyError(
+                "integrity_failure", "A candidate is its package birth and cannot reset adopted quality"
+            )
+        return
+    if previous is None:
+        raise FairyError("integrity_failure", "Quality transition requires an existing package quality")
+    if status == "retired":
+        if validation:
+            raise FairyError("integrity_failure", "Retirement cannot manufacture validation")
+        return
+    if len(validation) != 1:
+        raise FairyError("integrity_failure", "Adoption requires exact completed validation")
+    checked = _resolve(validation[0], context)
+    verify_library(checked, _relations(checked, context), context)
+    target = _resolve(_targets(_relations(checked, context), "asset.validation.package")[0], context)
+    if (
+        checked["ref"]["commit"] != record["ref"]["commit"]
+        or target["value"]["package_ref"] != occurrence["value"]["package_ref"]
+    ):
+        raise FairyError(
+            "integrity_failure", "Quality and validation must share exact package value and commit"
+        )
+    before = _before(record, context)
+    current = LibraryView(before, context.read).head(package["scope"], package["name"])
+    if current not in {package["base"], occurrence["value"]["package_ref"]}:
+        raise FairyError("integrity_failure", "Adopted package base differs from its actual prestate")
+
+
+def _control(record: dict[str, Any], relations: list[dict[str, Any]], context: CodecContext) -> None:
+    sources = _targets(relations, record["kind"] + ".based_on")
+    if len(sources) != 1:
+        raise FairyError("integrity_failure", "Library decision requires one original user command")
+    source = _resolve(sources[0], context)
+    if (
+        source["kind"] != "content"
+        or source["owner"] != record["owner"]
+        or source["ref"]["commit"] != record["ref"]["commit"]
+    ):
+        raise FairyError("integrity_failure", "User command must be captured in the decision admission")
+    raw = context.read(source["value"]["ref"])
+    operation = "assets.choice" if record["kind"] == "asset.choice" else "assets.activate"
+    command = control_command(operation, parse_json(raw.decode("utf-8")))
+    if canonical(command) != raw:
+        raise FairyError("integrity_failure", "Library user command must retain canonical original bytes")
+    before = LibraryView(_before(record, context), context.read)
+    target = command.get("target", {"package_ref": command.get("package")})
+    entry_key = command.get("entry_key")
+    scope = before.get(target["package_ref"])["scope"] if "package_ref" in target else target["scope"]
+    if record["owner"] != Owner("library", scope).value() or command["expected_control"] != before.control(
+        target, entry_key
+    ):
+        raise FairyError("integrity_failure", "Library user source must match the exact control precondition")
+    if entry_key is None:
+        expected = {key: command[key] for key in ("decision", "target", "text")}
+        prefix, selector = ("c.v" if "package_ref" in target else "c.f"), target
+    else:
+        package = before.get(command["package"])
+        entries = package["content"]["entries"] if package["kind"] == "profile" else []
+        if not any(e["key"] == entry_key and e["nature"] == "standing_user_instruction" for e in entries):
+            raise FairyError("integrity_failure", "Only a standing user entry can be activated")
+        if command["decision"] == "activate" and not before.selectable(command["package"]):
+            raise FairyError("integrity_failure", "Activation requires local adopted selectable quality")
+        expected = {key: command[key] for key in ("decision", "entry_key", "value", "text")}
+        expected["scope"] = "future_tasks"
+        prefix, selector = "a", {**target, "entry_key": entry_key}
+    if record["value"] != expected:
+        raise FairyError("integrity_failure", "Library decision changed its original user command")
+    packages = _targets(relations, record["kind"] + ".package")
+    wanted = [before.record(target["package_ref"])["ref"]] if "package_ref" in target else []
+    if packages != wanted:
+        raise FairyError("integrity_failure", "Library decision must bind the exact selected package")
+    changes = [
+        h
+        for h in _birth(record, context)["heads"]
+        if h["owner"] == record["owner"] and h["slot"] == library_slot(prefix, selector)
+    ]
+    if len(changes) != 1 or changes[0]["next"] != {"local": record["ref"]["key"]}:
+        raise FairyError("integrity_failure", "Library decision must select its exact control head")
+
+
+def _task_birth(record: dict[str, Any], relations: list[dict[str, Any]], context: CodecContext) -> None:
+    assets = _targets(relations, "task.created.applied_asset")
+    activations = _targets(relations, "task.created.applied_activation")
+    agreements = _targets(relations, "task.created.initial_agreement")
+    agreement = _resolve(agreements[0], context)
+    governance = _targets(_relations(agreement, context), "agreement.governance")
+    if not assets and not activations and not governance and record["value"]["initial_policy"] == "require":
+        return
+    birth = _birth(record, context)
+    for scope in ("personal", "team"):
+        if not any(
+            f["owner"] == Owner("library", scope).value() and f["access"] == "read"
+            for f in birth["footprints"]
+        ):
+            raise FairyError(
+                "integrity_failure", "Task selection must capture read-only Library preconditions"
+            )
+    before = _before(record, context)
+    library = LibraryView(before, context.read)
+    policy = library.applied_policy()
+    expected_activations = {canonical(source["activation"]) for source in policy["sources"]}
+    if {canonical(ref) for ref in activations} != expected_activations:
+        raise FairyError("integrity_failure", "Task birth changed its actual local user activation sources")
+    if record["value"]["initial_policy"] == "skip" and policy["policy"] != "skip":
+        raise FairyError("integrity_failure", "Task skip lacks applicable unopposed local user sources")
+    expected_assets = {canonical(source["package"]) for source in policy["sources"]}
+    for reference in governance:
+        occurrence = _resolve(reference, context)
+        ref = occurrence["value"]["package_ref"]
+        if not library.selectable(ref) or library.record(ref)["ref"] != reference:
+            raise FairyError("integrity_failure", "New governance is not selectable at task birth")
+        expected_assets.add(canonical(reference))
+    criterion_values = [
+        _resolve(ref, context)["value"]
+        for ref in _targets(_relations(agreement, context), "agreement.criterion")
+    ]
+    for reference in assets:
+        if canonical(reference) in expected_assets:
+            continue
+        occurrence = _resolve(reference, context)
+        ref = occurrence["value"]["package_ref"]
+        inputs = [
+            _resolve(item, context)["value"]["ref"] for item in _targets(relations, "task.created.input")
+        ]
+        required = validation_criteria(ref)
+        if (
+            ref not in inputs
+            or "candidate" not in agreement["value"]["required_roles"]
+            or any(item not in criterion_values for item in required)
+            or record["value"]["initial_policy"] != "require"
+        ):
+            raise FairyError(
+                "integrity_failure", "An unselected package is only an exact protected validation input"
+            )
+        expected_assets.add(canonical(reference))
+    if {canonical(ref) for ref in assets} != expected_assets:
+        raise FairyError("integrity_failure", "Task birth lost an actual applied package source")
+
+
+def _asset_call(record: dict[str, Any], relations: list[dict[str, Any]], context: CodecContext) -> None:
+    if record["value"]["capability"] != "asset.read":
+        return
+    from astrofairy._kernel import TaskView  # noqa: PLC0415 - historical selection admission.
+
+    inputs = [
+        ref for ref in _targets(relations, "call.input") if context.resolve(ref)["kind"] == "asset.package"
+    ]
+    if len(inputs) != 1:
+        raise FairyError("integrity_failure", "Asset read must pin its package before invocation")
+    before = _before(record, context)
+    state = TaskView.from_history(before, record["owner"]["id"], context.read)
+    library = LibraryView(before, context.read)
+    ref = record["value"]["parameters"]["ref"]
+    if context.resolve(inputs[0])["value"]["package_ref"] != ref or (
+        ref not in state.assets and not library.selectable(ref)
+    ):
+        raise FairyError("integrity_failure", "New asset read selection is not authorized by its exact cut")
+    for scope in ("personal", "team"):
+        if not any(
+            f["owner"] == Owner("library", scope).value() and f["access"] == "read"
+            for f in _birth(record, context)["footprints"]
+        ):
+            raise FairyError(
+                "integrity_failure", "Asset read must retain its read-only Library preconditions"
+            )
+
+
+def _import_birth(record: dict[str, Any], context: CodecContext) -> None:
+    if record["value"]["origin"] != "imported":
+        return
+    before = _before(record, context)
+    library = LibraryView(before, context.read)
+    package = package_value(parse_json(context.read(record["value"]["package_ref"]).decode("utf-8")))
+    versions = [
+        p["version"]
+        for p in library.packages.values()
+        if p["scope"] == package["scope"] and p["name"] == package["name"]
+    ]
+    if package["version"] != max(versions, default=0) + 1 or package["base"] != library.head(
+        package["scope"], package["name"]
+    ):
+        raise FairyError("integrity_failure", "Imported candidate must use the actual local version and base")
+    transport = record["value"]["import_source"]["transport_ref"]
+    if transport in library.packages or any(
+        r["kind"] == "asset.package"
+        and r["owner"] == record["owner"]
+        and r["value"].get("import_source", {}).get("transport_ref") == transport
+        for r in before.records()
+    ):
+        raise FairyError(
+            "integrity_failure", "Repeated transport cannot create a new candidate or reset quality"
+        )
+
+
+def verify_library(record: dict[str, Any], relations: list[dict[str, Any]], context: CodecContext) -> None:
+    if context.budget is not None:
+        context.budget.charge("read_records_and_relations")
+    identity = canonical(record["ref"])
+    if identity in context.verified_library:
+        return
+    if identity in context.verifying_library:
+        raise FairyError("integrity_failure", "Library verification cannot depend on itself")
+    context.verifying_library.add(identity)
+    try:
+        if record["kind"] == "task.created":
+            _task_birth(record, relations, context)
+        elif record["kind"] == "call":
+            _asset_call(record, relations, context)
+        elif record["kind"] == "asset.package":
+            _import_birth(record, context)
+        elif record["kind"] == "asset.validation":
+            _validation(record, relations, context)
+        elif record["kind"] == "asset.quality":
+            _quality(record, relations, context)
+        elif record["kind"] in {"asset.choice", "asset.activation"}:
+            _control(record, relations, context)
+        else:
+            raise FairyError("integrity_failure", "Library codec kind is not registered")
+        context.verified_library.add(identity)
+    finally:
+        context.verifying_library.remove(identity)

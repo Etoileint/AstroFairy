@@ -1,0 +1,20 @@
+{
+  "artifact_type": "Actual independent command/session returned record; assembly excluded",
+  "object": "AFKG-EX-S1 v1 R1",
+  "index": 35,
+  "started_at_utc": "2026-12-09T11:43:24.822Z",
+  "ended_at_utc": "2026-12-09T11:43:24.831Z",
+  "time_limit_note": "Actual outer orchestration UTC and tool wall/session time; subprocess UTC lives in bound raw native JSON.",
+  "record": {
+    "command": "write_stdin(session_id=92373, chars='', yield_time_ms=1000)",
+    "workdir": "ASTROFAIRY_ROOT",
+    "started_at": "2026-12-09T11:43:24.822Z",
+    "ended_at": "2026-12-09T11:43:24.831Z",
+    "chunk_id": "1a29f8",
+    "wall_time_seconds": 0.000016667,
+    "exit_code": 0,
+    "original_token_count": 233,
+    "output": "{\"name\": \"probe-read-deadline\", \"exit_code\": 0, \"elapsed_seconds\": 8.058955901069567, \"stdout\": \"{\\\"results\\\": [{\\\"configured_deadline_seconds\\\": 1, \\\"controlled_work_before_first_source_SQL_seconds\\\": 0, \\\"elapsed_seconds\\\": 2.2014226799365133, \\\"outcome\\\": \\\"integrity_failure\\\", \\\"observations\\\": [{\\\"busy_timeout_ms\\\": 1000, \\\"remaining_seconds\\\": 0.999845807091333}]}, {\\\"configured_deadline_seconds\\\": 1, \\\"controlled_work_before_first_source_SQL_seconds\\\": 0.7, \\\"elapsed_seconds\\\": 1.7051488470751792, \\\"outcome\\\": \\\"integrity_failure\\\", \\\"observations\\\": [{\\\"busy_timeout_ms\\\": 1000, \\\"remaining_seconds\\\": 0.2997922790236771}]}], \\\"scope\\\": \\\"real synthetic SQLite exclusive lock plus controlled elapsed work; no production write or permission change\\\", \\\"limitation\\\": \\\"Test uses integer1s process-only limit and controlled0.7s work; not an OS hard realtime SLO or measured production5s worst case\\\"}\\n\", \"stderr\": \"\"}\n"
+  },
+  "command_representation": "Project/external roots use named aliases where present; exact original argv/workdir retained in host tool chunks. Returned text is exactly what tool returned; may have bounded/truncated output. Full child stdout/stderr is separately bound in own native JSON, not inferred from console tail."
+}

@@ -1,0 +1,180 @@
+{
+  "format": "AFKG-S6-verifier-assessment/1",
+  "assessment": "Stage20 source admission, review.evidence repair semantics and pending independent effects plan",
+  "unit_identity": "/root/awm_intake_verifier",
+  "created_at_utc": "2026-12-11 23:31:43 UTC",
+  "current_state": {
+    "effects": "HOLD; no stage20 candidate import, SQL, installation, SDK/native/HTTP/browser execution or owned stage20 effect root created",
+    "F03": "OPEN_PENDING_FINAL_SOURCE_EFFECTS",
+    "F02": "OPEN independently",
+    "S6": "NOT_ACCEPTED"
+  },
+  "inputs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/review-component-effects-stage20-supply-r1.json",
+      "pairs": 126,
+      "bytes": 98535,
+      "sha256": "722ae0232538e037c088270bd4e7b3b6b5006d162fce48702abb266fc4541e30",
+      "level": "All current original/snapshot identities verified; selected runtime/new owner/install helper semantics and full relevant diffs read. Not a new semantic full reread of126 files."
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/review-review-evidence-annex-r1.json",
+      "pairs": 22,
+      "bytes": 12824,
+      "sha256": "7475571e0e9820fe1b3a278667d98a47f65dd5887de7ad7e1d64170b770c2b19",
+      "level": "All paired identities verified; primary error/green stderr decoded, receipt argv/time/exit/environment and selected source inventories inspected as identity metadata; zero/small stdout and original installer event stream hashed, no claim of full event-body semantic review. No linked old-quality/source body expanded."
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/review-stage20-dev-init-annex-r1.json",
+      "pairs": 2,
+      "bytes": 1511,
+      "sha256": "7cb5e8adacf9b0f6bf22906a1bc884891f894ca514506b82fa6d9613ea6fa9bd",
+      "level": "Both actual initializer pairs hashed/decoded:35B future-annotations-only original files; permitted future own-image relative dev initializer copies, not synthetic replacements."
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/review-r13-probe-v4-annex-r1.json",
+      "pairs": 3,
+      "bytes": 2070,
+      "sha256": "9f040db202f26dc351546c44d5d1bd48265589fa50a46d79886ac54bfdd0ab58",
+      "level": "All paired identity checked; full driver v3-v4 diff only stage19 to stage20 path. Inventory hash-only, no recursive source or old quality decoding."
+    }
+  ],
+  "changes": {
+    "runtime_task_work": {
+      "old_sha256": "b52f3cc85be55cb632dcfe0680e80fdf4bf14e5517963a314bcd4fa09c366e9b",
+      "bytes": 32431,
+      "sha256": "fe718fbc4d763d39b06539cb23166f67853ddd852d03bc3f79c04d52684e70fb"
+    },
+    "review_owner": {
+      "name": "test_review_contracts.py",
+      "bytes": 14126,
+      "sha256": "31edc797adf0a9c43d756adaae83397ccf797ea06e51b3c3a06bf54e5c29dd2d"
+    },
+    "new_installer_tool": {
+      "name": "dev/check_installation.py",
+      "bytes": 8376,
+      "sha256": "fa87fa01f63598d0a5b078e0e6d6c787223650d6594285f68701d899497f1021"
+    },
+    "new_installer_owner": {
+      "name": "dev/tests/test_installation_contract.py",
+      "bytes": 2182,
+      "sha256": "ee21437966512bc1a5f79ec3b47b3241eafe13824c705c692eb546c478258fb9"
+    },
+    "comparison": "Relative to admitted Stage19 mirror, only _task_work and test_review_contracts source changed; two dev files added. test_process_work is byte-identical, despite a potentially ambiguous description of the review test. Existing model, GraphRead/Store/limits and original eight S5 consumer files remain exact source bindings, not automatically newly tested."
+  },
+  "source_semantics": [
+    {
+      "criterion": "Original RecordRef contract",
+      "result": "CONFORMS_IN_READ_SOURCE",
+      "evidence": "review no longer calls Context.content or maps content hashes. batch.link(review,evidence,reader.resolve(input)['ref']) links the exact authorized sealed RecordRef; no Observation-only kind allowlist or omission."
+    },
+    {
+      "criterion": "Least-privilege reference authority",
+      "result": "CONFORMS_IN_READ_SOURCE",
+      "evidence": "Private commit records defaults empty and uses original CommitAuthority.records. Nonempty evidence is resolved under a task-bound GraphRead before creating exact RecordRef tuple, never broad foreign read_owners. Inside transactional build, every input resolves again before sealing. Original Store.commit selection/current authority/CAS/index/roots remain unchanged."
+    },
+    {
+      "criterion": "Lifecycle and shared resource scope",
+      "result": "CONFORMS_IN_READ_SOURCE_PENDING_EFFECTS",
+      "evidence": "Nonempty path wraps prevalidation and commit in one _read_operation plus one with-bound GraphRead. Nested source reads retain Budget/deadline. Reader closes on normal/error exits by context manager. Empty evidence follows original direct commit path and never reaches the unbound reader closure branch."
+    },
+    {
+      "criterion": "Producer/check and original review context",
+      "result": "UNCHANGED_SOURCE_WITH_EFFECTS_PENDING",
+      "evidence": "Criterion/current snapshot/target/revision/replacement/producer/context checks are retained. Existing check calls review without evidence, using the old branch; actual owner/control regression still needed."
+    }
+  ],
+  "primary_raw_findings": {
+    "installer_chain": "Original contract-red receipt exit1 shows the real isolated copied CLI command failed. Tool changed to reported.record; next exit1 explicitly shows operation_failed/TypeError. The later installer contract receipt exit0 asserts BagIt/complete fixture. This is mocked Node-copy installation plus real CLI, not actual Node skills-CLI acquisition or native human/model validation.",
+    "three_review_cases": "Earliest new test fixture used an incorrect Owner field/criterion and produced assertion/not_ready failures; retained. Corrected old-runtime3-method run still shows TypeError on valid evidence. New-runtime3-method raw exits0. Do not merge these variants or treat first fixture errors as proof of the intended defect.",
+    "source_binding_limit": "Current final Stage20 runtime is fe718fbc...32431B and tests31edc797...14126B. Three-method green raw binds intermediate runtime6644af1e...32352B and tests46f0beb0...14089B. Installer green raw binds intermediate1b9a715f...32447B and tests0dc39689...14148B. Final static raw binds exact current runtime/test and installation owner; static success is not exact-current native success. Own final-source effects are therefore pending, not backfilled by green names.",
+    "timing_and_environment": "Primary original receipts carry explicit UTC/UTC_end/exit and pre-start ORT_DISABLE_TELEMETRY=1/PYWBD1/TMPDIR. Complete raw is preserved. These are producer primary observations, not independent verifier execution or proof of no native ambient effects."
+  },
+  "effect_plan_after_explicit_window_start": {
+    "root": "Create absent verifier-r1/component-effects-stage20, no reset; copy only exact126 supply members plus the two genuine init files into own source image; retain untouched stage19 mirror/results.",
+    "source_and_environment": "Rehash actual permitted supply/image/.pth20 immediately before use and record actual module imports. Literal R/env/bin/python -B, pre-start ORT1/PYWBD1/PYTHONNOUSERSITE1, owned TMPDIR; never resolve to base, edit .pth or install dependencies.",
+    "authorized_targets": [
+      "astrofairy.tests.test_review_contracts (whole owner)",
+      "astrofairy.tests.test_process_work (whole owner)",
+      "dev.tests.test_installation_contract (whole owner; mock Node copy, actual new synthetic Git init plus isolated -I -B copied CLI/BagIt only)"
+    ],
+    "permission_note": "Original supply's module_candidates retained older eight names. Parent explicitly clarified these actual changed/affected owner targets and supplied missing dev init pairs. No implicit full-dev/old-document traversal permission.",
+    "independent_probes": [
+      "Multiple allowed record kinds, exact own Observation/content/snapshot links; positive explicitly granted captured_source foreign RecordRef.",
+      "Same-commit source learning decision/proof-only record without grant rejects; unrelated task/foreign Store/nonexistent record or non-record Ref rejects without changing seq/proof/reviews.",
+      "Tamper owned referenced typed root bytes or source identity and ensure fail-closed; no authority from cached/global catalog visibility.",
+      "Inject failure specifically on transactional second resolve after successful precheck; assert no Review/head/seq/index change, certainty retained and no write replay.",
+      "Track task GraphRead.close on precheck/build/normal exits and ensure no dangling read transaction/resources.",
+      "Check precheck/inner resolve/commit share original operation Budget/deadline; finite exhaustion/expired deadline does not create a fresh allowance.",
+      "Exercise no-evidence manual review and tool producer/check replacement behavior through owner coverage; scope assertions to actual source path and observed calls."
+    ],
+    "effects_boundaries": "Serial bounded <=600s children; only new owned fixture/image/temp/cache/project paths and admitted CLI subprocess/Git init. No actual Node/network installer, procurement, model/real user data, outside Git state, S6 build or product edits. Native TemporaryDirectory cleanup and any audit/fixture tool errors must be retained, not counted as product pass.",
+    "output": "Separate finite actual effect assessment with exact origins/raw/UTC/exit/hash/custody and explicit WINDOW-ENDED. If independently supported, set finding_counts.open_product_defects=0 for the stated current S5-consumer/component scope; explicitly exclude still-OPEN whole-resource F02. No default zero before execution."
+  },
+  "r13_v4": {
+    "driver_bytes": 18734,
+    "driver_sha256": "463657331928ba9875cebed1ec85061dd268604c1ed67cbe8213a8aeaadbecca",
+    "spec_sha256": "5f0edf4f47645a113b6795005d682650979d8de1da7d61010dff39ccf8d30150",
+    "inventory_bytes": 7277921,
+    "inventory_sha256": "1bbb7bb01b2c3faa2a80885ed68c3ee9ef7ca8a19f5ec45e0bd28b09cd548f25",
+    "judgment": "Only actual stage origin changed. Previously assessed v3 retry/error/complete-success oracle unchanged; no new product outcome, no r13 execution."
+  },
+  "isolation_and_limits": {
+    "roles": "Original selected verifier with executor/root, sole recorder and user arbiter unchanged",
+    "same_AI_history": true,
+    "partial_isolation": true,
+    "not_fresh_or_N2": true,
+    "parent_hints_scores_and_proposal_contact_disclosed": true,
+    "producer_green_not_independent_actual": true,
+    "old_whole_quality_and_canonical_five_not_read": true,
+    "origin_labels_no_extra_authority": true,
+    "hash_not_understanding_or_authorship": true,
+    "writes": "Only own readonly source assessment/private tools at this point; no effect root or product/canonical file writes."
+  },
+  "tool_evidence": {
+    "private_ledger": ".evaluation/kernel-process/afkg-disclosure-s6-next/verifier-r1/raw/stage20-source-tools.private.json",
+    "bytes": 77347,
+    "sha256": "d185a40522efc23163fa81fbf2f26125c09a085d6225be64c846c9bc283b1d9e",
+    "entries": 6,
+    "chunks": [
+      {
+        "chunk": "319ec2",
+        "exit": 0,
+        "started_at_utc": "2026-12-11 23:27:13 UTC",
+        "returned_at_utc": "2026-12-11 23:27:14 UTC"
+      },
+      {
+        "chunk": "39bddb",
+        "exit": 0,
+        "started_at_utc": "2026-12-11 23:27:31 UTC",
+        "returned_at_utc": "2026-12-11 23:27:31 UTC"
+      },
+      {
+        "chunk": "8addb1",
+        "exit": 0,
+        "started_at_utc": "2026-12-11 23:27:54 UTC",
+        "returned_at_utc": "2026-12-11 23:27:54 UTC"
+      },
+      {
+        "chunk": "a7d403",
+        "exit": 0,
+        "started_at_utc": "2026-12-11 23:28:43 UTC",
+        "returned_at_utc": "2026-12-11 23:28:43 UTC"
+      },
+      {
+        "chunk": "5bb441",
+        "exit": 0,
+        "started_at_utc": "2026-12-11 23:29:35 UTC",
+        "returned_at_utc": "2026-12-11 23:29:35 UTC"
+      },
+      {
+        "chunk": "408c77",
+        "exit": 0,
+        "started_at_utc": "2026-12-11 23:29:47 UTC",
+        "returned_at_utc": "2026-12-11 23:29:47 UTC"
+      }
+    ],
+    "results": "All six bounded stdlib hash/JSON/AST/diff/read tools exit0. Source inventory is metadata only; unlisted old bodies not opened."
+  },
+  "conclusion": "Source path is consistent with the existing typed contract and least-privilege/current verification design. No additional design gate inferred. Actual final-source independent effects and finite S5-consumer prerequisite remain pending; F03/F02/S6 not closed by source reading."
+}

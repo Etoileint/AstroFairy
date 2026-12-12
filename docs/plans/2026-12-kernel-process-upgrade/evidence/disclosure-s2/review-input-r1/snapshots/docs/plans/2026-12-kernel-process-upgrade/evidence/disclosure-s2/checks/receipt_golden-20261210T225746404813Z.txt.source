@@ -1,0 +1,40 @@
+Public output projection: ${PROJECT}/${STDLIB} replace project/provider roots; raw remains in task-owned ignored root.
+test_changed_live_checkers_do_not_change_the_historical_receipt (astrofairy.tests.test_receipt_golden.ReceiptGoldenTests.test_changed_live_checkers_do_not_change_the_historical_receipt) ... ERROR
+test_frozen_graph_commits_produce_the_committed_receipt_bytes (astrofairy.tests.test_receipt_golden.ReceiptGoldenTests.test_frozen_graph_commits_produce_the_committed_receipt_bytes) ... ERROR
+
+======================================================================
+ERROR: test_changed_live_checkers_do_not_change_the_historical_receipt (astrofairy.tests.test_receipt_golden.ReceiptGoldenTests.test_changed_live_checkers_do_not_change_the_historical_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/tests/test_receipt_golden.py", line 24, in setUp
+    self.history = GraphHistory(
+                   ^^^^^^^^^^^^^
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/_graph.py", line 917, in __init__
+    commit = parse_commit(raw, read_budget=budget)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/_graph.py", line 630, in parse_commit
+    validate("Commit", body)
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/_graph.py", line 555, in validate
+    raise FairyError(
+astrofairy._errors.FairyError: Process value does not satisfy its closed contract
+
+======================================================================
+ERROR: test_frozen_graph_commits_produce_the_committed_receipt_bytes (astrofairy.tests.test_receipt_golden.ReceiptGoldenTests.test_frozen_graph_commits_produce_the_committed_receipt_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/tests/test_receipt_golden.py", line 24, in setUp
+    self.history = GraphHistory(
+                   ^^^^^^^^^^^^^
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/_graph.py", line 917, in __init__
+    commit = parse_commit(raw, read_budget=budget)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/_graph.py", line 630, in parse_commit
+    validate("Commit", body)
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/_graph.py", line 555, in validate
+    raise FairyError(
+astrofairy._errors.FairyError: Process value does not satisfy its closed contract
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.996s
+
+FAILED (errors=2)

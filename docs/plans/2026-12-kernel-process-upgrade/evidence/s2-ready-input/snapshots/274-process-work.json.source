@@ -1,0 +1,23 @@
+{
+  "step_id": "S2.01-07",
+  "name": "process-work",
+  "source_inventory": "sources.json",
+  "input_inventory": "artifacts/s2-regression-scope.json and approved mechanical-v4; original input/spec source identities separately frozen",
+  "argv": [
+    ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "dev.run_tests",
+    "skills/fairy/scripts/astrofairy/tests",
+    "skills/fairy/scripts",
+    "test_process_work.py"
+  ],
+  "environment": "environment.json",
+  "started_at": "2026-12-09T19:38:22.356415+00:00",
+  "ended_at": "2026-12-09T19:38:33.540131+00:00",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_actual_tool_effect_follows_committed_call (astrofairy.tests.test_process_work.ProcessWorkTests.test_actual_tool_effect_follows_committed_call) ... ok\ntest_call_reference_admission_consumes_named_limit_before_commit (astrofairy.tests.test_process_work.ProcessWorkTests.test_call_reference_admission_consumes_named_limit_before_commit) ... ok\ntest_context_read_cannot_create_formal_outputs (astrofairy.tests.test_process_work.ProcessWorkTests.test_context_read_cannot_create_formal_outputs) ... ok\ntest_context_read_is_available_before_a_plan_but_never_after_closure (astrofairy.tests.test_process_work.ProcessWorkTests.test_context_read_is_available_before_a_plan_but_never_after_closure) ... ok\ntest_model_call_requires_exact_context_and_report_keeps_original_plan (astrofairy.tests.test_process_work.ProcessWorkTests.test_model_call_requires_exact_context_and_report_keeps_original_plan) ... ok\ntest_multiple_outputs_share_one_unique_capture_budget (astrofairy.tests.test_process_work.ProcessWorkTests.test_multiple_outputs_share_one_unique_capture_budget) ... ok\ntest_publication_and_grounded_semantic_review_use_graph_occurrences (astrofairy.tests.test_process_work.ProcessWorkTests.test_publication_and_grounded_semantic_review_use_graph_occurrences) ... ok\ntest_snapshot_bytes_are_usable_as_exact_model_inputs (astrofairy.tests.test_process_work.ProcessWorkTests.test_snapshot_bytes_are_usable_as_exact_model_inputs) ... ok\ntest_unknown_write_is_not_blindly_repeated (astrofairy.tests.test_process_work.ProcessWorkTests.test_unknown_write_is_not_blindly_repeated) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 10.894s\n\nOK\n",
+  "source_unchanged": true,
+  "limits": "Executor observation only. Full runtime includes all pending S3/S4 domain rows and any actual S2 failures; not overall product acceptance or independent judgment."
+}

@@ -1,0 +1,54 @@
+{
+  "name": "formal-original-method-loading",
+  "argv": [
+    "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "dev/check_process_plan_evidence.py",
+    "--input",
+    "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-review-input-r2/manifest.json",
+    "--role-loads",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-loading-bindings.json",
+    "--references",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-reference-bindings.json",
+    "--method-source",
+    "<AUTHORIZED_EXTERNAL_METHOD_ROOT>",
+    "--require-original",
+    "--out",
+    "<ASTROFAIRY_ROOT>/docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/tt1-result.json"
+  ],
+  "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image",
+  "environment": {
+    "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/python-cache",
+    "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/ruff-cache",
+    "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image",
+    "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image",
+    "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/origin-logs",
+    "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2",
+    "ORT_DISABLE_TELEMETRY": "1",
+    "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/no-real-model"
+  },
+  "real_model_opt_in_removed": false,
+  "started_at_utc": "2026-12-10T00:49:05.308560+00:00",
+  "ended_at_utc": "2026-12-10T00:49:05.819987+00:00",
+  "elapsed_seconds": 0.5114254578948021,
+  "timeout_seconds": 600,
+  "timed_out": false,
+  "exit_code": 0,
+  "stdout": "{\"status\": \"verified\", \"exit_code\": 0}\n",
+  "stderr": "",
+  "input": {
+    "manifest_sha256": "aec2de5dcc98229bca95ac54f34deb04bcd85670bd5187278fb7716db2d4eda1",
+    "sources": 394,
+    "snapshots": 394,
+    "four_sided_preflight": true
+  },
+  "module_origin_logs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/origins-4-f9ba052920124dd2a741fb18a21be263.json",
+      "sha256": "0e76574ff4c82c707cf2e7634fcead51382b8578e41e2606d618316dfb542256"
+    }
+  ],
+  "limits": "Guarded Python origins, not absolute execution/native syscall identity. SDK flag prospective only; old ambient unknown. Fixed native .test-runs in own image is distinct from TMPDIR."
+}

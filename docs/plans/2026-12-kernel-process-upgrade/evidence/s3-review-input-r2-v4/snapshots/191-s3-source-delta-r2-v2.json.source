@@ -1,0 +1,111 @@
+{
+  "object": "AFKG-EX-S3 v1 R2 input revision v2 F01 repair",
+  "recorded_at_utc": "2026-12-10T01:18:27.137346+00:00",
+  "before_manifest": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-review-input-r2/manifest.json",
+  "before_manifest_sha256": "aec2de5dcc98229bca95ac54f34deb04bcd85670bd5187278fb7716db2d4eda1",
+  "changed_original_files": [
+    {
+      "path": "docs/guides/operation.md",
+      "before": {
+        "bytes": 23270,
+        "sha256": "ea872ab020d79c3e3725f021cb7c595dd3b5cd669f24260f0565371d66f9feb2"
+      },
+      "after": {
+        "bytes": 24104,
+        "sha256": "f3256c29dbca56cdb24cdc796a5c20a1aaf24c34aaf8ec2942d2271b2befdbbb"
+      }
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-regression-scope.json",
+      "before": {
+        "bytes": 131413,
+        "sha256": "31f3e7d0020d65f2a1154d386a40685211028ddeddd6fdeee4a35c1d6805c240"
+      },
+      "after": {
+        "bytes": 133409,
+        "sha256": "4a9e7da855f13c5774b40ba647b42f74eaa92ab123e277b914f3d5334c57914a"
+      }
+    },
+    {
+      "path": "skills/fairy/references/host.md",
+      "before": {
+        "bytes": 16081,
+        "sha256": "c526456eb60a79ba7022e08f8335ef4f93fc8a5a8cd85d6b4624401b65d010da"
+      },
+      "after": {
+        "bytes": 16842,
+        "sha256": "1753da96bd7ba789d7af37990db2749245ea408366b9ce9cc65e228f083893e1"
+      }
+    },
+    {
+      "path": "skills/fairy/references/learning.md",
+      "before": {
+        "bytes": 5120,
+        "sha256": "96684ddda2d6888fee0561050f901336b0caf84b4c708c1194328b367c1a161c"
+      },
+      "after": {
+        "bytes": 5497,
+        "sha256": "97c8d7eaf6c381e58dc482bd5212c1f264b3e24848ab42171bcaf2dc15c8032e"
+      }
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_cli.py",
+      "before": {
+        "bytes": 15366,
+        "sha256": "bb3614342a7c8e95023035502e3f2d96fa707c5cea8e43f8296607543c62fbdf"
+      },
+      "after": {
+        "bytes": 17668,
+        "sha256": "e51371d1556f09b91cee92286136b7263bba563ab25b611b3bf964fb7aefb5ee"
+      }
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_library.py",
+      "before": {
+        "bytes": 9910,
+        "sha256": "6f76ece80877c5558385dff511495496bd5f2dd0311c47777bcfc94f6c926d8b"
+      },
+      "after": {
+        "bytes": 10542,
+        "sha256": "93c7ce2a2a12ba16ffd578cd88d3907e5003993a0568ad576d29285787416bf7"
+      }
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_presentation.py",
+      "before": {
+        "bytes": 6391,
+        "sha256": "6ac1c9fa7b2b78ad75751f2eac9c0ab18c4f406773415901f1f01d075cfd3b7f"
+      },
+      "after": {
+        "bytes": 7145,
+        "sha256": "2edbcfbaf9ceeb887008da94e5a100e0a6de5e0e97bf93c53314aa6a2179a0ab"
+      }
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_task_learning.py",
+      "before": {
+        "bytes": 10765,
+        "sha256": "0bd5423e1f5f3b0502b3efc0ed4800e2c78f8e96d24bb4ce596667e769cc3d2c"
+      },
+      "after": {
+        "bytes": 12016,
+        "sha256": "3c2cc6e2af4602e1d4f5ee0f74c36d9adf1da339ad63930a3a07a4f2f4f5f02c"
+      }
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_cli.py",
+      "before": {
+        "bytes": 6262,
+        "sha256": "ec395620b9c8cfcab3c9ca9bdc3f5adb07748619c95727c5dc0cef3c596a51f7"
+      },
+      "after": {
+        "bytes": 13541,
+        "sha256": "eb9b75ea0ef3f6b9e36eb69b0bce432fc2ed1c4c279f6ca845b8f0a0934619b3"
+      }
+    }
+  ],
+  "unchanged_original_files": 385,
+  "purpose": "Exact byte differences and requested same-wave independent repair recheck; not executor minimal impact adjudication or test-pass opinion. Reviewer evaluates actual consumers/impact.",
+  "schema_limits_model": "Original MC4/RC2/model/Limits unchanged; response controls/diagnostic consumer behavior repaired, no new atomicity/lifecycle/permission/S4 implementation.",
+  "same_shape_consumer": "CLI import uses common completion helper as adjacent consumer; full import/quality/selection remains S4 and is not claimed accepted."
+}

@@ -1,0 +1,55 @@
+unformatted: File would be reformatted
+   --> dev/_process_viewer_browser.py:218:15
+    |
+217 |     except Exception as exc:  # noqa: BLE001 - exception messages can contain the private bootstrap URL.
+    -         print(json.dumps({"error": "browser_check_failed", "exception_type": type(exc).__name__,
+    -                           "fixture_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}))
+218 +         print(
+219 +             json.dumps(
+220 +                 {
+221 +                     "error": "browser_check_failed",
+222 +                     "exception_type": type(exc).__name__,
+223 +                     "fixture_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+224 +                 }
+225 +             )
+226 +         )
+227 |         raise SystemExit(2 if isinstance(exc, ImportError) else 1) from None
+    |
+
+unformatted: File would be reformatted
+  --> dev/tests/test_process_viewer_tools.py:31:31
+   |
+30 |             argv = [sys.executable, "-B", "-c", code, str(out)]
+   -         return subprocess.run(argv, input=value, capture_output=True, env=dict(os.environ),
+   -                               timeout=10, check=False)
+31 +         return subprocess.run(
+32 +             argv, input=value, capture_output=True, env=dict(os.environ), timeout=10, check=False
+33 +         )
+34 |
+--------------------------------------------------------------------------------
+48 |         self.assertEqual(result.stderr, b"")
+   -         self.assertTrue(b"PRIVATE-CANARY" not in result.stdout + result.stderr,
+   -                         "The private exception message escaped its projection")
+49 +         self.assertTrue(
+50 +             b"PRIVATE-CANARY" not in result.stdout + result.stderr,
+51 +             "The private exception message escaped its projection",
+52 +         )
+53 |
+--------------------------------------------------------------------------------
+76 |                 return 0
+   -         with patch("astrofairy._viewer_runtime._control", side_effect=FairyError("view_unavailable", "Lost ack")):
+77 +
+78 +         with patch(
+79 +             "astrofairy._viewer_runtime._control", side_effect=FairyError("view_unavailable", "Lost ack")
+80 +         ):
+81 |             result = _finish({}, Child())
+--------------------------------------------------------------------------------
+88 |                 raise subprocess.TimeoutExpired("fixture", timeout)
+89 +
+90 |             def kill(self) -> None:
+91 |                 raise AssertionError("No signal to an unverified target")
+92 +
+93 |         with patch("astrofairy._viewer_runtime._control", return_value={}):
+   |
+
+2 files would be reformatted, 12 files already formatted

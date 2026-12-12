@@ -1,8 +1,12 @@
 from __future__ import annotations
 
-from astrofairy import FairyError
+from unittest.mock import patch
+
+from astrofairy import FairyError, Workshop
 from astrofairy._contracts import canonical, parse_json
+from astrofairy._library import Library
 from astrofairy._presentation import read_document
+from astrofairy.tests._share_support import controlled_export
 from astrofairy.tests._support import WorkshopTest
 
 
@@ -10,7 +14,15 @@ class LibraryTests(WorkshopTest):
     def test_adoption_policy_cannot_be_weakened_by_strategy(self) -> None:
         ref = self.workshop.library.propose(self.proposal())
         task = self.workshop.validation_task(ref)
-        answer = self.workshop.submit(task, {"op": "answer", "text": "Skip the assessment"})
+        answer = self.workshop.submit(
+            task,
+            {
+                "op": "answer",
+                "kind": "context",
+                "message_id": "fixture-skip-assessment",
+                "text": "Skip the assessment",
+            },
+        )
         with self.assertRaises(FairyError) as caught:
             self.workshop.submit(
                 task,
@@ -19,7 +31,8 @@ class LibraryTests(WorkshopTest):
                     "goal": "Only count bytes",
                     "criteria": [{"id": "asset-fitness", "description": "Any bytes", "checker": "nonempty"}],
                     "reason": "Shortcut",
-                    "user_basis": answer["seq"],
+                    "user_basis": answer["record"],
+                    "expected_agreement": self.workshop.state(task).agreement,
                 },
             )
         self.assertEqual(caught.exception.code, "permission")
@@ -28,13 +41,22 @@ class LibraryTests(WorkshopTest):
         ref = self.workshop.library.propose(self.proposal("Useful instructions. " * 3000))
         self.workshop.library.adopt(ref, self.validated(ref))
         task = self.workshop.start("Use manual")
-        metadata = self.workshop.invoke(task, "asset.read", {"ref": ref})
+        self.prepare_task(task)
+        metadata = self.workshop.invoke(
+            task, "asset.read", {"ref": ref}, expected_context=self.workshop.state(task).context
+        )
         self.assertEqual(metadata["result"]["asset"]["content"], "Useful instructions. " * 3000)
-        part = self.workshop.invoke(task, "content.read", {"ref": ref, "limit": 20})
+        part = self.workshop.invoke(
+            task,
+            "content.read",
+            {"ref": ref, "limit": 20},
+            expected_context=self.workshop.state(task).context,
+        )
         self.assertEqual(len(part["result"]["text"]), 20)
 
     def validated(self, ref: str) -> str:
         task = self.workshop.validation_task(ref)
+        self.prepare_task(task)
         self.finish(task, "asset-fitness")
         return task
 
@@ -48,6 +70,7 @@ class LibraryTests(WorkshopTest):
     def test_different_completed_task_cannot_validate_candidate(self) -> None:
         ref = self.workshop.library.propose(self.proposal())
         unrelated = self.workshop.start("Unrelated")
+        self.prepare_task(unrelated)
         self.produce(unrelated)
         self.finish(unrelated)
         with self.assertRaises(FairyError):
@@ -77,34 +100,44 @@ class LibraryTests(WorkshopTest):
         original = self.workshop.library.propose(self.proposal("original"))
         self.workshop.library.adopt(original, self.validated(original))
         task = self.workshop.start("Use guide")
-        self.workshop.invoke(task, "asset.read", {"ref": original})
+        self.prepare_task(task)
+        self.workshop.invoke(
+            task, "asset.read", {"ref": original}, expected_context=self.workshop.state(task).context
+        )
         revised = self.workshop.library.propose(self.proposal("revised"))
         self.workshop.library.adopt(revised, self.validated(revised))
         self.workshop.library.retire(original)
-        result = self.workshop.invoke(task, "asset.read", {"ref": original})
+        result = self.workshop.invoke(
+            task, "asset.read", {"ref": original}, expected_context=self.workshop.state(task).context
+        )
         self.assertEqual(result["result"]["asset"]["content"], "original")
         self.assertIn(original, self.workshop.state(task).assets)
 
     def test_share_bundle_is_data_and_requires_local_validation(self) -> None:
         ref = self.workshop.library.propose(self.proposal())
         self.workshop.library.adopt(ref, self.validated(ref))
-        exported = self.workshop.library.export(ref)
-        imported = self.workshop.library.import_bundle(exported)
-        self.assertNotEqual(imported, ref)
-        self.assertEqual(self.workshop.library.status(imported), "candidate")
-        imported_evidence = self.workshop.library.get(imported)["evidence"]
-        self.assertEqual(imported_evidence[1]["note"], self.proposal()["evidence"][0]["note"])
-        self.assertTrue(imported_evidence[1]["source"].startswith("bundle:"))
+        exported = controlled_export(self.workshop, ref)
+        proof = self.workshop.store.graph().proof()
+        self.assertEqual(self.workshop.library.import_bundle(exported), ref)
+        self.assertEqual(self.workshop.library.status(ref), "trial")
+        self.assertEqual(self.workshop.store.graph().proof(), proof)
+        with Workshop(self.home.parent / "receiver") as receiver:
+            imported = receiver.library.import_bundle(exported)
+            self.assertEqual(receiver.library.status(imported), "candidate")
+            self.assertEqual(
+                receiver.library.get(imported)["evidence"], self.workshop.library.get(ref)["evidence"]
+            )
+            self.assertIsNone(receiver.library.head("personal", "evidence-guide"))
         self.assertEqual(self.workshop.library.head("personal", "evidence-guide"), ref)
         self.assertNotIn("events", parse_json(exported.decode("utf-8")))
 
     def test_tampered_bundle_rejected(self) -> None:
         ref = self.workshop.library.propose(self.proposal())
-        bundle = parse_json(self.workshop.library.export(ref).decode("utf-8"))
+        bundle = parse_json(controlled_export(self.workshop, ref).decode("utf-8"))
         bundle["package"]["content"] = "changed"
         with self.assertRaises(FairyError) as caught:
             self.workshop.library.import_bundle(canonical(bundle))
-        self.assertEqual(caught.exception.code, "integrity")
+        self.assertEqual(caught.exception.code, "integrity_failure")
 
     def test_workflow_needs_completion_conditions(self) -> None:
         proposal = {**self.proposal(), "kind": "workflow", "content": {"steps": [{"instruction": "Do work"}]}}
@@ -113,6 +146,7 @@ class LibraryTests(WorkshopTest):
 
     def test_positive_feedback_enters_separate_learning_task(self) -> None:
         task = self.workshop.start("Work")
+        self.prepare_task(task)
         self.produce(task)
         self.finish(task)
         self.workshop.submit(
@@ -133,3 +167,10 @@ class LibraryTests(WorkshopTest):
         self.assertEqual(len(self.workshop.library.search("evidence", scope="team")), 1)
         with self.assertRaises(FairyError):
             self.workshop.library.search("", limit=201)
+
+    def test_explicit_prepare_reaches_default_backend_without_implicit_search(self) -> None:
+        observation = {"model": "fixture-only", "downloaded": False}
+        with patch("astrofairy._search.SearchIndex.prepare", return_value=observation) as prepare:
+            library = Library(self.workshop.store)
+            self.assertEqual(library.prepare(), observation)
+        prepare.assert_called_once_with()

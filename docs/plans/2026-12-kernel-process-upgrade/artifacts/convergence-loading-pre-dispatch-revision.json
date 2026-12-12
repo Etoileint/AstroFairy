@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "type": "producer pre-dispatch loading metadata correction only",
+  "recorded_at_utc": "2026-12-09T00:32:27.455151+00:00",
+  "source": "docs/plans/2026-12-kernel-process-upgrade/evidence/convergence-loading-policy.json",
+  "old_sha256": "72a748ec84201375bd584d028e4aab4d38f9f7a8bc58199bb987727527163c7f",
+  "new_source": "docs/plans/2026-12-kernel-process-upgrade/evidence/convergence-loading-policy-v2.json",
+  "new_sha256": "8d96c80bc905c834ef6948c2f56efe028c1a3fbb3b897983bfed474eb7fc19c9",
+  "error": "Copied prior-phase policy retained old current_receipts while a second current_role_receipts property had new identities; ambiguous phase binding. Detected before any convergence review dispatch.",
+  "correction": "One active current_receipts map only, executor/verifier/convergence-recorder current originals; old policy/84 input unchanged, new policy2 exact supplement selects current binding.",
+  "limits": "No independent finding/closure or gate inferred. No12candidate/spec/user approval changes."
+}

@@ -1,0 +1,18 @@
+{
+  "name": "probe-document-budget-v7",
+  "argv": "[\"<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python\", \"-B\", \".evaluation/kernel-process/afkg-20261209/s1/verifier-r1/v7/probe_document_budget_v7.py\"]",
+  "cwd": "ASTROFAIRY_ROOT",
+  "environment": {
+    "TMPDIR": ".evaluation/kernel-process/afkg-20261209/s1/verifier-r1/v7/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "interpreter": ".evaluation/kernel-process/afkg-20261209/env/bin/python"
+  },
+  "input_manifest_sha256": "66312f4b343b021eda2741e65fdbf879b276ce62cb2f940b0cf74f88baf9d8d9",
+  "source_inventory": "Exact current305 source/snapshot manifest; selected argv/import closure only; initial identity7ab27e.",
+  "started_at_utc": "2026-12-09T13:11:19.539046+00:00",
+  "ended_at_utc": "2026-12-09T13:11:26.772337+00:00",
+  "elapsed_seconds": 7.233861515996978,
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s1/verifier-r1/v7/probe_document_budget_v7.py\", line 20, in <module>\n    assert code==('accepted' if cap==sealed+docbytes else 'read_budget'),(cap,full,code)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (14478, False, 'accepted')\n"
+}

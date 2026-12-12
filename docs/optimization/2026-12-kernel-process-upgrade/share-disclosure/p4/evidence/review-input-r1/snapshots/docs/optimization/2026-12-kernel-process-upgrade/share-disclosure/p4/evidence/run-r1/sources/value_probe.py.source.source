@@ -1,0 +1,122 @@
+from __future__ import annotations
+import copy, hashlib, json, os, platform, sqlite3, sys, traceback
+from pathlib import Path
+os.environ['ORT_DISABLE_TELEMETRY']='1'
+ROOT=Path.cwd();sys.path.insert(0,str(ROOT/'skills/fairy/scripts'))
+from astrofairy._contracts import canonical, digest, parse_json, task_spec_value
+from astrofairy._documents import freeze
+from astrofairy._presentation import read_document
+from astrofairy._package_codec import package_value,bundle_value
+from astrofairy._graph import GraphRead
+from astrofairy._store import Store
+from astrofairy._library import Library
+from astrofairy._task_commands import TaskCommands
+from astrofairy._maintenance import backup_state,restore_state
+from astrofairy._limits import LIMITS
+from astrofairy._errors import FairyError
+fixture=json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'));home=Path(sys.argv[2]);home.mkdir(mode=0o700,parents=True,exist_ok=False)
+results=[]
+def run(name,groups,action):
+    try:results.append({'case':name,'groups':groups,'ok':True,'observed':action()})
+    except Exception as x:results.append({'case':name,'groups':groups,'ok':False,'error':repr(x),'traceback':traceback.format_exc()})
+def rejected(action):
+    try:action()
+    except FairyError as x:return x.code
+    raise AssertionError('Expected rejection')
+pkg=package_value(fixture['package']);bundle=bundle_value({'format':2,'source_ref':digest(canonical(pkg)),'ref':digest(canonical(pkg)),'package':pkg})
+def fields():
+    outcomes=[]
+    for name in ['source_ref','note','dependencies','applicability','summary','content']:
+        other=copy.deepcopy(bundle)
+        if name=='source_ref':other[name]='f'*64
+        elif name=='note':other['package']['evidence'][0]['note']='Changed synthetic provenance'
+        elif name=='dependencies':other['package'][name]=['Changed synthetic dependency']
+        elif name=='applicability':other['package'][name]={'use_when':['Changed synthetic context']}
+        else:other['package'][name]='Changed synthetic text'
+        other['ref']=digest(canonical(other['package']));other=bundle_value(other)
+        assert digest(canonical(bundle))!=digest(canonical(other))
+        if name=='source_ref':assert other['ref']==bundle['ref']
+        outcomes.append({'changed':name,'whole_bundle_hash':digest(canonical(other)),'transport_hash':other['ref']})
+    assert rejected(lambda:bundle_value({**bundle,'permission':'must-not-travel'}))=='invalid'
+    return {'variants':outcomes,'foreign_permission_field_rejected':True}
+run('actual-full-value-bindings',['T01','T02','T12'],fields)
+store=Store(home/'native');lib=Library(store)
+def document():
+    offer={'format':1,'store':fixture['store'],'model':fixture['model'],'nonce':'e'*32,'package':fixture['package_occurrence'],'bundle_ref':digest(canonical(bundle)),'purpose':fixture['purpose']}
+    review={'offer':offer,'bundle':bundle,'scope':'Synthetic full-field review; does not certify human reading'}
+    desc=freeze(home/'native',review);offset=0;pieces=[];fragments=0
+    while True:
+        part=read_document(home/'native',desc['document'],offset=offset,limit=197)
+        assert part['document']==desc['document'];pieces.append(part['text']);fragments+=1
+        if part['next_offset'] is None:break
+        offset=part['next_offset']
+    got=parse_json(''.join(pieces));assert got==review and fragments>1
+    # Every actual transfer field, not only /package/content, is in the reconstructed whole.
+    assert canonical(got['bundle'])==canonical(bundle)
+    denied=rejected(lambda:read_document(home/'native',desc['document'],task='f'*32,limit=197))
+    assert denied=='permission',denied
+    return {'document':desc,'fragments':fragments,'whole_review_bytes':len(canonical(review)),'whole_review_sha256':digest(canonical(review)),'all_bundle_fields_exact':True,'wrong_scope':denied,'not_actual_human_read':True}
+run('actual-complete-review-reassembly',['T03','T17'],document)
+source={}
+def local_grant_and_conversion():
+    commands=TaskCommands(store);blob=canonical({'synthetic':'direct content only','looks_like_ref':'0'*64});h=store.put(blob)
+    ta=commands.start(task_spec_value('Synthetic A'),[]);tb=commands.start(task_spec_value('Synthetic B'),[{'ref':h,'bytes':len(blob)}]);records=store.graph().records();target=next(r for r in records if r['kind']=='content' and r['owner'].get('id')==tb)
+    proposal={k:copy.deepcopy(v) for k,v in pkg.items() if k not in {'format','version','base'}}
+    proposal['evidence']=[{'id':'p4-evidence','type':'local','records':[target['ref']],'note':'Synthetic direct-record evidence'}]
+    local_ref=lib.propose(proposal);original=lib.get(local_ref);before=store.get(local_ref)
+    with GraphRead.open(home/'native',task=ta) as reader:assert rejected(lambda:reader.resolve(target['ref']))=='not_found'
+    with GraphRead.open_library(home/'native') as reader:assert rejected(lambda:reader.resolve(target['ref']))=='not_found'
+    with GraphRead.open(home/'native',task=tb) as reader:
+        resolved=reader.resolve(target['ref'])
+        model=json.loads((ROOT/'skills/fairy/scripts/astrofairy/_process_model.json').read_text())
+        paths=model['kinds']['records'][resolved['kind']]['blob_fields'];assert paths==['ref'],paths
+        direct=sorted({resolved['value'][field] for field in paths})
+        assert direct==[h] and '0'*64 not in direct
+        descriptor={'format':1,'claim':'sender-declared','package_ref':local_ref,'evidence_id':'p4-evidence','record_refs':[target['ref']],'content_refs':direct,'locally_verifiable':False}
+        transported=copy.deepcopy(original);transported['evidence']=[{'id':'p4-evidence','type':'external','source':canonical(descriptor).decode('utf-8'),'note':original['evidence'][0]['note']}]
+        transported=package_value(transported);portable=bundle_value({'format':2,'source_ref':local_ref,'ref':digest(canonical(transported)),'package':transported})
+    assert store.get(local_ref)==before and transported['content']==original['content']
+    assert transported['evidence'][0]['id']==original['evidence'][0]['id'] and transported['evidence'][0]['note']==original['evidence'][0]['note']
+    assert rejected(lambda:bundle_value({'format':2,'source_ref':local_ref,'ref':digest(canonical(original)),'package':original}))=='permission'
+    source.update(portable=portable,source_ref=local_ref,descriptor=descriptor)
+    return {'task_a':ta,'task_b':tb,'exact_record':target['ref'],'source_ref':local_ref,'transport_ref':portable['ref'],'bundle_ref':digest(canonical(portable)),'direct_blob_refs':direct,'model_declared_paths':paths,'note_and_id_preserved':True,'conversion_is_design_prototype':True,'native_codec_did_not_implement_export':True}
+run('actual-grants-and-prototype-local-conversion',['T08','T09','T12','T17'],local_grant_and_conversion)
+def imports():
+    portable=source['portable'];raw=canonical(portable);first=lib.import_bundle(raw);local=lib.get(first);assert local['version']>=1
+    expected=portable['package'];assert all(local[k]==expected[k] for k in expected if k not in {'format','version','base'})
+    lib.retire(first);before=len(store.graph().commits());second=lib.import_bundle(raw);after=len(store.graph().commits())
+    assert first==second and lib.status(second)=='retired' and before==after
+    assert not lib.view().selectable(first)
+    return {'local_ref':first,'transport_ref':portable['ref'],'version':local['version'],'retired_survives_duplicate':True,'no_extra_commit':before==after,'native_existing_import_only':True,'no_new_disclosure_fact_or_activation_imported':all(r['kind']!='asset.disclosure' for r in store.graph().records())}
+run('actual-import-does-not-reset-quality',['T11','T12','T16'],imports)
+def profiles():
+    original=copy.deepcopy(pkg);original['kind']='profile';original['name']='p4-synthetic-profile';original['content']={'format':1,'entries':[{'key':'recommendation','guidance':'Synthetic public template','applicability':{'use_when':['synthetic only']},'evidence_ids':['p4-evidence'],'nature':'recommendation'},{'key':'instruction','guidance':'Synthetic unactivated instruction','applicability':{},'evidence_ids':['p4-evidence'],'nature':'standing_user_instruction'}]}
+    original=package_value(original);b=bundle_value({'format':2,'source_ref':digest(canonical(original)),'ref':digest(canonical(original)),'package':original});ref=lib.import_bundle(canonical(b));got=lib.get(ref);assert got['content']==original['content'] and lib.status(ref)=='candidate'
+    activations=[r for r in store.graph().records() if r['kind']=='asset.activation'];assert not activations
+    return {'local_ref':ref,'profile_entries_exact':True,'quality':'candidate','activation_records':len(activations),'management_new_share_eligibility_not_implemented_here':True}
+run('actual-profile-values-and-no-auto-activation',['T11','T12'],profiles)
+def budget_boundary():
+    small=copy.deepcopy(pkg);small['content']='';overhead=len(canonical(small));small['content']='M'*(LIMITS.blob_bytes-overhead)
+    native=package_value(small);package_bytes=len(canonical(native));outer={'format':2,'source_ref':digest(canonical(native)),'ref':digest(canonical(native)),'package':native};outer_bytes=len(canonical(outer))
+    assert package_bytes==LIMITS.blob_bytes and outer_bytes>LIMITS.blob_bytes
+    # New whole-Bundle guard is a design predicate, not already in the native export.
+    assert not (outer_bytes<=LIMITS.blob_bytes)
+    return {'actual_package_bytes':package_bytes,'actual_outer_bytes':outer_bytes,'actual_LIMITS_blob_bytes':LIMITS.blob_bytes,'prototype_outer_guard_refuses':True,'generation_formula':'M * (LIMITS.blob_bytes - canonical(empty-body-package).bytes)'}
+run('actual-size-counterexample-to-package-only-budget',['T09'],budget_boundary)
+original_store_id=store.store_id
+store.close()
+def backup_restore():
+    receipt=backup_state(home/'native',home/'backup');restored=restore_state(home/'backup',home/'restored')
+    s=Store.read_only(home/'restored')
+    try:
+        assert s.store_id==original_store_id
+        graph=s.graph();assert any(r['kind']=='asset.package' for r in graph.records())
+    finally:s.close()
+    return {'backup':receipt,'restore':restored,'actual_existing_roots_only':True,'new_Offer_disclosure_roots_NOT_product_tested':True}
+run('actual-existing-backup-and-restore',['T16','T18'],backup_restore)
+origins=[]
+for name,module in sorted(sys.modules.items()):
+    if name.startswith('astrofairy') and getattr(module,'__file__',None):
+        f=Path(module.__file__);assert f.parent==ROOT/'skills/fairy/scripts/astrofairy',str(f);origins.append({'module':name,'path':str(f.relative_to(ROOT)),'sha256':hashlib.sha256(f.read_bytes()).hexdigest()})
+print(json.dumps({'kind':'EXISTING_MECHANISMS_PLUS_EXPLICIT_DESIGN_CONVERSION','environment':{'python':sys.version,'executable':sys.executable,'platform':platform.platform(),'sqlite':sqlite3.sqlite_version,'ORT_DISABLE_TELEMETRY':os.environ['ORT_DISABLE_TELEMETRY']},'results':results,'passed':sum(x['ok'] for x in results),'total':len(results),'project_import_origins':origins,'limits':['No new production disclosure kind/command/export implemented','No actual user/privacy rights authenticated','Conversion only known content-record fixture; no claim all registered record kinds tested','Native backup current model only; new root codec remains later implementation duty']},ensure_ascii=False,indent=2))
+sys.exit(0 if all(x['ok'] for x in results) else 1)

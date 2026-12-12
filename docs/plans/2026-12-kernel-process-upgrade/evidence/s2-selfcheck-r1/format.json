@@ -1,0 +1,23 @@
+{
+  "step_id": "S2.01-07",
+  "name": "format",
+  "source_inventory": "sources.json",
+  "input_inventory": "artifacts/s2-regression-scope.json and approved mechanical-v4; original input/spec source identities separately frozen",
+  "argv": [
+    ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "ruff",
+    "format",
+    "--check",
+    "."
+  ],
+  "environment": "environment.json",
+  "started_at": "2026-12-09T18:22:29.692626+00:00",
+  "ended_at": "2026-12-09T18:22:29.770786+00:00",
+  "exit_code": 0,
+  "stdout": "519 files already formatted\n",
+  "stderr": "",
+  "source_unchanged": true,
+  "limits": "Executor observation only. Full runtime includes all pending S3/S4 domain rows and any actual S2 failures; not overall product acceptance or independent judgment."
+}

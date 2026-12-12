@@ -53,7 +53,7 @@ class InitialAgreementTests(WorkshopTest):
                 self.assertFalse(home.exists())
                 with self.assertRaises(FairyError):
                     self.workshop.start("Work", spec=spec, inputs=[attachment])
-                self.assertEqual(self.workshop.store.tasks(), [])
+                self.assertEqual(self.task_ids(), [])
                 self.assertEqual(
                     self.workshop.store.connection.execute("SELECT count(*) FROM blobs").fetchone()[0], 0
                 )
@@ -73,7 +73,11 @@ class InitialAgreementTests(WorkshopTest):
             self.assertEqual((state.seq, state.revision), (1, 1))
             self.assertEqual(state.spec["goal"], spec["goal"])
             self.assertEqual(state.spec["assumptions"], spec["assumptions"])
-            self.assertEqual(other.store.events(task)[0]["payload"]["spec"], state.spec)
+            history = other.store.graph()
+            records = [item for item in history.records() if item["owner"] == {"type": "task", "id": task}]
+            agreement = next(item["value"] for item in records if item["kind"] == "agreement")
+            self.assertEqual(agreement, {key: state.spec[key] for key in agreement})
+            self.assertEqual(history.head({"type": "task", "id": task})["seq"], 1)
         empty = self.workshop.start("Use defaults", spec={"assumptions": []})
         self.assertEqual(self.workshop.state(empty).spec["goal"], "Use defaults")
         self.assertEqual(self.workshop.state(empty).spec["assumptions"], [])
@@ -83,7 +87,7 @@ class InitialAgreementTests(WorkshopTest):
         source.write_bytes(b"A valid first input")
         with self.assertRaises(OSError):
             self.workshop.start("Work", inputs=[source, source.with_name("missing.txt")])
-        self.assertEqual(self.workshop.store.tasks(), [])
+        self.assertEqual(self.task_ids(), [])
         self.assertEqual(
             self.workshop.store.connection.execute("SELECT count(*) FROM blobs").fetchone()[0], 0
         )

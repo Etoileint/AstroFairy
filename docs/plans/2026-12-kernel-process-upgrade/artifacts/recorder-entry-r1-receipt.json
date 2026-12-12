@@ -1,0 +1,80 @@
+{
+  "artifact_type": "recorder-transcription-receipt",
+  "revision": "R1",
+  "recorder": "/root/awm_recorder",
+  "recorded_at_utc": "2026-12-08T19:48:54.937523+00:00",
+  "object": "AFKG-IN-001 v2",
+  "criteria": "IN-C01–IN-C10 v1",
+  "sources": [
+    {
+      "path": "artifacts/role-appointment.json",
+      "sha256": "4dff04afaccb3437f1e9df705eeacee1ec8bb7f5fa748b3f4cfa58ee62ee41dc"
+    },
+    {
+      "path": "artifacts/intake-v2.md",
+      "sha256": "b27b8eacba780d5094eddf793722b722486306c42670372ed9efe0b2789cf2d5"
+    },
+    {
+      "path": "run.md",
+      "sha256": "f59c79ae0d996a108f098e7b13f37599fc826c2de281bfb976686daa773216dd"
+    },
+    {
+      "path": "artifacts/recorder-load.json",
+      "sha256": "07356b2b9ba5b43707b26daa294ca995b0e5c18294b88102b207216c800c5dcf"
+    },
+    {
+      "path": "artifacts/verifier-load.json",
+      "sha256": "c15fa20d0a6d8dbabd77e947cd91b27a78df67985490e7a598398214ad52de6d"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/items.md",
+      "sha256": "892910c95e4646e0736296e87a598f1133fadbce0d9ff5c695832318ff11791c"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/assignments.md",
+      "sha256": "fc7ab4d19fbb034e42360fd73d3ea7f3eec1e9c7655a7eec9b6f74a0350b4e4f"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/gates.md",
+      "sha256": "6dd76b9af0585e33cea8c893d16966c819e33226966d94dab6c0146b5b281276"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/reviews.md",
+      "sha256": "60f4923c9531954d01166ff20d585e149f1c516d452d24f2064d6d2867bf31e3"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/trace.md",
+      "sha256": "8e64b3500ec1058cc817fd0a355d2b167c6ec16e62ca0b9f38a5a7054265aa6b"
+    }
+  ],
+  "record_family": "v0.2",
+  "git_base_head_observed": "83e5806831068a8ad2e06ab599da65c134d3bb01",
+  "new_records_git_anchor": "untracked; not committed or pushed",
+  "tool_observations": {
+    "git": "2.20.1",
+    "python": "3.12.13",
+    "system": "Linux",
+    "release": "5.10.97-arm64-desktop-full",
+    "machine": "aarch64",
+    "model_version": "unknown",
+    "host_version": "unknown"
+  },
+  "checks": [
+    "created each record exclusively; one independent format marker per file",
+    "transcribed only the supplied original artifacts and load receipts",
+    "no independent findings or user gate approval invented"
+  ],
+  "pending": [
+    "complete material identity manifest",
+    "actual independent report and receipt",
+    "user G-AFKG-IN-001 arbitration"
+  ],
+  "limits": [
+    "default non-release is a pending-state block, not user rejection",
+    "no technical review or product execution by recorder",
+    "no outside method body or machine path copied",
+    "original occurrence precision preserved; unknown precision not invented"
+  ]
+}

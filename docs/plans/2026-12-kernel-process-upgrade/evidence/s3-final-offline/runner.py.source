@@ -1,0 +1,58 @@
+from __future__ import annotations
+
+import hashlib
+import importlib.metadata
+import json
+import os
+import platform
+import subprocess
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+
+root = Path.cwd()
+tag = sys.argv[1]
+commands = json.loads(sys.argv[2])
+assert tag.replace("-", "").isalnum()
+out = root / "docs/plans/2026-12-kernel-process-upgrade/evidence" / ("s3-" + tag)
+out.mkdir()
+temporary = root / ".evaluation/kernel-process/afkg-20261209/s3" / tag
+temporary.mkdir(mode=0o700)
+sources = sorted({*root.glob("skills/fairy/scripts/**/*.py"), *root.glob("skills/fairy/scripts/astrofairy/**/*.json"), *root.glob("dev/**/*.py"), root / "governance.toml", root / "pyproject.toml"})
+def inventory():
+    return [{"path":p.relative_to(root).as_posix(),"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()} for p in sources]
+def write(name, value):
+    with (out/name).open("x",encoding="utf-8") as stream:
+        json.dump(value,stream,ensure_ascii=False,indent=2)
+        stream.write("\n")
+baseline = inventory()
+write("sources.json",baseline)
+for row in baseline:
+    path = out / "snapshots" / (row["path"] + ".source")
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_bytes((root/row["path"]).read_bytes())
+(out/"runner.py.source").write_bytes(Path(__file__).read_bytes())
+write("environment.json",{"python":sys.version,"platform":platform.platform(),"executable":Path(sys.executable).relative_to(root).as_posix(),"packages":sorted((d.metadata["Name"],d.version) for d in importlib.metadata.distributions()),"ORT_DISABLE_TELEMETRY":"1","TMPDIR":temporary.relative_to(root).as_posix(),"limits":"Native .test-runs belongs to current checkout; -B prevents new pyc only. No whole-host syscall/ambient negative proof."})
+write("commands.json",commands)
+results=[]
+for name,args in commands:
+    argv=[sys.executable,"-B",*args]
+    started=datetime.now(UTC).isoformat()
+    print(json.dumps({"started":name,"at":started}),flush=True)
+    try:
+        r=subprocess.run(argv,cwd=root,env={**os.environ,"ORT_DISABLE_TELEMETRY":"1","TMPDIR":str(temporary),"PYTHONDONTWRITEBYTECODE":"1"},capture_output=True,text=True,timeout=1800,check=False)
+        code,stdout,stderr=r.returncode,r.stdout,r.stderr
+    except subprocess.TimeoutExpired as exc:
+        code=None
+        stdout=exc.stdout.decode("utf-8",errors="replace") if isinstance(exc.stdout,bytes) else exc.stdout or ""
+        stderr=exc.stderr.decode("utf-8",errors="replace") if isinstance(exc.stderr,bytes) else exc.stderr or ""
+    stable=inventory()==baseline
+    def redact(text):
+        return text.replace(str(root),"<project>").replace(str(Path(sys.base_prefix)),"<base-python>")
+    receipt={"step_id":"S3.01-05 affected component","name":name,"source_inventory":"sources.json","input_inventory":"commands.json; approved MC4/S3 in s3-preimplementation plus current task","argv":[redact(x) for x in argv],"environment":"environment.json","started_at":started,"ended_at":datetime.now(UTC).isoformat(),"exit_code":code,"stdout":redact(stdout),"stderr":redact(stderr),"source_unchanged":stable,"limits":"Executor observation at exact source; not independent acceptance or user gate. Old failed/unknown observations remain."}
+    write(name+".json",receipt)
+    results.append({"name":name,"exit_code":code,"source_unchanged":stable})
+    print(json.dumps(results[-1]),flush=True)
+    if not stable:
+        break
+write("summary.json",{"results":results,"source_unchanged":inventory()==baseline})

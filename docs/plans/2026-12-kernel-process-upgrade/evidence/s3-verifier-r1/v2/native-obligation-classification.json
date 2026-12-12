@@ -1,0 +1,3095 @@
+{
+  "recorded_at_utc": "2026-12-10T00:36:24.038567+00:00",
+  "native_raw": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/native-runtime-owner.json",
+    "sha256": "690ec40b39a1fc4d09f87b41bbf06b8b760164a7e97b8efdef9acca75dfbaaba"
+  },
+  "input_sha256": "7ea9a6d956de80cdd333a72931775eac53aa2bacd02be134bb7f63397bb3abdd",
+  "summary": {
+    "PASS": 356,
+    "SKIP": 2,
+    "ERROR": 22
+  },
+  "groups": {
+    "S3_or_retained": {
+      "PASS": 353,
+      "SKIP": 1
+    },
+    "S4_or_later_full_Library": {
+      "ERROR": 22,
+      "PASS": 3,
+      "SKIP": 1
+    }
+  },
+  "errors": 22,
+  "subtest_error_events": 22,
+  "methods": 380,
+  "overall_exit_code": 1,
+  "all_error_traces_reach_explicit_later_Library_guard": true,
+  "rows": [
+    {
+      "id": "astrofairy.tests.test_admission.AdmissionTests.test_check_target_is_not_reselected_between_criteria",
+      "method": "test_check_target_is_not_reselected_between_criteria",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_admission.AdmissionTests.test_empty_check_set_still_checks_sequence",
+      "method": "test_empty_check_set_still_checks_sequence",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_admission.AdmissionTests.test_first_check_invocation_rechecks_sequence_at_its_write_boundary",
+      "method": "test_first_check_invocation_rechecks_sequence_at_its_write_boundary",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_admission.AdmissionTests.test_non_target_feedback_during_handler_is_allowed_without_holding_transaction",
+      "method": "test_non_target_feedback_during_handler_is_allowed_without_holding_transaction",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_admission.AdmissionTests.test_stale_commands_share_admission_without_new_effects",
+      "method": "test_stale_commands_share_admission_without_new_effects",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_available_actions.AvailableActionTests.test_answer_and_explicit_reassessment_remain_available_at_zero_budget",
+      "method": "test_answer_and_explicit_reassessment_remain_available_at_zero_budget",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_available_actions.AvailableActionTests.test_last_call_can_report_publish_review_and_complete_without_new_budget",
+      "method": "test_last_call_can_report_publish_review_and_complete_without_new_budget",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_available_actions.AvailableActionTests.test_mechanical_deficit_still_requires_budget_and_optional_issue_does_not",
+      "method": "test_mechanical_deficit_still_requires_budget_and_optional_issue_does_not",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_available_actions.AvailableActionTests.test_next_uses_one_coherent_event_snapshot",
+      "method": "test_next_uses_one_coherent_event_snapshot",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_available_actions.AvailableActionTests.test_no_output_and_no_budget_can_honestly_end_failed",
+      "method": "test_no_output_and_no_budget_can_honestly_end_failed",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_available_actions.AvailableActionTests.test_unknown_call_remains_visible_at_zero_budget_and_can_be_cancelled",
+      "method": "test_unknown_call_remains_visible_at_zero_budget_and_can_be_cancelled",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_bag_delivery.BagDeliveryTests.test_backup_restore_retains_all_members_and_snapshots",
+      "method": "test_backup_restore_retains_all_members_and_snapshots",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_bag_delivery.BagDeliveryTests.test_bagit_delivery_members_receipt_and_full_validation",
+      "method": "test_bagit_delivery_members_receipt_and_full_validation",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_bag_delivery.BagDeliveryTests.test_cancelled_task_without_snapshot_gets_valid_empty_bag",
+      "method": "test_cancelled_task_without_snapshot_gets_valid_empty_bag",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_bag_delivery.BagDeliveryTests.test_concurrent_delivery_returns_one_valid_bag",
+      "method": "test_concurrent_delivery_returns_one_valid_bag",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_bag_delivery.BagDeliveryTests.test_failed_generation_leaves_no_published_mixed_state_and_retry_succeeds",
+      "method": "test_failed_generation_leaves_no_published_mixed_state_and_retry_succeeds",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_bag_delivery.BagDeliveryTests.test_posix_delivery_permissions",
+      "method": "test_posix_delivery_permissions",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_bag_delivery.BagDeliveryTests.test_streaming_capture_large_member_and_aggregate_limits",
+      "method": "test_streaming_capture_large_member_and_aggregate_limits",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_bag_delivery.BagDeliveryTests.test_tampered_missing_extra_and_tag_changes_are_refused",
+      "method": "test_tampered_missing_extra_and_tag_changes_are_refused",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_bag_delivery.BagDeliveryTests.test_workspace_change_after_capture_does_not_change_delivered_bytes",
+      "method": "test_workspace_change_after_capture_does_not_change_delivered_bytes",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_cli.CliTests.test_doctor_checks_environment_without_creating_state",
+      "method": "test_doctor_checks_environment_without_creating_state",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_cli.CliTests.test_doctor_rejects_a_file_in_the_data_directory_path",
+      "method": "test_doctor_rejects_a_file_in_the_data_directory_path",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_cli.CliTests.test_failed_invocation_has_nonzero_status_and_keeps_receipt",
+      "method": "test_failed_invocation_has_nonzero_status_and_keeps_receipt",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_cli.CliTests.test_json_submission_errors_have_nonzero_status",
+      "method": "test_json_submission_errors_have_nonzero_status",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_cli.CliTests.test_missing_dependencies_are_diagnosed_by_both_entrypoints_without_home_creation",
+      "method": "test_missing_dependencies_are_diagnosed_by_both_entrypoints_without_home_creation",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_cli.CliTests.test_next_and_inspect_do_not_construct_a_missing_home",
+      "method": "test_next_and_inspect_do_not_construct_a_missing_home",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_cli.CliTests.test_request_with_shell_syntax_is_plain_data",
+      "method": "test_request_with_shell_syntax_is_plain_data",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_cli.CliTests.test_schema_is_available_without_creating_home",
+      "method": "test_schema_is_available_without_creating_home",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_boundaries.DeliveryBoundaryTests.test_ancestor_redirect_is_refused_without_touching_the_target",
+      "method": "test_ancestor_redirect_is_refused_without_touching_the_target",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_boundaries.DeliveryBoundaryTests.test_converted_keys_must_not_collide",
+      "method": "test_converted_keys_must_not_collide",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_boundaries.DeliveryBoundaryTests.test_manifest_identities_reject_escapes_and_foreign_absolute_paths",
+      "method": "test_manifest_identities_reject_escapes_and_foreign_absolute_paths",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_boundaries.DeliveryBoundaryTests.test_native_redirects_at_every_delivery_boundary_refuse_ordinary_and_repair",
+      "method": "test_native_redirects_at_every_delivery_boundary_refuse_ordinary_and_repair",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_boundaries.DeliveryBoundaryTests.test_target_redirect_and_linked_payload_are_refused",
+      "method": "test_target_redirect_and_linked_payload_are_refused",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_boundaries.DeliveryBoundaryTests.test_task_root_redirect_is_refused",
+      "method": "test_task_root_redirect_is_refused",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_boundaries.DeliveryBoundaryTests.test_windows_manifest_representation_is_converted_before_classification",
+      "method": "test_windows_manifest_representation_is_converted_before_classification",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_hardening.DeliveryHardeningTests.test_body_error_with_failed_rollback_preserves_original_cause",
+      "method": "test_body_error_with_failed_rollback_preserves_original_cause",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_hardening.DeliveryHardeningTests.test_commit_error_is_not_masked_by_rollback_failure",
+      "method": "test_commit_error_is_not_masked_by_rollback_failure",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_hardening.DeliveryHardeningTests.test_denied_tree_walk_refuses_repair_on_every_platform",
+      "method": "test_denied_tree_walk_refuses_repair_on_every_platform",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_hardening.DeliveryHardeningTests.test_failure_selection_identity_is_the_frozen_snapshot",
+      "method": "test_failure_selection_identity_is_the_frozen_snapshot",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_hardening.DeliveryHardeningTests.test_first_rename_native_oserror_keeps_delivery_progress",
+      "method": "test_first_rename_native_oserror_keeps_delivery_progress",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_hardening.DeliveryHardeningTests.test_invocation_commit_unknown_keeps_call_and_investigation",
+      "method": "test_invocation_commit_unknown_keeps_call_and_investigation",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_hardening.DeliveryHardeningTests.test_invocation_rollback_reports_false_with_call_identity",
+      "method": "test_invocation_rollback_reports_false_with_call_identity",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_hardening.DeliveryHardeningTests.test_lost_commit_acknowledgment_is_explicit_unknown",
+      "method": "test_lost_commit_acknowledgment_is_explicit_unknown",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_hardening.DeliveryHardeningTests.test_missing_current_checkers_fail_closed_but_history_stays_valid",
+      "method": "test_missing_current_checkers_fail_closed_but_history_stays_valid",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_hardening.DeliveryHardeningTests.test_observed_append_failure_preserves_invoked_identity_and_effect",
+      "method": "test_observed_append_failure_preserves_invoked_identity_and_effect",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_hardening.DeliveryHardeningTests.test_observed_statement_acknowledgment_loss_is_unknown",
+      "method": "test_observed_statement_acknowledgment_loss_is_unknown",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_hardening.DeliveryHardeningTests.test_post_commit_sqlite_export_error_preserves_recovery",
+      "method": "test_post_commit_sqlite_export_error_preserves_recovery",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_hardening.DeliveryHardeningTests.test_postpublication_guard_failure_reports_full_progress",
+      "method": "test_postpublication_guard_failure_reports_full_progress",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_hardening.DeliveryHardeningTests.test_precommit_failure_reports_false_explicitly",
+      "method": "test_precommit_failure_reports_false_explicitly",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_hardening.DeliveryHardeningTests.test_real_authorizer_refusal_reports_rolled_back_certainty",
+      "method": "test_real_authorizer_refusal_reports_rolled_back_certainty",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_hardening.DeliveryHardeningTests.test_real_commit_busy_after_rollback_reports_not_committed",
+      "method": "test_real_commit_busy_after_rollback_reports_not_committed",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_hardening.DeliveryHardeningTests.test_repair_postpublication_failure_reports_progress",
+      "method": "test_repair_postpublication_failure_reports_progress",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_hardening.DeliveryHardeningTests.test_repair_refuses_unsafe_descendants",
+      "method": "test_repair_refuses_unsafe_descendants",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_hardening.DeliveryHardeningTests.test_unknown_write_effect_is_not_a_commit_certainty",
+      "method": "test_unknown_write_effect_is_not_a_commit_certainty",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_hardening.DeliveryHardeningTests.test_unlock_failure_after_publication_keeps_delivery_identity",
+      "method": "test_unlock_failure_after_publication_keeps_delivery_identity",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_hardening.DeliveryHardeningTests.test_unlock_failure_does_not_mask_the_delivery_error",
+      "method": "test_unlock_failure_does_not_mask_the_delivery_error",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_hardening.DeliveryHardeningTests.test_unreadable_old_tree_is_not_quarantined_or_followed",
+      "method": "test_unreadable_old_tree_is_not_quarantined_or_followed",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_native_io.DeliveryNativeIoTests.test_generation_and_validation_never_change_the_process_working_directory",
+      "method": "test_generation_and_validation_never_change_the_process_working_directory",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_native_io.DeliveryNativeIoTests.test_native_windows_deep_delivery_observation_and_repair",
+      "method": "test_native_windows_deep_delivery_observation_and_repair",
+      "status": "SKIP",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "skipped 'Native Windows extended-path I/O'"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_native_io.DeliveryNativeIoTests.test_nonstandard_raw_percent_manifest_is_refused_during_parsing",
+      "method": "test_nonstandard_raw_percent_manifest_is_refused_during_parsing",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_native_io.DeliveryNativeIoTests.test_percent_names_have_single_pass_rfc_encoding_and_independent_full_validation",
+      "method": "test_percent_names_have_single_pass_rfc_encoding_and_independent_full_validation",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_native_io.DeliveryNativeIoTests.test_windows_length_bound_uses_utf16_units_including_non_bmp",
+      "method": "test_windows_length_bound_uses_utf16_units_including_non_bmp",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_native_io.DeliveryNativeIoTests.test_windows_path_adapter_has_lossless_drive_and_unc_identities",
+      "method": "test_windows_path_adapter_has_lossless_drive_and_unc_identities",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_checker_registry_change_keeps_receipt_and_updates_assessment",
+      "method": "test_checker_registry_change_keeps_receipt_and_updates_assessment",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_close_export_failure_is_committed_and_recoverable",
+      "method": "test_close_export_failure_is_committed_and_recoverable",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_concurrent_delivery_after_deletion_serializes",
+      "method": "test_concurrent_delivery_after_deletion_serializes",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_deferred_control_retains_delivery_identity",
+      "method": "test_deferred_control_retains_delivery_identity",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_expected_sequence_and_export_identity_are_separate",
+      "method": "test_expected_sequence_and_export_identity_are_separate",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_late_feedback_export_failure_keeps_fact_and_old_bag",
+      "method": "test_late_feedback_export_failure_keeps_fact_and_old_bag",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_late_tool_observation_export_failure_preserves_observed_status",
+      "method": "test_late_tool_observation_export_failure_preserves_observed_status",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_next_probe_does_not_create_delivery_paths",
+      "method": "test_next_probe_does_not_create_delivery_paths",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_post_commit_export_binds_frozen_snapshot_and_next_sees_later_seq",
+      "method": "test_post_commit_export_binds_frozen_snapshot_and_next_sees_later_seq",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_precommit_failure_is_not_reported_as_committed",
+      "method": "test_precommit_failure_is_not_reported_as_committed",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_repair_interruption_keeps_old_object_and_recovery",
+      "method": "test_repair_interruption_keeps_old_object_and_recovery",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_repair_never_follows_a_redirect",
+      "method": "test_repair_never_follows_a_redirect",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_repair_quarantines_invalid_export_and_preserves_facts",
+      "method": "test_repair_quarantines_invalid_export_and_preserves_facts",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_restored_closed_task_offers_deliver",
+      "method": "test_restored_closed_task_offers_deliver",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_self_consistent_replacement_is_not_accepted_as_current",
+      "method": "test_self_consistent_replacement_is_not_accepted_as_current",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_short_lived_staging_cleanup_does_not_touch_quarantine",
+      "method": "test_short_lived_staging_cleanup_does_not_touch_quarantine",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_valid_bag_is_reused_not_replaced_by_repair",
+      "method": "test_valid_bag_is_reused_not_replaced_by_repair",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_documents.DocumentTests.test_append_storage_shares_immutable_values_and_indices",
+      "method": "test_append_storage_shares_immutable_values_and_indices",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_documents.DocumentTests.test_archive_metadata_refusal_and_missing_reader_do_not_initialize",
+      "method": "test_archive_metadata_refusal_and_missing_reader_do_not_initialize",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_documents.DocumentTests.test_bulk_audit_checks_shared_scalars_once_and_incoming_edges_before_seen",
+      "method": "test_bulk_audit_checks_shared_scalars_once_and_incoming_edges_before_seen",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_documents.DocumentTests.test_canonical_values_key_order_numeric_normalization_and_deep_input",
+      "method": "test_canonical_values_key_order_numeric_normalization_and_deep_input",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_documents.DocumentTests.test_cold_concurrent_initialization_and_reader_without_native_lock",
+      "method": "test_cold_concurrent_initialization_and_reader_without_native_lock",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_documents.DocumentTests.test_corrupt_unread_sibling_is_separate_from_whole_audit",
+      "method": "test_corrupt_unread_sibling_is_separate_from_whole_audit",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_documents.DocumentTests.test_native_only_lock_failure_timeout_and_connection_cleanup",
+      "method": "test_native_only_lock_failure_timeout_and_connection_cleanup",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_documents.DocumentTests.test_posix_archive_and_initialization_lock_permissions",
+      "method": "test_posix_archive_and_initialization_lock_permissions",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_documents.DocumentTests.test_source_audit_keeps_shared_budget_and_deadline_enforcement",
+      "method": "test_source_audit_keeps_shared_budget_and_deadline_enforcement",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_documents.DocumentTests.test_tiny_and_late_reads_fetch_bounded_rows_without_full_parse",
+      "method": "test_tiny_and_late_reads_fetch_bounded_rows_without_full_parse",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_documents.DocumentTests.test_wrong_span_kind_and_cache_bound_are_verified",
+      "method": "test_wrong_span_kind_and_cache_bound_are_verified",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_fairy_stage_packets.FairyStagePacketTests.test_mechanical_issue_payload_is_check_not_a_model_pass",
+      "method": "test_mechanical_issue_payload_is_check_not_a_model_pass",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_fairy_stage_packets.FairyStagePacketTests.test_next_stage_packet_templates_and_completion",
+      "method": "test_next_stage_packet_templates_and_completion",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_fairy_stage_packets.FairyStagePacketTests.test_prepare_delivery_captures_publishes_and_checks",
+      "method": "test_prepare_delivery_captures_publishes_and_checks",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_fairy_stage_packets.FairyStagePacketTests.test_prepare_delivery_cli_uses_the_recorded_composite",
+      "method": "test_prepare_delivery_cli_uses_the_recorded_composite",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_fairy_stage_packets.FairyStagePacketTests.test_prepare_delivery_rejects_invalid_plans_and_closed_tasks",
+      "method": "test_prepare_delivery_rejects_invalid_plans_and_closed_tasks",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_fairy_stage_packets.FairyStagePacketTests.test_prepare_delivery_resume_reuses_committed_members",
+      "method": "test_prepare_delivery_resume_reuses_committed_members",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_fairy_stage_packets.FairyStagePacketTests.test_skill_identity_is_unique_fairy",
+      "method": "test_skill_identity_is_unique_fairy",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_initial_agreement.InitialAgreementTests.test_accepted_initial_agreement_is_the_first_and_only_event",
+      "method": "test_accepted_initial_agreement_is_the_first_and_only_event",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_initial_agreement.InitialAgreementTests.test_initial_contract_detaches_caller_parameters",
+      "method": "test_initial_contract_detaches_caller_parameters",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_initial_agreement.InitialAgreementTests.test_invalid_field_values_create_no_task_blob_workspace_or_cli_home",
+      "method": "test_invalid_field_values_create_no_task_blob_workspace_or_cli_home",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_initial_agreement.InitialAgreementTests.test_later_attachment_failure_rolls_back_earlier_blob",
+      "method": "test_later_attachment_failure_rolls_back_earlier_blob",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_learning_admission.LearningAdmissionTests.test_child_failure_rolls_back_summary_blob_and_events",
+      "method": "test_child_failure_rolls_back_summary_blob_and_events",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_learning_admission.LearningAdmissionTests.test_learn_export_failure_keeps_decision_and_child",
+      "method": "test_learn_export_failure_keeps_decision_and_child",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_learning_admission.LearningAdmissionTests.test_learning_decision_failure_rolls_back_child_and_allows_same_revision_retry",
+      "method": "test_learning_decision_failure_rolls_back_child_and_allows_same_revision_retry",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_learning_admission.LearningAdmissionTests.test_learning_snapshot_child_and_decision_share_one_transaction",
+      "method": "test_learning_snapshot_child_and_decision_share_one_transaction",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_learning_admission.LearningAdmissionTests.test_stale_learning_command_cannot_create_a_child_or_decision",
+      "method": "test_stale_learning_command_cannot_create_a_child_or_decision",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_library.LibraryTests.test_adoption_policy_cannot_be_weakened_by_strategy",
+      "method": "test_adoption_policy_cannot_be_weakened_by_strategy",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_library.LibraryTests.test_candidate_excluded_until_exact_validation_and_adoption",
+      "method": "test_candidate_excluded_until_exact_validation_and_adoption",
+      "status": "ERROR",
+      "primary_obligation": "S4_or_later_full_Library",
+      "assertion_boundary": "S4 complete Library adoption/selection/search/sharing duty remains unverified; no S3 exemption for constituent assertions. Actual traceback reaches explicit require_library_runtime not_ready; does not establish downstream assertion behavior.",
+      "raw_block": "ERROR"
+    },
+    {
+      "id": "astrofairy.tests.test_library.LibraryTests.test_different_completed_task_cannot_validate_candidate",
+      "method": "test_different_completed_task_cannot_validate_candidate",
+      "status": "PASS",
+      "primary_obligation": "S4_or_later_full_Library",
+      "assertion_boundary": "S4 complete Library adoption/selection/search/sharing duty remains unverified; no S3 exemption for constituent assertions. Public candidate/task substeps executed; adoption refusal can be merely development not_ready, so no exact-adoption proof.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_library.LibraryTests.test_failed_validation_does_not_activate_asset",
+      "method": "test_failed_validation_does_not_activate_asset",
+      "status": "PASS",
+      "primary_obligation": "S4_or_later_full_Library",
+      "assertion_boundary": "S4 complete Library adoption/selection/search/sharing duty remains unverified; no S3 exemption for constituent assertions. Public candidate/task substeps executed; adoption refusal can be merely development not_ready, so no exact-adoption proof.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_library.LibraryTests.test_large_manual_is_pinned_then_read_in_bounded_parts",
+      "method": "test_large_manual_is_pinned_then_read_in_bounded_parts",
+      "status": "ERROR",
+      "primary_obligation": "S4_or_later_full_Library",
+      "assertion_boundary": "S4 complete Library adoption/selection/search/sharing duty remains unverified; no S3 exemption for constituent assertions. Actual traceback reaches explicit require_library_runtime not_ready; does not establish downstream assertion behavior.",
+      "raw_block": "ERROR"
+    },
+    {
+      "id": "astrofairy.tests.test_library.LibraryTests.test_namespace_search_and_limit",
+      "method": "test_namespace_search_and_limit",
+      "status": "ERROR",
+      "primary_obligation": "S4_or_later_full_Library",
+      "assertion_boundary": "S4 complete Library adoption/selection/search/sharing duty remains unverified; no S3 exemption for constituent assertions. Actual traceback reaches explicit require_library_runtime not_ready; does not establish downstream assertion behavior.",
+      "raw_block": "ERROR"
+    },
+    {
+      "id": "astrofairy.tests.test_library.LibraryTests.test_pin_survives_update_and_retirement",
+      "method": "test_pin_survives_update_and_retirement",
+      "status": "ERROR",
+      "primary_obligation": "S4_or_later_full_Library",
+      "assertion_boundary": "S4 complete Library adoption/selection/search/sharing duty remains unverified; no S3 exemption for constituent assertions. Actual traceback reaches explicit require_library_runtime not_ready; does not establish downstream assertion behavior.",
+      "raw_block": "ERROR"
+    },
+    {
+      "id": "astrofairy.tests.test_library.LibraryTests.test_positive_feedback_enters_separate_learning_task",
+      "method": "test_positive_feedback_enters_separate_learning_task",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_library.LibraryTests.test_share_bundle_is_data_and_requires_local_validation",
+      "method": "test_share_bundle_is_data_and_requires_local_validation",
+      "status": "ERROR",
+      "primary_obligation": "S4_or_later_full_Library",
+      "assertion_boundary": "S4 complete Library adoption/selection/search/sharing duty remains unverified; no S3 exemption for constituent assertions. Actual traceback reaches explicit require_library_runtime not_ready; does not establish downstream assertion behavior.",
+      "raw_block": "ERROR"
+    },
+    {
+      "id": "astrofairy.tests.test_library.LibraryTests.test_stale_base_rejects_overwriting_concurrent_improvement",
+      "method": "test_stale_base_rejects_overwriting_concurrent_improvement",
+      "status": "ERROR",
+      "primary_obligation": "S4_or_later_full_Library",
+      "assertion_boundary": "S4 complete Library adoption/selection/search/sharing duty remains unverified; no S3 exemption for constituent assertions. Actual traceback reaches explicit require_library_runtime not_ready; does not establish downstream assertion behavior.",
+      "raw_block": "ERROR"
+    },
+    {
+      "id": "astrofairy.tests.test_library.LibraryTests.test_tampered_bundle_rejected",
+      "method": "test_tampered_bundle_rejected",
+      "status": "ERROR",
+      "primary_obligation": "S4_or_later_full_Library",
+      "assertion_boundary": "S4 complete Library adoption/selection/search/sharing duty remains unverified; no S3 exemption for constituent assertions. Actual traceback reaches explicit require_library_runtime not_ready; does not establish downstream assertion behavior.",
+      "raw_block": "ERROR"
+    },
+    {
+      "id": "astrofairy.tests.test_library.LibraryTests.test_workflow_needs_completion_conditions",
+      "method": "test_workflow_needs_completion_conditions",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_maintenance.MaintenanceTests.test_absent_archive_is_allowed",
+      "method": "test_absent_archive_is_allowed",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_maintenance.MaintenanceTests.test_backup_deadline_preserves_partial_without_manifest_and_source_bytes",
+      "method": "test_backup_deadline_preserves_partial_without_manifest_and_source_bytes",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_maintenance.MaintenanceTests.test_backup_restore_retains_documents_pins_pending_calls_and_delivery",
+      "method": "test_backup_restore_retains_documents_pins_pending_calls_and_delivery",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_maintenance.MaintenanceTests.test_dangling_archive_is_not_omitted",
+      "method": "test_dangling_archive_is_not_omitted",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_maintenance.MaintenanceTests.test_failed_restore_keeps_marker_and_blocks_normal_store_before_ddl",
+      "method": "test_failed_restore_keeps_marker_and_blocks_normal_store_before_ddl",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_maintenance.MaintenanceTests.test_learning_decisions_and_partial_delivery_restore_with_typed_links",
+      "method": "test_learning_decisions_and_partial_delivery_restore_with_typed_links",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_maintenance.MaintenanceTests.test_linked_backup_file_is_refused",
+      "method": "test_linked_backup_file_is_refused",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_maintenance.MaintenanceTests.test_main_first_backup_keeps_later_archive_superset",
+      "method": "test_main_first_backup_keeps_later_archive_superset",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_maintenance.MaintenanceTests.test_manifest_byte_budget_refuses_without_publishing_or_modifying_source",
+      "method": "test_manifest_byte_budget_refuses_without_publishing_or_modifying_source",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_maintenance.MaintenanceTests.test_manifest_mutations_existing_destination_and_missing_ref_refuse",
+      "method": "test_manifest_mutations_existing_destination_and_missing_ref_refuse",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_maintenance.MaintenanceTests.test_missing_participant_history_and_forked_restore_are_rejected",
+      "method": "test_missing_participant_history_and_forked_restore_are_rejected",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_maintenance.MaintenanceTests.test_read_only_management_does_not_repair_or_create_sources",
+      "method": "test_read_only_management_does_not_repair_or_create_sources",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_maintenance.MaintenanceTests.test_single_event_reply_uses_one_verified_prestate_and_exact_commit_sequence",
+      "method": "test_single_event_reply_uses_one_verified_prestate_and_exact_commit_sequence",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_maintenance.MaintenanceTests.test_typed_locator_archive_and_asset_metadata_corruption_refuse",
+      "method": "test_typed_locator_archive_and_asset_metadata_corruption_refuse",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_maintenance.MaintenanceTests.test_unknown_event_kind_and_uncaptured_progress_ref_are_rejected",
+      "method": "test_unknown_event_kind_and_uncaptured_progress_ref_are_rejected",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_member_snapshot_contracts.MemberSnapshotContractTests.test_candidate_membership_without_exact_policy_checks_cannot_adopt",
+      "method": "test_candidate_membership_without_exact_policy_checks_cannot_adopt",
+      "status": "PASS",
+      "primary_obligation": "S4_or_later_full_Library",
+      "assertion_boundary": "S4 complete Library adoption/selection/search/sharing duty remains unverified; no S3 exemption for constituent assertions. Public candidate/task substeps executed; adoption refusal can be merely development not_ready, so no exact-adoption proof.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_member_snapshot_contracts.MemberSnapshotContractTests.test_collection_nonempty_rejects_an_empty_member",
+      "method": "test_collection_nonempty_rejects_an_empty_member",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_member_snapshot_contracts.MemberSnapshotContractTests.test_criterion_scopes_bind_content_members_and_collections",
+      "method": "test_criterion_scopes_bind_content_members_and_collections",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_member_snapshot_contracts.MemberSnapshotContractTests.test_failure_survives_republish_and_is_disposed_by_current_check",
+      "method": "test_failure_survives_republish_and_is_disposed_by_current_check",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_member_snapshot_contracts.MemberSnapshotContractTests.test_member_paths_are_nfc_portable_and_collision_free",
+      "method": "test_member_paths_are_nfc_portable_and_collision_free",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_member_snapshot_contracts.MemberSnapshotContractTests.test_member_role_change_does_not_clear_mechanical_failure",
+      "method": "test_member_role_change_does_not_clear_mechanical_failure",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_member_snapshot_contracts.MemberSnapshotContractTests.test_provisional_agreement_requires_refinement_before_complete",
+      "method": "test_provisional_agreement_requires_refinement_before_complete",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_member_snapshot_contracts.MemberSnapshotContractTests.test_pure_content_review_is_reused_across_snapshot_changes",
+      "method": "test_pure_content_review_is_reused_across_snapshot_changes",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_member_snapshot_contracts.MemberSnapshotContractTests.test_rename_without_content_change_keeps_failure_until_replacement",
+      "method": "test_rename_without_content_change_keeps_failure_until_replacement",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_member_snapshot_contracts.MemberSnapshotContractTests.test_required_roles_block_complete_until_covered",
+      "method": "test_required_roles_block_complete_until_covered",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_member_snapshot_contracts.MemberSnapshotContractTests.test_same_bytes_keep_distinct_member_identity_and_delivery",
+      "method": "test_same_bytes_keep_distinct_member_identity_and_delivery",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_member_snapshot_contracts.MemberSnapshotContractTests.test_semantic_review_is_bound_to_the_current_snapshot",
+      "method": "test_semantic_review_is_bound_to_the_current_snapshot",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_member_snapshot_contracts.MemberSnapshotContractTests.test_snapshot_identity_is_order_independent",
+      "method": "test_snapshot_identity_is_order_independent",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_model_recovery.ModelRecoveryTests.test_cached_model_rechecks_plain_members_and_declared_inputs",
+      "method": "test_cached_model_rechecks_plain_members_and_declared_inputs",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_model_recovery.ModelRecoveryTests.test_cleanup_failure_does_not_replace_the_primary_integrity_error",
+      "method": "test_cleanup_failure_does_not_replace_the_primary_integrity_error",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_model_recovery.ModelRecoveryTests.test_partial_publication_retries_only_the_remaining_members",
+      "method": "test_partial_publication_retries_only_the_remaining_members",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_model_recovery.ModelRecoveryTests.test_regular_member_recovers_through_real_sdk_without_retransferring_valid_files",
+      "method": "test_regular_member_recovers_through_real_sdk_without_retransferring_valid_files",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_presentation.PresentationTests.test_exact_wire_cap_and_lossless_all_shapes_with_escaping",
+      "method": "test_exact_wire_cap_and_lossless_all_shapes_with_escaping",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_presentation.PresentationTests.test_free_read_reuses_locked_runtime_authority_and_refuses_broken_import",
+      "method": "test_free_read_reuses_locked_runtime_authority_and_refuses_broken_import",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_presentation.PresentationTests.test_large_next_free_selected_context_and_immutable_pages_at_zero_budget",
+      "method": "test_large_next_free_selected_context_and_immutable_pages_at_zero_budget",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_presentation.PresentationTests.test_learning_uses_small_locator_for_large_exact_history",
+      "method": "test_learning_uses_small_locator_for_large_exact_history",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_presentation.PresentationTests.test_oversized_failed_check_batch_retains_nonzero_exit_status",
+      "method": "test_oversized_failed_check_batch_retains_nonzero_exit_status",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_presentation.PresentationTests.test_real_effect_fact_survives_presentation_failure",
+      "method": "test_real_effect_fact_survives_presentation_failure",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_presentation.PresentationTests.test_rfc_pointer_errors_are_fixed_safe_and_never_return_the_source",
+      "method": "test_rfc_pointer_errors_are_fixed_safe_and_never_return_the_source",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_presentation.PresentationTests.test_scope_integrity_offsets_reuse_and_restart",
+      "method": "test_scope_integrity_offsets_reuse_and_restart",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_presentation.PresentationTests.test_start_projection_failure_keeps_committed_recovery_identity",
+      "method": "test_start_projection_failure_keeps_committed_recovery_identity",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_codecs.ProcessCodecTests.test_domain_commit_rejects_a_valid_blob_with_mismatched_input_fields",
+      "method": "test_domain_commit_rejects_a_valid_blob_with_mismatched_input_fields",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_codecs.ProcessCodecTests.test_input_roles_are_not_inferred_from_free_text",
+      "method": "test_input_roles_are_not_inferred_from_free_text",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_codecs.ProcessCodecTests.test_local_history_and_full_root_verification_use_the_same_input_codec",
+      "method": "test_local_history_and_full_root_verification_use_the_same_input_codec",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_contracts.ProcessContractTests.test_assessment_and_export_observation_require_real_utc_times",
+      "method": "test_assessment_and_export_observation_require_real_utc_times",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_contracts.ProcessContractTests.test_commands_reject_obsolete_fields_bool_counters_and_untyped_refs",
+      "method": "test_commands_reject_obsolete_fields_bool_counters_and_untyped_refs",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_contracts.ProcessContractTests.test_commit_rejects_wrong_formats_model_unknown_fields_and_duplicate_keys",
+      "method": "test_commit_rejects_wrong_formats_model_unknown_fields_and_duplicate_keys",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_contracts.ProcessContractTests.test_current_assessment_cannot_be_injected_into_historical_frame",
+      "method": "test_current_assessment_cannot_be_injected_into_historical_frame",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_contracts.ProcessContractTests.test_every_numeric_budget_has_unit_consumer_and_independent_excess_rejection",
+      "method": "test_every_numeric_budget_has_unit_consumer_and_independent_excess_rejection",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_contracts.ProcessContractTests.test_head_slots_are_registered_unique_and_typed",
+      "method": "test_head_slots_are_registered_unique_and_typed",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_contracts.ProcessContractTests.test_identity_reserved_bytes_are_shared_and_exhaustion_cannot_be_revived",
+      "method": "test_identity_reserved_bytes_are_shared_and_exhaustion_cannot_be_revived",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_contracts.ProcessContractTests.test_local_birth_or_truncated_projection_cannot_claim_complete_history",
+      "method": "test_local_birth_or_truncated_projection_cannot_claim_complete_history",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_contracts.ProcessContractTests.test_local_relation_requires_new_anchor_correct_endpoints_and_registered_role",
+      "method": "test_local_relation_requires_new_anchor_correct_endpoints_and_registered_role",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_contracts.ProcessContractTests.test_new_protocol_has_one_closed_definition_source",
+      "method": "test_new_protocol_has_one_closed_definition_source",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_contracts.ProcessContractTests.test_original_member_delivery_values_and_head_union_remain_representable",
+      "method": "test_original_member_delivery_values_and_head_union_remain_representable",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_contracts.ProcessContractTests.test_public_cli_schema_diagnostic_and_start_never_create_an_old_store",
+      "method": "test_public_cli_schema_diagnostic_and_start_never_create_an_old_store",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_contracts.ProcessContractTests.test_query_is_closed_bounded_and_uses_only_typed_refs",
+      "method": "test_query_is_closed_bounded_and_uses_only_typed_refs",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_contracts.ProcessContractTests.test_review_revision_starts_at_one",
+      "method": "test_review_revision_starts_at_one",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_contracts.ProcessContractTests.test_sealing_is_canonical_and_returns_independent_values",
+      "method": "test_sealing_is_canonical_and_returns_independent_values",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_contracts.ProcessContractTests.test_typed_references_and_owners_are_immutable_and_validated",
+      "method": "test_typed_references_and_owners_are_immutable_and_validated",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_contracts.ProcessContractTests.test_workshop_initializes_only_the_new_graph_store",
+      "method": "test_workshop_initializes_only_the_new_graph_store",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_contracts.ProcessContractTests.test_write_footprint_and_closed_record_value_are_required",
+      "method": "test_write_footprint_and_closed_record_value_are_required",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_diagnosis.ProcessDiagnosisTests.test_issue_cursor_keeps_its_original_cut_after_source_append",
+      "method": "test_issue_cursor_keeps_its_original_cut_after_source_append",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_diagnosis.ProcessDiagnosisTests.test_live_checker_change_does_not_rewrite_historical_issue_frame",
+      "method": "test_live_checker_change_does_not_rewrite_historical_issue_frame",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_diagnosis.ProcessDiagnosisTests.test_ordinary_model_diagnosis_does_not_resolve_a_failed_review",
+      "method": "test_ordinary_model_diagnosis_does_not_resolve_a_failed_review",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_diagnosis.ProcessDiagnosisTests.test_text_and_graph_share_exact_fixed_cut_problem_basis_without_writes",
+      "method": "test_text_and_graph_share_exact_fixed_cut_problem_basis_without_writes",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph.ProcessGraphTests.test_content_root_is_verified_before_commit_and_rolls_back",
+      "method": "test_content_root_is_verified_before_commit_and_rolls_back",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph.ProcessGraphTests.test_cross_batch_endpoint_kind_owner_and_old_anchor_fail_atomically",
+      "method": "test_cross_batch_endpoint_kind_owner_and_old_anchor_fail_atomically",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph.ProcessGraphTests.test_deleted_nonempty_relation_and_semantic_head_rows_cannot_claim_completeness",
+      "method": "test_deleted_nonempty_relation_and_semantic_head_rows_cannot_claim_completeness",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph.ProcessGraphTests.test_direct_commit_must_already_have_canonical_identity",
+      "method": "test_direct_commit_must_already_have_canonical_identity",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph.ProcessGraphTests.test_every_insert_failure_rolls_back_fact_and_all_derived_rows",
+      "method": "test_every_insert_failure_rolls_back_fact_and_all_derived_rows",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph.ProcessGraphTests.test_existing_reference_budget_counts_role_occurrences_before_sealing",
+      "method": "test_existing_reference_budget_counts_role_occurrences_before_sealing",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph.ProcessGraphTests.test_failed_commit_and_rollback_remain_unknown",
+      "method": "test_failed_commit_and_rollback_remain_unknown",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph.ProcessGraphTests.test_historical_ref_grant_cannot_override_same_task_rule",
+      "method": "test_historical_ref_grant_cannot_override_same_task_rule",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph.ProcessGraphTests.test_index_omissions_refuse_then_explicit_rebuild_restores_same_graph",
+      "method": "test_index_omissions_refuse_then_explicit_rebuild_restores_same_graph",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph.ProcessGraphTests.test_library_head_and_package_content_bind_the_exact_package_value",
+      "method": "test_library_head_and_package_content_bind_the_exact_package_value",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph.ProcessGraphTests.test_lost_commit_acknowledgment_preserves_fact_and_unknown",
+      "method": "test_lost_commit_acknowledgment_preserves_fact_and_unknown",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph.ProcessGraphTests.test_new_identity_and_schema_have_one_fact_authority",
+      "method": "test_new_identity_and_schema_have_one_fact_authority",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph.ProcessGraphTests.test_occurrences_canonical_replay_and_same_body_have_distinct_identity",
+      "method": "test_occurrences_canonical_replay_and_same_body_have_distinct_identity",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph.ProcessGraphTests.test_reject_old_or_fake_metadata_without_changing_existing_file_bytes",
+      "method": "test_reject_old_or_fake_metadata_without_changing_existing_file_bytes",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph.ProcessGraphTests.test_simultaneous_connections_have_exactly_one_cas_winner",
+      "method": "test_simultaneous_connections_have_exactly_one_cas_winner",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph.ProcessGraphTests.test_two_connections_conflict_and_read_only_footprint_does_not_advance",
+      "method": "test_two_connections_conflict_and_read_only_footprint_does_not_advance",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph.ProcessGraphTests.test_unknown_or_wrong_writer_and_owner_grant_are_rejected",
+      "method": "test_unknown_or_wrong_writer_and_owner_grant_are_rejected",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_a_frame_decodes_each_sealed_batch_once_and_returns_detached_values",
+      "method": "test_a_frame_decodes_each_sealed_batch_once_and_returns_detached_values",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_authenticated_document_lock_keeps_the_same_read_deadline",
+      "method": "test_authenticated_document_lock_keeps_the_same_read_deadline",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_descriptor_eviction_never_resurrects_an_old_cursor",
+      "method": "test_descriptor_eviction_never_resurrects_an_old_cursor",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_impossible_cross_scope_read_prestates_cannot_authenticate_a_complete_history",
+      "method": "test_impossible_cross_scope_read_prestates_cannot_authenticate_a_complete_history",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_initial_input_grants_only_its_exact_historical_record",
+      "method": "test_initial_input_grants_only_its_exact_historical_record",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_linear_history_is_not_cross_scope_depth_and_proof_budgets_fail_closed",
+      "method": "test_linear_history_is_not_cross_scope_depth_and_proof_budgets_fail_closed",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_local_authentication_obeys_scope_and_reference_budgets_without_claiming_history",
+      "method": "test_local_authentication_obeys_scope_and_reference_budgets_without_claiming_history",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_malicious_labels_remain_plain_source_text",
+      "method": "test_malicious_labels_remain_plain_source_text",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_missing_home_pending_restore_and_closed_context_do_not_create_a_store",
+      "method": "test_missing_home_pending_restore_and_closed_context_do_not_create_a_store",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_pages_stay_on_the_same_cut_after_new_commits_and_bind_query_and_context",
+      "method": "test_pages_stay_on_the_same_cut_after_new_commits_and_bind_query_and_context",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_partial_depth_roles_and_caller_output_mutation_are_explicit",
+      "method": "test_partial_depth_roles_and_caller_output_mutation_are_explicit",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_proof_closure_keeps_only_required_prefixes_and_never_grants_the_private_owner",
+      "method": "test_proof_closure_keeps_only_required_prefixes_and_never_grants_the_private_owner",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_public_reader_is_pure_and_returns_exact_closed_shapes",
+      "method": "test_public_reader_is_pure_and_returns_exact_closed_shapes",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_read_budget_and_deadline_never_yield_a_complete_frame",
+      "method": "test_read_budget_and_deadline_never_yield_a_complete_frame",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_record_birth_authentication_does_not_claim_complete_task_history",
+      "method": "test_record_birth_authentication_does_not_claim_complete_task_history",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_shared_commit_closure_authenticates_document_without_granting_source_history",
+      "method": "test_shared_commit_closure_authenticates_document_without_granting_source_history",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_source_mutation_after_cursor_is_still_rechecked",
+      "method": "test_source_mutation_after_cursor_is_still_rechecked",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_sql_wait_uses_remaining_deadline_and_transient_lock_is_not_corruption",
+      "method": "test_sql_wait_uses_remaining_deadline_and_transient_lock_is_not_corruption",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_task_view_is_real_and_library_remains_explicitly_unintegrated",
+      "method": "test_task_view_is_real_and_library_remains_explicitly_unintegrated",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_unknown_query_fields_refs_roles_and_conflicting_heads_fail_closed",
+      "method": "test_unknown_query_fields_refs_roles_and_conflicting_heads_fail_closed",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_verified_byte_budget_includes_content_and_authenticated_document_roots",
+      "method": "test_verified_byte_budget_includes_content_and_authenticated_document_roots",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_wal_source_is_refused_without_creating_read_sidecars",
+      "method": "test_wal_source_is_refused_without_creating_read_sidecars",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_work_budget_covers_history_and_footprints_and_is_shared_through_projection",
+      "method": "test_work_budget_covers_history_and_footprints_and_is_shared_through_projection",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_interaction.ProcessInteractionTests.test_context_without_reply_preserves_question_and_invalidates_plan",
+      "method": "test_context_without_reply_preserves_question_and_invalidates_plan",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_interaction.ProcessInteractionTests.test_historical_answer_does_not_clear_a_replacement_question",
+      "method": "test_historical_answer_does_not_clear_a_replacement_question",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_interaction.ProcessInteractionTests.test_idempotency_precedes_stale_guards_but_rejects_changed_input",
+      "method": "test_idempotency_precedes_stale_guards_but_rejects_changed_input",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_interaction.ProcessInteractionTests.test_mixed_context_control_compares_one_prestate_then_changes_agreement",
+      "method": "test_mixed_context_control_compares_one_prestate_then_changes_agreement",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_interaction.ProcessInteractionTests.test_stale_task_target_and_epoch_never_refresh_implicitly",
+      "method": "test_stale_task_target_and_epoch_never_refresh_implicitly",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_interaction.ProcessInteractionTests.test_task_control_allows_explicit_no_plan_and_require_advances_epoch",
+      "method": "test_task_control_allows_explicit_no_plan_and_require_advances_epoch",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_interaction.ProcessInteractionTests.test_user_context_cannot_authorize_repeated_requirement_weakening",
+      "method": "test_user_context_cannot_authorize_repeated_requirement_weakening",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_learning.ProcessLearningTests.test_authenticated_but_false_source_projection_cannot_commit",
+      "method": "test_authenticated_but_false_source_projection_cannot_commit",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_learning.ProcessLearningTests.test_child_builder_failure_does_not_leave_a_learning_decision",
+      "method": "test_child_builder_failure_does_not_leave_a_learning_decision",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_learning.ProcessLearningTests.test_defer_and_no_change_are_source_only_and_todos_follow_latest_fact",
+      "method": "test_defer_and_no_change_are_source_only_and_todos_follow_latest_fact",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_learning.ProcessLearningTests.test_fixed_source_is_readable_but_never_grants_source_future_history",
+      "method": "test_fixed_source_is_readable_but_never_grants_source_future_history",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_learning.ProcessLearningTests.test_learning_insert_failure_rolls_back_child_parent_and_locator_blob",
+      "method": "test_learning_insert_failure_rolls_back_child_parent_and_locator_blob",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_learning.ProcessLearningTests.test_maintenance_cannot_reuse_a_child_born_in_an_earlier_commit",
+      "method": "test_maintenance_cannot_reuse_a_child_born_in_an_earlier_commit",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_learning.ProcessLearningTests.test_source_decision_and_new_child_are_one_atomic_occurrence",
+      "method": "test_source_decision_and_new_child_are_one_atomic_occurrence",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_learning.ProcessLearningTests.test_stale_learning_is_rejected_before_new_child_or_decision",
+      "method": "test_stale_learning_is_rejected_before_new_child_or_decision",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_learning.ProcessLearningTests.test_validation_captures_candidate_without_advancing_library_or_auto_approval",
+      "method": "test_validation_captures_candidate_without_advancing_library_or_auto_approval",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_learning.ProcessLearningTests.test_validation_pins_only_explicit_captured_evidence_and_keeps_source_heads",
+      "method": "test_validation_pins_only_explicit_captured_evidence_and_keeps_source_heads",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_package.ProcessPackageTests.test_closed_typed_evidence_and_profile_schema_reject_invalid_claims",
+      "method": "test_closed_typed_evidence_and_profile_schema_reject_invalid_claims",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_package.ProcessPackageTests.test_local_evidence_links_exact_records_without_advancing_the_source",
+      "method": "test_local_evidence_links_exact_records_without_advancing_the_source",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_package.ProcessPackageTests.test_package_scope_byte_and_typed_evidence_mismatches_rollback",
+      "method": "test_package_scope_byte_and_typed_evidence_mismatches_rollback",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_package.ProcessPackageTests.test_proposal_is_canonical_graph_candidate_with_no_legacy_fact_tables",
+      "method": "test_proposal_is_canonical_graph_candidate_with_no_legacy_fact_tables",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_package.ProcessPackageTests.test_same_canonical_package_keeps_value_identity_across_occurrences",
+      "method": "test_same_canonical_package_keeps_value_identity_across_occurrences",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_package.ProcessPackageTests.test_transport_is_external_claim_and_does_not_create_local_proof",
+      "method": "test_transport_is_external_claim_and_does_not_create_local_proof",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_plan.ProcessPlanTests.test_dependency_cycle_is_rejected_without_advancing_the_task",
+      "method": "test_dependency_cycle_is_rejected_without_advancing_the_task",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_plan.ProcessPlanTests.test_empty_library_requires_an_explicit_plan_and_confirmation",
+      "method": "test_empty_library_requires_an_explicit_plan_and_confirmation",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_plan.ProcessPlanTests.test_explicit_replacement_mapping_preserves_topology_when_a_key_changes",
+      "method": "test_explicit_replacement_mapping_preserves_topology_when_a_key_changes",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_plan.ProcessPlanTests.test_maximum_plan_members_and_dependencies_are_supported_together",
+      "method": "test_maximum_plan_members_and_dependencies_are_supported_together",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_plan.ProcessPlanTests.test_omitted_dependencies_drop_removed_incident_edges",
+      "method": "test_omitted_dependencies_drop_removed_incident_edges",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_plan.ProcessPlanTests.test_patch_changes_only_b_and_reuses_a_c_with_plan_local_and_edges",
+      "method": "test_patch_changes_only_b_and_reuses_a_c_with_plan_local_and_edges",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_plan.ProcessPlanTests.test_pure_reader_and_command_view_agree_at_the_same_cut",
+      "method": "test_pure_reader_and_command_view_agree_at_the_same_cut",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_plan.ProcessPlanTests.test_same_key_does_not_implicitly_replace_an_intent",
+      "method": "test_same_key_does_not_implicitly_replace_an_intent",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_validation.ProcessValidationTests.test_cached_structural_validation_rechecks_current_numeric_caps",
+      "method": "test_cached_structural_validation_rechecks_current_numeric_caps",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_validation.ProcessValidationTests.test_dispatched_branches_match_the_upstream_full_oneof_validator",
+      "method": "test_dispatched_branches_match_the_upstream_full_oneof_validator",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_work.ProcessWorkTests.test_actual_tool_effect_follows_committed_call",
+      "method": "test_actual_tool_effect_follows_committed_call",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_work.ProcessWorkTests.test_call_reference_admission_consumes_named_limit_before_commit",
+      "method": "test_call_reference_admission_consumes_named_limit_before_commit",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_work.ProcessWorkTests.test_context_read_cannot_create_formal_outputs",
+      "method": "test_context_read_cannot_create_formal_outputs",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_work.ProcessWorkTests.test_context_read_is_available_before_a_plan_but_never_after_closure",
+      "method": "test_context_read_is_available_before_a_plan_but_never_after_closure",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_work.ProcessWorkTests.test_model_call_requires_exact_context_and_report_keeps_original_plan",
+      "method": "test_model_call_requires_exact_context_and_report_keeps_original_plan",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_work.ProcessWorkTests.test_multiple_outputs_share_one_unique_capture_budget",
+      "method": "test_multiple_outputs_share_one_unique_capture_budget",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_work.ProcessWorkTests.test_publication_and_grounded_semantic_review_use_graph_occurrences",
+      "method": "test_publication_and_grounded_semantic_review_use_graph_occurrences",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_work.ProcessWorkTests.test_snapshot_bytes_are_usable_as_exact_model_inputs",
+      "method": "test_snapshot_bytes_are_usable_as_exact_model_inputs",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_process_work.ProcessWorkTests.test_unknown_write_is_not_blindly_repeated",
+      "method": "test_unknown_write_is_not_blindly_repeated",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_receipt_golden.ReceiptGoldenTests.test_changed_live_checkers_do_not_change_the_historical_receipt",
+      "method": "test_changed_live_checkers_do_not_change_the_historical_receipt",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_receipt_golden.ReceiptGoldenTests.test_frozen_graph_commits_produce_the_committed_receipt_bytes",
+      "method": "test_frozen_graph_commits_produce_the_committed_receipt_bytes",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_reconciliation.ReconciliationTests.test_callback_mutation_cannot_change_the_committed_target",
+      "method": "test_callback_mutation_cannot_change_the_committed_target",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_reconciliation.ReconciliationTests.test_changed_verifier_extra_parameters_and_model_reports_cannot_confirm",
+      "method": "test_changed_verifier_extra_parameters_and_model_reports_cannot_confirm",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_reconciliation.ReconciliationTests.test_late_native_conflict_creates_new_receipt_and_survives_export_failure",
+      "method": "test_late_native_conflict_creates_new_receipt_and_survives_export_failure",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_reconciliation.ReconciliationTests.test_nonfinal_exception_wrong_proof_and_frozen_output_schema_do_not_settle",
+      "method": "test_nonfinal_exception_wrong_proof_and_frozen_output_schema_do_not_settle",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_reconciliation.ReconciliationTests.test_pinned_name_requires_exact_writer_even_with_a_broad_read_contract",
+      "method": "test_pinned_name_requires_exact_writer_even_with_a_broad_read_contract",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_reconciliation.ReconciliationTests.test_positive_conflict_stays_after_matching_and_nonfinal_evidence",
+      "method": "test_positive_conflict_stays_after_matching_and_nonfinal_evidence",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_reconciliation.ReconciliationTests.test_unknown_and_pending_confirm_without_rewriting_original_observation",
+      "method": "test_unknown_and_pending_confirm_without_rewriting_original_observation",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_resource_limits.ResourceLimitTests.test_capability_catalog_pages_with_an_opaque_cursor",
+      "method": "test_capability_catalog_pages_with_an_opaque_cursor",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_resource_limits.ResourceLimitTests.test_limits_manifest_is_the_single_typed_source",
+      "method": "test_limits_manifest_is_the_single_typed_source",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_resource_limits.ResourceLimitTests.test_search_page_uses_the_fifty_result_ordinary_default",
+      "method": "test_search_page_uses_the_fifty_result_ordinary_default",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_resource_limits.ResourceLimitTests.test_text_fields_and_schemas_have_independent_budgets",
+      "method": "test_text_fields_and_schemas_have_independent_budgets",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_resource_policy.ResourcePolicyTests.test_cli_policy_is_captured_once_and_cannot_be_revised_through_task_commands",
+      "method": "test_cli_policy_is_captured_once_and_cannot_be_revised_through_task_commands",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_resource_policy.ResourcePolicyTests.test_cli_rejects_invalid_policy_before_creating_home",
+      "method": "test_cli_rejects_invalid_policy_before_creating_home",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_resource_policy.ResourcePolicyTests.test_content_read_ceiling_is_24576_characters",
+      "method": "test_content_read_ceiling_is_24576_characters",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_resource_policy.ResourcePolicyTests.test_context_reads_are_free_and_do_not_consume_the_work_budget",
+      "method": "test_context_reads_are_free_and_do_not_consume_the_work_budget",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_resource_policy.ResourcePolicyTests.test_default_task_can_complete_after_more_than_sixteen_work_calls",
+      "method": "test_default_task_can_complete_after_more_than_sixteen_work_calls",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_resource_policy.ResourcePolicyTests.test_final_limit_preserves_reporting_and_honest_partial_delivery",
+      "method": "test_final_limit_preserves_reporting_and_honest_partial_delivery",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_resource_policy.ResourcePolicyTests.test_questions_remain_sequential_without_a_lifetime_quota",
+      "method": "test_questions_remain_sequential_without_a_lifetime_quota",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_resource_policy.ResourcePolicyTests.test_task_freezes_policy_and_reports_warning_without_stopping_work",
+      "method": "test_task_freezes_policy_and_reports_warning_without_stopping_work",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_review_contracts.ReviewContractTests.test_closed_effect_domain_and_failure_classification",
+      "method": "test_closed_effect_domain_and_failure_classification",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_review_contracts.ReviewContractTests.test_each_new_agreement_invalidates_prior_context_even_for_equal_values",
+      "method": "test_each_new_agreement_invalidates_prior_context_even_for_equal_values",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_review_contracts.ReviewContractTests.test_forwarded_answer_invalidates_even_unchanged_spec",
+      "method": "test_forwarded_answer_invalidates_even_unchanged_spec",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_review_contracts.ReviewContractTests.test_mutated_arguments_cannot_redefine_checked_identity",
+      "method": "test_mutated_arguments_cannot_redefine_checked_identity",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_review_contracts.ReviewContractTests.test_observed_contract_must_match_durable_invocation",
+      "method": "test_observed_contract_must_match_durable_invocation",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_review_contracts.ReviewContractTests.test_republication_and_returning_content_preserve_conflict",
+      "method": "test_republication_and_returning_content_preserve_conflict",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_review_contracts.ReviewContractTests.test_review_links_exact_observation_and_kernel_rejects_unbacked_review",
+      "method": "test_review_links_exact_observation_and_kernel_rejects_unbacked_review",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_review_contracts.ReviewContractTests.test_validation_cannot_erase_failure_by_republishing_candidate",
+      "method": "test_validation_cannot_erase_failure_by_republishing_candidate",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_rework_contracts.ReworkContractTests.test_bagit_1_and_authoritative_payload_binding",
+      "method": "test_bagit_1_and_authoritative_payload_binding",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_rework_contracts.ReworkContractTests.test_casefolded_directory_prefix_conflict_is_rejected",
+      "method": "test_casefolded_directory_prefix_conflict_is_rejected",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_rework_contracts.ReworkContractTests.test_changed_delivery_plan_is_rejected_explicitly",
+      "method": "test_changed_delivery_plan_is_rejected_explicitly",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_rework_contracts.ReworkContractTests.test_deferred_todos_are_global_and_resolve_with_later_decision",
+      "method": "test_deferred_todos_are_global_and_resolve_with_later_decision",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_rework_contracts.ReworkContractTests.test_failed_review_is_reopened_for_a_legitimate_fix",
+      "method": "test_failed_review_is_reopened_for_a_legitimate_fix",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_rework_contracts.ReworkContractTests.test_governance_assets_are_fixed_references_and_must_be_pinned",
+      "method": "test_governance_assets_are_fixed_references_and_must_be_pinned",
+      "status": "ERROR",
+      "primary_obligation": "S4_or_later_full_Library",
+      "assertion_boundary": "S4 complete Library adoption/selection/search/sharing duty remains unverified; no S3 exemption for constituent assertions. Actual traceback reaches explicit require_library_runtime not_ready; does not establish downstream assertion behavior.",
+      "raw_block": "ERROR"
+    },
+    {
+      "id": "astrofairy.tests.test_rework_contracts.ReworkContractTests.test_governance_scope_selects_adopted_constraints_without_topk",
+      "method": "test_governance_scope_selects_adopted_constraints_without_topk",
+      "status": "ERROR",
+      "primary_obligation": "S4_or_later_full_Library",
+      "assertion_boundary": "S4 complete Library adoption/selection/search/sharing duty remains unverified; no S3 exemption for constituent assertions. Actual traceback reaches explicit require_library_runtime not_ready; does not establish downstream assertion behavior.",
+      "raw_block": "ERROR"
+    },
+    {
+      "id": "astrofairy.tests.test_rework_contracts.ReworkContractTests.test_interrupted_prepare_keeps_full_plan_and_resume_uses_it",
+      "method": "test_interrupted_prepare_keeps_full_plan_and_resume_uses_it",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_rework_contracts.ReworkContractTests.test_missing_fixed_model_is_not_downloaded_by_query",
+      "method": "test_missing_fixed_model_is_not_downloaded_by_query",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "Error in cpuinfo: failed to parse the list of possible processors in /sys/devices/system/cpu/possible\nError in cpuinfo: failed to parse the list of present processors in /sys/devices/system/cpu/present\nError in cpuinfo: failed to parse both lists of possible and present processors\nonnxruntime cpuid_info warning: Failed to initialize PyTorch cpuinfo library. May cause CPU EP performance degradation due to undetected CPU features.\nonnxruntime cpuid_info warning: Unknown CPU vendor. cpuinfo_vendor value: 0\nError in cpuinfo: failed to parse the list of possible processors in /sys/devices/system/cpu/possible\nError in cpuinfo: failed to parse the list of present processors in /sys/devices/system/cpu/present\nError in cpuinfo: failed to parse both lists of possible and present processors\nonnxruntime warning: cpuinfo_initialize failed. May cause CPU EP performance degradation due to undetected CPU features.\nok"
+    },
+    {
+      "id": "astrofairy.tests.test_rework_contracts.ReworkContractTests.test_model_prepare_and_load_pass_fixed_revision_and_offline_consumption",
+      "method": "test_model_prepare_and_load_pass_fixed_revision_and_offline_consumption",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_rework_contracts.ReworkContractTests.test_structured_asset_fields_are_projected_and_learning_decisions_recorded",
+      "method": "test_structured_asset_fields_are_projected_and_learning_decisions_recorded",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_rework_contracts.ReworkContractTests.test_two_path_fusion_preserves_cross_path_rank_contributions",
+      "method": "test_two_path_fusion_preserves_cross_path_rank_contributions",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_rework_contracts.ReworkContractTests.test_unselected_payload_and_forged_receipt_are_rejected",
+      "method": "test_unselected_payload_and_forged_receipt_are_rejected",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_search_contracts.SearchContractTests.test_candidates_and_retired_heads_do_not_enter_discovery",
+      "method": "test_candidates_and_retired_heads_do_not_enter_discovery",
+      "status": "ERROR",
+      "primary_obligation": "S4_or_later_full_Library",
+      "assertion_boundary": "S4 complete Library adoption/selection/search/sharing duty remains unverified; no S3 exemption for constituent assertions. Actual traceback reaches explicit require_library_runtime not_ready; does not establish downstream assertion behavior.",
+      "raw_block": "ERROR"
+    },
+    {
+      "id": "astrofairy.tests.test_search_contracts.SearchContractTests.test_chinese_body_and_metadata_terms_are_searchable",
+      "method": "test_chinese_body_and_metadata_terms_are_searchable",
+      "status": "ERROR",
+      "primary_obligation": "S4_or_later_full_Library",
+      "assertion_boundary": "S4 complete Library adoption/selection/search/sharing duty remains unverified; no S3 exemption for constituent assertions. Actual traceback reaches explicit require_library_runtime not_ready; does not establish downstream assertion behavior.",
+      "raw_block": "ERROR"
+    },
+    {
+      "id": "astrofairy.tests.test_search_contracts.SearchContractTests.test_empty_library_does_not_start_model_or_projection",
+      "method": "test_empty_library_does_not_start_model_or_projection",
+      "status": "ERROR",
+      "primary_obligation": "S4_or_later_full_Library",
+      "assertion_boundary": "S4 complete Library adoption/selection/search/sharing duty remains unverified; no S3 exemption for constituent assertions. Actual traceback reaches explicit require_library_runtime not_ready; does not establish downstream assertion behavior.",
+      "raw_block": "ERROR"
+    },
+    {
+      "id": "astrofairy.tests.test_search_contracts.SearchContractTests.test_explicit_refresh_builds_projection_and_reports_identity",
+      "method": "test_explicit_refresh_builds_projection_and_reports_identity",
+      "status": "ERROR",
+      "primary_obligation": "S4_or_later_full_Library",
+      "assertion_boundary": "S4 complete Library adoption/selection/search/sharing duty remains unverified; no S3 exemption for constituent assertions. Actual traceback reaches explicit require_library_runtime not_ready; does not establish downstream assertion behavior.",
+      "raw_block": "ERROR"
+    },
+    {
+      "id": "astrofairy.tests.test_search_contracts.SearchContractTests.test_missing_table_version_requires_rebuild",
+      "method": "test_missing_table_version_requires_rebuild",
+      "status": "ERROR",
+      "primary_obligation": "S4_or_later_full_Library",
+      "assertion_boundary": "S4 complete Library adoption/selection/search/sharing duty remains unverified; no S3 exemption for constituent assertions. Actual traceback reaches explicit require_library_runtime not_ready; does not establish downstream assertion behavior.",
+      "raw_block": "ERROR"
+    },
+    {
+      "id": "astrofairy.tests.test_search_contracts.SearchContractTests.test_pointer_without_watermark_replays_from_content_cache",
+      "method": "test_pointer_without_watermark_replays_from_content_cache",
+      "status": "ERROR",
+      "primary_obligation": "S4_or_later_full_Library",
+      "assertion_boundary": "S4 complete Library adoption/selection/search/sharing duty remains unverified; no S3 exemption for constituent assertions. Actual traceback reaches explicit require_library_runtime not_ready; does not establish downstream assertion behavior.",
+      "raw_block": "ERROR"
+    },
+    {
+      "id": "astrofairy.tests.test_search_contracts.SearchContractTests.test_profile_mismatch_requires_projection_rebuild",
+      "method": "test_profile_mismatch_requires_projection_rebuild",
+      "status": "ERROR",
+      "primary_obligation": "S4_or_later_full_Library",
+      "assertion_boundary": "S4 complete Library adoption/selection/search/sharing duty remains unverified; no S3 exemption for constituent assertions. Actual traceback reaches explicit require_library_runtime not_ready; does not establish downstream assertion behavior.",
+      "raw_block": "ERROR"
+    },
+    {
+      "id": "astrofairy.tests.test_search_contracts.SearchContractTests.test_projection_reuse_and_embedding_cache",
+      "method": "test_projection_reuse_and_embedding_cache",
+      "status": "ERROR",
+      "primary_obligation": "S4_or_later_full_Library",
+      "assertion_boundary": "S4 complete Library adoption/selection/search/sharing duty remains unverified; no S3 exemption for constituent assertions. Actual traceback reaches explicit require_library_runtime not_ready; does not establish downstream assertion behavior.",
+      "raw_block": "ERROR"
+    },
+    {
+      "id": "astrofairy.tests.test_search_contracts.SearchContractTests.test_real_e5_model_smoke_when_explicitly_enabled",
+      "method": "test_real_e5_model_smoke_when_explicitly_enabled",
+      "status": "SKIP",
+      "primary_obligation": "S4_or_later_full_Library",
+      "assertion_boundary": "S4 complete Library adoption/selection/search/sharing duty remains unverified; no S3 exemption for constituent assertions. Real E5 model not enabled/authorized.",
+      "raw_block": "skipped 'Set ASTROFAIRY_TEST_E5 and ASTROFAIRY_MODEL_CACHE for the real-model smoke'"
+    },
+    {
+      "id": "astrofairy.tests.test_search_contracts.SearchContractTests.test_restore_invalidates_old_projection",
+      "method": "test_restore_invalidates_old_projection",
+      "status": "ERROR",
+      "primary_obligation": "S4_or_later_full_Library",
+      "assertion_boundary": "S4 complete Library adoption/selection/search/sharing duty remains unverified; no S3 exemption for constituent assertions. Actual traceback reaches explicit require_library_runtime not_ready; does not establish downstream assertion behavior.",
+      "raw_block": "ERROR"
+    },
+    {
+      "id": "astrofairy.tests.test_search_contracts.SearchContractTests.test_scope_kind_browse_and_limits",
+      "method": "test_scope_kind_browse_and_limits",
+      "status": "ERROR",
+      "primary_obligation": "S4_or_later_full_Library",
+      "assertion_boundary": "S4 complete Library adoption/selection/search/sharing duty remains unverified; no S3 exemption for constituent assertions. Actual traceback reaches explicit require_library_runtime not_ready; does not establish downstream assertion behavior.",
+      "raw_block": "ERROR"
+    },
+    {
+      "id": "astrofairy.tests.test_search_contracts.SearchContractTests.test_workflow_steps_and_locators_are_indexed",
+      "method": "test_workflow_steps_and_locators_are_indexed",
+      "status": "ERROR",
+      "primary_obligation": "S4_or_later_full_Library",
+      "assertion_boundary": "S4 complete Library adoption/selection/search/sharing duty remains unverified; no S3 exemption for constituent assertions. Actual traceback reaches explicit require_library_runtime not_ready; does not establish downstream assertion behavior.",
+      "raw_block": "ERROR"
+    },
+    {
+      "id": "astrofairy.tests.test_search_preparation.SearchPreparationTests.test_competing_preparations_serialize_on_one_cache",
+      "method": "test_competing_preparations_serialize_on_one_cache",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_search_preparation.SearchPreparationTests.test_doctor_observations_are_layered_and_read_only",
+      "method": "test_doctor_observations_are_layered_and_read_only",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_search_preparation.SearchPreparationTests.test_each_consumed_file_is_required",
+      "method": "test_each_consumed_file_is_required",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_search_preparation.SearchPreparationTests.test_empty_prepare_and_refresh_share_one_service",
+      "method": "test_empty_prepare_and_refresh_share_one_service",
+      "status": "ERROR",
+      "primary_obligation": "S4_or_later_full_Library",
+      "assertion_boundary": "S4 complete Library adoption/selection/search/sharing duty remains unverified; no S3 exemption for constituent assertions. Actual traceback reaches explicit require_library_runtime not_ready; does not establish downstream assertion behavior.",
+      "raw_block": "ERROR"
+    },
+    {
+      "id": "astrofairy.tests.test_search_preparation.SearchPreparationTests.test_explicit_refresh_result_survives_filters_without_matches",
+      "method": "test_explicit_refresh_result_survives_filters_without_matches",
+      "status": "ERROR",
+      "primary_obligation": "S4_or_later_full_Library",
+      "assertion_boundary": "S4 complete Library adoption/selection/search/sharing duty remains unverified; no S3 exemption for constituent assertions. Actual traceback reaches explicit require_library_runtime not_ready; does not establish downstream assertion behavior.",
+      "raw_block": "ERROR"
+    },
+    {
+      "id": "astrofairy.tests.test_search_preparation.SearchPreparationTests.test_missing_or_mismatched_dependency_metadata_is_reported_separately",
+      "method": "test_missing_or_mismatched_dependency_metadata_is_reported_separately",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_search_preparation.SearchPreparationTests.test_missing_path_dependency_keeps_model_observation_unchecked",
+      "method": "test_missing_path_dependency_keeps_model_observation_unchecked",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_search_preparation.SearchPreparationTests.test_six_consumed_files_are_verified_on_every_explicit_check",
+      "method": "test_six_consumed_files_are_verified_on_every_explicit_check",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_sqlite_runtime.SqliteRuntimeTests.test_current_sqlite_probe_closes_connection_and_creates_no_persistent_state",
+      "method": "test_current_sqlite_probe_closes_connection_and_creates_no_persistent_state",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_sqlite_runtime.SqliteRuntimeTests.test_each_durable_connection_enforces_foreign_keys",
+      "method": "test_each_durable_connection_enforces_foreign_keys",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_sqlite_runtime.SqliteRuntimeTests.test_missing_capabilities_refuse_before_new_or_existing_home_mutation",
+      "method": "test_missing_capabilities_refuse_before_new_or_existing_home_mutation",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_storage_errors.StorageErrorTests.test_actual_sqlite_errors_and_missing_optional_diagnostics",
+      "method": "test_actual_sqlite_errors_and_missing_optional_diagnostics",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_storage_errors.StorageErrorTests.test_current_format_wrong_events_schema_returns_json_without_traceback",
+      "method": "test_current_format_wrong_events_schema_returns_json_without_traceback",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_storage_errors.StorageErrorTests.test_real_readonly_and_busy_errors_are_preserved_as_diagnostics",
+      "method": "test_real_readonly_and_busy_errors_are_preserved_as_diagnostics",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_store_admission.StoreAdmissionTests.test_existing_empty_file_is_not_a_new_store",
+      "method": "test_existing_empty_file_is_not_a_new_store",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_store_admission.StoreAdmissionTests.test_new_store_and_reopen_use_only_current_epoch",
+      "method": "test_new_store_and_reopen_use_only_current_epoch",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_store_admission.StoreAdmissionTests.test_unsupported_metadata_refused_before_any_schema_or_content_change",
+      "method": "test_unsupported_metadata_refused_before_any_schema_or_content_change",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_tool_contracts.ToolContractTests.test_diagnostics_do_not_echo_dynamic_keys_or_values",
+      "method": "test_diagnostics_do_not_echo_dynamic_keys_or_values",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_tool_contracts.ToolContractTests.test_discovery_and_execution_use_same_immutable_value_contract",
+      "method": "test_discovery_and_execution_use_same_immutable_value_contract",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_tool_contracts.ToolContractTests.test_format_is_annotation_and_defaults_do_not_mutate_parameters",
+      "method": "test_format_is_annotation_and_defaults_do_not_mutate_parameters",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_tool_contracts.ToolContractTests.test_historical_definitions_are_task_scoped_lazy_and_survive_changes",
+      "method": "test_historical_definitions_are_task_scoped_lazy_and_survive_changes",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_tool_contracts.ToolContractTests.test_known_write_refusal_does_not_create_unknown_and_preflight_is_ordered",
+      "method": "test_known_write_refusal_does_not_create_unknown_and_preflight_is_ordered",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_tool_contracts.ToolContractTests.test_malformed_public_details_do_not_prevent_post_write_observation",
+      "method": "test_malformed_public_details_do_not_prevent_post_write_observation",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_tool_contracts.ToolContractTests.test_model_named_tool_does_not_collide_with_host_model_operation",
+      "method": "test_model_named_tool_does_not_collide_with_host_model_operation",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_tool_contracts.ToolContractTests.test_nested_resource_anchor_and_recursive_static_schema_work",
+      "method": "test_nested_resource_anchor_and_recursive_static_schema_work",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_tool_contracts.ToolContractTests.test_post_write_and_output_schema_failure_remain_unknown_after_replacement",
+      "method": "test_post_write_and_output_schema_failure_remain_unknown_after_replacement",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_tool_contracts.ToolContractTests.test_preflight_may_not_mutate_arguments",
+      "method": "test_preflight_may_not_mutate_arguments",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_tool_contracts.ToolContractTests.test_public_and_unexpected_failures_are_distinct_and_bounded",
+      "method": "test_public_and_unexpected_failures_are_distinct_and_bounded",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_tool_contracts.ToolContractTests.test_reference_fragment_lexical_profile_and_safe_resolution_failures",
+      "method": "test_reference_fragment_lexical_profile_and_safe_resolution_failures",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_tool_contracts.ToolContractTests.test_registration_rejects_duplicates_bad_names_and_oversized_definitions",
+      "method": "test_registration_rejects_duplicates_bad_names_and_oversized_definitions",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_tool_contracts.ToolContractTests.test_static_refs_and_referenced_literal_data_are_checked",
+      "method": "test_static_refs_and_referenced_literal_data_are_checked",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_tool_contracts.ToolContractTests.test_unexpected_preflight_and_deep_diagnostics_fail_safely",
+      "method": "test_unexpected_preflight_and_deep_diagnostics_fail_safely",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_tool_contracts.ToolContractTests.test_unknown_dynamic_deprecated_unresolved_and_foreign_refs_refused_without_io",
+      "method": "test_unknown_dynamic_deprecated_unresolved_and_foreign_refs_refused_without_io",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_workshop.TaskTests.test_bad_output_name_does_not_close_or_consume_request",
+      "method": "test_bad_output_name_does_not_close_or_consume_request",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_workshop.TaskTests.test_budget_exhaustion_allows_honest_partial_delivery",
+      "method": "test_budget_exhaustion_allows_honest_partial_delivery",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_workshop.TaskTests.test_capability_discovery_does_not_load_whole_catalog",
+      "method": "test_capability_discovery_does_not_load_whole_catalog",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_workshop.TaskTests.test_capture_infers_media_type_without_claiming_content_validity",
+      "method": "test_capture_infers_media_type_without_claiming_content_validity",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_workshop.TaskTests.test_check_cannot_approve_artifact_changed_during_call",
+      "method": "test_check_cannot_approve_artifact_changed_during_call",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_workshop.TaskTests.test_closed_task_retains_late_report_and_feedback",
+      "method": "test_closed_task_retains_late_report_and_feedback",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_workshop.TaskTests.test_complete_delivery_has_actual_bytes_and_provenance",
+      "method": "test_complete_delivery_has_actual_bytes_and_provenance",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_workshop.TaskTests.test_conflicting_pass_does_not_erase_fail",
+      "method": "test_conflicting_pass_does_not_erase_fail",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_workshop.TaskTests.test_content_and_event_corruption_are_detected",
+      "method": "test_content_and_event_corruption_are_detected",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_workshop.TaskTests.test_duplicate_keys_nonfinite_and_unknown_fields_fail",
+      "method": "test_duplicate_keys_nonfinite_and_unknown_fields_fail",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_workshop.TaskTests.test_explicit_requirements_need_forwarded_user_change",
+      "method": "test_explicit_requirements_need_forwarded_user_change",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_workshop.TaskTests.test_goal_revision_preserves_but_invalidates_checks",
+      "method": "test_goal_revision_preserves_but_invalidates_checks",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_workshop.TaskTests.test_inputs_are_snapshots_and_reads_are_bounded",
+      "method": "test_inputs_are_snapshots_and_reads_are_bounded",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_workshop.TaskTests.test_late_feedback_creates_a_new_receipt_without_rewriting_old_delivery",
+      "method": "test_late_feedback_creates_a_new_receipt_without_rewriting_old_delivery",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_workshop.TaskTests.test_model_cannot_forge_tool_review_or_observation",
+      "method": "test_model_cannot_forge_tool_review_or_observation",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_workshop.TaskTests.test_new_capability_requires_no_kernel_change",
+      "method": "test_new_capability_requires_no_kernel_change",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_workshop.TaskTests.test_new_task_workspace_exists_for_host_tools",
+      "method": "test_new_task_workspace_exists_for_host_tools",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_workshop.TaskTests.test_path_traversal_does_not_write_outside_workspace",
+      "method": "test_path_traversal_does_not_write_outside_workspace",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_workshop.TaskTests.test_pending_work_survives_reopen",
+      "method": "test_pending_work_survives_reopen",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_workshop.TaskTests.test_read_only_scope_blocks_write_before_call_and_charge",
+      "method": "test_read_only_scope_blocks_write_before_call_and_charge",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_workshop.TaskTests.test_real_file_tool_runs_and_capture_preserves_binary_bytes",
+      "method": "test_real_file_tool_runs_and_capture_preserves_binary_bytes",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_workshop.TaskTests.test_repair_requires_new_checks",
+      "method": "test_repair_requires_new_checks",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_workshop.TaskTests.test_spontaneous_user_steering_is_preserved_without_a_pending_question",
+      "method": "test_spontaneous_user_steering_is_preserved_without_a_pending_question",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_workshop.TaskTests.test_stale_submission_rejects_without_mutation",
+      "method": "test_stale_submission_rejects_without_mutation",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_workshop.TaskTests.test_unknown_capability_fields_reject_before_invocation",
+      "method": "test_unknown_capability_fields_reject_before_invocation",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    },
+    {
+      "id": "astrofairy.tests.test_workshop.TaskTests.test_unknown_write_is_not_blindly_retried",
+      "method": "test_unknown_write_is_not_blindly_retried",
+      "status": "PASS",
+      "primary_obligation": "S3_or_retained",
+      "assertion_boundary": "Actual S3 or retained mechanism result; no universal behavior claim.",
+      "raw_block": "ok"
+    }
+  ],
+  "mixed_case_notes": {
+    "test_validation_cannot_erase_failure_by_republishing_candidate": "PASS: actual failing Review, republish, denied complete and unresolved failure preserved. Final adoption denial alone not S4 proof.",
+    "test_candidate_membership_without_exact_policy_checks_cannot_adopt": "PASS: actual ordinary task/candidate bytes completion checked; final adopt denial only unavailable runtime, not exact-adoption proof."
+  },
+  "no_fixture_erasure": {
+    "baseline_methods_in_admitted_old_owner_files": 359,
+    "current_methods_in_same_owner_files": 360,
+    "removed": [],
+    "changed_owner_files": [
+      "skills/fairy/scripts/astrofairy/tests/test_documents.py",
+      "skills/fairy/scripts/astrofairy/tests/test_learning_admission.py",
+      "skills/fairy/scripts/astrofairy/tests/test_library.py",
+      "skills/fairy/scripts/astrofairy/tests/test_presentation.py",
+      "skills/fairy/scripts/astrofairy/tests/test_process_graph.py",
+      "skills/fairy/scripts/astrofairy/tests/test_process_graph_read.py",
+      "skills/fairy/scripts/astrofairy/tests/test_receipt_golden.py",
+      "skills/fairy/scripts/astrofairy/tests/test_review_contracts.py",
+      "skills/fairy/scripts/astrofairy/tests/test_rework_contracts.py",
+      "skills/fairy/scripts/astrofairy/tests/test_search_contracts.py",
+      "skills/fairy/scripts/astrofairy/tests/test_search_preparation.py"
+    ],
+    "additional_new_process_methods": 20,
+    "limitation": "Method-name retention is mechanical only; changed assertions and new source/diagnosis/package mechanisms also read substantively, not all old tests re-designed."
+  }
+}

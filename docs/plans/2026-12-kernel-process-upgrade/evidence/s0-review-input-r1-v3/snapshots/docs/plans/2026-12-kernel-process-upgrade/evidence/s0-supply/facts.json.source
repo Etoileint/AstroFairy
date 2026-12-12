@@ -1,0 +1,543 @@
+{
+  "format": 1,
+  "object": "AFKG-EX-S0 v1",
+  "kind": "Procurement/tool observations and artifact bindings; no component pass verdict",
+  "environment": {
+    "candidate": "<new-root>/env/bin/python",
+    "browser_test": "<new-root>/browser-tool-env/bin/python",
+    "browser_cache": "<new-root>/browser-cache",
+    "old_environment": "unchanged; not an installation target"
+  },
+  "runtime_installation": [
+    {
+      "step": 1,
+      "arguments": [
+        "--index-url",
+        "https://pypi.org/simple",
+        "--require-hashes",
+        "--only-binary=:all:",
+        "-r",
+        "skills/fairy/scripts/requirements-runtime.lock"
+      ],
+      "exit_code": 0,
+      "seconds": 6.253,
+      "log": "s0/install-1.log"
+    },
+    {
+      "step": 2,
+      "arguments": [
+        "--no-index",
+        "--find-links",
+        "skills/fairy/scripts/wheels",
+        "--require-hashes",
+        "-r",
+        "skills/fairy/scripts/requirements-delivery.lock"
+      ],
+      "exit_code": 0,
+      "seconds": 0.613,
+      "log": "s0/install-2.log"
+    },
+    {
+      "step": 3,
+      "arguments": [
+        "--index-url",
+        "https://pypi.org/simple",
+        "--require-hashes",
+        "--only-binary=:all:",
+        "-r",
+        "skills/fairy/scripts/requirements-search.lock"
+      ],
+      "exit_code": 0,
+      "seconds": 42.283,
+      "log": "s0/install-3.log"
+    }
+  ],
+  "browser_installation": {
+    "argv": [
+      "<browser-test-python>",
+      "-B",
+      "-m",
+      "playwright",
+      "install",
+      "chromium",
+      "--only-shell"
+    ],
+    "exit_code": 0,
+    "seconds": 20.234,
+    "stop_reason": null,
+    "peak_observed_cache_and_temp_bytes": 462663432,
+    "host_receive_delta_bytes": 124680958,
+    "download_accounting": "Exact first-pass HTTPS archive payload plus second-pass whole-host non-loopback RX upper observation; includes unrelated traffic/protocol overhead; polling is not an OS hard real-time guarantee."
+  },
+  "browser_archives": [
+    {
+      "identity": "chromium_headless_shell-1228",
+      "url": "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1228/chromium-headless-shell-linux-arm64.zip",
+      "final_url": "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1228/chromium-headless-shell-linux-arm64.zip",
+      "sha256": "1652929a70f4afb17aca36fce073fb7ed22262d16825be761b0801972f43ac4f",
+      "bytes": 115342043,
+      "local_archive": "chromium-headless-shell-linux-arm64.zip"
+    },
+    {
+      "identity": "ffmpeg-1011",
+      "url": "https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux-arm64.zip",
+      "final_url": "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux-arm64.zip",
+      "sha256": "2628c03f05318ff812c8c9baaf207dea2ddf53e818c0dc936714b0fbe3afb009",
+      "bytes": 1717234,
+      "local_archive": "ffmpeg-linux-arm64.zip"
+    }
+  ],
+  "browser_files": [
+    {
+      "path": "chromium_headless_shell-1228/chrome-linux/v8_context_snapshot.bin",
+      "sha256": "117380100dd28df2ba412454a069bff5f485a29d04b7dacfcb6795cfaa7daddf",
+      "bytes": 740912
+    },
+    {
+      "path": "chromium_headless_shell-1228/chrome-linux/libGLESv2.so",
+      "sha256": "0e58653b66ca3ad54fac22db1d6f5ea0ed9c1fae4c950f7108159160f8977c3a",
+      "bytes": 8962840
+    },
+    {
+      "path": "chromium_headless_shell-1228/chrome-linux/icudtl.dat",
+      "sha256": "c5da2fc389d1bb0ecb13fe22a8e069b7abc491f8aa5d16eb65d4ff32c85a46b6",
+      "bytes": 10876464
+    },
+    {
+      "path": "chromium_headless_shell-1228/chrome-linux/headless_command_resources.pak",
+      "sha256": "e5ad233191a0a9ea161601e8f28408bd6b0b8552b3237d3060ffd7da3831fd5a",
+      "bytes": 3033
+    },
+    {
+      "path": "chromium_headless_shell-1228/chrome-linux/libvk_swiftshader.so",
+      "sha256": "813a594255804a71a2796b816dd1dfb56a1c8c7a799bc5398436ca68b372cede",
+      "bytes": 24035640
+    },
+    {
+      "path": "chromium_headless_shell-1228/chrome-linux/libEGL.so",
+      "sha256": "dd328deb0cb322135b0f09183d8353b952f4c4b931318bce8d1a1de696226377",
+      "bytes": 409984
+    },
+    {
+      "path": "chromium_headless_shell-1228/chrome-linux/vk_swiftshader_icd.json",
+      "sha256": "c9eef28b6b984fec220ef0abfecc40b502d46946706e47bfe97707027cb818bd",
+      "bytes": 107
+    },
+    {
+      "path": "chromium_headless_shell-1228/chrome-linux/headless_lib_strings.pak",
+      "sha256": "d4d8f69cfb3e65f3b391b6959d19bd23b101d2dc2d219d0341f2bbbbe0965e86",
+      "bytes": 4581815
+    },
+    {
+      "path": "chromium_headless_shell-1228/chrome-linux/headless_lib_data.pak",
+      "sha256": "f1b95b7cd3764f76c35586214d9e571af416af8e2e5a326a2250f4c8b86af7d9",
+      "bytes": 757018
+    },
+    {
+      "path": "chromium_headless_shell-1228/chrome-linux/libvulkan.so.1",
+      "sha256": "882e38a4dd7f5c96f184858af916f9fc6ca8ea3b185371288636a63b6ba21ddb",
+      "bytes": 878168
+    },
+    {
+      "path": "chromium_headless_shell-1228/chrome-linux/headless_shell",
+      "sha256": "b6f53f7e40c3ad6727cb3a12536026dcd93281e5965923752c8130ed53e5e8c4",
+      "bytes": 298683784
+    },
+    {
+      "path": "ffmpeg-1011/ffmpeg-linux",
+      "sha256": "b662355fff37fa4a0c2a353b26b3255f16a5e7fd358d97231e5a5eedd511158c",
+      "bytes": 3367792
+    },
+    {
+      "path": "ffmpeg-1011/COPYING.LGPLv2.1",
+      "sha256": "b634ab5640e258563c536e658cad87080553df6f34f62269a21d554844e58bfe",
+      "bytes": 26526
+    }
+  ],
+  "browser_version": {
+    "playwright": "1.61.0",
+    "headless_shell_revision": "1228",
+    "browser_version": "149.0.7827.55",
+    "ffmpeg_revision": "1011"
+  },
+  "browser_observations": {
+    "browser_launched": false,
+    "ldd_exit_code": 0,
+    "ldd_missing_entries": 0,
+    "final_cache_bytes": 353324227,
+    "total_preparation_seconds": 35.897
+  },
+  "browser_license_carrier": {
+    "archive_notices": [
+      "licenses/ffmpeg-1011/COPYING.LGPLv2.1"
+    ],
+    "chromium_primary_license": "Exact149.0.7827.55 upstream tag, chromium-license.source; official ZIP contains no standalone Chromium license file",
+    "limit": "No claim that all Chromium third-party notices were reconstructed from binary resources."
+  },
+  "attachments": [
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/dev-wheels/ast_serialize-0.13.1-cp39-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "bytes": 1292255,
+      "sha256": "77a6201b69ce42e919f2fd9a559138d5410b5d8afff7c3a6b1f500b0481ff7d8",
+      "class": "dev-wheels"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/dev-wheels/build-1.6.1-py3-none-any.whl",
+      "bytes": 31179,
+      "sha256": "ecd351a4be9d35a9eaaba244a7687143c9c7d4aea6ac964e7e7ddab20cbcf4e7",
+      "class": "dev-wheels"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/dev-wheels/click-8.5.0-py3-none-any.whl",
+      "bytes": 125251,
+      "sha256": "255bc9599cf7748b4b1a446ccc735421bd08a2ae529a8b88597d3de5664ee360",
+      "class": "dev-wheels"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/dev-wheels/librt-0.16.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+      "bytes": 503185,
+      "sha256": "ff7baa55f8e7c69851419e50a666015d02a74198716fd45c0125a2112e0a389f",
+      "class": "dev-wheels"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/dev-wheels/mypy-2.4.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+      "bytes": 14464697,
+      "sha256": "29243242cf72582b65f9582ad9e56e8cb281566ed3519f4cd70bb8b9f2977e90",
+      "class": "dev-wheels"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/dev-wheels/mypy_extensions-1.1.0-py3-none-any.whl",
+      "bytes": 4963,
+      "sha256": "1be4cccdb0f2482337c4743e60421de3a356cd97508abadd57d47403e94f5505",
+      "class": "dev-wheels"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/dev-wheels/packaging-26.3-py3-none-any.whl",
+      "bytes": 129956,
+      "sha256": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c",
+      "class": "dev-wheels"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/dev-wheels/pathspec-1.1.1-py3-none-any.whl",
+      "bytes": 57328,
+      "sha256": "a00ce642f577bf7f473932318056212bc4f8bfdf53128c78bbd5af0b9b20b189",
+      "class": "dev-wheels"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/dev-wheels/pip-25.0.1-py3-none-any.whl",
+      "bytes": 1841526,
+      "sha256": "c46efd13b6aa8279f33f2864459c8ce587ea6a1a59ee20de055868d8f7688f7f",
+      "class": "dev-wheels"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/dev-wheels/pyproject_hooks-1.3.3-py3-none-any.whl",
+      "bytes": 10724,
+      "sha256": "5fc53fdac9f7bd63fbcdc868fb5f90b4784d78a53a3d3388cd738b807441a20b",
+      "class": "dev-wheels"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/dev-wheels/python_dateutil-4.0.0-py3-none-any.whl",
+      "bytes": 92853,
+      "sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+      "class": "dev-wheels"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/dev-wheels/ruff-0.17.3-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "bytes": 10094281,
+      "sha256": "ab5fa7ed5ce18554ea69d850ad162cbaa0c85fc47c08d83a569f806681c9a6ad",
+      "class": "dev-wheels"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/dev-wheels/setuptools-84.2.1-py3-none-any.whl",
+      "bytes": 876263,
+      "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+      "class": "dev-wheels"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/dev-wheels/setuptools_scm-10.3.4-py3-none-any.whl",
+      "bytes": 33366,
+      "sha256": "82f34c3e3084fc2b57d397200637cc13f2338004052d2fee47baa5f0e902464e",
+      "class": "dev-wheels"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/dev-wheels/six-1.17.0-py2.py3-none-any.whl",
+      "bytes": 11050,
+      "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+      "class": "dev-wheels"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/dev-wheels/skills_ref-0.1.1-py3-none-any.whl",
+      "bytes": 12918,
+      "sha256": "d35db5bb8de71ae301daf5ca9cb71f8a555e8c6f83a6d40e46a5bc09f8f461b5",
+      "class": "dev-wheels"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/dev-wheels/strictyaml-1.7.3-py3-none-any.whl",
+      "bytes": 123917,
+      "sha256": "fb5c8a4edb43bebb765959e420f9b3978d7f1af88c80606c03fb420888f5d1c7",
+      "class": "dev-wheels"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/dev-wheels/types_jsonschema-4.26.0.20261006-py3-none-any.whl",
+      "bytes": 16113,
+      "sha256": "29301f4e65e3928540cdf5e23ad716e38bb0c0b416a48dada213edd3d70206ec",
+      "class": "dev-wheels"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/dev-wheels/tzdata-2026.6-py2.py3-none-any.whl",
+      "bytes": 348210,
+      "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+      "class": "dev-wheels"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/dev-wheels/uv-0.13.7-py3-none-manylinux_2_28_aarch64.whl",
+      "bytes": 16636343,
+      "sha256": "08f16fd463926786b702b497473511deae4b3e17a2fa6d22180950d6059a120d",
+      "class": "dev-wheels"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/dev-wheels/vcs_versioning-2.6.0-py3-none-any.whl",
+      "bytes": 123154,
+      "sha256": "f8bebd1302ebc12e67ceb30fc7dd698ec969414b6fa43b30c3f14ac9b1e72c41",
+      "class": "dev-wheels"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/dev-wheels/wheel-0.48.0-py3-none-any.whl",
+      "bytes": 33320,
+      "sha256": "3217dcc807155e45db462d7ef2431f5ddda0d7273b700d05a67b271ceb1287ab",
+      "class": "dev-wheels"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/browser-tool-wheels/greenlet-3.5.3-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl",
+      "bytes": 604761,
+      "sha256": "efa9f765dd09f9d0cdac651ffdf631ee59ec5dc6ee7a73e0c012ba9c52fbdf5b",
+      "class": "browser-tool-wheels"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/browser-tool-wheels/playwright-1.61.0-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "bytes": 47120545,
+      "sha256": "93454322ade8c11d5d6c211bfd91bdfb9ffb4810e3e026371bcbc4bec1b7ee4c",
+      "class": "browser-tool-wheels"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/browser-tool-wheels/pyee-13.0.1-py3-none-any.whl",
+      "bytes": 15659,
+      "sha256": "af2f8fede4171ef667dfded53f96e2ed0d6e6bd7ee3bb46437f77e3b57689228",
+      "class": "browser-tool-wheels"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/browser-tool-wheels/typing_extensions-4.15.0-py3-none-any.whl",
+      "bytes": 44614,
+      "sha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548",
+      "class": "browser-tool-wheels"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/browser-archives/chromium-headless-shell-linux-arm64.zip",
+      "bytes": 115342043,
+      "sha256": "1652929a70f4afb17aca36fce073fb7ed22262d16825be761b0801972f43ac4f",
+      "class": "browser-archives"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/browser-archives/ffmpeg-linux-arm64.zip",
+      "bytes": 1717234,
+      "sha256": "2628c03f05318ff812c8c9baaf207dea2ddf53e818c0dc936714b0fbe3afb009",
+      "class": "browser-archives"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/browser-cache/chromium_headless_shell-1228/DEPENDENCIES_VALIDATED",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "class": "installed-browser"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/browser-cache/chromium_headless_shell-1228/INSTALLATION_COMPLETE",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "class": "installed-browser"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/browser-cache/chromium_headless_shell-1228/chrome-linux/headless_command_resources.pak",
+      "bytes": 3033,
+      "sha256": "e5ad233191a0a9ea161601e8f28408bd6b0b8552b3237d3060ffd7da3831fd5a",
+      "class": "installed-browser"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/browser-cache/chromium_headless_shell-1228/chrome-linux/headless_lib_data.pak",
+      "bytes": 757018,
+      "sha256": "f1b95b7cd3764f76c35586214d9e571af416af8e2e5a326a2250f4c8b86af7d9",
+      "class": "installed-browser"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/browser-cache/chromium_headless_shell-1228/chrome-linux/headless_lib_strings.pak",
+      "bytes": 4581815,
+      "sha256": "d4d8f69cfb3e65f3b391b6959d19bd23b101d2dc2d219d0341f2bbbbe0965e86",
+      "class": "installed-browser"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/browser-cache/chromium_headless_shell-1228/chrome-linux/headless_shell",
+      "bytes": 298683784,
+      "sha256": "b6f53f7e40c3ad6727cb3a12536026dcd93281e5965923752c8130ed53e5e8c4",
+      "class": "installed-browser"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/browser-cache/chromium_headless_shell-1228/chrome-linux/icudtl.dat",
+      "bytes": 10876464,
+      "sha256": "c5da2fc389d1bb0ecb13fe22a8e069b7abc491f8aa5d16eb65d4ff32c85a46b6",
+      "class": "installed-browser"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/browser-cache/chromium_headless_shell-1228/chrome-linux/libEGL.so",
+      "bytes": 409984,
+      "sha256": "dd328deb0cb322135b0f09183d8353b952f4c4b931318bce8d1a1de696226377",
+      "class": "installed-browser"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/browser-cache/chromium_headless_shell-1228/chrome-linux/libGLESv2.so",
+      "bytes": 8962840,
+      "sha256": "0e58653b66ca3ad54fac22db1d6f5ea0ed9c1fae4c950f7108159160f8977c3a",
+      "class": "installed-browser"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/browser-cache/chromium_headless_shell-1228/chrome-linux/libvk_swiftshader.so",
+      "bytes": 24035640,
+      "sha256": "813a594255804a71a2796b816dd1dfb56a1c8c7a799bc5398436ca68b372cede",
+      "class": "installed-browser"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/browser-cache/chromium_headless_shell-1228/chrome-linux/libvulkan.so.1",
+      "bytes": 878168,
+      "sha256": "882e38a4dd7f5c96f184858af916f9fc6ca8ea3b185371288636a63b6ba21ddb",
+      "class": "installed-browser"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/browser-cache/chromium_headless_shell-1228/chrome-linux/v8_context_snapshot.bin",
+      "bytes": 740912,
+      "sha256": "117380100dd28df2ba412454a069bff5f485a29d04b7dacfcb6795cfaa7daddf",
+      "class": "installed-browser"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/browser-cache/chromium_headless_shell-1228/chrome-linux/vk_swiftshader_icd.json",
+      "bytes": 107,
+      "sha256": "c9eef28b6b984fec220ef0abfecc40b502d46946706e47bfe97707027cb818bd",
+      "class": "installed-browser"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/browser-cache/ffmpeg-1011/COPYING.LGPLv2.1",
+      "bytes": 26526,
+      "sha256": "b634ab5640e258563c536e658cad87080553df6f34f62269a21d554844e58bfe",
+      "class": "installed-browser"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/browser-cache/ffmpeg-1011/DEPENDENCIES_VALIDATED",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "class": "installed-browser"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/browser-cache/ffmpeg-1011/INSTALLATION_COMPLETE",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "class": "installed-browser"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/browser-cache/ffmpeg-1011/ffmpeg-linux",
+      "bytes": 3367792,
+      "sha256": "b662355fff37fa4a0c2a353b26b3255f16a5e7fd358d97231e5a5eedd511158c",
+      "class": "installed-browser"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s0/install_runtime.py",
+      "bytes": 1723,
+      "sha256": "e5a365df16192698f05a09d54b7a153c5870891e439b576f6a40c895022eb4b9",
+      "class": "executed-procurement-source",
+      "snapshot": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-supply/install_runtime.py.source"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s0/verify_dev_wheels.py",
+      "bytes": 1680,
+      "sha256": "2156d2e2ad4b03fcc8d412cd11948276be8e44cfaa859cc37282b501f724ea39",
+      "class": "executed-procurement-source",
+      "snapshot": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-supply/verify_dev_wheels.py.source"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s0/verify_browser_tool.py",
+      "bytes": 4836,
+      "sha256": "6ee8997c1236e5a31a13c4415cdf45c25b2a1aa8a85c0c22ad4bb8e86d99dc23",
+      "class": "executed-procurement-source",
+      "snapshot": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-supply/verify_browser_tool.py.source"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s0/verify_browser_tool_official.py",
+      "bytes": 4894,
+      "sha256": "8a5552d851732d3f4500b34501b6f5323039f9cd917ae60ce91e8400c7e8c62c",
+      "class": "executed-procurement-source",
+      "snapshot": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-supply/verify_browser_tool_official.py.source"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s0/prepare_browser.py",
+      "bytes": 5911,
+      "sha256": "02169a7a36b674e43bb395cb53b7d73af836f8ad6f14d454478d422c21b123c4",
+      "class": "executed-procurement-source",
+      "snapshot": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-supply/prepare_browser.py.source"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s0/dev-hashed.lock",
+      "bytes": 2124,
+      "sha256": "1ef7beb10680fd25c439205c7ef7748a6675b647a6d717c76141ef6a8cf66043",
+      "class": "executed-procurement-source",
+      "snapshot": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-supply/dev-hashed.lock.source"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s0/browser-tool-hashed.lock",
+      "bytes": 390,
+      "sha256": "89ebbd1964d24777135fe061b7223be06e00b6b6516e86657234f125cec2bf5f",
+      "class": "executed-procurement-source",
+      "snapshot": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-supply/browser-tool-hashed.lock.source"
+    }
+  ],
+  "logs": [
+    {
+      "raw_path": ".evaluation/kernel-process/afkg-20261209/s0/install-1.log",
+      "raw_sha256": "1fb2cd2531839697053f1568d1927ccbea2c3bdd96217857d7bc017046c008ab",
+      "public_copy": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-supply/install-1.log.source",
+      "public_sha256": "1fb2cd2531839697053f1568d1927ccbea2c3bdd96217857d7bc017046c008ab",
+      "transform": "Exact UTF-8 source with absolute project/experiment paths replaced by declared aliases"
+    },
+    {
+      "raw_path": ".evaluation/kernel-process/afkg-20261209/s0/install-2.log",
+      "raw_sha256": "c59561a47542149508e0c15f6dd7a50f105bf4ea1ff91bffb1e8956f542ce9e6",
+      "public_copy": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-supply/install-2.log.source",
+      "public_sha256": "c59561a47542149508e0c15f6dd7a50f105bf4ea1ff91bffb1e8956f542ce9e6",
+      "transform": "Exact UTF-8 source with absolute project/experiment paths replaced by declared aliases"
+    },
+    {
+      "raw_path": ".evaluation/kernel-process/afkg-20261209/s0/install-3.log",
+      "raw_sha256": "028a24da1cfb47cded185be0729db9848d2177f370273c3aebaf92e768c523b1",
+      "public_copy": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-supply/install-3.log.source",
+      "public_sha256": "028a24da1cfb47cded185be0729db9848d2177f370273c3aebaf92e768c523b1",
+      "transform": "Exact UTF-8 source with absolute project/experiment paths replaced by declared aliases"
+    },
+    {
+      "raw_path": ".evaluation/kernel-process/afkg-20261209/s0/browser-dry-run.log",
+      "raw_sha256": "739d3e39a69293fd15dc9ba324457529923bd4e6152c8a2de21fc9cf37a4abe4",
+      "public_copy": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-supply/browser-dry-run.log.source",
+      "public_sha256": "0caebcf58d651de8fea47dad042da72d65938941e001ef2a78802f7afcec7cc3",
+      "transform": "Exact UTF-8 source with absolute project/experiment paths replaced by declared aliases"
+    },
+    {
+      "raw_path": ".evaluation/kernel-process/afkg-20261209/s0/browser-install.log",
+      "raw_sha256": "cd1f2ce99d7f8072e30ebcab459ede7482718a01453d78511d433f8b27b6bb82",
+      "public_copy": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-supply/browser-install.log.source",
+      "public_sha256": "3bf9ca7c7332f04ae30745eb401b14cac046b1c1ca509c71591f3eb2a7d3cb8b",
+      "transform": "Exact UTF-8 source with absolute project/experiment paths replaced by declared aliases"
+    },
+    {
+      "raw_path": ".evaluation/kernel-process/afkg-20261209/s0/browser-ldd.log",
+      "raw_sha256": "6ce99bc73c1eca8c3987938d9e769ee18af4087d35da491d8b1390aa3f10fa84",
+      "public_copy": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-supply/browser-ldd.log.source",
+      "public_sha256": "6ce99bc73c1eca8c3987938d9e769ee18af4087d35da491d8b1390aa3f10fa84",
+      "transform": "Exact UTF-8 source with absolute project/experiment paths replaced by declared aliases"
+    }
+  ],
+  "limits": "Ignored raw archives/environments are available on this maintainer workspace and bound by bytes here; fresh checkouts must reacquire them. Byte snapshots are not committed Git blobs or independent verdicts."
+}

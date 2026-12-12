@@ -1,0 +1,335 @@
+{
+  "artifact_type": "sole recorder S1 user component release and S2 actual intake transcription",
+  "unit_identity": "/root/awm_recorder",
+  "recorded_at_utc": "2026-12-09T15:49:14.524523+00:00",
+  "record_family": "v0.2",
+  "predecessor": {
+    "object": "AFKG-EX-S1 v1",
+    "gate": "G-AFKG-EX-S1",
+    "user_utterance": "批准继续",
+    "decision": "release",
+    "occurred_at": "current conversation user turn; exact user UTC unavailable",
+    "administrative_recorded_at_utc": "2026-12-09T15:40:43.993943+00:00",
+    "decision_comparison": {
+      "chosen": "Release S1 mechanism component and implement originally presented S2.01–07/O07–09",
+      "alternative": "Retain S1 pending and do not start S2",
+      "reason": "User explicitly approves the concrete paired request after independent S1 technical pass and preserved limits; no AI gate signature"
+    },
+    "limits_retained": true
+  },
+  "object": "AFKG-EX-S2 v1",
+  "gate": "G-AFKG-EX-S2",
+  "source_binding": {
+    "artifacts/s1-gate-approval.json": {
+      "sha256": "e44e7c9eb5a3b2eec6ecdddad3f1777fdd88636c491d0dec2915fc92bdd7c7b1",
+      "bytes": 2385
+    },
+    "artifacts/s2-task.md": {
+      "sha256": "73fbb334a0cbe44e5d1dac0d72d2a17fe701c65847ec91c9df66f0186ef58142",
+      "bytes": 2278
+    },
+    "artifacts/s2-executor-load.json": {
+      "sha256": "22ab7ea7447a8aa44f4a6de3061a67f5d2286191889cc55636a6460e5866e6ec",
+      "bytes": 3283
+    },
+    "artifacts/s1-gate-request.md": {
+      "sha256": "e3a7cd1782c64be55936209b33df61b15b01a22a05ab614cade4b1abd3df07a7",
+      "bytes": 6090
+    },
+    "evidence/s1-ready-input/manifest.json": {
+      "sha256": "730815647c5cbbc4b81703e3b8402e2008f5a9f93e663b40b8815678fca4c0a9",
+      "bytes": 91457
+    },
+    "artifacts/mechanical-v4/S2.md": {
+      "sha256": "24247d8e6af683a9fde42d0dca6e56ebb63dd10aba080a6a7c6ccf3b229c5a33",
+      "bytes": 6568
+    },
+    "artifacts/recorder-s1-postreview-receipt.json": {
+      "sha256": "3f8d600c9fa95f17b94debc8d8a8b13a96f155105bce22954ce956b030dcda01",
+      "bytes": 43225
+    },
+    "artifacts/recorder-load.json": {
+      "sha256": "07356b2b9ba5b43707b26daa294ca995b0e5c18294b88102b207216c800c5dcf",
+      "bytes": 2766
+    },
+    "artifacts/s0-recorder-recovery-load.json": {
+      "sha256": "01da4989ebf88a09460de2c9e41ee20dd90efff2f43e74b22314c095ade16f67",
+      "bytes": 8453
+    },
+    "artifacts/s1-recorder-component-supply.json": {
+      "sha256": "bb3dc8d54c9eaee294734ede4ab6197855131998c214c31d9e812e4680bdde40",
+      "bytes": 7553
+    },
+    "artifacts/s1-review-r1.md": {
+      "sha256": "709b17f65a89c82819bc36c234e70c3069de961edf1cda4afee12a245352d51d",
+      "bytes": 16571
+    },
+    "artifacts/s1-review-r1.json": {
+      "sha256": "4ef28fed286b25ff447510724e332b12fd02f1d3016e344a2a6ffc860ddfc2b7",
+      "bytes": 35327
+    },
+    "artifacts/s1-review-r1-tools.json": {
+      "sha256": "5a54625863fc2055e7ba090c92dc5ddea6825738f8d0a74bc2ee6f5740a9e018",
+      "bytes": 34845
+    },
+    "artifacts/s1-review-r1-metadata-clarification.json": {
+      "sha256": "ceed5a40f486759641dae12ae85623e025411e2a6ea2d6c0e7721b9045b65e9b",
+      "bytes": 16345
+    },
+    "artifacts/s2-recorder-supply.json": {
+      "sha256": "f550dc80758ab668d5f9de96fa9202dcc5f8e9be291a90f31c26522caac4c205",
+      "bytes": 4183
+    }
+  },
+  "current_recording_supply": {
+    "path": "artifacts/s2-recorder-supply.json",
+    "sha256": "f550dc80758ab668d5f9de96fa9202dcc5f8e9be291a90f31c26522caac4c205",
+    "bytes": 4183,
+    "current_supply_available": true,
+    "method_identity_chunk": "24923b",
+    "four_originals_unchanged": true,
+    "full_loading_lineage_retained": true,
+    "no_permanent_supply_claim": true
+  },
+  "actual_reads": {
+    "full_text": [
+      "s1-gate-approval.json",
+      "s1-gate-request.md",
+      "s2-task.md",
+      "s2-executor-load.json",
+      "mechanical-v4/S2.md"
+    ],
+    "identity_or_metadata": [
+      "ready358 manifest header/rows, no product sources/snapshots",
+      "S1 final four artifacts identities only",
+      "prior own load/record receipts and five record prefixes/ready snapshots"
+    ],
+    "product_source_or_snapshot_read": false,
+    "execution_selfchecks_read": false,
+    "old_technical_quality_rereview": false,
+    "execution_results_or_opinions_sent_to_verifier": false
+  },
+  "ready_binding": {
+    "manifest": "evidence/s1-ready-input/manifest.json",
+    "sha256": "730815647c5cbbc4b81703e3b8402e2008f5a9f93e663b40b8815678fca4c0a9",
+    "file_entries": 358,
+    "all358_identity_check_basis": "approval original administrative claim at gate time, not recorder product-byte traversal",
+    "recorder_current_record_entries_only_checked": [
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/records/items.md",
+        "snapshot": "276-items.md.source",
+        "bytes": 135661,
+        "sha256": "cc5f0cd99363db2940f0764f70e8891e9a1096786c6781b608c1898bc82ba26a"
+      },
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/records/assignments.md",
+        "snapshot": "274-assignments.md.source",
+        "bytes": 85866,
+        "sha256": "ef67d4967645fb14b8c6127aeb34a3c7bed3e07edf4ea1b982f238d32213f32f"
+      },
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/records/gates.md",
+        "snapshot": "275-gates.md.source",
+        "bytes": 104872,
+        "sha256": "f877db4ceb0ccd156bdb7cd2d4aed592a4c4cddcdbdc6e5f31fe52e7efe2b5fd"
+      },
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/records/reviews.md",
+        "snapshot": "277-reviews.md.source",
+        "bytes": 177609,
+        "sha256": "953d8c5d91dc0c1183bcb3465a5d9da53ac5623bbe940d89b98bf8b70fcfe3ac"
+      },
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/records/trace.md",
+        "snapshot": "278-trace.md.source",
+        "bytes": 156242,
+        "sha256": "28bcfa516c4f18e3651ee733250837201a35b5a8b4da4d86ddd27eeb7479dcba"
+      }
+    ],
+    "five_ready_snapshots_unchanged_after_append": true,
+    "postappend_live_records": "only authorized append, original bytes remain prefixes; no claim all358 current whole files remain oldSHA"
+  },
+  "S2_assignment": {
+    "executor": "/root",
+    "verifier": "/root/awm_intake_verifier",
+    "sole_recorder": "/root/awm_recorder",
+    "arbiter_and_appointment_authority": "maintainer user",
+    "four_user_selected_roles_retained": true,
+    "executor_current_load": {
+      "path": "artifacts/s2-executor-load.json",
+      "sha256": "22ab7ea7447a8aa44f4a6de3061a67f5d2286191889cc55636a6460e5866e6ec",
+      "recorded_at_utc": "2026-12-09T15:40:43.993943+00:00",
+      "read_level": "retained complete lineage; current executor/arbiter full, protocol/formats combined truncated not new full reading"
+    },
+    "verifier_S2_current_supply": "not included in this delivery; await current capability/read-write-forbidden original before corresponding action",
+    "risk_depth_profile": "high/full/full process",
+    "intention_anchor": "P3§4–6 Plan-local intent, user control, unified admission and original Call; O07–09",
+    "intention_test_state": "未检验",
+    "criteria": "MS-C01–12 v1 and original mechanical-v4/S2.01–07 counterexamples, unchanged common constraints",
+    "implementation_authorized": true,
+    "completed": false,
+    "independently_reviewed": false,
+    "component_exit_user_gate": "pending/default suspended, not user rejection"
+  },
+  "scope": {
+    "positive": "S2.01纯TaskView替State/replay权威、同cut解释；02 Plan/Intent和Plan-local AND DAG/局部patch/revises；03 typed输入/问题/确认、原task/brief目标/epoch/幂等同前态；04所有work准入/冻结Call先记后效果、Observation/reconciles/unknown原上下文；05正式目标/独立Review/交付关闭、BagIt导出与主库分离；06 Workshop/CLI/schema/packet3/receipt3/skill及host指引联动，仅移除已实现入口not_ready；07真实空Library正常创建/默认确认及计划/交互/work/admission/reconciliation/delivery/receipt/CLI反例，非空资产/常设应用留S4/S6。",
+    "limits": "只原S2七步/O07–09及必要本项目源码/消费者/owner测试/文档/证据；沿当前分支复用已核候选环境，在既批实验根全新s2合成子域、创建前拒既有目标，真实受控本机能力读写/BagIt交付/unknown与故障恢复/新备份目录。不得读写真实业务home/旧环境或新装依赖，不授S3–S6实际领域/学习/可视化、HTTP服务/browser/model/外部AI、提交推送发布或兄弟仓写。原生工具项目临时/缓存写面如实登记，TMPDIR不搬移一切；新语义/权限/一致性/字段需变停影响域回原门/设计。",
+    "S1_limits": "S1仅机制组件，原三个F闭合/12/7/3不等整版接受。旧r2业务319/249errors/1条件skip、开发83/2发行start失败仍旧源；_limits源字节已变但102字段值不变、原16KiB备份清单超限拒绝/部分目录、无容量/SLO、无外锚整库回滚、同AI历史/非绝对身份理解、v3描述澄清/Ruff缓存未知与后no-cache/mypy own cache、S0 READ-TIMING-01及browser预备/fallback/真实平台运行未验等限界和后片义务随门保留。"
+  },
+  "outputs": {
+    "items": {
+      "path": "records/items.md",
+      "sha256": "be92e6417eee64bdfabf622cba13658ab728cf86f11c0c3689ffa584779627eb",
+      "bytes": 141424,
+      "previous_sha256": "cc5f0cd99363db2940f0764f70e8891e9a1096786c6781b608c1898bc82ba26a",
+      "previous_bytes": 135661,
+      "old_prefix_unchanged": true,
+      "added_bytes": 5763,
+      "format_marker_count": 1
+    },
+    "assignments": {
+      "path": "records/assignments.md",
+      "sha256": "1c71b4cc63da91612239cd5f8f9956429fc28d979e530b2e560cc972ec27c5f3",
+      "bytes": 88939,
+      "previous_sha256": "ef67d4967645fb14b8c6127aeb34a3c7bed3e07edf4ea1b982f238d32213f32f",
+      "previous_bytes": 85866,
+      "old_prefix_unchanged": true,
+      "added_bytes": 3073,
+      "format_marker_count": 1
+    },
+    "gates": {
+      "path": "records/gates.md",
+      "sha256": "04ccc8cc546bc0aa68143a70ed7a845f71632fcf5a76f63454d8a312bd418ca8",
+      "bytes": 109494,
+      "previous_sha256": "f877db4ceb0ccd156bdb7cd2d4aed592a4c4cddcdbdc6e5f31fe52e7efe2b5fd",
+      "previous_bytes": 104872,
+      "old_prefix_unchanged": true,
+      "added_bytes": 4622,
+      "format_marker_count": 1
+    },
+    "reviews": {
+      "path": "records/reviews.md",
+      "sha256": "d0d8b5e5f011dfe855f5d609c91644c4d85f91cd64d2ea98f6b903b733c9e1c4",
+      "bytes": 180370,
+      "previous_sha256": "953d8c5d91dc0c1183bcb3465a5d9da53ac5623bbe940d89b98bf8b70fcfe3ac",
+      "previous_bytes": 177609,
+      "old_prefix_unchanged": true,
+      "added_bytes": 2761,
+      "format_marker_count": 1
+    },
+    "trace": {
+      "path": "records/trace.md",
+      "sha256": "ef39ac7919a7c92ab9a73190cc53d08dbb56fc9f9d6f96a714b17f8006791883",
+      "bytes": 162319,
+      "previous_sha256": "28bcfa516c4f18e3651ee733250837201a35b5a8b4da4d86ddd27eeb7479dcba",
+      "previous_bytes": 156242,
+      "old_prefix_unchanged": true,
+      "added_bytes": 6077,
+      "format_marker_count": 1
+    }
+  },
+  "all_five_old_prefixes_unchanged": true,
+  "all_five_single_format_marker": true,
+  "transcription_line_index": {
+    "items": {
+      "append_start_line": 1065,
+      "append_end_line": 1106,
+      "sections": [
+        {
+          "line": 1067,
+          "heading": "## S1用户实际放行／S2七步授权与入口追加 · 2026-12-09T15:49:14.524523+00:00"
+        },
+        {
+          "line": 1071,
+          "heading": "### AFKG-EX-S1 · 用户组件门已放行"
+        },
+        {
+          "line": 1082,
+          "heading": "### AFKG-EX-S2 v1 · 实际入流执行"
+        }
+      ]
+    },
+    "assignments": {
+      "append_start_line": 661,
+      "append_end_line": 678,
+      "sections": [
+        {
+          "line": 663,
+          "heading": "## S1用户实际放行／S2七步授权与入口追加 · 2026-12-09T15:49:14.524523+00:00"
+        }
+      ]
+    },
+    "gates": {
+      "append_start_line": 1000,
+      "append_end_line": 1036,
+      "sections": [
+        {
+          "line": 1002,
+          "heading": "## S1用户实际放行／S2七步授权与入口追加 · 2026-12-09T15:49:14.524523+00:00"
+        },
+        {
+          "line": 1006,
+          "heading": "### G-AFKG-EX-S1 · 用户实际放行"
+        },
+        {
+          "line": 1022,
+          "heading": "### G-AFKG-EX-S2 · 当前默认挂起"
+        }
+      ]
+    },
+    "reviews": {
+      "append_start_line": 1453,
+      "append_end_line": 1472,
+      "sections": [
+        {
+          "line": 1455,
+          "heading": "## S1用户实际放行／S2七步授权与入口追加 · 2026-12-09T15:49:14.524523+00:00"
+        }
+      ]
+    },
+    "trace": {
+      "append_start_line": 1165,
+      "append_end_line": 1201,
+      "sections": [
+        {
+          "line": 1167,
+          "heading": "## S1用户实际放行／S2七步授权与入口追加 · 2026-12-09T15:49:14.524523+00:00"
+        },
+        {
+          "line": 1171,
+          "heading": "### T-AFKG-EX-S1-USER-GATE-S2-INTAKE"
+        },
+        {
+          "line": 1184,
+          "heading": "### 本次绑定原源"
+        }
+      ]
+    }
+  },
+  "state": {
+    "S1_user_component_released": true,
+    "S2_intake_registered": true,
+    "S2_seven_step_implementation_authorized": true,
+    "actual_S2_action_completion_observed_by_recorder": false,
+    "S2_technical_initial_opinion": "none",
+    "S2_user_exit_released": false,
+    "S3_S6_actual_implementation_authorized": false,
+    "whole_product_accepted_or_landed": false
+  },
+  "write_scope": [
+    "records/items.md",
+    "records/assignments.md",
+    "records/gates.md",
+    "records/reviews.md",
+    "records/trace.md",
+    "artifacts/s2-recorder-supply.json",
+    "artifacts/recorder-s2-intake-receipt.json"
+  ],
+  "limits": [
+    "No products/specs/original reports/old artifacts/navigation/audit/notes modified by recorder",
+    "No tests/install/SQL/browser/HTTP/model/service/new agent/Git commit or release by recorder",
+    "Worktree identities, not Git blob freeze/actor/understanding certification"
+  ],
+  "model_version": "unknown",
+  "python": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:39:32) [GCC 14.3.0]"
+}

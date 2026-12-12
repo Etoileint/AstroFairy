@@ -1,0 +1,90 @@
+{
+  "recorded_at_utc": "2026-12-10T22:21:16.948563+00:00",
+  "object": "S1 R1 repair candidate; independent recheck pending",
+  "finding": "F-EX-DISCLOSURE-S1-01",
+  "status": "executor repaired; OPEN until independent recheck",
+  "changes": [
+    "Existing Library propose/adopt/retire/control/import_bundle borrow one _read_operation across preflight and commit.",
+    "Store.get participates in current budget before payload allocation; private _blob_value prevents recursive public read.",
+    "Read-only Store and maintenance hash/archive audit inherit the same budget and deadline.",
+    "Narrow necessary _documents.audit_archive keyword propagates deadline into existing _Archive; no new archive behavior, limits, authority, or access. This mechanical dependency was not explicitly named in original owner list.",
+    "Four real regressions added: whole public command budget; single read-budget construction; direct get exhaustion; maintenance blob/archive deadline sharing. Existing distinct-source budget test now constructs fresh budgets so reset defects cannot be masked."
+  ],
+  "validation": {
+    "tests": {
+      "disclosure": 23,
+      "graph": 17,
+      "graph_read": 23,
+      "maintenance": 15,
+      "contracts": 18,
+      "workflow": 11
+    },
+    "latest_receipts": {
+      "contracts": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/checks/contracts-20261210T221657579160Z.json",
+        "exit_code": 0,
+        "sha256": "66ce44eaab2749b8c6c4994b3788685cdb680adc54fa424635f5654f7202f4db"
+      },
+      "disclosure": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/checks/disclosure-20261210T221606977939Z.json",
+        "exit_code": 0,
+        "sha256": "cde085cef9fe7a8391f00bedfc95abc1cb6511943bee8ae3c4ff9902a5efef52"
+      },
+      "format": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/checks/format-20261210T222029408165Z.json",
+        "exit_code": 0,
+        "sha256": "2f795590ac118421e6dbe28826e488b63b1806b50fb8211bee2f6ca058ad6c01"
+      },
+      "graph": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/checks/graph-20261210T221618862965Z.json",
+        "exit_code": 0,
+        "sha256": "6d873d98f0e3468ea8c5b61f3c86d656fd8d3bb61c14c60cb3662ada67de6018"
+      },
+      "graph_read": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/checks/graph_read-20261210T221623056634Z.json",
+        "exit_code": 0,
+        "sha256": "825fa86b268d57ef284e38d5d278247cf51a159fd72d4fe53e76bb2c475949c0"
+      },
+      "lock": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/checks/lock-20261210T222031058684Z.json",
+        "exit_code": 0,
+        "sha256": "fc383721d33dd31e48683fa76b049677a8433bd557d9be93fae292af258eedcb"
+      },
+      "maintenance": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/checks/maintenance-20261210T221637895297Z.json",
+        "exit_code": 0,
+        "sha256": "51367f66e6325d01eb31c1d4a0bbe0083eda20673696caf8708f78582077ae9d"
+      },
+      "metadata": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/checks/metadata-20261210T222031783078Z.json",
+        "exit_code": 0,
+        "sha256": "6fa0080faf599d4a869363a907f2c788c0af3d6f63f0663803bfa934954e5cff"
+      },
+      "mypy": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/checks/mypy-20261210T222029532703Z.json",
+        "exit_code": 0,
+        "sha256": "ecf7b9637ea7160981c39e75ec3ed6eb12b1d21af67ac0d192a9df821bb7b016"
+      },
+      "ruff": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/checks/ruff-20261210T222029277119Z.json",
+        "exit_code": 0,
+        "sha256": "64acac35dd415d0d15b95e177d784cccd60d7b468c42d99bd970212b8d021539"
+      },
+      "workflow": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/checks/workflow-20261210T221720578780Z.json",
+        "exit_code": 0,
+        "sha256": "af6ac8d3f00652a2c480c2fbd263dee9cf81766e5b636325e24a83339fbf0c2c"
+      }
+    },
+    "static": "Ruff/format 11 explicit files; configured mypy 43 sources; lock --check and metadata --check"
+  },
+  "observed_failures": [
+    "Original independent F01 public command reset and actual before-get bypass preserved.",
+    "Source-editor SyntaxError rejected test-file buffer before write; prior valid Store edit persisted and was inspected.",
+    "Postrepair Ruff import order failed once, manually repaired; static checks rerun passed."
+  ],
+  "source_binding": "Runtime tests precede only the _READ_DEADLINE import-order normalization; semantic source bytes unchanged by that normalization. Their receipts bind exact tested bytes; final static receipts bind current bytes.",
+  "limits": [
+    "No new numeric or layout changes. No public disclosure/export enabling. No future S2 action. No whole native suite or global anti-rollback/host proof."
+  ]
+}

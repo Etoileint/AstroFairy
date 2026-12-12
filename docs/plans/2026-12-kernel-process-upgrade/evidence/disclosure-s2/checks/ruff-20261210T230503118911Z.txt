@@ -1,0 +1,13 @@
+Public output projection: ${PROJECT}/${STDLIB} replace project/provider roots; raw remains in task-owned ignored root.
+E501 Line too long (121 > 110)
+   --> skills/fairy/scripts/astrofairy/tests/test_cli.py:381:111
+    |
+379 |                     if operation == "start":
+380 |                         arguments.extend(["--request", "Work"])
+381 |                     result = subprocess.run(arguments, cwd=ROOT, capture_output=True, text=True, check=False, timeout=30)
+    |                                                                                                               ^^^^^^^^^^^
+382 |                     data = json.loads(result.stdout)
+383 |                     self.assertEqual(result.stderr, "")
+    |
+
+Found 1 error.

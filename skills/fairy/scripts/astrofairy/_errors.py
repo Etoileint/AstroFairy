@@ -58,3 +58,16 @@ class FairyError(Exception):
             return result if len(canonical(result)) <= MAX_ERROR_BYTES else fallback
         except (TypeError, ValueError, UnicodeError, RecursionError, FairyError):
             return fallback
+
+
+class _CoreError(FairyError):
+    def __init__(
+        self,
+        code: str,
+        message: str,
+        *,
+        details: dict[str, Any] | None = None,
+        controls: dict[str, Any],
+    ) -> None:
+        super().__init__(code, message, details=details)
+        self.controls = controls

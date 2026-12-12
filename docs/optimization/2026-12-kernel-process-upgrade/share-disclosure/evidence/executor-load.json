@@ -1,0 +1,49 @@
+{
+  "artifact_type": "executor_method_loading",
+  "unit": "/root",
+  "recorded_at_utc": "2026-12-10T10:22:51.414239+00:00",
+  "branch": "A: conceptual local repair routed by original S4 section4 / FDP C->A",
+  "domain": "human+AI controlled design, user remains arbiter and consumer L2; no single-agent self-acceptance",
+  "method_version": "1.1.0",
+  "reads": [
+    {
+      "identity": {
+        "path": "<AUTHORIZED_EXTERNAL_METHOD_ROOT>/.claude/skills/fdp/SKILL.md",
+        "bytes": 9301,
+        "sha256": "7ee5c321a4d35e1bc64d40c842b2741ae4fa97cc2f22d7010c5ce6fca2254d2b"
+      },
+      "level": "full current text; split reread for output truncation"
+    },
+    {
+      "identity": {
+        "path": "<AUTHORIZED_EXTERNAL_METHOD_ROOT>/.claude/skills/fdp/METHOD.md",
+        "bytes": 33438,
+        "sha256": "42659d870d42cb5d77268dce92c17d42480f36773e677f590dc63d02404cd657"
+      },
+      "level": "full current text in 1-170 and 171-end reads; not the truncated first combined display"
+    },
+    {
+      "identity": {
+        "path": "<AUTHORIZED_EXTERNAL_METHOD_ROOT>/.claude/skills/fdp/CHANGELOG.md",
+        "bytes": 8861,
+        "sha256": "174f16b0f00f604b9df81d6b8d21e3434711ee90bd97297f979e032e74bef012"
+      },
+      "level": "top46 lines plus initial top80; current naming/version checked"
+    },
+    {
+      "identity": {
+        "path": "<AUTHORIZED_EXTERNAL_METHOD_ROOT>/.claude/skills/fdp/REFERENCES.md",
+        "bytes": 1207,
+        "sha256": "2a64b4fb15c3d379ffab0f01679c4ced7de2929a77971fe0fa170323ff637932"
+      },
+      "level": "full current consumer-interface text"
+    }
+  ],
+  "roles": {
+    "executor": "/root",
+    "verifier": "/root/awm_intake_verifier, current supply requested, formal P1 task not yet sent",
+    "sole_recorder": "/root/awm_recorder, current supply requested",
+    "arbiter": "user"
+  },
+  "limits": "Original external methods read only, no body copied into product repository. Same AI/history and no external immutable Git anchor retained. Method load is not P1 acceptance."
+}

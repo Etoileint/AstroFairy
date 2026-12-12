@@ -1,0 +1,114 @@
+{
+  "kind": "independent_read_only_copy_cache_and_budget_implementation_assessment",
+  "object": "AFKG-EX-DISCLOSURE-S6-001",
+  "unit_identity": "/root/awm_intake_verifier",
+  "recorded_at_utc": "2026-12-11T21:08:07.335320+00:00",
+  "phase": "Same original R1; no product effects or component completion",
+  "input": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/review-copy-budget-annex-r1.json",
+    "bytes": 55418,
+    "sha256": "d88e8e4f5243d77f4cdb3e96714f0a7bab17937ccca67ca7ca999a296f3d0c60"
+  },
+  "identity": "84 stable originals/snapshots verified c62b61/exit0 and final4f8547/exit0. Root origin labels are not read permission. Two pre-cancel SQLite entries were byte/hash only, never opened/decoded as SQL; other semantic reads are selected code/AST/raw, not84 full semantic reviews.",
+  "finding": {
+    "id": "F-EX-DISCLOSURE-S6-02",
+    "severity": "medium",
+    "status": "OPEN",
+    "judgment": "The inspected selective-copy, existing-cache ordering and per-Budget metadata derivation can be ordinary original-semantics implementation repairs. No model/numeric/atomicity/root or permission choice is required merely for these changes. This is not whole-chain viability or S6 acceptance; r6/r7 remain failures and r8 is excluded."
+  },
+  "source_version_binding": {
+    "stage10_graph": "33eb519615a218a75eefa98e40f04fefae0b47891640531d8b1148ee4e1737a9",
+    "actual57_graph": "d53572e41cd4ec57a0d152146c9e2b7ed4e39f82d7aa60645d132d3846101474",
+    "stage11_graph": "77389f0c45b8466b90619a7eb4cf9fdc22e551ae6d99d5129c5461b496da71ab",
+    "stage12_and13_graph": "05765c974337ffea31a9ce9f602247f2b6973a08ff44a264b14b1e87ab44b2f9",
+    "stage10_store": "b9f3658217ef01f3e8601d6bebc972621f1ed64179eca3ba62f8d8722a9cf958",
+    "stage11_store": "174d9c7940cb11d61c41b013d167d586c4efa185a3455b645ab9d442289afc9f",
+    "stage12_and13_store": "6341bb253b01008df87792328da856e2ad614273cb6e27251b271d48ce48a8ca",
+    "stage12_limits": "626d07f01dbe4266e99964a176b5688e0a398decd8a4e3ee9d7a5deb4361b6c0",
+    "stage13_limits": "a0e4f9022a5af6089ea04d64fb32a1c8dc52da522028cdb3e5d134971d18b6b6",
+    "independent_metadata_diff": "126e0b compares original stage10 and stage13 frozen active inventories: changed active entries are graph/store/limits and two owner test files. This is an inventory comparison, not current live-root verification.",
+    "earlier_static_failure": "The first projection static run exit1 reports a mypy Commit|None assignment error; the later variable-name correction and0 runs are separate. The exact57 source differs from stage11 only by local loop variable commit->sealed, independently diffed6ad588; no retroactive source binding."
+  },
+  "selective_copy_assessment": {
+    "behavior": "Commit.value(*fields) lazily uses the pre-existing decoded sealed body, constructs the requested field dictionary and deep-copies it; no-argument value still deep-copies the complete body. Payload bytes/digest are unchanged. Private _decoded is used only by value/work_units in the inspected Commit class; no new public mutable body alias is returned.",
+    "closure": "select_history scans every supplied commit footprint with original per-footprint work and deadline checks; only selected or referenced-target commits materialize full body through a call-local dictionary. Selected GraphHistory construction, reference/owner closure, typed roots and later verification remain. This assumes the normal verified catalog/history entry path; it is not a new proof for arbitrary unvalidated helper inputs.",
+    "consumers": "capture_heads and GraphRead._current still inspect all relevant footprint entries with the same work formula. Store nonce comparison takes nonce only. Store.catalog still reads/size-checks/charges/seals/parses every row, checks digest/payload/store/nonce, and only narrows the final copied dictionary to store+nonce.",
+    "independent_evidence": "bc66fb full relevant diffs,227620 methods/tests,4f8547 complete catalog source. Source tests mutate nested projected records/footprints and compare complete body, bytes and digest; unselected owner body-copy refusal and expired-before-copy cases are nonvacuous.",
+    "limits": "Optional field projection is used by literal internal consumers, not an exposed untrusted JSON projection port. Unknown fields are not a way to accept a partial Commit as a valid batch. No claim of arbitrary Python private-cache tamper resistance or zero transient allocations."
+  },
+  "earlier_cached_return_assessment": {
+    "order": "Initial context deadline and raw byte ceiling still precede cached return. Original revalidate_cached is AST-identical: matching validated Limits are required and recorded numeric metrics are measured again through Budget; changed Limits use full validation. Unvalidated inputs retain the full parser/schema path.",
+    "work": "Successful valid-cache return calls work_units over the existing private body and charges the original AST-identical _commit_work (one plus lengths of footprint/record/relation/head lists). It avoids discarded deep copies; caller byte charging/root verification remains.",
+    "precision": "Equivalent G11 amount is established for the valid cached-return path. Do not claim all rejection paths have identical work snapshots or ordering: cap revalidation can now refuse before the old discarded-copy/read-work sequence. The required property is rejection with preserved limits/no skipped necessary validation, not a fabricated universal timing/counter identity.",
+    "observed_guards": "Actual raw includes the cached-copy refusal on old code, current read-budget exhaustion and the existing current numeric-cap negative. The allowed unchanged test_process_validation source patches current Limits/constructs fresh reduced Budgets and requires rejection of a formerly valid Commit.",
+    "remaining_boundaries": "Private _body/_validated_limits/metrics must remain module-controlled and derived only after complete validation of immutable payload. A cached structural result cannot waive changed context, Store identity, dependencies, content/doc roots or operation deadlines."
+  },
+  "budget_metadata_assessment": {
+    "change": "Budget retains the same supplied frozen Limits object, derives a name->Field metadata dictionary once in its constructor, then each measure reads maximum through getattr(self._limits,name). Counters/seen sets/exhaustion are per operation as before. No fact or validation-result trust cache is added.",
+    "data_proof": "6ad588 independently AST-compares whole Limits dataclass including decorators/methods/defaults/metadata, _limit, MiB, KiB and LIMITS assignment; all identical and hashes equal the supplier proof. _commit_work and revalidate_cached also independently remain AST-identical.",
+    "whole_file_warning": "_limits.py implementation bytes did change from626d07... to a0e4f9... . The earlier source-preservation checkpoint remains its own historical observation; it must not be carried as a current whole-file unchanged statement.",
+    "guards": "Measure retains unknown/literal rejection, numeric type/bool restrictions, finite/nonnegative values, cap check, max measurement and sticky exhaustion. Charge and charge_once code are unchanged. The new owner exercises unknown/literal names, exact cumulative cap and exhaustion while fields introspection drops5->1. It does not prove every possible invalid-input/runtime mutation case was executed.",
+    "memory_and_lifetime": "One small declared-field table per live Budget replaces repeated temporary tables. No global cross-operation map or copied values table; metadata lifetime extends with its Budget. This is not a measured process-RSS bound or a new resource constant. Per-instance/frozen Limits binding remains an invariant, including separate Budgets with distinct admitted caps."
+  },
+  "actual_red_green_and_static": {
+    "projection": "Original three tests on stage10 give1 error/2 failures; exact57 source/test images then produce57 methods OK. Source6ad588 verifies the three original owner function ASTs equal current versions. First mypy error and subsequent rename are preserved.",
+    "cached_copy": "Exact stage11 source fails the new test because raw.value is called; exact stage12 source produces60 methods OK including current numeric-cap negative and same-work/exhaustion cases.",
+    "metadata": "Exact stage12 Limits with new metadata test fails fields count5!=1; stage13 gives79 methods OK, matched current graph/store/limits/test source hashes. Final no-cache Ruff/format and mypy58 source sample returns0. These are supplier actual samples, not independent native execution or whole-source scope acceptance.",
+    "non_rebinding": "57/60/79 are different actual source/test groups. Earlier source images remain separately identified; later source/formatting is not substituted into an earlier run."
+  },
+  "r6_uncertainty_and_cancellation": {
+    "actual_failure": "Exact stage11 r6 re-enters an owned current-format fork of the inspected r5 state; confirmation returns, then asset.read cannot record its Observation because complete typed validation hits deadline. Raw ends with committed Call / observation could not be recorded; inspect before retrying. It is not a successful read/whole calibration.",
+    "inspection": "Under separately bound stage12 source, actual inspector verifies seq5, confirmation true,256/4096 Plan and exactly one asset.read Call pending, no outputs/Observation association. Main and document DB hashes equal across this inspection.",
+    "binary_permission": "Two pre-cancel DB source/snapshot hashes exactly match the inspector before hashes (8c719d51... main,1258fe80... document); verifier only byte-hashed these binaries, never opened SQLite.",
+    "protocol_close": "Program then reads current state, requires same seq and Call projection, submits close/cancelled with current expected_context, and verifies seq6/outcome cancelled and unchanged original Call projection. Delivery reply execution_settled=false: cancellation is not reconciliation, a fabricated Observation or a claim the unknown read settled.",
+    "zero_replay_limit": "The supplied program contains no new asset.read invocation and asserts unchanged Call projections. new_asset_reads=0 is a program statement, not an instrumented all-process/syscall dispatch counter. This supports bounded no-explicit-replay handling, not a global zero-effect proof. No verifier replay or cancellation execution occurred."
+  },
+  "r7_fresh_failure": {
+    "actual_progress": "Fresh stage12 r7 from zero returns confirmation and actual asset.read status ok; driver asserts that status and raw completes the step, consistent with the runtime contract that returns after Observation. No separate postfailure R7 database inspection is supplied.",
+    "next_failure": "Next production request fails in the candidate Call/request Store.commit -> root/source verification -> document read deadline path. Actual diagnostic declares commit=not_committed,committed=false,rollback=rolled_back with recovery control committed=false. Do not translate this into proof that every filesystem surface was unchanged.",
+    "no_blind_retry": "Driver records and raises the error, without a retry loop. The failed request is not a completed production or delivery; sharing/readers/audit/restore and final actual closure remain unreached. Earlier r6 fork/cancellation is not a fresh-r7 success surrogate.",
+    "r8": "Not in this84 and not read or scored, even if a producer progress message exists."
+  },
+  "necessary_impact_and_counterexamples": [
+    "Finalize on exact current graph/store/limits/test identities. A global Budget implementation and common parser change affect the required current canonical/type/contract/root/read/maintenance/CLI/browser/TT2 and artifact/install source bindings; stage10 whole-chain0 is historical after these changes.",
+    "Preserve field-selection equivalence, nested alias isolation, same payload/digest, missing/foreign/tampered selected/ref-target/cut/owner refusal, and deadline before copying. Unselected unrelated payload copy avoidance must not become a missing selected dependency or semantic-root exemption.",
+    "Preserve cached/full parse parity, byte cap/current numeric-limit revalidation, successful G11 amount and exhausted/deadline refusal. If exact failed-path counters or diagnostic priority are claimed equal, supply direct evidence rather than extrapolating the successful-cache assertion.",
+    "Confirm separate Budget instances with the same/different allowed frozen Limits do not share counters/seen/exhaustion or stale values; retain unknown/literal/numeric/bool/nonfinite/negative guard behavior without claiming new per-field runtime tests from AST alone.",
+    "Retain read-only poststate and inspect-before-retry for observation loss; closing a synthetic Task must leave the old Call/Ref and unsettled state inspectable, no automatic effect replay or forged result.",
+    "For a fresh refused request, retain actual controls/poststate as appropriate and preserve domain atomic/CAS/unknown semantics; whole source-child/asset/application/disclosure/readers/fault/recovery required chain is still due.",
+    "Final source/data/model/document/backup and current delivery evidence must retain original value/format/owner/grant rules; same-implementation optimization does not grant new Library scoping, platform/host/model or external-effect guarantees."
+  ],
+  "mechanicalization": {
+    "classification": "Candidate permanent owner mechanism regressions plus exact Limits-data AST comparison are appropriate same-scope guards. Call-count guards are implementation regression proxies, not new product thresholds.",
+    "recording": "Append this assessment to F02 repair evidence; never rewrite original OPEN or r1-r7 failures. F01 original literal source closure stays separate. Sole recorder owns canonical records.",
+    "decision_boundary": "Same-semantics repairs may continue under original S6 authority; concrete new definition/resource/support/verification-scope choices require their original failure/decision branch. No FDP/design change or new user gate is inferred here."
+  },
+  "tools": {
+    "identity": "c62b61/0",
+    "diff": "bc66fb/0",
+    "cache_parser_budget_and_owners": "227620/0",
+    "actual_red_green_binding": "39ef11/0",
+    "r6_r7_and_prior_cap_negative": "b7444e/0",
+    "independent_AST_and_three_test_equivalence": "6ad588/0",
+    "static_and_run_envelopes": "e60701/0",
+    "active_inventory_private_helper_and_binary_identity": "126e0b/0",
+    "catalog_and_final_guard": "4f8547/0",
+    "private_ledger": {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s6-next/verifier-r1/raw/copy-budget-tools.private.json",
+      "bytes": 126793,
+      "sha256": "50f50f3fa4d4ab9fb0d1ee2a7d8a55ffd96f43ed01cae81ff0eeac758a7f75ad"
+    },
+    "ledger_persistence": [
+      "9f32ea/0",
+      "3873fe/0",
+      "3d6e31/0"
+    ]
+  },
+  "three_axes_and_limit": {
+    "structural": "Same original selected nonproducer verifier, no new unit/agent.",
+    "information": "Finite84 plus exact previously allowed source/owner snapshots only; producer hypotheses/raw samples disclosed. No root origin or unlisted source-image link followed; old whole quality/notes/audit/STATUS/run/five bodies unread.",
+    "perspective": "Same general AI/history and partial isolation; no fresh/N2/new independent wave.",
+    "effects": "Stdlib readonly bytes/AST/diff/JSON/stream analysis and own evidence writes only. No SQL open/decode, product import/native test/browser/model/build/install/network.",
+    "status": "F02 OPEN, affected whole exits pending, no S6/user/termination/publication gate. Additional15 Library-scope task has arrived but is not analyzed or adopted in this artifact."
+  }
+}

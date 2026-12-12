@@ -1,0 +1,36 @@
+{
+  "object": "AFKG-EX-S3 v1 R1 input revision v2",
+  "recorded_at_utc": "2026-12-10T00:15:24.366474+00:00",
+  "predecessor_manifest": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-review-input-r1/manifest.json",
+  "predecessor_sha256": "d32af806ea78da3eb80a262c35ef6a8834b871920d3ecbcd5f0bbd643aeeac09",
+  "unchanged_original_file_count": 388,
+  "changes": [
+    {
+      "path": "skills/fairy/scripts/astrofairy.egg-info/SOURCES.txt",
+      "before": {
+        "sha256": "5bd3ad0329c5cf4d998b621ec0dc2e7611983909c88981dde247a98a0573e432",
+        "bytes": 136978
+      },
+      "after": {
+        "sha256": "d78ad50d21641d98a8bbb9f1c426c6e319e0174c23f439f3038023e0e4f44c5a",
+        "bytes": 142953
+      },
+      "mtime_utc": "2026-12-10T00:09:12.019475+00:00"
+    }
+  ],
+  "independent_stop_original": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/live-input-drift-01.json",
+    "sha256": "3c5d238deb86845e9276db30204268a2372dcc431d398455edbadcccacd28f06"
+  },
+  "observation_only": "Mechanical all-row byte delta, not executor impact-minimization or quality judgment. New supplemental task controls independent impact review. No old original overwritten.",
+  "candidate_writer_evidence": {
+    "source": "dev/tests/test_package_skill.py",
+    "lines": [
+      16,
+      34
+    ],
+    "action": "build --sdist --no-isolation with cwd=ROOT; builder may regenerate egg-info",
+    "limits": "mtime falls within corresponding native development owner interval; writer PID/syscall trace not collected, identity not proven"
+  },
+  "root_resource_state": "All previous full owner/dev/static processes ended. No further live packaging/development owner during frozen independent review."
+}

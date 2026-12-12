@@ -1,0 +1,23 @@
+{
+  "step_id": "S3.01-05 affected component",
+  "name": "ruff",
+  "source_inventory": "sources.json",
+  "input_inventory": "commands.json; approved MC4/S3 in s3-preimplementation plus current task",
+  "argv": [
+    "<project>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "ruff",
+    "check",
+    "skills/fairy/scripts",
+    "dev"
+  ],
+  "environment": "environment.json",
+  "started_at": "2026-12-10T02:26:56.525953+00:00",
+  "ended_at": "2026-12-10T02:26:56.586534+00:00",
+  "exit_code": 0,
+  "stdout": "All checks passed!\n",
+  "stderr": "",
+  "source_unchanged": true,
+  "limits": "Executor observation at exact source; not independent acceptance or user gate. Old failed/unknown observations remain."
+}

@@ -1,0 +1,20 @@
+{
+  "step_id": "S3.01-05 affected component",
+  "name": "structure",
+  "source_inventory": "sources.json",
+  "input_inventory": "commands.json; approved MC4/S3 in s3-preimplementation plus current task",
+  "argv": [
+    "<project>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-c",
+    "from dev.check import structural_checks; import json; errors=structural_checks(); print(json.dumps(errors)); raise SystemExit(bool(errors))"
+  ],
+  "environment": "environment.json",
+  "started_at": "2026-12-09T23:37:50.718235+00:00",
+  "ended_at": "2026-12-09T23:37:51.705034+00:00",
+  "exit_code": 0,
+  "stdout": "[]\n",
+  "stderr": "",
+  "source_unchanged": true,
+  "limits": "Executor observation at exact source; not independent acceptance or user gate. Old failed/unknown observations remain."
+}

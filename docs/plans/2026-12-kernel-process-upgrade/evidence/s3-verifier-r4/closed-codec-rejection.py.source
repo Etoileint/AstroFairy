@@ -1,0 +1,80 @@
+from __future__ import annotations
+import json
+import os
+from copy import deepcopy
+from pathlib import Path
+from astrofairy import Workshop
+from astrofairy._contracts import canonical,digest
+from astrofairy._errors import FairyError
+from astrofairy._graph import Owner
+from astrofairy._package_codec import package_value,bundle_value
+from astrofairy.tests._support import LiteralSearch
+from astrofairy.tests.test_process_package import proposal
+
+base=Path(os.environ['AFKG_VERIFIER_RUN_ROOT']);home=base/'closed-codec-home';assert not home.exists()
+def snapshot(w):
+    h=w.store.graph();owners={canonical(r['owner']).decode():r['owner'] for r in h.records()}
+    counts={name:w.store.connection.execute('SELECT count(*) FROM "'+name.replace('"','""')+'"').fetchone()[0] for (name,) in w.store.connection.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").fetchall()}
+    return {'proof':h.proof(),'heads':{key:h.head(value) for key,value in sorted(owners.items())},'tasks':sorted({r['owner']['id'] for r in h.records() if r['kind']=='task.created'}),'table_counts':counts}
+
+with Workshop(home,search=LiteralSearch(home)) as w:
+    source=w.start('Synthetic local provenance for closed codec attacks')
+    created=w.state(source).created
+    local={'id':'local','type':'local','records':[created],'note':'Synthetic exact local occurrence'}
+    control={**proposal(),'name':'r4-control','evidence':[local]}
+    accepted=w.library.propose(control);assert w.library.status(accepted)=='candidate'
+    assert w.library.get(accepted)['evidence'][0]['records']==[created]
+    attacks=[]
+    for name,edit in [
+        ('unknown-package-field',lambda x:x.update(activation=True)),
+        ('invalid-scope',lambda x:x.update(scope='foreign')),
+        ('empty-evidence',lambda x:x.update(evidence=[])),
+        ('duplicate-evidence-id',lambda x:x.update(evidence=[deepcopy(local),deepcopy(local)])),
+        ('mixed-local-external-fields',lambda x:x['evidence'][0].update(source='synthetic foreign')),
+        ('unknown-ref-field',lambda x:x['evidence'][0]['records'][0].update(extra=True)),
+        ('wrong-store-ref',lambda x:x['evidence'][0]['records'][0].update(store='0'*32)),
+        ('malformed-ref-commit',lambda x:x['evidence'][0]['records'][0].update(commit='not-a-hash')),
+    ]:
+        value=deepcopy(control);value['name']='r4-'+name;edit(value);attacks.append((name,value))
+    entry={'key':'guidance','guidance':'Synthetic recommendation','applicability':{},'evidence_ids':['local'],'nature':'recommendation'}
+    profile={**control,'name':'r4-profile','kind':'profile','content':{'format':1,'entries':[entry]}}
+    ref=w.library.propose(profile);assert w.library.status(ref)=='candidate'
+    for name,edit in [
+        ('profile-bool-format',lambda x:x['content'].update(format=True)),
+        ('profile-extra-entry-field',lambda x:x['content']['entries'][0].update(activated=True)),
+        ('profile-missing-evidence-id',lambda x:x['content']['entries'][0].update(evidence_ids=['unknown'])),
+        ('profile-duplicate-evidence-id',lambda x:x['content']['entries'][0].update(evidence_ids=['local','local'])),
+        ('profile-duplicate-entry-key',lambda x:x['content']['entries'].append(deepcopy(entry))),
+    ]:
+        value=deepcopy(profile);value['name']='r4-'+name;edit(value);attacks.append((name,value))
+    rows=[]
+    for name,value in attacks:
+        before=snapshot(w)
+        try:w.library.propose(value)
+        except FairyError as exc:code=exc.code
+        else:raise AssertionError(('Invalid package admitted',name))
+        assert snapshot(w)==before,('Rejected package changed facts',name)
+        rows.append({'case':name,'error':code,'proof_heads_tasks_table_counts_unchanged':True})
+    external=proposal();package=package_value({**external,'format':2,'version':1,'base':None})
+    bundle={'format':2,'source_ref':'f'*64,'ref':digest(canonical(package)),'package':package}
+    assert bundle_value(bundle)['package']==package
+    pure=[]
+    for name,kind,edit in [
+        ('package-bool-format','package',lambda x:x.update(format=True)),
+        ('package-bool-version','package',lambda x:x.update(version=True)),
+        ('package-zero-version','package',lambda x:x.update(version=0)),
+        ('package-invalid-base','package',lambda x:x.update(base='bad-base')),
+        ('bundle-bool-format','bundle',lambda x:x.update(format=True)),
+        ('bundle-mismatched-digest','bundle',lambda x:x.update(ref='0'*64)),
+        ('bundle-local-proof','bundle',lambda x:x.update(package=package_value({**control,'format':2,'version':1,'base':None}))),
+    ]:
+        value=deepcopy(package if kind=='package' else bundle);edit(value)
+        if name=='bundle-local-proof':value['ref']=digest(canonical(value['package']))
+        before=snapshot(w)
+        try:(package_value if kind=='package' else bundle_value)(value)
+        except FairyError as exc:code=exc.code
+        else:raise AssertionError(('Invalid purecodec admitted',name))
+        assert snapshot(w)==before
+        pure.append({'case':name,'error':code,'store_logical_state_unchanged':True})
+    assert w.store.graph().head(Owner('task',source).value())['seq']==1
+    print(json.dumps({'status':'verified','valid_controls':['localcandidate','profilecandidate','externalPackage2/Bundle2'],'proposal_rejections':rows,'pure_codec_rejections':pure,'source_not_advanced_by_Library':True,'boundary':'Actual public Library.propose and pure shared Package2/Bundle2 codecs; each rejected proposal compared proof/ownerheads/taskset/all owned mainSQLite table rowcounts. No physical-page byte-no-write claim, no S4 import/export/activation executed.'}))

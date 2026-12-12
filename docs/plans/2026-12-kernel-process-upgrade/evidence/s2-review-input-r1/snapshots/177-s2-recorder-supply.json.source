@@ -1,0 +1,94 @@
+{
+  "artifact_type": "S2 sole recorder current intake supply",
+  "unit_identity": "/root/awm_recorder",
+  "role": "sole independent recorder",
+  "object": "AFKG-EX-S2 v1",
+  "gate": "G-AFKG-EX-S2",
+  "recorded_at_utc": "2026-12-09T15:49:14.524523+00:00",
+  "current_supply_available": true,
+  "methods": [
+    {
+      "identity": "router",
+      "document": "CLAUDE.md",
+      "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+      "current_identity_matches_original": true,
+      "current_reading_level": "SHA256 identity recheck; original full-text loading trajectory retained; no new full-read claim this supply turn",
+      "original_full_read_receipt": "artifacts/recorder-load.json",
+      "recovery_lineage": "artifacts/s0-recorder-recovery-load.json"
+    },
+    {
+      "identity": "main",
+      "document": ".claude/skills/awm/SKILL.md",
+      "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+      "current_identity_matches_original": true,
+      "current_reading_level": "SHA256 identity recheck; original full-text loading trajectory retained; no new full-read claim this supply turn",
+      "original_full_read_receipt": "artifacts/recorder-load.json",
+      "recovery_lineage": "artifacts/s0-recorder-recovery-load.json"
+    },
+    {
+      "identity": "protocol",
+      "document": ".claude/skills/awm/PROTOCOL.md",
+      "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+      "current_identity_matches_original": true,
+      "current_reading_level": "SHA256 identity recheck; original full-text loading trajectory retained; no new full-read claim this supply turn",
+      "original_full_read_receipt": "artifacts/recorder-load.json",
+      "recovery_lineage": "artifacts/s0-recorder-recovery-load.json"
+    },
+    {
+      "identity": "formats",
+      "document": ".claude/skills/awm/FORMATS.md",
+      "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+      "current_identity_matches_original": true,
+      "current_reading_level": "SHA256 identity recheck; original full-text loading trajectory retained; no new full-read claim this supply turn",
+      "original_full_read_receipt": "artifacts/recorder-load.json",
+      "recovery_lineage": "artifacts/s0-recorder-recovery-load.json",
+      "later_full_reread_chunks": [
+        "f8b6ab",
+        "684268"
+      ]
+    }
+  ],
+  "identity_check_chunk": "24923b",
+  "identity_exit_code": 0,
+  "all_four_match": true,
+  "reading_level": "current SHA identity recheck, retained complete original load/recovery and later FORMATS full reread; no fresh full reread claimed this action",
+  "full_loading_lineage": [
+    {
+      "path": "artifacts/recorder-load.json",
+      "sha256": "07356b2b9ba5b43707b26daa294ca995b0e5c18294b88102b207216c800c5dcf",
+      "bytes": 2766
+    },
+    {
+      "path": "artifacts/s0-recorder-recovery-load.json",
+      "sha256": "01da4989ebf88a09460de2c9e41ee20dd90efff2f43e74b22314c095ade16f67",
+      "bytes": 8453
+    },
+    {
+      "path": "artifacts/s1-recorder-component-supply.json",
+      "sha256": "bb3dc8d54c9eaee294734ede4ab6197855131998c214c31d9e812e4680bdde40",
+      "bytes": 7553
+    },
+    {
+      "path": "artifacts/recorder-s1-postreview-receipt.json",
+      "sha256": "3f8d600c9fa95f17b94debc8d8a8b13a96f155105bce22954ce956b030dcda01",
+      "bytes": 43225
+    }
+  ],
+  "current_full_reads": [
+    "artifacts/s1-gate-approval.json",
+    "artifacts/s1-gate-request.md",
+    "artifacts/s2-task.md",
+    "artifacts/s2-executor-load.json",
+    "artifacts/mechanical-v4/S2.md"
+  ],
+  "current_capability": "actual shell/stdlib UTF8 JSON/SHA and factual append-only record transcription",
+  "write_domain": "AstroFairy recorder artifacts and formal five records only",
+  "product_source_or_snapshot_read": false,
+  "no_quality_rereview": true,
+  "limits": [
+    "Current supply only, not permanent availability or authenticated actor/understanding guarantee",
+    "No S2 completion or independent review/user exit release presumed",
+    "External method source read-only, no body/machine path copied",
+    "No executor/verifier/arbiter role claimed by recorder"
+  ]
+}

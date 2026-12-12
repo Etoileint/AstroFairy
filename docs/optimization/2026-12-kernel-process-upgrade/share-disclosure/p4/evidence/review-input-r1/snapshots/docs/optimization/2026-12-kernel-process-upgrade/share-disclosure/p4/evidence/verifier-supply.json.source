@@ -1,0 +1,179 @@
+{
+  "artifact_type": "independent_P4_verifier_supply",
+  "object": "AFKG-SH-P4",
+  "route": "FDP A/P4 F/F2 creation checkpoint",
+  "unit_identity": "/root/awm_intake_verifier",
+  "role": "independent_verifier",
+  "current_supply_available": true,
+  "can_receive_formal_P4_task": true,
+  "status": "supply_only_waiting_finite_dispatch",
+  "roles": {
+    "executor": "/root",
+    "verifier": "/root/awm_intake_verifier",
+    "recorder": "/root/awm_recorder",
+    "arbiter": "user",
+    "consumer_L2": "user"
+  },
+  "authorization": {
+    "current_context": "Parent relays latest user approval of presented B01/P3 D exit/concrete P4 scope; exact approval original not read in this supply-only turn.",
+    "historical_preservation": "Original P3 report's B01-not-yet-adopted statement describes its original time; no old report, input, finding or gate artifact changed.",
+    "not_inferred": "No P4 F exit, P5 final adoption, product/MC change or S4 acceptance inferred from this supply."
+  },
+  "method_sources": [
+    {
+      "document": "CLAUDE.md",
+      "bytes": 45685,
+      "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+      "retained_level": "retained full + current byte identity",
+      "retained_chunks": [],
+      "retained_lineage": "Original AWM recovery/load lineage d8fe05b82666cbc3395b59dd2cfdc2032db9272d039a92cc1244a9baf9a8370c; later supply chain retained, not new full-read claim.",
+      "retained_incremental_P1": null,
+      "current_identity_matches_retained": true,
+      "current_read_level": "full bytes for identity only; retained actual semantic load above"
+    },
+    {
+      "document": ".claude/skills/fdp/SKILL.md",
+      "bytes": 9301,
+      "sha256": "7ee5c321a4d35e1bc64d40c842b2741ae4fa97cc2f22d7010c5ce6fca2254d2b",
+      "retained_level": "retained full104lines + current identity",
+      "retained_chunks": [
+        "70c7ff"
+      ],
+      "retained_lineage": null,
+      "retained_incremental_P1": null,
+      "current_identity_matches_retained": true,
+      "current_read_level": "full bytes for identity only; retained actual semantic load above"
+    },
+    {
+      "document": ".claude/skills/fdp/METHOD.md",
+      "bytes": 33438,
+      "sha256": "42659d870d42cb5d77268dce92c17d42480f36773e677f590dc63d02404cd657",
+      "retained_level": "retained full285lines + current identity",
+      "retained_chunks": [
+        "7d0e67:1–75",
+        "b25acc:76–150",
+        "8f2e68:151–215",
+        "ef4afe:216–285EOF"
+      ],
+      "retained_lineage": null,
+      "retained_incremental_P1": "44c6c2:105–220",
+      "current_identity_matches_retained": true,
+      "current_read_level": "full bytes for identity only; retained actual semantic load above"
+    },
+    {
+      "document": ".claude/skills/fdp/CHANGELOG.md",
+      "bytes": 8861,
+      "sha256": "174f16b0f00f604b9df81d6b8d21e3434711ee90bd97297f979e032e74bef012",
+      "retained_level": "retained top1–60 of83 + current identity; not whole file semantic read",
+      "retained_chunks": [
+        "a1af17"
+      ],
+      "retained_lineage": null,
+      "retained_incremental_P1": null,
+      "current_identity_matches_retained": true,
+      "current_read_level": "full bytes for identity only; retained actual semantic load above"
+    },
+    {
+      "document": ".claude/skills/fdp/REFERENCES.md",
+      "bytes": 1207,
+      "sha256": "2a64b4fb15c3d379ffab0f01679c4ced7de2929a77971fe0fa170323ff637932",
+      "retained_level": "retained full24lines from P1 + current identity",
+      "retained_chunks": [
+        "6dc2c6"
+      ],
+      "retained_lineage": null,
+      "retained_incremental_P1": null,
+      "current_identity_matches_retained": true,
+      "current_read_level": "full bytes for identity only; retained actual semantic load above"
+    },
+    {
+      "document": ".claude/skills/awm/SKILL.md",
+      "bytes": 7866,
+      "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+      "retained_level": "retained full91lines + current identity",
+      "retained_chunks": [],
+      "retained_lineage": "Original recovery/full-load receipt d8fe05b82666cbc3395b59dd2cfdc2032db9272d039a92cc1244a9baf9a8370c → existing role supplies → local verifier-supply c126b94d835d067e9af1f19fd672ec2ea6e937d7e818b978cb56cdc839434792; not reread full this turn",
+      "retained_incremental_P1": null,
+      "current_identity_matches_retained": true,
+      "current_read_level": "full bytes for identity only; retained actual semantic load above"
+    },
+    {
+      "document": ".claude/skills/awm/PROTOCOL.md",
+      "bytes": 14511,
+      "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+      "retained_level": "retained full138lines + current identity",
+      "retained_chunks": [],
+      "retained_lineage": "Same original recovery/full-load and existing role supply chain; not fresh full reread",
+      "retained_incremental_P1": null,
+      "current_identity_matches_retained": true,
+      "current_read_level": "full bytes for identity only; retained actual semantic load above"
+    },
+    {
+      "document": ".claude/skills/awm/FORMATS.md",
+      "bytes": 25477,
+      "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+      "retained_level": "retained full332lines + current identity",
+      "retained_chunks": [],
+      "retained_lineage": "Same original recovery/full-load and existing role supply chain; not fresh full reread",
+      "retained_incremental_P1": null,
+      "current_identity_matches_retained": true,
+      "current_read_level": "full bytes for identity only; retained actual semantic load above"
+    },
+    {
+      "document": ".claude/skills/awm/TASKBOOK-TEMPLATE.md",
+      "bytes": 5434,
+      "sha256": "f8a26bda4361b1a3c7bdc26d55c3606e2ef2c4e47726258523e04c84437bb540",
+      "retained_level": "retained full51lines + current identity",
+      "retained_chunks": [],
+      "retained_lineage": "Original conditional template full-load retained in existing role supply chain; not fresh full reread",
+      "retained_incremental_P1": null,
+      "current_identity_matches_retained": true,
+      "current_read_level": "full bytes for identity only; retained actual semantic load above"
+    },
+    {
+      "document": ".claude/skills/awm-verifier/SKILL.md",
+      "bytes": 4852,
+      "sha256": "8294ced8222c27691d5975e248181ea7625cc4143a9c7e0e5c7c89cca428939f",
+      "retained_level": "retained full58lines + current identity",
+      "retained_chunks": [
+        "2d820c"
+      ],
+      "retained_lineage": null,
+      "retained_incremental_P1": null,
+      "current_identity_matches_retained": true,
+      "current_read_level": "full bytes for identity only; retained actual semantic load above"
+    }
+  ],
+  "load_policy": "Retain actual original full/range lineage; current byte identity is separate from reading/understanding. No new full reread unless source changes. Original A/P4 route; exact task/finite input and necessary conditional method loads pending formal dispatch.",
+  "P4_obligations": {
+    "F1": "Each claim of executed/check-covered item must correspond to actual independently inspected action/output. Retain failures, skips, missing inputs and corrected evidence versions; plan counts do not prove action coverage.",
+    "F2": "Trace P1 requirements and accepted P3 mechanisms/conditions through actual positive/negative checks to evidence and limits, then reverse-check unaddressed mechanisms/consumers. No positive universal completeness proof by table size.",
+    "E_G": "Real argv/input/source/environment/time/exit/output and action origin need honest capture; model/fixture results cannot stand in for product/real host/platform effects.",
+    "conditional_sources": "Later exact accepted B01/P3 approval and active structure identities must bind to formal input before judging new outputs. Do not use own historical P3 conclusion as current F proof.",
+    "no_prejudgment": "Do not pre-count zero findings/convergence or silently change earlier clusters. Any new scope/unknown failure follows original stop/return path; user decides stage gate."
+  },
+  "three_axes": {
+    "structural_distance": "Same original separate user-selected verifier, not P4 producer, sole recorder or user arbiter. No replacement or new agent.",
+    "information_isolation": "This turn reads only original method byte identities and retained own role/load metadata; no P4 strategy/candidate/results, parent scores, old quality report bodies, five-record bodies, STATUS/run/audit/notes/navigation.",
+    "perspective": "Same general AI and continuing own P1/P2/P3 plus prior-role/norm-supply history, not fresh cleared context/different model/statistical independence. P3 targeted same-port hint contact and issue-framing bias remain disclosed history; no new P4 hint/result read.",
+    "history_limits": "Keep P1 parser/assembly, P2 metadata-tense correction/output-capture, P3 medium finding/repair/supplement/history, earlier timing/cache/ambient/source-origin and no-absolute-identity limits; do not recertify old results."
+  },
+  "capability_now": "Read-only finite-source/identity/documentary/semantic review and report tooling available. Later bounded design-check execution depends on exact frozen task, effect/import/cache/write permissions; no probe/SDK/product import/network now.",
+  "boundaries": {
+    "writes": "Only new p4/evidence/verifier-supply.json; exclusive create. Organization method originals read only.",
+    "not_read": "P4 materials/strategies/results; old quality bodies/records/navigation. No links followed into unlisted sources.",
+    "forbidden_now": "Experiments/product/new implementation, install/env changes, network, HTTP/browser/model/external AI/business data/outbound/Git/new agents.",
+    "future_flags": "Only when expressly authorized: Python -B; ORT_DISABLE_TELEMETRY=1 before any permitted SDK initialization, fresh exclusive fixture/caches with exact import origin scope. No assumption these flags prove global zero side effects."
+  },
+  "limits": [
+    "Current supply is a task-specific commitment, not permanent supply.",
+    "SHA binds current supplied bytes, not cognition, authentic human identity/read/rights or an external immutable Git anchor.",
+    "Exact formal task/criteria, accepted source/gate bindings, allowed experiments and output face not received; no P4 technical conclusion.",
+    "No claims about current executor/recorder actual work or availability beyond their separately supplied originals."
+  ],
+  "next_state": "Return supply SHA and await formal P4 finite task.",
+  "identity_check_started_at_utc": "2026-12-10T14:17:13.399676+00:00",
+  "identity_check_ended_at_utc": "2026-12-10T14:17:13.400476+00:00",
+  "recorded_at_utc": "2026-12-10T14:17:13.400497+00:00",
+  "actual_tool_scope": "This stdlib current original-identity guard and exclusive supply write; returned host chunk delivered separately, not invented before tool return."
+}

@@ -1,0 +1,97 @@
+{
+  "format": 1,
+  "kind": "executor-p2-supplement-verification",
+  "recorded_at": "2026-12-08T15:02:17.731206+00:00",
+  "baseline_commit": "83e5806831068a8ad2e06ab599da65c134d3bb01",
+  "p2_input_files": 6,
+  "p2_manifest_sha256": "523c5dd9284c8b92f9a30e37de8590b117ce6558c76b937c9f898a8621dfebf1",
+  "original_p5_candidate_files_unchanged": 14,
+  "original_p4_merged_subjects_unchanged": 5,
+  "prior_source_inventory_files_match": 57,
+  "supplement_source_inventory_files_match": 18,
+  "official_sources_acquired_and_local_bytes_match": 6,
+  "probe_source_sha256": "0aa84e235d3063dbae689aab319dd92e9dc8837714f9a07117f945c6b4d18bf0",
+  "probe_receipt_sha256": "67edd500b4abf4bec2b36ab0c3b10461f079bc8642f36a181fc40fd425439f8f",
+  "probe_observations": 6,
+  "product_and_existing_dev_status": "",
+  "requirements": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15"
+  ],
+  "extension_starting_points": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06"
+  ],
+  "checks": [
+    {
+      "name": "ruff",
+      "command": ".venv/bin/python -B -m ruff check docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/probes.py",
+      "exit_code": 0,
+      "output": "All checks passed!\n"
+    },
+    {
+      "name": "format",
+      "command": ".venv/bin/python -B -m ruff format --check docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/probes.py",
+      "exit_code": 0,
+      "output": "1 file already formatted\n"
+    },
+    {
+      "name": "mypy",
+      "command": ".venv/bin/python -B -m mypy docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/probes.py",
+      "exit_code": 0,
+      "output": "Success: no issues found in 1 source file\n"
+    },
+    {
+      "name": "probes",
+      "command": ".venv/bin/python -B docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/probes.py",
+      "exit_code": 0,
+      "output": "{\"observations\": 6, \"status\": \"expected observations matched\"}\n"
+    },
+    {
+      "name": "structure",
+      "command": ".venv/bin/python -B -c 'from dev.check import structural_checks; errors = structural_checks(); print(errors); raise SystemExit(bool(errors))'",
+      "exit_code": 0,
+      "output": "[]\n"
+    },
+    {
+      "name": "notes",
+      "command": ".venv/bin/python -B -m dev.notes check",
+      "exit_code": 0,
+      "output": "Developer notes and derived index agree\n"
+    },
+    {
+      "name": "diff",
+      "command": "git diff --check",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "name": "input_identity",
+      "command": ".venv/bin/python -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nroot=Path('docs/optimization/2026-12-kernel-process-upgrade');p=root/'graph-reconsideration';e=p/'evidence'\ndef digest(f):return hashlib.sha256(f.read_bytes()).hexdigest()\ndef load(f):return json.loads(f.read_text(encoding='utf-8'))\nfor folder in [root/'evidence/p5-final-input',e/'p2-input']:\n for i in load(folder/'manifest.json')['files']:\n  assert digest(Path(i['path']))==i['sha256']\n  assert digest(folder/i['snapshot'])==i['sha256']\nv=load(e/'verification.json');assert digest(e/'p2-input/manifest.json')==v['p2_manifest_sha256']\nassert digest(p/'probes.py')==v['probe_source_sha256']\nassert digest(e/'probes.json')==v['probe_receipt_sha256']\nassert not v['p2_gate_passed'] and not v['p3_entered'] and v['architecture_selected'] is None\nassert load(e/'probes.json')['observations']==load(e/'probes.json')['expected']\nprint('Supplemental P2 and original P5 identities match; architecture and next gate undecided.')\nPY",
+      "exit_code": 0,
+      "output": "Supplemental P2 and original P5 identities match; architecture and next gate undecided.\n"
+    }
+  ],
+  "independent_ai_verification": false,
+  "p2_gate_passed": false,
+  "p3_entered": false,
+  "architecture_selected": null,
+  "limits": "Executor evidence/source/record checks and six tiny standard-library experiments; not competing kernel implementations, performance, all reachable states, usability or independent acceptance. No product or frozen candidate change."
+}

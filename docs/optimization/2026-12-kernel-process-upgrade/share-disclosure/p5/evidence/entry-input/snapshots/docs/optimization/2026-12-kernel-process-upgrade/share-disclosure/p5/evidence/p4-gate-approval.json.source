@@ -1,0 +1,31 @@
+{
+  "recorded_at_utc": "2026-12-10T15:38:39.467882+00:00",
+  "occurred_at_utc": null,
+  "user_words": "批准",
+  "decision": "User releases local P4 F and authorizes exactly presented P5 finalization scope",
+  "approved_sources": [
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/p4-gate-request.md",
+      "bytes": 2282,
+      "sha256": "fa3d457155536319facc23085351e9b92a001a8f660fe79dbe952cf06edf9128"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/p5-next-request.md",
+      "bytes": 2042,
+      "sha256": "314210292381be3892f3f994321257eb00cc87faf306aca8865d08e0a8879420"
+    }
+  ],
+  "roles": {
+    "executor": "/root",
+    "verifier": "/root/awm_intake_verifier",
+    "sole_recorder": "/root/awm_recorder",
+    "arbiter": "user"
+  },
+  "not_authorized": [
+    "P5 G/final adoption/termination or downstream AWM gate",
+    "product/oldMC/model/Limits changes",
+    "S4 acceptance/S5/S6 implementation",
+    "installation/network/businesshome/model/services/browser/outbound/Git publication"
+  ],
+  "limits": "Cooperative actual-conversation relay, not absolute identity/understanding proof; exact user occurrence UTC not supplied."
+}

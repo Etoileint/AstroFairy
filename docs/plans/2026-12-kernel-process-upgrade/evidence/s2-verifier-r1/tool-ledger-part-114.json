@@ -1,0 +1,14 @@
+{
+  "number": 114,
+  "host_tool_receipt": {
+    "purpose": "v6 actual full native359 current owner with prospective ORT_DISABLE_TELEMETRY1, new fixed .test-runs and precise origin; original v5 unchanged",
+    "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport runpy,json,stat\nbase=Path('.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6');p=base/'source-image/.test-runs';assert not p.exists();p.mkdir(mode=0o700);print(json.dumps({'fixed_native_test_runs':str(p),'created_for_run':True,'mode':oct(stat.S_IMODE(p.stat().st_mode)),'ORT_DISABLE_TELEMETRY':'1 supplied in child before initialization; prospective only'}),flush=True)\nr=runpy.run_path(str(base/'run_tool_v6.py'));r['run']('native-runtime-owner',['-m','dev.run_tests','skills/fairy/scripts/astrofairy/tests','skills/fairy/scripts','test_*.py'],timeout=1800)\nPY",
+    "workdir": "<PROJECT>",
+    "chunk_id": "8f5c56",
+    "wall_time_seconds": 1.00375696,
+    "session_id": 32416,
+    "original_token_count": 61,
+    "output": "{\"fixed_native_test_runs\": \".evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/source-image/.test-runs\", \"created_for_run\": true, \"mode\": \"0o700\", \"ORT_DISABLE_TELEMETRY\": \"1 supplied in child before initialization; prospective only\"}\n"
+  },
+  "limits": "Actual host receipt. Truncated output and uncaptured host UTC are not inferred; product dual-time/env/output originals are separately bound. Private method text is not copied."
+}

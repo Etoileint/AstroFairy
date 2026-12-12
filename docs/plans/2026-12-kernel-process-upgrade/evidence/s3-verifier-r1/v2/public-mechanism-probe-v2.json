@@ -1,0 +1,45 @@
+{
+  "name": "public-mechanism-probe-v2",
+  "argv": [
+    "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "<ASTROFAIRY_ROOT>/docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/public-mechanism-probe-v2.py.source"
+  ],
+  "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+  "environment": {
+    "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/python-cache",
+    "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/ruff-cache",
+    "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+    "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+    "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-logs",
+    "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2",
+    "ORT_DISABLE_TELEMETRY": "1",
+    "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/model-cache-no-real-model"
+  },
+  "real_model_opt_in_removed": false,
+  "inherited_model_cache_overridden_without_opening_external_path": false,
+  "source_inventory": {
+    "manifest_sha256": "7ea9a6d956de80cdd333a72931775eac53aa2bacd02be134bb7f63397bb3abdd",
+    "source_count": 393,
+    "snapshot_count": 393,
+    "live_snapshot_image_preflight": true,
+    "source_image_identity": "source-image-identity.json"
+  },
+  "started_at_utc": "2026-12-10T00:34:38.407846+00:00",
+  "ended_at_utc": "2026-12-10T00:34:53.526282+00:00",
+  "elapsed_seconds": 15.118429451948032,
+  "timeout_seconds": 600,
+  "timed_out": false,
+  "exit_code": 0,
+  "stdout": "{\"status\": \"verified\", \"observations\": [{\"operation\": \"source_future_denied\", \"code\": \"not_found\"}, {\"operation\": \"source_future_denied\", \"code\": \"not_found\"}, {\"atomic_commit\": \"83cbf10db505fd5114850cf8328c54a58e59b08d5a072ae63bebf162307f32d1\", \"captured_cut_seq\": 3, \"source_seq_after_late\": 5, \"fixed_document\": \"1df17bd259765c243fb6af3e9356169b8b4f80ecaf5add404508c696202dd429\"}, {\"validation_work_without_plan\": \"not_ready\"}, {\"candidate\": \"1428063917d4d070a51867031782662c2adb7fbd8f6de7ee2ef9dacdbfd55d97\", \"validation_task\": \"65c6b440f1ea40b0bb52479612e57c83\", \"captured_source\": {\"store\": \"51a6c24319c64ca69840c33a2d247448\", \"commit\": \"83cbf10db505fd5114850cf8328c54a58e59b08d5a072ae63bebf162307f32d1\", \"key\": \"child-source\"}, \"library_head_unchanged\": true, \"current_quality\": \"candidate\", \"snapshot_roles\": [null]}]}\n",
+  "stderr": "",
+  "module_origin_logs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-4-6c67c086a62d4450833446bbfd2cff82.json",
+      "sha256": "e5e0dd958bc215705db36cbd08e4a65fc06b09211795df6b644ab6e15babf1f0"
+    }
+  ],
+  "limits": "Bounded own image/module sources and owned test/cache paths, not whole-host/native syscall or absolute subject/source identity proof. Historical ambient effects unknown; ORT flag is prospective only."
+}

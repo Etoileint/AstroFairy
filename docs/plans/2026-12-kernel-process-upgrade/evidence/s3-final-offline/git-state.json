@@ -1,0 +1,20 @@
+{
+  "step_id": "S3.01-05 affected component",
+  "name": "git-state",
+  "source_inventory": "sources.json",
+  "input_inventory": "commands.json; approved MC4/S3 in s3-preimplementation plus current task",
+  "argv": [
+    "<project>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-c",
+    "import subprocess; subprocess.run([\"git\",\"rev-parse\",\"HEAD\"],check=True); subprocess.run([\"git\",\"branch\",\"--show-current\"],check=True)"
+  ],
+  "environment": "environment.json",
+  "started_at": "2026-12-10T03:17:28.637548+00:00",
+  "ended_at": "2026-12-10T03:17:28.696452+00:00",
+  "exit_code": 1,
+  "stdout": "83e5806831068a8ad2e06ab599da65c134d3bb01\n",
+  "stderr": "error: unknown option `show-current'\n用法：git branch [<选项>] [-r | -a] [--merged | --no-merged]\n  或：git branch [<选项>] [-l] [-f] <分支名> [<起始点>]\n  或：git branch [<选项>] [-r] (-d | -D) <分支名>...\n  或：git branch [<选项>] (-m | -M) [<旧分支>] <新分支>\n  或：git branch [<选项>] (-c | -C) [<老分支>] <新分支>\n  或：git branch [<选项>] [-r | -a] [--points-at]\n  或：git branch [<选项>] [-r | -a] [--format]\n\n通用选项\n    -v, --verbose         显示哈希值和主题，若参数出现两次则显示上游分支\n    -q, --quiet           不显示信息\n    -t, --track           设置跟踪模式（参见 git-pull(1)）\n    -u, --set-upstream-to <上游>\n                          改变上游信息\n    --unset-upstream      取消上游信息的设置\n    --color[=<何时>]      使用彩色输出\n    -r, --remotes         作用于远程跟踪分支\n    --contains <提交>     只打印包含该提交的分支\n    --no-contains <提交>  只打印不包含该提交的分支\n    --abbrev[=<n>]        用 <n> 位数字显示 SHA-1 哈希值\n\n具体的 git-branch 动作：\n    -a, --all             列出远程跟踪及本地分支\n    -d, --delete          删除完全合并的分支\n    -D                    删除分支（即使没有合并）\n    -m, --move            移动/重命名一个分支，以及它的引用日志\n    -M                    移动/重命名一个分支，即使目标已存在\n    -c, --copy            拷贝一个分支和它的引用日志\n    -C                    拷贝一个分支，即使目标已存在\n    -l, --list            列出分支名\n    --create-reflog       创建分支的引用日志\n    --edit-description    标记分支的描述\n    -f, --force           强制创建、移动/重命名、删除\n    --merged <提交>       只打印已经合并的分支\n    --no-merged <提交>    只打印尚未合并的分支\n    --column[=<风格>]     以列的方式显示分支\n    --sort <key>          排序的字段名\n    --points-at <对象>    只打印指向该对象的分支\n    -i, --ignore-case     排序和过滤属于大小写不敏感\n    --format <格式>       输出格式\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"<base-python>/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['git', 'branch', '--show-current']' returned non-zero exit status 129.\n",
+  "source_unchanged": true,
+  "limits": "Executor observation at exact source; not independent acceptance or user gate. Old failed/unknown observations remain."
+}

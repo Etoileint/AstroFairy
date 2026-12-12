@@ -68,7 +68,7 @@ def probe(
     with tempfile.TemporaryDirectory(prefix="astrofairy-installed-task-") as temporary:
         runtime_directory = Path(temporary)
         home = directory / "state"
-        command = [str(python), "-I", str(launcher), "--home", str(home)]
+        command = [str(python), "-I", "-B", str(launcher), "--home", str(home)]
         doctor = run([*command, "doctor"], runtime_directory, env)
         if not doctor["ready"] or home.exists():
             raise ValueError("Read-only readiness check failed")
@@ -83,22 +83,48 @@ def probe(
         submit(
             {
                 "op": "revise",
+                "expected_agreement": packet["agreement"],
                 "goal": packet["goal"],
                 "criteria": packet["criteria"],
                 "assumptions": packet["assumptions"],
                 "reason": "Refine the provisional agreement for this installation brief",
             }
         )
-        request = submit({"op": "request", "purpose": "Write the installation brief"})
+        packet = run([*command, "next", task], runtime_directory, env)
+        submit(
+            {
+                "op": "plan",
+                "expected_agreement": packet["agreement"],
+                "base_plan": None,
+                "reason": "Create the explicit installation fixture",
+                "intents": [{"key": "produce", "intention": "Produce a checked installation brief"}],
+                "order": ["produce"],
+                "dependencies": [],
+            }
+        )
+        packet = run([*command, "next", task], runtime_directory, env)
+        submit(
+            {
+                **packet["payload"],
+                "message_id": "installation-fixture-accept",
+                "text": "Controlled fixture approves this exact plan",
+            }
+        )
+        context = run([*command, "next", task], runtime_directory, env)["expected_context"]
+        request = submit(
+            {"op": "request", "purpose": "Write the installation brief", "expected_context": context}
+        )
         content = (
             "The copied skill produced this brief using prepared runtime dependencies "
             "outside its source checkout."
         )
-        report = submit({"op": "report", "call": request["call"], "text": content, "path": "brief.md"})
+        reported = submit({"op": "report", "call": request["call"], "text": content, "path": "brief.md"})
+        report = reported["outputs"][0]
         ref = report["ref"]
         submit(
             {
                 "op": "publish",
+                "expected_context": context,
                 "members": [
                     {
                         "ref": ref,
@@ -110,23 +136,24 @@ def probe(
                 ],
             }
         )
-        submit({"op": "check"})
+        submit({"op": "check", "expected_context": context})
         submit(
             {
                 "op": "review",
+                "expected_context": context,
                 "criterion": "goal",
                 "verdict": "pass",
                 "basis": (
                     "This scripted fixture requests a brief installation result and publishes that brief."
                 ),
-                "evidence": [ref],
+                "evidence": [reported["record"]],
             }
         )
-        closed = submit({"op": "close", "outcome": "complete"})
+        closed = submit({"op": "close", "outcome": "complete", "expected_context": context})
         delivery = closed["delivery"]
         if delivery.get("state") != "validated":
             raise ValueError(f"Close did not validate delivery: {delivery}")
-        if Path(delivery["artifact_path"]).read_text(encoding="utf-8") != content:
+        if Path(delivery["files"]["brief.md"]).read_text(encoding="utf-8") != content:
             raise ValueError("Delivered content does not match the fixture")
         receipt = json.loads(Path(delivery["receipt_path"]).read_text(encoding="utf-8"))
         if {review["producer"] for review in receipt["reviews"]} != {"model", "tool:nonempty"}:
@@ -171,6 +198,8 @@ def main() -> None:
         **os.environ,
         "DISABLE_TELEMETRY": "1",
         "DO_NOT_TRACK": "1",
+        "ORT_DISABLE_TELEMETRY": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
         "TMPDIR": str(temporary),
         "XDG_CACHE_HOME": str(batch / "cache"),
     }

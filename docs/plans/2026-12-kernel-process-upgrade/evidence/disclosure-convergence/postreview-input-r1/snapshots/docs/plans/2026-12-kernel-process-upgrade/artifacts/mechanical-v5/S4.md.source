@@ -1,0 +1,50 @@
+# AFKG-MS-S4 v5：资产质量、选择、身份与分享
+
+2026-12-10。门G-AFKG-MS-S4-V5待本轮独立复核/用户；高风险/完整深度/全流程。只编制新计划，无产品执行许可；七面与共享规范继承[共同面](README.md)。
+
+## 1. 入口、产物与意图锚
+
+前驱：[用户局部采用及AWM回接许可](../../evidence/disclosure-replan/user-approval.json)。原v4片门/旧实际S0–S3接受保持历史，S4未完成，S5/S6未获实施授权。当前是受影响上游回接，不把所有旧步骤重置为未做，也不称新source已过旧门。
+
+主责输出：O13，原[18条清单](../plan-outputs.json)不变；共享MC5见[contracts](contracts.md)、[字段/根](domain-fields.json)、[输入适配](command-fields.json)、[读](read-contract.json)、[预算](resources.json)。
+
+意图锚值：P3§6/7与原消费者§4.2–4.4：质量、选择/本地激活和便携分享；追加[披露SH-R01–14](../../../../optimization/2026-12-kernel-process-upgrade/share-disclosure/p1-scope.md)及[已采用交接](../../../../optimization/2026-12-kernel-process-upgrade/share-disclosure/p5/handoff.md)§2–4。检验状态：未检验，当前片独立报告及用户门另附，不借旧批准补新源通过。
+
+角色executor/root、verifier/root/awm_intake_verifier、arbiter及选派权/user、唯一recorder/root/awm_recorder；能力/装载/实际三轴/current supply继承共同面。实际依赖仍为S3，这是组件消费/回验依赖，不是恢复整套采购；新的影响域由独立岗判断，不自免回验。
+
+## 2. 机械步骤、复核点与证据
+
+以下为未来实际动作/验证，45主步骤总身份保持；每原步骤的旧状态/当前处置逐条见[step-dispositions](step-dispositions.json)。当前没有执行这些产品动作。
+
+|步骤|确定动作/产物|复核点及原证据|
+|---|---|---|
+| S4.01 完成同一LibraryView质量生命周期 | 复用O12底座补trial/stable/retire/base/validation cut与包头规则，当前查询从同图/定义解释，不以搜索投影为质量真相。 原质量/choice/activation/身份/检索部分保持原实现语义；新注册三种控制id冲突和新模型必须同源回验，selected历史不等于export-ready或file成功。 | 真实候选/验证/采用链、base冲突/晚到来源、质量记录可回源；采用不产用户激活。 新model/控制隔离相关反例按实际源复验。 |
+| S4.02 实现有来源的选择和条目激活 | choice enable/disable精确版本/家族，activation/revoke精确已采用profile entry/本地用户/控制前提；任务require覆盖，导入/新版本不继承激活。 原质量/choice/activation/身份/检索部分保持原实现语义；新注册三种控制id冲突和新模型必须同源回验，selected历史不等于export-ready或file成功。 | 停最新版露旧头/家族含新版本/按已知ref绕过/enable不重建撤销、非standing内容/模型候选不得激活。 新model/控制隔离相关反例按实际源复验。 |
+| S4.03 接通并回验S2非空创建 | Task.created在同准入里固定有效选择/本地激活/条目来源，仅read Library不推进源流；历史created不随后来的选择变化重算。 原质量/choice/activation/身份/检索部分保持原实现语义；新注册三种控制id冲突和新模型必须同源回验，selected历史不等于export-ready或file成功。 | 真实非空Package到新任务skip/require、冲突/停用/撤销/新版本/import/重import相同值；同id事实不伪造新用户决定。 新model/控制隔离相关反例按实际源复验。 |
+| S4.04 统一检索/身份卡/资产读取 | _search从GraphRead已核cut建立可丢弃投影；所有新选择同selectable函数，历史固定材料保持可读；identity区分当前经验和task已固定来源。 原质量/choice/activation/身份/检索部分保持原实现语义；新注册三种控制id冲突和新模型必须同源回验，selected历史不等于export-ready或file成功。 | 删/损搜索投影不可改变质量/选择，分数不代用户指示；prepared真实E5若受影响记录实际推理，未运行不得宣称。 新model/控制隔离相关反例按实际源复验。 |
+| S4.05 实现安全外部编解码/分享 | 按MC5§8及本片a–f逐项实现完整审阅→实际用户决定→同图控制→当前准入→获准文件/跨home导入；沿原导入Codec，不新增平行审批/执行日志。 | 新公开Library端口/获准host适配/CLI和真实Store/文件正例与所有逆例；旧两个export错误须在新接口同源验证，不以永久not_ready过门。 |
+| S4.06 交完整资产闭环回归 | 在实际新modelH源下跑完整资产/学习/Task创建/identity/CLI/根/backup回归并保留原403失败。逐项核O13与H02/H03/H04，独立产品复核/用户S4门后才可称本片接受。 | 原399PASS+2ERROR+2条件SKIP只属旧403源，不能拼成后来405绿；真实新模型全链/T18和实际host范围明确。 |
+
+### S4.05的六个确定子步骤
+
+- a：独立可信context/grant→唯一Codec的whole Bundle→Offer内容根/完整认证审阅；所有字段可取、来源只直接blob、原包不写回。
+- b：actual-user relay+规范命令→统一原id冲突检查；allow需本次context，deny/revoke可None；三关系/同owner/同前态头/单Commit核一致。
+- c：同id同完整输入返回旧事实及当前效力，异输入冲突；撤回后旧allow不复活；数据库unknown先按原id只读核。
+- d：export精确决定Ref+fresh context/独立grant→重算全字段/全字节/当前判断→最终短准入核当前头；保存LP前后撤回差别和同值重复取的有限许可。
+- e：CLI获准路径排他创建，安全有界检查普通/私有existing与句柄/路径/全值；created/verified-existing/unknown分开，F02非普通对象不可先阻塞open；部分写/失ack只读恢复不盲重做。
+- f：跨全新home导入仅external证据/本地candidate/四身份/原子dedup；不携Offer/披露/质量/激活。新根backup/restore全链和原所有合法字段保真。
+
+上述均需真实端口/Store/文件及获准host适配正例，不能只把所有请求拒绝当安全分享完成。F01独立出口oracle保留坏策略仍输出的负例；F02实际后端超时/非普通/非私有/符号链接/切换回归保留，不把P4原型当产品已证。
+
+## 3. 验证入口、复用与接线
+
+未来验证目标：`test_process_library.py`, `test_process_identity.py`, `test_process_learning.py`, `test_search_contracts.py`、`test_process_disclosure.py`（既有运行包owner）。
+沿共同面dev.run_tests入口逐文件/pattern运行，所有实际argv/source/输入/环境/UTC/exit/完整输出另存；不存在/未执行不称通过。原值算法、唯一Store/GraphBatch/PackageCodec/纯视图/认证文档继续复用，原失败/未知保留；新model全部消费点与原测试关联须实际回验。测试清单及F01/F02/根/host义务见[TT2](test-tools.md)。
+
+## 4. 失败、恢复与责任
+
+源漂移、失供/缺权限、unknown或真正反例停相应件并保留原回执。实现偏差按冻结规格修，字段/端口/权限/保证新选择回局部设计并重验影响域；新技术采购回技术门，不临场增加依赖。主事实/文件/发送独立，未知只读核对不盲重做效果。维护者保留U01–U08全局保管裁定，root接受本局部H执行/证据，五表仅recorder写。逐发现机械化分类/具体归属不丢。
+
+## 5. 计划门与实际执行分位
+
+独立逐MS-C01–12/DR-C与本片每步骤/意图锚判断，用户G-AFKG-MS-S4-V5单独裁定。七片可合装呈批但保留明细。计划通过后正式全片汇合复核/用户门，再呈具体实际执行范围；本片计划门不授产品动作，不声明实际组件/S4/整版接受。全部新source回验门由后续实际证据支持。

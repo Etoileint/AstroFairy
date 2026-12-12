@@ -1,0 +1,58 @@
+{
+  "gate": "G-AFKG-EX-S2",
+  "object": "AFKG-EX-S2 v1",
+  "decision": "release",
+  "arbiter": "user",
+  "utterance": "批准放行",
+  "occurred_at": "Current conversation user turn; exact user timestamp unavailable",
+  "recorded_at_utc": "2026-12-09T22:27:31.218340+00:00",
+  "criteria": "mechanical-v4 MS-C01-12; S2.01-07/O07-09; MC4/RC2 unchanged",
+  "basis": {
+    "request": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s2-gate-request.md",
+      "bytes": 6220,
+      "sha256": "e706b8700f1327edfb532946a3170b0254cbf0c5216b31edbb54f44816feb551"
+    },
+    "ready_manifest": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-ready-input/manifest.json",
+      "bytes": 105011,
+      "sha256": "460365b0b9caa13816bc7a3f37a90fe1af73863f049b1fcc23c1911a1a99757d"
+    },
+    "current_and_snapshot_files_verified": 389,
+    "independent_originals": [
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s2-review-r1.md",
+        "bytes": 18125,
+        "sha256": "167a0c0678798ce691b47032bb39dd9f46f7bf3bf002dec921b9e94852c4ac06"
+      },
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s2-review-r1.json",
+        "bytes": 35435,
+        "sha256": "13db7962e4e36d02cc613306fb09e0427b6554b462ad5c42a3e3c84ed6e8818c"
+      },
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s2-review-r1-tools.json",
+        "bytes": 199079,
+        "sha256": "cada729f19672eb2dc9098281d64828d0ef501e877b80725ef15bfafd317e027"
+      }
+    ],
+    "sole_recording": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-s2-postreview-receipt.json",
+      "bytes": 71836,
+      "sha256": "98b988a3ce8ae8e9c867de1a7b987c808a74f0903d5deabf8d519bcbc56b6c57"
+    }
+  },
+  "decision_comparison": {
+    "chosen": "Release bounded S2 component and implement presented S3.01-05/O10-12",
+    "alternative": "Keep S2 pending and do not execute S3",
+    "reason": "User explicitly approves concrete paired request after formal bounded review and sole transcription; no AI gate signature"
+  },
+  "authorized_next": "Only original mechanical-v4/S3.md five steps and exact s2-gate-request.md scope, fresh synthetic s3 subtree, existing candidate env, necessary source/owner tests/consumers/docs/evidence and bounded local effects. Independent review and user S3 exit gate remain required.",
+  "limits": [
+    "S2 full359 exit1, later38 obligations, Windows/real-model skips and O-EX-S2-01 historical native ambient unknown retained.",
+    "No S4-S6 implementation, actual HTTP/browser/model/externalAI/business data/old environment/new installation/commit/push/release/sibling writes.",
+    "No semantic/authority/consistency/format changes; ordinary deviations repaired under original contracts.",
+    "Original user-selected roles; current supply confirmed before their action, not permanent availability."
+  ],
+  "trace": "Current user approval; only sole recorder appends five normative records."
+}

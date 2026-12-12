@@ -1,0 +1,36 @@
+from __future__ import annotations
+import datetime,hashlib,json,os,subprocess,sys,sysconfig
+from pathlib import Path
+root=Path('.evaluation/kernel-process/afkg-disclosure-s2-next')
+assert json.loads((root/'owner.json').read_text())['object']=='AFKG-EX-DISCLOSURE-S2-001'
+python='.evaluation/kernel-process/afkg-20261209/env/bin/python'
+files=['skills/fairy/scripts/astrofairy/tests/'+name for name in ['_support.py','test_cli.py','test_receipt_golden.py']]
+targets=['test_process_plan.py','test_process_interaction.py','test_process_work.py','test_admission.py','test_reconciliation.py','test_receipt_golden.py','test_cli.py','test_process_library.py','test_process_contracts.py','test_process_disclosure.py']
+cmds={name.removeprefix('test_').removesuffix('.py'):[python,'-B','-m','dev.run_tests','skills/fairy/scripts/astrofairy/tests','skills/fairy/scripts',name] for name in targets}
+cmds.update({
+'workflow':[python,'-B','-m','dev.run_tests','dev/tests','.','test_process_workflow.py'],
+'ruff':[python,'-B','-m','ruff','check','--no-cache',*files],
+'format':[python,'-B','-m','ruff','format','--check','--no-cache',*files],
+'mypy':[python,'-B','-m','mypy','--cache-dir',str(root/'mypy-cache')],
+'lock':[python,'-B','dev/lock_dependencies.py','--check'],
+'metadata':[python,'-B','dev/sync_metadata.py','--check'],
+})
+
+name=sys.argv[1];argv=cmds[name];stamp=datetime.datetime.now(datetime.UTC).strftime('%Y%m%dT%H%M%S%fZ');stem=name+'-'+stamp
+sources=[]
+binding=json.loads(Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/before-sources.json').read_text())['files']
+current_extra=['skills/fairy/scripts/astrofairy/tests/fixtures/receipt-projection-3-v4.json','docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/rebase_receipt_fixture.py']
+for file in list(dict.fromkeys([item['path'] for item in binding]+[f for f in current_extra if Path(f).exists()])):
+ b=Path(file).read_bytes();sources.append({'path':file,'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()})
+env=dict(os.environ,TMPDIR=str(root/'tmp'),PYTHONDONTWRITEBYTECODE='1',ORT_DISABLE_TELEMETRY='1')
+start=datetime.datetime.now(datetime.UTC).isoformat()
+result=subprocess.run(argv,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,check=False,timeout=600)
+end=datetime.datetime.now(datetime.UTC).isoformat();raw=root/(stem+'.log');raw.write_bytes(result.stdout)
+projection=result.stdout.decode('utf-8',errors='replace').replace(str(Path.cwd()),'${PROJECT}').replace(sysconfig.get_path('stdlib'),'${STDLIB}')
+e=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/checks');e.mkdir(exist_ok=True)
+pub=e/(stem+'.txt');pub.write_text('Public output projection: ${PROJECT}/${STDLIB} replace project/provider roots; raw remains in task-owned ignored root.\n'+projection)
+receipt={'name':name,'argv':argv,'cwd':'AstroFairy project root','started_at_utc':start,'ended_at_utc':end,'exit_code':result.returncode,'env_overrides':{'TMPDIR':str(root/'tmp'),'PYTHONDONTWRITEBYTECODE':'1','ORT_DISABLE_TELEMETRY':'1'},'source_files':sources,'raw_output':{'path':str(raw),'bytes':len(result.stdout),'sha256':hashlib.sha256(result.stdout).hexdigest()},'public_output':str(pub),'effect_boundary':'targeted current owner tests/static/lock/metadata only; actual fixtures not proof of ambient absence'}
+(e/(stem+'.json')).write_text(json.dumps(receipt,indent=2)+'\n')
+print(name,'exit',result.returncode,'receipt',e/(stem+'.json'))
+print(projection[-14000:])
+sys.exit(result.returncode)

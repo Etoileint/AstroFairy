@@ -1,0 +1,53 @@
+from __future__ import annotations
+
+import json
+import re
+import sys
+from collections import Counter, defaultdict
+from datetime import UTC, datetime
+from pathlib import Path
+
+receipt_path, scope_path, output_path = map(Path, sys.argv[1:4])
+receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+scope = json.loads(scope_path.read_text(encoding="utf-8"))
+text = receipt["stderr"]
+expected = {
+    row["path"].removeprefix("skills/fairy/scripts/").removesuffix(".py").replace("/", ".")
+    + "." + row["class"] + "." + row["test"]: row for row in scope["rows"]
+}
+headers = re.findall(r"^test[^ \n]+ \(([^)]+)\) \.\.\.", text, re.MULTILINE)
+errors = set(re.findall(r"^ERROR: [^\n]*\((astrofairy[^)]+)\)", text, re.MULTILINE))
+failures = set(re.findall(r"^FAIL: [^\n]*\((astrofairy[^)]+)\)", text, re.MULTILINE))
+skips = set(re.findall(r"^test[^ \n]+ \(([^)]+)\) \.\.\. skipped ", text, re.MULTILINE))
+summary = re.findall(r"^Ran (\d+) tests? in ([\d.]+)s$", text, re.MULTILINE)
+assert len(summary) == 1, "Missing or ambiguous native completion"
+methods, elapsed = int(summary[0][0]), float(summary[0][1])
+assert methods == len(headers) == len(set(headers)) == len(expected)
+assert set(headers) == set(expected), "Unmapped methods or missing original obligation"
+ending = re.findall(r"^FAILED \(([^)]+)\)$", text, re.MULTILINE)
+counts = {k: int(v) for k, v in re.findall(r"(failures|errors|skipped)=(\d+)", ending[-1] if ending else "")}
+if not ending:
+    assert re.search(r"^OK(?: \(skipped=\d+\))?$", text, re.MULTILINE)
+    counts["skipped"] = len(skips)
+assert counts.get("failures", 0) == len(failures)
+assert counts.get("errors", 0) == len(errors), "Subtest events require explicit adjudication"
+assert counts.get("skipped", 0) == len(skips)
+groups = defaultdict(Counter)
+rows = []
+for name in headers:
+    status = "ERROR" if name in errors else "FAIL" if name in failures else "SKIP" if name in skips else "PASS"
+    group = expected[name]["scope"]
+    groups[group][status] += 1
+    rows.append({"method": name, "scope": group, "outcome": status})
+result = {
+    "recorded_at_utc": datetime.now(UTC).isoformat(), "raw_receipt": str(receipt_path),
+    "scope_proposal": str(scope_path), "whole_exit_code": receipt["exit_code"],
+    "methods": methods, "seconds": elapsed, "outcomes": dict(Counter(row["outcome"] for row in rows)),
+    "groups": {k: dict(v) for k, v in groups.items()}, "error_ids": sorted(errors),
+    "failure_ids": sorted(failures), "skip_ids": sorted(skips), "rows": rows,
+    "limits": "Executor parsing of actual native method headers, final unittest summary and error/skip blocks; raw receipt remains authoritative. Proposed duty grouping is not independent review or user acceptance. Forward generic-refusal PASS does not prove S4 semantics.",
+}
+with output_path.open("x", encoding="utf-8") as stream:
+    json.dump(result, stream, ensure_ascii=False, indent=2)
+    stream.write("\n")
+print(json.dumps({k: result[k] for k in ("methods", "seconds", "whole_exit_code", "outcomes", "groups")}, ensure_ascii=False))

@@ -1,0 +1,23 @@
+{
+  "step_id": "S3.01-05 affected component",
+  "name": "learning",
+  "source_inventory": "sources.json",
+  "input_inventory": "commands.json; approved MC4/S3 in s3-preimplementation plus current task",
+  "argv": [
+    "<project>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "dev.run_tests",
+    "skills/fairy/scripts/astrofairy/tests",
+    "skills/fairy/scripts",
+    "test_process_learning.py"
+  ],
+  "environment": "environment.json",
+  "started_at": "2026-12-09T23:46:59.898158+00:00",
+  "ended_at": "2026-12-09T23:47:29.276688+00:00",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_authenticated_but_false_source_projection_cannot_commit (astrofairy.tests.test_process_learning.ProcessLearningTests.test_authenticated_but_false_source_projection_cannot_commit) ... ok\ntest_child_builder_failure_does_not_leave_a_learning_decision (astrofairy.tests.test_process_learning.ProcessLearningTests.test_child_builder_failure_does_not_leave_a_learning_decision) ... ok\ntest_defer_and_no_change_are_source_only_and_todos_follow_latest_fact (astrofairy.tests.test_process_learning.ProcessLearningTests.test_defer_and_no_change_are_source_only_and_todos_follow_latest_fact) ... ok\ntest_fixed_source_is_readable_but_never_grants_source_future_history (astrofairy.tests.test_process_learning.ProcessLearningTests.test_fixed_source_is_readable_but_never_grants_source_future_history) ... ok\ntest_learning_insert_failure_rolls_back_child_parent_and_locator_blob (astrofairy.tests.test_process_learning.ProcessLearningTests.test_learning_insert_failure_rolls_back_child_parent_and_locator_blob) ... ok\ntest_maintenance_cannot_reuse_a_child_born_in_an_earlier_commit (astrofairy.tests.test_process_learning.ProcessLearningTests.test_maintenance_cannot_reuse_a_child_born_in_an_earlier_commit) ... ok\ntest_source_decision_and_new_child_are_one_atomic_occurrence (astrofairy.tests.test_process_learning.ProcessLearningTests.test_source_decision_and_new_child_are_one_atomic_occurrence) ... ok\ntest_stale_learning_is_rejected_before_new_child_or_decision (astrofairy.tests.test_process_learning.ProcessLearningTests.test_stale_learning_is_rejected_before_new_child_or_decision) ... ok\ntest_validation_captures_candidate_without_advancing_library_or_auto_approval (astrofairy.tests.test_process_learning.ProcessLearningTests.test_validation_captures_candidate_without_advancing_library_or_auto_approval) ... ok\ntest_validation_pins_only_explicit_captured_evidence_and_keeps_source_heads (astrofairy.tests.test_process_learning.ProcessLearningTests.test_validation_pins_only_explicit_captured_evidence_and_keeps_source_heads) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 28.971s\n\nOK\n",
+  "source_unchanged": true,
+  "limits": "Executor observation at exact source; not independent acceptance or user gate. Old failed/unknown observations remain."
+}

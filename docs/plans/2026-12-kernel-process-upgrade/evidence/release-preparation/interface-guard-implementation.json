@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "recorded_at": "2026-12-12T01:51:31.852045+00:00",
+  "observation": "O-S6-DOC01",
+  "backlog": "BL-AFKG-S6-C06-01",
+  "historical_backlog_sha256": "49305fced7d2861b7634a4b1886d083ce6d5072740b1094e3624c07e57b51b26",
+  "state": "implemented_owner_checks_passed_independent_review_pending",
+  "argv": [
+    ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "dev.tests.test_interface_docs",
+    "-v"
+  ],
+  "exit": 0,
+  "source": [
+    {
+      "path": "dev/check_interface_docs.py",
+      "sha256": "e67a0dae7971ddc249a6e6236e148bb8a2b0e9b9147c5907dd1d8f6d2ec11123",
+      "bytes": 2942
+    },
+    {
+      "path": "dev/tests/test_interface_docs.py",
+      "sha256": "afc42a96dd197d3162d807d847b7aa7116bba5115dd1b2281b7d94891f2f028d",
+      "bytes": 3519
+    },
+    {
+      "path": "docs/guides/operation.md",
+      "sha256": "bfae597d59616f8dc6016a690e1b9d2b14eba0ef55598b9ef9f233a6b9c971b0",
+      "bytes": 28119
+    }
+  ],
+  "cases": [
+    "correct declaration",
+    "each of four source-derived declaration values incremented separately",
+    "missing declaration",
+    "duplicate declaration",
+    "correct restoration"
+  ],
+  "raw": [
+    {
+      "path": ".evaluation/release-preparation-20261212/interface-tests.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": ".evaluation/release-preparation-20261212/interface-tests.stderr",
+      "sha256": "feaa08d7147025480e228795f73c0c8067cbad6cf3b4c20c7144639fc90c3a95",
+      "bytes": 450
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "command": "python3 - <<'PY'\nfrom pathlib import Path\nimport json,hashlib\nbase=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/s0-review-input-r1');m=json.loads((base/'manifest.json').read_text());dest=Path('.evaluation/kernel-process/afkg-20261209/s0-verifier-r1/frozen-v1-package');dest.mkdir(exist_ok=False);count=0\nfor e in m['files']:\n p=e['path'];prefix='skills/fairy/scripts/astrofairy/'\n if p.startswith(prefix) and '/' not in p[len(prefix):] and p.endswith(('.py','.json')):\n  b=(base/e['snapshot']).read_bytes();assert hashlib.sha256(b).hexdigest()==e['sha256'];target=dest/'astrofairy'/p[len(prefix):];target.parent.mkdir(exist_ok=True);target.write_bytes(b);count+=1\nprint(json.dumps({'package_fixture':str(dest),'copies':count,'origin':'original v1 snapshots only; no paused live reads'}))\nPY",
+    "chunk_id": "e0a036",
+    "wall_time_seconds": 6.562e-05,
+    "exit_code": 0,
+    "original_token_count": 44,
+    "output": "{\"package_fixture\": \".evaluation/kernel-process/afkg-20261209/s0-verifier-r1/frozen-v1-package\", \"copies\": 23, \"origin\": \"original v1 snapshots only; no paused live reads\"}\n",
+    "original_returned_command_text_sha256": "f6a1685e7c44c5345ec357518fe13f70d7753cc789a8526644ee8a407d24cbb1",
+    "original_returned_output_text_sha256": "f56f4909f66a8c647694938e1c574b76c24dce19c3e03a5b49376dc5c1fb1b9b",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  },
+  {
+    "command": "timeout 600 env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s0-verifier-r1/frozen-v1-package .evaluation/kernel-process/afkg-20261209/env/bin/python -B - <<'PY'\nfrom pathlib import Path\nimport json\nfrom astrofairy import _graph\nfrom astrofairy._errors import FairyError\nfrom jsonschema import Draft202012Validator\nm=_graph.model_manifest();bad=[]\nfor name in list(m['kinds']['definitions'])+['Record','Relation','SafeRecord','Commit']+['command:'+x for x in m['commands']]:\n try:Draft202012Validator.check_schema(_graph.schema_for(name))\n except Exception as e:bad.append({'schema':name,'error':type(e).__name__})\nprint(json.dumps({'source':_graph.__file__,'all_schema_structures_checked':len(m['kinds']['definitions'])+4+len(m['commands']),'schema_errors':bad,'original_snapshot_only':True}))\ncoverage={'status':'complete','scope':'authorized-projection','history':'full-required','node_set_complete':True,'relation_set_complete':True,'external_references':False,'boundaries':[],'returned_nodes':0,'returned_relations':0,'next_cursor':None}\ncut={'format':1,'store':'a'*32,'model':'b'*64,'heads':[],'proof':'c'*64}\nassessment={'format':1,'cut':cut,'identity':'d'*64,'observed_at':'not-a-time','inputs':{'model':'b'*64,'checker_registry':None,'library_cut':None,'external_observation':None},'coverage':coverage,'checks':[],'export_observations':[]}\nfor case,value in [('invalid_UTC',assessment),('valid_UTC',{**assessment,'observed_at':'2026-12-09T00:00:00Z'})]:\n try:_graph.validate('Assessment',value);print(json.dumps({'case':case,'accepted':True}))\n except FairyError as e:print(json.dumps({'case':case,'accepted':False,'code':e.code}))\nPY",
+    "chunk_id": "e4833c",
+    "wall_time_seconds": 10.001262269,
+    "session_id": 91395,
+    "original_token_count": 0,
+    "output": "",
+    "original_returned_command_text_sha256": "ff32a93330a37d4713d95d3806b861669b953ec651cc77805d22f28d1ff2986e",
+    "original_returned_output_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  },
+  {
+    "command": "timeout 600 env PYTHONDONTWRITEBYTECODE=1 .evaluation/kernel-process/afkg-20261209/env/bin/python -B dev/check_process_assets.py",
+    "chunk_id": "6e7251",
+    "wall_time_seconds": 0.039470802,
+    "exit_code": 0,
+    "original_token_count": 22,
+    "output": "Process assets: upstream archives, exact static bytes and full notices verified offline\n",
+    "original_returned_command_text_sha256": "67d93664ccf78b87df94ee2cf189c68ffe924ce740b2647ae94af6c5838c1a20",
+    "original_returned_output_text_sha256": "a505a3cefcc9cf21c49f0a233c1307246ac32fbffc872808beaed7c3e95db801",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  }
+]

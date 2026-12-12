@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "tool_observation_source": {
+    "chunk": "c97d42",
+    "exit_code": 0,
+    "command": "python -B stdlib importlib.metadata distribution queries; no package import/run/install"
+  },
+  "python_version": "3.12.13",
+  "installed_metadata": [
+    {
+      "name": "playwright",
+      "version": "1.61.0",
+      "metadata_license": "Apache-2.0",
+      "runtime_requires": [
+        "pyee<14,>=13",
+        "greenlet<4,>=3.1.1"
+      ]
+    },
+    {
+      "name": "pyee",
+      "version": "13.0.1",
+      "metadata_license": "MIT",
+      "runtime_requires": [
+        "typing-extensions"
+      ]
+    },
+    {
+      "name": "greenlet",
+      "version": "3.5.3",
+      "metadata_license": "MIT AND PSF-2.0",
+      "runtime_requires": []
+    }
+  ],
+  "limits": "Installed metadata only, not official artifact/hash/complete dependency or license verification. S0 must procure/verify full transitive closure incl typing-extensions/driver/browser before use. No original source byte identity assumed from this metadata."
+}

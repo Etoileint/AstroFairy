@@ -2,6 +2,10 @@
 
 面向第一次接触本项目的读者。阅读本篇不需要懂 Python、数据库或智能体框架。
 
+> 本篇讲解已发布的Alpha4。0.2架构系列引入统一过程图、计划与局部返工，
+> 其当前机制见[架构指南](architecture.md)，变化与新状态目录要求见[0.2发布说明](../releases/v0.2.0a1.md)。
+> 下文的版本、格式与验收范围继续只对应Alpha4，实际公开状态以GitHub Releases为准。
+
 **文档对应：`0.1.0a4` Alpha；更新日期：2026-12-03。**
 本篇说明当前实现及已完成的[缓存与原生交付技术验收](../audit/changes/2026-12-03_windows-repair-acceptance.md)。
 准确能力与限制见[本版发布说明](../releases/v0.1.0a4.md)；公开状态以GitHub Releases为准。

@@ -1,0 +1,753 @@
+# 痕迹行
+
+format: v0.2
+
+本轮唯一规范记录写入者：`/root/awm_recorder`。本次为入口原件的初次转录，记录时点 `2026-12-08T19:48:54.937523+00:00`（UTC）。
+仅转录已存在的工件、令派与加载回执；技术语义、完整材料身份核验与用户裁定另由各岗位承接。
+
+## T-AFKG-IN-001-R1
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | 岗位令派发生＝2026-12-08（更精确未知），原录＝2026-12-08T19:46:34.349129+00:00；本次转录发生/记录＝`2026-12-08T19:48:54.937523+00:00`（UTC）。入口工件发生精确时刻原件未给，不补造。 |
+| 工具·模型版本 | 本轮工具观察 Git 2.20.1、Python 3.12.13；记录机 Linux 5.10.97-arm64-desktop-full aarch64（Python platform实测）；宿主/模型具体版本 unknown，无实测来源，不凭自述填入。 |
+| 锚（提交 SHA） | 工具观察 HEAD=`83e5806831068a8ad2e06ab599da65c134d3bb01`；本轮新增源/五件记录 **untracked（未锚）**，无提交/推送；原件身份见[items.md](items.md#本次转录原件身份)及 recorder-entry-r1-receipt.json。工作区SHA不作为已提交/冻结声明。 |
+| 修正链注记 | R1初次转录。v1筹备原件保持历史身份，v2落实实际四岗；本次不覆盖先前时点，不改用户裁定或独立结论（两者尚不存在）。 |
+| 消费·注销状态 | 未消费：待完整材料身份清单、独立入口核验及用户G-AFKG-IN-001裁定；未注销。 |
+| 对账·复审周期注记 | 当前建议owner＝维护者，节奏＝每门前、实现/环境变更及首次真实反馈；最终由本门确认。recorder每次收到新原件及重入前对账来源身份/规范转录/实际岗位供给，发现不一致即停线报调度与裁定侧。 |
+| 声明回注指针 | —（切换／降级未触发）；当前默认阻断见 gates.md G-AFKG-IN-001。 |
+| 入口核验结果 | 未核验/未通过声称：入口对象v2与令派可转录；完整材料manifest待补，独立技术/语义复核未开始、用户门未发生。不得先进入技术选型或产品实现。 |
+| 来源及覆盖限界 | 本轮五项原件由执行者指定；逐件SHA写入转录原回执。本次只校验转录来源字节与格式，不替技术/需求审查，不声明完整材料已交齐。 |
+
+## 本次原件身份
+
+- [artifacts/role-appointment.json](../artifacts/role-appointment.json)：`4dff04afaccb3437f1e9df705eeacee1ec8bb7f5fa748b3f4cfa58ee62ee41dc`。
+- [artifacts/intake-v2.md](../artifacts/intake-v2.md)：`b27b8eacba780d5094eddf793722b722486306c42670372ed9efe0b2789cf2d5`。
+- [run.md](../run.md)：`f59c79ae0d996a108f098e7b13f37599fc826c2de281bfb976686daa773216dd`。
+- [artifacts/recorder-load.json](../artifacts/recorder-load.json)：`07356b2b9ba5b43707b26daa294ca995b0e5c18294b88102b207216c800c5dcf`。
+- [artifacts/verifier-load.json](../artifacts/verifier-load.json)：`c15fa20d0a6d8dbabd77e947cd91b27a78df67985490e7a598398214ad52de6d`。
+
+
+## T-AFKG-IN-001-R1-POSTREVIEW
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | 原25件采集2026-12-08T19:49:52.752119+00:00；executor补证原录2026-12-08T19:52:22.658Z，单件清单采集2026-12-08T19:52:23.033096+00:00；独立复核`2026-12-08T19:50:31.887015+00:00`至`2026-12-08T19:55:37.052017+00:00`；记录`2026-12-08T19:59:32.887212+00:00`（UTC）。 |
+| 工具·模型版本 | 执行者producer原回执实测Git 2.20.1、Python 3.12.13（conda-forge/GCC14.3.0），仅转录其工具来源；本岗前次工具观察Git/Python同版。模型/宿主可独立验证版本unknown，不凭模型自述或同AI视角推定异模型。 |
+| 锚（提交 SHA） | 基础HEAD=83e5806831068a8ad2e06ab599da65c134d3bb01；新增产物untracked（未锚），无提交/推送。工作区SHA和snapshot只绑定观察字节，非Git blob/用户冻结门。 |
+| 修正链注记 | 保留初始五件全部字节，仅追加晚到manifest、executor加载补证和独立R1报告；原缺报告/未检验文字维持其当时时点。F-IN-01证据缺口已按独立报告闭合，B-IN-01检查backlog尚待后续门准备/总计划承接。 |
+| 消费·注销状态 | 本轮来源/补证由独立复核消费并出初判；本次报告由recorder消费转录至items/assignments/gates/reviews本追加节。当前G-AFKG-IN-001未消费为用户放行，门挂起仅待用户；未注销。 |
+| 对账·复审周期注记 | 每个后续门/重入重新核实际岗位供给、输入身份/加载覆盖及变更影响；B-IN-01建议下一门准备/总计划接入承接（源由executor供、规范由recorder转录），尚非已实现机制。风险/长尾owner最终确认仍由用户本门裁定；U01–U08完整保留。 |
+| 声明回注指针 | —（切换/降级未触发）；当前待门见gates.md本追加节。 |
+| 入口核验结果 | 按独立原件初判IN-C01–10=10/10；中等1项补证闭合，未闭合0；只限入口核面。用户裁定未发生，不进入技术选型、产品实施或落地。 |
+| 执行者回执限界 | [producer-entry-v2-receipt.json](../artifacts/producer-entry-v2-receipt.json)于2026-12-08T19:48:46.139779+00:00原录，声明23件上游当前匹配及工具元数据；属执行原回执，不是独立通过。此前未转入准读trace避免影响独立隔离；本次在独立报告完成后追加，未倒写。 |
+
+### 本次新增来源身份
+
+- [artifacts/entry-review-r1.md](../artifacts/entry-review-r1.md)：`1a309aeaf930d5d584ce88eaa8fe1c04fc562920c58900da42180b19b50f2bb3`。
+- [artifacts/entry-review-r1.json](../artifacts/entry-review-r1.json)：`328a37ef235b52271a4b81b1b680d077ec5e9040f1c9c122a52e17a6029a3041`。
+- [evidence/entry-r1-input/manifest.json](../evidence/entry-r1-input/manifest.json)：`ff62bf432f0205203eefac9e42f53768b54c7ab2070c4651a994b77f1c433111`。
+- [evidence/entry-r1-supplement/manifest.json](../evidence/entry-r1-supplement/manifest.json)：`791e0bd56ac29ce7e9fd86f830ef6604b71213820cb9de7376f4a8d67c5d84ce`。
+- [artifacts/executor-load.json](../artifacts/executor-load.json)：`2e5f2174624ab62d9196e7483c21fff6d432ee7f09615441ac2395f0b4eab986`。
+- [artifacts/producer-entry-v2-receipt.json](../artifacts/producer-entry-v2-receipt.json)：`0f30c7ea60114c28baa0a6d0568ecba93fbdad479edbcf91f58830d73786673b`。
+- [artifacts/recorder-entry-r1-receipt.json](../artifacts/recorder-entry-r1-receipt.json)：`d792ee4da540bf0f777e5aaa07176087a1b1b62e136b9923ae2bd06842bc8972`。
+- [evidence/recorder-initial-reviews.md.source](../evidence/recorder-initial-reviews.md.source)：`60f4923c9531954d01166ff20d585e149f1c516d452d24f2064d6d2867bf31e3`。
+
+
+## T-AFKG-IN-001-GATE
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | 用户原文发生日期2026-12-08（精确未知），执行者原录`2026-12-08T20:18:36.114339+00:00`；规范转录`2026-12-08T20:20:16.510987+00:00`（UTC）。 |
+| 工具·模型版本 | 本次用Python stdlib做18件source/snapshot/长度/SHA及追加前缀核；方法漂移核工具sha256sum，chunk a501b9/exit=0；解释器前次实测3.12.13、Git前次实测2.20.1；模型/宿主可独立验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD=83e5806831068a8ad2e06ab599da65c134d3bb01；新增产物仍untracked（未锚），未提交/推送；SHA与snapshot只标识本轮字节。 |
+| 修正链注记 | 本轮五件仅追加用户入口放行及当前记录供给；原待门/补证/独立初判字节、各旧时点保持。18件呈批源在本次追加前均与snapshot/SHA一致。 |
+| 消费·注销状态 | AFKG-IN-001已消费＋G-AFKG-IN-001用户裁定及下一AFKG-TS-001技术选型；原U01–U08、B-IN-01及后续门继续保留，未注销；技术选型尚无新对象/结论记录。 |
+| 对账·复审周期注记 | 每门/重入/环境或输入变更核身份/供给；当前recorder仍可承担AFKG-TS-001，Router/主件/PROTOCOL/FORMATS现值SHA与本岗原加载一致，未漂移。其余岗位与选型新对象/判据待根执行者实际供给。 |
+| 声明回注指针 | —（切换/降级未触发）；裁定单源=entry-gate-approval.json，规范门见gates.md。 |
+| 入口门效果与边界 | 高风险/完整深度全流程进入技术选型；不是后续门、全片汇合、产品编码/依赖安装/提交推送发布放行，不创建空TS结论。 |
+
+本次源：
+
+- [用户裁定原源](../artifacts/entry-gate-approval.json)：`1695496ef8ae0eca9d0897af90e8d9293e296830e52fbf29dbe9d8b1b7930ab4`。
+- [18件呈批清单](../evidence/entry-ready-input/manifest.json)：`87fcb02997412178cdbda6db7ca08af26535ed0033243ef9596b3216f4b041e9`。
+- [独立报告](../artifacts/entry-review-r1.md)：`1a309aeaf930d5d584ce88eaa8fe1c04fc562920c58900da42180b19b50f2bb3`。
+
+
+## T-AFKG-TS-001-INTAKE
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | 候选/来源原件标日期2026-12-08（更精确产出时刻未知）；verifier供给原录`2026-12-08T20:19:35.467787+00:00`；本次登记发生/记录`2026-12-08T20:30:48.759354+00:00`（UTC）。 |
+| 工具·模型版本 | 本岗此前实测Python3.12.13、Git2.20.1；当前仅文件读取/字节SHA及追加前缀检查。记录岗必需方法SHA上次核对见recorder-entry-gate-receipt及chunk a501b9；当前未重跑独立技术检查。模型/宿主可独立验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD=83e5806831068a8ad2e06ab599da65c134d3bb01，新选型对象及本次追加untracked（未锚），未提交/推送；本节逐件工作区SHA不是Git冻结blob或已过用户门。 |
+| 修正链注记 | 在入口通过历史后追加AFKG-TS-001候选登记；五件旧字节保持。原件技术选择/采购静态观察仅按执行者来源说明标识，没有改对象或独立验证其结论。 |
+| 消费·注销状态 | AFKG-IN-001已按用户门消费进当前技术选型；AFKG-TS-001未消费为门通过，待正式任务/冻结清单、独立复核和用户裁定；未注销。 |
+| 对账·复审周期注记 | 每门/重入/输入变化重新核供给、源身份与影响面；B-IN-01要求本技术门送检准备核三角色加载并入清单，当前只登记其承接请求，待正式输入核对。U01–U08、TS-B01–06继续按原阶段/消费门保留，owner为执行/复核/用户各自岗位，不由记录岗代履行。 |
+| 声明回注指针 | —（切换/降级未触发）；当前默认待门见G-AFKG-TS-001记录。 |
+| 入口/相位核验限界 | 登记范围为技术选型，不是产品执行。正式review-task和冻结manifest未收到，独立复核尚未开始；缺项待补，不先记全材料齐备或复核通过。 |
+
+### 本次技术选型登记来源
+
+- [artifacts/technical-selection.md](../artifacts/technical-selection.md)：`6853399a6ebe795a92bd9658e567497b69c33a30eb308243c4fdda7040206497`。
+- [artifacts/selection-sources.md](../artifacts/selection-sources.md)：`17bfecc2097ff02b01cd417c51c16f041752993ff10f501e0143c8cb48019dd8`。
+- [artifacts/selection-verifier-load.json](../artifacts/selection-verifier-load.json)：`2862d6a16d12dac95847032e99c63d7049069c99fe2924835b40542b5dd44c1d`。
+- [artifacts/recorder-entry-gate-receipt.json](../artifacts/recorder-entry-gate-receipt.json)：`3194649fd7013fcec03bff2f9bf133eae99d61e30929e040012688685909bffc`。
+- [artifacts/entry-gate-approval.json](../artifacts/entry-gate-approval.json)：`1695496ef8ae0eca9d0897af90e8d9293e296830e52fbf29dbe9d8b1b7930ab4`。
+
+
+## T-AFKG-TS-001-R1-POSTREVIEW
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | 46件采集2026-12-08T20:31:41.272416+00:00；复核`2026-12-08T20:32:49.401635+00:00`至`2026-12-08T20:47:47.489210+00:00`；恢复2026-12-08T20:37:14.149225+00:00；最终77源观察`2026-12-08T20:49:32.075537+00:00`；记录`2026-12-08T20:52:57.111697+00:00`（UTC）。宿主中断和导出失败精确发生时刻原源未给，不补造。 |
+| 工具·模型版本 | 当前本岗只做源SHA/正式46源快照及追加前缀核；此前实测Python3.12.13/Git2.20.1。方法当前确认chunk51e9b5/exit0无漂移。独立56命令与未启动导出失败按原JSON保留；模型/宿主可独立验证版本unknown，不推定异模型。 |
+| 锚（提交 SHA） | 基础HEAD=83e5806831068a8ad2e06ab599da65c134d3bb01；新增对象/报告/规范仍untracked（未锚），未提交推送；source/snapshot/SHA标观察字节，不冒充已提交blob/用户门。 |
+| 修正链注记 | 初始TS登记后晚到正式task/46清单、复核恢复及正式R1/承接原件，本次仅追加。初始“未检验/无报告/任务待补”保留当时状态，未覆盖旧时点或候选/原报告。 |
+| 消费·注销状态 | 46正式输入及31附面由独立复核消费出初判，本岗消费正式原件转录五件；AFKG-TS-001仍待用户G-AFKG-TS-001裁定，未消费为放行/未注销。O-TS-01/02、U01–08、TS-B01–06及B-IN-01工具化继续待后续履行。 |
+| 对账·复审周期注记 | 每门/重入重核供给/加载/冻结面；本技术门B-IN-01独立14项通过不产生永久门禁。/root已承诺获准总计划首节承接两观测及全部U/B义务，机械片须落证据/失败分支；采购/冻结前重查公告和变更影响。 |
+| 声明回注指针 | —（切换/降级未触发）；中断后同一verifier恢复，不是流程裁剪/自动放行，一般门见G-AFKG-TS-001本追加节。 |
+| 供给中断/恢复原源 | selection-review-recovery.json原录2026-12-08T20:37:30.691452+00:00按调度捕获宿主额度通知与用户“继续”；verifier自身原报告只证恢复点/阅读账/77源身份，未读额度诊断或调度恢复源，二者来源不混同。 |
+| 导出失败与纠正 | 原JSON export_failure：合并报告/工具账因参数过长os error7在进程启动前被拒，无写入执行；随后拆分成功落原件。不是产品失败或中间技术结论，不伪造持续成功。 |
+| 本岗核对与限界 | 本次实际核报告/388830字节JSON/46清单整体SHA及绑定；46正式当前源/snapshot/长度/SHA在追加前一致。31附面/77源最终不变、64实读/禁读0按独立报告归属转录，本岗未重审产品/包/性能，不拿身份核当技术复核。 |
+
+### 本次晚到来源身份
+
+- [artifacts/technical-selection.md](../artifacts/technical-selection.md)：`6853399a6ebe795a92bd9658e567497b69c33a30eb308243c4fdda7040206497`。
+- [artifacts/selection-sources.md](../artifacts/selection-sources.md)：`17bfecc2097ff02b01cd417c51c16f041752993ff10f501e0143c8cb48019dd8`。
+- [artifacts/selection-review-task.md](../artifacts/selection-review-task.md)：`593edc3633f796daae9270901cb4238bf98790a3c37656bc7f7ce38c778808bc`。
+- [evidence/selection-r1-input/manifest.json](../evidence/selection-r1-input/manifest.json)：`ff8dc99f0f3f92727ff91b7ac9d147c33b6e45705e59ccd784001098dd1ad2cd`。
+- [artifacts/selection-review-r1.md](../artifacts/selection-review-r1.md)：`a27bd47636982f5af34ffb4096e5ff61a08cec6720e1aeb8ce83aa347b609caa`。
+- [artifacts/selection-review-r1.json](../artifacts/selection-review-r1.json)：`5d5760b8d6f4c79885247fd4bf9fe692da2117a4786dc27dbdfd620589a4d10a`。
+- [artifacts/selection-review-recovery.json](../artifacts/selection-review-recovery.json)：`75b7f1bfa049030fb6528faa7a07e85cd47bcdb2128499308bfbc5c2ee45c65b`。
+- [artifacts/selection-observation-handoff.md](../artifacts/selection-observation-handoff.md)：`cd06e575ce43cdf6e64a6c6bedd0529bcf2f825b38008fc43fbb8cf10f2910ac`。
+- [artifacts/selection-executor-load.json](../artifacts/selection-executor-load.json)：`768aad93ccbfb06ad6dc33bb9ceff8b73317c100ee7e0b6e915030f302e08727`。
+- [artifacts/selection-verifier-load.json](../artifacts/selection-verifier-load.json)：`2862d6a16d12dac95847032e99c63d7049069c99fe2924835b40542b5dd44c1d`。
+- [evidence/selection-loading-policy.json](../evidence/selection-loading-policy.json)：`0d8be478f326932f79e74e450ab8df4041d852b77328ab74c141415d7fa932e0`。
+- [artifacts/recorder-entry-gate-receipt.json](../artifacts/recorder-entry-gate-receipt.json)：`3194649fd7013fcec03bff2f9bf133eae99d61e30929e040012688685909bffc`。
+- [artifacts/recorder-selection-intake-receipt.json](../artifacts/recorder-selection-intake-receipt.json)：`570ee2c088daf1896d923ef0a38983abef143363499d5316b6d7ea922f0a37de`。
+
+
+## T-AFKG-TS-001-GATE
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | 30件呈批采集`2026-12-08T20:54:17.359267+00:00`；用户批准发生日期2026-12-08（精确未知），原录`2026-12-08T21:38:02.155036+00:00`；本次转录`2026-12-08T21:39:51.599035+00:00`（UTC）。 |
+| 工具·模型版本 | 本次Python stdlib逐30件source/snapshot/长度/SHA及五件前缀核；方法sha256sum chunk5cee00/exit0无漂移。此前实测Python3.12.13、Git2.20.1；模型/宿主可独立验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD=83e5806831068a8ad2e06ab599da65c134d3bb01；新增产物仍untracked（未锚），未提交/推送；本次SHA只标观察字节，不冒充Git blob或产品落地。 |
+| 修正链注记 | 仅追加技术用户门和下一记录供给；转录前30件呈批source/snapshot/长度/SHA一致，五件全部旧前缀保留，原候选/独立报告/呈批快照不改。 |
+| 消费·注销状态 | AFKG-TS-001已消费＋G-AFKG-TS-001用户裁定→下一AFKG-PL-001切片化总计划；U01–08、TS-B01–06、O-TS-01/02及工具化backlog继续待履行，未注销。无总计划/机械片/汇合门预设通过。 |
+| 对账·复审周期注记 | 每门/重入/输入变更核供给/方法/冻结面及影响；当前recorder供给可用、必读SHA一致，其他阶段供给/正式对象判据待根执行者交付；采购/冻结前复查公告责任保留。 |
+| 声明回注指针 | —（切换/降级未触发）；裁定单源selection-gate-approval.json，规范门见gates.md本追加节。 |
+| 范围效果 | 高风险/完整深度全流程仅进入下一总计划。不是机械片、全片汇合、产品编码/安装/服务/业务数据/提交推送发布放行；不建空计划门或预设结果。 |
+
+本次绑定源：
+
+- [用户裁定原源](../artifacts/selection-gate-approval.json)：`7d26c6f5cf3b2b29280d8f7ed998e7cb944702deedf65c9c36a3ea9709c0b1ea`。
+- [30件呈批清单](../evidence/selection-ready-input/manifest.json)：`a2a2975d537a00f0f52f0784e42152e78b05114fc5d79ac6a1297717425389a6`。
+- [技术R1报告](../artifacts/selection-review-r1.md)：`a27bd47636982f5af34ffb4096e5ff61a08cec6720e1aeb8ce83aa347b609caa`。
+
+
+## T-AFKG-PL-001-INTAKE
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | 候选日期2026-12-08；producer原录`2026-12-08T21:46:34.454913+00:00`，executor供给`2026-12-08T21:46:34.454216+00:00`，verifier供给`2026-12-08T21:39:00.669160+00:00`；本次登记发生/记录`2026-12-08T21:49:00.579292+00:00`（UTC），不补造未知精确发生时刻。 |
+| 工具·模型版本 | 本次文件读取、源SHA/交付身份绑定和五件追加前缀检查；此前实测Python3.12.13/Git2.20.1。record方法现值上次sha256sum chunk5cee00/exit0与原加载一致；模型/宿主可独立验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD=83e5806831068a8ad2e06ab599da65c134d3bb01；本轮新产物untracked（未锚），未提交推送；源SHA只标观察字节，不声称Git blob冻结或用户计划门已过。 |
+| 修正链注记 | 技术通过后追加总计划v1登记；本次只新增五规范后缀及本岗回执，原候选/输出/追踪/任务不改。初始技术待门/后续通过历史保持当时身份。 |
+| 消费·注销状态 | AFKG-TS-001已消费进本总计划；AFKG-PL-001未消费为用户放行，待冻结清单/实际独立复核/用户G-AFKG-PL-001。U01–08、B-IN-01、TS-B01–06/O-TS-01/02均继承待履行，未注销。 |
+| 对账·复审周期注记 | 每门/重入核供给/原件/影响域；本门新增模板按两岗位原回执收录，B-IN-01实际独立有界核待冻结后执行。后续每片/汇合/落地重新实派，失供停线。评估owner沿P5归维护者，触发/证据按total-plan§6，不伪造定时任务或N/T实效。 |
+| 声明回注指针 | —（切换/降级未触发）；当前总计划待门见G-AFKG-PL-001。 |
+| 相位与核验限界 | 当前只有总计划候选和编制输出/追踪；IF01–11不是已核汇合清单，O01–18/R/T/X/K/F/G引用存在不证明语义充分或产品完成。未生成plan-r1-input，未实际送检启动verifier，不进机械片/汇合/产品执行。 |
+
+### 总计划登记来源
+
+- [artifacts/total-plan.md](../artifacts/total-plan.md)：`15fd92659a9c46da0266d80634a9747da1cf475f963bb5659a4bc588fa61b086`。
+- [artifacts/plan-outputs.json](../artifacts/plan-outputs.json)：`63ff1faccba9ebc00895677094759d1168778aa265918840c080a6680ae846bb`。
+- [artifacts/plan-traceability.json](../artifacts/plan-traceability.json)：`da55ff78a88b32f3467208749c92a8b17232bba94ba9f761ecbc64a6a6386144`。
+- [artifacts/plan-review-task.md](../artifacts/plan-review-task.md)：`e0a33e2d55dfb044721f1354bad62450b2accd8f0983ea1008c70ea33fea987e`。
+- [artifacts/plan-executor-load.json](../artifacts/plan-executor-load.json)：`d418f44feb9f804c39a6ac8893cb405127ce4ae99e06f4da250bbfba50fe13f9`。
+- [artifacts/plan-verifier-load.json](../artifacts/plan-verifier-load.json)：`460f2a6082218ba3db896de185bf6acaf403f182a0e4e1e956c8b4c9ef88f3af`。
+- [artifacts/producer-plan-v1-receipt.json](../artifacts/producer-plan-v1-receipt.json)：`5e90732d0a2463167a35bd0d650f73f716c6c536568675f331130b180cf759fd`。
+- [artifacts/recorder-selection-gate-receipt.json](../artifacts/recorder-selection-gate-receipt.json)：`6e2d964793da22defe5f9af9c8b56fd4dceb61919fcb3cbe23fb032536fd63ea`。
+- [artifacts/selection-gate-approval.json](../artifacts/selection-gate-approval.json)：`7d26c6f5cf3b2b29280d8f7ed998e7cb944702deedf65c9c36a3ea9709c0b1ea`。
+
+
+## T-AFKG-PL-001-R1-POSTREVIEW
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | 基42件采集`2026-12-08T21:50:01.031236+00:00`；复核`2026-12-08T21:50:36.039786+00:00`至`2026-12-08T22:00:26.885449+00:00`；修订原录`2026-12-08T21:55:51.075555+00:00`，补2件采集`2026-12-08T21:55:51.075957+00:00`；最终44源观察`2026-12-08T22:01:37.325053+00:00`；本次记录`2026-12-08T22:04:52.315806+00:00`（UTC）。 |
+| 工具·模型版本 | 本岗只做MD/JSON/两manifest SHA和绑定、44源快照/长度/摘要及五前缀；此前实测Python3.12.13/Git2.20.1，方法chunk7bf4b7/exit0无漂移。独立30命令归属verifier原JSON；模型/宿主可验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD=83e5806831068a8ad2e06ab599da65c134d3bb01；新增产物untracked（未锚），未提交推送；工作区hash标观察字节，不冒充Git blob或用户冻结门。 |
+| 修正链注记 | 正式42送检后F-PL-01独立检出，执行者另版v2和revision、绑定补2源；当前版本更新为v2，不改原v1/输出/追踪/判据。全部旧五记录保留字节，本次晚到正式task/输入/修正/报告按实际时点追加。 |
+| 消费·注销状态 | 42+2源由独立复核消费，v2首次初判12/12，报告由recorder消费转录；AFKG-PL-001仍待用户G-AFKG-PL-001，不消费为机械片编制放行，未注销。U/TS-B/旧两观测及B-IN/B-PL工具化继续待履行。 |
+| 对账·复审周期注记 | 本门B-IN16核通过只限当前；B-PL-01→O03/S0机械backlog、语义人工，不是永久检查器。逐门供给/输入/变更影响域重核，后续IF五面/18逐条机械片行号/反向意图锚须另产另核；当前记录未以计划数量代真汇合。 |
+| 声明回注指针 | —（无切换/降级；当前待门见G-AFKG-PL-001）。 |
+| 身份/复核限界 | 本次转录前44件source/snapshot/字节/SHA及报告JSON/两manifest整体身份吻合；31实读/禁读0、52人工语义、16加载及真实diff闭合按独立原件归属，recorder不重作技术核验。当前用户未裁定，不进入机械片/汇合/编码/外部效果。 |
+
+### 本次正式及修正来源身份
+
+- [artifacts/total-plan.md](../artifacts/total-plan.md)：`15fd92659a9c46da0266d80634a9747da1cf475f963bb5659a4bc588fa61b086`。
+- [artifacts/total-plan-v2.md](../artifacts/total-plan-v2.md)：`b07655bd38bdb3c607028dd4172ad46fcc68bd9e6c98c828d450603b52c71216`。
+- [artifacts/plan-r1-revision.json](../artifacts/plan-r1-revision.json)：`aa2cc694293c826a94a4013ab117551a7bf54363b6e30d8daff7c6c59f798c30`。
+- [artifacts/plan-outputs.json](../artifacts/plan-outputs.json)：`63ff1faccba9ebc00895677094759d1168778aa265918840c080a6680ae846bb`。
+- [artifacts/plan-traceability.json](../artifacts/plan-traceability.json)：`da55ff78a88b32f3467208749c92a8b17232bba94ba9f761ecbc64a6a6386144`。
+- [artifacts/plan-review-task.md](../artifacts/plan-review-task.md)：`e0a33e2d55dfb044721f1354bad62450b2accd8f0983ea1008c70ea33fea987e`。
+- [evidence/plan-r1-input/manifest.json](../evidence/plan-r1-input/manifest.json)：`a83e9d7cc7ccb7d096aa4c249faed5cd381eecd14770fdc49387734515b35e19`。
+- [evidence/plan-r1-supplement/manifest.json](../evidence/plan-r1-supplement/manifest.json)：`7437250de614d896ec2cced36c546717b024af2d97e2d8acc98efe20c2d7c5c8`。
+- [artifacts/plan-review-r1.md](../artifacts/plan-review-r1.md)：`fba3b5ddb2f76493a86f1e9f8e14054ab5c0e3b91a562af1fbe27a14ebbe9735`。
+- [artifacts/plan-review-r1.json](../artifacts/plan-review-r1.json)：`808272b4d6a893b50871661d0a16da047b015fe24ed001dd145802997701d40c`。
+- [artifacts/plan-executor-load.json](../artifacts/plan-executor-load.json)：`d418f44feb9f804c39a6ac8893cb405127ce4ae99e06f4da250bbfba50fe13f9`。
+- [artifacts/plan-verifier-load.json](../artifacts/plan-verifier-load.json)：`460f2a6082218ba3db896de185bf6acaf403f182a0e4e1e956c8b4c9ef88f3af`。
+- [artifacts/recorder-plan-intake-receipt.json](../artifacts/recorder-plan-intake-receipt.json)：`1b0b4608624532ce11cc1a4056dca8c3e83509caa7d27b2bef412690fb42c32a`。
+
+
+## T-AFKG-PL-001-GATE
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | 34呈批清单采集`2026-12-08T22:05:59.033320+00:00`；用户发生日期2026-12-08（精确未知），原录`2026-12-08T22:24:42.819558+00:00`；本次转录`2026-12-08T22:26:27.918759+00:00`（UTC）。 |
+| 工具·模型版本 | 本次Python stdlib核34源/snapshot/长度/SHA与五前缀，方法sha256sum chunk6ff85b/exit0无漂移；此前实测Python3.12.13/Git2.20.1，模型/宿主独立可验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD=83e5806831068a8ad2e06ab599da65c134d3bb01；新产物untracked（未锚），无提交推送；清单/source SHA为观察字节，非Git blob或现实产品接受。 |
+| 修正链注记 | 本次仅追加用户批准及下一记录供给，34源在追加前与快照完整身份一致；五件旧前缀不变，原v1/v2/报告/呈批快照均不改。总计划v2与O01–18/意图锚随本门作为机械编制冻结继承基准，后续修订走新版本和影响域。 |
+| 消费·注销状态 | AFKG-PL-001已消费＋用户G-AFKG-PL-001→S0–S6机械片编制；片门/全片汇合/执行均未获批准，未落地。U01–08、TS-B01–06、两技术观测、B-IN/B-PL工具化继续未注销。 |
+| 对账·复审周期注记 | 每片/每门/重入核当前岗位/输入/方法/影响域；record当前供给可用，四原方法无漂移；正式片对象与共用规格待根执行者供给，无空门/预设结论。编制需先冻字段/版本/定义/HTTP配置等共用规格，汇合未决0/正反承接另核。 |
+| 声明回注指针 | —（无切换/降级）；用户裁定单源plan-gate-approval.json，规范门见gates.md。 |
+| 范围效果 | 只进入机械片编制与逐片独立复核/用户门；当前无产品编码/安装/服务/业务数据/提交发布外部效果授权。 |
+
+本次裁定源身份：
+
+- [plan-gate-approval.json](../artifacts/plan-gate-approval.json)：`b0c841ca5472b55345e76fe99f318b8c98b3e2383ac94680a84ef2e323c1ba56`。
+- [34件呈批manifest](../evidence/plan-ready-input/manifest.json)：`ed60d4ee214cf90fed29f3219ad9656d043c8a8b6f40cf4ae6402a6ea9de9d1a`。
+- [总计划v2](../artifacts/total-plan-v2.md)：`b07655bd38bdb3c607028dd4172ad46fcc68bd9e6c98c828d450603b52c71216`。
+- [独立R1](../artifacts/plan-review-r1.md)：`fba3b5ddb2f76493a86f1e9f8e14054ab5c0e3b91a562af1fbe27a14ebbe9735`。
+
+
+## 七片机械候选v1登记 · 2026-12-08T23:18:57.316443+00:00
+
+当前仅编制/登记，正式evidence/slices-r1-input/manifest.json待本次登记后生成，尚未送检或启动独立机械片复核。下列七件/七门分别记录，不把共同面或批量呈批当一项无明细放行。旧记录全部保留。
+
+
+### T-AFKG-MS-S0-INTAKE
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | producer交付原录`2026-12-08T23:15:04.978215+00:00`，两岗位供给时点见本阶段assignments；本次登记发生/记录`2026-12-08T23:18:57.316443+00:00`（UTC）。 |
+| 工具·模型版本 | 本岗仅读14件共同/逐片/任务/供给原件与SHA/追加前缀；此前实测Python3.12.13/Git2.20.1，四方法最近6ff85b核无漂移；模型/宿主可验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01；本片和新规范untracked（未锚），无提交推送；源SHA标观察字节。 |
+| 修正链注记 | 总计划已批后新增本片v1计划登记；当前MC1/TT1及45步/18输出均计划声明，不是独立覆盖通过或产品检查。旧五件全部字节保留，不改候选/上游。 |
+| 消费·注销状态 | 前驱总计划已消费到本片编制；本片未消费为用户放行，等待冻结/实际独立报告/本片门。无全片汇合或产品执行，既有U/TS-B/B-IN/B-PL/两技术观测未注销。 |
+| 对账·复审周期注记 | 每片/门/重入核实际供给/方法/输入/影响域；字段/权限/语义变更回相应门并重验所有受影响片及汇合，不由执行者自报最小。测试工具供应缺项停验证，不假称已安装/可运行。 |
+| 声明回注指针 | —（无切换降级）；本片待门G-AFKG-MS-S0。 |
+
+### T-AFKG-MS-S1-INTAKE
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | producer交付原录`2026-12-08T23:15:04.978215+00:00`，两岗位供给时点见本阶段assignments；本次登记发生/记录`2026-12-08T23:18:57.316443+00:00`（UTC）。 |
+| 工具·模型版本 | 本岗仅读14件共同/逐片/任务/供给原件与SHA/追加前缀；此前实测Python3.12.13/Git2.20.1，四方法最近6ff85b核无漂移；模型/宿主可验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01；本片和新规范untracked（未锚），无提交推送；源SHA标观察字节。 |
+| 修正链注记 | 总计划已批后新增本片v1计划登记；当前MC1/TT1及45步/18输出均计划声明，不是独立覆盖通过或产品检查。旧五件全部字节保留，不改候选/上游。 |
+| 消费·注销状态 | 前驱总计划已消费到本片编制；本片未消费为用户放行，等待冻结/实际独立报告/本片门。无全片汇合或产品执行，既有U/TS-B/B-IN/B-PL/两技术观测未注销。 |
+| 对账·复审周期注记 | 每片/门/重入核实际供给/方法/输入/影响域；字段/权限/语义变更回相应门并重验所有受影响片及汇合，不由执行者自报最小。测试工具供应缺项停验证，不假称已安装/可运行。 |
+| 声明回注指针 | —（无切换降级）；本片待门G-AFKG-MS-S1。 |
+
+### T-AFKG-MS-S2-INTAKE
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | producer交付原录`2026-12-08T23:15:04.978215+00:00`，两岗位供给时点见本阶段assignments；本次登记发生/记录`2026-12-08T23:18:57.316443+00:00`（UTC）。 |
+| 工具·模型版本 | 本岗仅读14件共同/逐片/任务/供给原件与SHA/追加前缀；此前实测Python3.12.13/Git2.20.1，四方法最近6ff85b核无漂移；模型/宿主可验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01；本片和新规范untracked（未锚），无提交推送；源SHA标观察字节。 |
+| 修正链注记 | 总计划已批后新增本片v1计划登记；当前MC1/TT1及45步/18输出均计划声明，不是独立覆盖通过或产品检查。旧五件全部字节保留，不改候选/上游。 |
+| 消费·注销状态 | 前驱总计划已消费到本片编制；本片未消费为用户放行，等待冻结/实际独立报告/本片门。无全片汇合或产品执行，既有U/TS-B/B-IN/B-PL/两技术观测未注销。 |
+| 对账·复审周期注记 | 每片/门/重入核实际供给/方法/输入/影响域；字段/权限/语义变更回相应门并重验所有受影响片及汇合，不由执行者自报最小。测试工具供应缺项停验证，不假称已安装/可运行。 |
+| 声明回注指针 | —（无切换降级）；本片待门G-AFKG-MS-S2。 |
+
+### T-AFKG-MS-S3-INTAKE
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | producer交付原录`2026-12-08T23:15:04.978215+00:00`，两岗位供给时点见本阶段assignments；本次登记发生/记录`2026-12-08T23:18:57.316443+00:00`（UTC）。 |
+| 工具·模型版本 | 本岗仅读14件共同/逐片/任务/供给原件与SHA/追加前缀；此前实测Python3.12.13/Git2.20.1，四方法最近6ff85b核无漂移；模型/宿主可验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01；本片和新规范untracked（未锚），无提交推送；源SHA标观察字节。 |
+| 修正链注记 | 总计划已批后新增本片v1计划登记；当前MC1/TT1及45步/18输出均计划声明，不是独立覆盖通过或产品检查。旧五件全部字节保留，不改候选/上游。 |
+| 消费·注销状态 | 前驱总计划已消费到本片编制；本片未消费为用户放行，等待冻结/实际独立报告/本片门。无全片汇合或产品执行，既有U/TS-B/B-IN/B-PL/两技术观测未注销。 |
+| 对账·复审周期注记 | 每片/门/重入核实际供给/方法/输入/影响域；字段/权限/语义变更回相应门并重验所有受影响片及汇合，不由执行者自报最小。测试工具供应缺项停验证，不假称已安装/可运行。 |
+| 声明回注指针 | —（无切换降级）；本片待门G-AFKG-MS-S3。 |
+
+### T-AFKG-MS-S4-INTAKE
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | producer交付原录`2026-12-08T23:15:04.978215+00:00`，两岗位供给时点见本阶段assignments；本次登记发生/记录`2026-12-08T23:18:57.316443+00:00`（UTC）。 |
+| 工具·模型版本 | 本岗仅读14件共同/逐片/任务/供给原件与SHA/追加前缀；此前实测Python3.12.13/Git2.20.1，四方法最近6ff85b核无漂移；模型/宿主可验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01；本片和新规范untracked（未锚），无提交推送；源SHA标观察字节。 |
+| 修正链注记 | 总计划已批后新增本片v1计划登记；当前MC1/TT1及45步/18输出均计划声明，不是独立覆盖通过或产品检查。旧五件全部字节保留，不改候选/上游。 |
+| 消费·注销状态 | 前驱总计划已消费到本片编制；本片未消费为用户放行，等待冻结/实际独立报告/本片门。无全片汇合或产品执行，既有U/TS-B/B-IN/B-PL/两技术观测未注销。 |
+| 对账·复审周期注记 | 每片/门/重入核实际供给/方法/输入/影响域；字段/权限/语义变更回相应门并重验所有受影响片及汇合，不由执行者自报最小。测试工具供应缺项停验证，不假称已安装/可运行。 |
+| 声明回注指针 | —（无切换降级）；本片待门G-AFKG-MS-S4。 |
+
+### T-AFKG-MS-S5-INTAKE
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | producer交付原录`2026-12-08T23:15:04.978215+00:00`，两岗位供给时点见本阶段assignments；本次登记发生/记录`2026-12-08T23:18:57.316443+00:00`（UTC）。 |
+| 工具·模型版本 | 本岗仅读14件共同/逐片/任务/供给原件与SHA/追加前缀；此前实测Python3.12.13/Git2.20.1，四方法最近6ff85b核无漂移；模型/宿主可验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01；本片和新规范untracked（未锚），无提交推送；源SHA标观察字节。 |
+| 修正链注记 | 总计划已批后新增本片v1计划登记；当前MC1/TT1及45步/18输出均计划声明，不是独立覆盖通过或产品检查。旧五件全部字节保留，不改候选/上游。 |
+| 消费·注销状态 | 前驱总计划已消费到本片编制；本片未消费为用户放行，等待冻结/实际独立报告/本片门。无全片汇合或产品执行，既有U/TS-B/B-IN/B-PL/两技术观测未注销。 |
+| 对账·复审周期注记 | 每片/门/重入核实际供给/方法/输入/影响域；字段/权限/语义变更回相应门并重验所有受影响片及汇合，不由执行者自报最小。测试工具供应缺项停验证，不假称已安装/可运行。 |
+| 声明回注指针 | —（无切换降级）；本片待门G-AFKG-MS-S5。 |
+
+### T-AFKG-MS-S6-INTAKE
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | producer交付原录`2026-12-08T23:15:04.978215+00:00`，两岗位供给时点见本阶段assignments；本次登记发生/记录`2026-12-08T23:18:57.316443+00:00`（UTC）。 |
+| 工具·模型版本 | 本岗仅读14件共同/逐片/任务/供给原件与SHA/追加前缀；此前实测Python3.12.13/Git2.20.1，四方法最近6ff85b核无漂移；模型/宿主可验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01；本片和新规范untracked（未锚），无提交推送；源SHA标观察字节。 |
+| 修正链注记 | 总计划已批后新增本片v1计划登记；当前MC1/TT1及45步/18输出均计划声明，不是独立覆盖通过或产品检查。旧五件全部字节保留，不改候选/上游。 |
+| 消费·注销状态 | 前驱总计划已消费到本片编制；本片未消费为用户放行，等待冻结/实际独立报告/本片门。无全片汇合或产品执行，既有U/TS-B/B-IN/B-PL/两技术观测未注销。 |
+| 对账·复审周期注记 | 每片/门/重入核实际供给/方法/输入/影响域；字段/权限/语义变更回相应门并重验所有受影响片及汇合，不由执行者自报最小。测试工具供应缺项停验证，不假称已安装/可运行。 |
+| 声明回注指针 | —（无切换降级）；本片待门G-AFKG-MS-S6。 |
+
+### 本批登记来源身份
+
+- [artifacts/mechanical/README.md](../artifacts/mechanical/README.md)：`8160c9215a6f67b730a4bcfacff6b79f66c6ab4dbb06ed47bd93d3726e1215cd`。
+- [artifacts/mechanical/S0.md](../artifacts/mechanical/S0.md)：`77e9a8286e6a0a585b55669f0ad4f9b60f7cf9cb3764e48ed3c008417080eead`。
+- [artifacts/mechanical/S1.md](../artifacts/mechanical/S1.md)：`956bf8a409eb26f40f7b2ce59ed47006e092f946337ddc267bb4364937cd10cf`。
+- [artifacts/mechanical/S2.md](../artifacts/mechanical/S2.md)：`71626b0e4787355081f576daffb017fbaa16b7dbb667faec141a6abb439ae211`。
+- [artifacts/mechanical/S3.md](../artifacts/mechanical/S3.md)：`34fe2ce922d0948ccd2c634ed333b2dfd69200687a16bd1013e2bcc2f300f002`。
+- [artifacts/mechanical/S4.md](../artifacts/mechanical/S4.md)：`de544b1895ef54f00288cae235fd7da5b353db5c8b828e2eff064ba9c54f6850`。
+- [artifacts/mechanical/S5.md](../artifacts/mechanical/S5.md)：`a2a6806461a3c107ed551ee016c13a4e00fe8a39cd6f2bc61888d0a34a82e1d4`。
+- [artifacts/mechanical/S6.md](../artifacts/mechanical/S6.md)：`26b774c436799be4684f1d63d75164d9b401c7dc5e6538494c4990aade60c584`。
+- [artifacts/mechanical/command-fields.json](../artifacts/mechanical/command-fields.json)：`a5f479ab177a2f327fa2d5bdbc36686ebc2f8e82984d8ef0bd337dabaabc8c2e`。
+- [artifacts/mechanical/contracts.md](../artifacts/mechanical/contracts.md)：`2bb5e75843fd48e01997482760ab9a3178383d239ea439dab6559a85cfbd454b`。
+- [artifacts/mechanical/domain-fields.json](../artifacts/mechanical/domain-fields.json)：`f3efe6022f6ba0c80f32d4d0ce63f5d787a1a1c1589bbe920a06068bcfccb12b`。
+- [artifacts/mechanical/resources.json](../artifacts/mechanical/resources.json)：`1e0dd73380d517dde4e56ed0e79812468a8b63098768b0c23d8c2f6c6b2f8b06`。
+- [artifacts/mechanical/slice-index.json](../artifacts/mechanical/slice-index.json)：`aa7d3675244cfced5cf83717cc3e509777315ce1a39b9b44f1edda5f1ba93c48`。
+- [artifacts/mechanical/test-tools.md](../artifacts/mechanical/test-tools.md)：`27725ad9d4306dbb8f08716816f66845d9b41b48c86df77ea67a903b82899080`。
+- [artifacts/slices-review-task.md](../artifacts/slices-review-task.md)：`dd6cd040094b278384a0347fac01aea1111ea161cd90cbff542e832337eefaa4`。
+- [artifacts/slices-executor-load.json](../artifacts/slices-executor-load.json)：`e94cd019abef94e1f8bdbb183d10add6b4e8b2a50ae85639d967a9fd5530d62b`。
+- [artifacts/slices-verifier-load.json](../artifacts/slices-verifier-load.json)：`4e1614cc3116ff712e6a0d58e2e8c1aaee93fd9192946b181d83dc303714e99d`。
+- [evidence/slices-loading-policy.json](../evidence/slices-loading-policy.json)：`92bb23278526cb18c16e911fe76f97190e8d81092872410105b7b8379c0834a4`。
+- [artifacts/producer-slices-v1-receipt.json](../artifacts/producer-slices-v1-receipt.json)：`01322b49d17f3acd92eafc9997c53b1e5a019032e2e11d78c43b2e948921a246`。
+- [artifacts/recorder-plan-gate-receipt.json](../artifacts/recorder-plan-gate-receipt.json)：`d758e22378681b66c71d383f885eba68c5cbce95a095952fd57590464efdb654`。
+- [artifacts/plan-gate-approval.json](../artifacts/plan-gate-approval.json)：`b0c841ca5472b55345e76fe99f318b8c98b3e2383ac94680a84ef2e323c1ba56`。
+
+
+## 七片候选自修订v2／MC2登记 · 2026-12-08T23:28:50.129117+00:00
+
+本节按[slices-pre-review-revision.json](../artifacts/slices-pre-review-revision.json)、[v2交付原件](../artifacts/producer-slices-v2-receipt.json)及[新任务](../artifacts/slices-review-task-v2.md)追加。首次独立发送前执行者自修订，**不是独立发现/闭合或通过**。旧mechanical/14件v1、初始84件清单/快照及规范旧字节保留，当前采用待检候选路径mechanical-v2/。
+
+
+### T-AFKG-MS-S0-V2-INTAKE
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | 自修订原录`2026-12-08T23:26:17.400835+00:00`、v2交付`2026-12-08T23:26:17.401063+00:00`；记录`2026-12-08T23:28:50.129117+00:00`（UTC）。 |
+| 工具·模型版本 | 本岗读取修订/新任务及14文件字节/文本差异、来源SHA和追加前缀；非技术复核。此前Python3.12.13/Git2.20.1实测，模型/宿主可验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01；新v2/规范untracked（未锚），未提交推送；源SHA仅观察字节。 |
+| 修正链注记 | 旧mechanical/v1保留，当前mechanical-v2/MC2；目标/epoch及S2反例按执行原源修改，MS-C v1/TT1/45步/18输出分配不变；无独立结论被改写。 |
+| 消费·注销状态 | v1转历史版本，当前v2待正式冻结/独立复核/本片用户门；无片门/汇合/执行消费或义务注销。 |
+| 对账·复审周期注记 | 旧84规范快照按前缀核，不宣称追加后整文件同旧SHA；下一正式清单必须绑定v2/MC2与新规范当前字节。逐门供给/身份/影响域及所有U/B/观察义务继续。 |
+| 声明回注指针 | —（无切换降级）；当前G-AFKG-MS-S0默认挂起。 |
+
+### T-AFKG-MS-S1-V2-INTAKE
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | 自修订原录`2026-12-08T23:26:17.400835+00:00`、v2交付`2026-12-08T23:26:17.401063+00:00`；记录`2026-12-08T23:28:50.129117+00:00`（UTC）。 |
+| 工具·模型版本 | 本岗读取修订/新任务及14文件字节/文本差异、来源SHA和追加前缀；非技术复核。此前Python3.12.13/Git2.20.1实测，模型/宿主可验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01；新v2/规范untracked（未锚），未提交推送；源SHA仅观察字节。 |
+| 修正链注记 | 旧mechanical/v1保留，当前mechanical-v2/MC2；目标/epoch及S2反例按执行原源修改，MS-C v1/TT1/45步/18输出分配不变；无独立结论被改写。 |
+| 消费·注销状态 | v1转历史版本，当前v2待正式冻结/独立复核/本片用户门；无片门/汇合/执行消费或义务注销。 |
+| 对账·复审周期注记 | 旧84规范快照按前缀核，不宣称追加后整文件同旧SHA；下一正式清单必须绑定v2/MC2与新规范当前字节。逐门供给/身份/影响域及所有U/B/观察义务继续。 |
+| 声明回注指针 | —（无切换降级）；当前G-AFKG-MS-S1默认挂起。 |
+
+### T-AFKG-MS-S2-V2-INTAKE
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | 自修订原录`2026-12-08T23:26:17.400835+00:00`、v2交付`2026-12-08T23:26:17.401063+00:00`；记录`2026-12-08T23:28:50.129117+00:00`（UTC）。 |
+| 工具·模型版本 | 本岗读取修订/新任务及14文件字节/文本差异、来源SHA和追加前缀；非技术复核。此前Python3.12.13/Git2.20.1实测，模型/宿主可验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01；新v2/规范untracked（未锚），未提交推送；源SHA仅观察字节。 |
+| 修正链注记 | 旧mechanical/v1保留，当前mechanical-v2/MC2；目标/epoch及S2反例按执行原源修改，MS-C v1/TT1/45步/18输出分配不变；无独立结论被改写。 |
+| 消费·注销状态 | v1转历史版本，当前v2待正式冻结/独立复核/本片用户门；无片门/汇合/执行消费或义务注销。 |
+| 对账·复审周期注记 | 旧84规范快照按前缀核，不宣称追加后整文件同旧SHA；下一正式清单必须绑定v2/MC2与新规范当前字节。逐门供给/身份/影响域及所有U/B/观察义务继续。 |
+| 声明回注指针 | —（无切换降级）；当前G-AFKG-MS-S2默认挂起。 |
+
+### T-AFKG-MS-S3-V2-INTAKE
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | 自修订原录`2026-12-08T23:26:17.400835+00:00`、v2交付`2026-12-08T23:26:17.401063+00:00`；记录`2026-12-08T23:28:50.129117+00:00`（UTC）。 |
+| 工具·模型版本 | 本岗读取修订/新任务及14文件字节/文本差异、来源SHA和追加前缀；非技术复核。此前Python3.12.13/Git2.20.1实测，模型/宿主可验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01；新v2/规范untracked（未锚），未提交推送；源SHA仅观察字节。 |
+| 修正链注记 | 旧mechanical/v1保留，当前mechanical-v2/MC2；目标/epoch及S2反例按执行原源修改，MS-C v1/TT1/45步/18输出分配不变；无独立结论被改写。 |
+| 消费·注销状态 | v1转历史版本，当前v2待正式冻结/独立复核/本片用户门；无片门/汇合/执行消费或义务注销。 |
+| 对账·复审周期注记 | 旧84规范快照按前缀核，不宣称追加后整文件同旧SHA；下一正式清单必须绑定v2/MC2与新规范当前字节。逐门供给/身份/影响域及所有U/B/观察义务继续。 |
+| 声明回注指针 | —（无切换降级）；当前G-AFKG-MS-S3默认挂起。 |
+
+### T-AFKG-MS-S4-V2-INTAKE
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | 自修订原录`2026-12-08T23:26:17.400835+00:00`、v2交付`2026-12-08T23:26:17.401063+00:00`；记录`2026-12-08T23:28:50.129117+00:00`（UTC）。 |
+| 工具·模型版本 | 本岗读取修订/新任务及14文件字节/文本差异、来源SHA和追加前缀；非技术复核。此前Python3.12.13/Git2.20.1实测，模型/宿主可验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01；新v2/规范untracked（未锚），未提交推送；源SHA仅观察字节。 |
+| 修正链注记 | 旧mechanical/v1保留，当前mechanical-v2/MC2；目标/epoch及S2反例按执行原源修改，MS-C v1/TT1/45步/18输出分配不变；无独立结论被改写。 |
+| 消费·注销状态 | v1转历史版本，当前v2待正式冻结/独立复核/本片用户门；无片门/汇合/执行消费或义务注销。 |
+| 对账·复审周期注记 | 旧84规范快照按前缀核，不宣称追加后整文件同旧SHA；下一正式清单必须绑定v2/MC2与新规范当前字节。逐门供给/身份/影响域及所有U/B/观察义务继续。 |
+| 声明回注指针 | —（无切换降级）；当前G-AFKG-MS-S4默认挂起。 |
+
+### T-AFKG-MS-S5-V2-INTAKE
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | 自修订原录`2026-12-08T23:26:17.400835+00:00`、v2交付`2026-12-08T23:26:17.401063+00:00`；记录`2026-12-08T23:28:50.129117+00:00`（UTC）。 |
+| 工具·模型版本 | 本岗读取修订/新任务及14文件字节/文本差异、来源SHA和追加前缀；非技术复核。此前Python3.12.13/Git2.20.1实测，模型/宿主可验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01；新v2/规范untracked（未锚），未提交推送；源SHA仅观察字节。 |
+| 修正链注记 | 旧mechanical/v1保留，当前mechanical-v2/MC2；目标/epoch及S2反例按执行原源修改，MS-C v1/TT1/45步/18输出分配不变；无独立结论被改写。 |
+| 消费·注销状态 | v1转历史版本，当前v2待正式冻结/独立复核/本片用户门；无片门/汇合/执行消费或义务注销。 |
+| 对账·复审周期注记 | 旧84规范快照按前缀核，不宣称追加后整文件同旧SHA；下一正式清单必须绑定v2/MC2与新规范当前字节。逐门供给/身份/影响域及所有U/B/观察义务继续。 |
+| 声明回注指针 | —（无切换降级）；当前G-AFKG-MS-S5默认挂起。 |
+
+### T-AFKG-MS-S6-V2-INTAKE
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | 自修订原录`2026-12-08T23:26:17.400835+00:00`、v2交付`2026-12-08T23:26:17.401063+00:00`；记录`2026-12-08T23:28:50.129117+00:00`（UTC）。 |
+| 工具·模型版本 | 本岗读取修订/新任务及14文件字节/文本差异、来源SHA和追加前缀；非技术复核。此前Python3.12.13/Git2.20.1实测，模型/宿主可验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01；新v2/规范untracked（未锚），未提交推送；源SHA仅观察字节。 |
+| 修正链注记 | 旧mechanical/v1保留，当前mechanical-v2/MC2；目标/epoch及S2反例按执行原源修改，MS-C v1/TT1/45步/18输出分配不变；无独立结论被改写。 |
+| 消费·注销状态 | v1转历史版本，当前v2待正式冻结/独立复核/本片用户门；无片门/汇合/执行消费或义务注销。 |
+| 对账·复审周期注记 | 旧84规范快照按前缀核，不宣称追加后整文件同旧SHA；下一正式清单必须绑定v2/MC2与新规范当前字节。逐门供给/身份/影响域及所有U/B/观察义务继续。 |
+| 声明回注指针 | —（无切换降级）；当前G-AFKG-MS-S6默认挂起。 |
+
+### 本次v2来源身份
+
+- [artifacts/mechanical-v2/README.md](../artifacts/mechanical-v2/README.md)：`8473e5135998a297a39c3dcb3d70537e015fefc0c50e146d5cf11dc620a6ad27`。
+- [artifacts/mechanical-v2/S0.md](../artifacts/mechanical-v2/S0.md)：`8f1a99c9a6b6a667c737f82d16e4c5d1542553641ca5168cdaaf841f711a1f1f`。
+- [artifacts/mechanical-v2/S1.md](../artifacts/mechanical-v2/S1.md)：`266deab57181767e5631b01cc0390e585c55598cb6adb1e0e42a0c1bc4c2d5c7`。
+- [artifacts/mechanical-v2/S2.md](../artifacts/mechanical-v2/S2.md)：`95edd90cc6ce0a89ae237b1e71908a78d1772495ac3ed4daefa5fd34cf917996`。
+- [artifacts/mechanical-v2/S3.md](../artifacts/mechanical-v2/S3.md)：`e363cb7c8e0b738c8f7aea3eab0edca796c3dd2e43a6d3b54fac7eab3e84f78e`。
+- [artifacts/mechanical-v2/S4.md](../artifacts/mechanical-v2/S4.md)：`c7b110f8bfdcf5b8a5a0f9834d4026e0a57bdd16ffc26a8d385092c787443e12`。
+- [artifacts/mechanical-v2/S5.md](../artifacts/mechanical-v2/S5.md)：`ebdc677c61b3fcc933d9c8233af947b407636a4fb54e1cea731d34b874dc6346`。
+- [artifacts/mechanical-v2/S6.md](../artifacts/mechanical-v2/S6.md)：`1a549d7e684f796c964c673ef3bb64a7d0a17acccdb414b76dd49d545125611b`。
+- [artifacts/mechanical-v2/command-fields.json](../artifacts/mechanical-v2/command-fields.json)：`0775a9ea6d48b98aca528dea957aab9d8d4e7a8e35c0f6a809931becedf9126f`。
+- [artifacts/mechanical-v2/contracts.md](../artifacts/mechanical-v2/contracts.md)：`a484367909ff49247b80416eb104a25fd0e69f0e90f5c00316c35981b8d5917f`。
+- [artifacts/mechanical-v2/domain-fields.json](../artifacts/mechanical-v2/domain-fields.json)：`42d4970a02b307387543ff88ca6d4ffb4ccdf8865d4e39d69970dc4d19d6a389`。
+- [artifacts/mechanical-v2/resources.json](../artifacts/mechanical-v2/resources.json)：`1e0dd73380d517dde4e56ed0e79812468a8b63098768b0c23d8c2f6c6b2f8b06`。
+- [artifacts/mechanical-v2/slice-index.json](../artifacts/mechanical-v2/slice-index.json)：`6d4f7c5d277f9d74ccb7513cd13833cb9e2e8755bac6d48bf91510ffa3a06a58`。
+- [artifacts/mechanical-v2/test-tools.md](../artifacts/mechanical-v2/test-tools.md)：`27725ad9d4306dbb8f08716816f66845d9b41b48c86df77ea67a903b82899080`。
+- [artifacts/slices-pre-review-revision.json](../artifacts/slices-pre-review-revision.json)：`3f0ebc1256c8f4bf9a050d3b683f1d11e5d8988d72b9f279bea058c2e1931ab4`。
+- [artifacts/producer-slices-v2-receipt.json](../artifacts/producer-slices-v2-receipt.json)：`011e5cf6eae2476f917e5e37b639d88b2b15d2350b874fb6feba4b293c9bbf6e`。
+- [artifacts/slices-review-task-v2.md](../artifacts/slices-review-task-v2.md)：`0b515cd31772bb6550b2558a29b88add88931f9a64b02cef6420f53f25f4bb9d`。
+- [evidence/slices-r1-input/manifest.json](../evidence/slices-r1-input/manifest.json)：`efcd5a13c7f1348661543f7abc1388a036474c7ad65a5058e2c15e8fbd0c374b`。
+- [evidence/slices-load-supplement/manifest.json](../evidence/slices-load-supplement/manifest.json)：`fbd2ba6d4be50e80121b273655dba135b3ba6582661140d306de4c5f4f0fca13`。
+- [artifacts/plan-verifier-load.json](../artifacts/plan-verifier-load.json)：`460f2a6082218ba3db896de185bf6acaf403f182a0e4e1e956c8b4c9ef88f3af`。
+- [artifacts/recorder-slices-intake-receipt.json](../artifacts/recorder-slices-intake-receipt.json)：`f4944754e4779daae053622936d286489c0c89bab02f014a05a9118e8ec49707`。
+
+
+## 七片R1正式转录／当前v4 · 2026-12-09T00:06:08.561660+00:00
+
+当前对象AFKG-MS-S0..S6 v4／MC4／RC2／TT1。本次独立初判源仅为[slices-review-r1.md](../artifacts/slices-review-r1.md)、[JSON](../artifacts/slices-review-r1.json)、[97命令原账](../artifacts/slices-review-r1-tools.json)。记录岗只按原件转录，不代用户逐门裁定，不作新技术复核。
+
+| 字段 | 值 |
+|---|---|
+| 迟录说明 | v3/v4此前未进入五表，本次按正式报告和修订原源补录其发生时点；此前五表保持v2候选状态是当时记录事实，不能伪装v3/v4当时已登记。 |
+| v1→v2历史 | producer R0送独立前自修订已在此前登记，v1从未独立送检，不当独立发现。当前正式基输入105件为v2/MC2。 |
+| v2→v3／MC3/RC1 | 执行修订原录`2026-12-08T23:48:17.540861+00:00`，绑定105件基清单，新增18件补面；修四项中等共享机械契约缺口，全部七片重判而非按producer影响列表缩小范围。闭合依据归独立报告，不归producer修订声明。 |
+| v3→v4／MC4/RC2 | 执行修订原录`2026-12-08T23:51:48.498066+00:00`，新增18件补面；v3一项轻微HEAD总则/路由例外矛盾另记F-MS-05，v4调整RC2规则及S5冷/热/304反例，其余四项修订实质不变。producer提示来源与独立确认分别保留。 |
+| 当前供给单件补面 | 2026-12-08T23:53:52.145913+00:00新增recorder当前供给1件；不是只凭实例存在推定可用，不表示当时已开始转录。 |
+| 原件/快照纪律 | 105＋18＋18＋1=142主输入和6官方raw本次追加前身份匹配；旧84四规范只保留旧快照前缀，追加后整文件SHA不等旧值。v1/v2/v3及全部快照/原报告不倒写。 |
+
+### T-AFKG-MS-S0-R1-POSTREVIEW
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | v3修订`2026-12-08T23:48:17.540861+00:00`、v4修订`2026-12-08T23:51:48.498066+00:00`；复核`2026-12-08T23:33:45.719047+00:00`至`2026-12-09T00:00:45.910394+00:00`；规范补录`2026-12-09T00:06:08.561660+00:00`（UTC），未伪造v3/v4当时已登记。 |
+| 工具·模型版本 | 本岗核三原件/142源快照/6raw字节身份、四方法SHA与五前缀；原97命令工具账归verifier；此前实测Python3.12.13/Git2.20.1，模型/宿主版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01；新增文件untracked（未锚），未提交推送，源SHA仅观察字节，非Git blob或现实产品接受。 |
+| 修正链注记 | 本片v2→v3→v4及共享MC4/RC2修正按正式原件此次补记；旧源/规范全部保留，初判首次转录不冒称当时已经落表。 |
+| 消费·注销状态 | 本片候选由独立复核消费初判，报告由recorder消费转录；用户G-AFKG-MS-S0未消费为放行/未注销义务。完成≠落地，未汇合/未执行。 |
+| 对账·复审周期注记 | 所有U/TS-B/B-IN/B-PL/O-TS及F-MS机械化backlog继续。每门重核供给/身份/影响域；未来实际工具/权限/资源/平台须原证据，不将计划闭合算实现完成。 |
+| 声明回注指针 | 无切换/降级；一般待门G-AFKG-MS-S0；修正/原source身份见本次回执。 |
+
+### T-AFKG-MS-S1-R1-POSTREVIEW
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | v3修订`2026-12-08T23:48:17.540861+00:00`、v4修订`2026-12-08T23:51:48.498066+00:00`；复核`2026-12-08T23:33:45.719047+00:00`至`2026-12-09T00:00:45.910394+00:00`；规范补录`2026-12-09T00:06:08.561660+00:00`（UTC），未伪造v3/v4当时已登记。 |
+| 工具·模型版本 | 本岗核三原件/142源快照/6raw字节身份、四方法SHA与五前缀；原97命令工具账归verifier；此前实测Python3.12.13/Git2.20.1，模型/宿主版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01；新增文件untracked（未锚），未提交推送，源SHA仅观察字节，非Git blob或现实产品接受。 |
+| 修正链注记 | 本片v2→v3→v4及共享MC4/RC2修正按正式原件此次补记；旧源/规范全部保留，初判首次转录不冒称当时已经落表。 |
+| 消费·注销状态 | 本片候选由独立复核消费初判，报告由recorder消费转录；用户G-AFKG-MS-S1未消费为放行/未注销义务。完成≠落地，未汇合/未执行。 |
+| 对账·复审周期注记 | 所有U/TS-B/B-IN/B-PL/O-TS及F-MS机械化backlog继续。每门重核供给/身份/影响域；未来实际工具/权限/资源/平台须原证据，不将计划闭合算实现完成。 |
+| 声明回注指针 | 无切换/降级；一般待门G-AFKG-MS-S1；修正/原source身份见本次回执。 |
+
+### T-AFKG-MS-S2-R1-POSTREVIEW
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | v3修订`2026-12-08T23:48:17.540861+00:00`、v4修订`2026-12-08T23:51:48.498066+00:00`；复核`2026-12-08T23:33:45.719047+00:00`至`2026-12-09T00:00:45.910394+00:00`；规范补录`2026-12-09T00:06:08.561660+00:00`（UTC），未伪造v3/v4当时已登记。 |
+| 工具·模型版本 | 本岗核三原件/142源快照/6raw字节身份、四方法SHA与五前缀；原97命令工具账归verifier；此前实测Python3.12.13/Git2.20.1，模型/宿主版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01；新增文件untracked（未锚），未提交推送，源SHA仅观察字节，非Git blob或现实产品接受。 |
+| 修正链注记 | 本片v2→v3→v4及共享MC4/RC2修正按正式原件此次补记；旧源/规范全部保留，初判首次转录不冒称当时已经落表。 |
+| 消费·注销状态 | 本片候选由独立复核消费初判，报告由recorder消费转录；用户G-AFKG-MS-S2未消费为放行/未注销义务。完成≠落地，未汇合/未执行。 |
+| 对账·复审周期注记 | 所有U/TS-B/B-IN/B-PL/O-TS及F-MS机械化backlog继续。每门重核供给/身份/影响域；未来实际工具/权限/资源/平台须原证据，不将计划闭合算实现完成。 |
+| 声明回注指针 | 无切换/降级；一般待门G-AFKG-MS-S2；修正/原source身份见本次回执。 |
+
+### T-AFKG-MS-S3-R1-POSTREVIEW
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | v3修订`2026-12-08T23:48:17.540861+00:00`、v4修订`2026-12-08T23:51:48.498066+00:00`；复核`2026-12-08T23:33:45.719047+00:00`至`2026-12-09T00:00:45.910394+00:00`；规范补录`2026-12-09T00:06:08.561660+00:00`（UTC），未伪造v3/v4当时已登记。 |
+| 工具·模型版本 | 本岗核三原件/142源快照/6raw字节身份、四方法SHA与五前缀；原97命令工具账归verifier；此前实测Python3.12.13/Git2.20.1，模型/宿主版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01；新增文件untracked（未锚），未提交推送，源SHA仅观察字节，非Git blob或现实产品接受。 |
+| 修正链注记 | 本片v2→v3→v4及共享MC4/RC2修正按正式原件此次补记；旧源/规范全部保留，初判首次转录不冒称当时已经落表。 |
+| 消费·注销状态 | 本片候选由独立复核消费初判，报告由recorder消费转录；用户G-AFKG-MS-S3未消费为放行/未注销义务。完成≠落地，未汇合/未执行。 |
+| 对账·复审周期注记 | 所有U/TS-B/B-IN/B-PL/O-TS及F-MS机械化backlog继续。每门重核供给/身份/影响域；未来实际工具/权限/资源/平台须原证据，不将计划闭合算实现完成。 |
+| 声明回注指针 | 无切换/降级；一般待门G-AFKG-MS-S3；修正/原source身份见本次回执。 |
+
+### T-AFKG-MS-S4-R1-POSTREVIEW
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | v3修订`2026-12-08T23:48:17.540861+00:00`、v4修订`2026-12-08T23:51:48.498066+00:00`；复核`2026-12-08T23:33:45.719047+00:00`至`2026-12-09T00:00:45.910394+00:00`；规范补录`2026-12-09T00:06:08.561660+00:00`（UTC），未伪造v3/v4当时已登记。 |
+| 工具·模型版本 | 本岗核三原件/142源快照/6raw字节身份、四方法SHA与五前缀；原97命令工具账归verifier；此前实测Python3.12.13/Git2.20.1，模型/宿主版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01；新增文件untracked（未锚），未提交推送，源SHA仅观察字节，非Git blob或现实产品接受。 |
+| 修正链注记 | 本片v2→v3→v4及共享MC4/RC2修正按正式原件此次补记；旧源/规范全部保留，初判首次转录不冒称当时已经落表。 |
+| 消费·注销状态 | 本片候选由独立复核消费初判，报告由recorder消费转录；用户G-AFKG-MS-S4未消费为放行/未注销义务。完成≠落地，未汇合/未执行。 |
+| 对账·复审周期注记 | 所有U/TS-B/B-IN/B-PL/O-TS及F-MS机械化backlog继续。每门重核供给/身份/影响域；未来实际工具/权限/资源/平台须原证据，不将计划闭合算实现完成。 |
+| 声明回注指针 | 无切换/降级；一般待门G-AFKG-MS-S4；修正/原source身份见本次回执。 |
+
+### T-AFKG-MS-S5-R1-POSTREVIEW
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | v3修订`2026-12-08T23:48:17.540861+00:00`、v4修订`2026-12-08T23:51:48.498066+00:00`；复核`2026-12-08T23:33:45.719047+00:00`至`2026-12-09T00:00:45.910394+00:00`；规范补录`2026-12-09T00:06:08.561660+00:00`（UTC），未伪造v3/v4当时已登记。 |
+| 工具·模型版本 | 本岗核三原件/142源快照/6raw字节身份、四方法SHA与五前缀；原97命令工具账归verifier；此前实测Python3.12.13/Git2.20.1，模型/宿主版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01；新增文件untracked（未锚），未提交推送，源SHA仅观察字节，非Git blob或现实产品接受。 |
+| 修正链注记 | 本片v2→v3→v4及共享MC4/RC2修正按正式原件此次补记；旧源/规范全部保留，初判首次转录不冒称当时已经落表。 |
+| 消费·注销状态 | 本片候选由独立复核消费初判，报告由recorder消费转录；用户G-AFKG-MS-S5未消费为放行/未注销义务。完成≠落地，未汇合/未执行。 |
+| 对账·复审周期注记 | 所有U/TS-B/B-IN/B-PL/O-TS及F-MS机械化backlog继续。每门重核供给/身份/影响域；未来实际工具/权限/资源/平台须原证据，不将计划闭合算实现完成。 |
+| 声明回注指针 | 无切换/降级；一般待门G-AFKG-MS-S5；修正/原source身份见本次回执。 |
+
+### T-AFKG-MS-S6-R1-POSTREVIEW
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | v3修订`2026-12-08T23:48:17.540861+00:00`、v4修订`2026-12-08T23:51:48.498066+00:00`；复核`2026-12-08T23:33:45.719047+00:00`至`2026-12-09T00:00:45.910394+00:00`；规范补录`2026-12-09T00:06:08.561660+00:00`（UTC），未伪造v3/v4当时已登记。 |
+| 工具·模型版本 | 本岗核三原件/142源快照/6raw字节身份、四方法SHA与五前缀；原97命令工具账归verifier；此前实测Python3.12.13/Git2.20.1，模型/宿主版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01；新增文件untracked（未锚），未提交推送，源SHA仅观察字节，非Git blob或现实产品接受。 |
+| 修正链注记 | 本片v2→v3→v4及共享MC4/RC2修正按正式原件此次补记；旧源/规范全部保留，初判首次转录不冒称当时已经落表。 |
+| 消费·注销状态 | 本片候选由独立复核消费初判，报告由recorder消费转录；用户G-AFKG-MS-S6未消费为放行/未注销义务。完成≠落地，未汇合/未执行。 |
+| 对账·复审周期注记 | 所有U/TS-B/B-IN/B-PL/O-TS及F-MS机械化backlog继续。每门重核供给/身份/影响域；未来实际工具/权限/资源/平台须原证据，不将计划闭合算实现完成。 |
+| 声明回注指针 | 无切换/降级；一般待门G-AFKG-MS-S6；修正/原source身份见本次回执。 |
+
+### 本次正式来源身份
+
+- [artifacts/slices-review-r1.md](../artifacts/slices-review-r1.md)：`fa450ed5ad22a9b626fb80f80ce10751dfbb03ca8ebb335c43d3ee3f31097948`。
+- [artifacts/slices-review-r1.json](../artifacts/slices-review-r1.json)：`8e5de41c24461a3f8dd629bd1923e4fb3050d9002039911fd5d467b38b3bc697`。
+- [artifacts/slices-review-r1-tools.json](../artifacts/slices-review-r1-tools.json)：`092a46a02eeecae59525ec49fc63b4fb22fee09e22872e25c8b14aacadfb5872`。
+- [artifacts/slices-r1-revision.json](../artifacts/slices-r1-revision.json)：`2359cfa7a7229a233d9db6b334e950477ab0c1235bfa1178b7a4e5236610b79b`。
+- [artifacts/slices-r1-v4-revision.json](../artifacts/slices-r1-v4-revision.json)：`7d58d3e9158af061cff69de6b541f8c574974f5cf5fb1bc01e5bf97ae27728bc`。
+- [artifacts/slices-review-task-v2.md](../artifacts/slices-review-task-v2.md)：`0b515cd31772bb6550b2558a29b88add88931f9a64b02cef6420f53f25f4bb9d`。
+- [artifacts/slices-review-task-v3-supplement.md](../artifacts/slices-review-task-v3-supplement.md)：`dd20de04398930925aeddd2e269e0682e4e1ac1adb874cf4b983d0202f253a98`。
+- [artifacts/slices-review-task-v4-supplement.md](../artifacts/slices-review-task-v4-supplement.md)：`5521f427e2e13250adfa76004b65a07c2b58e2992485d06d6a0f0af635655841`。
+- [artifacts/slices-recorder-current-supply.json](../artifacts/slices-recorder-current-supply.json)：`84bef39d6f744bab265dee294890a9376ca6f389f6c6a4c06a0269b82e505dce`。
+- [artifacts/slices-review-response.md](../artifacts/slices-review-response.md)：`67ceb691ce3eb135f1c2813f9f1cce3575f9717124a93cf4395d1799056579d9`。
+- [artifacts/recorder-slices-v2-intake-receipt.json](../artifacts/recorder-slices-v2-intake-receipt.json)：`da9d3be02df92013de402c478bf76ceb99313008cded133031cfb7b4e4e97d49`。
+- [evidence/slices-current-input/manifest.json](../evidence/slices-current-input/manifest.json)：`5dfd2ee49bce06672562c9802a2d44c918eb16bca76fa3a118d5d10fa4bb7fc8`。
+- [evidence/slices-r1-v3-supplement/manifest.json](../evidence/slices-r1-v3-supplement/manifest.json)：`0f14444dc6396079d56f0fcf471ca09af536e28efb60a271b3017c5c52b90541`。
+- [evidence/slices-r1-v4-supplement/manifest.json](../evidence/slices-r1-v4-supplement/manifest.json)：`0493be590f514c6ad2a852aca581f7da0b7021109a7a6ac6261b4b53a7ed45b6`。
+- [evidence/slices-recorder-supply-supplement/manifest.json](../evidence/slices-recorder-supply-supplement/manifest.json)：`bd77e479067bb4787ec248e3b6c972421099663c6cea6eff73ec2663d39f8632`。
+
+
+## 七片v4用户计划门放行追加 · 2026-12-09T00:21:07.981671+00:00
+
+本节据[用户批准原源](../artifacts/slices-gate-approval.json)逐门转录。用户原文“批准”对应前次具体呈批七个v4机械计划门；原独立初判、v1–v4修正/输入/报告及规范旧字节保持。用户批准实际发生精确时刻原源未给，行政捕获原录`2026-12-09T00:18:57.559561+00:00`，本次规范记录`2026-12-09T00:21:07.981671+00:00`（UTC）。
+
+
+### T-AFKG-MS-S0-USER-GATE
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | 用户发生精确时刻未知，行政原录`2026-12-09T00:18:57.559561+00:00`；规范转录`2026-12-09T00:21:07.981671+00:00`（UTC）。 |
+| 工具·模型版本 | 本岗核47件source/snapshot/长度/SHA、三既有原件绑定/五前缀；四方法sha256sum33cd08/exit0与原完整加载一致。此前Python3.12.13/Git2.20.1实测；模型/宿主可验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01；新产物untracked（未锚），未提交推送；源SHA只标观察字节，非Git blob或产品接受。 |
+| 修正链注记 | 仅追加当前用户对本片v4放行，所有旧v1–v4/报告/规范原字节保留；47呈批源本次追加前身份一致。当前门冻结计划/意图锚继承基准，后续修改走版本/影响域。 |
+| 消费·注销状态 | 本片计划已消费＋G-AFKG-MS-S0→下一执行前全片汇合核验；未汇合/未执行/未落地，未注销U/TS-B/B-IN/B-PL/O-TS/B-MS义务。 |
+| 对账·复审周期注记 | 下一段须独立核五面接口、18逐条机械片行号、反向意图锚、未决0及实际执行供应，再用户门；本次等待精确AFKG-CV入口，不预建对象/门。每门/重入供给身份影响域重核。 |
+| 声明回注指针 | —（无切换/降级）；裁定单源slices-gate-approval.json，规范G-AFKG-MS-S0。 |
+
+### T-AFKG-MS-S1-USER-GATE
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | 用户发生精确时刻未知，行政原录`2026-12-09T00:18:57.559561+00:00`；规范转录`2026-12-09T00:21:07.981671+00:00`（UTC）。 |
+| 工具·模型版本 | 本岗核47件source/snapshot/长度/SHA、三既有原件绑定/五前缀；四方法sha256sum33cd08/exit0与原完整加载一致。此前Python3.12.13/Git2.20.1实测；模型/宿主可验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01；新产物untracked（未锚），未提交推送；源SHA只标观察字节，非Git blob或产品接受。 |
+| 修正链注记 | 仅追加当前用户对本片v4放行，所有旧v1–v4/报告/规范原字节保留；47呈批源本次追加前身份一致。当前门冻结计划/意图锚继承基准，后续修改走版本/影响域。 |
+| 消费·注销状态 | 本片计划已消费＋G-AFKG-MS-S1→下一执行前全片汇合核验；未汇合/未执行/未落地，未注销U/TS-B/B-IN/B-PL/O-TS/B-MS义务。 |
+| 对账·复审周期注记 | 下一段须独立核五面接口、18逐条机械片行号、反向意图锚、未决0及实际执行供应，再用户门；本次等待精确AFKG-CV入口，不预建对象/门。每门/重入供给身份影响域重核。 |
+| 声明回注指针 | —（无切换/降级）；裁定单源slices-gate-approval.json，规范G-AFKG-MS-S1。 |
+
+### T-AFKG-MS-S2-USER-GATE
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | 用户发生精确时刻未知，行政原录`2026-12-09T00:18:57.559561+00:00`；规范转录`2026-12-09T00:21:07.981671+00:00`（UTC）。 |
+| 工具·模型版本 | 本岗核47件source/snapshot/长度/SHA、三既有原件绑定/五前缀；四方法sha256sum33cd08/exit0与原完整加载一致。此前Python3.12.13/Git2.20.1实测；模型/宿主可验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01；新产物untracked（未锚），未提交推送；源SHA只标观察字节，非Git blob或产品接受。 |
+| 修正链注记 | 仅追加当前用户对本片v4放行，所有旧v1–v4/报告/规范原字节保留；47呈批源本次追加前身份一致。当前门冻结计划/意图锚继承基准，后续修改走版本/影响域。 |
+| 消费·注销状态 | 本片计划已消费＋G-AFKG-MS-S2→下一执行前全片汇合核验；未汇合/未执行/未落地，未注销U/TS-B/B-IN/B-PL/O-TS/B-MS义务。 |
+| 对账·复审周期注记 | 下一段须独立核五面接口、18逐条机械片行号、反向意图锚、未决0及实际执行供应，再用户门；本次等待精确AFKG-CV入口，不预建对象/门。每门/重入供给身份影响域重核。 |
+| 声明回注指针 | —（无切换/降级）；裁定单源slices-gate-approval.json，规范G-AFKG-MS-S2。 |
+
+### T-AFKG-MS-S3-USER-GATE
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | 用户发生精确时刻未知，行政原录`2026-12-09T00:18:57.559561+00:00`；规范转录`2026-12-09T00:21:07.981671+00:00`（UTC）。 |
+| 工具·模型版本 | 本岗核47件source/snapshot/长度/SHA、三既有原件绑定/五前缀；四方法sha256sum33cd08/exit0与原完整加载一致。此前Python3.12.13/Git2.20.1实测；模型/宿主可验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01；新产物untracked（未锚），未提交推送；源SHA只标观察字节，非Git blob或产品接受。 |
+| 修正链注记 | 仅追加当前用户对本片v4放行，所有旧v1–v4/报告/规范原字节保留；47呈批源本次追加前身份一致。当前门冻结计划/意图锚继承基准，后续修改走版本/影响域。 |
+| 消费·注销状态 | 本片计划已消费＋G-AFKG-MS-S3→下一执行前全片汇合核验；未汇合/未执行/未落地，未注销U/TS-B/B-IN/B-PL/O-TS/B-MS义务。 |
+| 对账·复审周期注记 | 下一段须独立核五面接口、18逐条机械片行号、反向意图锚、未决0及实际执行供应，再用户门；本次等待精确AFKG-CV入口，不预建对象/门。每门/重入供给身份影响域重核。 |
+| 声明回注指针 | —（无切换/降级）；裁定单源slices-gate-approval.json，规范G-AFKG-MS-S3。 |
+
+### T-AFKG-MS-S4-USER-GATE
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | 用户发生精确时刻未知，行政原录`2026-12-09T00:18:57.559561+00:00`；规范转录`2026-12-09T00:21:07.981671+00:00`（UTC）。 |
+| 工具·模型版本 | 本岗核47件source/snapshot/长度/SHA、三既有原件绑定/五前缀；四方法sha256sum33cd08/exit0与原完整加载一致。此前Python3.12.13/Git2.20.1实测；模型/宿主可验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01；新产物untracked（未锚），未提交推送；源SHA只标观察字节，非Git blob或产品接受。 |
+| 修正链注记 | 仅追加当前用户对本片v4放行，所有旧v1–v4/报告/规范原字节保留；47呈批源本次追加前身份一致。当前门冻结计划/意图锚继承基准，后续修改走版本/影响域。 |
+| 消费·注销状态 | 本片计划已消费＋G-AFKG-MS-S4→下一执行前全片汇合核验；未汇合/未执行/未落地，未注销U/TS-B/B-IN/B-PL/O-TS/B-MS义务。 |
+| 对账·复审周期注记 | 下一段须独立核五面接口、18逐条机械片行号、反向意图锚、未决0及实际执行供应，再用户门；本次等待精确AFKG-CV入口，不预建对象/门。每门/重入供给身份影响域重核。 |
+| 声明回注指针 | —（无切换/降级）；裁定单源slices-gate-approval.json，规范G-AFKG-MS-S4。 |
+
+### T-AFKG-MS-S5-USER-GATE
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | 用户发生精确时刻未知，行政原录`2026-12-09T00:18:57.559561+00:00`；规范转录`2026-12-09T00:21:07.981671+00:00`（UTC）。 |
+| 工具·模型版本 | 本岗核47件source/snapshot/长度/SHA、三既有原件绑定/五前缀；四方法sha256sum33cd08/exit0与原完整加载一致。此前Python3.12.13/Git2.20.1实测；模型/宿主可验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01；新产物untracked（未锚），未提交推送；源SHA只标观察字节，非Git blob或产品接受。 |
+| 修正链注记 | 仅追加当前用户对本片v4放行，所有旧v1–v4/报告/规范原字节保留；47呈批源本次追加前身份一致。当前门冻结计划/意图锚继承基准，后续修改走版本/影响域。 |
+| 消费·注销状态 | 本片计划已消费＋G-AFKG-MS-S5→下一执行前全片汇合核验；未汇合/未执行/未落地，未注销U/TS-B/B-IN/B-PL/O-TS/B-MS义务。 |
+| 对账·复审周期注记 | 下一段须独立核五面接口、18逐条机械片行号、反向意图锚、未决0及实际执行供应，再用户门；本次等待精确AFKG-CV入口，不预建对象/门。每门/重入供给身份影响域重核。 |
+| 声明回注指针 | —（无切换/降级）；裁定单源slices-gate-approval.json，规范G-AFKG-MS-S5。 |
+
+### T-AFKG-MS-S6-USER-GATE
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | 用户发生精确时刻未知，行政原录`2026-12-09T00:18:57.559561+00:00`；规范转录`2026-12-09T00:21:07.981671+00:00`（UTC）。 |
+| 工具·模型版本 | 本岗核47件source/snapshot/长度/SHA、三既有原件绑定/五前缀；四方法sha256sum33cd08/exit0与原完整加载一致。此前Python3.12.13/Git2.20.1实测；模型/宿主可验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01；新产物untracked（未锚），未提交推送；源SHA只标观察字节，非Git blob或产品接受。 |
+| 修正链注记 | 仅追加当前用户对本片v4放行，所有旧v1–v4/报告/规范原字节保留；47呈批源本次追加前身份一致。当前门冻结计划/意图锚继承基准，后续修改走版本/影响域。 |
+| 消费·注销状态 | 本片计划已消费＋G-AFKG-MS-S6→下一执行前全片汇合核验；未汇合/未执行/未落地，未注销U/TS-B/B-IN/B-PL/O-TS/B-MS义务。 |
+| 对账·复审周期注记 | 下一段须独立核五面接口、18逐条机械片行号、反向意图锚、未决0及实际执行供应，再用户门；本次等待精确AFKG-CV入口，不预建对象/门。每门/重入供给身份影响域重核。 |
+| 声明回注指针 | —（无切换/降级）；裁定单源slices-gate-approval.json，规范G-AFKG-MS-S6。 |
+
+### 本次用户门来源身份
+
+- [artifacts/slices-gate-approval.json](../artifacts/slices-gate-approval.json)：`10fe3c169fb6fa1eb62cd48fec7d1dd64a391a945823d1dcae5036b6f659a1e1`。
+- [evidence/slices-ready-input/manifest.json](../evidence/slices-ready-input/manifest.json)：`6bbada6e5c843c557314860e920b7d0572d2dd8e7ec63904e18ff417dcd16fd1`。
+- [artifacts/slices-review-r1.md](../artifacts/slices-review-r1.md)：`fa450ed5ad22a9b626fb80f80ce10751dfbb03ca8ebb335c43d3ee3f31097948`。
+- [artifacts/slices-review-r1.json](../artifacts/slices-review-r1.json)：`8e5de41c24461a3f8dd629bd1923e4fb3050d9002039911fd5d467b38b3bc697`。
+- [artifacts/slices-review-r1-tools.json](../artifacts/slices-review-r1-tools.json)：`092a46a02eeecae59525ec49fc63b4fb22fee09e22872e25c8b14aacadfb5872`。
+- [artifacts/recorder-slices-postreview-receipt.json](../artifacts/recorder-slices-postreview-receipt.json)：`4764d8e19092adf6ac7334f814ee334c92690176ebed348dbb551b7888efaa78`。
+- [artifacts/slices-recorder-current-supply.json](../artifacts/slices-recorder-current-supply.json)：`84bef39d6f744bab265dee294890a9376ca6f389f6c6a4c06a0269b82e505dce`。
+- [artifacts/recorder-load.json](../artifacts/recorder-load.json)：`07356b2b9ba5b43707b26daa294ca995b0e5c18294b88102b207216c800c5dcf`。
+
+
+## AFKG-CV-001 v1 · 执行前全片汇合件入口登记 · 2026-12-09T00:30:56.996483+00:00
+
+本节按[汇合件README](../artifacts/convergence/README.md)、[任务CV-C v1](../artifacts/convergence/task.md)、产出与三岗供给原源登记。当前12件均候选，正式evidence/convergence-r1-input/manifest.json待本次追加后冻结/派发；独立汇合复核尚未开始，无用户汇合放行。
+
+### T-AFKG-CV-001-INTAKE
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | producer交付`2026-12-09T00:28:14.884430+00:00`，两岗位供给原录见assignments；本岗登记发生/记录`2026-12-09T00:30:56.996483+00:00`（UTC），未知真实产出精确时刻不补造。 |
+| 工具·模型版本 | 本岗实际读README/task/producer/两load，核12候选字节/长度/SHA及五旧前缀；方法sha256sum9501d3/exit0无漂移，旧完整原文谱系保留。此前Python3.12.13/Git2.20.1实测；模型/宿主可验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01，新件/规范untracked（未锚），未提交推送，源SHA仅观察字节非Git blob/真实产品接受。 |
+| 修正链注记 | 七计划用户门已批后追加新汇合件v1；旧记录/计划/规范/报告不改。本次只入口登记，38/18/7/23/10未独立核，未把前阶段初判当新汇合证明。 |
+| 消费·注销状态 | 七片机械计划已消费到本汇合候选；AFKG-CV-001尚未消费为独立通过/用户放行或S0执行。全部义务未注销，未落地。 |
+| 对账·复审周期注记 | 每门/重入核真实供给/加载/输入/权限/影响域；未来S0范围须具体用户授权和消费前供应满足，S0实际组件核/用户门仍另行。失供/漂移/新语义停相应件，原证据留存。 |
+| 声明回注指针 | —（无切换/降级）；当前G-AFKG-CV-001默认挂起。 |
+| 当前相位限界 | 正式convergence-r1-input/manifest尚待本次登记后冻结派发，独立未开始；只有本岗来源/格式/前缀核，无产品/安装/SQL/browser/service或外部效果。 |
+
+### 本次来源身份
+
+- [artifacts/convergence/README.md](../artifacts/convergence/README.md)：`9078d548ec678de2cf3b7d898822c007162d992c9a22d27c6e8b3ae182984589`。
+- [artifacts/convergence/execution-supply.json](../artifacts/convergence/execution-supply.json)：`a91f31a293b569cc8a1893154f5425887127c6c4c1ad90ae9fc900fd9d04fdc4`。
+- [artifacts/convergence/execution-supply.md](../artifacts/convergence/execution-supply.md)：`9ad0116e17d55969e90526fa863dd2332d1d266af523b76abea24cf53e4de29c`。
+- [artifacts/convergence/forward-coverage.json](../artifacts/convergence/forward-coverage.json)：`797f7837887e8643651a94e584bfacafefc6c58e8151433e98131880b37ef1f8`。
+- [artifacts/convergence/forward-coverage.md](../artifacts/convergence/forward-coverage.md)：`386b55ab5a0dcfbab37a356a4eedb69a7d96b04504737264ddcb2a4a36ec1397`。
+- [artifacts/convergence/interfaces.json](../artifacts/convergence/interfaces.json)：`0f82654bb631c8bdb5fec6210d1c13b028a6cb8f5fca89dcd9c1ca4553dfc44a`。
+- [artifacts/convergence/interfaces.md](../artifacts/convergence/interfaces.md)：`4f4b597663a5a6faeab28cece687f455e1e3e508a345f7904c05ba6e7992a74f`。
+- [artifacts/convergence/obligations.json](../artifacts/convergence/obligations.json)：`84dc384587a6809fe8d83254b4516e406b726b7ac555494380c5d9facf2a054b`。
+- [artifacts/convergence/obligations.md](../artifacts/convergence/obligations.md)：`4c752b05aee9fd4308484d7b821c4c45e6bc54c213dd090125af9b2be2df25e8`。
+- [artifacts/convergence/reverse-anchors.json](../artifacts/convergence/reverse-anchors.json)：`323a9178c408746a61b04ec53bf8706f70760695fa6a408706a111c74593ead8`。
+- [artifacts/convergence/reverse-anchors.md](../artifacts/convergence/reverse-anchors.md)：`7a0b4c866c777a57c9a14ef952cea0690e97ee2c604e133937331f5e06235156`。
+- [artifacts/convergence/task.md](../artifacts/convergence/task.md)：`b63730fdfdd9b2cf27d00694d91bac652a213eeca4a9f9ba90001b3a05722eee`。
+- [artifacts/producer-convergence-receipt.json](../artifacts/producer-convergence-receipt.json)：`295becca5f8e564536ea381674ba951f592d4fef803463d5e470a2f6a6b1a6e4`。
+- [artifacts/convergence-executor-load.json](../artifacts/convergence-executor-load.json)：`fad8ed3a4de7ef1702a94438a5e2741a61a7e88d6ef6e2f25ce3b2df1cf6b049`。
+- [artifacts/convergence-verifier-load.json](../artifacts/convergence-verifier-load.json)：`22a5758148f6bd7c18982669dc6ac5a1d3f4e574c94468293eee2ba897a0f527`。
+- [artifacts/recorder-slices-gate-receipt.json](../artifacts/recorder-slices-gate-receipt.json)：`aaed2aa973fa3d1f91aa3b242737d7194c61d17d3ee9d09b2e9bdd6ba3d47951`。
+- [artifacts/slices-gate-approval.json](../artifacts/slices-gate-approval.json)：`10fe3c169fb6fa1eb62cd48fec7d1dd64a391a945823d1dcae5036b6f659a1e1`。
+- [artifacts/recorder-load.json](../artifacts/recorder-load.json)：`07356b2b9ba5b43707b26daa294ca995b0e5c18294b88102b207216c800c5dcf`。
+
+
+## AFKG-CV-001 · 正式R1/v2后追加 · 2026-12-09T00:58:01.577954+00:00
+
+独立初判唯一来源为[正式MD](../artifacts/convergence-review-r1.md)、[原JSON](../artifacts/convergence-review-r1.json)、[27尝试工具账](../artifacts/convergence-review-r1-tools.json)。本次补录此前尚未落表的正式送检/加载更正/修订/续接及报告状态，不倒写入口“manifest待生成/未检验”的原时点；不改候选/报告/原快照。
+
+| 字段 | 值 |
+|---|---|
+| 正式送检 | 84件基manifest于2026-12-09T00:31:56.281328+00:00生成并派发，随后+2加载、+16 v2、+1当前record供给=103源；入口待生成文字保留产生时状态。 |
+| 加载policy派发前更正 | producer原录`2026-12-09T00:32:27.455151+00:00`：旧policy双current映射歧义另版policy2单一活跃，原84/旧policy不改；仅元数据自修订，不记独立发现/闭合/通过。 |
+| v1→v2迟录修正 | producer修订原录`2026-12-09T00:40:09.386969+00:00`：O02补已有S0.03 L19真实行，MD/JSON同步；仅映射和对象标签改动，已批机械片/原输出/原86源不改。此时修订原源仍写待独立回验，闭合只取后来的正式报告，不倒写。 |
+| 主会话中断/继续 | 按独立原报告记录：parent报告主会话中断后维护者“继续”，续同任务/单元/工具轨迹与材料，不是新独立上下文或汇合/S0授权；精确中断/继续时刻原件未给，不补造。 |
+| 实际record供给 | 2026-12-09T00:41:16.424568+00:00本岗原承诺，供给补面于00:41:42.252704+00:00收录，经独立f80eaf实读；不以实例存在/旧完成推定供给或当时已转录。 |
+### T-AFKG-CV-001-R1-POSTREVIEW
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | 84基采集00:31:56.281328、policy更正`2026-12-09T00:32:27.455151+00:00`、v2修订`2026-12-09T00:40:09.386969+00:00`、record供给00:41:16.424568/补面00:41:42.252704（均2026-12-09 UTC）；复核`2026-12-09T00:33:16.862278+00:00`至`2026-12-09T00:50:34.509048+00:00`，装配完成`2026-12-09T00:54:05.429228+00:00`；本次转录`2026-12-09T00:58:01.577954+00:00`。中断/继续精确时刻未知，不补造。 |
+| 工具·模型版本 | 本岗核三原件SHA/bytes、103源快照和五前缀，四方法521899/exit0与原全文谱系一致；独立27尝试含2失败按原账保留。此前Python3.12.13/Git2.20.1实测，模型/宿主unknown。 |
+| 锚（提交 SHA） | 基础HEAD83e5806831068a8ad2e06ab599da65c134d3bb01；新增文件untracked（未锚），未提交推送；source/hash是观察字节非Git冻结blob/产品接受。 |
+| 修正链注记 | 入口所写manifest待生成/未检验保留旧时点，本次追加正式84+2+16+1送检、policy2派发前更正、v2真实映射修订、同任务中断继续、正式原R1及当前初判；旧86/12候选/机械片/报告/五表旧前缀不倒写。 |
+| 消费·注销状态 | 当前候选/补面已被独立核并出v2初判，正式原报告由recorder消费转录；G-AFKG-CV-001用户门/具体S0授权仍未消费为放行。23原义务+B-CV01持续，未注销/未落地。 |
+| 对账·复审周期注记 | B-CV01接O03/S0.03既有证据映射检查，语义人工；实际S0前核归属/新root/解释器/依赖全闭包/许可/hash/安装权限，非本轮物理已验。每组件门再核真实供给/原始证据；漂移/失供/新语义停线回原门并独立影响域重验。 |
+| 声明回注指针 | —（无切换/降级）；当前G-AFKG-CV-001默认挂起。 |
+| 失败/续接事实 | 过大投影解析失败且nested元数据unknown、不作证，后压缩补取；路径收集guard exit1未写，排除非文件基目录后成功核反向面。主会话中断/用户继续按原报告parent归属留痕，不等许可、供给失败或新独立上下文。 |
+
+### 本次正式原源身份
+
+- [artifacts/convergence-review-r1.md](../artifacts/convergence-review-r1.md)：`404a8c6aa9d3b088ede22231b95d15c281976c6d887868a9fec0e9c542774b7f`。
+- [artifacts/convergence-review-r1.json](../artifacts/convergence-review-r1.json)：`dfd296ff1ddbe93bd7c5f9158368991b41daf507098261eb57ade765328cb436`。
+- [artifacts/convergence-review-r1-tools.json](../artifacts/convergence-review-r1-tools.json)：`6de7c53f78c675ce0a0a8dd6ae9999f55117413c1cf31cad97cebefcea04a75f`。
+- [artifacts/convergence-r1-revision.json](../artifacts/convergence-r1-revision.json)：`f3a01b99fd5d2cdb22f9d31677659a807da788b4b8fe1cb349ecaeaed36acd93`。
+- [artifacts/convergence-loading-pre-dispatch-revision.json](../artifacts/convergence-loading-pre-dispatch-revision.json)：`b4cf14fcc8cc85b990f24c02877a001b4c9883ceb54bb2cff99abe052976ffcd`。
+- [artifacts/convergence-review-response.md](../artifacts/convergence-review-response.md)：`c35290a46e41ddfaf6e179613a0e88fe30310ec9a042f8e45bef92a5b9dc461b`。
+- [artifacts/convergence-review-v2-task.md](../artifacts/convergence-review-v2-task.md)：`c00e7dc55b5adcb877f546fac951e08a58016ee56bc1b65e0adca3b68714df43`。
+- [artifacts/convergence-recorder-current-supply.json](../artifacts/convergence-recorder-current-supply.json)：`d6479b694e1a344b906cc28baa1ba3d85310e42445e6b3118b8ed7e954803b68`。
+- [artifacts/convergence-executor-load.json](../artifacts/convergence-executor-load.json)：`fad8ed3a4de7ef1702a94438a5e2741a61a7e88d6ef6e2f25ce3b2df1cf6b049`。
+- [artifacts/convergence-verifier-load.json](../artifacts/convergence-verifier-load.json)：`22a5758148f6bd7c18982669dc6ac5a1d3f4e574c94468293eee2ba897a0f527`。
+- [artifacts/recorder-convergence-intake-receipt.json](../artifacts/recorder-convergence-intake-receipt.json)：`7bf6d50e09a176d40371d1fa10ca735b14f7d47da79d43e81e61403847b884d7`。
+- [artifacts/recorder-load.json](../artifacts/recorder-load.json)：`07356b2b9ba5b43707b26daa294ca995b0e5c18294b88102b207216c800c5dcf`。
+- [evidence/convergence-r1-input/manifest.json](../evidence/convergence-r1-input/manifest.json)：`de9b96bb3d1752e9a643dcf5094f610e37e04226c0eaf9824c6af49a57ed95ca`。
+- [evidence/convergence-loading-supplement/manifest.json](../evidence/convergence-loading-supplement/manifest.json)：`0178855305d5297effc4fbebc3847f8b7ba9306bc34fd202f3dd2946e80f994f`。
+- [evidence/convergence-r1-v2-supplement/manifest.json](../evidence/convergence-r1-v2-supplement/manifest.json)：`08119d0182fc124d374c976bdd97f8f223d934896ea7d21de013a2514d49124d`。
+- [evidence/convergence-recorder-supply-supplement/manifest.json](../evidence/convergence-recorder-supply-supplement/manifest.json)：`e4a991dcc0c6f33df1800077d22da5f6f291324e25cfc4f996f52858a4e8d7dd`。

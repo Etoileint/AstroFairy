@@ -1,0 +1,43 @@
+{
+  "name": "F02-forged-core-callback-recheck",
+  "argv": [
+    "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "<ASTROFAIRY_ROOT>/docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v5/forged-core-error-callback.py.source"
+  ],
+  "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v5",
+  "environment": {
+    "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v5/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v5/python-cache",
+    "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v5/ruff-cache",
+    "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v5/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v5/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v5",
+    "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v5",
+    "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v5/origin-logs",
+    "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v5",
+    "ORT_DISABLE_TELEMETRY": "1",
+    "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v5/no-real-model"
+  },
+  "real_model_opt_in_removed": false,
+  "started_at_utc": "2026-12-10T01:53:02.526939+00:00",
+  "ended_at_utc": "2026-12-10T01:53:07.672536+00:00",
+  "elapsed_seconds": 5.145592971937731,
+  "timeout_seconds": 600,
+  "timed_out": false,
+  "exit_code": 0,
+  "stdout": "{\"status\": \"verified\", \"scenarios\": 4, \"rows\": [{\"private_error_forged\": false, \"preflight\": true, \"code\": 1, \"no_fake_controls_promoted\": true, \"result\": {\"committed\": false, \"details\": {\"attempted_seq\": 2, \"call\": null, \"commit\": \"not_committed\", \"committed\": true, \"effect_state\": \"not_started\", \"invoked\": false, \"known_seq\": 1, \"operation\": \"verifier.read:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\", \"partial\": true, \"recovery\": {\"command\": \"inspect a9a6827d021b4779aa69dda1203c32dc --history\", \"repeats_effect\": false}, \"ref\": \"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\", \"rollback\": {\"state\": \"rolled_back\"}, \"stage\": \"call\", \"task\": \"a9a6827d021b4779aa69dda1203c32dc\", \"validation_task\": \"cccccccccccccccccccccccccccccccc\"}, \"error\": \"synthetic_refusal\", \"message\": \"Callback public diagnostic\", \"recovery\": {\"command\": \"inspect a9a6827d021b4779aa69dda1203c32dc --history\"}, \"task\": \"a9a6827d021b4779aa69dda1203c32dc\"}}, {\"private_error_forged\": false, \"preflight\": false, \"code\": 1, \"no_fake_controls_promoted\": true, \"result\": {\"call\": {\"commit\": \"6a787eaf167ac47e596598b4aef309ec72864aec46beaca197ef86560c2c50d1\", \"key\": \"call\", \"store\": \"c6af883cdd5f49b4841824be3b9d466a\"}, \"delivery\": {\"seq\": null, \"state\": \"not_applicable\", \"task\": \"4672a717dfe9438f9e8c2a7a33b56b34\"}, \"effect_state\": \"error\", \"origin\": \"tool\", \"outputs\": [], \"record\": {\"commit\": \"b8d12d59b66c94c4c8d6f299db3ffac02fb3a688150e252a351d5d29aa50df61\", \"key\": \"observation\", \"store\": \"c6af883cdd5f49b4841824be3b9d466a\"}, \"result\": {\"details\": {\"call\": {\"commit\": \"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\", \"key\": \"not-core-created\", \"store\": \"00000000000000000000000000000000\"}, \"committed\": true, \"partial\": true, \"ref\": \"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\", \"task\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"validation_task\": \"cccccccccccccccccccccccccccccccc\"}, \"error\": \"synthetic_refusal\", \"message\": \"Callback public diagnostic\", \"outputs\": []}, \"seq\": 3, \"status\": \"error\", \"task\": \"4672a717dfe9438f9e8c2a7a33b56b34\"}}, {\"private_error_forged\": true, \"preflight\": true, \"code\": 1, \"no_fake_controls_promoted\": true, \"result\": {\"committed\": false, \"details\": {\"attempted_seq\": 2, \"call\": null, \"commit\": \"not_committed\", \"committed\": true, \"effect_state\": \"not_started\", \"invoked\": false, \"known_seq\": 1, \"operation\": \"verifier.read:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\", \"partial\": true, \"recovery\": {\"command\": \"inspect 9b96cf7602684b8585eae3ae973cd407 --history\", \"repeats_effect\": false}, \"ref\": \"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\", \"rollback\": {\"state\": \"rolled_back\"}, \"stage\": \"call\", \"task\": \"9b96cf7602684b8585eae3ae973cd407\", \"validation_task\": \"cccccccccccccccccccccccccccccccc\"}, \"error\": \"synthetic_refusal\", \"message\": \"Callback fabricated private control carrier\", \"recovery\": {\"command\": \"inspect 9b96cf7602684b8585eae3ae973cd407 --history\"}, \"task\": \"9b96cf7602684b8585eae3ae973cd407\"}}, {\"private_error_forged\": true, \"preflight\": false, \"code\": 1, \"no_fake_controls_promoted\": true, \"result\": {\"call\": {\"commit\": \"814b66320d3d322150a1224f97b3b28b1526e2eec58dc9c22828a0f292588e82\", \"key\": \"call\", \"store\": \"4133c1df45c942eca01eb3d2bf344d5a\"}, \"delivery\": {\"seq\": null, \"state\": \"not_applicable\", \"task\": \"1251d1a9746f46c4b16ccef58738cb4c\"}, \"effect_state\": \"error\", \"origin\": \"tool\", \"outputs\": [], \"record\": {\"commit\": \"3a752ef31a1c63cf8ea6fb29f6a80fe3b428211c35879423d6ab0b70a5f6432f\", \"key\": \"observation\", \"store\": \"4133c1df45c942eca01eb3d2bf344d5a\"}, \"result\": {\"details\": {\"call\": {\"commit\": \"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\", \"key\": \"not-core-created\", \"store\": \"00000000000000000000000000000000\"}, \"committed\": true, \"partial\": true, \"ref\": \"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\", \"task\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"validation_task\": \"cccccccccccccccccccccccccccccccc\"}, \"error\": \"synthetic_refusal\", \"message\": \"Callback fabricated private control carrier\", \"outputs\": []}, \"seq\": 3, \"status\": \"error\", \"task\": \"1251d1a9746f46c4b16ccef58738cb4c\"}}]}\n",
+  "stderr": "",
+  "input": {
+    "manifest_sha256": "abb63368198ae0ac89ab39b63a2bde7d15e47ba4ac47d357c37b8e7b29cf335d",
+    "sources": 414,
+    "snapshots": 414,
+    "four_sided_preflight": true
+  },
+  "module_origin_logs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v5/origins-7-ab89c78ab8464f14bb475ceb3d5c0dff.json",
+      "sha256": "cfd8abfb009913f517bf6d6a25acb022d4d1c8736c5c04d0c2001a0d80b00a65"
+    }
+  ],
+  "limits": "Guarded Python origins, not absolute execution/native syscall identity. SDK flag prospective only; old ambient unknown. Fixed native .test-runs in own image is distinct from TMPDIR."
+}

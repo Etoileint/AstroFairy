@@ -1,0 +1,20 @@
+{
+  "artifact_type": "Actual independent command/session returned record; assembly excluded",
+  "object": "AFKG-EX-S1 v1 R1",
+  "index": 23,
+  "started_at_utc": "2026-12-09T11:32:06.555Z",
+  "ended_at_utc": "2026-12-09T11:32:06.571Z",
+  "time_limit_note": "Actual outer orchestration UTC and tool wall/session time; subprocess UTC lives in bound raw native JSON.",
+  "record": {
+    "command": "write_stdin(session_id=62841, chars='', yield_time_ms=1000)",
+    "workdir": "ASTROFAIRY_ROOT",
+    "started_at": "2026-12-09T11:32:06.555Z",
+    "ended_at": "2026-12-09T11:32:06.571Z",
+    "chunk_id": "07568d",
+    "wall_time_seconds": 0.000048956,
+    "exit_code": 0,
+    "original_token_count": 168,
+    "output": "{\"name\": \"mypy\", \"exit_code\": 0, \"elapsed_seconds\": 10.472368013928644, \"stdout\": \"Success: no issues found in 29 source files\\n\", \"stderr\": \"\"}\n{\"name\": \"metadata\", \"exit_code\": 0, \"elapsed_seconds\": 0.08100667595863342, \"stdout\": \"Generated metadata is current\\n\", \"stderr\": \"\"}\n{\"name\": \"assets\", \"exit_code\": 0, \"elapsed_seconds\": 0.15614178602118045, \"stdout\": \"Process assets: upstream archives, exact static bytes and full notices verified offline\\n\", \"stderr\": \"\"}\n{\"name\": \"lock\", \"exit_code\": 0, \"elapsed_seconds\": 0.8434238620102406, \"stdout\": \"Dependency profiles agree with their official snapshots: {'profiles': {'core': 11, 'search': 41}}\\n\", \"stderr\": \"\"}\n"
+  },
+  "command_representation": "Project/external roots use named aliases where present; exact original argv/workdir retained in host tool chunks. Returned text is exactly what tool returned; may have bounded/truncated output. Full child stdout/stderr is separately bound in own native JSON, not inferred from console tail."
+}

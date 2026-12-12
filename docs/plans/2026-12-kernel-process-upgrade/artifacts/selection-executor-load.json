@@ -1,0 +1,49 @@
+{
+  "artifact_type": "selection-executor-load-and-supply",
+  "unit_identity": "/root",
+  "role": "executor and administrative scheduler",
+  "work_object": "AFKG-TS-001 v1",
+  "recorded_at_utc": "2026-12-08T20:29:22.671252+00:00",
+  "prior_full_load_receipt": "artifacts/executor-load.json",
+  "prior_full_load_receipt_sha256": "2e5f2174624ab62d9196e7483c21fff6d432ee7f09615441ac2395f0b4eab986",
+  "loaded_external_sources": [
+    {
+      "identity": "authorized external router",
+      "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+      "current_sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6"
+    },
+    {
+      "identity": "awm/SKILL.md",
+      "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+      "current_sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297"
+    },
+    {
+      "identity": "awm/PROTOCOL.md",
+      "version": "v1.2.0",
+      "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+      "current_sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06"
+    },
+    {
+      "identity": "awm/FORMATS.md",
+      "version": "v0.2",
+      "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+      "current_sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce"
+    },
+    {
+      "identity": "awm-executor/SKILL.md",
+      "sha256": "341515636c2c4937321d60396c8f4360702dca4a5f94c2159f95c317b3319f55",
+      "current_sha256": "341515636c2c4937321d60396c8f4360702dca4a5f94c2159f95c317b3319f55"
+    }
+  ],
+  "current_supply_available": true,
+  "same_identity_reused": true,
+  "current_reread_chunks": [
+    "86c6db (awm main/protocol complete)",
+    "3aa776 (executor complete; formats retained prior complete load, combined response truncated)"
+  ],
+  "unavailable_required_sources": [],
+  "limits": [
+    "Earlier original full loads retained; current SHA comparison proves no source drift, not cryptographic read/identity/semantic understanding.",
+    "No self-review verdict; current supply not perpetual promise; no product coding/installation/service/commit/push/release."
+  ]
+}

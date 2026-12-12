@@ -1,0 +1,13 @@
+{
+  "number": 137,
+  "host_tool_receipt": {
+    "purpose": "own-image attempted nonexistent criteria.md read; FileNotFoundError, zero body; then corrected exact manifest path lookup before actual README criteria read",
+    "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nroot=Path('.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v3/source-image')\nfor name in ['docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/criteria.md','skills/fairy/scripts/astrofairy/_task_commands.py']:\n p=root/name\n lines=p.read_text().splitlines()\n print('FILE',name)\n if name.endswith('criteria.md'):\n  for i,line in enumerate(lines,1):print(f'{i}: {line}')\n else:\n  for i,line in enumerate(lines,1):\n   if 1<=i<=120:print(f'{i}: {line}')\nPY",
+    "chunk_id": "81559f",
+    "wall_time_seconds": 6.8747e-05,
+    "exit_code": 1,
+    "original_token_count": 183,
+    "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 5, in <module>\n  File \"<READ_ONLY_BASE_ENV>/lib/python3.12/pathlib.py\", line 1027, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<READ_ONLY_BASE_ENV>/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v3/source-image/docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/criteria.md'\n"
+  },
+  "limits": "Actual host receipt. Truncated output and uncaptured host UTC are not inferred; product dual-time/env/output originals are separately bound. Private method text is not copied."
+}

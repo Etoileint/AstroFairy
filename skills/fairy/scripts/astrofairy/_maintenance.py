@@ -1,37 +1,25 @@
 from __future__ import annotations
 
 import hashlib
+import math
 import os
-import re
-import shutil
 import sqlite3
 import time
 from datetime import UTC, datetime
 from functools import cache
 from typing import TYPE_CHECKING, Any
 
-from astrofairy._capabilities import atomic_write, validate_confirmation
-from astrofairy._contracts import (
-    MODEL_CAPABILITY,
-    SchemaContract,
-    canonical,
-    object_value,
-    output_value,
-    parse_json,
-    snapshot_value,
-)
-from astrofairy._documents import audit_archive, select
+from astrofairy._capabilities import atomic_write
+from astrofairy._contracts import SchemaContract, canonical, content_ref, object_value, parse_json
+from astrofairy._documents import audit_archive
 from astrofairy._errors import FairyError
-from astrofairy._kernel import reconciliation_for, replay
-from astrofairy._library import ASSET_STATES, validation_criteria
+from astrofairy._graph import GraphHistory, _read_operation, model_identity, schema_for, validate
 from astrofairy._limits import LIMITS
-from astrofairy._store import STORE_VERSION, Store
+from astrofairy._store import STORE_VERSION, Store, sqlite_source
 
 if TYPE_CHECKING:
     from pathlib import Path
     from typing import NoReturn
-
-    from astrofairy._kernel import State
 
 _FILES = ("workshop.sqlite3", "documents.sqlite3")
 _EXCLUDES = [
@@ -39,6 +27,7 @@ _EXCLUDES = [
     "exported_deliveries",
     "uncaptured_environment_and_credentials",
     "external_service_state",
+    "viewer_runtime",
 ]
 
 
@@ -55,241 +44,12 @@ def _regular(path: Path) -> None:
     _require(path.is_file() and not path.is_symlink())
 
 
-class _ReadOnly(Store):
-    def __init__(self, home: Path) -> None:
-        self.home = home.resolve()
-        path = self.home / _FILES[0]
-        _regular(path)
-        self.connection = sqlite3.connect(
-            path.as_uri() + "?mode=ro",
-            uri=True,
-            isolation_level=None,
-            timeout=LIMITS.sqlite_busy_seconds,
-        )
-        self.connection.row_factory = sqlite3.Row
-        try:
-            self.connection.execute("PRAGMA query_only=ON")
-            self.connection.execute("BEGIN")
-            self._require_version()
-        except BaseException:
-            self.connection.close()
-            raise
-
-
-@cache
-def _manifest_schema() -> SchemaContract:
-    return SchemaContract(
-        {
-            "$schema": "https://json-schema.org/draft/2020-12/schema",
-            "type": "object",
-            "required": ["format", "store", "created", "files", "excludes"],
-            "additionalProperties": False,
-            "properties": {
-                "format": {"const": 1, "type": "integer"},
-                "store": {"const": STORE_VERSION, "type": "integer"},
-                "created": {"type": "string", "minLength": 1},
-                "excludes": {"const": _EXCLUDES},
-                "files": {
-                    "type": "object",
-                    "required": [_FILES[0]],
-                    "additionalProperties": False,
-                    "properties": {name: {"$ref": "#/$defs/file"} for name in _FILES},
-                },
-            },
-            "$defs": {
-                "file": {
-                    "type": "object",
-                    "required": ["bytes", "sha256"],
-                    "additionalProperties": False,
-                    "properties": {
-                        "bytes": {"type": "integer", "minimum": 0},
-                        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-                    },
-                }
-            },
-        }
-    )
-
-
 def _fingerprint(path: Path) -> dict[str, Any]:
     _regular(path)
     with path.open("rb") as stream:
         size = os.fstat(stream.fileno()).st_size
         digest = hashlib.file_digest(stream, "sha256").hexdigest()
     return {"bytes": size, "sha256": digest}
-
-
-def _refs(
-    store: Store, event: dict[str, Any], state: State, assets: set[str], states: dict[str, State]
-) -> None:
-    payload, kind = event["payload"], event["kind"]
-    refs: list[str] = []
-    if kind == "created":
-        for item in payload["inputs"]:
-            refs.append(item["ref"])
-            if "source_document" in item:
-                locator = item["source_document"]
-                _require(
-                    isinstance(locator, dict)
-                    and set(locator) in ({"document", "task", "bytes"}, {"document", "task", "bytes", "seq"})
-                )
-                _require(
-                    isinstance(locator["task"], str) and bool(re.fullmatch(r"[a-f0-9]{32}", locator["task"]))
-                )
-                _require(type(locator["bytes"]) is int and locator["bytes"] >= 0)
-                _require("seq" not in locator or (type(locator["seq"]) is int and locator["seq"] >= 0))
-                _require(canonical(parse_json(store.get(item["ref"]).decode("utf-8"))) == canonical(locator))
-                with select(store.home, locator["document"], task=locator["task"]) as (_node, audited):
-                    _require(canonical({key: audited[key] for key in locator}) == canonical(locator))
-    elif kind == "invoked":
-        if payload["capability"] == MODEL_CAPABILITY:
-            refs.extend(payload["refs"])
-        else:
-            refs.append(payload["contract_ref"])
-            if payload.get("reconciler") is not None:
-                refs.append(payload["reconciler"]["contract_ref"])
-    elif kind == "observed":
-        refs.extend(item["ref"] for item in payload["outputs"])
-        if payload["origin"] == "tool" and payload["status"] == "ok":
-            declared = [output_value(item) for item in payload["result"]["outputs"]]
-            normalized = [{**item, "bytes": store.length(item["ref"])} for item in declared]
-            _require(canonical(normalized) == canonical(payload["outputs"]))
-            proof = reconciliation_for(state, payload["call"], payload)
-            if proof is not None:
-                target = state.calls[proof["target"]["call"]]
-                definition = object_value(parse_json(store.get(target["contract_ref"]).decode("utf-8")))
-                validate_confirmation(proof, payload["result"], definition)
-                refs.extend(item["ref"] for item in proof["result"]["outputs"])
-    elif kind == "published":
-        _require(payload.get("format") == 1)
-        snapshot = snapshot_value(payload["members"])
-        _require(snapshot["ref"] == payload["ref"])
-        refs.append(payload["ref"])
-        refs.extend(member["ref"] for member in snapshot["members"])
-    elif kind == "reviewed":
-        refs.append(payload["snapshot"])
-        refs.extend(payload["evidence"])
-        target = payload["target"]
-        if target["scope"] == "content":
-            refs.append(target["ref"])
-        elif target["scope"] == "member":
-            refs.append(target["member"]["ref"])
-        else:
-            refs.append(target["snapshot"])
-    elif kind == "asset_used":
-        refs.append(payload["ref"])
-        _require(payload["ref"] in assets)
-    elif kind == "learning_decision" and payload["decision"] == "maintain":
-        child = states.get(payload["learning_task"])
-        _require(child is not None and child.task != state.task)
-        if child is None:
-            _invalid()
-        _require(len(child.inputs) == 1)
-        locator = child.inputs[0].get("source_document", {})
-        _require(locator.get("task") == state.task and locator.get("seq") == event["seq"] - 1)
-    elif kind == "delivery_progress":
-        member = payload["member"]
-        _require(store.length(member["ref"]) == member["bytes"])
-        refs.append(member["ref"])
-    for ref in refs:
-        store.get(ref)
-
-
-def _assets(store: Store, states: dict[str, State]) -> set[str]:
-    packages = {}
-    for row in store.connection.execute("SELECT * FROM assets"):
-        package = object_value(parse_json(store.get(row["ref"]).decode("utf-8")))
-        actual = {key: row[key] for key in ("scope", "name", "version", "kind", "summary", "base")}
-        actual["tags"] = parse_json(row["tags"])
-        _require(canonical(actual) == canonical({key: package[key] for key in actual}))
-        packages[row["ref"]] = package
-    for package in packages.values():
-        if package["base"] is not None:
-            base = packages.get(package["base"])
-            if base is None:
-                _invalid()
-            _require(
-                base["scope"] == package["scope"]
-                and base["name"] == package["name"]
-                and base["version"] < package["version"]
-            )
-    seen = set()
-    for row in store.connection.execute("SELECT * FROM asset_events"):
-        _require(row["ref"] in packages and row["status"] in ASSET_STATES)
-        seen.add(row["ref"])
-        if row["status"] in {"trial", "stable"}:
-            state = states.get(row["validation_task"])
-            if state is None:
-                _invalid()
-            snapshot = state.snapshot
-            if snapshot is None:
-                _invalid()
-            _require(
-                state.outcome == "complete"
-                and state.complete()
-                and "candidate" in state.spec.get("required_roles", [])
-            )
-            candidate = next(
-                (
-                    member
-                    for member in snapshot["members"]
-                    if member["path"] == "candidate.json"
-                    and member["ref"] == row["ref"]
-                    and member["role"] == "candidate"
-                ),
-                None,
-            )
-            _require(candidate is not None)
-            _require(any(item["ref"] == row["ref"] for item in state.inputs))
-            criteria = {item["id"]: item for item in state.spec["criteria"]}
-            _require(
-                all(
-                    canonical(criteria.get(item["id"])) == canonical(item)
-                    for item in validation_criteria(row["ref"])
-                )
-            )
-        else:
-            _require(row["validation_task"] is None)
-    _require(seen == set(packages))
-    return set(packages)
-
-
-def audit_state(home: Path) -> dict[str, Any]:
-    _manifest_schema()
-    store = _ReadOnly(home)
-    try:
-        _require([tuple(row) for row in store.connection.execute("PRAGMA integrity_check")] == [("ok",)])
-        _require(not store.connection.execute("PRAGMA foreign_key_check").fetchall())
-        blobs = 0
-        for row in store.connection.execute("SELECT ref FROM blobs"):
-            store.get(row["ref"])
-            blobs += 1
-        states = {}
-        events = 0
-        for task in store.tasks():
-            _require(bool(re.fullmatch(r"[a-f0-9]{32}", task)))
-            history = store.events(task)
-            states[task] = replay(task, history)
-            events += len(history)
-        assets = _assets(store, states)
-        for task, state in states.items():
-            for event in store.events(task):
-                _refs(store, event, state, assets, states)
-        document_counts = {"document_nodes": 0, "documents": 0}
-        path = store.home / _FILES[1]
-        if os.path.lexists(path):
-            _regular(path)
-            document_counts = audit_archive(store.home)
-        return {
-            "store": STORE_VERSION,
-            "tasks": len(states),
-            "events": events,
-            "blobs": blobs,
-            "assets": len(assets),
-            **document_counts,
-        }
-    finally:
-        store.close()
 
 
 def _new_directory(path: Path, source: Path) -> Path:
@@ -304,6 +64,7 @@ def _new_directory(path: Path, source: Path) -> Path:
 
 def _copy_database(source: Path, target: Path, deadline_seconds: float) -> None:
     _regular(source)
+    sqlite_source(source)
     descriptor = os.open(target, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
     os.close(descriptor)
     incoming = sqlite3.connect(
@@ -313,6 +74,8 @@ def _copy_database(source: Path, target: Path, deadline_seconds: float) -> None:
         timeout=LIMITS.backup_busy_seconds,
     )
     try:
+        incoming.execute("BEGIN")
+        incoming.execute("SELECT name FROM sqlite_master LIMIT 1").fetchone()
         outgoing = sqlite3.connect(target, isolation_level=None, timeout=LIMITS.backup_busy_seconds)
         try:
             deadline = time.monotonic() + deadline_seconds
@@ -338,33 +101,192 @@ def _copy_database(source: Path, target: Path, deadline_seconds: float) -> None:
         os.fsync(stream.fileno())
 
 
+@cache
+def _manifest_schema() -> SchemaContract:
+    definitions = schema_for("PublicCut")["$defs"]
+    definitions["BackupFile"] = {
+        "type": "object",
+        "required": ["bytes", "sha256"],
+        "additionalProperties": False,
+        "properties": {
+            "bytes": {"type": "integer", "minimum": 0},
+            "sha256": {"type": "string", "format": "sha256"},
+        },
+    }
+    hashes = {"type": "array", "uniqueItems": True, "items": {"type": "string", "format": "sha256"}}
+    properties = {
+        "format": {"const": 2, "type": "integer"},
+        "store": {"const": STORE_VERSION, "type": "integer"},
+        "store_id": {"type": "string", "format": "uuid-hex"},
+        "model": {"const": model_identity()},
+        "created": {"type": "string", "minLength": 1},
+        "cut": {"$ref": "#/$defs/PublicCut"},
+        "commits": hashes,
+        "content": {
+            "type": "object",
+            "required": ["blobs", "documents"],
+            "additionalProperties": False,
+            "properties": {
+                "blobs": hashes,
+                "documents": {
+                    "type": "array",
+                    "uniqueItems": True,
+                    "items": {"$ref": "#/$defs/DocumentHandle"},
+                },
+            },
+        },
+        "files": {
+            "type": "object",
+            "required": [_FILES[0]],
+            "additionalProperties": False,
+            "properties": {name: {"$ref": "#/$defs/BackupFile"} for name in _FILES},
+        },
+        "excludes": {"const": _EXCLUDES},
+    }
+    return SchemaContract(
+        {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "required": list(properties),
+            "additionalProperties": False,
+            "properties": properties,
+            "$defs": definitions,
+        }
+    )
+
+
+def _inventory(store: Store, history: GraphHistory) -> dict[str, Any]:
+    blobs, documents = store.verify_roots(history)
+    return {
+        "store_id": store.store_id,
+        "model": store.model,
+        "cut": {
+            "format": 1,
+            "store": store.store_id,
+            "model": store.model,
+            "heads": history.heads(),
+            "proof": history.proof(),
+        },
+        "commits": sorted(history.sealed()),
+        "content": {"blobs": blobs, "documents": documents},
+    }
+
+
+def _inspect(home: Path, *, allow_pending: bool = False) -> tuple[dict[str, Any], dict[str, Any]]:
+    with _read_operation() as (budget, deadline):
+        store = Store._read_only(home, allow_pending=allow_pending)  # noqa: SLF001 - only explicit restore management may audit its pending target.
+        store.read_deadline(deadline)
+        store.connection.set_progress_handler(lambda: int(time.monotonic() >= deadline), 1000)
+        try:
+            store.connection.execute("BEGIN")
+            _require([tuple(row) for row in store.connection.execute("PRAGMA integrity_check")] == [("ok",)])
+            _require(not store.connection.execute("PRAGMA foreign_key_check").fetchall())
+            history = store.graph()
+            if history.budget is not budget:
+                raise FairyError("invalid_contract", "Management verification requires one operation budget")
+            budget.measure("read_scopes", len(history.heads()))
+            blobs = 0
+            for row in store.connection.execute("SELECT ref FROM blobs"):
+                content_ref(row[0])
+                store.hash_ref(row[0], budget=budget, deadline=deadline)
+                blobs += 1
+            document_counts = {"document_nodes": 0, "documents": 0}
+            if os.path.lexists(store.home / _FILES[1]):
+                _regular(store.home / _FILES[1])
+                document_counts = audit_archive(store.home, budget=budget, deadline=deadline)
+            records = history.records()
+            counts = {
+                "store": STORE_VERSION,
+                "tasks": sum(entry["owner"]["type"] == "task" for entry in history.heads()),
+                "owners": len(history.heads()),
+                "commits": len(history.sealed()),
+                "records": len(records),
+                "relations": len(history.relations()),
+                "blobs": blobs,
+                "assets": len(
+                    {
+                        record["value"]["package_ref"]
+                        for record in records
+                        if record["kind"] == "asset.package"
+                    }
+                ),
+                **document_counts,
+                "limits": {"whole_store_rollback": "not_detectable_without_external_anchor"},
+            }
+            return counts, _inventory(store, history)
+        except sqlite3.Error as exc:
+            if time.monotonic() >= deadline:
+                raise FairyError("deadline", "Management audit exceeded its read deadline") from exc
+            raise FairyError("integrity_failure", "The stored graph could not be audited") from exc
+        finally:
+            store.close()
+
+
+def audit_state(home: Path) -> dict[str, Any]:
+    return _inspect(home)[0]
+
+
 def backup_state(
     home: Path, target: Path, *, deadline_seconds: float = LIMITS.backup_deadline_seconds
 ) -> dict[str, Any]:
-    if type(deadline_seconds) not in {int, float} or deadline_seconds <= 0:
-        raise FairyError("invalid", "Backup deadline must be a positive number of seconds")
-    _manifest_schema()
-    _require(not os.path.lexists(home.resolve() / "restore.pending"))
-    admitted = _ReadOnly(home)
-    admitted.close()
+    if (
+        type(deadline_seconds) not in {int, float}
+        or not math.isfinite(deadline_seconds)
+        or deadline_seconds <= 0
+    ):
+        raise FairyError("invalid", "Backup deadline must be a positive finite number of seconds")
+    source = Store.read_only(home)
+    admitted_identity = source.store_id, source.model
+    source.close()
     destination = _new_directory(target, home)
     files = {}
+    _copy_database(home.resolve() / _FILES[0], destination / _FILES[0], deadline_seconds)
+    captured = Store.read_only(destination)
+    try:
+        captured.connection.execute("BEGIN")
+        _require((captured.store_id, captured.model) == admitted_identity)
+        catalog = captured.catalog()
+        captured.check_indexes(catalog)
+        history = GraphHistory(
+            captured.store_id, {identity: commit.payload_bytes for identity, commit in catalog.items()}
+        )
+        fixed = {
+            "store_id": captured.store_id,
+            "model": captured.model,
+            "cut": {
+                "format": 1,
+                "store": captured.store_id,
+                "model": captured.model,
+                "heads": history.heads(),
+                "proof": history.proof(),
+            },
+            "commits": sorted(history.sealed()),
+        }
+    finally:
+        captured.close()
+    documents = home.resolve() / _FILES[1]
+    if os.path.lexists(documents):
+        _copy_database(documents, destination / _FILES[1], deadline_seconds)
+    _require(not os.path.lexists(home.resolve() / "restore.pending"))
     for name in _FILES:
-        source = home.resolve() / name
-        if name == _FILES[0] or os.path.lexists(source):
-            _copy_database(source, destination / name, deadline_seconds)
+        if (destination / name).exists():
             files[name] = _fingerprint(destination / name)
-    counts = audit_state(destination)
+    counts, inventory = _inspect(destination)
+    _require(all(inventory[key] == value for key, value in fixed.items()))
     manifest = {
-        "format": 1,
+        "format": 2,
         "store": STORE_VERSION,
         "created": datetime.now(UTC).isoformat(),
+        **inventory,
         "files": files,
         "excludes": _EXCLUDES,
     }
     _manifest_schema().validate(manifest)
-    atomic_write(destination / "manifest.json", canonical(manifest))
-    return {"backup": str(destination), "verified": True, "counts": counts, "excludes": _EXCLUDES}
+    encoded = canonical(manifest)
+    if len(encoded) > LIMITS.backup_manifest_bytes:
+        raise FairyError("limit", "Backup manifest exceeds its byte budget; preserve the partial directory")
+    atomic_write(destination / "manifest.json", encoded)
+    return {"backup": str(destination), "verified": True, "counts": counts, "excludes": list(_EXCLUDES)}
 
 
 def _manifest(directory: Path) -> dict[str, Any]:
@@ -374,55 +296,87 @@ def _manifest(directory: Path) -> dict[str, Any]:
     with path.open("rb") as stream:
         data = stream.read(LIMITS.backup_manifest_bytes + 1)
     _require(len(data) <= LIMITS.backup_manifest_bytes)
-    manifest = object_value(parse_json(data.decode("utf-8")))
-    _manifest_schema().validate(manifest)
-    _require(canonical(manifest) == data and datetime.fromisoformat(manifest["created"]).tzinfo is not None)
+    try:
+        manifest = object_value(parse_json(data.decode("utf-8")))
+        _manifest_schema().validate(manifest)
+        _require(canonical(manifest) == data)
+        _require(type(manifest["format"]) is int and type(manifest["store"]) is int)
+        _require(datetime.fromisoformat(manifest["created"]).tzinfo is not None)
+        validate("PublicCut", manifest["cut"])
+        _require(
+            manifest["store_id"] == manifest["cut"]["store"] and manifest["model"] == manifest["cut"]["model"]
+        )
+        for values in (manifest["commits"], manifest["content"]["blobs"]):
+            _require(values == sorted(values))
+            for identity in values:
+                content_ref(identity)
+        for handle in manifest["content"]["documents"]:
+            validate("DocumentHandle", handle)
+        _require(manifest["content"]["documents"] == sorted(manifest["content"]["documents"], key=canonical))
+        for expected in manifest["files"].values():
+            _require(type(expected["bytes"]) is int and expected["bytes"] >= 0)
+            content_ref(expected["sha256"])
+    except (ValueError, UnicodeError, KeyError, TypeError) as exc:
+        raise FairyError(
+            "integrity_failure", "Backup manifest does not satisfy its integrity contract"
+        ) from exc
     return manifest
 
 
+def _verify(directory: Path, manifest: dict[str, Any]) -> dict[str, Any]:
+    for name, expected in manifest["files"].items():
+        _require(_fingerprint(directory / name) == expected)
+    _require({path.name for path in directory.iterdir()} == {"manifest.json", *manifest["files"]})
+    counts, inventory = _inspect(directory)
+    _require(all(manifest[key] == value for key, value in inventory.items()))
+    _require((directory / "manifest.json").read_bytes() == canonical(manifest))
+    for name, expected in manifest["files"].items():
+        _require(_fingerprint(directory / name) == expected)
+    return {"verified": True, "counts": counts, "excludes": list(_EXCLUDES)}
+
+
 def verify_backup(directory: Path) -> dict[str, Any]:
-    manifest = _manifest(directory)
-    for name, expected in manifest["files"].items():
-        _require(_fingerprint(directory / name) == expected)
-    _require({p.name for p in directory.iterdir()} == {"manifest.json", *manifest["files"]})
-    counts = audit_state(directory)
-    for name, expected in manifest["files"].items():
-        _require(_fingerprint(directory / name) == expected)
-    return {"verified": True, "counts": counts, "excludes": _EXCLUDES}
+    return _verify(directory, _manifest(directory))
 
 
 def restore_state(directory: Path, target: Path) -> dict[str, Any]:
-    verify_backup(directory)
     manifest = _manifest(directory)
+    _verify(directory, manifest)
     destination = _new_directory(target, directory)
     marker = destination / "restore.pending"
     atomic_write(marker, b"Restore incomplete; preserve this directory until investigated.\n")
     for name, expected in manifest["files"].items():
+        _regular(directory / name)
         with (directory / name).open("rb") as incoming, (destination / name).open("xb") as outgoing:
             (destination / name).chmod(0o600)
-            digest = hashlib.sha256()
+            state = hashlib.sha256()
             size = 0
             while chunk := incoming.read(LIMITS.restore_chunk_bytes):
                 outgoing.write(chunk)
-                digest.update(chunk)
+                state.update(chunk)
                 size += len(chunk)
             outgoing.flush()
             os.fsync(outgoing.fileno())
-        _require({"bytes": size, "sha256": digest.hexdigest()} == expected)
-    counts = audit_state(destination)
-    store = _ReadOnly(destination)
+        _require({"bytes": size, "sha256": state.hexdigest()} == expected)
+    _require((directory / "manifest.json").read_bytes() == canonical(manifest))
+    counts, inventory = _inspect(destination, allow_pending=True)
+    _require(all(manifest[key] == value for key, value in inventory.items()))
+    workspace_root = destination / "workspaces"
+    workspace_root.mkdir(mode=0o700)
+    for entry in inventory["cut"]["heads"]:
+        if entry["owner"]["type"] == "task":
+            (workspace_root / entry["owner"]["id"]).mkdir(mode=0o700)
+    connection = sqlite3.connect(destination / _FILES[0])
     try:
-        for task in store.tasks():
-            (destination / "workspaces" / task).mkdir(parents=True, mode=0o700)
-    finally:
-        store.close()
-    connection = sqlite3.connect(destination / "workshop.sqlite3")
-    try:
-        connection.execute("DELETE FROM search_projection WHERE id = 1")
-        connection.commit()
+        if (
+            connection.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='search_projection'"
+            ).fetchone()
+            is not None
+        ):
+            connection.execute("DELETE FROM search_projection WHERE id = 1")
+            connection.commit()
     finally:
         connection.close()
-    shutil.rmtree(destination / "search" / "lance", ignore_errors=True)
-    (destination / "search" / "embeddings.sqlite3").unlink(missing_ok=True)
     marker.unlink()
-    return {"home": str(destination), "restored": True, "counts": counts, "excludes": _EXCLUDES}
+    return {"home": str(destination), "restored": True, "counts": counts, "excludes": list(_EXCLUDES)}

@@ -21,6 +21,13 @@ does not publish to PyPI or list a plugin in a marketplace.
    [actionlint](https://github.com/rhysd/actionlint) as well; Python tests do not validate workflow YAML.
    Inspect the exact candidate diff and file list for unintended files,
    private data and credentials. Commit through the configured hooks; never bypass them.
+7. Preserve hash-bound inputs and frozen records as exact bytes. The canonical check recomputes
+   effective Git attributes for those independently discovered surfaces; a missing rule, late override,
+   filter or encoding transform fails. Authored source outside these surfaces keeps the default LF policy.
+   After changing attributes, restage the intended files and compare the actual index blobs with the
+   reviewed source. Once committed, bind the latest checkpoint to that Git object with
+   `python -m dev.notes verify-state NOTE_ID --commit FULL_COMMIT_OBJECT_ID`.
+   Do not replace an upstream CRLF original with a normalized copy to make a hash check pass.
 
 ## Verify a frozen candidate
 
@@ -52,7 +59,11 @@ this pure-Python package with literal package-data/license files; changing distr
 reviewing the profile, not bypassing its failure.
 
 Smoke installs wheel/sdist/portable ZIP into separate fresh environments outside the checkout, runs actual
-task/delivery checks and independent BagIt validation. Source-copy installation exercises the existing
+task/delivery checks and independent BagIt validation. Every imported runtime must originate in its
+fresh artifact directory and normalize to the frozen package version; wheel/sdist distribution metadata
+must agree as well. A copied portable skill has no applicable project installation metadata.
+Equivalent supported PEP 440 source spellings retain the version contract rather than failing raw-string
+comparison. Source-copy installation exercises the existing
 installer probe across its declared target layouts and verifies the complete copied skill against source.
 This proves scripted layout/runtime behavior, not each native application's model adherence.
 

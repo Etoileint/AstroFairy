@@ -14,6 +14,7 @@ from astrofairy._cli import main
 from astrofairy._contracts import MAX_BLOB_BYTES, MAX_CONTEXT_BYTES, canonical, digest, parse_json
 from astrofairy._documents import audit_document, freeze
 from astrofairy._presentation import encode_response, read_document
+from astrofairy._task_graph import ref_key
 from astrofairy.tests._support import WorkshopTest, mock_capability
 
 
@@ -169,11 +170,24 @@ class PresentationTests(WorkshopTest):
         )
         self.produce(task)
         for number in range(40):
-            self.workshop.submit(task, {"op": "answer", "text": f"update {number}: " + "界\u0001" * 500})
+            self.workshop.submit(
+                task,
+                {
+                    "op": "answer",
+                    "text": f"update {number}: " + "界\u0001" * 500,
+                    "kind": "context",
+                    "message_id": "fixture-input-" + str(self.workshop.state(task).seq),
+                    **(
+                        {"reply_to": self.workshop.state(task).question["ref"]}
+                        if self.workshop.state(task).question is not None
+                        else {}
+                    ),
+                },
+            )
         seq = self.workshop.state(task).seq
         status, packet = self.cli("next", task)
         self.assertEqual(
-            (status, packet["control"]["action"], packet["control"]["budget_left"]), (0, "review", 0)
+            (status, packet["control"]["action"], packet["control"]["budget_left"]), (0, "plan", 0)
         )
         self.assertEqual(packet["counts"]["user_updates"], 40)
         old = packet["document"]
@@ -181,10 +195,27 @@ class PresentationTests(WorkshopTest):
         self.assertEqual(status, 0)
         self.assertTrue(parse_json(update["text"]).startswith("update 39:"))
         self.assertEqual(self.workshop.state(task).seq, seq)
-        self.workshop.submit(task, {"op": "answer", "text": "Later update"})
+        self.workshop.submit(
+            task,
+            {
+                "op": "answer",
+                "text": "Later update",
+                "kind": "context",
+                "message_id": "fixture-input-" + str(self.workshop.state(task).seq),
+                **(
+                    {"reply_to": self.workshop.state(task).question["ref"]}
+                    if self.workshop.state(task).question is not None
+                    else {}
+                ),
+            },
+        )
         self.assertEqual(self.reconstruct(old, task, "/seq"), seq)
+        self.prepare_task(task)
         self.semantic(task)
-        self.workshop.submit(task, {"op": "close", "outcome": "complete"})
+        self.workshop.submit(
+            task,
+            {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+        )
         self.assertEqual(
             self.reconstruct(old, task, "/user_updates/39/payload/text"), parse_json(update["text"])
         )
@@ -203,13 +234,23 @@ class PresentationTests(WorkshopTest):
 
         capability = mock_capability("write", writer)
         task = self.workshop.start("Perform effect")
+        self.prepare_task(task)
         command = self.home / "command.json"
-        command.write_bytes(canonical({"op": "invoke", "capability": "fixture.write", "parameters": {}}))
+        command.write_bytes(
+            canonical(
+                {
+                    "op": "invoke",
+                    "capability": "fixture.write",
+                    "parameters": {},
+                    "expected_context": self.workshop.state(task).context,
+                }
+            )
+        )
         factory = Workshop
         with (
             patch(
                 "astrofairy._cli.Workshop",
-                side_effect=lambda home: factory(home, {"fixture.write": capability}),
+                side_effect=lambda home, **kwargs: factory(home, {"fixture.write": capability}, **kwargs),
             ),
             patch("astrofairy._documents._Archive.put", side_effect=OSError("projection unavailable")),
         ):
@@ -218,7 +259,7 @@ class PresentationTests(WorkshopTest):
         self.assertEqual(
             (status, result["error"], result["task"], result["status"]), (1, "projection_failed", task, "ok")
         )
-        self.assertEqual(state.calls[result["call"]]["status"], "ok")
+        self.assertEqual(state.calls[ref_key(result["call"])]["status"], "ok")
         self.assertEqual(len(state.calls), 1)
         self.assertEqual((self.home / "workspaces" / task / "effect.txt").read_text(), "one effect")
 
@@ -231,21 +272,46 @@ class PresentationTests(WorkshopTest):
             ),
         )
         task = self.workshop.start("Observe a large result")
-        observation = self.workshop.invoke(task, "fixture.large", {})
+        self.prepare_task(task)
+        observation = self.workshop.invoke(
+            task, "fixture.large", {}, expected_context=self.workshop.state(task).context
+        )
         self.assertEqual(observation["status"], "ok")
-        self.workshop.submit(task, {"op": "answer", "text": "Retain this correction"})
+        self.workshop.submit(
+            task,
+            {
+                "op": "answer",
+                "text": "Retain this correction",
+                "kind": "context",
+                "message_id": "fixture-input-" + str(self.workshop.state(task).seq),
+                **(
+                    {"reply_to": self.workshop.state(task).question["ref"]}
+                    if self.workshop.state(task).question is not None
+                    else {}
+                ),
+            },
+        )
         self.workshop.submit(task, {"op": "close", "outcome": "cancelled"})
         seq = self.workshop.state(task).seq
         child = self.workshop.learning_task(task)
         locator = parse_json(self.workshop.store.get(self.workshop.state(child).inputs[0]["ref"]).decode())
         self.assertLess(len(canonical(locator)), 1024)
         self.assertEqual((locator["task"], locator["seq"]), (task, seq))
-        page = read_document(self.home, locator["document"], task=task, pointer="/events/3/payload/text")
-        self.assertEqual(parse_json(page["text"]), "Retain this correction")
         page = read_document(
-            self.home, locator["document"], task=task, pointer="/calls/0/result/detail", limit=1
+            self.home, locator["document"], task=child, pointer="/user_updates/0/payload/text"
+        )
+        self.assertEqual(parse_json(page["text"]), "Retain this correction")
+        records = self.workshop.state(task).history()["records"]
+        observed = next(index for index, item in enumerate(records) if item["kind"] == "observation")
+        page = read_document(
+            self.home,
+            locator["document"],
+            task=child,
+            pointer=f"/records/{observed}/value/result/detail",
+            limit=1,
         )
         self.assertEqual(page["characters"], MAX_BLOB_BYTES + 3)
+        self.prepare_task(child)
         self.produce(child, "Observed success and correction support a reusable improvement")
         self.finish(child, "grounded")
         self.assertEqual(self.workshop.state(task).seq, seq + 1)
@@ -269,7 +335,7 @@ class PresentationTests(WorkshopTest):
         )
         self.produce(task, "Actual artifact")
         path = self.home / "check.json"
-        path.write_bytes(canonical({"op": "check"}))
+        path.write_bytes(canonical({"op": "check", "expected_context": self.workshop.state(task).context}))
         status, result = self.cli("submit", task, "--file", str(path))
         self.assertEqual(status, 1)
         self.assertTrue(result["deferred"])

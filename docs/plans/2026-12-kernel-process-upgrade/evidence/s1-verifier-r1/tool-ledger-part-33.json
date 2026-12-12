@@ -1,0 +1,20 @@
+{
+  "artifact_type": "Actual independent command/session returned record; assembly excluded",
+  "object": "AFKG-EX-S1 v1 R1",
+  "index": 33,
+  "started_at_utc": "2026-12-09T11:38:09.423Z",
+  "ended_at_utc": "2026-12-09T11:38:10.588Z",
+  "time_limit_note": "Actual outer orchestration UTC and tool wall/session time; subprocess UTC lives in bound raw native JSON.",
+  "record": {
+    "command": "python3 - <<'PY'\nfrom pathlib import Path\nimport importlib.util\nroot=Path('.evaluation/kernel-process/afkg-20261209/s1/verifier-r1/v3')\nscript='''from __future__ import annotations\nimport json,sqlite3,time,uuid\nfrom dataclasses import replace\nfrom pathlib import Path\nfrom unittest.mock import patch\nfrom astrofairy import GraphRead\nfrom astrofairy._errors import FairyError\nfrom astrofairy._graph import Owner\nfrom astrofairy._limits import LIMITS\nfrom astrofairy._store import Store\nfrom astrofairy.tests._process_support import start\nhome=Path('.evaluation/kernel-process/afkg-20261209/s1/verifier-r1/v3/deadline-home');store=Store(home);owner=Owner('task',uuid.uuid4().hex);created=start(store,owner);reader=GraphRead.open(home,task=owner.key);lock=sqlite3.connect(home/'workshop.sqlite3',isolation_level=None)\noriginal=Store.catalog;results=[]\ntry:\n for delay in [0,0.7]:\n  observations=[]\n  def delayed_catalog(instance,*args,**kwargs):\n   time.sleep(delay)\n   observations.append({'busy_timeout_ms':instance.connection.execute('PRAGMA busy_timeout').fetchone()[0],'remaining_seconds':kwargs['deadline']-time.monotonic()})\n   return original(instance,*args,**kwargs)\n  lock.execute('BEGIN EXCLUSIVE')\n  tick=time.monotonic()\n  try:\n   with patch('astrofairy._graph.LIMITS',replace(LIMITS,read_deadline_seconds=1)),patch.object(Store,'catalog',delayed_catalog):\n    reader.query({'kind':'record','ref':created.reference('agreement').value()})\n  except FairyError as exc:code=exc.code\n  else:raise AssertionError('exclusive lock unexpectedly ignored')\n  finally:lock.execute('ROLLBACK')\n  results.append({'configured_deadline_seconds':1,'controlled_work_before_first_source_SQL_seconds':delay,'elapsed_seconds':time.monotonic()-tick,'outcome':code,'observations':observations})\n print(json.dumps({'results':results,'scope':'real synthetic SQLite exclusive lock plus controlled elapsed work; no production write or permission change','limitation':'Test uses integer1s process-only limit and controlled0.7s work; not an OS hard realtime SLO or measured production5s worst case'},ensure_ascii=False))\nfinally:lock.close();reader.close();store.close()\n'''\nf=root/'probe_read_deadline.py';f.write_text(script);f.chmod(0o600)\nspec=importlib.util.spec_from_file_location('own_native_v3',root/'run_native_v3.py');mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);mod.run('probe-read-deadline',[str(f)],timeout=60)\nPY",
+    "workdir": "ASTROFAIRY_ROOT",
+    "started_at": "2026-12-09T11:38:09.423Z",
+    "ended_at": "2026-12-09T11:38:10.588Z",
+    "chunk_id": "9db3a8",
+    "wall_time_seconds": 1.000593448,
+    "session_id": 92373,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "command_representation": "Project/external roots use named aliases where present; exact original argv/workdir retained in host tool chunks. Returned text is exactly what tool returned; may have bounded/truncated output. Full child stdout/stderr is separately bound in own native JSON, not inferred from console tail."
+}

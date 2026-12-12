@@ -1,0 +1,277 @@
+{
+  "artifact_type": "sole recorder sameR1 adjacent medium F03 OPEN and precise original-counterexample support; no finalclosure or gate",
+  "unit_identity": "/root/awm_recorder",
+  "current_supply_available": true,
+  "recorded_at_utc": "2026-12-11T07:29:30.523720+00:00",
+  "object": "AFKG-EX-DISCLOSURE-S4-001",
+  "new_user_approval_received": false,
+  "user_occurrence_UTC": null,
+  "F03_recorded_at_utc": "2026-12-11T07:23:12.871734+00:00",
+  "specific_recheck_recorded_at_utc": "2026-12-11T07:23:12.870758+00:00",
+  "producer_repair_exact_UTC": "not supplied; parent message status only",
+  "previous_sole_append": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/recorder-findings-receipt.json",
+    "bytes": 14704,
+    "sha256": "64f5a73d655bca4140ed886318a0665968ca28b3baedf5b13967ba39b3ab3953"
+  },
+  "allowed_two_source_identities": [
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/F-EX-DISCLOSURE-S4-03-open.json",
+      "bytes": 4039,
+      "sha256": "020bdd1b37508b272d379267d6a068dfa32c289e5777fd6c8d11a8e336340b81"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair1/original-counterexamples-recheck.json",
+      "bytes": 2381,
+      "sha256": "09ea0e40c21c740e3673b727707aa306816e378893aa51567077b7bbe2987b52"
+    }
+  ],
+  "all_two_source_identities_match_before_after_append": true,
+  "specific_original_counterexample_support": [
+    {
+      "id": "F-EX-DISCLOSURE-S4-01",
+      "actual": "Original precise outer-parent-final-close counterexample now returns unknown/read-only recovery, full private file preserved, same-value retake verified-existing",
+      "probe_exit": 0,
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair1/raw/outer-parent-close-run.json",
+        "bytes": 2476,
+        "sha256": "e1cd23ddc2564ac396099a74f7e91b1e87ab26bdfcf6194bcdc8c91b212afd0c"
+      },
+      "facts": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair1/raw/parent-close-facts.json",
+        "bytes": 872,
+        "sha256": "a7659fbcef6d393a8dda6d90bfb5fd345e2c388e078b610aa05e996d87d7c67c"
+      }
+    },
+    {
+      "id": "F-EX-DISCLOSURE-S4-02",
+      "actual": "Original absent-host prepare-share counterexample now permission-refuses with home still absent",
+      "probe_exit": 0,
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair1/raw/no-sharing-host-run.json",
+        "bytes": 2455,
+        "sha256": "73b561899821154f3e9757f9a271287b7c3add7314e683f201cb2a32d45a0eb4"
+      },
+      "facts": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair1/raw/no-host-facts.json",
+        "bytes": 363,
+        "sha256": "cb80d8dc423861e82c07b4903fb3088aa58a360ee22c669898c482979e43d9ef"
+      }
+    }
+  ],
+  "specific_recheck_closure_limit": "These precise reproductions resolved; final closure/whole component acceptance remains pending affected18-target checks and new F03. Original OPEN pieces not modified; no user gate signed.",
+  "current_finding_states": [
+    {
+      "id": "F-EX-DISCLOSURE-S4-01",
+      "stage": "original exact reproduction supported/resolved onrepair1; formalclosure/wholecomponent pending, originalOPENunchanged"
+    },
+    {
+      "id": "F-EX-DISCLOSURE-S4-02",
+      "stage": "original exact reproduction supported/resolved onrepair1; formalclosure/wholecomponent pending, originalOPENunchanged"
+    },
+    {
+      "id": "F-EX-DISCLOSURE-S4-03",
+      "severity": "中等",
+      "status": "OPEN",
+      "criterion": "C05/C07 S4.05e",
+      "location": "_share_files.py:136–146 and outer except created/observed predicate",
+      "proposition": "A native creation attempt that already produced a partial file before descriptor acknowledgment fails must report unknown/read-only recovery, not an ordinary bare error with no effect state.",
+      "attack_origin": "Independent adjacent lifetime audit of repair1 after exact original counterexamples passed; no producer open-ack hypothesis supplied. Same adopted synthetic native fault boundary model; no real OS fault frequency claim.",
+      "observed": "Positive file control created. Actual O_CREAT|O_EXCL call creates target inode, test then injects acknowledgment failure before returnedfd reaches writer. target exists with0bytes, expected20; writer.created is stillFalse and observedNone, so bareOSError propagates with no unknown/recovery. Test owns and closes the withheld actualfd; no destructive recovery or leaked test descriptor.",
+      "scope": "A creation-before-result certainty omission at same file effect boundary asF01; not changed Bundle/permission/codec semantics, no observed overwrite/exfiltration or claim of real OS incident.",
+      "recommended_disposition": "Track attempted irreversible creation/uncertain native call completion across whole lifetime and return conservativeunknown+readonly recovery when a file effect cannot be ruled out; preserve known before-effect permission/size/FIFO refusals, no retries/overwrites/unlink/resume. Implementation must not assume no mutation merely because descriptor assignment did not complete.",
+      "mechanicalization": {
+        "judgement": "可机械化",
+        "destination": "Actual backend and controlled CLI regression for creation-before-descriptor acknowledgment loss plus partial-existing readonly recovery; keep original close/newhome regressions and before-effect refusals",
+        "status": "Independent failing probe exists; product correction/owner transfer pending"
+      }
+    }
+  ],
+  "clustering_wave_limit": "F03 adjacent instance of existing F01 file effect-certainty cluster, same actualR1; no new cluster/wave/N2 or realOS fault-frequency claim.",
+  "input_identity_declared_not_reopened": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/review-manifest-repair1.json",
+    "bytes": 421608,
+    "sha256": "895c4faef300f78888970df32c15666d78c79abb2f86f361766672c8a1f1f2fe"
+  },
+  "independent_tool_state_at_original": "All independent product probes ended;18-target owner not started. Live reads/imports paused for new finite repair freeze.",
+  "tool_notice_from_parent": {
+    "independent_actual": "c7899c",
+    "root_read": "6798d3",
+    "exact_command_UTC": "not supplied/read; no invented metadata"
+  },
+  "producer_repair_notice": {
+    "source": "Parent current dispatch only; no product or parent technical summary/selfscore read",
+    "within_contract": "C05 uncertainty before native exclusive-create attempt,0B partial readonly recovery/actualCLI negatives, no concept/permission change",
+    "status": "No formal independent recheck closure; no original18 owner start claimed"
+  },
+  "current_supply_metadata_preserved": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/recorder-current-supply.json",
+      "bytes": 7291,
+      "sha256": "5ab15589cd64c180ce835386e2d479bb9f877e10ad24abd67540a9698353e010"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/recorder-entry-metadata-projection.json",
+      "bytes": 7534,
+      "sha256": "86b73313efe626cd00f3fcaebe9d3e244cf5e08197831575200dc620018859df"
+    }
+  ],
+  "loading_limit": "Original retained full/incremental method/role metadata and sameAI/history/restart/identityambient limits; this narrow action did not newly read methods or claim fresh8identitycheck.",
+  "actual_read_scope": "Only two explicitly allowed factual JSONs, previous own append/source identities and canonical five prefix/format, protected own supply/projection byte identities. No product/test/parent score/technical summary/futureimplementation/raw/probe/source-image/manifest or recursive linked body.",
+  "actual_recorder_tools": [
+    {
+      "chunk": "db5fbb",
+      "exit_code": 0,
+      "scope": "Two exact source facts and previous findings-after5/prefix/format"
+    }
+  ],
+  "write_tool": "This stdlib bounded sourcecheck/append/oldprefix/format/relative-links/protectedartifact check/exclusive receipt action; actual returned chunk reported separately, not invented before completion.",
+  "own_errors": [],
+  "records": {
+    "items": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/items.md",
+      "before_bytes": 303310,
+      "before_sha256": "e853c9559cd35480a9403df4b0e07bdaef92162afaa65b009410dbfe082f1413",
+      "after_bytes": 305994,
+      "after_sha256": "a31273640bd2dc5aec91390eb29825a8ce2ef1d738372362e34cd27e36ef0446",
+      "old_prefix_preserved": true,
+      "prefix_sha256": "e853c9559cd35480a9403df4b0e07bdaef92162afaa65b009410dbfe082f1413",
+      "added_lines": [
+        1995,
+        2010
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "assignments": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/assignments.md",
+      "before_bytes": 250078,
+      "before_sha256": "e6d43be58a20e5ff544d19a4a951f5be2f727d7b4ac96c52fa98cf4c749fa6e3",
+      "after_bytes": 252691,
+      "after_sha256": "b2dd4c5c8ee0df97ffab8f4239aab0c3e9a5e99d82f6237964d565e16783b921",
+      "old_prefix_preserved": true,
+      "prefix_sha256": "e6d43be58a20e5ff544d19a4a951f5be2f727d7b4ac96c52fa98cf4c749fa6e3",
+      "added_lines": [
+        1514,
+        1529
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "gates": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/gates.md",
+      "before_bytes": 250244,
+      "before_sha256": "ca2bfc6705235cad9f2ea631979c0dc1bc9ad4be95164373a2b2be5f84b28deb",
+      "after_bytes": 252428,
+      "after_sha256": "44fb72be395e0a66e0ddb644d395b911a42597411b7b6fa4e094bed7da1e1d68",
+      "old_prefix_preserved": true,
+      "prefix_sha256": "ca2bfc6705235cad9f2ea631979c0dc1bc9ad4be95164373a2b2be5f84b28deb",
+      "added_lines": [
+        1849,
+        1863
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "reviews": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/reviews.md",
+      "before_bytes": 501057,
+      "before_sha256": "6656f853331edb4e57206585e1b084b3e589a2e18b4c6f21f68cc6a15752ec54",
+      "after_bytes": 504346,
+      "after_sha256": "4d9e6173c76846fc167cd431a91e331547028e890eeb732f9b7b09a863ce20d1",
+      "old_prefix_preserved": true,
+      "prefix_sha256": "6656f853331edb4e57206585e1b084b3e589a2e18b4c6f21f68cc6a15752ec54",
+      "added_lines": [
+        3178,
+        3194
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "trace": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/trace.md",
+      "before_bytes": 417922,
+      "before_sha256": "d78feab6acdaeb96ff7e6dc4854d89f05b9d179337128312b2d9651f029f4e99",
+      "after_bytes": 420552,
+      "after_sha256": "14066d3bc71ca448aa2e07b0ef56b358ce0ed00c2b6b8460ea681ab85ede9d89",
+      "old_prefix_preserved": true,
+      "prefix_sha256": "d78feab6acdaeb96ff7e6dc4854d89f05b9d179337128312b2d9651f029f4e99",
+      "added_lines": [
+        2631,
+        2646
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    }
+  },
+  "all_old_prefixes_preserved": true,
+  "unique_format_and_new_markers": true,
+  "new_relative_links_checked": [
+    {
+      "record": "items",
+      "target": "../evidence/disclosure-s4/task.json"
+    },
+    {
+      "record": "items",
+      "target": "../evidence/disclosure-s4/effects.json"
+    },
+    {
+      "record": "items",
+      "target": "../evidence/disclosure-s4/recorder-findings-receipt.json"
+    },
+    {
+      "record": "assignments",
+      "target": "../evidence/disclosure-s4/task.json"
+    },
+    {
+      "record": "assignments",
+      "target": "../evidence/disclosure-s4/effects.json"
+    },
+    {
+      "record": "assignments",
+      "target": "../evidence/disclosure-s4/recorder-findings-receipt.json"
+    },
+    {
+      "record": "gates",
+      "target": "../evidence/disclosure-s4/task.json"
+    },
+    {
+      "record": "gates",
+      "target": "../evidence/disclosure-s4/effects.json"
+    },
+    {
+      "record": "gates",
+      "target": "../evidence/disclosure-s4/recorder-findings-receipt.json"
+    },
+    {
+      "record": "reviews",
+      "target": "../evidence/disclosure-s4/task.json"
+    },
+    {
+      "record": "reviews",
+      "target": "../evidence/disclosure-s4/effects.json"
+    },
+    {
+      "record": "reviews",
+      "target": "../evidence/disclosure-s4/recorder-findings-receipt.json"
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/disclosure-s4/task.json"
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/disclosure-s4/effects.json"
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/disclosure-s4/recorder-findings-receipt.json"
+    }
+  ],
+  "new_relative_link_count": 15,
+  "component_user_gate": "PENDING_USER; no user release/denial/rework or terminal component judgement",
+  "global_preservation": "Original23/U01-U08/H/mainS4unfinished, source/identity/env/raw/ambient/hostplatform/longterm/rollback limits and conditional host supply/stopbranch/newconcept user-design return unchanged.",
+  "unanchored": "untracked; no recorder product/tests/SDK/SQL/install/network/model/browser/business/outbound/Git/newagent/sibling write.",
+  "python_actual": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:39:32) [GCC 14.3.0]",
+  "model_version": "unknown"
+}

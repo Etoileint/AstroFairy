@@ -1,0 +1,90 @@
+{
+  "UTC": "2026-12-11T10:46:07.644998+00:00",
+  "object": "F-EX-DISCLOSURE-S5-01 implementation repair supply, same original R1",
+  "old_manifest": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/review-manifest-r1-v2.json",
+    "bytes": 290083,
+    "sha256": "03ad6ba78d8a797b69809c34ce1a1582144d8608a103e392ea76d2f3f41f1a98"
+  },
+  "changed_current_rows": [
+    {
+      "before": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/review-private-input/0027.py.source",
+        "bytes": 6040,
+        "sha256": "2f4ea197d58f4b11c52a2b35b364394755576882808a61c98e62fd2f94411a4b",
+        "kind": "actual_before_F01_repair",
+        "snapshot": ".evaluation/kernel-process/afkg-disclosure-s5-next/review-private-input/0027.py.source",
+        "snapshot_sha256": "2f4ea197d58f4b11c52a2b35b364394755576882808a61c98e62fd2f94411a4b",
+        "availability": "Local ignored original/snapshot, explicitly supplied for this selected verifier; not an ordinary-checkout dependency",
+        "original_path": ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py"
+      },
+      "after": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        "bytes": 6040,
+        "sha256": "7c691b76510a931d3a97892b88c028b67bcae78acd0c209c4cf996b5c3d3c21b"
+      }
+    },
+    {
+      "before": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/review-input/0161.py.source",
+        "bytes": 29348,
+        "sha256": "2c896810dd0affcdaf229e82637671ac1402440b2efa68ccc0e2580c26fbbfdb",
+        "kind": "actual_before_F01_repair",
+        "snapshot": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/review-input/0161.py.source",
+        "snapshot_sha256": "2c896810dd0affcdaf229e82637671ac1402440b2efa68ccc0e2580c26fbbfdb",
+        "original_path": "skills/fairy/scripts/astrofairy/_documents.py"
+      },
+      "after": {
+        "path": "skills/fairy/scripts/astrofairy/_documents.py",
+        "bytes": 30368,
+        "sha256": "4fe8fdf8aa7e385d70bc596ff3d2129fea468e904cfe37743c72c5cc598dc7bd"
+      }
+    },
+    {
+      "before": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/review-input/0191.py.source",
+        "bytes": 20415,
+        "sha256": "b0f88f19830a22fdd61f967fd5aa5c68248fc1985571a13dbeca2931a5ac9b11",
+        "kind": "actual_before_F01_repair",
+        "snapshot": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/review-input/0191.py.source",
+        "snapshot_sha256": "b0f88f19830a22fdd61f967fd5aa5c68248fc1985571a13dbeca2931a5ac9b11",
+        "original_path": "skills/fairy/scripts/astrofairy/_viewer.py"
+      },
+      "after": {
+        "path": "skills/fairy/scripts/astrofairy/_viewer.py",
+        "bytes": 20723,
+        "sha256": "ed5775b481a0b4ba7b77acdecc2aa34159c7b62046a9a6be32f8ed8fafaf28f4"
+      }
+    },
+    {
+      "before": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/review-input/0234.py.source",
+        "bytes": 14346,
+        "sha256": "d5d8cf31bb185dcea5e9c92367b0e156acdbdcb9573deec8f8761b8729fe2949",
+        "kind": "actual_before_F01_repair",
+        "snapshot": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/review-input/0234.py.source",
+        "snapshot_sha256": "d5d8cf31bb185dcea5e9c92367b0e156acdbdcb9573deec8f8761b8729fe2949",
+        "original_path": "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      },
+      "after": {
+        "path": "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py",
+        "bytes": 16937,
+        "sha256": "53dcc4caef48c032d4a4da1d8cf214208be291dc7dc6d00315074d81da43aaf7"
+      }
+    }
+  ],
+  "diff": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/f01-repair.diff",
+    "bytes": 11654,
+    "sha256": "dd9b66596acb5b678459c4df7358a35857446ef5dbd118da753392df5248c498"
+  },
+  "call_closure": [
+    "Current _viewer._Session.read -> existing GraphRead.resolve/query source/cut validation -> _documents._describe -> same _Archive.build/put and _encode -> _etag of complete representation; matching conditional returns before disk freeze or session document grant",
+    "Nonmatching conditional uses original freeze and persistent document registration; HEAD cold omission unchanged; authentication/source checks remain before dispatch response",
+    "_documents._initialize schema body extracted unchanged; _Archive(None,write=True) temporary in-memory SQLite, no home path/lock/cache; per-operation deadline/Budget passed, no new policy limit",
+    "_documents._encode contains pre-existing normalized-value build/root/_metadata; freeze callers retain Path API, ownership validation and normalization; no new document layout/hash/version algorithm",
+    "Complete current transitive runtime/dependency/value resources are the current_source_or_resource rows in the superseding manifest, old source variants remain historical"
+  ],
+  "independent_state": "Original OPEN/raw/probe preserved; executor supply does not close or score independent finding",
+  "scope": "Only _viewer.py, _documents.py and owner HTTP regression substantive repair. Root driver output name/admin snapshot additions are separate. No design/model/kinds/definitions/numericLimits/versions/SOURCES/build effects; future 11 metadata entries unchanged."
+}

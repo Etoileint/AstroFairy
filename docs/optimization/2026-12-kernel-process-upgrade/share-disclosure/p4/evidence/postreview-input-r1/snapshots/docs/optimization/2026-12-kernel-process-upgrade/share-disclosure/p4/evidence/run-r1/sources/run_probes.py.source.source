@@ -1,0 +1,31 @@
+from pathlib import Path
+import concurrent.futures, datetime, hashlib, importlib.metadata, json, os, subprocess, sys
+root=Path.cwd();e=root/'docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence';label=sys.argv[1]
+out=e/label;out.mkdir(exist_ok=False);(out/'sources').mkdir()
+def identity(p):
+ b=p.read_bytes();return {'path':str(p.relative_to(root)),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}
+source_files=[e/n for n in ['model_probe.py.source','value_probe.py.source','file_probe.py.source','run_probes.py.source']]+[e/'input/fixture.json',e/'input/product-manifest.json'];sources=[]
+for p in source_files:
+ b=p.read_bytes();(out/'sources'/p.name).write_bytes(b);sources.append(identity(p))
+products=json.loads((e/'input/product-manifest.json').read_text())['files']
+def current_products():return [identity(root/r['path']) for r in products]
+before=current_products();baseline=[{k:r[k] for k in ['path','bytes','sha256']} for r in products];assert before==baseline,'product changed before run'
+fixture_root=root/'.evaluation/kernel-process/afkg-20261209'/('share-p4-'+label);fixture_root.mkdir(mode=0o700,parents=True,exist_ok=False)
+python=root/'.evaluation/kernel-process/afkg-20261209/env/bin/python';env=dict(os.environ);env['ORT_DISABLE_TELEMETRY']='1';env['PYTHONDONTWRITEBYTECODE']='1'
+start=datetime.datetime.now(datetime.timezone.utc).isoformat()
+def run(name):
+ directory=out/name;directory.mkdir();argv=[str(python),'-B',str(e/(name+'_probe.py.source')),str(e/'input/fixture.json'),str(fixture_root/name)]
+ row={'argv':argv,'cwd':str(root),'started_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source_identity':identity(e/(name+'_probe.py.source'))}
+ result=subprocess.run(argv,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE);row.update(ended_at_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),exit=result.returncode)
+ outputs=[]
+ for k,b in [('stdout',result.stdout),('stderr',result.stderr)]:
+  path=directory/(k+'.txt');path.write_bytes(b);outputs.append(identity(path))
+ row['outputs']=outputs;(directory/'receipt.json').write_text(json.dumps(row,indent=2)+'\n');return {'name':name,**row}
+with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:rows=list(pool.map(run,['model','value','file']))
+after=current_products();versions={}
+for name in ['jsonschema','referencing','rpds-py']:
+ try:versions[name]=importlib.metadata.version(name)
+ except importlib.metadata.PackageNotFoundError:versions[name]=None
+receipt={'started_at_utc':start,'ended_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'argv':sys.argv,'python':sys.version,'source_snapshots_pre_execution':sources,'before':before,'after':after,'product_unchanged':before==after,'installed_dependency_metadata':versions,'runs':rows,'all_exit_zero':all(r['exit']==0 for r in rows),'limits':'Design model/new file strategy prototype/existing native mechanisms separated; no new production implementation or actual user/host proof.'}
+(out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps({'runs':[{k:r[k] for k in ['name','exit','started_at_utc','ended_at_utc']} for r in rows],'product_unchanged':before==after,'pre_execution_source_count':len(sources)},indent=2))
+sys.exit(0 if receipt['all_exit_zero'] and before==after else 1)

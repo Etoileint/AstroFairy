@@ -1,0 +1,43 @@
+{
+  "name": "fixed-views-assessment",
+  "argv": [
+    "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "<ASTROFAIRY_ROOT>/docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/fixed-views-assessment.py.source"
+  ],
+  "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r3/source-image",
+  "environment": {
+    "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/python-cache",
+    "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/ruff-cache",
+    "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/source-image/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/source-image",
+    "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/source-image",
+    "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/origin-logs",
+    "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3",
+    "ORT_DISABLE_TELEMETRY": "1",
+    "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/no-real-model"
+  },
+  "real_model_opt_in_removed": false,
+  "started_at_utc": "2026-12-10T02:38:47.482242+00:00",
+  "ended_at_utc": "2026-12-10T02:39:24.709617+00:00",
+  "elapsed_seconds": 37.22736460901797,
+  "timeout_seconds": 600,
+  "timed_out": false,
+  "exit_code": 0,
+  "stdout": "{\"status\": \"verified\", \"current_checker_change_does_not_rewrite_fixed_graph_or_old_source\": true, \"old_assessment_complete\": true, \"new_assessment_complete\": false, \"assessment_identities_differ\": true, \"ordinary_synthetic_report_keeps_exact_unresolved_failure\": {\"store\": \"ce13ac7a697f4bd79fb7c1baeb11e067\", \"commit\": \"63fa881f13c9c234d0d1649600e622986e336a981161447a31d2181ad0d528e7\", \"key\": \"review\"}, \"text_graph_offline_basis_consistent\": true, \"pagination_pages\": 4, \"pagination_nodes\": 4, \"future_append_excluded\": true, \"readonly_queries_no_fact_writes\": true, \"limits\": \"Synthetic user confirmation/model report only, no actual model service. Historical mechanical indications and independent current assessment deliberately differ; no root cause or solution fact inferred.\"}\n",
+  "stderr": "",
+  "input": {
+    "manifest_sha256": "130a5eaba025c263b68ad6ee776b5d08ee98a2081b76f210b2d72876e2eb5a5b",
+    "sources": 428,
+    "snapshots": 428,
+    "four_sided_preflight": true
+  },
+  "module_origin_logs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/origins-30-b932c925385a4e248ee9e508440a0159.json",
+      "sha256": "ad8c5096ee222c4a15fa008394b759691f506f1f47e6b8e563b8f75a9c61e883"
+    }
+  ],
+  "limits": "Python source/origin guard not absolute native execution or host syscall audit. Prospective ORT flag does not prove historical ambient effects absent. Own image .test-runs distinct from TMPDIR."
+}

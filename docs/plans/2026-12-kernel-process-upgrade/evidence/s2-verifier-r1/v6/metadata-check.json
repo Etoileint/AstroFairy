@@ -1,0 +1,46 @@
+{
+  "name": "metadata-check",
+  "argv": [
+    "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "dev/sync_metadata.py",
+    "--check"
+  ],
+  "cwd": ".evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/source-image",
+  "environment": {
+    "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/python-cache",
+    "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/ruff-cache",
+    "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/origin-hooks-v2:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/source-image/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/source-image",
+    "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/source-image",
+    "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/origin-logs",
+    "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6",
+    "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/model-cache-no-real-model",
+    "ORT_DISABLE_TELEMETRY": "1"
+  },
+  "real_model_opt_in_removed": false,
+  "inherited_model_cache_overridden_without_opening_external_path": false,
+  "source_inventory": {
+    "manifest_sha256": "b22996c73dd6fc8e9f9396735f23470b52ab339b0338ecdc1f0c0544750afb37",
+    "current_sources": 341,
+    "snapshot_sides": 341,
+    "live_snapshot_image_preflight": true,
+    "source_image_identity": "source-image-identity.json"
+  },
+  "started_at_utc": "2026-12-09T19:56:46.521852+00:00",
+  "ended_at_utc": "2026-12-09T19:56:46.888117+00:00",
+  "elapsed_seconds": 0.3662587869912386,
+  "timeout_seconds": 60,
+  "timed_out": false,
+  "exit_code": 0,
+  "stdout": "Generated metadata is current\n",
+  "stderr": "",
+  "module_origin_logs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/origins-7-49623b50616c4711802b0c1efa949c46.json",
+      "sha256": "3192fea3830d885ede483f5dd09f4c43c4527d0412e4035c0f48a2433df71049"
+    }
+  ],
+  "origin_limit": "Custom import guard enforces original image source for non-isolated product/dev module loads. Isolated -I-S-B commands statically use verified image paths; no whole-host source/bytecode or subject identity attestation."
+}

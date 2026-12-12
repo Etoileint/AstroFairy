@@ -1,0 +1,44 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+
+root = Path.cwd()
+previous = Path(sys.argv[1])
+out = Path(sys.argv[2])
+extras = json.loads(sys.argv[3])
+label = sys.argv[4]
+
+def identity(data):
+    return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+old = json.loads(previous.read_text(encoding="utf-8"))
+for row in old["files"]:
+    expected = {key: row[key] for key in ("bytes", "sha256")}
+    assert identity((root / row["path"]).read_bytes()) == expected, row["path"]
+    assert identity((previous.parent / row["snapshot"]).read_bytes()) == expected, row["snapshot"]
+paths = sorted({row["path"] for row in old["files"]} | set(extras))
+assert all((root / name).resolve().is_relative_to(root) for name in paths)
+assert all((root / name).is_file() for name in paths), "Missing explicit input"
+(out / "snapshots").mkdir(parents=True, exist_ok=False)
+rows = []
+for index, name in enumerate(paths):
+    data = (root / name).read_bytes()
+    snapshot = Path("snapshots") / (str(index).zfill(3) + "-" + Path(name).name + ".source")
+    (out / snapshot).write_bytes(data)
+    rows.append({"path": name, **identity(data), "snapshot": str(snapshot)})
+result = {
+    "format": 1, "object": label, "created_at": datetime.now(UTC).isoformat(),
+    "baseline_commit": old["baseline_commit"], "coverage_scope": ["S3"],
+    "predecessor_manifest": {"path": str(previous), **identity(previous.read_bytes())},
+    "inherited_files": len(old["files"]), "inherited_current_and_snapshot_mismatches": 0,
+    "limits": "Exact finite inputs only. No automatic linked-body grant; current task governs read boundaries. Source freeze is not independent conformance, user signature, Git anchor or release.",
+    "files": rows,
+}
+with (out / "manifest.json").open("x", encoding="utf-8") as stream:
+    json.dump(result, stream, ensure_ascii=False, indent=2)
+    stream.write("\n")
+print(json.dumps({"manifest": str(out / "manifest.json"), **identity((out / "manifest.json").read_bytes()), "files": len(rows), "inherited_unchanged": len(old["files"])}))

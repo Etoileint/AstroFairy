@@ -1,0 +1,13 @@
+{
+  "recorded_at_utc": "2026-12-10T23:11:32.167787+00:00",
+  "object": "Actual explicitly approved native CLI wrapper source closure; current product unchanged",
+  "files": [
+    {
+      "path": "skills/fairy/scripts/fairy.py",
+      "bytes": 190,
+      "sha256": "5217b70eaa4b2139e3d170ac03010153da340fbe9d26d2e1d3e8dcd7c9491e71",
+      "snapshot": "snapshots/skills/fairy/scripts/fairy.py.source"
+    }
+  ],
+  "disclosure": "Parent AST effect read identified direct wrapper call but omitted this source from initial253 and did not hash/read its full body before native run. Actual current source now supplied and whole wrapper read; cannot retroactively assert parent pre-execution full closure. Independent current native wrappers to use exact supplied source."
+}

@@ -1,0 +1,578 @@
+{
+  "object": "AFKG-EX-DISCLOSURE-S3-001",
+  "unit_identity": "/root/awm_intake_verifier",
+  "initial_verdict": {
+    "criteria_satisfied": 8,
+    "criteria_total": 8,
+    "steps_satisfied": 5,
+    "steps_total": 5,
+    "product_findings": 0,
+    "observations": 1,
+    "verdict": "通过（有限实际S3；工具观察及限界保留）",
+    "user_component_gate": "pending",
+    "next_S4_action_gate": "pending"
+  },
+  "criteria": [
+    {
+      "id": "S3-C01",
+      "initial": "通过（有限核面）",
+      "evidence": "16607f/6f6b98/061c75；97 before不变、242主面及10静态附面双侧；全部owner origin",
+      "assessment": "一套Store/图/model/布局/数值未改。实际物化model674589…与raw canonical ac587…分开。旧home拒绝机制保留，本轮未另新重开旧home；before采集历史不作本岗认证。"
+    },
+    {
+      "id": "S3-C02",
+      "initial": "通过（有限核面）",
+      "evidence": "Package6/Library11/contract18/disclosure23；同一PackageCodec/Library相关体",
+      "assessment": "Package2/Bundle2/Profile1、typed根/合法字段/import四身份/base/去重与质量基础保持。disclosure不是质量、选择、activation或普通Task指令；不冒S4分享端口完成。"
+    },
+    {
+      "id": "S3-C03",
+      "initial": "通过（有限核面）",
+      "evidence": "Learning10/Documents11；_sources70–111、_documents589–728/_graph1465–1538；private-source组合",
+      "assessment": "固定source头/proof/出生前态、全值认证文档、独立assessment身份；selected与full audit分别核。先披露再建source→child/validation，16次私有或未来Ref拒绝、4帧无私有正文，源追加不改固定文档。"
+    },
+    {
+      "id": "S3-C04",
+      "initial": "通过（有限核面）",
+      "evidence": "Learning10；_task_learning87–283/_sources137–187/Store480–539及669–722；两故障补核",
+      "assessment": "source学习决定/source.captured/child/locator主库同Commit；固定read前态，Library只读。实际回滚/stale/旧child拒绝；workspace提交后失败报true，真实COMMIT后失ack报unknown，均只读恢复、不盲重试。"
+    },
+    {
+      "id": "S3-C05",
+      "initial": "通过（有限核面）",
+      "evidence": "Diagnosis4；_diagnostics全文/TaskPresentation相关体/_kernel389–595",
+      "assessment": "确定机械问题/同cut图文和游标保真；普通模型诊断/responds_to不解除失败、不制造根因/修复，当前checker不重写历史，无第二issue状态表。"
+    },
+    {
+      "id": "S3-C06",
+      "initial": "通过（有限核面）",
+      "evidence": "Learning10/Library11/Package6/disclosure23及private-source-learning-validation",
+      "assessment": "真实正常source→child→精确source evidence candidate→validation；私有披露/Offer/原输入不进入源正文或普通Task授权，不自动Plan/确认/采用/activation。受控夹具不冒真人host或完整S4链。"
+    },
+    {
+      "id": "S3-C07",
+      "initial": "通过（有限核面）",
+      "evidence": "独立八目标94；Ruff/format10、mypy43新cache、offline11+41、metadata补镜像后exit0",
+      "assessment": "原相对candidate-B，事前ORT1/PYWBD1/ownTMPDIR，源/导入/provider/argv/双UTC/exit/raw可定位，串行不增限值。初次metadata镜像漏已准读LICENSE的失败保留，精确补一件仅重跑该项。"
+    },
+    {
+      "id": "S3-C08",
+      "initial": "通过（有限核面）",
+      "evidence": "本三原件/源、供给与未来请求分位",
+      "assessment": "0产品发现限本核面；1本岗工具观察、历史提示/错误和未知保留。单R1非N2/选择停/全域闭合；用户组件接受和未来S4动作分别待裁定。"
+    }
+  ],
+  "steps": [
+    {
+      "step": "S3.01",
+      "output": "O12底座",
+      "initial": "通过（有限）",
+      "evidence": "C02；共享Codec/Library、typed roots/控制隔离"
+    },
+    {
+      "step": "S3.02",
+      "output": "O11",
+      "initial": "通过（有限）",
+      "evidence": "C03；固定认证source及assessment、selected/full、权限/未来史"
+    },
+    {
+      "step": "S3.03",
+      "output": "O11",
+      "initial": "通过（有限）",
+      "evidence": "C04；learning10及true/unknown原子/恢复补核"
+    },
+    {
+      "step": "S3.04",
+      "output": "O10",
+      "initial": "通过（有限）",
+      "evidence": "C05；diagnosis4同cut机械问题及模型报告边界"
+    },
+    {
+      "step": "S3.05",
+      "output": "O12/O11",
+      "initial": "通过（有限）",
+      "evidence": "C06；实际source/child/candidate/validation，完整S4仍后续"
+    }
+  ],
+  "product_findings": [],
+  "no_product_finding_coverage": "S3-C01–08/五步/O10–12及本轮真实正反例，不是全域零缺陷。",
+  "observations": [
+    {
+      "id": "O-DS3-01",
+      "severity": "观测（本岗工具/证据载体，非产品）",
+      "status": "带保留；本次具体错误已纠正，原失败不抹",
+      "location": "6f6b98模块表、exec前JS组装、64624a、metadata-run.json、own-source-projection.json及最终装配",
+      "description": "初次AST模块表未归一__init__误列astrofairy缺项，实际原件已供，45模块归一后闭合。String.raw未定义PROJECT在exec前失败；首次动态加载runner缺argv1报IndexError且未启动product child；继而存不存在session-id又报编排错误，实际64624a已保留。179镜像漏已准读skills/fairy/LICENSE，metadata报drift；同字节补一件为180后单项通过。已执行runner中的机器根正则字面量在公开源码载体投影，真实执行源保全ignored raw并独立hash。首次最终assembler JS因Markdown backtick冲突SyntaxError，在exec前失败；未创建正式文件，不作产品失败。",
+      "attack_origin": "本岗供料/运行/公开载体自核；无产品攻击结论",
+      "disposition": "保留179/首次metadata失败/全部运行流及真实执行源；180及补后metadata、fault绑定新索引，未改产品/测试/规范/旧正式报告，未回填历史。",
+      "mechanicalization": {
+        "judgement": "可机械化",
+        "destination": "同岗工具preflight backlog：包init归一、runner argv/compile守卫、metadata实际消费者到镜像、执行源与公开投影身份分列",
+        "status": "本次具体归一/补件/回跑/源保全已做；永久全部动态/ambient或工具组装门未实现，不冒闭合全库。"
+      }
+    }
+  ],
+  "three_axes": {
+    "structure": "原用户选派单独非生产上下文/root/awm_intake_verifier延续，非fresh/清空/统计独立，未参与对象生产。",
+    "information": "自己的主运行/局部P1–P5/DR/CV/披露S0–S2历史、父提示与源/工具/投影/环境错误保留；不读旧整轮quality正文、父aggregate评分、五表正文、STATUS/run/notes/audit数据或未列递归链接。dev/notes.py是明确准读代码。",
+    "perspective": "同一通用AI和原上下文，不是异模型/N2/绝对真人或单元身份认证；当前岗位可供给，不保证永久供应。"
+  },
+  "read_levels": {
+    "default": "252绑定/246唯一源的current/snapshot完整字节长度/SHA核验；不称全部全文语义审读。",
+    "full_or_related_semantics": "当前任务/S3v5、_sources/_task_learning/_diagnostics全文，source学习/文档/codec/Library/Task/图与事务相关体，实际目标有关体及P5contract/未来请求/S4v5。长host231526和聚合输出截断不升格全文。",
+    "ast": "45模块静态import闭包（含原始init归一）、子进程/临时目录/递归效果；静态不认证所有动态/第三方效果。",
+    "byte_copy": "179当前同字节项目代码/资源/元数据，补已供LICENSE成180；原图和索引/失败保留，不合成初始器。",
+    "execution": "八exact owner94方法、两有界补核、指定静态/锁/metadata；每模块真实origins可定位。fairy.py供身份/文本，实际所选CLI children用-m astrofairy，未另运行wrapper。",
+    "parent_facts": "仅已列env/effect/attempts/原check JSON和公开流以及角色/批准/entry元数据，不用parent aggregate作为独立判词。",
+    "reverse_scan": "当前字面命令和实际镜像/import范围限242+10、授权原方法及own证据；未读禁读正文。不是host syscall/ambient审计。"
+  },
+  "pressure_and_hints": {
+    "present": true,
+    "source": "父原始数量/供料/边界提示、原S2反向私有覆盖/模型身份和环境诊断历史、当前有限交付提示；无要求改产品结论。",
+    "treatment": "独立当前94+组合/故障及静态裁定，不借父分数、不降预算/删除失败；不冒干净新波。"
+  },
+  "correction_vs_verdict": "本轮只修本岗工具/镜像/载体错误；无产品源修复或旧正式结论改写。当前是首个有限R1初判。",
+  "indeterminate": [
+    {
+      "assertion": "N2/统计收敛/选择停/全域零缺陷",
+      "reason": "同AI单R1有限场景",
+      "disposition": "显式标注；由用户决定有限接受或追加采样"
+    },
+    {
+      "assertion": "真实SDK宿主/issuer/真人/权益/隐私、完整S4和H05/H06收益",
+      "reason": "当前S3仅获准合成机制及未来静态材料",
+      "disposition": "显式标注；具体有效供应在对应效果前核，缺供停路径"
+    },
+    {
+      "assertion": "绝对零ambient/遥测/网络、其他OS/长期SLO/断电/整库回滚抵抗",
+      "reason": "flags/origins/哈希及受控故障非系统调用/外锚证明",
+      "disposition": "显式标注，不作该保证或推权限"
+    }
+  ],
+  "sampling": {
+    "actual_waves": 1,
+    "N2": false,
+    "termination_claim": false,
+    "method": "原CONVERGENCE全文谱系保留。当前有限R1不作穷尽/终止/汇合收敛宣言，工具重试不算新波；0产品发现不证明无工具/供料簇。"
+  },
+  "future_S4_static": {
+    "initial": "具体有条件范围可呈用户；不是S4产品验收或执行授权",
+    "scope": "原S4.05a–f/.06，8owners及必要条件helper/18targets/新独占根/完整预览、实际user relay和fresh独立context/最终LP/安全真实文件/fresh import/F01F02及旧两export案例具体；CLI拼写与MC5一致。",
+    "conditions": [
+      "S3接受及精确S4动作另由用户放行",
+      "具体issuer/current admission/read grant/privacy/path权限在效果前供应并核；缺供停该路径，不从JSON/argv/old allow自授，不把全拒绝称完整分享；概念/保证新选择回设计/用户",
+      "identity child先补timeout30，所有child -B/ORT_DISABLE_TELEMETRY=1/PYWBD1/ownTMPDIR；新源/helper/resource/effects先冻结核",
+      "真实E5条件项不启，保留skip，不以fake代推理；受影响缺真实供应停该声称",
+      "v3/v4及旧oracle/负例/两export失败原期待保留，H02-H04要真实产品同源独立S4门；H05/H06现实host/人/平台/外生效果另留"
+    ],
+    "not_done": "未建S4根/新fixture，未实施分享或执行未来新增目标；受控relay不认证真人/法律权益/ChatGPT或Claude宿主；无S5/S6动作。",
+    "manifest": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/next-scope-review-input-r1/manifest.json",
+      "bytes": 3206,
+      "sha256": "75e06754d9844d6454e44fc1e3f110b29690bd46cd9d968326b90a604634372e"
+    },
+    "request": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/next-execution-request.json",
+      "bytes": 10028,
+      "sha256": "b66c9a19ed4f8e7a0aa7eccf35e62aa3d862283cc67b1fab8ea0f6b76258552b"
+    },
+    "request_md": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/next-execution-request.md",
+      "bytes": 1567,
+      "sha256": "56156c1cf42c293304c4c62ecc02f31212d75efeff337edc136ed56722f922f7"
+    },
+    "static_tools": [
+      "6b168b",
+      "c02698",
+      "061c75"
+    ]
+  },
+  "limits": [
+    "单一图和无修改的哈希本身不证明语义，依实际有限反例判断；本轮未重新运行旧home拒绝夹具。",
+    "所有host exec AstroFairy。候选wrapper/native children cwd为own同字节镜像，非都在live根；TMPDIR不是所有写面的通用重定向，本次未触发共享.test-runs。",
+    "candidate原相对env argv不resolve；每child事前-B/ORT1/PYWBD1/ownTMPDIR。flag与origins不是零ambient/telemetry/network证明。Windows PowerShell分支在Linux未执行。",
+    "仅八获准targets及同schema有界合成探针；无真实模型/E5/host/browser/HTTP/service/install/network/businesshome/outbound/Git/build/sdist/SOURCES writer。",
+    "真实原执行源与公开源码投影、完整raw流/argv分列；不能拿后者冒执行原字节。",
+    "原global23/U01–U08/H当前责任及实际状态不重裁/取消或记履行；源载体的历史pending字样不改当前用户门。",
+    "用户才签当前S3组件和未来S4动作；报告技术建议不代裁定。"
+  ],
+  "artifact_type": "Actual bounded affected disclosure S3 R1 independent review",
+  "recorded_at_utc": "2026-12-11T00:31:43.869346+00:00",
+  "roles": {
+    "executor": "/root",
+    "verifier": "/root/awm_intake_verifier",
+    "sole_recorder": "/root/awm_recorder",
+    "arbiter": "user",
+    "selection": "Original user-selected seats continue; no new agent/model/role reassignment."
+  },
+  "current_supply": {
+    "artifact": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-supply.json",
+      "bytes": 8989,
+      "sha256": "0e4883bbaec91009a8f4dc75646012baa9a431ffa4a5635c3225c6f2faa6e928"
+    },
+    "available_now": true,
+    "current_methods": [
+      {
+        "document": "CLAUDE.md",
+        "bytes": 45685,
+        "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+        "current_identity_matches_retained": true,
+        "current_read_level": "Full current bytes for identity only; original full/incremental semantic lineage retained, not a new full semantic reread"
+      },
+      {
+        "document": ".claude/skills/awm/SKILL.md",
+        "bytes": 7866,
+        "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+        "current_identity_matches_retained": true,
+        "current_read_level": "Full current bytes for identity only; original full/incremental semantic lineage retained, not a new full semantic reread"
+      },
+      {
+        "document": ".claude/skills/awm/PROTOCOL.md",
+        "bytes": 14511,
+        "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+        "current_identity_matches_retained": true,
+        "current_read_level": "Full current bytes for identity only; original full/incremental semantic lineage retained, not a new full semantic reread"
+      },
+      {
+        "document": ".claude/skills/awm/FORMATS.md",
+        "bytes": 25477,
+        "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+        "current_identity_matches_retained": true,
+        "current_read_level": "Full current bytes for identity only; original full/incremental semantic lineage retained, not a new full semantic reread"
+      },
+      {
+        "document": ".claude/skills/awm-verifier/SKILL.md",
+        "bytes": 4852,
+        "sha256": "8294ced8222c27691d5975e248181ea7625cc4143a9c7e0e5c7c89cca428939f",
+        "current_identity_matches_retained": true,
+        "current_read_level": "Full current bytes for identity only; original full/incremental semantic lineage retained, not a new full semantic reread"
+      },
+      {
+        "document": ".claude/skills/awm/TASKBOOK-TEMPLATE.md",
+        "bytes": 5434,
+        "sha256": "f8a26bda4361b1a3c7bdc26d55c3606e2ef2c4e47726258523e04c84437bb540",
+        "current_identity_matches_retained": true,
+        "current_read_level": "Full current bytes for identity only; original full/incremental semantic lineage retained, not a new full semantic reread"
+      },
+      {
+        "document": ".claude/skills/awm-executor/SKILL.md",
+        "bytes": 2522,
+        "sha256": "341515636c2c4937321d60396c8f4360702dca4a5f94c2159f95c317b3319f55",
+        "current_identity_matches_retained": true,
+        "current_read_level": "Full current bytes for identity only; original full/incremental semantic lineage retained, not a new full semantic reread"
+      },
+      {
+        "document": ".claude/skills/awm/CONVERGENCE.md",
+        "bytes": 16458,
+        "sha256": "99bfda52aa40d72269d595c7ac44f2193fbe26190a3cc6f93ef30a28c4e7c997",
+        "current_identity_matches_retained": true,
+        "current_read_level": "Full current bytes for identity only; original full/incremental semantic lineage retained, not a new full semantic reread"
+      }
+    ],
+    "current_read": "16607f current8 bytes same; verifier full/FORMATS250-310 semantic increment. Full original prior Router/main/protocol/formats/template/executor/conditional lineage retained; no blanket new full semantic read.",
+    "sixteen_slots": "6executor+6verifier+4recorder,7unique originals; authorized current role load/supply/entry metadata, not other-role understanding/person identity/permanent availability certification."
+  },
+  "version_anchor": {
+    "input_manifests": [
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/review-input-r1/manifest.json",
+        "bytes": 70273,
+        "sha256": "6187c67e4a8b1cb8d3525bc498c061b0cc0d4df586bc467f0713ad23e7624650"
+      },
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/next-scope-review-input-r1/manifest.json",
+        "bytes": 3206,
+        "sha256": "75e06754d9844d6454e44fc1e3f110b29690bd46cd9d968326b90a604634372e"
+      }
+    ],
+    "current_main_pairs": 242,
+    "future_static_pairs": 10,
+    "total_bindings": 252,
+    "unique_sources": 246,
+    "final_dual_identity_tool": "061c75/exit0",
+    "before_source_count": 97,
+    "before_changes": 0,
+    "before_current_check": "6f6b98/exit0; byte identity not producer collection history certification",
+    "image_original": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/source-image.json",
+      "bytes": 32768,
+      "sha256": "5ab535c27de328fff66b838403563907e83456dd78d5c8277838859227670bb8"
+    },
+    "image_completed_for_metadata": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/source-image-v2.json",
+      "bytes": 33049,
+      "sha256": "344445ee1087b9c7c38d609fa73984688caeff3c11873814e1433f88585d567d"
+    },
+    "model_identity": "67458967984d1ebda7e2cbc84878d2716a7ff91f229d329b2585c5338cd1a8bf",
+    "anchor_limit": "WIP exact source hashes; no Git operation. Raw definition canonical H not used as runtime identity."
+  },
+  "actual_independent_execution": {
+    "native": [
+      {
+        "target": "process_learning",
+        "methods": 10,
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_learning-run.json",
+          "bytes": 3744,
+          "sha256": "cc14e9ec7a1c331d3f43055925b1f1120f1de5e7e55c569e2e83a28e6f1c106e"
+        },
+        "origins": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_learning-origins.json",
+          "bytes": 7092,
+          "sha256": "ee28aa641dc92a01816b2c89314a0b088efa8fc5bdd71d0cac4820dd7e27855a"
+        },
+        "started_at_utc": "2026-12-11T00:14:25.447762+00:00",
+        "ended_at_utc": "2026-12-11T00:14:47.245304+00:00",
+        "exit": 0
+      },
+      {
+        "target": "process_diagnosis",
+        "methods": 4,
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_diagnosis-run.json",
+          "bytes": 3750,
+          "sha256": "8ecceace4f05f000c4c211953be56aa4426d6fa858e00b18519b0c21a9ea9616"
+        },
+        "origins": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_diagnosis-origins.json",
+          "bytes": 6688,
+          "sha256": "5c6172b525a9e786994a0a8001f8c2abbb0455755363a341065f1d00d95d2285"
+        },
+        "started_at_utc": "2026-12-11T00:14:47.278192+00:00",
+        "ended_at_utc": "2026-12-11T00:15:05.631959+00:00",
+        "exit": 0
+      },
+      {
+        "target": "process_package",
+        "methods": 6,
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_package-run.json",
+          "bytes": 3735,
+          "sha256": "93a02072ee0a8c1a47fd955c8e52511a089758c695aa318aff20fcfcdf0c3b1b"
+        },
+        "origins": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_package-origins.json",
+          "bytes": 6496,
+          "sha256": "cfb0afe550ab2c9482ceb29cfb997997ee3b7563b3c9c3c7bc3f7052c4168fa4"
+        },
+        "started_at_utc": "2026-12-11T00:15:05.672961+00:00",
+        "ended_at_utc": "2026-12-11T00:15:09.501463+00:00",
+        "exit": 0
+      },
+      {
+        "target": "documents",
+        "methods": 11,
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/documents-run.json",
+          "bytes": 3687,
+          "sha256": "a7b675f96fdcb00d1b944011d733d8eeee6600d0a5761a9c0913c9b5b9b9ed95"
+        },
+        "origins": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/documents-origins.json",
+          "bytes": 6290,
+          "sha256": "f84d1dad7e05c30afb4faabe722dd1b73f5276338ddf85cd26cfdadfe4a39f01"
+        },
+        "started_at_utc": "2026-12-11T00:15:09.536142+00:00",
+        "ended_at_utc": "2026-12-11T00:15:14.629212+00:00",
+        "exit": 0
+      },
+      {
+        "target": "process_library",
+        "methods": 11,
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_library-run.json",
+          "bytes": 3734,
+          "sha256": "906f0d328a9ca62c198a30d6e457bd12ae4185faab64462fc2848d92944feee1"
+        },
+        "origins": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_library-origins.json",
+          "bytes": 6900,
+          "sha256": "94c93a3f733921e74ac3f61fb695aad4ac97c5a01e0162d8a53a9b7bb9ae38fa"
+        },
+        "started_at_utc": "2026-12-11T00:15:14.662537+00:00",
+        "ended_at_utc": "2026-12-11T00:16:40.692496+00:00",
+        "exit": 0
+      },
+      {
+        "target": "process_contracts",
+        "methods": 18,
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_contracts-run.json",
+          "bytes": 3751,
+          "sha256": "ea01cbfa0e0722ecd6023ec2020c7327bf0d7e11e49a0547a3c73e4188d5a561"
+        },
+        "origins": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_contracts-origins.json",
+          "bytes": 6308,
+          "sha256": "d32fed5390737c233a925d1bb860b0771eb828eddc9a6eb4db4e9f9cec8cd1df"
+        },
+        "started_at_utc": "2026-12-11T00:16:40.740360+00:00",
+        "ended_at_utc": "2026-12-11T00:16:58.363166+00:00",
+        "exit": 0
+      },
+      {
+        "target": "process_disclosure",
+        "methods": 23,
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_disclosure-run.json",
+          "bytes": 3760,
+          "sha256": "f210a63aa303dedd1cdb136ac0e464ae5eec227c35539be072ae9fa86f5b41f4"
+        },
+        "origins": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_disclosure-origins.json",
+          "bytes": 6498,
+          "sha256": "dde25dad3fde49463c06e81c7af5b2bc921da7c1de8be72203b3fb5fe1afe06f"
+        },
+        "started_at_utc": "2026-12-11T00:16:58.395999+00:00",
+        "ended_at_utc": "2026-12-11T00:17:10.765044+00:00",
+        "exit": 0
+      },
+      {
+        "target": "workflow",
+        "methods": 11,
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/workflow-run.json",
+          "bytes": 3641,
+          "sha256": "01a30984a40d51404c71debdb3473fe4c3990b67be3d91f0c885d37d41fc45ee"
+        },
+        "origins": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/workflow-origins.json",
+          "bytes": 6204,
+          "sha256": "e0dc17dde3c4b81a69764377a910e47112bb8fbc26c2d4ee9cee0b9bbd6eca51"
+        },
+        "started_at_utc": "2026-12-11T00:17:10.796726+00:00",
+        "ended_at_utc": "2026-12-11T00:17:11.495540+00:00",
+        "exit": 0
+      }
+    ],
+    "methods": 94,
+    "count_unit": "unittest methods, not subtest/assertions or independent models",
+    "static": [
+      {
+        "name": "ruff",
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/ruff-run.json",
+          "bytes": 4035,
+          "sha256": "73b3e8c74c0f7844a01748057dfb1e945ae098c634b12a1c64ddfa5052cd24fd"
+        },
+        "exit": 0
+      },
+      {
+        "name": "format",
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/format-run.json",
+          "bytes": 4063,
+          "sha256": "ff8679cb83271d8f874e1b90161e41dd41d8d073bcb88a6164fca4826e31f131"
+        },
+        "exit": 0
+      },
+      {
+        "name": "mypy",
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/mypy-run.json",
+          "bytes": 3585,
+          "sha256": "55d2a893d5845bb53c0b75102b8ee20a8d8c370a9358a6dc28b377ba8b81111c"
+        },
+        "exit": 0
+      },
+      {
+        "name": "lock",
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/lock-run.json",
+          "bytes": 3683,
+          "sha256": "5bb5bd4d03f507c6e9ed9be9b4a0a10cc9c0b83851acd3ec7c9aaa91c9949fbe"
+        },
+        "exit": 0
+      },
+      {
+        "name": "metadata",
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/metadata-run.json",
+          "bytes": 3601,
+          "sha256": "25dcdd8222c3afa7c3426924cc214f427bba97ef83079734e1ae0151aff3907c"
+        },
+        "exit": 1
+      },
+      {
+        "name": "metadata-license-complete",
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/metadata-license-complete-run.json",
+          "bytes": 3750,
+          "sha256": "4f3bfc21973809adb67af062ada82ab6e8cae836edaa275dcd25dfd02b3651bc"
+        },
+        "exit": 0
+      }
+    ],
+    "probes": [
+      {
+        "name": "private-source-learning-validation",
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/private-source-learning-validation-run.json",
+          "bytes": 3886,
+          "sha256": "ce0e9d701504d6004ff808e75b5db81923c186762b120e5e58c76a521ca44fdf"
+        },
+        "stdout": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/private-source-learning-validation.stdout.txt",
+          "bytes": 543,
+          "sha256": "5474b3c580e5edd2a7c06dddd66a6398000a78a369e79ef4ad5ad8c7a6833ff8"
+        },
+        "stderr": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/private-source-learning-validation.stderr.txt",
+          "bytes": 94,
+          "sha256": "62664afb365984662b81610329036616cc2fd7a7851eeaf5cb4967b2deb59e62"
+        },
+        "origins": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/private-source-learning-validation-origins.json",
+          "bytes": 7139,
+          "sha256": "fa228587f02c049d36239f76dbaeeb1b26e63099ea96678b9a36edb824cff4ae"
+        }
+      },
+      {
+        "name": "learning-atomic-fault-certainty",
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/learning-atomic-fault-certainty-run.json",
+          "bytes": 3873,
+          "sha256": "5e3e95f1d2a373c8ce45d67f339aa6384dc71c9e93c043e4121bd10e75b6acc6"
+        },
+        "stdout": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/learning-atomic-fault-certainty.stdout.txt",
+          "bytes": 1022,
+          "sha256": "9b09e3be9aefc77137e796959fa95fb61031dacd185c45320c5d393c5cdfd747"
+        },
+        "stderr": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/learning-atomic-fault-certainty.stderr.txt",
+          "bytes": 94,
+          "sha256": "62664afb365984662b81610329036616cc2fd7a7851eeaf5cb4967b2deb59e62"
+        },
+        "origins": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/learning-atomic-fault-certainty-origins.json",
+          "bytes": 6323,
+          "sha256": "94c4a04947149d25f998f293d19debdef0e3de51b820ad1126e7732f136c5aca"
+        }
+      }
+    ],
+    "provider_binary_sha256": "c80c9a46fe45ce2d59494029216bbb0e19935b2640e51978ffd7573137067194",
+    "python": "3.12.13 per actual origins; parent environment lists SQLite/tool versions as supplied facts",
+    "model_identity": "67458967984d1ebda7e2cbc84878d2716a7ff91f229d329b2585c5338cd1a8bf",
+    "env": "Every candidate child before initialization: relative original env argv-B, ORT_DISABLE_TELEMETRY=1/PYTHONDONTWRITEBYTECODE=1/ownTMPDIR/cache; E5 flag absent. Sources/init/resources actual same-byte; primary/coordinator origins asserted inside image. Nested CLI bytes inferred via actual argv/env/source, not a separate syscall authentication.",
+    "tools_active": false
+  },
+  "parent_raw_fact_check": {
+    "tool": "e67b1d/exit0",
+    "envelopes": 13,
+    "source_bindings_per_envelope": 107,
+    "all_bindings_current_allowed": true,
+    "wrapper_bound": true,
+    "env_ORT1": true,
+    "native_public_methods": 94,
+    "use": "Factual source/env/output consistency only, no supplied parent aggregate verdict adopted.",
+    "failure_limits": "Supplied execution-attempts missing _grant.py read diagnostic has no independent fullraw/exit, no exit invented. Parent combined read truncation preserved; current green does not reconstruct old errors."
+  },
+  "tools_artifact": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/disclosure-s3-review-r1-tools.json",
+    "bytes": 83997,
+    "sha256": "9241cd1f4063ee85a131c42f3fb17c2b07339665b0d5f9c8fe1d41f1694e913f"
+  },
+  "conclusion_line": "AFKG-EX-DISCLOSURE-S3-001·R1｜判据8/8＋五步5/5｜初判通过（有限；0产品发现/1工具观测）｜独立94＋两有界补核＋静态/源账；用户门待定"
+}

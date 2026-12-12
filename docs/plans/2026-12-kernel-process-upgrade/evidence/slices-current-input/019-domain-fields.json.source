@@ -1,0 +1,563 @@
+{
+  "format": 1,
+  "spec": "MC1 candidate trusted kind fields, no dynamic plugin/DSL",
+  "kinds": [
+    {
+      "kind": "task.created",
+      "format": 1,
+      "owner": "task",
+      "value_fields": [
+        "request:text",
+        "effects:Effects",
+        "resources:ResourcePolicy",
+        "initial_policy:require|skip"
+      ],
+      "relation_roles": [
+        "applied_activation:asset.activation:0..n",
+        "initial_agreement:agreement:1",
+        "input:content:0..n",
+        "applied_asset:asset.package:0..n",
+        "captured_source:source.captured:0..n"
+      ],
+      "writers": "start",
+      "unknown_fields": "reject",
+      "blob_fields": [],
+      "authenticated_document_fields": []
+    },
+    {
+      "kind": "agreement",
+      "format": 1,
+      "owner": "task",
+      "value_fields": [
+        "goal:text",
+        "assumptions:text[]",
+        "required_roles:RoleName[]",
+        "resources:ResourcePolicy",
+        "effects:Effects",
+        "provisional:bool",
+        "governance_scope:personal|team[]"
+      ],
+      "relation_roles": [
+        "criterion:criterion:1..n",
+        "governance:asset.package:0..n",
+        "revises:agreement:0..1",
+        "based_on:*record:0..n"
+      ],
+      "writers": "start|revise|answer.context",
+      "unknown_fields": "reject",
+      "blob_fields": [],
+      "authenticated_document_fields": []
+    },
+    {
+      "kind": "criterion",
+      "format": 1,
+      "owner": "task",
+      "value_fields": [
+        "id:NAME",
+        "description:text",
+        "checker:text",
+        "parameters:SchemaCheckedJSON",
+        "origin:user|policy|derived",
+        "required:bool",
+        "basis:text",
+        "scope:content|member|collection",
+        "target:ExistingCriterionValueTarget"
+      ],
+      "relation_roles": [],
+      "writers": "agreement builder only",
+      "unknown_fields": "reject",
+      "blob_fields": [],
+      "authenticated_document_fields": []
+    },
+    {
+      "kind": "intent",
+      "format": 1,
+      "owner": "task",
+      "value_fields": [
+        "key:NAME",
+        "intention:text",
+        "reason:text?"
+      ],
+      "relation_roles": [
+        "revises:intent:0..1"
+      ],
+      "writers": "plan|plan.patch",
+      "unknown_fields": "reject",
+      "blob_fields": [],
+      "authenticated_document_fields": []
+    },
+    {
+      "kind": "plan",
+      "format": 1,
+      "owner": "task",
+      "value_fields": [
+        "order:NAME[]",
+        "reason:text"
+      ],
+      "relation_roles": [
+        "agreement:agreement:1",
+        "replaces:plan:0..1",
+        "has_intent:intent:1..256",
+        "depends_on:intent->intent:0..4096",
+        "based_on:*record:0..n"
+      ],
+      "writers": "plan|plan.patch",
+      "unknown_fields": "reject",
+      "blob_fields": [],
+      "authenticated_document_fields": []
+    },
+    {
+      "kind": "call",
+      "format": 1,
+      "owner": "task",
+      "value_fields": [
+        "capability:CapabilityName",
+        "contract_ref:H",
+        "parameters:FrozenInputSchemaJSON",
+        "purpose:text?",
+        "refs:ExistingValueRefs[]",
+        "admission:context|work",
+        "effect:reason|read|write",
+        "counted:bool"
+      ],
+      "relation_roles": [
+        "agreement:agreement:0..1",
+        "plan:plan:0..1",
+        "declares_intent:intent:0..128",
+        "responds_to:*record:0..128",
+        "confirmation_epoch:task.created|input:1",
+        "input:content|asset.package:0..128"
+      ],
+      "writers": "request|invoke|check or registered reconciler",
+      "unknown_fields": "reject",
+      "blob_fields": [
+        "contract_ref"
+      ],
+      "authenticated_document_fields": []
+    },
+    {
+      "kind": "observation",
+      "format": 1,
+      "owner": "task",
+      "value_fields": [
+        "status:ok|error|unknown",
+        "origin:tool|model|reconciler",
+        "result:FrozenOutputSchemaJSON",
+        "diagnostic:BoundedDiagnostic?"
+      ],
+      "relation_roles": [
+        "observes:call:1",
+        "has_output:output:0..n"
+      ],
+      "writers": "runtime observation|report",
+      "unknown_fields": "reject",
+      "blob_fields": [],
+      "authenticated_document_fields": []
+    },
+    {
+      "kind": "output",
+      "format": 1,
+      "owner": "task",
+      "value_fields": [
+        "ref:H",
+        "path:CanonicalRelativePath",
+        "bytes:int",
+        "media_type:MediaType"
+      ],
+      "relation_roles": [
+        "content:content:1"
+      ],
+      "writers": "observation builder only",
+      "unknown_fields": "reject",
+      "blob_fields": [
+        "ref"
+      ],
+      "authenticated_document_fields": []
+    },
+    {
+      "kind": "content",
+      "format": 1,
+      "owner": "task|library",
+      "value_fields": [
+        "ref:H",
+        "bytes:int"
+      ],
+      "relation_roles": [],
+      "writers": "capture or typed codec only",
+      "unknown_fields": "reject",
+      "blob_fields": [
+        "ref"
+      ],
+      "authenticated_document_fields": []
+    },
+    {
+      "kind": "member",
+      "format": 1,
+      "owner": "task",
+      "value_fields": [
+        "ref:H",
+        "path:CanonicalRelativePath",
+        "bytes:int",
+        "media_type:MediaType",
+        "role:RoleName"
+      ],
+      "relation_roles": [
+        "content:content:1",
+        "produced_by:output:0..n"
+      ],
+      "writers": "publish|prepare-delivery",
+      "unknown_fields": "reject",
+      "blob_fields": [
+        "ref"
+      ],
+      "authenticated_document_fields": []
+    },
+    {
+      "kind": "snapshot",
+      "format": 1,
+      "owner": "task",
+      "value_fields": [
+        "format:1",
+        "ref:H"
+      ],
+      "relation_roles": [
+        "has_member:member:0..n",
+        "from_observation:observation:0..n"
+      ],
+      "writers": "publish",
+      "unknown_fields": "reject",
+      "blob_fields": [
+        "ref"
+      ],
+      "authenticated_document_fields": []
+    },
+    {
+      "kind": "review",
+      "format": 1,
+      "owner": "task",
+      "value_fields": [
+        "verdict:pass|fail|unknown",
+        "revision:int",
+        "basis:text",
+        "checker:FrozenCheckerIdentity",
+        "target_value:ExistingExactTarget"
+      ],
+      "relation_roles": [
+        "assesses:criterion:1",
+        "target:content|member|snapshot:1",
+        "evidence:*record:0..n",
+        "replaces:review:0..n",
+        "producer:call|observation:0..1",
+        "agreement:agreement:1"
+      ],
+      "writers": "review|check",
+      "unknown_fields": "reject",
+      "blob_fields": [],
+      "authenticated_document_fields": []
+    },
+    {
+      "kind": "question",
+      "format": 1,
+      "owner": "task",
+      "value_fields": [
+        "question:text",
+        "recommendation:text",
+        "options:text[]"
+      ],
+      "relation_roles": [
+        "based_on:*record:0..n"
+      ],
+      "writers": "ask.open|ask.replace",
+      "unknown_fields": "reject",
+      "blob_fields": [],
+      "authenticated_document_fields": []
+    },
+    {
+      "kind": "question.control",
+      "format": 1,
+      "owner": "task",
+      "value_fields": [
+        "action:replace|withdraw",
+        "reason:text"
+      ],
+      "relation_roles": [
+        "target:question:1",
+        "replacement:question:0..1",
+        "based_on:*record:0..n"
+      ],
+      "writers": "ask.replace|ask.withdraw",
+      "unknown_fields": "reject",
+      "blob_fields": [],
+      "authenticated_document_fields": []
+    },
+    {
+      "kind": "input",
+      "format": 1,
+      "owner": "task",
+      "value_fields": [
+        "message_id:NAME",
+        "kind:context|decision",
+        "text:text",
+        "action:accept|skip|require|null",
+        "scope:brief|task|null",
+        "canonical_input_ref:H"
+      ],
+      "relation_roles": [
+        "reply_to:question:0..1",
+        "about_task:task.created:0..1",
+        "about_agreement:agreement:0..1",
+        "about_plan:plan:0..1",
+        "confirmation_epoch:task.created|input:0..1"
+      ],
+      "writers": "answer only, origin user_report fixed by trusted adapter",
+      "unknown_fields": "reject",
+      "blob_fields": [
+        "canonical_input_ref"
+      ],
+      "authenticated_document_fields": []
+    },
+    {
+      "kind": "feedback",
+      "format": 1,
+      "owner": "task",
+      "value_fields": [
+        "text:text",
+        "kind:text"
+      ],
+      "relation_roles": [
+        "based_on:*record:0..n"
+      ],
+      "writers": "feedback, origin user_report",
+      "unknown_fields": "reject",
+      "blob_fields": [],
+      "authenticated_document_fields": []
+    },
+    {
+      "kind": "learning.decision",
+      "format": 1,
+      "owner": "task",
+      "value_fields": [
+        "decision:maintain|defer|no_change",
+        "note:text",
+        "basis:text"
+      ],
+      "relation_roles": [
+        "captured_from:source.captured:0..1",
+        "creates:task.created:0..1"
+      ],
+      "writers": "learn",
+      "unknown_fields": "reject",
+      "blob_fields": [],
+      "authenticated_document_fields": []
+    },
+    {
+      "kind": "source.captured",
+      "format": 1,
+      "owner": "task",
+      "value_fields": [
+        "document:H",
+        "history_cut:CapturedCut",
+        "assessment_identity:H",
+        "source:TaskKey"
+      ],
+      "relation_roles": [
+        "captured_from:task.created:1"
+      ],
+      "writers": "learning/validation capture builder",
+      "unknown_fields": "reject",
+      "blob_fields": [],
+      "authenticated_document_fields": [
+        "document"
+      ]
+    },
+    {
+      "kind": "delivery.plan",
+      "format": 1,
+      "owner": "task",
+      "value_fields": [
+        "format:1",
+        "members:ExistingDeliveryPlan"
+      ],
+      "relation_roles": [
+        "snapshot:snapshot:0..1"
+      ],
+      "writers": "prepare-delivery",
+      "unknown_fields": "reject",
+      "blob_fields": [],
+      "authenticated_document_fields": []
+    },
+    {
+      "kind": "delivery.progress",
+      "format": 1,
+      "owner": "task",
+      "value_fields": [
+        "member:ExistingMemberValue",
+        "status:started|done|failed|unknown",
+        "diagnostic:BoundedDiagnostic?"
+      ],
+      "relation_roles": [
+        "plan:delivery.plan:1",
+        "call:call:0..1"
+      ],
+      "writers": "delivery adapter",
+      "unknown_fields": "reject",
+      "blob_fields": [],
+      "authenticated_document_fields": []
+    },
+    {
+      "kind": "outcome",
+      "format": 1,
+      "owner": "task",
+      "value_fields": [
+        "outcome:complete|partial|failed|cancelled",
+        "note:text"
+      ],
+      "relation_roles": [
+        "snapshot:snapshot:0..1",
+        "based_on:*record:0..n"
+      ],
+      "writers": "close",
+      "unknown_fields": "reject",
+      "blob_fields": [],
+      "authenticated_document_fields": []
+    },
+    {
+      "kind": "asset.package",
+      "format": 1,
+      "owner": "library",
+      "value_fields": [
+        "package_ref:H",
+        "origin:proposed|imported"
+      ],
+      "relation_roles": [
+        "package_content:content:1",
+        "cites:*record:0..n",
+        "base:asset.package:0..1"
+      ],
+      "writers": "PackageCodec only",
+      "unknown_fields": "reject",
+      "blob_fields": [
+        "package_ref"
+      ],
+      "authenticated_document_fields": []
+    },
+    {
+      "kind": "asset.validation",
+      "format": 1,
+      "owner": "library",
+      "value_fields": [
+        "validation_cut:CapturedCut"
+      ],
+      "relation_roles": [
+        "package:asset.package:1",
+        "task:task.created:1",
+        "evidence:review:0..n"
+      ],
+      "writers": "validation/adopt builder",
+      "unknown_fields": "reject",
+      "blob_fields": [],
+      "authenticated_document_fields": []
+    },
+    {
+      "kind": "asset.quality",
+      "format": 1,
+      "owner": "library",
+      "value_fields": [
+        "status:candidate|trial|stable|retired",
+        "note:text?"
+      ],
+      "relation_roles": [
+        "package:asset.package:1",
+        "validated_by:asset.validation:0..1"
+      ],
+      "writers": "propose/import/adopt/retire domain commands",
+      "unknown_fields": "reject",
+      "blob_fields": [],
+      "authenticated_document_fields": []
+    },
+    {
+      "kind": "asset.choice",
+      "format": 1,
+      "owner": "library",
+      "value_fields": [
+        "decision:enable|disable",
+        "target:FamilyOrPackageValue",
+        "text:text"
+      ],
+      "relation_roles": [
+        "package:asset.package:0..1",
+        "based_on:*record:0..n"
+      ],
+      "writers": "choice, origin user_report",
+      "unknown_fields": "reject",
+      "blob_fields": [],
+      "authenticated_document_fields": []
+    },
+    {
+      "kind": "asset.activation",
+      "format": 1,
+      "owner": "library",
+      "value_fields": [
+        "entry_key:NAME",
+        "scope:future_tasks",
+        "decision:activate|revoke",
+        "value:skip|require",
+        "text:text"
+      ],
+      "relation_roles": [
+        "package:asset.package:1",
+        "based_on:*record:0..n"
+      ],
+      "writers": "activate/revoke, local user source only",
+      "unknown_fields": "reject",
+      "blob_fields": [],
+      "authenticated_document_fields": []
+    }
+  ],
+  "head_templates": {
+    "task.agreement": "agreement; start/revise/context",
+    "task.plan": "plan; plan/patch",
+    "task.pending_question": "question or null; ask/answer/control",
+    "task.confirmation_policy": "task.created or input; initial/task skip/require",
+    "task.confirmation_decision": "input; brief accept/skip",
+    "task.snapshot": "snapshot; publish",
+    "task.delivery_plan": "delivery.plan; prepare-delivery",
+    "task.outcome": "outcome; close",
+    "library q.<package-H>": "asset.quality, exact canonical package",
+    "library c.f.<H>": "asset.choice, H=digest(canonical(scope/name))",
+    "library c.v.<package-H>": "asset.choice, exact canonical package",
+    "library a.<H>": "asset.activation, H=digest(canonical(package_ref/entry_key))"
+  },
+  "aliases": {
+    "text": "existing text_value UTF-8 byte bound; empty notes allowed only where original behavior allows",
+    "H": "lowercase SHA256 hex",
+    "NAME": "existing stable machine identifier",
+    "Effects": "existing effects_value",
+    "ResourcePolicy": "existing ResourcePolicy.snapshot field set",
+    "ExistingCriterionValueTarget": "existing _contracts._criterion_target/criteria_value, exact value target not occurrence Ref",
+    "ExistingExactTarget": "existing content/member/collection descriptor precision; corresponding target record linked, not replacing value identity",
+    "ExistingValueRefs": "registered immutable content/package value addresses, owner/grant verified; arbitrary strings never create proof edges",
+    "FrozenInputSchemaJSON": "validated by recorded Capability input SchemaContract; not interpreted as graph references",
+    "FrozenOutputSchemaJSON": "validated by recorded capability output contract, bounded canonical JSON",
+    "CapturedCut": "{heads:[{owner,head}],proof:H}: explicit authorized/source/validation cut plus opaque internal closure digest. Not a private expanded owner list; verifier reconstructs dependency closure from committed footprints/birth history. Backup management cut is full privileged inventory, not this public projection.",
+    "FamilyOrPackageValue": "{scope,name} or {package_ref}, closed union",
+    "ExistingDeliveryPlan": "_contracts.delivery_plan_value/members_value with original path/role/media/byte identity",
+    "ExistingMemberValue": "_contracts.member_value unchanged",
+    "BoundedDiagnostic": "existing sanitized/error-size convention"
+  },
+  "role_interpretation": "Role names are namespaced per anchor kind in manifest. Unless depends_on, source=anchor; depends_on source/target are Plan member Intents. Endpoints are Record only, cardinality over sealed birth relations.0..n also bounded by commit/ref limits. *record never overrides owner/grant/source eligibility; domain role policy restricts evidence and source classes.",
+  "special_constraints": [
+    "intent declarations+responds_to+explicit work refs combined<=128, not128 each",
+    "input full canonical source is immutable content with explicit typed InputCodec paths; normalized role consistency and blob ownership/digest mandatory",
+    "review targets/producer/evidence/replacement use original groundedness/failure rules, new wrappers never erase failed review",
+    "all new records owner write footprint; relationships owned by new anchor; heads unique and prestate comparisons simultaneous",
+    "asset package/quality/activation targets key by canonical package value with exact occurrence provenance kept. Reimport same known value cannot reset adopted quality or create local activation; imported claims do not replace original local activation source.",
+    "No generic append family can produce Call/Review/user control/asset quality or write semantic heads. Extension tests must declare any needed local command rule honestly; no public arbitrary graph writer.",
+    "kind fields/source classes/slots are trusted project definitions; user/asset text cannot load schemas/policies.",
+    "HeadChange next=null only for explicitly nullable registered slots such as clearing pending_question; domain reason/basis and exact expected still required. Review agreement binds exact context independently of numeric revision or repeated criterion values.",
+    "All H fields categorized by kind blob_fields/authenticated_document_fields or identity-only; no arbitrary text scanning or generic assumption every H is readable content. S0 manifest copies these categories and source codecs verify every registered root.",
+    "Public resolve/HTTP record output uses trusted per-kind safe field projections. Internal resolver may inspect full batch/closure but must not emit unauthorized owner lists/body/headers. Coverage declares projection, not independent client verification of full Commit bytes.",
+    "Child captured_source roles authorize only those immutable capture documents/ref projections, not the source Task future stream; ordinary based_on/graph reachability never grants. Initial input/applied_asset/applied_activation provenance fixed at Task birth; imported packages never fabricate local source activations."
+  ],
+  "source": "Accepted P3 definitions14families and architecture§2-7; mechanical spellings only"
+}

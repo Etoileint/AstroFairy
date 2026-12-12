@@ -1,0 +1,21 @@
+{
+  "object": "AFKG-EX-S3 v1 R2 input revision v4 F02 local-name repair",
+  "recorded_at_utc": "2026-12-10T01:35:10.979064+00:00",
+  "before_manifest": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-review-input-r2-v3/manifest.json",
+  "before_manifest_sha256": "064dc52a2b5480027f484cbd2cda6ec3a92cc222d450d154faae779392d78fb6",
+  "changed_original_files": [
+    {
+      "path": "skills/fairy/scripts/astrofairy/_cli.py",
+      "before": {
+        "bytes": 18479,
+        "sha256": "90ab80d875f3755c841010374fdfe10729dbeedd8c693dbb2f1fcb079e53d0b2"
+      },
+      "after": {
+        "bytes": 18509,
+        "sha256": "33dd28f0d81da1127d923d44e25b300e361f8ca7f4f931a3537f3c9e6b7319cc"
+      }
+    }
+  ],
+  "unchanged_original_files": 404,
+  "purpose": "Exact local-name byte difference, same R2. Verifier confirmed405 consumed only manifest SHA/task/delta, no product read/import/tool. No producer scores or acceptance."
+}

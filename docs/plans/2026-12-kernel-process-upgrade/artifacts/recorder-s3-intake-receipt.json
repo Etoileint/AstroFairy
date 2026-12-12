@@ -1,0 +1,330 @@
+{
+  "artifact_type": "sole recorder S2 user release and S3 five-step actual intake",
+  "unit_identity": "/root/awm_recorder",
+  "recorded_at_utc": "2026-12-09T22:30:55.096052+00:00",
+  "record_family": "v0.2",
+  "predecessor": {
+    "object": "AFKG-EX-S2 v1",
+    "gate": "G-AFKG-EX-S2",
+    "user_utterance": "批准放行",
+    "decision": "release",
+    "occurred_at": "current conversation user turn; exact user timestamp unavailable",
+    "administrative_recorded_at_utc": "2026-12-09T22:27:31.218340+00:00",
+    "decision_comparison": {
+      "chosen": "Release bounded S2 component and implement presented S3.01-05/O10-12",
+      "alternative": "Keep S2 pending and do not execute S3",
+      "reason": "User explicitly approves concrete paired request after formal bounded review and sole transcription; no AI gate signature"
+    },
+    "all_S2_limits_retained": true
+  },
+  "object": "AFKG-EX-S3 v1",
+  "gate": "G-AFKG-EX-S3",
+  "source_binding": {
+    "artifacts/s2-gate-approval.json": {
+      "sha256": "6c694bbf3a6ed177a2d59e7fd5f89fb3bb89b1351790393cdf19918a7c840452",
+      "bytes": 3019
+    },
+    "artifacts/s3-task.md": {
+      "sha256": "3389e31fa5c8f2315181946f314f00c8160e9576a10578361e4833a539efe0e8",
+      "bytes": 2842
+    },
+    "artifacts/s3-executor-load.json": {
+      "sha256": "3cb8d5a9accf6f5a407d5d4f90b5ebad15606025d8e2b117824b15452174ab4b",
+      "bytes": 3861
+    },
+    "artifacts/s2-gate-request.md": {
+      "sha256": "e706b8700f1327edfb532946a3170b0254cbf0c5216b31edbb54f44816feb551",
+      "bytes": 6220
+    },
+    "evidence/s2-ready-input/manifest.json": {
+      "sha256": "460365b0b9caa13816bc7a3f37a90fe1af73863f049b1fcc23c1911a1a99757d",
+      "bytes": 105011
+    },
+    "artifacts/recorder-s2-postreview-receipt.json": {
+      "sha256": "98b988a3ce8ae8e9c867de1a7b987c808a74f0903d5deabf8d519bcbc56b6c57",
+      "bytes": 71836
+    },
+    "artifacts/s2-recorder-postreview-supply.json": {
+      "sha256": "362fc8eed89f9db9de5c94945ab8255385b53802e7dc2192855542a4f36e52a8",
+      "bytes": 7348
+    },
+    "artifacts/recorder-load.json": {
+      "sha256": "07356b2b9ba5b43707b26daa294ca995b0e5c18294b88102b207216c800c5dcf",
+      "bytes": 2766
+    },
+    "artifacts/s0-recorder-recovery-load.json": {
+      "sha256": "01da4989ebf88a09460de2c9e41ee20dd90efff2f43e74b22314c095ade16f67",
+      "bytes": 8453
+    },
+    "artifacts/s2-review-r1.md": {
+      "sha256": "167a0c0678798ce691b47032bb39dd9f46f7bf3bf002dec921b9e94852c4ac06",
+      "bytes": 18125
+    },
+    "artifacts/s2-review-r1.json": {
+      "sha256": "13db7962e4e36d02cc613306fb09e0427b6554b462ad5c42a3e3c84ed6e8818c",
+      "bytes": 35435
+    },
+    "artifacts/s2-review-r1-tools.json": {
+      "sha256": "cada729f19672eb2dc9098281d64828d0ef501e877b80725ef15bfafd317e027",
+      "bytes": 199079
+    },
+    "artifacts/s3-recorder-supply.json": {
+      "sha256": "ffc2cb4e1abb5316249932a5eb92fb9f6e981756a37ccdcda3bda8f0caaed879",
+      "bytes": 3654
+    }
+  },
+  "current_recorder_supply": {
+    "path": "artifacts/s3-recorder-supply.json",
+    "sha256": "ffc2cb4e1abb5316249932a5eb92fb9f6e981756a37ccdcda3bda8f0caaed879",
+    "bytes": 3654,
+    "current_supply_available": true,
+    "method_identity_chunk": "ffcfd8",
+    "four_current_originals_match": true,
+    "retained_complete_loading_lineage": true,
+    "actual_current_level": "identity recheck only, retained original complete/FORMATS reads distinct from current reread"
+  },
+  "ready389": {
+    "manifest": "evidence/s2-ready-input/manifest.json",
+    "identity": {
+      "sha256": "460365b0b9caa13816bc7a3f37a90fe1af73863f049b1fcc23c1911a1a99757d",
+      "bytes": 105011
+    },
+    "file_entries": 389,
+    "all389_source_snapshot_verification_basis": "approval basis original administrative statement, not recorder product/snapshot scan",
+    "recorder_current_record_metadata_entries_checked": [
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/records/items.md",
+        "bytes": 152572,
+        "sha256": "6a3c0ebd7dd5bcefa82687bc651e46379f67af7713a61125be7a2342db972cbd",
+        "snapshot": "snapshots/290-items.md.source"
+      },
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/records/assignments.md",
+        "bytes": 98991,
+        "sha256": "e14e8a704184d38a13016b713302e91b18a4bff9bc71e093bef83f84c9174a8c",
+        "snapshot": "snapshots/288-assignments.md.source"
+      },
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/records/gates.md",
+        "bytes": 118130,
+        "sha256": "3e662c9fd9e5eb7250202de2e6de5b2e4ed7609ab53381c9b65941362af4f7a9",
+        "snapshot": "snapshots/289-gates.md.source"
+      },
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/records/reviews.md",
+        "bytes": 218084,
+        "sha256": "5b7b8eec585101cd068177926f8b2863da37cb46f0acf3637696b1d0daa04ca7",
+        "snapshot": "snapshots/291-reviews.md.source"
+      },
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/records/trace.md",
+        "bytes": 182856,
+        "sha256": "e7729fac6e8bd45b63ba3a2074ff9a0f950bf9959317f7f4fbef09df74acacef",
+        "snapshot": "snapshots/292-trace.md.source"
+      }
+    ],
+    "recorder_snapshot_read": false,
+    "postappend": "only live records append, original prefixes retained; no claim all389 live wholefiles still equal frozen old SHA"
+  },
+  "actual_read_scope": {
+    "full_text": [
+      "current S2 approval",
+      "S3 task",
+      "S3 executor load",
+      "approved S2 gate request"
+    ],
+    "metadata_or_identity_only": [
+      "ready manifest header and five current-record SHA entries",
+      "S2 three formal report identities",
+      "own postreview/role/loading/record prefix metadata"
+    ],
+    "product_or_test_or_original_snapshot_read": false,
+    "execution_selfcheck_or_old_opinion_body_read": false,
+    "quality_rereview": false,
+    "opinions_sent_to_verifier": false
+  },
+  "S3_assignment": {
+    "executor": "/root",
+    "verifier": "/root/awm_intake_verifier",
+    "sole_recorder": "/root/awm_recorder",
+    "arbiter_and_selection_authority": "maintainer user",
+    "no_new_role": true,
+    "executor_current_supply_original": {
+      "path": "artifacts/s3-executor-load.json",
+      "identity": {
+        "sha256": "3cb8d5a9accf6f5a407d5d4f90b5ebad15606025d8e2b117824b15452174ab4b",
+        "bytes": 3861
+      },
+      "current_supply_available": true,
+      "recorded_at_utc": "2026-12-09T22:27:31.218340+00:00",
+      "read_level": "retained complete lineage, current SHA; combined rereads partly truncated, taskbook full/router selected separately, no all-new-full claim"
+    },
+    "verifier_current_S3_supply": "await separately confirmed original; not supplied in this intake dispatch",
+    "risk_depth_profile": "high/full/full-process",
+    "intention_anchor": "P5 implementation§2 S3 and original consumers§3/4.1 ordinary diagnosis/fixed source/child atomicity",
+    "intention_test_state": "未检验",
+    "criteria": "original MS-C01–12 v1/S3.01–05 counterexamples/O10–12 with unchanged MC4/RC2/P3/P5/convergence",
+    "implementation_scope": "仅S3.01固定PackageCodec/必要Library质量底座、package2/bundle2/profile1同图事实；02单cut固定source文档/验证上下文、历史与当前assessment分列；03学习决定/child跨范围原子Commit、read-only源不推进、child正常准入；04同cut机械问题/依据纯派生，普通诊断仍Call/模型报告，不造issue状态权威；05任务纠正/结果到source、child/candidate和验证任务公开入口。完整选择/激活/采用归S4后回测，不把底座说成资产全链。",
+    "permission_limits": "只必要本项目源码/消费者/owner测试/文档/证据及既批实验根全新s3合成子域内受控本机效果/故障恢复/source/文档备份交付，拒既有目标、不用真实业务home；当前分支/已核候选env复用，无新安装或原环境修改。原生.test-runs/新独占缓存真实登记，native工具child初始化前显式ORT_DISABLE_TELEMETRY=1并记录环境/权限，不以无推理证零副作用。无S4–S6实施、HTTP/browser/真实model/外部AI、业务数据/旧home、新安装/旧环境写、提交推送发布/兄弟仓授权；新权限/一致性/字段/价值语义停影响域回原门/设计。",
+    "action_completion": "no actual S3 completion/test result observed or transcribed",
+    "formal_review_input": "await exact frozen allowlist/real source-bound outputs",
+    "user_exit_gate": "pending/default suspended, not user denial"
+  },
+  "S2_retained_boundary": "S2整包359仍exit1：321PASS/35ERROR/1FAIL/2原SKIP；本片320PASS+Windows1原SKIP，后片38的1PASS/35ERROR/1FAIL/E5原SKIP及events/_start/定位等真实断点不注销、不说全部无害not_ready。O-EX-S2-01历史native ambient写/网络未知保留，前置ORT_DISABLE_TELEMETRY=1与当前无旧ID警告不倒推历史零效果；两F闭合不变整包绿。原角色同AI历史/非绝对身份理解、镜像/缓存/平台/SLO/外锚及S0时序/S1来源限界全部随门保留，不记整版接受。",
+  "outputs": {
+    "items": {
+      "path": "records/items.md",
+      "sha256": "f8d3439c89f34a04334dff51ba63b6e33ad5bdc2c456329935db441a5000a50d",
+      "bytes": 158443,
+      "previous_sha256": "6a3c0ebd7dd5bcefa82687bc651e46379f67af7713a61125be7a2342db972cbd",
+      "previous_bytes": 152572,
+      "old_prefix_unchanged": true,
+      "added_bytes": 5871,
+      "format_marker_count": 1
+    },
+    "assignments": {
+      "path": "records/assignments.md",
+      "sha256": "7c2afb6cd05d92404e091775a97f46086e892552432e74d337c4bb21737588f7",
+      "bytes": 102043,
+      "previous_sha256": "e14e8a704184d38a13016b713302e91b18a4bff9bc71e093bef83f84c9174a8c",
+      "previous_bytes": 98991,
+      "old_prefix_unchanged": true,
+      "added_bytes": 3052,
+      "format_marker_count": 1
+    },
+    "gates": {
+      "path": "records/gates.md",
+      "sha256": "d3b4192607ebcaac68b281b8ad9eaf1dc102eb93158d30762e7337f27d707a08",
+      "bytes": 122824,
+      "previous_sha256": "3e662c9fd9e5eb7250202de2e6de5b2e4ed7609ab53381c9b65941362af4f7a9",
+      "previous_bytes": 118130,
+      "old_prefix_unchanged": true,
+      "added_bytes": 4694,
+      "format_marker_count": 1
+    },
+    "reviews": {
+      "path": "records/reviews.md",
+      "sha256": "343a9c4d1ef872a333c5a776590aea316b33c33e7426efe199e0d0a2a1a33675",
+      "bytes": 220274,
+      "previous_sha256": "5b7b8eec585101cd068177926f8b2863da37cb46f0acf3637696b1d0daa04ca7",
+      "previous_bytes": 218084,
+      "old_prefix_unchanged": true,
+      "added_bytes": 2190,
+      "format_marker_count": 1
+    },
+    "trace": {
+      "path": "records/trace.md",
+      "sha256": "29a3e79bd74d4864ffdcb68aeb4cb06b6a56013bd9c21705e704731ec48c9188",
+      "bytes": 189184,
+      "previous_sha256": "e7729fac6e8bd45b63ba3a2074ff9a0f950bf9959317f7f4fbef09df74acacef",
+      "previous_bytes": 182856,
+      "old_prefix_unchanged": true,
+      "added_bytes": 6328,
+      "format_marker_count": 1
+    }
+  },
+  "all_five_old_prefixes_unchanged": true,
+  "all_five_single_format_marker": true,
+  "transcription_line_index": {
+    "items": {
+      "append_start_line": 1174,
+      "append_end_line": 1216,
+      "sections": [
+        {
+          "line": 1176,
+          "heading": "## S2用户放行／S3五步授权与实际入口追加 · 2026-12-09T22:30:55.096052+00:00"
+        },
+        {
+          "line": 1180,
+          "heading": "### AFKG-EX-S2 · 实际用户组件门放行"
+        },
+        {
+          "line": 1191,
+          "heading": "### AFKG-EX-S3 v1 · 实际入流执行"
+        }
+      ]
+    },
+    "assignments": {
+      "append_start_line": 751,
+      "append_end_line": 769,
+      "sections": [
+        {
+          "line": 753,
+          "heading": "## S2用户放行／S3五步授权与实际入口追加 · 2026-12-09T22:30:55.096052+00:00"
+        }
+      ]
+    },
+    "gates": {
+      "append_start_line": 1098,
+      "append_end_line": 1134,
+      "sections": [
+        {
+          "line": 1100,
+          "heading": "## S2用户放行／S3五步授权与实际入口追加 · 2026-12-09T22:30:55.096052+00:00"
+        },
+        {
+          "line": 1104,
+          "heading": "### G-AFKG-EX-S2 · 用户实际放行"
+        },
+        {
+          "line": 1120,
+          "heading": "### G-AFKG-EX-S3 · 当前出口待裁定"
+        }
+      ]
+    },
+    "reviews": {
+      "append_start_line": 1651,
+      "append_end_line": 1670,
+      "sections": [
+        {
+          "line": 1653,
+          "heading": "## S2用户放行／S3五步授权与实际入口追加 · 2026-12-09T22:30:55.096052+00:00"
+        }
+      ]
+    },
+    "trace": {
+      "append_start_line": 1330,
+      "append_end_line": 1364,
+      "sections": [
+        {
+          "line": 1332,
+          "heading": "## S2用户放行／S3五步授权与实际入口追加 · 2026-12-09T22:30:55.096052+00:00"
+        },
+        {
+          "line": 1336,
+          "heading": "### T-AFKG-EX-S2-USER-GATE-S3-INTAKE"
+        },
+        {
+          "line": 1349,
+          "heading": "### 本次原件身份"
+        }
+      ]
+    }
+  },
+  "current_state": {
+    "S2_user_released": true,
+    "S3_intake_registered": true,
+    "S3_five_step_implementation_authorized": true,
+    "S3_completed": false,
+    "S3_independent_review_completed": false,
+    "S3_user_exit_released": false,
+    "S4_S6_authorized": false,
+    "whole_product_accepted_or_landed": false
+  },
+  "write_scope": [
+    "records/items.md",
+    "records/assignments.md",
+    "records/gates.md",
+    "records/reviews.md",
+    "records/trace.md",
+    "artifacts/s3-recorder-supply.json",
+    "artifacts/recorder-s3-intake-receipt.json"
+  ],
+  "limits": [
+    "No product/test/spec/original artifact/report/selfcheck/audit/notes/navigation modification or product tool run by recorder",
+    "No installation/SQL/browser/HTTP/model/service/new-agent/Git commit or release action",
+    "Worktree source SHA identity, no permanent supply/actor/understanding or Git blob freeze guarantee"
+  ],
+  "model_version": "unknown",
+  "python": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:39:32) [GCC 14.3.0]"
+}

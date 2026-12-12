@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "recorded_at": "2026-12-08T12:47:47.621685+00:00",
+  "kind": "executor-p5-documents-and-identity-check",
+  "final_input_manifest_sha256": "199c173153e8e4ae5b5b8b75e175a3921f0e2f8ff517e778e097ae7af814a6a2",
+  "final_input_files": 14,
+  "original_p4_frozen_files_match": 7,
+  "merged_p4_subjects_and_snapshots_match": 5,
+  "prior_source_inventory_files_match": 57,
+  "prior_p4_model_runner_report_and_receipt_match": true,
+  "product_and_existing_dev_status": "",
+  "checks": [
+    {
+      "name": "structure",
+      "command": ".venv/bin/python -B -c 'from dev.check import structural_checks; errors = structural_checks(); print(errors); raise SystemExit(bool(errors))'",
+      "exit_code": 0,
+      "output": "[]\n"
+    },
+    {
+      "name": "notes",
+      "command": ".venv/bin/python -B -m dev.notes check",
+      "exit_code": 0,
+      "output": "Developer notes and derived index agree\n"
+    },
+    {
+      "name": "diff",
+      "command": "git diff --check",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "name": "candidate_identity",
+      "command": ".venv/bin/python -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\np=Path('docs/optimization/2026-12-kernel-process-upgrade');e=p/'evidence';f=e/'p5-final-input'\nm=json.loads((f/'manifest.json').read_text(encoding='utf-8'))\nfor i in m['files']:\n for path in [f/i['snapshot'],Path(i['path'])]:\n  raw=path.read_bytes();assert len(raw)==i['bytes'];assert hashlib.sha256(raw).hexdigest()==i['sha256']\nv=json.loads((e/'p5-verification.json').read_text(encoding='utf-8'))\nassert hashlib.sha256((f/'manifest.json').read_bytes()).hexdigest()==v['final_input_manifest_sha256']\nassert not v['p5_gate_passed'] and not v['termination_effective']\nassert len(m['files'])==14\nprint('14 final files and source copies match; P5/termination pending.')\nPY",
+      "exit_code": 0,
+      "output": "14 final files and source copies match; P5/termination pending.\n"
+    },
+    {
+      "name": "scope",
+      "command": "git status --porcelain -- skills/fairy dev pyproject.toml requirements-dev.lock",
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "p4_gate": "Maintainer explicitly approved P4 exit and entry to P5. Approval recorded in design.md section 4.9.",
+  "p5_gate_passed": false,
+  "future_obligations_received": false,
+  "termination_effective": false,
+  "independent_ai_verification": false,
+  "checks_scope": "P5 source identities and document/record checks only. No new model, product, GUI, performance, native-host or long-term evaluation was run.",
+  "limits": "Executor checks do not certify prose truth, all requirements completeness, independent acceptance or stage approval. U01-U08 and evaluation custody await explicit maintainer reception."
+}

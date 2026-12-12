@@ -26,22 +26,26 @@ def _validate_links(archive: zipfile.ZipFile) -> None:
                 raise ValueError(f"Skill link target is absent: {name} -> {target}")
 
 
-def package(output: Path) -> Path:
-    output.mkdir(parents=True, exist_ok=True)
-    target = output / "fairy.zip"
+def package(target: Path) -> Path:
+    for parent in (target, *target.parents):
+        if parent.is_symlink() or parent.is_junction():
+            raise ValueError("Skill output must not redirect")
+    target.parent.mkdir(parents=True, exist_ok=True)
     base = ROOT / "skills/fairy"
-    with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED) as archive:
-        for path in sorted(base.rglob("*")):
-            relative = path.relative_to(base)
-            if (
-                not path.is_file()
-                or any(part.startswith(".") or part.endswith(".egg-info") for part in relative.parts)
-                or any(part in {"__pycache__", "tests"} for part in relative.parts)
-                or path.suffix == ".pyc"
-            ):
-                continue
-            archive.write(path, (Path("fairy") / relative).as_posix())
+    # Exclusive creation precedes the cleanup scope: an existing artifact is never removed.
+    stream = target.open("xb")
     try:
+        with stream, zipfile.ZipFile(stream, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+            for path in sorted(base.rglob("*")):
+                relative = path.relative_to(base)
+                if (
+                    not path.is_file()
+                    or any(part.startswith(".") or part.endswith(".egg-info") for part in relative.parts)
+                    or any(part in {"__pycache__", "tests"} for part in relative.parts)
+                    or path.suffix == ".pyc"
+                ):
+                    continue
+                archive.write(path, (Path("fairy") / relative).as_posix())
         with zipfile.ZipFile(target) as archive:
             _validate_links(archive)
     except BaseException:
@@ -52,7 +56,7 @@ def package(output: Path) -> Path:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--out", type=Path, default=ROOT / "dist")
+    parser.add_argument("--out", type=Path, required=True)
     arguments = parser.parse_args()
     print(package(arguments.out))
 

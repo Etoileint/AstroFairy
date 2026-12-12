@@ -263,7 +263,7 @@ def _uv_command(root: Path) -> list[str]:
     config = _read_config(root)
     pin = _dev_tool_pin(root, str(config["policy"]["uv_pin_name"]), str(config["policy"]["uv_pin_file"]))
     # Isolated mode removes PYTHONPATH/CWD module injection from tool identity probing.
-    candidates: list[list[str]] = [[sys.executable, "-I", "-m", "uv"]]
+    candidates: list[list[str]] = [[sys.executable, "-I", "-B", "-m", "uv"]]
     found = shutil.which("uv", path=_uv_environment().get("PATH"))
     if found is not None:
         candidates.append([found])
@@ -321,9 +321,9 @@ def _validate_source_url(url: str, name: str, version: str) -> None:
 def _uv_executable(command: list[str]) -> Path:
     if not command:
         raise LockError("The selected uv command is empty")
-    if len(command) >= 4 and command[1:4] == ["-I", "-m", "uv"]:
+    if len(command) >= 5 and command[1:5] == ["-I", "-B", "-m", "uv"]:
         completed = subprocess.run(
-            [command[0], "-I", "-c", "import uv; print(uv.find_uv_bin())"],
+            [command[0], "-I", "-B", "-c", "import uv; print(uv.find_uv_bin())"],
             capture_output=True,
             text=True,
             check=False,

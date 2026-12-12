@@ -1,0 +1,566 @@
+{
+  "format": "AFKG-S6-verifier-assessment/1",
+  "object": "AFKG-EX-S6 original R1",
+  "assessment": "Light readonly current TT2/tool/coverage/deletion/interface review while root r13 runs; not whole-S6 acceptance",
+  "unit_identity": "/root/awm_intake_verifier",
+  "created_at_utc": "2026-12-12 00:26:06 UTC",
+  "roles": {
+    "executor": "/root",
+    "verifier": "/root/awm_intake_verifier",
+    "sole_recorder": "/root/awm_recorder",
+    "arbiter": "user"
+  },
+  "finding_counts": {
+    "open_tool_oracle_findings": 2,
+    "new_runtime_security_defects_confirmed": 0,
+    "known_open_resource_finding_outside_this_task": "F-EX-DISCLOSURE-S6-02",
+    "whole_S6": "NOT_ACCEPTED"
+  },
+  "scope": {
+    "authorized": "Exact19 current source/docs/primary inputs, precise2 artifact-helper supplement and previously admitted adopted norms/current runtime owner snapshots. Stdlib hash/JSON/AST/text only, every exec explicit AstroFairy cwd.",
+    "not_performed": [
+      "Candidate import/SDK/CLI/native/SQL/HTTP/browser/product effects",
+      "Artifact decompression/extraction or actual archive verification",
+      "Global repository/Markdown scans",
+      "Model/install/build/network/business/Git effects"
+    ],
+    "root_r13": "Still pending to this assessment; no result/grade inferred from progress messages."
+  },
+  "inputs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/review-s6-current-tools-annex-r1.json",
+      "pairs": 19,
+      "bytes": 12202,
+      "sha256": "fd29363b8d4da980d4cb3ed080c49c8297b6ce179c563a1dcb92829ddeca895e"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/review-s6-artifact-checker-annex-r1.json",
+      "pairs": 2,
+      "bytes": 1294,
+      "sha256": "7f7b3ffdb9514bfb74171a5dfbfe66f722e288ab22707ca73a8b354b907141de"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/review-norm-annex-r1.json",
+      "sha256": "fd34ec31e82d0e22170fd1ee71cfe20116ee6c9e5a6ed8c452c12095c9118ef1",
+      "use": "Original adopted design/research/verification/implementation/comparison/graph norms only; old P4 whole quality entries remain identity-only."
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/review-source-manifest-r1.json",
+      "sha256": "57480d4769a8dd1df80ed8431a3696b6b914b5c56da1c43ed6bd983c1a8f7f74",
+      "use": "Already admitted graph P3 architecture/comparison/consumer definitions, immutable snapshots; no live origin recursion."
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/review-component-effects-stage20-supply-r1.json",
+      "sha256": "722ae0232538e037c088270bd4e7b3b6b5006d162fce48702abb266fc4541e30",
+      "use": "Exact current constants/governance and selected native owner bodies/skill reference statements; no execution."
+    }
+  ],
+  "read_levels": {
+    "current_tool_source": "Full check_process_integration.py, _process_cases.py, _process_extensions.py, _process_fixtures.py, verify_recovery.py and integration-case map read.",
+    "artifact_helpers": "Profile/verify_artifacts, git and relevant function indices actually read. Archive parsers/metadata helpers not newly fully read or run in this light pass; old component histories are not substituted for future artifact results.",
+    "docs": "Actual four constant declarations plus selected current protocol/graph/authority/recovery/sharing/version statements, headings and relevant surrounding text in bilingual README, CONTRIBUTING, architecture, operation and admitted skill references. This is not a new full semantic reread of all guide prose.",
+    "primary": "Canonical/build receipt identity/argv/time/exit and selected source inventories; canonical stdout/summary and selected named test OK lines; build stderr and mapping container/count. Build stdout and large stage-source/member inventory bytes hashed; document bodies not recursively decoded.",
+    "norms": "Original R01–15/T01–14/verification inputs and deletion/responsibility table; graph adopted comparison X01–06, G01/G02 read/write-cut/unique-head rules and approved resource units. Superseded event-based implementation route is historical; adopted unified graph controls current interpretation."
+  },
+  "source_identities": {
+    "integration": {
+      "bytes": 8886,
+      "sha256": "a331d07f60b9b7f42031ee7d99a4c5749d81054ce4b104addc5657d23586ff15"
+    },
+    "compound": {
+      "bytes": 10375,
+      "sha256": "a8d378f16ff37ffcb0abe3fc093e99b763bada2238192584551767aa7f959d85"
+    },
+    "description_extension": {
+      "bytes": 4002,
+      "sha256": "8b61944da8a3a3d2779c72ad698caf72d744ed0ff7644578d591c4391cd70759"
+    },
+    "fixtures": {
+      "bytes": 3554,
+      "sha256": "ec28f0205e6b0b654bd97545ba0574674ffa85e6b1a690f96d9e8f9757bb348d"
+    },
+    "recovery": {
+      "bytes": 5155,
+      "sha256": "dd0629afc1f6584d31d041c995f714e1e769c5efd51314663f90bbae6515efc3"
+    },
+    "case_map": {
+      "bytes": 16705,
+      "sha256": "fac48a7dc3c229ea445a4f72b7a786aa60408d0d97acc69ba49d1c8821c0300b"
+    },
+    "artifact_checker": {
+      "bytes": 15304,
+      "sha256": "9c2595957381767fa93f3ae5c31ecd3b66083ad0745cbb3aa17b4537beb87eb8"
+    },
+    "records_helper": {
+      "bytes": 10852,
+      "sha256": "364eba7bb5e9f3af148a4b42d48b3fe508786fbb429d927e9680f91c83fc1e97"
+    }
+  },
+  "findings": [
+    {
+      "id": "F-EX-DISCLOSURE-S6-04",
+      "severity": "medium",
+      "category": "TT2 compound revocation oracle/coverage",
+      "status": "OPEN_SOURCE_CONFIRMED",
+      "location": "dev/_process_cases.py148–153",
+      "fact": "After revoke, export catches every FairyError and continues; final compound may report passed without proving the expected permission refusal.",
+      "counterexample": "Replace only the real post-revoke export boundary's permission with deadline, source_unavailable or integrity_failure. The existing except FairyError passes all of them. No product effect was executed here; this is a direct source-path counterexample, not evidence of an actual production revoke bypass.",
+      "impact": "TT2 combined withdrawal evidence and its R12/T11/X05-style interpretations; no change to actual privacy/permission contract.",
+      "minimum_repair": "Accept exactly the original permission error; propagate every other refusal/failure and exhaustion. Retain ordinary successful pre-revoke export and normal post-revoke refusal.",
+      "sensitivity": "Exercise actual compound flow through the genuine revoke boundary; old checker should falsely accept substituted nonpermission errors, repaired checker must fail/propagate them. Do not mock the whole flow into a preselected result.",
+      "mechanicalization": "Permanent owner oracle regression and explicit raw per variant; record old/current source bindings and preserve original wrong branch. Existing component runtime finding_counts=0 is not a whole integration grade."
+    },
+    {
+      "id": "F-EX-DISCLOSURE-S6-05",
+      "severity": "medium",
+      "category": "TT2 exact artifact identity carrier/oracle",
+      "status": "OPEN_SOURCE_CONFIRMED",
+      "location": "dev/check_process_integration.py72–80 with _release_artifacts.Profile50–51/verify_artifacts246–366",
+      "fact": "The envelope must have3 bound paths and a common parent, but it is not required to name each of the exact3 profile artifacts once. Downstream verifier independently opens its fixed expected names from that directory.",
+      "counterexample": "In a directory containing a valid wheel/sdist/fairy.zip, supply the same valid wheel row3times. _bound succeeds3times, len3/common-parent succeed, and the directory verifier still reads/validates the real3 files. The returned supplies.artifacts nevertheless omits sdist/skill bytes+SHA. If optional SHA256SUMS exists, it can similarly replace an artifact row. This is not an actual bad archive finding.",
+      "impact": "Precise source-bound3-artifact identities and returned traceability, not proof that current archive contents are corrupt. Actual supplied envelope was not yet provided or alleged malformed.",
+      "minimum_repair": "Use one Profile instance. Require existing len3/common parent plus exact path-name set==set(profile.artifacts), which also excludes duplicates/checksum substitution, then retain original strict directory/member/source/metadata verification.",
+      "sensitivity": "Duplicate×3, missing artifact and checksum substitution must reject before downstream checker. Correct3 names in another order should delegate normally. Mocking downstream archive verification in these unit boundary cases is legitimate but must not be called actual archive proof; real3 artifacts still need final strict build/TT2 results.",
+      "mechanicalization": "Private carrier validation/owner tests, source-bound red/green and independent raw assessment; no runtime/schema/resource/permission change or new design gate."
+    }
+  ],
+  "coverage_semantics": {
+    "total_indexed_items": 52,
+    "meaning": "15R+14T+6X+8K+7originalF+2G. Count and ID reachability are navigation, not proof. Each row below states actual finite source basis or outstanding observations. Original adopted F IDs differ from current S6 finding IDs.",
+    "selected_native_cases": 19,
+    "selected_native_status": "Source plan only for TT2; no actual TT2 run supplied yet. Current canonical primary raw separately contains broader owner cases.",
+    "rows": [
+      {
+        "id": "R01",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "One sealed fact model and core-owned typed definitions; X01 inert-definition extension plus direct responsibility/deletion review. Does not prove every future behavior is data-only."
+      },
+      {
+        "id": "R02",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Actual refs/roles/anchors and wrong Store/missing/birth/old-anchor cases, with same-cut projections; no arbitrary string-link or causal inference."
+      },
+      {
+        "id": "R03",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "combined builds A/B/C Plan-local AND dependencies and patches only B; A/C exact occurrence refs preserved. Intent declarations do not execute work."
+      },
+      {
+        "id": "R04",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Patch/current confirmation and late report retain original Call Plan; fixed historical frame remains unchanged. Original checks still bind target/agreement, not reachability."
+      },
+      {
+        "id": "R05",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Explicit initial Plan/confirmation, message idempotency, mixed-context prestate and existing activation decision. Human comprehension and all-host consent remain separate."
+      },
+      {
+        "id": "R06",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Fixed cuts/cursors/current-source rechecks, read-only output and recovery identity. Canonical additional G01 cases strengthen shared/read-prestate consistency beyond plain paging."
+      },
+      {
+        "id": "R07",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Mechanical issue refs and ordinary model diagnosis distinguished by existing native cases; responds_to does not clear failure or prove root cause."
+      },
+      {
+        "id": "R08",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Technical layered text/graph/detail surfaces and nonempty explicit workflow; browser/real interaction burden still needs its own evidence, not node count."
+      },
+      {
+        "id": "R09",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "combined captures fixed feedback source and fresh child, creates typed local-evidence package, validation/adoption; later source feedback does not rewrite captured document."
+      },
+      {
+        "id": "R10",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Selected profile case distinguishes adoption from explicit activation and future disable from old Task pin. Canonical additional identity/current-vs-fixed/new-version/revoke-enable cases are needed for broader identity/selection trace."
+      },
+      {
+        "id": "R11",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "GraphRead/text separation and explicit stop/restart are technical bases; actual protected DOM/CSP/fallback/lease/idle observations remain external pending supply."
+      },
+      {
+        "id": "R12",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Grant/proof separation, identity task-scope refusal, source rechecks and sharing budgets; revoke oracle F04 currently blocks using combined as precise withdrawal evidence."
+      },
+      {
+        "id": "R13",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Four version declarations verified against actual source; typed graph codec/recovery and no migration/dual authority preserved. Current tool F05 must bind exact artifact names."
+      },
+      {
+        "id": "R14",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Budget/source/work tests and resource registry are meaningful individual checks; small compound/browser/artifacts alone do not satisfy original joint O16. F02 remains OPEN."
+      },
+      {
+        "id": "R15",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Source/argv/env/raw/limits and distinct channels available; map IDs are indexing, not automatic semantic sufficiency. Native2 skips and all pending whole effects remain visible."
+      },
+      {
+        "id": "T01",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "combined exercises refine/Plan/Call/report/publication/check/review/complete and later source/asset/restore; real future TT2 result still required."
+      },
+      {
+        "id": "T02",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Native empty-library case proves explicit Plan/confirmation gating; profile activation case supplies technical skip policy. Silence/user experience not inferred from simulation."
+      },
+      {
+        "id": "T03",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Idempotency, concurrent CAS and mixed context control compare one prestate; exact epoch and old input effects remain domain rules."
+      },
+      {
+        "id": "T04",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "combined preserves A/C and replaces B while late Call keeps old Plan; native fixed-context report covers changed agreement/plan rejection."
+      },
+      {
+        "id": "T05",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Cross-batch wrong endpoints/old anchor and same-cut text/graph issue basis; model diagnosis is not mechanical fact."
+      },
+      {
+        "id": "T06",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Actual source pipeline models unknown handler once, rejects blind repeat and retains original context, then restores unsettled state. Broader export-failure coverage must come from same-source canonical/actual delivery cases."
+      },
+      {
+        "id": "T07",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Issue/text/detail and browser channels can demonstrate technical layered display; human workload/readability is not established by these fixtures."
+      },
+      {
+        "id": "T08",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Paging after commits, query/client cursor binding and credential-changing restart. No missing-home initialization and unavailable-source behavior require their stated native evidence."
+      },
+      {
+        "id": "T09",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Fixed captured source -> validation -> adoption plus explicit profile activation/disable case; no quality-to-user-permission promotion."
+      },
+      {
+        "id": "T10",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Source mutation, false authenticated root and private identity document refusal plus future browser untrusted text/CSP; local authentication and full audit stay distinct."
+      },
+      {
+        "id": "T11",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Controlled host/export/import candidate/revoke and shared source budget. Current catch-any-error F04 cannot prove precise post-revoke permission; imported quality/activation not inherited."
+      },
+      {
+        "id": "T12",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Existing byte/work/cursor/timeout budget cases are lower-level inputs. Actual large same-Store32-client/full-source/restore is still required outside small TT2 combined."
+      },
+      {
+        "id": "T13",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Actual browser and exact3 artifact supply mandatory in TT2; current F05 carrier incomplete identity set must be repaired. Fresh installs/actual skills layouts/native hosts/platforms are separate channels."
+      },
+      {
+        "id": "T14",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "One typed codec across local birth/history/root, complete graph proof recovery and retained snapshots/files; actual supplied tool result is not yet present."
+      },
+      {
+        "id": "X01",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Disposable cloned model adds one inert feedback-like descriptive kind, changes no Python files, authenticates/read/projects and typed-backup/restores it; no new public authority or arbitrary business extension proof."
+      },
+      {
+        "id": "X02",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "combined declares independent A/B with AND fan-in to C; host explicitly executes fixture steps, kernel does not become scheduler."
+      },
+      {
+        "id": "X03",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "combined patch replaces B intention only, keeps A/C refs and old Call context; extra work/review correctness still belongs to original domain policy."
+      },
+      {
+        "id": "X04",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Mixed control/input and explicit activation cases retain typed input/epoch/current prestate. New authority or atomicity still requires code/design, not arbitrary data callback."
+      },
+      {
+        "id": "X05",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Same Package/typed source/validation/quality/choice/activation graph model; canonical identity/new-version/revoke-enable adds trace. No second asset/identity fact store."
+      },
+      {
+        "id": "X06",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Call commits before owned injected uncertainty; original unknown remains, second invocation refused and handler count stays1; no exactly-once external side-effect claim."
+      },
+      {
+        "id": "K1",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "No second authoritative view state; source equality/proof/cursor and source-bound raw, read-only view separation."
+      },
+      {
+        "id": "K2",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Typed endpoints and fixed birth roots distinct from grant and source trust; old anchor/cross Store/private owner negative cases."
+      },
+      {
+        "id": "K3",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Every new work checks expected_context then Call retains actual context; late reports do not rebind to new Plan."
+      },
+      {
+        "id": "K4",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Local Plan B replacement leaves unrelated intentions and agreement identity separately controlled."
+      },
+      {
+        "id": "K5",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Mixed content/control epoch and explicit local user activation, not adoption/model pass, govern future selection; historical idempotency is not current effectiveness."
+      },
+      {
+        "id": "K6",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Existing current TaskView readiness used by Plan/work/context and explicit new-work entries; common exact source and native cases, not a new generic state DSL."
+      },
+      {
+        "id": "K7",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Ordinary diagnosis/report does not dispose of an actual failed Review; graph reachability is not causality/completion."
+      },
+      {
+        "id": "K8",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Typed graph/source/codecs retained through history, BagIt/docs and whole recovery; current source/format scope explicit."
+      },
+      {
+        "id": "F01",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Original adopted F01 identity anchoring (not current S6 F01 -B finding): retained occurrence/Ref birth and restored snapshots preserve exact identities."
+      },
+      {
+        "id": "F02",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Original adopted F02 control epoch (not S6 resource F02): mixed control and expected context retain content vs control distinction."
+      },
+      {
+        "id": "F03",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Original adopted F03 caller WorkContext (not S6 review.evidence F03): native caller-context/late report checks remain."
+      },
+      {
+        "id": "F04",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Original adopted F04 unsolicited context vs answers (not new TT2 F04 finding): mixed context/historical late answer and normal source feedback preserve current input semantics."
+      },
+      {
+        "id": "F05",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Original adopted F05 proof vs disclosure (not new TT2 artifact F05): task-only identity and typed source/proof grant cases; privacy host claims not inferred."
+      },
+      {
+        "id": "F06",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Original adopted F06 quality vs standing user activation: adoption/activation/profile disable separated, with canonical new-version/enable trace."
+      },
+      {
+        "id": "F07",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Original adopted F07 idle independent of task outcome: stop/restart case is partial; default idle/busy/wall-clock/pending Task observations need actual source-bound lifecycle evidence."
+      },
+      {
+        "id": "G01",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Read footprints do not advance the read owner, historical cut dependencies must close without promoting grant or rewriting explicit cuts. Paging/codec alone incomplete; add existing canonical read-footprint and impossible cross-scope prestate witnesses."
+      },
+      {
+        "id": "G02",
+        "status": "FINITE_SEMANTIC_TRACE_OR_REQUIRED_EFFECT_IDENTIFIED; NOT_FULL_ACCEPTANCE",
+        "semantic_basis": "Unique(owner,slot) changes compare same prestate. CAS and wrong endpoints alone incomplete; existing canonical contract case has multiple distinct slots accepted, duplicate slot rejected."
+      }
+    ]
+  },
+  "additional_canonical_trace": [
+    {
+      "ids": [
+        "G01"
+      ],
+      "cases": [
+        "astrofairy.tests.test_process_graph.ProcessGraphTests.test_two_connections_conflict_and_read_only_footprint_does_not_advance",
+        "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_impossible_cross_scope_read_prestates_cannot_authenticate_a_complete_history"
+      ],
+      "basis": "Actually read exact bodies and canonical20 raw OK; read-only owner unchanged and impossible shared prestates rejected. Not executed as part of current TT2 selected19."
+    },
+    {
+      "ids": [
+        "G02"
+      ],
+      "cases": [
+        "astrofairy.tests.test_process_contracts.ProcessContractTests.test_original_member_delivery_values_and_head_union_remain_representable"
+      ],
+      "basis": "Actual body277–290 accepts two distinct head slots and rejects duplicate same slot. Canonical20 raw OK; CAS/cross-endpoints alone cannot replace this property."
+    },
+    {
+      "ids": [
+        "R10",
+        "X05"
+      ],
+      "cases": [
+        "astrofairy.tests.test_process_identity.ProcessIdentityTests.test_identity_distinguishes_current_experience_and_task_pins_without_writes",
+        "astrofairy.tests.test_process_library.ProcessLibraryTests.test_new_version_and_family_disable_do_not_inherit_permission",
+        "astrofairy.tests.test_process_library.ProcessLibraryTests.test_revoke_then_enable_does_not_resurrect_activation"
+      ],
+      "basis": "Actual identity body and existing method identities/raw OK, with source-derived activation/disable facts. Keep execution channel canonical20 and exact source equality separate from TT2 native19."
+    }
+  ],
+  "responsibility_and_deletion": [
+    {
+      "mechanism": "Closed model/RecordRef/role and typed root rules",
+      "necessity": "Removing it forces every Task/Library/view/backup consumer to reimplement identity/type/birth/permission boundaries. Trusted definitions are code/data, not task-loaded executable schema.",
+      "limit": "One inert-kind extension demonstrates a narrow shared mechanism, not zero-code arbitrary domain or new authority."
+    },
+    {
+      "mechanism": "Atomic Store.commit, footprint/CAS and private GraphBatch",
+      "necessity": "Required to keep cross-owner source/child, asset and current-head writes all-or-nothing. Shared anchors/local refs prevent self-hash and shared-Intent global-edge confusion.",
+      "limit": "Does not transact external effects or create exactly-once writes; original Call/Observation/unknown controls remain."
+    },
+    {
+      "mechanism": "TaskFacts/TaskView/domain ready and selection policy",
+      "necessity": "Interprets typed facts once at domain ownership boundary; removes repeated owner/criterion/current-context checks from adapters. Ephemeral derived maps are not a second writable authority.",
+      "limit": "No scheduler, universal rule DSL, independent rework/diagnosis state machine or model-approved current permission."
+    },
+    {
+      "mechanism": "GraphRead/LibraryView and protected presentation",
+      "necessity": "One authorized cut, current raw/index/root checks and domain projection serve text/graph/learning; adapters own ephemeral cursor/lease/cache/rendering only.",
+      "limit": "Internal proof closure is not grant; graph reachability is not cause/completion; viewer cannot promote underlying state."
+    },
+    {
+      "mechanism": "Separate export/document/delivery/maintenance consumers",
+      "necessity": "Preserve original facts and exact byte identities through derived presentation/retained recovery; unknown effect cannot be retried as mere display failure.",
+      "limit": "Uncaptured credentials/runtime resources excluded from backup, captured secrets preserved; coherent rollback without external anchor still unknown."
+    }
+  ],
+  "core_accounting": {
+    "source": "Stage20 governance.toml",
+    "sha256": "050d494e456e0edd35d4697321fbb5a71edd9cacb75c1d8193c115809e319ccb",
+    "observation": "Core list includes graph/store/kernel/runtime, TaskFacts/GraphBatch, input/commands/work/learning/delivery, codecs/sources/diagnostics, Library/policy/sharing/file and viewer/runtime control. No physical split is treated as removing semantic review responsibility.",
+    "not_a_metric_proof": "Physical counts or having24 listed files do not certify architectural quality or low user workload."
+  },
+  "C06_current_interface_docs": {
+    "status": "SELECTED_CURRENT_DECLARATIONS_CONSISTENT",
+    "actual_constants": {
+      "source": "_contracts.py",
+      "sha256": "29eb8204776b5b7e76817a6e09c5ab34437ccb21ae409ea54d1c68f3db8bb661",
+      "protocol": 13,
+      "stage_packet": 3,
+      "receipt_projection": 3,
+      "store_source_sha256": "48bf6ec35865fda1c68c549ecbb057b9e9fb7edac36ec12b87978f0125fd661a",
+      "store": 11
+    },
+    "checked_claims": [
+      "README English114–117 and Chinese103–104",
+      "architecture184–188",
+      "operation24–33",
+      "CONTRIBUTING current-schema/source authority and validation/real-model boundaries",
+      "Admitted SKILL/host/review/learning reference distinctions among exact RecordRef, value hash, current acceptance and historical receipts"
+    ],
+    "semantic_checks": "Current graph-owned authority, no compatibility/migration, exact work context, unknown-effect/derived-export recovery, trusted sharing host versus plain syntax, historical a4 published examples versus unreleased a5 candidate and real-host/platform limitations are distinct. No unsafe content-hash review-evidence instruction found in selected text; current schema remains field authority.",
+    "limits": "Not a new full reading or all-command proof of every guide/reference. No STATUS/old audit/review links were followed; source/permanent guard results and selected declarations are evidence, not documentation perfection."
+  },
+  "primary_evidence": {
+    "canonical20": {
+      "receipt_sha256": "cba36c6102cc379a66e1b0eb250a847be91d69836b428a2b786e61d8c32cfa8e",
+      "UTC": "2026-12-11T23:26:34.002036+00:00",
+      "UTC_end": "2026-12-11T23:41:44.755824+00:00",
+      "exit": 0,
+      "argv": "R/env/bin/python -B dev/check.py",
+      "runtime_methods": 512,
+      "runtime_passed": 510,
+      "original_skips": 2,
+      "dev_methods": 97,
+      "dev_status": "OK",
+      "skip_meanings": [
+        "Native Windows extended-path I/O",
+        "Explicit real E5/model smoke not enabled"
+      ],
+      "qualification": "Canonical stdout also includes Process integration incomplete from its checks; it is not evidence that actual TT2/browser/resource integration completed. Generic notes/structure status strings in supplied raw were not used as quality opinions and no underlying note/audit/five body read.",
+      "source_binding": "Selected current tool/case and contract/identity owner SHA/byte rows match the admitted Stage20 source. Test raw inspected as primary data, not this verifier's own rerun."
+    },
+    "build20": {
+      "receipt_sha256": "c3550083666ddb7ea615d3ebf0c3404e61ab63e5e4cfe003454153a1d3f832f8",
+      "UTC": "2026-12-11T23:50:47.834260+00:00",
+      "UTC_end": "2026-12-11T23:51:22.505909+00:00",
+      "exit": 0,
+      "mapping_rows": 3713,
+      "mapping_sha256": "6db6e540cf9298ceb61903adaa454acdb6fcc73fbca3cc2c0fa83e0574e6a7d1",
+      "qualification": "Mapping identity/count and build primary trace only, no archive decompression/member recomputation or fresh install accepted here. Expected bytecode-disabled/setuptools exclusion warnings retained."
+    }
+  },
+  "later_effect_and_source_requirements": {
+    "F04_F05": "Current frozen20 remains original OPEN input. New21 tool/test changes, real source-bound old-red/new-green and all source deltas must be supplied before independent closure.",
+    "inheritance": "Same-semantics dev-only oracle/coverage repair does not itself force14min full runtime rerun or new design gate. Retain canonical20 actual512 as its own channel if all affected runtime/model/limits/test/resource/fixture bytes and imported semantic dependencies are independently equal; revalidate only actual changed/importing surfaces. Same-byte Stage20 component result can be linked under explicit21 equality, not renamed a21 test run.",
+    "mandatory_pending": [
+      "Actual current TT2 supplies/argv/primary native/compound/extension/recovery outputs",
+      "Browser current-source pre-use identity, actual DOM/CSP/fallback/credential/private-input observations and original lifetime evidence",
+      "Exact final3 artifacts/current profile/member verification, fresh isolated environments and actual skills-CLI5-layout evidence",
+      "Actual r13 full raw refusals/retries/complete per-client pages/foreign cursor/capacity/audit/typed restore and source/cut binding for F02",
+      "Final23/U/H obligation disposition and actual accepted-versus-not-done boundaries"
+    ],
+    "no_prejudgment": "Neither21 nor r13 result supplied here; no closure/acceptance inferred from planned tests or progress."
+  },
+  "tools": {
+    "ledger": ".evaluation/kernel-process/afkg-disclosure-s6-next/verifier-r1/raw/current-s6-tools-readonly.private.json",
+    "bytes": 290712,
+    "sha256": "6ffa4bdd725aaa319acc4721890704fd84e77fee335e963409ff82cb485e4fb5",
+    "entries": 21,
+    "results": "20exit0/1exit1. bd0040 KeyError origin_at_capture in own norm label printer after hash;64a12e corrected optional path fallback and read requested original norms. Failed receipt retained, not a product result or missing normative permission.",
+    "post_ledger_skip_readback": {
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,hashlib\nE=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6');m=json.loads((E/'review-s6-current-tools-annex-r1.json').read_bytes());r=m['main'][13];b=Path(r['snapshot']).read_bytes();assert hashlib.sha256(b).hexdigest()==r['sha256']\nfor l in b.decode().splitlines():\n if 'skipped' in l:print(l)\nPY",
+      "started_at_utc": "2026-12-12 00:22:41 UTC",
+      "returned_at_utc": "2026-12-12 00:22:41 UTC",
+      "chunk_id": "166c2e",
+      "wall_time_seconds": 0.000090093,
+      "exit_code": 0,
+      "original_token_count": 165,
+      "output": "test_native_windows_deep_delivery_observation_and_repair (astrofairy.tests.test_delivery_native_io.DeliveryNativeIoTests.test_native_windows_deep_delivery_observation_and_repair) ... skipped 'Native Windows extended-path I/O'\ntest_real_e5_model_smoke_when_explicitly_enabled (astrofairy.tests.test_search_contracts.SearchContractTests.test_real_e5_model_smoke_when_explicitly_enabled) ... skipped 'Set ASTROFAIRY_TEST_E5 and ASTROFAIRY_MODEL_CACHE for the real-model smoke'\nOK (skipped=2)\ntest_skipped_cases_count_as_collected_and_remain_visible (dev.tests.test_test_execution.ExecutionTests.test_skipped_cases_count_as_collected_and_remain_visible) ... ok\n"
+    },
+    "final_guard": "0c5fb6/0 all19+2 paired inputs unchanged; stdlib-only actions, assessment absent before write.",
+    "raw_policy": "Ledger contains exact commands, explicit cwd, dual UTC, actual chunk/exit/output including failures and any truncated output. Private0600 ignored root; report does not reproduce machine prefixes/large source inventories."
+  },
+  "isolation_and_reverse_scan": {
+    "same_unit_and_AI_history": true,
+    "not_fresh_or_N2": true,
+    "parent_prompt_and_repair_plan_contact_disclosed": true,
+    "original_method_full_lineage_retained_no_new_full_load_claim": true,
+    "no_subagents": true,
+    "source_hashes_not_understanding_or_identity_certificates": true,
+    "read_policy": "Only exact admitted stable paths/snapshots and original allowed norms; origin labels are not a license to read new root. Old P4 quality entries and source-inventory document paths only identified by metadata.",
+    "forbidden_not_read": [
+      "Producer aggregate/quality grading",
+      "Old whole-review opinion bodies",
+      "STATUS/run/notes/audit/canonical-five bodies",
+      "Unlisted root implementations or source links"
+    ],
+    "writes": "Own assessment/private raw only; no product/test/norm/canonical/env/.pth mutations or resource-window effects.",
+    "limits": "Not OS-level full IO instrumentation or a zero-ambient guarantee. Static predicates identify oracle counterexamples, not executed new product exploits."
+  },
+  "conclusion": {
+    "current_TT2": "F04 and F05 are real source-confirmed checker/carrier defects and stayOPEN until corrected source/evidence reviewed. No third runtime source defect confirmed in this finite light pass.",
+    "prior_F03": "Finite Stage20 review.evidence component closure and its scoped zero-open verification remain unchanged; they are not whole-tool/S6 zero.",
+    "F02": "OPEN",
+    "S6": "NOT_ACCEPTED",
+    "decision_authority": "Only user arbiter can accept complete S6; no new design decision or additional permission gate inferred for same-contract tool repairs."
+  }
+}

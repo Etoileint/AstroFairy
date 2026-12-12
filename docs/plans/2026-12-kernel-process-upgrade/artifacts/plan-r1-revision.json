@@ -1,0 +1,25 @@
+{
+  "artifact_type": "executor-total-plan-F-PL-01-revision-source",
+  "recorded_at_utc": "2026-12-08T21:55:51.075555+00:00",
+  "executor": "/root",
+  "base_object": "AFKG-PL-001 v1",
+  "revised_object": "AFKG-PL-001 v2",
+  "criteria": "PL-C01-PL-C12 v1 unchanged",
+  "finding": "F-PL-01 minor: S4 intent citation upper subsection4.5 absent in normative consumers",
+  "base_manifest_sha256": "a83e9d7cc7ccb7d096aa4c249faed5cd381eecd14770fdc49387734515b35e19",
+  "base_object_sha256": "15fd92659a9c46da0266d80634a9747da1cf475f963bb5659a4bc588fa61b086",
+  "revised_object_sha256": "b07655bd38bdb3c607028dd4172ad46fcc68bd9e6c98c828d450603b52c71216",
+  "actual_revision": "Only title v1 to v2 and citation4.2–4.5 to4.2–4.4;18-output inventory/trace/criteria/roles and product semantics unchanged.",
+  "source_observation": {
+    "tool_chunk": "ac03d1",
+    "exit_code": 0,
+    "observation": "Actual normative consumers headings4.1-4.4 and original bad citation found."
+  },
+  "diff": "--- total-plan.md v1\n+++ total-plan-v2.md v2\n@@ -1,4 +1,4 @@\n-# AFKG-PL-001 v1：统一过程图切片化总计划\n+# AFKG-PL-001 v2：统一过程图切片化总计划\n \n 2026-12-08，判据PL-C01–PL-C12 v1。前驱G-AFKG-TS-001已获维护者“批准放行”，\n 原源见[技术裁定](selection-gate-approval.json)。当前为总计划候选，未过本门、机械片门或执行前全片汇合门。\n@@ -64,7 +64,7 @@\n | S1 共同事实/事务/读取；S0 | O04–06；_store及共同机制/_documents/_maintenance | P3§2/3/7“原子Commit/只读足迹/闭合cut/授权”；全kind/Ref/anchor/局部互引、同前态槽唯一、read不写流、丢边/Review/头索引/历史/分叉和恢复正反证据 |\n | S2 任务闭环；S1 | O07–09；_kernel/_runtime/_contracts、Python/CLI/主skill | P3§4–6“独立Intent/局部改法/所有work同ready/原Call”；并行AND/局部返工/确认epoch/消息去重/主动纠正/未知晚到/Review适用/交付及协议消费者闭环 |\n | S3 问题/来源/学习及必要Library底座；S1/S2 | O10–12；_presentation/_documents/_library/_maintenance | P3§6/7、原消费者§3/4.1“普通诊断、固定source、child原子”；先落学习必需Package/验证/质量底座和唯一编解码，再接来源/child；不把诊断当根因裁判，不授权源未来历史 |\n-| S4 资产选择/身份/分享；S3 | O13；_library/_search/资产协议/身份投影 | P3§6、原消费者§4.2–4.5“质量、选择、本地明确激活各异”；完成其余质量/选择/激活及profile消费，候选验证采用/停用/旧头/导入/新版/require覆盖/分享实际闭环 |\n+| S4 资产选择/身份/分享；S3 | O13；_library/_search/资产协议/身份投影 | P3§6、原消费者§4.2–4.4“质量、选择、本地明确激活各异”；完成其余质量/选择/激活及profile消费，候选验证采用/停用/旧头/导入/新版/require覆盖/分享实际闭环 |\n | S5 只读动态载体；S1–S4及S0采购/权限出口 | O14/O15；GraphRead及CLI/browser/text Adapter | 原消费者§2“只读loopback/同cut/text/单实例/短期凭据/单调退出”；真实HTTP/DOM/CSP/重启/断线/恶意文本/权限降级及两观测，窗口不产批准或业务写事实 |\n | S6 整体技术核验/接受；S0–S5整合 | O16–18；全消费者、owner测试、分发/证据和当前指南 | P5实施§4“实际对象、固定源码/制品、规范检查和独立验收”；完整R/T/X/K/F/G对账、组合资源/恢复/安装、架构删除/扩展验证；技术接受与发布/真实长期效果分开 |\n \n",
+  "mechanical_conversion": "Register citation-existence check in O03/S0 mechanical check backlog; subsection range/phrase semantic sufficiency remains independent/manual. This revision is not implemented permanent checker.",
+  "state": "Revision delivered for independent recheck, not a finding closure or user release",
+  "limits": [
+    "Original42 current sources/snapshots checked unchanged before new files.",
+    "No product/locked inputs/formal records edited."
+  ]
+}

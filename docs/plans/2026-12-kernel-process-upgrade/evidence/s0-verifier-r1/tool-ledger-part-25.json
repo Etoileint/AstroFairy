@@ -1,0 +1,37 @@
+[
+  {
+    "command": "git --no-optional-locks rev-parse HEAD",
+    "read_level": "git anchor metadata only; no source body",
+    "chunk_id": "7cb2ab",
+    "wall_time_seconds": 8.6453e-05,
+    "exit_code": 0,
+    "original_token_count": 11,
+    "output": "83e5806831068a8ad2e06ab599da65c134d3bb01\n",
+    "original_returned_command_text_sha256": "412686bc7e78dd3cd8578bd4537fd18c58727e0d457ecaf7aded0d536c0301cc",
+    "original_returned_output_text_sha256": "0dadd24eab390dc653db871eba3237da992dc98dc2a8e9293ffc7e3bfa3b406c",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  },
+  {
+    "command": "git --no-optional-locks symbolic-ref --short HEAD",
+    "read_level": "git anchor metadata only; no source body",
+    "chunk_id": "a806a0",
+    "wall_time_seconds": 6.5621e-05,
+    "exit_code": 0,
+    "original_token_count": 9,
+    "output": "dev/kernel-process-graph-20261209\n",
+    "original_returned_command_text_sha256": "cd9b61d6442e4a456f24921bad0511f5fd35aa287de55c2294bf4b452692232f",
+    "original_returned_output_text_sha256": "c823ba660743ba82daf100556c804c86a52a625e926b3c9cbb36f05ec92197da",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  },
+  {
+    "command": "timeout 600 env PYTHONDONTWRITEBYTECODE=1 .evaluation/kernel-process/afkg-20261209/env/bin/python -B -m pip check",
+    "chunk_id": "a432bf",
+    "wall_time_seconds": 0.307700472,
+    "exit_code": 0,
+    "original_token_count": 74,
+    "output": "WARNING: The directory '<USER_PIP_CACHE>' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.\nNo broken requirements found.\n",
+    "original_returned_command_text_sha256": "4624950c75a648151e37efc4839134e296fe6b76cc80b9dd7557061b4b9d0865",
+    "original_returned_output_text_sha256": "4e74dd8e0807ab06e39144134aecb1173ac47e323a45830a6513844301a6a725",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  }
+]

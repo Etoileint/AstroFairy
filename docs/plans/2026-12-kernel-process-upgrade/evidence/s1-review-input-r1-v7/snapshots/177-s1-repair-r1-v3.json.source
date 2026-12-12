@@ -1,0 +1,32 @@
+{
+  "recorded_at": "2026-12-09T11:35:09.119464+00:00",
+  "object": "AFKG-EX-S1 v1",
+  "finding": "F-EX-S1-01",
+  "original_independent_counterexample": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-verifier-r1/probe-local-budget.json",
+    "tool": "673f6a",
+    "scope": "Healthy real local resolve bypassed zero read_scopes/read_ref_total while query refused; read_commit_bytes refused on both. Not proof of default large-sample exploit."
+  },
+  "changes": [
+    {
+      "path": "skills/fairy/scripts/astrofairy/_graph.py",
+      "old_sha256": "2c98997c8a2a1bbc0a4cf969d1841c0b134933b1c6fc0ea51be29c9b30980ef1",
+      "old_snapshot": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v2/snapshots/216-_graph.py.source",
+      "new_sha256": "e4c61369a14e540d5a78232070bad562b76f3cfbcf654c99c6f4d0e4d58d2138",
+      "new_bytes": 73616
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_graph_read.py",
+      "old_sha256": "5529fd1a7310a869be4e4e0867d991c7339a2357990544cb8b68d50cdf7a6eb1",
+      "old_snapshot": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v2/snapshots/251-test_process_graph_read.py.source",
+      "new_sha256": "d53a875d1acb0bd56670ac1fc728633e262e3340e0ae6c249f82381cfdd4e57f",
+      "new_bytes": 24123
+    }
+  ],
+  "mechanism": "Pass the same operation Budget into local authentication. Count unique context/decoded endpoint owners and unique actually resolved immutable references; account direct cross-birth hops and deadline at lookup. Existing catalog byte/work accounting retained. No history completeness assertion added.",
+  "regression_scope": "Local/cut/full-query zero scope/ref/byte rejection, exact one-reference positive boundary, cross-owner fixed-input scope accounting, local birth remains usable without derived index completeness.",
+  "accepted_contract_or_numeric_budget_changed": false,
+  "grant_changed": false,
+  "full_history_forced_on_local_birth": false,
+  "independent_status": "Awaiting independent source verification and original counterexample recheck; not marked closed by executor."
+}

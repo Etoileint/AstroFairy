@@ -1,0 +1,20 @@
+{
+  "step_id": "S3.01-05 affected component",
+  "name": "git-state",
+  "source_inventory": "sources.json",
+  "input_inventory": "commands.json; approved MC4/S3 in s3-preimplementation plus current task",
+  "argv": [
+    "<project>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-c",
+    "import subprocess; head=subprocess.check_output([\"git\",\"rev-parse\",\"HEAD\"],text=True).strip(); branch=subprocess.check_output([\"git\",\"symbolic-ref\",\"--short\",\"HEAD\"],text=True).strip(); assert head==\"83e5806831068a8ad2e06ab599da65c134d3bb01\"; assert branch==\"dev/kernel-process-graph-20261209\"; print(head); print(branch); subprocess.run([\"git\",\"--version\"],check=True)"
+  ],
+  "environment": "environment.json",
+  "started_at": "2026-12-10T03:18:19.416928+00:00",
+  "ended_at": "2026-12-10T03:18:19.472177+00:00",
+  "exit_code": 0,
+  "stdout": "git version 2.20.1\n83e5806831068a8ad2e06ab599da65c134d3bb01\ndev/kernel-process-graph-20261209\n",
+  "stderr": "",
+  "source_unchanged": true,
+  "limits": "Executor observation at exact source; not independent acceptance or user gate. Old failed/unknown observations remain."
+}

@@ -1,0 +1,358 @@
+{
+  "format": 1,
+  "object": "AFKG-TS-001 v1",
+  "excerpts": [
+    {
+      "source_id": "python-http",
+      "source_sha256": "c10ab5fc0feebe8d977f5e83dabd9d0f9d5aeb31af66159605ade54d8d0cfb28",
+      "locator": {
+        "normalization": "HTMLParser, drop script/style, join whitespace",
+        "term": "not recommended for production",
+        "text_offset": 653
+      },
+      "text": "ib/http/server.py This module defines classes for implementing HTTP servers. Warning http.server is not recommended for production. It only implements basic security checks. Availability: not Emscripten, not WASI. This module does not work or is not available on WebAssembly platforms wasm32-emscripten and wasm32-wasi. See WebAssembly platforms for more information. One class, HTTPServer, is a socketserver.TCPServer subclass. It creates and listens at the HTTP socket, dispatching the requests to a handler. Code to create and run the server looks like this: def run(server_class=HTTPServer, handler_class=BaseHTTPRequestHandler): server_address = ('', 8000) httpd = server_class(server_address, handler_class) httpd.serve_forever() class http.ser"
+    },
+    {
+      "source_id": "python-json",
+      "source_sha256": "61534059deb718a77f803e5d1f63203463032d24b89c204b5acbdc1d5c549f52",
+      "locator": {
+        "normalization": "HTMLParser, drop script/style, join whitespace",
+        "term": "Be cautious when parsing JSON",
+        "text_offset": 1062
+      },
+      "text": "y JavaScript object literal syntax (although it is not a strict subset of JavaScript [1] ). Warning Be cautious when parsing JSON data from untrusted sources. A malicious JSON string may cause the decoder to consume considerable CPU and memory resources. Limiting the size of data to be parsed is recommended. json exposes an API familiar to users of the standard library marshal and pickle modules. Encoding basic Python object hierarchies: >>> import json >>> json.dumps(['foo', {'bar': ('baz', None, 1.0, 2)}]) '[\"foo\", {\"bar\": [\"baz\", null, 1.0, 2]}]' >>> print(json.dumps(\"\\\"foo\\bar\")) \"\\\"foo\\bar\" >>> print(json.dumps('\\u1234')) \"\\u1234\" >>> print(json.dumps('\\\\')) \"\\\\\" >>> print(json.dumps({\"c\": 0, \"b\": 0, \"a\": 0}, sort_keys=True)) {\"a\": 0, "
+    },
+    {
+      "source_id": "python-json",
+      "source_sha256": "61534059deb718a77f803e5d1f63203463032d24b89c204b5acbdc1d5c549f52",
+      "locator": {
+        "normalization": "HTMLParser, drop script/style, join whitespace",
+        "term": "object_pairs_hook",
+        "text_offset": 7449
+      },
+      "text": "json.load(fp, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)¶ Deserialize fp to a Python object using the JSON-to-Python conversion table. Parameters: fp (file-like object) – A .read()-supporting text file or binary file containing the JSON document to be deserialized. cls (a JSONDecoder subclass) – If set, a custom JSON decoder. Additional keyword arguments to load() will be passed to the constructor of cls. If None (the default), JSONDecoder is used. object_hook (callable | None) – If set, a function that is called with the result of any object literal decoded (a dict). The return value of this function will be used instead of the dict. This feature can be used to implem"
+    },
+    {
+      "source_id": "python-json",
+      "source_sha256": "61534059deb718a77f803e5d1f63203463032d24b89c204b5acbdc1d5c549f52",
+      "locator": {
+        "normalization": "HTMLParser, drop script/style, join whitespace",
+        "term": "If allow_nan",
+        "text_offset": 14451
+      },
+      "text": "t an infinite recursion (which would cause a RecursionError). Otherwise, no such check takes place. If allow_nan is true (the default), then NaN, Infinity, and -Infinity will be encoded as such. This behavior is not JSON specification compliant, but is consistent with most JavaScript based encoders and decoders. Otherwise, it will be a ValueError to encode such floats. If sort_keys is true (default: False), then the output of dictionaries will be sorted by key; this is useful for regression tests to ensure that JSON serializations can be compared on a day-to-day basis. If indent is a non-negative integer or string, then JSON array elements and object members will be pretty-printed with that indent level. An indent level of 0, negative, or \""
+    },
+    {
+      "source_id": "python-json",
+      "source_sha256": "61534059deb718a77f803e5d1f63203463032d24b89c204b5acbdc1d5c549f52",
+      "locator": {
+        "normalization": "HTMLParser, drop script/style, join whitespace",
+        "term": "If sort_keys",
+        "text_offset": 14723
+      },
+      "text": "t JavaScript based encoders and decoders. Otherwise, it will be a ValueError to encode such floats. If sort_keys is true (default: False), then the output of dictionaries will be sorted by key; this is useful for regression tests to ensure that JSON serializations can be compared on a day-to-day basis. If indent is a non-negative integer or string, then JSON array elements and object members will be pretty-printed with that indent level. An indent level of 0, negative, or \"\" will only insert newlines. None (the default) selects the most compact representation. Using a positive integer indent indents that many spaces per level. If indent is a string (such as \"\\t\"), that string is used to indent each level. Changed in version 3.2: Allow strin"
+    },
+    {
+      "source_id": "jsonschema-refs",
+      "source_sha256": "34982e37cfcc741e6ca93f62d9177676e0a062f35e171e1aeea43e1515fd4f65",
+      "locator": {
+        "normalization": "HTMLParser, drop script/style, join whitespace",
+        "term": "automatically retrieving references",
+        "text_offset": 10654
+      },
+      "text": "eneral case, the JSON Schema specifications tend to discourage implementations (like this one) from automatically retrieving references over the network, or even assuming such a thing is feasible (as schemas may be identified by URIs which are strictly identifiers, and not necessarily downloadable from the URI even when such a thing is sensical). However, if you as a schema author are in a situation where you indeed do wish to do so for convenience (and understand the implications of doing so), you may do so by making use of the retrieve argument to referencing.Registry. Here is how one would configure a registry to automatically retrieve schemas from the JSON Schema Store on the fly using the httpx: from referencing import Registry, Resour"
+    },
+    {
+      "source_id": "jsonschema-refs",
+      "source_sha256": "34982e37cfcc741e6ca93f62d9177676e0a062f35e171e1aeea43e1515fd4f65",
+      "locator": {
+        "normalization": "HTMLParser, drop script/style, join whitespace",
+        "term": "Registry",
+        "text_offset": 1241
+      },
+      "text": " jsonschema for custom referencing behavior is essentially a two step process: Create a referencing.Registry object that behaves the way you wish Pass the referencing.Registry to your Validator when instantiating it The examples below essentially follow these two steps. [1] One that in fact is independent of this jsonschema library itself, and may some day be used by other tools or implementations. Introduction to the referencing API¶ There are 3 main objects to be aware of in the JSON (Schema) Referencing API: referencing.Registry, which represents a specific immutable set of JSON Schemas (either in-memory or retrievable) referencing.Specification, which represents a specific version of the JSON Schema specification, which can have differi"
+    },
+    {
+      "source_id": "werkzeug-docs",
+      "source_sha256": "3672b6847a0c5322e0140c9e9bd7365ed525f9183a1f6e0cbd5e3f34d6f35137",
+      "locator": {
+        "normalization": "HTMLParser, drop script/style, join whitespace",
+        "term": "Do not use the development server",
+        "text_offset": 1257
+      },
+      "text": "tart a development server for a WSGI application. Various optional features can be enabled. Warning Do not use the development server when deploying to production. It is intended for use only during local development. It is not designed to be particularly efficient, stable, or secure. Parameters: hostname (str) – The host to bind to, for example 'localhost'. Can be a domain, IPv4 or IPv6 address, or file path starting with unix:// for a Unix socket. port (int) – The port to bind to, for example 8080. Using 0 tells the OS to pick a random free port. application (WSGIApplication) – The WSGI application to run. use_reloader (bool) – Use a reloader process to restart the server process when files are changed. use_debugger (bool) – Use Werkzeug’"
+    },
+    {
+      "source_id": "waitress-arguments",
+      "source_sha256": "849a8beae2c6872ed0c8285d023804a825dcc42747bd6de53c09e49d4960875a",
+      "locator": {
+        "normalization": "HTMLParser, drop script/style, join whitespace",
+        "term": "threads The number",
+        "text_offset": 2327
+      },
+      "text": " Default: [] Added in version 1.1.1. Warning May not be used with listen, host, port or unix_socket threads The number of threads used to process application logic (integer). Default: 4 trusted_proxy IP address of a remote peer allowed to override various WSGI environment variables using proxy headers. For unix sockets, set this value to localhost instead of an IP address. The value * (wildcard) may be used to signify that all remote peers are to be trusted. Warning Using the wildcard is a security issue if Waitress is receiving connections from untrusted locations as well as trusted locations. Make sure that waitress is adequately deployed behind an additional layer of security, such as a firewall only allowing traffic from known proxies. "
+    },
+    {
+      "source_id": "waitress-arguments",
+      "source_sha256": "849a8beae2c6872ed0c8285d023804a825dcc42747bd6de53c09e49d4960875a",
+      "locator": {
+        "normalization": "HTMLParser, drop script/style, join whitespace",
+        "term": "connection_limit Stop",
+        "text_offset": 7216
+      },
+      "text": "han inbuf_overflow, which is measured in bytes. The default is conservative. Default: 524288 (512K) connection_limit Stop creating new channels if too many are already active (integer). Each channel consumes at least one file descriptor, and, depending on the input and output body sizes, potentially up to three, plus whatever file descriptors your application logic happens to open. The default is conservative, but you may need to increase the number of file descriptors available to the Waitress process on most platforms in order to safely change it (see ulimit -a \"open files\" setting). Note that this doesn't control the maximum number of TCP connections that can be waiting for processing; the backlog argument controls that. Default: 100 cle"
+    },
+    {
+      "source_id": "waitress-arguments",
+      "source_sha256": "849a8beae2c6872ed0c8285d023804a825dcc42747bd6de53c09e49d4960875a",
+      "locator": {
+        "normalization": "HTMLParser, drop script/style, join whitespace",
+        "term": "channel_timeout Maximum",
+        "text_offset": 7983
+      },
+      "text": "imum seconds between cleaning up inactive channels (integer). See also channel_timeout. Default: 30 channel_timeout Maximum seconds to leave an inactive connection open (integer). \"Inactive\" is defined as \"has received no data from a client and has sent no data to a client\". Default: 120 log_socket_errors Set to False to not log premature client disconnect tracebacks. Default: True max_request_header_size Maximum number of bytes of all request headers combined (integer). Default: 262144 (256K) max_request_body_size Maximum number of bytes in request body (integer). Default: 1073741824 (1GB) expose_tracebacks Set to True to expose tracebacks of unhandled exceptions to client. Default: False asyncore_loop_timeout The timeout value (seconds) p"
+    },
+    {
+      "source_id": "waitress-arguments",
+      "source_sha256": "849a8beae2c6872ed0c8285d023804a825dcc42747bd6de53c09e49d4960875a",
+      "locator": {
+        "normalization": "HTMLParser, drop script/style, join whitespace",
+        "term": "max_request_header_size Maximum",
+        "text_offset": 8268
+      },
+      "text": "120 log_socket_errors Set to False to not log premature client disconnect tracebacks. Default: True max_request_header_size Maximum number of bytes of all request headers combined (integer). Default: 262144 (256K) max_request_body_size Maximum number of bytes in request body (integer). Default: 1073741824 (1GB) expose_tracebacks Set to True to expose tracebacks of unhandled exceptions to client. Default: False asyncore_loop_timeout The timeout value (seconds) passed to asyncore.loop to run the mainloop. Default: 1 Added in version 0.8.3. asyncore_use_poll Set to True to switch from using select() to poll() in asyncore.loop. By default asyncore.loop() uses select() which has a limit of 1024 file descriptors. select() and poll() provide basic"
+    },
+    {
+      "source_id": "waitress-arguments",
+      "source_sha256": "849a8beae2c6872ed0c8285d023804a825dcc42747bd6de53c09e49d4960875a",
+      "locator": {
+        "normalization": "HTMLParser, drop script/style, join whitespace",
+        "term": "max_request_body_size Maximum",
+        "text_offset": 8382
+      },
+      "text": "ader_size Maximum number of bytes of all request headers combined (integer). Default: 262144 (256K) max_request_body_size Maximum number of bytes in request body (integer). Default: 1073741824 (1GB) expose_tracebacks Set to True to expose tracebacks of unhandled exceptions to client. Default: False asyncore_loop_timeout The timeout value (seconds) passed to asyncore.loop to run the mainloop. Default: 1 Added in version 0.8.3. asyncore_use_poll Set to True to switch from using select() to poll() in asyncore.loop. By default asyncore.loop() uses select() which has a limit of 1024 file descriptors. select() and poll() provide basically the same functionality, but poll() doesn't have the file descriptors limit. Default: False Added in version 0"
+    },
+    {
+      "source_id": "cytoscape-docs",
+      "source_sha256": "0765c3e54df94ec1850aa13885118f7c842a4acd7788716a8aa4a1fff48cfd70",
+      "locator": {
+        "normalization": "HTMLParser, drop script/style, join whitespace",
+        "term": "A fully featured graph library",
+        "text_offset": 904
+      },
+      "text": "ge types Radius types Edge arrow types Labels Compound nodes Linkout example Introduction Factsheet A fully featured graph library written in pure JS Permissive open source license (MIT) for the core Cytoscape.js library and all first-party extensions Used in commercial projects and open-source projects in production Designed for users first, for both frontfacing app usecases and developer usecases Highly optimised No external dependencies Compatible with All modern browsers Legacy browsers with ES5 and canvas support ES5 and canvas support are required, and feature detection is used for optional performance enhancements. Browsers circa 2012 support ES5 fully: IE10, Chrome 23, Firefox 21, Safari 6 (caniuse) Browsers with partial but suffici"
+    },
+    {
+      "source_id": "cytoscape-docs",
+      "source_sha256": "0765c3e54df94ec1850aa13885118f7c842a4acd7788716a8aa4a1fff48cfd70",
+      "locator": {
+        "normalization": "HTMLParser, drop script/style, join whitespace",
+        "term": "Concentric",
+        "text_offset": 497
+      },
+      "text": "ve extension Cxtmenu extension Edgehandles extension Compound drag-and-drop extension Circle layout Concentric layout AVSDF layout CiSE layout Grid layout CoSE layout CoSE Bilkent layout CoSE Bilkent layout (compound) fCoSE layout fCoSE layout (compound) fCoSE layout (constraint) Cola layout Cola layout (compound) ELK layout Dagre layout Klay layout Breadthfirst layout & images Animated BFS Node types Edge types Radius types Edge arrow types Labels Compound nodes Linkout example Introduction Factsheet A fully featured graph library written in pure JS Permissive open source license (MIT) for the core Cytoscape.js library and all first-party extensions Used in commercial projects and open-source projects in production Designed for users first"
+    },
+    {
+      "source_id": "cytoscape-docs",
+      "source_sha256": "0765c3e54df94ec1850aa13885118f7c842a4acd7788716a8aa4a1fff48cfd70",
+      "locator": {
+        "normalization": "HTMLParser, drop script/style, join whitespace",
+        "term": "name: 'preset'",
+        "text_offset": 17758
+      },
+      "text": "d by `eles.move()`) }, pannable: true // whether dragging on the edge causes panning } ], layout: { name: 'preset' }, // so we can see the ids style: [ { selector: 'node', style: { 'label': 'data(id)' } } ] }); The elements JSON may alternatively be in the following format, keyed by group: cytoscape({ container: document.getElementById('cy'), elements: { nodes: [ { data: { id: 'a' } }, { data: { id: 'b' } } ], edges: [ { data: { id: 'ab', source: 'a', target: 'b' } } ] }, layout: { name: 'grid', rows: 1 }, // so we can see the ids style: [ { selector: 'node', style: { 'label': 'data(id)' } } ] }); Compound nodes Compound nodes are an addition to the traditional graph model. A compound node contains a number of child nodes, similar to how a "
+    },
+    {
+      "source_id": "cytoscape-docs",
+      "source_sha256": "0765c3e54df94ec1850aa13885118f7c842a4acd7788716a8aa4a1fff48cfd70",
+      "locator": {
+        "normalization": "HTMLParser, drop script/style, join whitespace",
+        "term": "breadthfirst",
+        "text_offset": 749
+      },
+      "text": "d) fCoSE layout (constraint) Cola layout Cola layout (compound) ELK layout Dagre layout Klay layout Breadthfirst layout & images Animated BFS Node types Edge types Radius types Edge arrow types Labels Compound nodes Linkout example Introduction Factsheet A fully featured graph library written in pure JS Permissive open source license (MIT) for the core Cytoscape.js library and all first-party extensions Used in commercial projects and open-source projects in production Designed for users first, for both frontfacing app usecases and developer usecases Highly optimised No external dependencies Compatible with All modern browsers Legacy browsers with ES5 and canvas support ES5 and canvas support are required, and feature detection is used for "
+    },
+    {
+      "source_id": "waitress-tag-server",
+      "source_sha256": "93fa60086cb5b979d176bfea7a390e67903d8f1745468abb84d043322d23e6c0",
+      "locator": {
+        "lines": [
+          30,
+          60
+        ]
+      },
+      "text": "\ndef create_server(\n    application,\n    map=None,\n    _start=True,  # test shim\n    _sock=None,  # test shim\n    _dispatcher=None,  # test shim\n    **kw,  # adjustments\n):\n    \"\"\"\n    if __name__ == '__main__':\n        server = create_server(app)\n        server.run()\n    \"\"\"\n    if application is None:\n        raise ValueError(\n            'The \"app\" passed to ``create_server`` was ``None``.  You forgot '\n            \"to return a WSGI app within your application.\"\n        )\n    adj = Adjustments(**kw)\n\n    if map is None:  # pragma: nocover\n        map = {}\n\n    dispatcher = _dispatcher\n    if dispatcher is None:\n        dispatcher = ThreadedTaskDispatcher()\n        dispatcher.set_thread_count(adj.threads)\n\n    if adj.unix_socket and hasattr(socket, \"AF_UNIX\"):\n        sockinfo = (socket.AF_UNIX, socket.SOCK_STREAM, None, None)"
+    },
+    {
+      "source_id": "waitress-tag-server",
+      "source_sha256": "93fa60086cb5b979d176bfea7a390e67903d8f1745468abb84d043322d23e6c0",
+      "locator": {
+        "lines": [
+          150,
+          180
+        ]
+      },
+      "text": "        self.map = map\n        self.effective_listen = effective_listen\n        self.task_dispatcher = dispatcher\n        self.log_info = log_info\n\n    def print_listen(self, format_str):  # pragma: nocover\n        for l in self.effective_listen:\n            l = list(l)\n\n            if \":\" in l[0]:\n                l[0] = f\"[{l[0]}]\"\n\n            self.log_info(format_str.format(*l))\n\n    def run(self):\n        try:\n            self.asyncore.loop(\n                timeout=self.adj.asyncore_loop_timeout,\n                map=self.map,\n                use_poll=self.adj.asyncore_use_poll,\n            )\n        except (SystemExit, KeyboardInterrupt):\n            self.close()\n\n    def close(self):\n        self.task_dispatcher.shutdown()\n        wasyncore.close_all(self.map)\n\n\nclass BaseWSGIServer(wasyncore.dispatcher):\n    channel_class = HTTPChannel"
+    },
+    {
+      "source_id": "waitress-tag-server",
+      "source_sha256": "93fa60086cb5b979d176bfea7a390e67903d8f1745468abb84d043322d23e6c0",
+      "locator": {
+        "lines": [
+          335,
+          361
+        ]
+      },
+      "text": "\n    def set_socket_options(self, conn):\n        pass\n\n    def fix_addr(self, addr):\n        return addr\n\n    def maintenance(self, now):\n        \"\"\"\n        Closes channels that have not had any activity in a while.\n\n        The timeout is configured through adj.channel_timeout (seconds).\n        \"\"\"\n        cutoff = now - self.adj.channel_timeout\n        for channel in self.active_channels.values():\n            if (not channel.requests) and channel.last_activity < cutoff:\n                channel.will_close = True\n\n    def print_listen(self, format_str):  # pragma: no cover\n        self.log_info(format_str.format(self.effective_host, self.effective_port))\n\n    def close(self):\n        self.trigger.close()\n        return wasyncore.dispatcher.close(self)\n\n\nclass TcpWSGIServer(BaseWSGIServer):"
+    },
+    {
+      "source_id": "waitress-tag-adjustments",
+      "source_sha256": "f1ed00a8217a79f5d3ededad82b2cc8b426079d3167839714760ec9a3a8aea12",
+      "locator": {
+        "lines": [
+          142,
+          152
+        ]
+      },
+      "text": "\n    # TCP port to listen on\n    port = _int_marker(8080)\n\n    listen = [f\"{host}:{port}\"]\n\n    # number of threads available for tasks\n    threads = 4\n\n    # Host allowed to overrid ``wsgi.url_scheme`` via header\n    trusted_proxy = None"
+    },
+    {
+      "source_id": "waitress-tag-adjustments",
+      "source_sha256": "f1ed00a8217a79f5d3ededad82b2cc8b426079d3167839714760ec9a3a8aea12",
+      "locator": {
+        "lines": [
+          175,
+          183
+        ]
+      },
+      "text": "    # sense to set when you have a trusted_proxy, and you expect the upstream\n    # proxy server to filter invalid headers\n    log_untrusted_proxy_headers = False\n\n    # Changed this parameter to True by default in 3.x\n    clear_untrusted_proxy_headers = True\n\n    # default ``wsgi.url_scheme`` value\n    url_scheme = \"http\""
+    },
+    {
+      "source_id": "waitress-tag-adjustments",
+      "source_sha256": "f1ed00a8217a79f5d3ededad82b2cc8b426079d3167839714760ec9a3a8aea12",
+      "locator": {
+        "lines": [
+          222,
+          251
+        ]
+      },
+      "text": "    # Stop creating new channels if too many are already active (integer).\n    # Each channel consumes at least one file descriptor, and, depending on\n    # the input and output body sizes, potentially up to three.  The default\n    # is conservative, but you may need to increase the number of file\n    # descriptors available to the Waitress process on most platforms in\n    # order to safely change it (see ``ulimit -a`` \"open files\" setting).\n    # Note that this doesn't control the maximum number of TCP connections\n    # that can be waiting for processing; the ``backlog`` argument controls\n    # that.\n    connection_limit = 100\n\n    # Minimum seconds between cleaning up inactive channels.\n    cleanup_interval = 30\n\n    # Maximum seconds to leave an inactive connection open.\n    channel_timeout = 120\n\n    # Boolean: turn off to not log premature client disconnects.\n    log_socket_errors = True\n\n    # maximum number of bytes of all request headers combined (256K default)\n    max_request_header_size = 262144\n\n    # maximum number of bytes in request body (1GB default)\n    max_request_body_size = 1073741824\n\n    # expose tracebacks of uncaught exceptions\n    expose_tracebacks = False\n\n    # Path to a Unix domain socket to use."
+    },
+    {
+      "source_id": "waitress-tag-changes",
+      "source_sha256": "1527cb9762004a0b31b863215426032fa505ab6e062d89a556c52caeee8e291f",
+      "locator": {
+        "lines": [
+          1,
+          54
+        ]
+      },
+      "text": "3.0.2 (2024-11-16)\n------------------\n\nSecurity\n~~~~~~~~\n\n- When using Waitress to process trusted proxy headers, Waitress will now\n  update the headers to drop any untrusted values, thereby making sure that\n  WSGI apps only get trusted and validated values that Waitress itself used to\n  update the environ. See https://github.com/Pylons/waitress/pull/452 and\n  https://github.com/Pylons/waitress/issues/451\n\n\n3.0.1 (2024-10-28)\n------------------\n\nBackward Incompatibilities\n~~~~~~~~~~~~~~~~~~~~~~~~~~\n\n- Python 3.8 is no longer supported.\n  See https://github.com/Pylons/waitress/pull/445.\n\nFeatures\n~~~~~~~~\n\n- Added support for Python 3.13.\n  See https://github.com/Pylons/waitress/pull/445.\n\nSecurity\n~~~~~~~~\n\n- Fix a bug that would lead to Waitress busy looping on select() on a half-open\n  socket due to a race condition that existed when creating a new HTTPChannel.\n  See https://github.com/Pylons/waitress/pull/435,\n  https://github.com/Pylons/waitress/issues/418 and\n  https://github.com/Pylons/waitress/security/advisories/GHSA-3f84-rpwh-47g6\n\n  With thanks to Dylan Jay and Dieter Maurer for their extensive debugging and\n  helping track this down.\n\n- No longer strip the header values before passing them to the WSGI environ.\n  See https://github.com/Pylons/waitress/pull/434 and\n  https://github.com/Pylons/waitress/issues/432\n\n- Fix a race condition in Waitress when `channel_request_lookahead` is enabled\n  that could lead to HTTP request smuggling.\n\n  See https://github.com/Pylons/waitress/security/advisories/GHSA-9298-4cf8-g4wj\n\n3.0.0 (2024-02-04)\n------------------\n\n- Rename \"master\" git branch to \"main\"\n"
+    },
+    {
+      "source_id": "waitress-tag-license",
+      "source_sha256": "3e671db11df687516cc1db5b3d65e4aa383eaca3c20cea3faf53a0f7335d0a3c",
+      "locator": {
+        "lines": [
+          1,
+          44
+        ]
+      },
+      "text": "Zope Public License (ZPL) Version 2.1\n\nA copyright notice accompanies this license document that identifies the\ncopyright holders.\n\nThis license has been certified as open source. It has also been designated as\nGPL compatible by the Free Software Foundation (FSF).\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are met:\n\n1. Redistributions in source code must retain the accompanying copyright\nnotice, this list of conditions, and the following disclaimer.\n\n2. Redistributions in binary form must reproduce the accompanying copyright\nnotice, this list of conditions, and the following disclaimer in the\ndocumentation and/or other materials provided with the distribution.\n\n3. Names of the copyright holders must not be used to endorse or promote\nproducts derived from this software without prior written permission from the\ncopyright holders.\n\n4. The right to distribute this software or to use it for any purpose does not\ngive you the right to use Servicemarks (sm) or Trademarks (tm) of the\ncopyright\nholders. Use of them is covered by separate agreement with the copyright\nholders.\n\n5. If any files are modified, you must cause the modified files to carry\nprominent notices stating that you changed the files and the date of any\nchange.\n\nDisclaimer\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS ``AS IS'' AND ANY EXPRESSED\nOR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES\nOF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO\nEVENT SHALL THE COPYRIGHT HOLDERS BE LIABLE FOR ANY DIRECT, INDIRECT,\nINCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT\nLIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR\nPROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF\nLIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING\nNEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,\nEVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
+    },
+    {
+      "source_id": "cytoscape-tag-license",
+      "source_sha256": "eb319c6e6f233607f71e8e2f450391751883cfc0eeb3ca7ef574c13d1d9c2203",
+      "locator": {
+        "lines": [
+          1,
+          19
+        ]
+      },
+      "text": "Copyright (c) 2016-2026, The Cytoscape Consortium.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of\nthis software and associated documentation files (the “Software”), to deal in\nthe Software without restriction, including without limitation the rights to\nuse, copy, modify, merge, publish, distribute, sublicense, and/or sell copies\nof the Software, and to permit persons to whom the Software is furnished to do\nso, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+    },
+    {
+      "source_id": "waitress-pypi",
+      "source_sha256": "5e4f79fbfc944267aa95d5ea5efb56afba96516ed1157e961d45ea9143f1bbed",
+      "locator": {
+        "fields": "metadata extracted from official JSON"
+      },
+      "text": "{\"license\": \"ZPL 2.1\", \"license_expression\": null, \"name\": \"waitress\", \"requires_dist\": [\"Sphinx>=1.8.1; extra == \\\"docs\\\"\", \"docutils; extra == \\\"docs\\\"\", \"pylons-sphinx-themes>=1.0.9; extra == \\\"docs\\\"\", \"pytest; extra == \\\"testing\\\"\", \"pytest-cov; extra == \\\"testing\\\"\", \"coverage>=7.6.0; extra == \\\"testing\\\"\"], \"requires_python\": \">=3.9.0\", \"version\": \"3.0.2\"}"
+    },
+    {
+      "source_id": "cytoscape-package",
+      "source_sha256": "4cc6298c7f26ff633f31e48d7013c82f67f21cc89e6d9bd28b652724da4a3a54",
+      "locator": {
+        "fields": "metadata extracted from official JSON"
+      },
+      "text": "{\"dependencies\": null, \"dist\": {\"attestations\": {\"provenance\": {\"predicateType\": \"https://slsa.dev/provenance/v1\"}, \"url\": \"https://registry.npmjs.org/-/npm/v1/attestations/cytoscape@3.35.0\"}, \"fileCount\": 207, \"integrity\": \"sha512-sMvBIXiGMnhkCaWz2R06FwF/27MNlS+Tqvi17foO9UhnUg3XGZccKjxsvEqQFAQYMSSZmN5SxYzUYlQ0DOJJ3g==\", \"shasum\": \"2049a927b5f2cf9501e23cadeb27e59d831ea750\", \"signatures\": [{\"keyid\": \"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\", \"sig\": \"MEUCIQDFbfPcrFOafbTZIkanpGjFC4Jpda5Qen3wfmir5KwKMQIgBvzIn8hV+hhz1Qeul4dCOBwn4H7YJ9fLLEu35nEBFNU=\"}, {\"keyid\": \"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\", \"sig\": \"MEYCIQC7nHjHupGD73GAje9nsicKlrrn1aZ84IBJ5p9OGO/8ZQIhAP+jQA2RWha8cirOthqnTH+xZBf/bRJK0Tn5LD7TgTLN\"}], \"tarball\": \"https://registry.npmjs.org/cytoscape/-/cytoscape-3.35.0.tgz\", \"unpackedSize\": 5814108}, \"engines\": {\"node\": \">=0.10\"}, \"license\": \"MIT\", \"name\": \"cytoscape\", \"version\": \"3.35.0\"}"
+    },
+    {
+      "source_id": "cytoscape-distribution",
+      "source_sha256": "058a81a7534777ea68dc737e9b77bd5b701e00acd9bee246245a576eeeac32e6",
+      "locator": {
+        "members": "package/package.json, package/LICENSE, package/dist/cytoscape.min.js",
+        "inspection": "archive read only, no filesystem extraction"
+      },
+      "text": "[{\"path\": \"package/dist/cytoscape.min.js\", \"bytes\": 442752, \"sha256\": \"71fa9ebec21a7ca2c40cff6aacc30d1f6464e363662ad4b2c197e1adc770cd94\"}, {\"path\": \"package/LICENSE\", \"bytes\": 1082, \"sha256\": \"eb319c6e6f233607f71e8e2f450391751883cfc0eeb3ca7ef574c13d1d9c2203\"}, {\"path\": \"package/package.json\", \"bytes\": 5124, \"sha256\": \"5c73052500c07aa7f66d945be8d599057157055c20919258a39fb1d8de376ae0\"}]"
+    },
+    {
+      "source_id": "cytoscape-distribution",
+      "source_sha256": "058a81a7534777ea68dc737e9b77bd5b701e00acd9bee246245a576eeeac32e6",
+      "locator": {
+        "member": "package/dist/cytoscape.min.js",
+        "character_offset": 12485,
+        "inspection": "literal-context scan, not CSP execution"
+      },
+      "text": "Object===Object&&Ee;return p=e}(),t=\"object\"==typeof self&&self&&self.Object===Object&&self,n=e||t||Function(\"return this\")();return v=n}function Pe(){if(k)return E;k=1;var e=function(){if(w)return x;w=1;var e=/\\s/;return x=functi"
+    },
+    {
+      "source_id": "waitress-wheel",
+      "source_sha256": "c56d67fd6e87c2ee598b76abdd4e96cfad1f24cacdea5078d382b1f9d7b5ed2e",
+      "locator": {
+        "inspection": "all Python archive members copyright/license line scan; not a full legal/code audit"
+      },
+      "text": "[{\"member\": \"waitress/adjustments.py\", \"sha256\": \"f1ed00a8217a79f5d3ededad82b2cc8b426079d3167839714760ec9a3a8aea12\", \"notices\": [{\"line\": 3, \"text\": \"# Copyright (c) 2002 Zope Foundation and Contributors.\"}, {\"line\": 6, \"text\": \"# This software is subject to the provisions of the Zope Public License,\"}]}, {\"member\": \"waitress/buffers.py\", \"sha256\": \"50bf15244d9056a94e4aa6e30cb97a915a02d484361168bd21b854250c5ecc89\", \"notices\": [{\"line\": 3, \"text\": \"# Copyright (c) 2001-2004 Zope Foundation and Contributors.\"}, {\"line\": 6, \"text\": \"# This software is subject to the provisions of the Zope Public License,\"}]}, {\"member\": \"waitress/channel.py\", \"sha256\": \"6b44713fd38f8917e6d29a5ab35d1579299d582980bcf5d390df7b70e8018215\", \"notices\": [{\"line\": 3, \"text\": \"# Copyright (c) 2001, 2002 Zope Foundation and Contributors.\"}, {\"line\": 6, \"text\": \"# This software is subject to the provisions of the Zope Public License,\"}]}, {\"member\": \"waitress/parser.py\", \"sha256\": \"f3c294637d49ced327b97238e8f38714be72607b89e5909ccd5f008fa510b633\", \"notices\": [{\"line\": 3, \"text\": \"# Copyright (c) 2001, 2002 Zope Foundation and Contributors.\"}, {\"line\": 6, \"text\": \"# This software is subject to the provisions of the Zope Public License,\"}]}, {\"member\": \"waitress/receiver.py\", \"sha256\": \"e4b4903d525a6d6af2b7067068a2a21e01bcd165cfa3f54b2bab4dc529a1cfa2\", \"notices\": [{\"line\": 3, \"text\": \"# Copyright (c) 2001, 2002 Zope Foundation and Contributors.\"}, {\"line\": 6, \"text\": \"# This software is subject to the provisions of the Zope Public License,\"}]}, {\"member\": \"waitress/runner.py\", \"sha256\": \"1c73f38c5998d7a33e93e80828d0cdacc58db84a17fdd207fbde69e2887ee0bc\", \"notices\": [{\"line\": 3, \"text\": \"# Copyright (c) 2013 Zope Foundation and Contributors.\"}, {\"line\": 6, \"text\": \"# This software is subject to the provisions of the Zope Public License,\"}]}, {\"member\": \"waitress/server.py\", \"sha256\": \"93fa60086cb5b979d176bfea7a390e67903d8f1745468abb84d043322d23e6c0\", \"notices\": [{\"line\": 3, \"text\": \"# Copyright (c) 2001, 2002 Zope Foundation and Contributors.\"}, {\"line\": 6, \"text\": \"# This software is subject to the provisions of the Zope Public License,\"}]}, {\"member\": \"waitress/task.py\", \"sha256\": \"fc30d7eb4fde61349094420ef83a6575ddf1532f34ee5b2253edec86eaa984a0\", \"notices\": [{\"line\": 3, \"text\": \"# Copyright (c) 2001, 2002 Zope Foundation and Contributors.\"}, {\"line\": 6, \"text\": \"# This software is subject to the provisions of the Zope Public License,\"}]}, {\"member\": \"waitress/trigger.py\", \"sha256\": \"98fc875bfc940b7627fa26c8216c13598a917b40c97ae6932ba8af398da8ff71\", \"notices\": [{\"line\": 3, \"text\": \"# Copyright (c) 2001-2005 Zope Foundation and Contributors.\"}, {\"line\": 6, \"text\": \"# This software is subject to the provisions of the Zope Public License,\"}]}, {\"member\": \"waitress/utilities.py\", \"sha256\": \"d7d243c4c848323efc00ef810503ffb72df5a935d5204a56be3ca8f4ad812bbd\", \"notices\": [{\"line\": 3, \"text\": \"# Copyright (c) 2004 Zope Foundation and Contributors.\"}, {\"line\": 6, \"text\": \"# This software is subject to the provisions of the Zope Public License,\"}]}, {\"member\": \"waitress/wasyncore.py\", \"sha256\": \"ac7821b11b192a195716ecb3acd742b4ddb02fc6427577cd7a43ec644323066b\", \"notices\": [{\"line\": 6, \"text\": \"# Copyright 1996 by Sam Rushing\"}, {\"line\": 12, \"text\": \"# granted, provided that the above copyright notice appear in all\"}, {\"line\": 13, \"text\": \"# copies and that both that copyright notice and this permission\"}]}]"
+    },
+    {
+      "source_id": "waitress-wheel",
+      "source_sha256": "c56d67fd6e87c2ee598b76abdd4e96cfad1f24cacdea5078d382b1f9d7b5ed2e",
+      "locator": {
+        "member": "waitress/wasyncore.py",
+        "lines": [
+          1,
+          26
+        ]
+      },
+      "text": "# -*- Mode: Python -*-\n#   Id: asyncore.py,v 2.51 2000/09/07 22:29:26 rushing Exp\n#   Author: Sam Rushing <rushing@nightmare.com>\n\n# ======================================================================\n# Copyright 1996 by Sam Rushing\n#\n#                         All Rights Reserved\n#\n# Permission to use, copy, modify, and distribute this software and\n# its documentation for any purpose and without fee is hereby\n# granted, provided that the above copyright notice appear in all\n# copies and that both that copyright notice and this permission\n# notice appear in supporting documentation, and that the name of Sam\n# Rushing not be used in advertising or publicity pertaining to\n# distribution of the software without specific, written prior\n# permission.\n#\n# SAM RUSHING DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE,\n# INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS, IN\n# NO EVENT SHALL SAM RUSHING BE LIABLE FOR ANY SPECIAL, INDIRECT OR\n# CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS\n# OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT,\n# NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN\n# CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.\n# ======================================================================"
+    },
+    {
+      "source_id": "waitress-wheel",
+      "source_sha256": "c56d67fd6e87c2ee598b76abdd4e96cfad1f24cacdea5078d382b1f9d7b5ed2e",
+      "locator": {
+        "member": "waitress-3.0.2.dist-info/METADATA",
+        "fields": "name/version/python/license/requires"
+      },
+      "text": "Name: waitress\nVersion: 3.0.2\nLicense: ZPL 2.1\nRequires-Python: >=3.9.0\nRequires-Dist: Sphinx >=1.8.1 ; extra == 'docs'\nRequires-Dist: docutils ; extra == 'docs'\nRequires-Dist: pylons-sphinx-themes >=1.0.9 ; extra == 'docs'\nRequires-Dist: pytest ; extra == 'testing'\nRequires-Dist: pytest-cov ; extra == 'testing'\nRequires-Dist: coverage >=7.6.0 ; extra == 'testing'"
+    },
+    {
+      "source_id": "waitress-public-advisories",
+      "source_sha256": "8e43228d0c832d189eaa943215904ba24575e82fe75ea6331d6cabd42fa9da1b",
+      "locator": {
+        "fields": "first response advisory ids/summary/affected and patched versions",
+        "pagination_limit": "100 for Cytoscape retry; no claim of undisclosed findings"
+      },
+      "text": "[{\"ghsa_id\": \"GHSA-3f84-rpwh-47g6\", \"summary\": \"DoS leading to high CPU usage/resource exhaustion\", \"vulnerabilities\": [{\"package\": {\"ecosystem\": \"pip\", \"name\": \"waitress\"}, \"vulnerable_version_range\": \"<3.0.1\", \"patched_versions\": \"3.0.1\", \"vulnerable_functions\": []}]}, {\"ghsa_id\": \"GHSA-9298-4cf8-g4wj\", \"summary\": \"Request processing race condition in HTTP pipelining with invalid first request\", \"vulnerabilities\": [{\"package\": {\"ecosystem\": \"pip\", \"name\": \"waitress\"}, \"vulnerable_version_range\": \">=2.0.0,<3.0.1\", \"patched_versions\": \"3.0.1\", \"vulnerable_functions\": []}]}, {\"ghsa_id\": \"GHSA-f5x9-8jwc-25rw\", \"summary\": \"Uncaught Exception (due to a data race) leads to process termination\", \"vulnerabilities\": [{\"package\": {\"ecosystem\": \"pip\", \"name\": \"waitress\"}, \"vulnerable_version_range\": \"2.1.0\", \"patched_versions\": \"2.1.2\", \"vulnerable_functions\": []}, {\"package\": {\"ecosystem\": \"pip\", \"name\": \"waitress\"}, \"vulnerable_version_range\": \"2.1.1\", \"patched_versions\": \"2.1.2\", \"vulnerable_functions\": []}]}, {\"ghsa_id\": \"GHSA-4f7p-27jc-3c36\", \"summary\": \"Inconsistent Interpretation of HTTP Requests ('HTTP Request Smuggling') in waitress\", \"vulnerabilities\": [{\"package\": {\"ecosystem\": \"pip\", \"name\": \"waitress\"}, \"vulnerable_version_range\": \"<=2.1.0\", \"patched_versions\": \"2.1.1\", \"vulnerable_functions\": []}]}, {\"ghsa_id\": \"GHSA-73m2-3pwg-5fgc\", \"summary\": \"Catastrophic backtracking in regex allows Denial of Service\", \"vulnerabilities\": [{\"package\": {\"ecosystem\": \"pip\", \"name\": \"waitress\"}, \"vulnerable_version_range\": \"1.4.2\", \"patched_versions\": \"1.4.3\", \"vulnerable_functions\": []}]}, {\"ghsa_id\": \"GHSA-968f-66r5-5v74\", \"summary\": \"HTTP Request Smuggling: Invalid whitespace characters in headers (Follow-up)\", \"vulnerabilities\": [{\"package\": {\"ecosystem\": \"pip\", \"name\": \"waitress\"}, \"vulnerable_version_range\": \"<1.4.1\", \"patched_versions\": \"1.4.2\", \"vulnerable_functions\": []}]}, {\"ghsa_id\": \"GHSA-m5ff-3wj3-8ph4\", \"summary\": \"HTTP Request Smuggling: Invalid whitespace characters in headers\", \"vulnerabilities\": [{\"package\": {\"ecosystem\": \"pip\", \"name\": \"waitress\"}, \"vulnerable_version_range\": \"<1.4.0\", \"patched_versions\": \"1.4.1\", \"vulnerable_functions\": []}]}, {\"ghsa_id\": \"GHSA-pg36-wpm5-g57p\", \"summary\": \"HTTP Request Smuggling: LF vs CRLF handling in Waitress\", \"vulnerabilities\": [{\"package\": {\"ecosystem\": \"pip\", \"name\": \"waitress\"}, \"vulnerable_version_range\": \"<1.3.1\", \"patched_versions\": \"1.4.0\", \"vulnerable_functions\": []}]}, {\"ghsa_id\": \"GHSA-g2xc-35jw-c63p\", \"summary\": \"HTTP Request Smuggling: Invalid Transfer-Encoding\", \"vulnerabilities\": [{\"package\": {\"ecosystem\": \"pip\", \"name\": \"waitress\"}, \"vulnerable_version_range\": \"<1.3.1\", \"patched_versions\": \"1.4.0\", \"vulnerable_functions\": []}]}, {\"ghsa_id\": \"GHSA-4ppp-gpcr-7qf6\", \"summary\": \"HTTP Request Smuggling: Content-Length Sent Twice\", \"vulnerabilities\": [{\"package\": {\"ecosystem\": \"pip\", \"name\": \"waitress\"}, \"vulnerable_version_range\": \"<1.3.1\", \"patched_versions\": \"1.4.0\", \"vulnerable_functions\": []}]}]"
+    },
+    {
+      "source_id": "cytoscape-public-advisories-retry",
+      "source_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "locator": {
+        "fields": "first response advisory ids/summary/affected and patched versions",
+        "pagination_limit": "100 for Cytoscape retry; no claim of undisclosed findings"
+      },
+      "text": "[]"
+    }
+  ],
+  "limits": "Selected exact source lines or explicitly normalized HTML text; not full-source reading/code execution, security verification or legal opinion."
+}

@@ -1,0 +1,14 @@
+test_idle_close_and_termination_share_the_same_total_deadline (astrofairy.tests.test_process_viewer_lifecycle.ProcessViewerLifecycleTests.test_idle_close_and_termination_share_the_same_total_deadline) ... FAIL
+
+======================================================================
+FAIL: test_idle_close_and_termination_share_the_same_total_deadline (astrofairy.tests.test_process_viewer_lifecycle.ProcessViewerLifecycleTests.test_idle_close_and_termination_share_the_same_total_deadline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/tests/test_process_viewer_lifecycle.py", line 392, in test_idle_close_and_termination_share_the_same_total_deadline
+    self.assertTrue(
+AssertionError: False is not true : Grace was added after the total deadline: ([400.0], [402.0], 400.0)
+
+----------------------------------------------------------------------
+Ran 1 test in 1.759s
+
+FAILED (failures=1)

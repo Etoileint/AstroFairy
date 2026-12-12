@@ -1,0 +1,14 @@
+{
+  "number": 117,
+  "host_tool_receipt": {
+    "purpose": "actual SDK-import-only/mocked model diagnostic boundaries and offline service semantics of passing deferred cases",
+    "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport ast\np=Path('.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/source-image/skills/fairy/scripts/astrofairy/tests/test_rework_contracts.py');s=p.read_text();t=ast.parse(s)\nfor n in ast.walk(t):\n if isinstance(n,ast.FunctionDef) and n.name in {'test_missing_fixed_model_is_not_downloaded_by_query','test_model_prepare_and_load_pass_fixed_revision_and_offline_consumption'}:print(ast.get_source_segment(s,n))\nPY",
+    "workdir": "<PROJECT>",
+    "chunk_id": "08f6de",
+    "wall_time_seconds": 6.9265e-05,
+    "exit_code": 0,
+    "original_token_count": 433,
+    "output": "def test_model_prepare_and_load_pass_fixed_revision_and_offline_consumption(self) -> None:\n        captured: dict[str, object] = {}\n\n        def fake_download(**kwargs: object) -> str:\n            captured.update(kwargs)\n            raise RuntimeError(\"fixture stops after argument capture\")\n\n        with patch(\"huggingface_hub.hf_hub_download\", fake_download), self.assertRaises(FairyError):\n            FastEmbedder(Path(self.temporary.name) / \"empty\").prepare()\n        self.assertEqual(captured[\"revision\"], \"ac6781cd1cf88b8306a536d7c9d18a5bd57cc14b\")\n        self.assertFalse(captured[\"local_files_only\"])\n        self.assertIn(\"local_dir\", captured)\n        self.assertTrue(captured[\"force_download\"])\n\n        cache = Path(self.temporary.name) / \"loader-cache\"\n        embedder = FastEmbedder(cache)\n        model = embedder._snapshot_path()\n\n        class FakeEmbedding:\n            def __init__(self, **kwargs: object) -> None:\n                captured.update(kwargs)\n                raise RuntimeError(\"fixture stops after argument capture\")\n\n        captured.clear()\n        with (\n            patch(\"fastembed.TextEmbedding\", FakeEmbedding),\n            patch.object(embedder, \"model_dir\", return_value=model),\n            self.assertRaises(FairyError),\n        ):\n            embedder._load()\n        self.assertTrue(captured[\"local_files_only\"])\n        self.assertEqual(captured[\"specific_model_path\"], str(model))\ndef test_missing_fixed_model_is_not_downloaded_by_query(self) -> None:\n        with (\n            patch(\"fastembed.TextEmbedding\", side_effect=AssertionError(\"must not load\")),\n            self.assertRaises(FairyError),\n        ):\n            FastEmbedder(Path(self.temporary.name) / \"empty\")._load()\n"
+  },
+  "limits": "Actual host receipt. Truncated output and uncaptured host UTC are not inferred; product dual-time/env/output originals are separately bound. Private method text is not copied."
+}

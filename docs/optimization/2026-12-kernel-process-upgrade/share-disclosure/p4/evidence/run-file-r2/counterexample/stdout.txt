@@ -1,0 +1,37 @@
+{
+  "kind": "ACTUAL_PROTOTYPE_COUNTEREXAMPLE_AND_FIX",
+  "baseline": {
+    "argv": [
+      "/home/HUAWEI/Program/AstroFairy/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+      "-B",
+      "/home/HUAWEI/Program/AstroFairy/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/fifo_probe.py.source",
+      "--child",
+      "/home/HUAWEI/Program/AstroFairy/.evaluation/kernel-process/afkg-20261209/share-p4-fifo-r1/target-fifo"
+    ],
+    "owned_child_pid": 7,
+    "timed_out": true,
+    "poll_before_own_child_kill": null,
+    "exit": -9,
+    "elapsed_seconds": 2.003338980022818,
+    "stdout": "",
+    "stderr": "",
+    "signal_scope": "Popen.kill on this unreaped live owned child only, no group or saved pid signaling"
+  },
+  "v2": {
+    "observed": {
+      "state": "unknown",
+      "reason": "unsafe-path-before-open"
+    },
+    "elapsed_seconds": 0.00011926598381251097
+  },
+  "groups": [
+    "T14",
+    "T15"
+  ],
+  "classification": "New file-strategy prototype defect; approved P3 already requires legal ordinary-file/unknown refusal, not a newly found product or guarantee-interface defect. Independent classification pending.",
+  "limits": [
+    "Linux synthetic FIFO only",
+    "Timed out baseline observation is retained failure, not erased by v2",
+    "No statement of OS hard realtime, arbitrary device backend, hostile parent or Windows safety"
+  ]
+}

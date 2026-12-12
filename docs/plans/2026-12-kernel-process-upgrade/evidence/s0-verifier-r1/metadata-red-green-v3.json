@@ -1,0 +1,51 @@
+{
+  "preserved_files": [
+    {
+      "file": "PKG-INFO",
+      "bytes": 2247,
+      "sha256": "0565206a9f32c9d9ad99fe39a267ec7824b2846200bfc45d9ade93f7b7fc6dc2",
+      "mode_preserved": true
+    },
+    {
+      "file": "SOURCES.txt",
+      "bytes": 1074,
+      "sha256": "fc053bed435f0688b6aac8d9d46736a9f659848d0d0ac0c8d10187f2466965a7",
+      "mode_preserved": true
+    },
+    {
+      "file": "dependency_links.txt",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "mode_preserved": true
+    },
+    {
+      "file": "entry_points.txt",
+      "bytes": 52,
+      "sha256": "5dac551b4dcbdcb56a30187595ba6cf437e3c3dc2896840e1e57cf9c19eee28c",
+      "mode_preserved": true
+    },
+    {
+      "file": "top_level.txt",
+      "bytes": 11,
+      "sha256": "36bb8deb161e683d7805459b4df02ca463f52105586b45a7b37091b990e05081",
+      "mode_preserved": true
+    }
+  ],
+  "original_root_path_absent": true,
+  "actual_nonmock_comparison": [
+    {
+      "case": "preserved_metadata_shadow",
+      "exit_code": 1,
+      "stdout": "{\"selected_metadata\": \"0.1.0a1\", \"source_ssot\": \"0.1.0a4\", \"equal\": false}\n",
+      "stderr": ""
+    },
+    {
+      "case": "current_project_cwd",
+      "exit_code": 0,
+      "stdout": "{\"selected_metadata\": \"0.1.0a4\", \"source_ssot\": \"0.1.0a4\", \"equal\": true}\n",
+      "stderr": ""
+    }
+  ],
+  "version_source": "AST literal from admitted _version.py; no product package import in metadata-only probe",
+  "old_metadata_creation_history": "unknown; mtime not used as proof"
+}

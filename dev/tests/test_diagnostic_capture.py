@@ -25,7 +25,7 @@ class DiagnosticCaptureTests(unittest.TestCase):
             for code in (0, 1, "timeout", "launch_error"):
                 with self.subTest(code=code):
                     logs = fixture_root / str(code)
-                    arguments = ["python", "-I", "fairy.py", "--home", "state", "submit", "task"]
+                    arguments = ["python", "-I", "-B", "fairy.py", "--home", "state", "submit", "task"]
                     ci = SimpleNamespace(run=None, main=None, AGENTS=())
 
                     def process(

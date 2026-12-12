@@ -1,0 +1,14 @@
+{
+  "artifact_type": "Actual independent host tool return; original UTC absent where not captured; native full raw separately bound",
+  "record": {
+    "command": "python - <<'PY'\nfrom pathlib import Path\nimport importlib.util,json,os\nos.umask(0o077);root=Path('.evaluation/kernel-process/afkg-20261209/s1/verifier-r1/v7');spec=importlib.util.spec_from_file_location('own_native_v7',root/'run_native_v7.py');r=importlib.util.module_from_spec(spec);spec.loader.exec_module(r)\nr.run('owner-process',['-m','dev.run_tests','skills/fairy/scripts/astrofairy/tests','skills/fairy/scripts','test_process_*.py'])\nr.run('owner-maintenance',['-m','dev.run_tests','skills/fairy/scripts/astrofairy/tests','skills/fairy/scripts','test_maintenance.py'])\nr.run('owner-workflow',['-m','dev.run_tests','dev/tests','.','test_process_workflow.py'])\nr.run('formal-loading',['dev/check_process_plan_evidence.py','--input','docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v7/manifest.json','--role-loads','docs/plans/2026-12-kernel-process-upgrade/artifacts/s1-loading-bindings.json','--references','docs/plans/2026-12-kernel-process-upgrade/artifacts/s1-reference-bindings.json','--method-source','$METHOD_SOURCE','--require-original','--out','docs/plans/2026-12-kernel-process-upgrade/evidence/s1-verifier-r1/v7/formal-loading-result.json'])\nm=json.loads(Path('docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v7/manifest.json').read_text());sources=[x['path'] for x in m['files'] if x['path'].endswith('.py') and not x['path'].startswith('docs/')]\nr.run('ruff-check-nocache',['-m','ruff','check','--no-cache','--force-exclude',*sources]);r.run('ruff-format-nocache',['-m','ruff','format','--check','--no-cache','--force-exclude',*sources]);r.run('mypy',['-m','mypy','--no-incremental','--cache-dir',str(root/'mypy-cache')]);r.run('metadata',['dev/sync_metadata.py','--check']);r.run('assets',['dev/check_process_assets.py']);r.run('lock',['dev/lock_dependencies.py','--check'])\nPY",
+    "workdir": "$PROJECT",
+    "started_at": "2026-12-09T13:09:53.110Z",
+    "ended_at": "2026-12-09T13:09:54.287Z",
+    "chunk_id": "da2f76",
+    "wall_time_seconds": 1.001373394,
+    "session_id": 39394,
+    "original_token_count": 0,
+    "output": ""
+  }
+}

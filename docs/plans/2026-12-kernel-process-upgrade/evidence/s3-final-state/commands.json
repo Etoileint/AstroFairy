@@ -1,0 +1,9 @@
+[
+  [
+    "git-state",
+    [
+      "-c",
+      "import subprocess; head=subprocess.check_output([\"git\",\"rev-parse\",\"HEAD\"],text=True).strip(); branch=subprocess.check_output([\"git\",\"symbolic-ref\",\"--short\",\"HEAD\"],text=True).strip(); assert head==\"83e5806831068a8ad2e06ab599da65c134d3bb01\"; assert branch==\"dev/kernel-process-graph-20261209\"; print(head); print(branch); subprocess.run([\"git\",\"--version\"],check=True)"
+    ]
+  ]
+]

@@ -1,0 +1,48 @@
+{
+  "artifact_type": "Independent correction to description only; original v3 raw evidence preserved",
+  "object": "AFKG-EX-S1 v1 R1",
+  "unit_identity": "/root/awm_intake_verifier",
+  "records": [
+    {
+      "original_path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-verifier-r1/v3/probe-local-budget-v3.json",
+      "original_sha256": "19e0745a37af954f89e2263fbad06be9ec1d7bc108fc4bae28820f1316bff4cb",
+      "original_stale_description": "Exact272 source/snapshot manifest; selected argv and actual import closure as bounded by declared test sources",
+      "actual_manifest": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v3/manifest.json",
+      "actual_manifest_sha256": "4637c00e2fd8cf350de4347efccec56490e23f947736f9d9f36442da7846c263",
+      "actual_manifest_sources": 278,
+      "actual_argv": "[\"<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python\", \"-B\", \".evaluation/kernel-process/afkg-20261209/s1/verifier-r1/v3/probe_local_budget_v3.py\"]",
+      "actual_started_at_utc": "2026-12-09T11:37:46.988735+00:00",
+      "actual_ended_at_utc": "2026-12-09T11:37:55.926367+00:00",
+      "admission_before_import_chunk": "d305a4",
+      "actual_tool_return_chunk": "1ace71",
+      "explanation": "272 is stale human description from initial logger template, not the MANIFEST variable or computed SHA. It is not used as current/source-count identity proof. Original JSON unmodified."
+    },
+    {
+      "original_path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-verifier-r1/v3/probe-read-deadline.json",
+      "original_sha256": "615facc387a2d5485f7323f44e8d624766a0b7f43010564d6955e14daf11a14d",
+      "original_stale_description": "Exact272 source/snapshot manifest; selected argv and actual import closure as bounded by declared test sources",
+      "actual_manifest": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v3/manifest.json",
+      "actual_manifest_sha256": "4637c00e2fd8cf350de4347efccec56490e23f947736f9d9f36442da7846c263",
+      "actual_manifest_sources": 278,
+      "actual_argv": "[\"<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python\", \"-B\", \".evaluation/kernel-process/afkg-20261209/s1/verifier-r1/v3/probe_read_deadline.py\"]",
+      "actual_started_at_utc": "2026-12-09T11:38:09.527386+00:00",
+      "actual_ended_at_utc": "2026-12-09T11:38:17.585430+00:00",
+      "admission_before_import_chunk": "d305a4",
+      "actual_tool_return_chunk": "1a29f8",
+      "explanation": "272 is stale human description from initial logger template, not the MANIFEST variable or computed SHA. It is not used as current/source-count identity proof. Original JSON unmodified."
+    }
+  ],
+  "frozen_v3_actual_changed_source_identities": [
+    {
+      "path": "skills/fairy/scripts/astrofairy/_graph.py",
+      "sha256": "e4c61369a14e540d5a78232070bad562b76f3cfbcf654c99c6f4d0e4d58d2138"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_graph_read.py",
+      "sha256": "d53a875d1acb0bd56670ac1fc728633e262e3340e0ae6c249f82381cfdd4e57f"
+    }
+  ],
+  "binding_limits": "Actual binding is pre-import 278 source/snapshot validation d305a4, exact candidate interpreter/cwd/new script/new-home argv and computed v3 manifest SHA plus original timing. No per-file-open syscall/runtime bytecode audit or whole-host authenticity claim. Current final v5 mechanisms have independent current input/tool receipts; no stale count accepted as a pass.",
+  "originals_changed": false,
+  "recorded_at_utc": "2026-12-09T12:04:05.378104+00:00"
+}

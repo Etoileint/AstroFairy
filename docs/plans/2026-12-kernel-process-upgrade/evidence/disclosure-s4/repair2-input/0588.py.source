@@ -1,0 +1,18 @@
+from __future__ import annotations
+import os
+import stat
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
+from astrofairy._share_files import write_bundle
+
+with tempfile.TemporaryDirectory() as temporary:
+    path=Path(temporary)/'bundle.json'
+    actual=os.close
+    def close(descriptor):
+        is_parent=stat.S_ISDIR(os.fstat(descriptor).st_mode) and path.exists()
+        actual(descriptor)
+        if is_parent:raise OSError('Synthetic lost parent close acknowledgement after completed file write')
+    with patch('astrofairy._share_files.os.close',side_effect=close):
+        result=write_bundle(path,b'exact synthetic bytes')
+    assert result['status']=='unknown',result

@@ -1,0 +1,100 @@
+{
+  "format": 1,
+  "recorded_at": "2026-12-08T15:01:30.984184+00:00",
+  "kind": "p2-standard-library-mechanism-experiment",
+  "source_sha256": "0aa84e235d3063dbae689aab319dd92e9dc8837714f9a07117f945c6b4d18bf0",
+  "python": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:39:32) [GCC 14.3.0]",
+  "sqlite": "3.53.0",
+  "product_runtime_imported": false,
+  "observations": [
+    {
+      "id": "O01",
+      "topological_layers": [
+        [
+          "A"
+        ],
+        [
+          "B",
+          "D"
+        ],
+        [
+          "C"
+        ]
+      ]
+    },
+    {
+      "id": "O02",
+      "topological_sort_rejected_cycle": true
+    },
+    {
+      "id": "O03",
+      "topological_sort_rejected_cycle": true
+    },
+    {
+      "id": "O04",
+      "dependency_affected_set": [
+        "B",
+        "C"
+      ],
+      "unaffected_steps": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "O05",
+      "existing_but_untyped_answers_edge_rows": 1
+    },
+    {
+      "id": "O06",
+      "dangling_edge_rejected": true,
+      "rolled_back_node_rows": 0
+    }
+  ],
+  "expected": [
+    {
+      "id": "O01",
+      "topological_layers": [
+        [
+          "A"
+        ],
+        [
+          "B",
+          "D"
+        ],
+        [
+          "C"
+        ]
+      ]
+    },
+    {
+      "id": "O02",
+      "topological_sort_rejected_cycle": true
+    },
+    {
+      "id": "O03",
+      "topological_sort_rejected_cycle": true
+    },
+    {
+      "id": "O04",
+      "dependency_affected_set": [
+        "B",
+        "C"
+      ],
+      "unaffected_steps": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "O05",
+      "existing_but_untyped_answers_edge_rows": 1
+    },
+    {
+      "id": "O06",
+      "dangling_edge_rejected": true,
+      "rolled_back_node_rows": 0
+    }
+  ],
+  "limits": "Tiny graphlib/SQLite inputs only. Not a competing kernel prototype, production schema, performance or usability test. Dependency closure marks potential impact, not automatic invalidation. The SQLite schema intentionally has no domain-type validator."
+}

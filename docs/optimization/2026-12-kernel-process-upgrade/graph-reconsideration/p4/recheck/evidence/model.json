@@ -1,0 +1,2344 @@
+{
+  "format": 1,
+  "recorded_at": "2026-12-08T17:15:57.467421+00:00",
+  "kind": "executor-g2-merged-recheck-model",
+  "source_sha256": "12b20c19a5324bad488a472bcf2e6431afe21d130049dedba1fb4212695beb45",
+  "illustration_sha256": "9c6be6577eba1e604893985a286b6c0a913ebf94ca041e509b47ebf79c6b54e5",
+  "limits_sha256": "063891ea638ac348f26a39b60aaf49e4cc74afbcb7b37f2a205db6ff27f7f099",
+  "input_manifest_sha256": "eec477ec7f429d346c8f7392021edc47c10d1421ab65481e024f181b4b888e72",
+  "product_runtime_imported": false,
+  "independent_verification": false,
+  "cases": [
+    {
+      "id": "read-empty-library-does-not-write-it",
+      "observed": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "id": "task-stream-advances-twice",
+      "observed": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "id": "empty-read-witness-is-internal-prefix",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "id": "example-still-has-nine-records",
+      "observed": 9,
+      "expected": 9,
+      "pass": true
+    },
+    {
+      "id": "internal-closure-stops-before-later-c-update",
+      "observed": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "id": "internal-witness-does-not-grant-b-or-c",
+      "observed": [
+        "A"
+      ],
+      "expected": [
+        "A"
+      ],
+      "pass": true
+    },
+    {
+      "id": "exact-record-grant-does-not-grant-later-b",
+      "observed": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "id": "stale-current-state-read-is-rejected",
+      "observed": "stale_scope",
+      "expected": "stale_scope",
+      "pass": true
+    },
+    {
+      "id": "failed-validation-leaves-all-source-and-derived-state-unchanged",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "id": "read-scope-cannot-own-new-record",
+      "observed": "write_to_read_scope",
+      "expected": "write_to_read_scope",
+      "pass": true
+    },
+    {
+      "id": "read-scope-cannot-carry-new-sequence",
+      "observed": "read_has_sequence",
+      "expected": "read_has_sequence",
+      "pass": true
+    },
+    {
+      "id": "duplicate-owner-slot-rejected-before-mutation",
+      "observed": "duplicate_slot",
+      "expected": "duplicate_slot",
+      "pass": true
+    },
+    {
+      "id": "disjoint-slot-order-preserves-logical-values",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "id": "missing-participant-history-not-a-complete-view",
+      "observed": "missing_or_cyclic_history",
+      "expected": "missing_or_cyclic_history",
+      "pass": true
+    },
+    {
+      "id": "lost-derived-index-does-not-erase-source-records",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "id": "closure-budget-is-explicit-failure",
+      "observed": "budget_read_scopes",
+      "expected": "budget_read_scopes",
+      "pass": true
+    },
+    {
+      "id": "history-work-counted-before-output",
+      "observed": "budget_read_work",
+      "expected": "budget_read_work",
+      "pass": true
+    },
+    {
+      "id": "commit-byte-budget-precedes-mutation",
+      "observed": "budget_commit_bytes",
+      "expected": "budget_commit_bytes",
+      "pass": true
+    },
+    {
+      "id": "immutable-ref-does-not-cas-or-advance-target-current-head",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "id": "historical-ref-birth-cannot-be-excluded-from-explicit-cut",
+      "observed": "contradictory_explicit_cut",
+      "expected": "contradictory_explicit_cut",
+      "pass": true
+    },
+    {
+      "id": "historical-ref-can-coexist-with-later-explicit-target-prefix",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "id": "read-scope-cannot-change-head-slot",
+      "observed": "head_in_read_scope",
+      "expected": "head_in_read_scope",
+      "pass": true
+    },
+    {
+      "id": "forged-head-sequence-rejected",
+      "observed": "history_owner_sequence",
+      "expected": "history_owner_sequence",
+      "pass": true
+    },
+    {
+      "id": "historical-reference-source-tampering-rejected",
+      "observed": "record_seal",
+      "expected": "record_seal",
+      "pass": true
+    },
+    {
+      "id": "actual-depth-64-chain-accepted",
+      "observed": 65,
+      "expected": 65,
+      "pass": true
+    },
+    {
+      "id": "actual-depth-65-chain-explicitly-refused",
+      "observed": "budget_read_depth",
+      "expected": "budget_read_depth",
+      "pass": true
+    }
+  ],
+  "sqlite_readonly_cases": [
+    {
+      "fail_after_mutation": null,
+      "observed": [
+        {
+          "A": "c1",
+          "B": "b0"
+        },
+        [
+          1,
+          2,
+          1
+        ]
+      ],
+      "expected": [
+        {
+          "A": "c1",
+          "B": "b0"
+        },
+        [
+          1,
+          2,
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "fail_after_mutation": 1,
+      "observed": [
+        {
+          "A": "a0",
+          "B": "b0"
+        },
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        {
+          "A": "a0",
+          "B": "b0"
+        },
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "fail_after_mutation": 2,
+      "observed": [
+        {
+          "A": "a0",
+          "B": "b0"
+        },
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        {
+          "A": "a0",
+          "B": "b0"
+        },
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "fail_after_mutation": 3,
+      "observed": [
+        {
+          "A": "a0",
+          "B": "b0"
+        },
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        {
+          "A": "a0",
+          "B": "b0"
+        },
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "fail_after_mutation": 4,
+      "observed": [
+        {
+          "A": "a0",
+          "B": "b0"
+        },
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        {
+          "A": "a0",
+          "B": "b0"
+        },
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "fail_after_mutation": 5,
+      "observed": [
+        {
+          "A": "a0",
+          "B": "b0"
+        },
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        {
+          "A": "a0",
+          "B": "b0"
+        },
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "pass": true
+    }
+  ],
+  "full_cut_vectors": [
+    {
+      "cut": [
+        0,
+        0,
+        0
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "cut": [
+        0,
+        0,
+        1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "cut": [
+        0,
+        0,
+        2
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "cut": [
+        0,
+        1,
+        0
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "cut": [
+        0,
+        1,
+        1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "cut": [
+        0,
+        1,
+        2
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "cut": [
+        0,
+        2,
+        0
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "cut": [
+        0,
+        2,
+        1
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "cut": [
+        0,
+        2,
+        2
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "cut": [
+        1,
+        0,
+        0
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "cut": [
+        1,
+        0,
+        1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "cut": [
+        1,
+        0,
+        2
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "cut": [
+        1,
+        1,
+        0
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "cut": [
+        1,
+        1,
+        1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "cut": [
+        1,
+        1,
+        2
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "cut": [
+        1,
+        2,
+        0
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "cut": [
+        1,
+        2,
+        1
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "cut": [
+        1,
+        2,
+        2
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "cut": [
+        2,
+        0,
+        0
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "cut": [
+        2,
+        0,
+        1
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "cut": [
+        2,
+        0,
+        2
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "cut": [
+        2,
+        1,
+        0
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "cut": [
+        2,
+        1,
+        1
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "cut": [
+        2,
+        1,
+        2
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "cut": [
+        2,
+        2,
+        0
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "cut": [
+        2,
+        2,
+        1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "cut": [
+        2,
+        2,
+        2
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "cut": [
+        3,
+        0,
+        0
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "cut": [
+        3,
+        0,
+        1
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "cut": [
+        3,
+        0,
+        2
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "cut": [
+        3,
+        1,
+        0
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "cut": [
+        3,
+        1,
+        1
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "cut": [
+        3,
+        1,
+        2
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "cut": [
+        3,
+        2,
+        0
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "cut": [
+        3,
+        2,
+        1
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "cut": [
+        3,
+        2,
+        2
+      ],
+      "accepted": true,
+      "expected": true
+    }
+  ],
+  "partial_cut_selections": [
+    {
+      "selection": [
+        -1,
+        -1,
+        -1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        -1,
+        -1,
+        0
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        -1,
+        -1,
+        1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        -1,
+        -1,
+        2
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        -1,
+        0,
+        -1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        -1,
+        0,
+        0
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        -1,
+        0,
+        1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        -1,
+        0,
+        2
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        -1,
+        1,
+        -1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        -1,
+        1,
+        0
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        -1,
+        1,
+        1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        -1,
+        1,
+        2
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        -1,
+        2,
+        -1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        -1,
+        2,
+        0
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        -1,
+        2,
+        1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        -1,
+        2,
+        2
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        0,
+        -1,
+        -1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        0,
+        -1,
+        0
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        0,
+        -1,
+        1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        0,
+        -1,
+        2
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        0,
+        0,
+        -1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        0,
+        0,
+        0
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        0,
+        0,
+        1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        0,
+        0,
+        2
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        0,
+        1,
+        -1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        0,
+        1,
+        0
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        0,
+        1,
+        1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        0,
+        1,
+        2
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        0,
+        2,
+        -1
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        0,
+        2,
+        0
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        0,
+        2,
+        1
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        0,
+        2,
+        2
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        1,
+        -1,
+        -1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        1,
+        -1,
+        0
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        1,
+        -1,
+        1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        1,
+        -1,
+        2
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        1,
+        0,
+        -1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        1,
+        0,
+        0
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        1,
+        0,
+        1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        1,
+        0,
+        2
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        1,
+        1,
+        -1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        1,
+        1,
+        0
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        1,
+        1,
+        1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        1,
+        1,
+        2
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        1,
+        2,
+        -1
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        1,
+        2,
+        0
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        1,
+        2,
+        1
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        1,
+        2,
+        2
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        2,
+        -1,
+        -1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        2,
+        -1,
+        0
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        2,
+        -1,
+        1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        2,
+        -1,
+        2
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        2,
+        0,
+        -1
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        2,
+        0,
+        0
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        2,
+        0,
+        1
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        2,
+        0,
+        2
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        2,
+        1,
+        -1
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        2,
+        1,
+        0
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        2,
+        1,
+        1
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        2,
+        1,
+        2
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        2,
+        2,
+        -1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        2,
+        2,
+        0
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        2,
+        2,
+        1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        2,
+        2,
+        2
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        3,
+        -1,
+        -1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        3,
+        -1,
+        0
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        3,
+        -1,
+        1
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        3,
+        -1,
+        2
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        3,
+        0,
+        -1
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        3,
+        0,
+        0
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        3,
+        0,
+        1
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        3,
+        0,
+        2
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        3,
+        1,
+        -1
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        3,
+        1,
+        0
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        3,
+        1,
+        1
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        3,
+        1,
+        2
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        3,
+        2,
+        -1
+      ],
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "selection": [
+        3,
+        2,
+        0
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        3,
+        2,
+        1
+      ],
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "selection": [
+        3,
+        2,
+        2
+      ],
+      "accepted": true,
+      "expected": true
+    }
+  ],
+  "oracle_reachable_states": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      2,
+      2,
+      1
+    ],
+    [
+      2,
+      2,
+      2
+    ],
+    [
+      3,
+      2,
+      2
+    ]
+  ],
+  "first_p4_reexecuted_on_frozen_input": {
+    "cases": [
+      {
+        "id": "valid-p3-record-count",
+        "observed": 9,
+        "expected": 9,
+        "pass": true,
+        "scope": "positive illustration subset"
+      },
+      {
+        "id": "reject-duplicate-local-key",
+        "observed": true,
+        "expected": true,
+        "pass": true,
+        "scope": "identity"
+      },
+      {
+        "id": "reject-unknown-kind",
+        "observed": true,
+        "expected": true,
+        "pass": true,
+        "scope": "closed subset registry"
+      },
+      {
+        "id": "reject-duplicate-participant",
+        "observed": true,
+        "expected": true,
+        "pass": true,
+        "scope": "scope"
+      },
+      {
+        "id": "reject-undeclared-owner",
+        "observed": true,
+        "expected": true,
+        "pass": true,
+        "scope": "scope"
+      },
+      {
+        "id": "reject-foreign-store",
+        "observed": true,
+        "expected": true,
+        "pass": true,
+        "scope": "reference"
+      },
+      {
+        "id": "reject-missing-reference",
+        "observed": true,
+        "expected": true,
+        "pass": true,
+        "scope": "reference"
+      },
+      {
+        "id": "reject-edge-added-to-old-anchor",
+        "observed": true,
+        "expected": true,
+        "pass": true,
+        "scope": "immutable declaration"
+      },
+      {
+        "id": "reject-wrong-endpoint-kind",
+        "observed": true,
+        "expected": true,
+        "pass": true,
+        "scope": "role"
+      },
+      {
+        "id": "reject-dependency-outside-plan",
+        "observed": true,
+        "expected": true,
+        "pass": true,
+        "scope": "Plan-local scope"
+      },
+      {
+        "id": "reject-plan-cycle",
+        "observed": true,
+        "expected": true,
+        "pass": true,
+        "scope": "selected dependency graph"
+      },
+      {
+        "id": "reject-duplicate-dependency",
+        "observed": true,
+        "expected": true,
+        "pass": true,
+        "scope": "Plan-local scope"
+      },
+      {
+        "id": "reject-incomplete-order",
+        "observed": true,
+        "expected": true,
+        "pass": true,
+        "scope": "Plan membership"
+      },
+      {
+        "id": "descriptive-writer-cannot-create-plan",
+        "observed": true,
+        "expected": true,
+        "pass": true,
+        "scope": "writer restriction"
+      },
+      {
+        "id": "same-body-new-nonce-changes-occurrence",
+        "observed": true,
+        "expected": true,
+        "pass": true,
+        "scope": "occurrence identity"
+      },
+      {
+        "id": "individually-valid-prefix-can-split-joint-commit",
+        "observed": true,
+        "expected": true,
+        "pass": true,
+        "scope": "G01"
+      },
+      {
+        "id": "a-read-b1-cannot-use-b0-as-same-state-cut",
+        "observed": true,
+        "expected": true,
+        "pass": true,
+        "scope": "G01 read witness"
+      },
+      {
+        "id": "read-only-witness-need-not-advance-b-history",
+        "observed": true,
+        "expected": true,
+        "pass": true,
+        "scope": "G01 proposed rule"
+      },
+      {
+        "id": "duplicate-slot-interpretation-depends-on-order",
+        "observed": true,
+        "expected": true,
+        "pass": true,
+        "scope": "G02"
+      },
+      {
+        "id": "refined-rule-rejects-duplicate-slot",
+        "observed": true,
+        "expected": true,
+        "pass": true,
+        "scope": "G02 proposed rule"
+      },
+      {
+        "id": "disjoint-slot-order-has-same-state",
+        "observed": {
+          "A": "x",
+          "B": "y"
+        },
+        "expected": {
+          "A": "x",
+          "B": "y"
+        },
+        "pass": true,
+        "scope": "head operation"
+      },
+      {
+        "id": "new-descriptive-kind-with-trusted-definition",
+        "observed": 1,
+        "expected": 1,
+        "pass": true,
+        "scope": "X01 restricted subset"
+      },
+      {
+        "id": "selected-plan-has-own-three-dependencies",
+        "observed": 3,
+        "expected": 3,
+        "pass": true,
+        "scope": "Plan anchor"
+      },
+      {
+        "id": "merging-plan-versions-changes-neighborhood",
+        "observed": true,
+        "expected": true,
+        "pass": true,
+        "scope": "Plan anchor"
+      },
+      {
+        "id": "same-value-different-occurrence-stays-same-target",
+        "observed": true,
+        "expected": true,
+        "pass": true,
+        "scope": "value condition"
+      },
+      {
+        "id": "same-content-different-member-role-is-different",
+        "observed": false,
+        "expected": false,
+        "pass": true,
+        "scope": "value condition"
+      },
+      {
+        "id": "old-call-keeps-original-plan",
+        "observed": "a4f9f86624eb479f43864e08043e3f41533570b0481637189f168d3944b725dc:P1",
+        "expected": "a4f9f86624eb479f43864e08043e3f41533570b0481637189f168d3944b725dc:P1",
+        "pass": true,
+        "scope": "context condition"
+      },
+      {
+        "id": "complete-history-does-not-trust-missing-index-row",
+        "observed": [
+          "dependency-1",
+          "dependency-2",
+          "failed-review"
+        ],
+        "expected": [
+          "dependency-1",
+          "dependency-2",
+          "failed-review"
+        ],
+        "pass": true,
+        "scope": "index model"
+      },
+      {
+        "id": "partial-history-cannot-claim-complete-query",
+        "observed": null,
+        "expected": null,
+        "pass": true,
+        "scope": "index model"
+      },
+      {
+        "id": "connectivity-does-not-grant-private-records",
+        "observed": [
+          "A",
+          "captured-B"
+        ],
+        "expected": [
+          "A",
+          "captured-B"
+        ],
+        "pass": true,
+        "scope": "disclosure condition"
+      }
+    ],
+    "cut_judgments": [
+      {
+        "cut": [
+          0,
+          0
+        ],
+        "expected": true,
+        "observed": true
+      },
+      {
+        "cut": [
+          0,
+          1
+        ],
+        "expected": true,
+        "observed": true
+      },
+      {
+        "cut": [
+          0,
+          2
+        ],
+        "expected": false,
+        "observed": false
+      },
+      {
+        "cut": [
+          0,
+          3
+        ],
+        "expected": false,
+        "observed": false
+      },
+      {
+        "cut": [
+          1,
+          0
+        ],
+        "expected": true,
+        "observed": true
+      },
+      {
+        "cut": [
+          1,
+          1
+        ],
+        "expected": true,
+        "observed": true
+      },
+      {
+        "cut": [
+          1,
+          2
+        ],
+        "expected": false,
+        "observed": false
+      },
+      {
+        "cut": [
+          1,
+          3
+        ],
+        "expected": false,
+        "observed": false
+      },
+      {
+        "cut": [
+          2,
+          0
+        ],
+        "expected": false,
+        "observed": false
+      },
+      {
+        "cut": [
+          2,
+          1
+        ],
+        "expected": false,
+        "observed": false
+      },
+      {
+        "cut": [
+          2,
+          2
+        ],
+        "expected": true,
+        "observed": true
+      },
+      {
+        "cut": [
+          2,
+          3
+        ],
+        "expected": true,
+        "observed": true
+      },
+      {
+        "cut": [
+          3,
+          0
+        ],
+        "expected": false,
+        "observed": false
+      },
+      {
+        "cut": [
+          3,
+          1
+        ],
+        "expected": false,
+        "observed": false
+      },
+      {
+        "cut": [
+          3,
+          2
+        ],
+        "expected": true,
+        "observed": true
+      },
+      {
+        "cut": [
+          3,
+          3
+        ],
+        "expected": true,
+        "observed": true
+      }
+    ],
+    "read_witness_cut_judgments": [
+      {
+        "cut": [
+          0,
+          0
+        ],
+        "expected": true,
+        "observed": true
+      },
+      {
+        "cut": [
+          0,
+          1
+        ],
+        "expected": true,
+        "observed": true
+      },
+      {
+        "cut": [
+          0,
+          2
+        ],
+        "expected": true,
+        "observed": true
+      },
+      {
+        "cut": [
+          1,
+          0
+        ],
+        "expected": true,
+        "observed": true
+      },
+      {
+        "cut": [
+          1,
+          1
+        ],
+        "expected": true,
+        "observed": true
+      },
+      {
+        "cut": [
+          1,
+          2
+        ],
+        "expected": true,
+        "observed": true
+      },
+      {
+        "cut": [
+          2,
+          0
+        ],
+        "expected": false,
+        "observed": false
+      },
+      {
+        "cut": [
+          2,
+          1
+        ],
+        "expected": false,
+        "observed": false
+      },
+      {
+        "cut": [
+          2,
+          2
+        ],
+        "expected": true,
+        "observed": true
+      }
+    ],
+    "reachable_read_cuts": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "reachable_joint_cuts": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ]
+    ],
+    "four_node_directed_graphs": 4096,
+    "acyclic_graphs": 543,
+    "mutation_sensitivity": [
+      {
+        "id": "ignore-schema",
+        "detected": true
+      },
+      {
+        "id": "ignore-anchor",
+        "detected": true
+      },
+      {
+        "id": "ignore-membership",
+        "detected": true
+      },
+      {
+        "id": "ignore-cycle",
+        "detected": true
+      },
+      {
+        "id": "ignore-cut-closure",
+        "detected": true
+      },
+      {
+        "id": "ignore-read-witness",
+        "detected": true
+      },
+      {
+        "id": "ignore-slot-uniqueness",
+        "detected": true
+      },
+      {
+        "id": "ignore-plan-anchor",
+        "detected": true
+      },
+      {
+        "id": "use-record-id-for-value-target",
+        "detected": true
+      },
+      {
+        "id": "rebind-old-call",
+        "detected": true
+      },
+      {
+        "id": "trust-derived-index",
+        "detected": true
+      },
+      {
+        "id": "grant-by-connectivity",
+        "detected": true
+      },
+      {
+        "id": "ignore-writer",
+        "detected": true
+      }
+    ],
+    "sqlite_atomicity": [
+      {
+        "fail_after": -1,
+        "observed": {
+          "commits": 1,
+          "participants": 2,
+          "heads": [
+            [
+              "A",
+              "joint"
+            ],
+            [
+              "B",
+              "joint"
+            ]
+          ],
+          "semantic": 2
+        },
+        "pass": true
+      },
+      {
+        "fail_after": 0,
+        "observed": {
+          "commits": 0,
+          "participants": 0,
+          "heads": [
+            [
+              "A",
+              "root"
+            ],
+            [
+              "B",
+              "root"
+            ]
+          ],
+          "semantic": 0
+        },
+        "pass": true
+      },
+      {
+        "fail_after": 1,
+        "observed": {
+          "commits": 0,
+          "participants": 0,
+          "heads": [
+            [
+              "A",
+              "root"
+            ],
+            [
+              "B",
+              "root"
+            ]
+          ],
+          "semantic": 0
+        },
+        "pass": true
+      },
+      {
+        "fail_after": 2,
+        "observed": {
+          "commits": 0,
+          "participants": 0,
+          "heads": [
+            [
+              "A",
+              "root"
+            ],
+            [
+              "B",
+              "root"
+            ]
+          ],
+          "semantic": 0
+        },
+        "pass": true
+      },
+      {
+        "fail_after": 3,
+        "observed": {
+          "commits": 0,
+          "participants": 0,
+          "heads": [
+            [
+              "A",
+              "root"
+            ],
+            [
+              "B",
+              "root"
+            ]
+          ],
+          "semantic": 0
+        },
+        "pass": true
+      },
+      {
+        "fail_after": 4,
+        "observed": {
+          "commits": 0,
+          "participants": 0,
+          "heads": [
+            [
+              "A",
+              "root"
+            ],
+            [
+              "B",
+              "root"
+            ]
+          ],
+          "semantic": 0
+        },
+        "pass": true
+      },
+      {
+        "fail_after": 5,
+        "observed": {
+          "commits": 0,
+          "participants": 0,
+          "heads": [
+            [
+              "A",
+              "root"
+            ],
+            [
+              "B",
+              "root"
+            ]
+          ],
+          "semantic": 0
+        },
+        "pass": true
+      },
+      {
+        "fail_after": 6,
+        "observed": {
+          "commits": 0,
+          "participants": 0,
+          "heads": [
+            [
+              "A",
+              "root"
+            ],
+            [
+              "B",
+              "root"
+            ]
+          ],
+          "semantic": 0
+        },
+        "pass": true
+      }
+    ],
+    "retained_guard_model": {
+      "source_sha256": "fda0c9b5bb1e547e2668b974ceae7f5363ece85ac8b7fc6aa546d753bb3307ae",
+      "scope": "Retained necessary guards with historical counterexamples; not a G2 parser/implementation.",
+      "cases": [
+        {
+          "id": "branch-old-reference-collides",
+          "finding": "F01",
+          "observed": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "id": "branch-anchored-reference-differs",
+          "finding": "F01",
+          "observed": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "id": "unversioned-task-skip-overwrites-require",
+          "finding": "F02",
+          "observed": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "id": "unversioned-brief-accept-overwrites-require",
+          "finding": "F02",
+          "observed": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "id": "stale-task-skip-rejected",
+          "finding": "F02",
+          "observed": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "id": "stale-brief-accept-rejected",
+          "finding": "F02",
+          "observed": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "id": "fresh-brief-accept-works",
+          "finding": "F02",
+          "observed": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "id": "current-state-alone-admits-old-command",
+          "finding": "F03",
+          "observed": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "id": "queued-old-command-rejected",
+          "finding": "F03",
+          "observed": false,
+          "expected": false,
+          "pass": true
+        },
+        {
+          "id": "matching-current-command-admitted",
+          "finding": "F03",
+          "observed": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "id": "late-old-call-observation-retained",
+          "finding": "F03",
+          "observed": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "id": "old-rule-rejects-unsolicited-context",
+          "finding": "F04",
+          "observed": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "id": "new-context-keeps-other-question",
+          "finding": "F04",
+          "observed": "q2",
+          "expected": "q2",
+          "pass": true
+        },
+        {
+          "id": "late-reply-keeps-current-question",
+          "finding": "F04",
+          "observed": "q2",
+          "expected": "q2",
+          "pass": true
+        },
+        {
+          "id": "exact-reply-clears-its-question",
+          "finding": "F04",
+          "observed": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "context-still-changes-agreement",
+          "finding": "F04",
+          "observed": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "id": "existing-cross-task-ref-is-not-granted",
+          "finding": "F05",
+          "observed": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "id": "captured-source-does-not-grant-later-source",
+          "finding": "F05",
+          "observed": false,
+          "expected": false,
+          "pass": true
+        },
+        {
+          "id": "fitness-and-local-source-do-not-create-standing-directive",
+          "finding": "F06",
+          "observed": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "id": "no-activation-keeps-default-wait",
+          "finding": "F06",
+          "observed": false,
+          "expected": false,
+          "pass": true
+        },
+        {
+          "id": "disabled-profile-cannot-apply-directive",
+          "finding": "F06",
+          "observed": false,
+          "expected": false,
+          "pass": true
+        },
+        {
+          "id": "old-viewer-rule-can-stay-forever",
+          "finding": "F07",
+          "observed": false,
+          "expected": false,
+          "pass": true
+        },
+        {
+          "id": "idle-exit-does-not-require-task-close",
+          "finding": "F07",
+          "observed": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "id": "same-message-retry-does-not-create-new-input",
+          "finding": "none",
+          "observed": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "id": "same-message-cannot-be-retargeted",
+          "finding": "none",
+          "observed": true,
+          "expected": true,
+          "pass": true
+        }
+      ],
+      "state_count": 960,
+      "guard_evaluations": 20160,
+      "operations": [
+        "read_view",
+        "context_call",
+        "work",
+        "complete_preconditions",
+        "existing_observation",
+        "reconcile",
+        "cancel"
+      ],
+      "standing_preference_combinations": 64
+    },
+    "source_sha256": "d9f209f36f1ea6c6fcadc53ee5900aa68dbab7a01012d2c184dedbacaecb8864",
+    "frozen_fixture_sha256": "644ff5102eb657b700e2bb76c5c8cec4b96b656615f822e3f3de9d3a4f5f5ef0"
+  },
+  "limits": "Finite metadata/reference/head/closure model and necessary old guards only. Independent oracle enumerates legal recorded-dependency interleavings, not certified physical wall-clock snapshots. No full schema/domain/permission parser, product concurrency/crash recovery, HTTP/GUI, runtime resource isolation or performance acceptance. Reduced test budgets exercise model failures, not OS enforcement. Bodies are preloaded fixture objects, not a streaming parser."
+}

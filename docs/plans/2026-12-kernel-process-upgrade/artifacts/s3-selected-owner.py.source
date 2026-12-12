@@ -1,0 +1,18 @@
+from __future__ import annotations
+
+import json
+import sys
+import unittest
+from pathlib import Path
+
+root = Path.cwd()
+sys.path.insert(0, str(root))
+from dev._testing import collected_suite
+
+requested = set(json.loads(sys.argv[1]))
+suite = collected_suite(Path("skills/fairy/scripts/astrofairy/tests"), Path("skills/fairy/scripts"), "test*.py")
+cases = [case for case in suite if case.id() in requested]
+assert {case.id() for case in cases} == requested
+print(json.dumps({"selection": sorted(requested), "full_native_collected": suite.countTestCases(), "selected": len(cases)}), flush=True)
+result = unittest.TextTestRunner(verbosity=2).run(unittest.TestSuite(cases))
+raise SystemExit(0 if result.wasSuccessful() else 1)

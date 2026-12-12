@@ -1,0 +1,46 @@
+{
+  "recorded_at_utc": "2026-12-10T11:17:45.228912+00:00",
+  "executor": "/root",
+  "authorization": "P1 C release/P2 four-group supply only",
+  "manifest": {
+    "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/review-input-r1/manifest.json",
+    "files": 51,
+    "sha256": "ed4f15fe93ef631f5818bcebec2460671e02bf6ad02a9530ab185a12e3eb5a03"
+  },
+  "official_procurement": "sources-r1/receipt.json all_acquired, six response snapshots incl commit/license, original tool 5ef27e->session50997->8f0774 exit0",
+  "probes": [
+    {
+      "run": "r1",
+      "receipt": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r1/receipt.json",
+      "exit": 1,
+      "started_at_utc": "2026-12-10T11:12:03.827673+00:00",
+      "ended_at_utc": "2026-12-10T11:12:14.329904+00:00",
+      "product_unchanged": true,
+      "script_sha256_current_retained": "64ce54064f352159699ea304ab34d871d9a2b300cc4e7809ea2739f28bf77827"
+    },
+    {
+      "run": "r2",
+      "receipt": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r2/receipt.json",
+      "exit": 0,
+      "started_at_utc": "2026-12-10T11:12:35.494056+00:00",
+      "ended_at_utc": "2026-12-10T11:12:47.756747+00:00",
+      "product_unchanged": true,
+      "script_sha256_current_retained": "1c06db5c235b054f9ed3c6737f5c6b9342529ee0a43560ab35bd1cf102261528"
+    }
+  ],
+  "r1_failure_disposition": "retained; fixture lacked Graph Store, corrected fixture precondition only in r2",
+  "limits": [
+    "Synthetic probes of existing mechanisms; not product share tests, not user reading/rights proof",
+    "Source acquisition public read-only official GET, no repository upload",
+    "Not full JCS validation; current canonical differs and is unchanged",
+    "S4.05/.06/O13 and B-S3-R1-01/02 not completed",
+    "Exploratory sed used nonexistent target .claude/skills/fdp, tests/test_library.py and tests/test_store.py; corrected by actual r6 original skills and owned test path; these read-only lookup errors are not probe failures or product evidence",
+    "Some combined read outputs were truncated; read levels in sources/research limited accordingly",
+    "No external Git anchor/user occurrence UTC or actual user identity/understanding proof",
+    "Additional read-only exploratory docs/audit/README.md and dev/development.py lookups were nonexistent; target CONTRIBUTING.md and dev/notes.py used. git --show-current unsupported on Git2.20.1; actual retry129 and symbolic-ref0 preserved in custody.json. No source or acceptance claim derived from failed helpers."
+  ],
+  "product_or_original_MC_changed": false,
+  "P2_E_gate": "pending independent result and user",
+  "P3_executed": false,
+  "updated_at_utc": "2026-12-10T11:21:25.320575+00:00"
+}

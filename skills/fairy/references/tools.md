@@ -4,7 +4,9 @@ Read when implementing or adapting registered Python tools. Asset `tool-spec` do
 importing an asset never imports a handler or registers a schema.
 
 Use `Capability`, `Context`, `FairyError` and `Workshop` from `astrofairy`. A tool has effect, handler,
-public description and input_schema; optional output_schema and non-effecting prepare serve distinct purposes.
+public description and input_schema; optional output_schema and non-effecting prepare serve distinct purposes. Admission defaults to work;
+`admission="context"` is allowed only for read tools and cannot create formal outputs. Work calls require
+the current exact Agreement/Plan/confirmation-epoch context and readiness.
 
 ```python
 from typing import Any
@@ -53,8 +55,8 @@ task's sequence, permission and budget checks but before invoked. It must not mu
 perform effects; it can check distinct resource/UTF-8-byte/business conditions and raise a public refusal.
 It is trusted adapter code, not a sandbox. The actual handler runs outside the database transaction.
 
-Return a JSON object with outputs. Each output has a known SHA256 ref, single usable name and nonblank
-media_type; name is at most 200 UTF-8 bytes. Store actual output bytes through context.store.put first.
+Return a JSON object with outputs. Each output has a known SHA256 ref, a canonical relative `path` and nonblank
+`media_type`; the path, segment and media-type budgets are exported by `schema`. Store actual output bytes through context.store.put first.
 Other result fields may carry task data. Optional output_schema further validates the actual result.
 Failed output validation never earns ok; write errors after invocation remain unknown and cannot be
 blindly retried, even after changing the registration.
@@ -73,12 +75,12 @@ Definition hashes identify declarations; they do not attest to handler code or s
 ## Optional authoritative reconciliation
 
 A write capability may set `reconciler="domain.verify"`. The runner requires a registered read capability
-accepting exactly `{call: ORIGINAL_ID}`, captures its definition blob and pins its name/hash before the
+accepting exactly `{call: ORIGINAL_CALL_REF}`, captures its definition blob and pins its name/hash before the
 write. Both definitions are task-owned historical references, readable after later registry changes.
 Once a task has pinned that reconciler name, using that name requires the exact target input and matching
 frozen authority; extra/missing input cannot downgrade it to an ordinary read.
 
-`Context.call_id` is the durable invocation id, available before the handler executes; preflight and
+`Context.call_id` is the durable exact CallRef object, available before the handler executes; preflight and
 non-invocation contexts have None. Arrange any provider token/atomic receipt needed to correlate that
 attempt. This field is not a business-idempotency or external at-most-once guarantee. Do not infer
 attempt completion from a parameter hash, matching file contents or a resource that happens to exist.
@@ -89,7 +91,7 @@ Return the ordinary outputs plus this object only on authoritative final confirm
 {
   "outputs": [],
   "reconciliation": {
-    "target": {"call": "ORIGINAL_ID", "operation": "ORIGINAL_OPERATION", "contract_ref": "WRITER_REF"},
+    "target": {"call": {"store": "STORE_ID", "commit": "COMMIT_SHA256", "key": "CALL_KEY"}, "operation": "ORIGINAL_OPERATION", "contract_ref": "WRITER_REF"},
     "final": true,
     "result": {"outputs": []},
     "basis": "Identify the authoritative completed attempt receipt"

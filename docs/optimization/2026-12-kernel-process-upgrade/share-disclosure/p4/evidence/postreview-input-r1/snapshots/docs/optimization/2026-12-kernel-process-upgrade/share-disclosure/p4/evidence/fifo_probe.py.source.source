@@ -1,0 +1,21 @@
+from __future__ import annotations
+import ast, hashlib, json, os, stat, subprocess, sys, time
+from pathlib import Path
+os.environ['ORT_DISABLE_TELEMETRY']='1'
+root=Path.cwd();e=root/'docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence'
+def selected(source):
+    tree=ast.parse(source.read_text());nodes=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in {'wire','sha','inspect','create'}];ns={'os':os,'stat':stat,'hashlib':hashlib,'json':json};exec(compile(ast.Module(body=nodes,type_ignores=[]),str(source),'exec'),ns);return ns
+if sys.argv[1]=='--child':
+    ns=selected(e/'file_probe.py.source');print(json.dumps(ns['inspect'](Path(sys.argv[2]),b'synthetic payload')));sys.exit(0)
+home=Path(sys.argv[1]);home.mkdir(mode=0o700,parents=True,exist_ok=False);fifo=home/'target-fifo';os.mkfifo(fifo,0o600)
+argv=[sys.executable,'-B',str(Path(__file__).resolve()),'--child',str(fifo)];started=time.monotonic();child=subprocess.Popen(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
+timed_out=False;poll_before_kill=None
+try:stdout,stderr=child.communicate(timeout=2)
+except subprocess.TimeoutExpired:
+    timed_out=True;poll_before_kill=child.poll()
+    if poll_before_kill is None:child.kill()
+    stdout,stderr=child.communicate()
+elapsed=time.monotonic()-started
+assert timed_out and poll_before_kill is None and child.returncode!=0
+ns=selected(e/'file_probe_v2.py.source');start=time.monotonic();observed=ns['inspect'](fifo,b'synthetic payload');v2_elapsed=time.monotonic()-start;assert observed['state']=='unknown' and observed['reason']=='unsafe-path-before-open'
+print(json.dumps({'kind':'ACTUAL_PROTOTYPE_COUNTEREXAMPLE_AND_FIX','baseline':{'argv':argv,'owned_child_pid':child.pid,'timed_out':timed_out,'poll_before_own_child_kill':poll_before_kill,'exit':child.returncode,'elapsed_seconds':elapsed,'stdout':stdout.decode(),'stderr':stderr.decode(),'signal_scope':'Popen.kill on this unreaped live owned child only, no group or saved pid signaling'},'v2':{'observed':observed,'elapsed_seconds':v2_elapsed},'groups':['T14','T15'],'classification':'New file-strategy prototype defect; approved P3 already requires legal ordinary-file/unknown refusal, not a newly found product or guarantee-interface defect. Independent classification pending.','limits':['Linux synthetic FIFO only','Timed out baseline observation is retained failure, not erased by v2','No statement of OS hard realtime, arbitrary device backend, hostile parent or Windows safety']},indent=2))

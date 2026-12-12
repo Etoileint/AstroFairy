@@ -1,0 +1,96 @@
+{
+  "recorded_at_utc": "2026-12-09T19:41:19.000157+00:00",
+  "role": "executor candidate delivery, not independent finding closure or user signature",
+  "status": "DELIVERED_V6_PENDING_F02_INDEPENDENT_RECHECK_AND_FORMAL_REVIEW",
+  "previous_receipt": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s2-execution-receipt.json",
+    "bytes": 7596,
+    "sha256": "4e9d11c29922781c123bfa0f0dbe5562212a44be93aabe7f80d4954271bedc59"
+  },
+  "previous_raw_evidence_inventory": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s2-execution-evidence-inventory.json",
+    "bytes": 12357,
+    "sha256": "b974b492c26a53a6db288aaa3b242f538331001bff7c81ab46efd02e9cb5303c"
+  },
+  "current_product_input": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-review-input-r1-v6/manifest.json",
+    "bytes": 88694,
+    "sha256": "b22996c73dd6fc8e9f9396735f23470b52ab339b0338ecdc1f0c0544750afb37"
+  },
+  "current_product_input_count": 341,
+  "all_current_source_identities_match": true,
+  "difference_from_v5": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s2-source-delta-v6.json",
+    "bytes": 1704,
+    "sha256": "e675e953fbb268aa8d845fc540db4efee5fce4f5abe1ece772e43df2f92b0e65"
+  },
+  "F02": {
+    "original": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/F-EX-S2-02-original.json",
+      "bytes": 3176,
+      "sha256": "d1611c542df160f06e6e68b113625e5af34d107b9791181f5744a98ea7b8783b"
+    },
+    "independent_old_source_probe": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v5/F-EX-S2-02-probe.json",
+      "bytes": 1155,
+      "sha256": "b2c57c17e27f9acee8bda1a85e7c7bf755c1693453057f419f36bf053369ea36"
+    },
+    "implementation": "Single _call_links literal 128 replaced with existing LIMITS.call_link_refs; original authority values/model/permissions unchanged.",
+    "regression": "One new native data-driven admission and boundary case, scope359. Process-work9, Ruff, format, mypy passed on v6 with exact source snapshots/stability.",
+    "independent_closure": "pending; executor does not sign"
+  },
+  "current_affected_validation": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-selfcheck-r5/commands.json",
+      "bytes": 598,
+      "sha256": "2c01b2df567b39e0738cf55a49be32851c37c406028a677915c9b915d8b22951"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-selfcheck-r5/environment.json",
+      "bytes": 3731,
+      "sha256": "3560e5fbe038373a4ee34968a06eaa8b72d300dba64d9ba0c82d6f566ba6aacf"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-selfcheck-r5/format.json",
+      "bytes": 802,
+      "sha256": "5eb2515b8e2c0ed0f33c14411033d0a75fc644bd12e03a708ac118da98f28217"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-selfcheck-r5/mypy.json",
+      "bytes": 919,
+      "sha256": "6253034f24dd08f2adb58298e686560fb7fbeee71c8f5b2511349508cef391ae"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-selfcheck-r5/process-work.json",
+      "bytes": 2545,
+      "sha256": "c76baacd2122f9a1947c4bcc895418ff4e10b41954c5d7095cf34bf3c90b3ef3"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-selfcheck-r5/ruff.json",
+      "bytes": 793,
+      "sha256": "d8baa36d2099e0ab34a3b82e5e7b60023f66b382e01f898de4e2cb9ca4c067fa"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-selfcheck-r5/sources.json",
+      "bytes": 22219,
+      "sha256": "b28e07a85292655676dcea08c5d03a5439bdf0c60cf0cd82cf16b2051c1ff7c4"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-selfcheck-r5/summary.json",
+      "bytes": 498,
+      "sha256": "1a1ebf87a7ccb593192b091ea26a66c824fe58c37ac3c4fcc48fd429633e1f53"
+    }
+  ],
+  "whole_runtime_result_binding": "Latest complete executor owner was v5/current pre-F02 source, 358 cases/raw exit1; independent full owner likewise before F02 repair. Neither is relabeled as a full359/v6 run. New regression plus necessary affected checks carry current-source validation; final sufficiency is independently judged.",
+  "tool_environment_supplement": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-onnx-local-supply/manifest.json",
+    "bytes": 4685,
+    "sha256": "84b2e8eded5e7d54d5bc09548782e2364711d3532ca1b13fd9d3a88b9db375b0"
+  },
+  "limits": [
+    "Original failed full/later-domain runs preserved; no overall product green.",
+    "ONNX native telemetry warning in independent full run means ambient access/network attempts are unobserved; no whole-host no-write/no-network assertion. Read-only local installed materials only, no real model inference.",
+    "S2 component/user gate pending; no S3-S6 execution or commit/push/release.",
+    "All prior original method/role/history/cache/platform/resource/authority/value limits retained."
+  ]
+}

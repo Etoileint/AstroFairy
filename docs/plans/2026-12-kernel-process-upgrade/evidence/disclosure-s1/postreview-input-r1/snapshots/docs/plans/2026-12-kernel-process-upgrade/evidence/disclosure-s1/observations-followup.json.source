@@ -1,0 +1,60 @@
+{
+  "recorded_at_utc": "2026-12-10T22:42:56.095590+00:00",
+  "object": "Retained actual S1 observations and continuing obligations, not new product defects",
+  "source": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/disclosure-s1-review-r1.json",
+    "bytes": 22643,
+    "sha256": "8718dfcf0e57daba3451196b256a3e8ea2be821c56cc1a794fe67fdad2112e38"
+  },
+  "observations": [
+    {
+      "id": "O-DS1-01",
+      "severity": "observation",
+      "status": "\u5e26\u4fdd\u7559\uff08\u5f71\u54cd/\u4f9b\u6599\u5df2\u663e\u5f0f\u627f\u63a5\uff09",
+      "location": "\u539f5779B\u4e0b\u4e00S1\u8bf7\u6c42owners/conditional_owners\uff1b_documents.audit_archive:692",
+      "description": "\u539fowner\u8868\u672a\u70b9\u540d_documents\uff1b\u4fee\u590d\u5b9e\u9645\u65b0\u589e\u53ef\u9009deadline\u5173\u952e\u5b57\u5e76\u4f20\u65e2\u6709_Archive\u3002\u9501/metadata\u6700\u521d\u4e5f\u7f3a\u5b9e\u9645\u8bfb\u53d6\u95ed\u5305\uff0c\u672a\u6765_process_task_support\u66fe\u7f3a\u3002",
+      "attack_origin": "\u9759\u6001\u6548\u679c\u95ed\u5305\u5ba1\u8bfb\uff0c\u975e\u4ea7\u54c1\u653b\u51fb\u3002",
+      "disposition": "_documents\u662f\u5df2\u6279S1.04/S1.06\u7ba1\u7406/\u5907\u4efd\u5171\u4eab\u671f\u9650\u7684\u5fc5\u8981\u76f4\u63a5\u673a\u68b0\u4f9d\u8d56\uff0c\u65e0\u65b0\u5e03\u5c40\u3001\u503c\u3001grant/\u7aef\u53e3\u6216\u6548\u679c\uff0c\u7eb3\u5165\u660e\u786e\u5f71\u54cd\u548c\u5b9e\u9645owner/aux\u56de\u9a8c\uff1b\u4e0d\u5192\u539f\u8868\u5df2\u5217\u3002\u9501/metadata\u7cbe\u786e\u6e90\u5728269\u8865\u9f50\u5e76\u5b9e\u9645offline\u6267\u884c\uff1bfuture helper\u5df2\u8865\u9759\u6001\u8bfb\u53d6\uff0c\u672a\u6267\u884c\u672a\u6765S2\u3002",
+      "mechanical_transfer": {
+        "class": "\u53ef\u673a\u68b0\u5316",
+        "destination": "\u53d7\u5f71\u54cdowner\u53ca\u5b9e\u9645check/import/resource\u95ed\u5305\u767b\u8bb0/dispatch\u524d\u7f6e",
+        "implemented_limit": "\u672c\u6b21\u6e90\u6e05\u5355\u4e0efresh\u955c\u50cf\u5b88\u536b\u5df2\u5b9e\u65bd\uff1b\u4e0d\u79f0\u6c38\u4e45\u5168\u5e93\u95ed\u5305\u95e8\u5df2\u5b9e\u65bd\u3002"
+      }
+    },
+    {
+      "id": "O-DS1-02",
+      "severity": "observation",
+      "status": "\u5e26\u4fdd\u7559\uff08\u539f\u9519\u8bef/\u635f\u5931\u4e0d\u62b9\uff09",
+      "location": "83e2d7/collector-failure-01\uff1ba7c93a\uff1be3749c/18e93c\uff1b9c286a/2686ab",
+      "description": "\u9996\u6b21collector\u6b63\u5219\u66ff\u6362\u51fa\u9519\uff0c\u9996\u4e2agraph stderr/\u5b8c\u6574\u65f6\u95f4\u5c01\u5957\u672a\u843d\u76d8\u5e76\u4e22\u5931\uff1b\u4fee\u6b63\u540e\u53e6label\u5b9e\u9645\u91cd\u8dd1\u3002\u53cd\u5411\u63a2\u9488\u9996\u6b21heads API\u8bef\u7528\uff1b\u65b0v3 wrapper\u6e90\u955c\u50cf\u53d8\u91cf\u9884\u6267\u884c\u68c0\u67e5\u53d1\u73b0\u5e76\u5728\u9996\u6b21\u8fd0\u884c\u524d\u7ea0\u6b63\uff1b\u6a21\u578b2\u5bb9\u5668\u952e\u8bef\u5199kind\u6570\uff0c\u7ea0\u4e3a27 records/35 definitions\uff1b\u672a\u6765Python\u6761\u76ee9\u219210\u7ea0\u6b63\u4fdd\u7559\u3002",
+      "attack_origin": "\u672c\u5c97\u5de5\u5177/\u5143\u6570\u636e\u9519\u8bef\uff0c\u4e0d\u662f\u4ea7\u54c1\u6f0f\u6d1e\u3002",
+      "disposition": "\u5b8c\u6574\u4fdd\u7559\u5b9e\u9645\u5931\u8d25\u4e0e\u539fpartial\uff0c\u4e0d\u590d\u539f\u4e22\u5931stderr\u3001\u4e0d\u628a\u5931\u8d25\u5f53\u901a\u8fc7\u3002\u65b0label\u3001raw\u5148\u843d\u76d8\u3001\u901a\u7528lambda\u6295\u5f71\u3001fresh\u955c\u50cf/\u5bfc\u5165\u5b88\u536b\u548c\u5b9e\u9645\u56de\u8dd1\u627f\u62c5\u5f53\u524d\u8bc1\u636e\u3002",
+      "mechanical_transfer": {
+        "class": "\u53ef\u673a\u68b0\u5316",
+        "destination": "\u672c\u5c97run_bounded_v3.py\u4e0esource-image/\u5bfc\u5165/\u6e90\u8ba1\u6570\u524d\u7f6e",
+        "implemented_limit": "raw-before-projection\u53casource-origin\u5b88\u536b\u5df2\u5b9e\u9645\u6267\u884c\uff1b\u9996\u6b21\u4e22\u5931raw\u4e0d\u53ef\u6062\u590d\uff0c\u4e14\u672a\u58f0\u79f0\u901a\u7528\u89e3\u6790\u5668\u8986\u76d6\u6240\u6709Markdown/\u5de5\u5177\u3002"
+      }
+    },
+    {
+      "id": "O-DS1-03",
+      "severity": "observation",
+      "status": "\u5e26\u4fdd\u7559\uff08\u5386\u53f2\u66dd\u5149/\u771f\u5b9e\u6027\u9650\u754c\uff09",
+      "location": "producer\u6295\u5f71v2\uff1bown-projection-correction-01.json\uff1b\u65e7run_serial.py",
+      "description": "producer34\u4e2a\u516c\u5171trace\u6295\u5f71\u66fe\u6f0fprovider\u6839\uff1b\u81ea\u8eabcollector\u6e90\u7801\u4e5f\u786c\u7f16\u78013\u4e2aprovider\u5f52\u4e00\u5316\u6839\u3002\u4e24\u8005\u5747\u4fdd\u7559\u539fbytes\u540e\u4fee\u5f53\u524d\u516c\u5171\u6295\u5f71\u3002\u65e7collector\u5b9e\u9645\u6e90\u7801\u5f52\u6863ignored\uff0c\u516c\u5171listing\u660e\u786e\u672a\u6267\u884c\u6295\u5f71\u3002",
+      "attack_origin": "\u516c\u5171\u6295\u5f71/\u8bc1\u636e\u536b\u751f\u626b\u63cf\u3002",
+      "disposition": "\u539f\u59cbstreams/\u6267\u884c\u6e90\u7801\u4fdd\u7559\u79c1\u6709\uff0c\u516c\u5171\u8def\u5f84\u522b\u540d\u5316\u3001\u9010\u4ef6SHA\u548c\u5b9e\u9645\u6267\u884c/\u6295\u5f71\u533a\u5206\u3002\u4e0d\u5012\u63a8\u5386\u53f2\u4ece\u672a\u66dd\u5149\uff0c\u4e0d\u628aSHA\u3001-B\u3001ORTflag\u6216\u5bfc\u5165\u7d22\u5f15\u5f53\u771f\u4eba\u8ba4\u8bc1/\u96f6ambient\u6216\u5185\u6838I/O\u5ba1\u8ba1\u3002",
+      "mechanical_transfer": {
+        "class": "\u53ef\u673a\u68b0\u5316\uff08\u6709\u9650\u8868\u9762\uff09",
+        "destination": "\u672c\u5c97raw/public\u5206\u79bb\u3001\u516c\u5171\u8def\u5f84\u626b\u63cf\u4e0e\u6295\u5f71\u6807\u7b7e",
+        "implemented_limit": "\u672c\u6279\u6709\u9650\u8868\u9762\u68c0\u67e5\uff1b\u4e0d\u5192\u6c38\u4e45\u5168\u5386\u53f2\u536b\u751f/\u7edd\u5bf9\u65e0\u526f\u4f5c\u7528\u8bc1\u660e\u3002"
+      }
+    }
+  ],
+  "carry": [
+    "Global original23/U01-U08/H responsibility remains with original holders; no new fulfillment claim.",
+    "S4 trusted host/actual-user relay/current privacy/source grant/full deterministic conversion/final export and safe file outlet remain.",
+    "Original SOURCES writer/build isolation, actual platform/model/default scale SLO/long term/whole store rollback without external anchor remain."
+  ],
+  "sampling": "User must decide finite current R1 acceptance; no automatic stopping or N2.",
+  "next_effect_boundary": "Only concrete future S2 v2 request may be authorized; no execution performed."
+}

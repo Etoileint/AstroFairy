@@ -1,0 +1,20 @@
+{
+  "artifact_type": "Actual independent command/session returned record; assembly excluded",
+  "object": "AFKG-EX-S1 v1 R1",
+  "index": 19,
+  "started_at_utc": "2026-12-09T11:29:58.322Z",
+  "ended_at_utc": "2026-12-09T11:29:59.497Z",
+  "time_limit_note": "Actual outer orchestration UTC and tool wall/session time; subprocess UTC lives in bound raw native JSON.",
+  "record": {
+    "command": "python3 - <<'PY'\nfrom pathlib import Path\nroot=Path('.evaluation/kernel-process/afkg-20261209/s1/verifier-r1')\nscript='''from __future__ import annotations\nimport json,uuid\nfrom dataclasses import replace\nfrom pathlib import Path\nfrom unittest.mock import patch\nfrom astrofairy import GraphRead\nfrom astrofairy._errors import FairyError\nfrom astrofairy._graph import Owner\nfrom astrofairy._limits import LIMITS,Budget\nfrom astrofairy._store import Store\nfrom astrofairy.tests._process_support import start\nhome=Path('.evaluation/kernel-process/afkg-20261209/s1/verifier-r1/local-budget-home')\nwith Store(home) as unused:pass\n'''\nscript=script.replace('with Store(home) as unused:pass','''store=Store(home)\nowner=Owner('task',uuid.uuid4().hex)\ncreated=start(store,owner)\nreference=created.reference('agreement')\nreader=GraphRead.open(home,task=owner.key)\nresults=[]\ntry:\n healthy=reader.resolve(reference)\n for field in ['read_scopes','read_ref_total','read_commit_bytes']:\n  for operation in ['resolve-local','query-record-full-cut']:\n   with patch('astrofairy._graph.Budget',lambda field=field:Budget(replace(LIMITS,**{field:0}))):\n    try:\n     value=reader.resolve(reference) if operation=='resolve-local' else reader.query({'kind':'record','ref':reference.value()})\n    except FairyError as exc:results.append({'limit':field,'operation':operation,'outcome':'refused','code':exc.code})\n    else:results.append({'limit':field,'operation':operation,'outcome':'accepted','returned_keys':list(value)})\n print(json.dumps({'healthy_kind':healthy['kind'],'results':results},ensure_ascii=False))\nfinally:reader.close();store.close()\n''')\nf=root/'probe_local_budget.py';f.write_text(script);f.chmod(0o600)\nimport importlib.util\nspec=importlib.util.spec_from_file_location('own_native_runner',root/'run_native.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)\nmodule.run('probe-local-budget',[str(f)])\nPY",
+    "workdir": "ASTROFAIRY_ROOT",
+    "started_at": "2026-12-09T11:29:58.322Z",
+    "ended_at": "2026-12-09T11:29:59.497Z",
+    "chunk_id": "5c5dfd",
+    "wall_time_seconds": 1.001138245,
+    "session_id": 44200,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "command_representation": "Project/external roots use named aliases where present; exact original argv/workdir retained in host tool chunks. Returned text is exactly what tool returned; may have bounded/truncated output. Full child stdout/stderr is separately bound in own native JSON, not inferred from console tail."
+}

@@ -1,0 +1,105 @@
+{
+  "format": 1,
+  "kind": "execution-side bounded B-IN-01 evidence check, not independent verdict or permanent checker",
+  "object": "AFKG-TS-001 v1",
+  "checked_at_utc": "2026-12-08T20:32:14.737557+00:00",
+  "manifest_sha256": "ff8dc99f0f3f92727ff91b7ac9d147c33b6e45705e59ccd784001098dd1ad2cd",
+  "source_snapshot_identity_count": 46,
+  "role_required_sources": [
+    {
+      "role": "executor",
+      "identity": "authorized external router",
+      "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+      "current_matches_original_load": true
+    },
+    {
+      "role": "executor",
+      "identity": "awm/SKILL.md",
+      "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+      "current_matches_original_load": true
+    },
+    {
+      "role": "executor",
+      "identity": "awm/PROTOCOL.md",
+      "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+      "current_matches_original_load": true
+    },
+    {
+      "role": "executor",
+      "identity": "awm/FORMATS.md",
+      "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+      "current_matches_original_load": true
+    },
+    {
+      "role": "executor",
+      "identity": "awm-executor/SKILL.md",
+      "sha256": "341515636c2c4937321d60396c8f4360702dca4a5f94c2159f95c317b3319f55",
+      "current_matches_original_load": true
+    },
+    {
+      "role": "verifier",
+      "identity": "authorized external router",
+      "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+      "current_matches_original_load": true
+    },
+    {
+      "role": "verifier",
+      "identity": "awm/SKILL.md",
+      "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+      "current_matches_original_load": true
+    },
+    {
+      "role": "verifier",
+      "identity": "awm/PROTOCOL.md v1.2.0",
+      "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+      "current_matches_original_load": true
+    },
+    {
+      "role": "verifier",
+      "identity": "awm/FORMATS.md v0.2",
+      "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+      "current_matches_original_load": true
+    },
+    {
+      "role": "verifier",
+      "identity": "awm-verifier/SKILL.md",
+      "sha256": "8294ced8222c27691d5975e248181ea7625cc4143a9c7e0e5c7c89cca428939f",
+      "current_matches_original_load": true
+    },
+    {
+      "role": "recorder",
+      "identity": "CLAUDE.md",
+      "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+      "current_matches_original_load": true
+    },
+    {
+      "role": "recorder",
+      "identity": ".claude/skills/awm/SKILL.md",
+      "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+      "current_matches_original_load": true
+    },
+    {
+      "role": "recorder",
+      "identity": ".claude/skills/awm/PROTOCOL.md",
+      "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+      "current_matches_original_load": true
+    },
+    {
+      "role": "recorder",
+      "identity": ".claude/skills/awm/FORMATS.md",
+      "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+      "current_matches_original_load": true
+    }
+  ],
+  "all_required_load_receipts_in_manifest": true,
+  "negative_checks": {
+    "missing_executor_role_package_original_load_rejected": true,
+    "missing_current_executor_receipt_in_manifest_rejected": true
+  },
+  "pass": true,
+  "limits": [
+    "No host identity/read/comprehension attestation.",
+    "Independent verifier must perform own check; this execution-side output excluded from review input.",
+    "Only this stage bounded evidence coverage, total plan retains generic integration backlog."
+  ]
+}

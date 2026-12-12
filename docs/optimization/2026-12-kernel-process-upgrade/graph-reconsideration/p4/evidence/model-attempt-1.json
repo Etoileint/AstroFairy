@@ -1,0 +1,502 @@
+{
+  "format": 1,
+  "recorded_at": "2026-12-08T16:08:47.007521+00:00",
+  "kind": "executor-g2-p4-bounded-model",
+  "source_sha256": "a5b23da1893ac7552c9440b6e745b7e4e46c159ef2662f3b87d51cdc161d042d",
+  "python": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:39:32) [GCC 14.3.0]",
+  "sqlite": "3.53.0",
+  "product_runtime_imported": false,
+  "independent_verification": false,
+  "cases": [
+    {
+      "id": "valid-p3-record-count",
+      "observed": 9,
+      "expected": 9,
+      "pass": true,
+      "scope": "positive illustration subset"
+    },
+    {
+      "id": "reject-duplicate-local-key",
+      "observed": true,
+      "expected": true,
+      "pass": true,
+      "scope": "identity"
+    },
+    {
+      "id": "reject-unknown-kind",
+      "observed": true,
+      "expected": true,
+      "pass": true,
+      "scope": "closed subset registry"
+    },
+    {
+      "id": "reject-duplicate-participant",
+      "observed": true,
+      "expected": true,
+      "pass": true,
+      "scope": "scope"
+    },
+    {
+      "id": "reject-undeclared-owner",
+      "observed": true,
+      "expected": true,
+      "pass": true,
+      "scope": "scope"
+    },
+    {
+      "id": "reject-foreign-store",
+      "observed": true,
+      "expected": true,
+      "pass": true,
+      "scope": "reference"
+    },
+    {
+      "id": "reject-missing-reference",
+      "observed": true,
+      "expected": true,
+      "pass": true,
+      "scope": "reference"
+    },
+    {
+      "id": "reject-edge-added-to-old-anchor",
+      "observed": true,
+      "expected": true,
+      "pass": true,
+      "scope": "immutable declaration"
+    },
+    {
+      "id": "reject-wrong-endpoint-kind",
+      "observed": true,
+      "expected": true,
+      "pass": true,
+      "scope": "role"
+    },
+    {
+      "id": "reject-dependency-outside-plan",
+      "observed": true,
+      "expected": true,
+      "pass": true,
+      "scope": "Plan-local scope"
+    },
+    {
+      "id": "reject-plan-cycle",
+      "observed": true,
+      "expected": true,
+      "pass": true,
+      "scope": "selected dependency graph"
+    },
+    {
+      "id": "reject-duplicate-dependency",
+      "observed": true,
+      "expected": true,
+      "pass": true,
+      "scope": "Plan-local scope"
+    },
+    {
+      "id": "reject-incomplete-order",
+      "observed": true,
+      "expected": true,
+      "pass": true,
+      "scope": "Plan membership"
+    },
+    {
+      "id": "descriptive-writer-cannot-create-plan",
+      "observed": true,
+      "expected": true,
+      "pass": true,
+      "scope": "writer restriction"
+    },
+    {
+      "id": "same-body-new-nonce-changes-occurrence",
+      "observed": true,
+      "expected": true,
+      "pass": true,
+      "scope": "occurrence identity"
+    },
+    {
+      "id": "individually-valid-prefix-can-split-joint-commit",
+      "observed": true,
+      "expected": true,
+      "pass": true,
+      "scope": "G01"
+    },
+    {
+      "id": "duplicate-slot-interpretation-depends-on-order",
+      "observed": true,
+      "expected": true,
+      "pass": true,
+      "scope": "G02"
+    },
+    {
+      "id": "refined-rule-rejects-duplicate-slot",
+      "observed": true,
+      "expected": true,
+      "pass": true,
+      "scope": "G02 proposed rule"
+    },
+    {
+      "id": "disjoint-slot-order-has-same-state",
+      "observed": {
+        "A": "x",
+        "B": "y"
+      },
+      "expected": {
+        "A": "x",
+        "B": "y"
+      },
+      "pass": true,
+      "scope": "head operation"
+    }
+  ],
+  "cut_judgments": [
+    {
+      "cut": [
+        0,
+        0
+      ],
+      "expected": true,
+      "observed": true
+    },
+    {
+      "cut": [
+        0,
+        1
+      ],
+      "expected": true,
+      "observed": true
+    },
+    {
+      "cut": [
+        0,
+        2
+      ],
+      "expected": false,
+      "observed": false
+    },
+    {
+      "cut": [
+        0,
+        3
+      ],
+      "expected": false,
+      "observed": false
+    },
+    {
+      "cut": [
+        1,
+        0
+      ],
+      "expected": true,
+      "observed": true
+    },
+    {
+      "cut": [
+        1,
+        1
+      ],
+      "expected": true,
+      "observed": true
+    },
+    {
+      "cut": [
+        1,
+        2
+      ],
+      "expected": false,
+      "observed": false
+    },
+    {
+      "cut": [
+        1,
+        3
+      ],
+      "expected": false,
+      "observed": false
+    },
+    {
+      "cut": [
+        2,
+        0
+      ],
+      "expected": false,
+      "observed": false
+    },
+    {
+      "cut": [
+        2,
+        1
+      ],
+      "expected": false,
+      "observed": false
+    },
+    {
+      "cut": [
+        2,
+        2
+      ],
+      "expected": true,
+      "observed": true
+    },
+    {
+      "cut": [
+        2,
+        3
+      ],
+      "expected": true,
+      "observed": true
+    },
+    {
+      "cut": [
+        3,
+        0
+      ],
+      "expected": false,
+      "observed": false
+    },
+    {
+      "cut": [
+        3,
+        1
+      ],
+      "expected": false,
+      "observed": false
+    },
+    {
+      "cut": [
+        3,
+        2
+      ],
+      "expected": true,
+      "observed": true
+    },
+    {
+      "cut": [
+        3,
+        3
+      ],
+      "expected": true,
+      "observed": true
+    }
+  ],
+  "reachable_joint_cuts": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      3,
+      3
+    ]
+  ],
+  "four_node_directed_graphs": 4096,
+  "acyclic_graphs": 543,
+  "mutation_sensitivity": [
+    {
+      "id": "ignore-schema",
+      "detected": true
+    },
+    {
+      "id": "ignore-anchor",
+      "detected": true
+    },
+    {
+      "id": "ignore-membership",
+      "detected": true
+    },
+    {
+      "id": "ignore-cycle",
+      "detected": true
+    },
+    {
+      "id": "ignore-cut-closure",
+      "detected": true
+    },
+    {
+      "id": "ignore-slot-uniqueness",
+      "detected": true
+    },
+    {
+      "id": "ignore-writer",
+      "detected": true
+    }
+  ],
+  "sqlite_atomicity": [
+    {
+      "fail_after": -1,
+      "observed": {
+        "commits": 1,
+        "participants": 2,
+        "heads": [
+          [
+            "A",
+            "joint"
+          ],
+          [
+            "B",
+            "joint"
+          ]
+        ],
+        "semantic": 2
+      },
+      "pass": true
+    },
+    {
+      "fail_after": 0,
+      "observed": {
+        "commits": 0,
+        "participants": 0,
+        "heads": [
+          [
+            "A",
+            "root"
+          ],
+          [
+            "B",
+            "root"
+          ]
+        ],
+        "semantic": 0
+      },
+      "pass": true
+    },
+    {
+      "fail_after": 1,
+      "observed": {
+        "commits": 0,
+        "participants": 0,
+        "heads": [
+          [
+            "A",
+            "root"
+          ],
+          [
+            "B",
+            "root"
+          ]
+        ],
+        "semantic": 0
+      },
+      "pass": true
+    },
+    {
+      "fail_after": 2,
+      "observed": {
+        "commits": 0,
+        "participants": 0,
+        "heads": [
+          [
+            "A",
+            "root"
+          ],
+          [
+            "B",
+            "root"
+          ]
+        ],
+        "semantic": 0
+      },
+      "pass": true
+    },
+    {
+      "fail_after": 3,
+      "observed": {
+        "commits": 0,
+        "participants": 0,
+        "heads": [
+          [
+            "A",
+            "root"
+          ],
+          [
+            "B",
+            "root"
+          ]
+        ],
+        "semantic": 0
+      },
+      "pass": true
+    },
+    {
+      "fail_after": 4,
+      "observed": {
+        "commits": 0,
+        "participants": 0,
+        "heads": [
+          [
+            "A",
+            "root"
+          ],
+          [
+            "B",
+            "root"
+          ]
+        ],
+        "semantic": 0
+      },
+      "pass": true
+    },
+    {
+      "fail_after": 5,
+      "observed": {
+        "commits": 0,
+        "participants": 0,
+        "heads": [
+          [
+            "A",
+            "root"
+          ],
+          [
+            "B",
+            "root"
+          ]
+        ],
+        "semantic": 0
+      },
+      "pass": true
+    },
+    {
+      "fail_after": 6,
+      "observed": {
+        "commits": 0,
+        "participants": 0,
+        "heads": [
+          [
+            "A",
+            "root"
+          ],
+          [
+            "B",
+            "root"
+          ]
+        ],
+        "semantic": 0
+      },
+      "pass": true
+    }
+  ],
+  "limits": "Illustration kind/role subset and necessary abstract predicates only, plus small in-memory SQLite transactions. Not a full model-format parser, complete permissions or domain policies, reachable-state proof, production concurrency/crash recovery, GUI, performance or independent acceptance. G01/G02 proposed guards are distinguished from the under-specified candidate; no P3 subject is changed."
+}

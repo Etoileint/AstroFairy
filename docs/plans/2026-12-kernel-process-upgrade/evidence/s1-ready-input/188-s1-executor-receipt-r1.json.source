@@ -1,0 +1,237 @@
+{
+  "recorded_at": "2026-12-09T11:25:53.090348+00:00",
+  "object": "AFKG-EX-S1 v1",
+  "unit": "/root",
+  "role": "executor",
+  "stage": "implemented and independently dispatched; user component gate pending",
+  "steps": {
+    "S1.01": "Store11 metadata/logical identity; graph_commits sole facts; old stores rejected without migration",
+    "S1.02": "Canonical sealed Commit/local refs, trusted typed roles/writers/slots, exact roots and occurrence identity",
+    "S1.03": "BEGIN IMMEDIATE builder prestate, CAS all read/write heads, atomic indexes/facts; explicit unknown retained",
+    "S1.04": "GraphRead pure context, local birth vs closure, minimal dependency prefixes, fixed exact grants/cut/cursors/coverage/budgets",
+    "S1.05": "Full consistency validation and explicit transactional index rebuild; no automatic fact repair",
+    "S1.06": "Format2 main-first fixed management cut, participants/content/document roots, verified fresh restore/pending and exclusions",
+    "S1.07": "Owner tests and actual bound tools; independent review dispatched, no self-acceptance"
+  },
+  "source_inventory": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-selfcheck-r2/sources.json",
+  "source_inventory_sha256": "bee096680b1a11dbba900f24a7e928d00c70f70af254f1e66ca83e043f17956b",
+  "tested_sources_still_match": true,
+  "actual_tools": {
+    "results": [
+      {
+        "name": "process-components",
+        "exit_code": 0,
+        "source_unchanged": true
+      },
+      {
+        "name": "maintenance-components",
+        "exit_code": 0,
+        "source_unchanged": true
+      },
+      {
+        "name": "development-owner",
+        "exit_code": 1,
+        "source_unchanged": true
+      },
+      {
+        "name": "ruff",
+        "exit_code": 0,
+        "source_unchanged": true
+      },
+      {
+        "name": "format",
+        "exit_code": 0,
+        "source_unchanged": true
+      },
+      {
+        "name": "mypy",
+        "exit_code": 0,
+        "source_unchanged": true
+      },
+      {
+        "name": "lock",
+        "exit_code": 0,
+        "source_unchanged": true
+      },
+      {
+        "name": "metadata",
+        "exit_code": 0,
+        "source_unchanged": true
+      },
+      {
+        "name": "static-assets",
+        "exit_code": 0,
+        "source_unchanged": true
+      },
+      {
+        "name": "dependency-consistency",
+        "exit_code": 0,
+        "source_unchanged": true
+      },
+      {
+        "name": "canonical-intermediate-status",
+        "exit_code": 1,
+        "source_unchanged": true
+      }
+    ],
+    "source_unchanged": true,
+    "limits": "Observed statuses, not independent review or user acceptance. Original failures preserved."
+  },
+  "observed_test_summaries": {
+    "process-components": {
+      "exit_code": 0,
+      "unittest_summary": [
+        "Ran 50 tests in 28.819s",
+        "OK"
+      ]
+    },
+    "maintenance-components": {
+      "exit_code": 0,
+      "unittest_summary": [
+        "Ran 15 tests in 17.458s",
+        "OK"
+      ]
+    },
+    "development-owner": {
+      "exit_code": 1,
+      "unittest_summary": [
+        "Ran 83 tests in 20.000s",
+        "FAILED (failures=2)"
+      ]
+    },
+    "canonical-intermediate-status": {
+      "exit_code": 1,
+      "unittest_summary": [
+        "Ran 319 tests in 46.846s",
+        "FAILED (errors=249, skipped=1)"
+      ]
+    }
+  },
+  "protected_sources": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+      "sha256": "e2e84ecfe6b1425ab9d57bea25f0dce763cdb1299c26e24dc46dd2f4fb9f0ea9",
+      "matches_accepted_S0_ready_identity": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/README.md",
+      "sha256": "36cd21cbfc4c0bda350e3a7b0e304c6a7595f51a04133e830db19c5d62a107b4",
+      "matches_accepted_S0_ready_identity": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/slice-index.json",
+      "sha256": "04da3c7ea64bb9bfa34dc41195839a30fa95eb51e3782960ba9cd542687fe019",
+      "matches_accepted_S0_ready_identity": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/test-tools.md",
+      "sha256": "27725ad9d4306dbb8f08716816f66845d9b41b48c86df77ea67a903b82899080",
+      "matches_accepted_S0_ready_identity": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+      "sha256": "d5984b28bbfde2a94b3064a7b5b13ca04c09892eec4a5879be6f586cef8a70af",
+      "matches_accepted_S0_ready_identity": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/domain-fields.json",
+      "sha256": "b3ee5de42b5afe88bcd81762c783d1938a6376515f078276f37c5f73e01fb394",
+      "matches_accepted_S0_ready_identity": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+      "sha256": "1385aa3fa59bf4e2cb36563cb1d771641f5f78e8c3a732b26ca76792acc6b652",
+      "matches_accepted_S0_ready_identity": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md",
+      "sha256": "7794cb0f5c093236c4c9f336c9766b833f86e3037901510d6d0bfab214fedb31",
+      "matches_accepted_S0_ready_identity": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/resources.json",
+      "sha256": "6a111eee9e5efc22bf1ebca10341687d7c4d9c33142a7f7316dc8ff6903df9ee",
+      "matches_accepted_S0_ready_identity": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/read-contract.json",
+      "sha256": "caafc7e8363fb4b988a7ece506c1fb14f94baf7196ab2862730b7d03f4bb0ae9",
+      "matches_accepted_S0_ready_identity": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+      "sha256": "ce6e6c24784bbc1aad001295720d4aebaefafb846dbf56837914eb7131a969c6",
+      "matches_accepted_S0_ready_identity": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+      "sha256": "24247d8e6af683a9fde42d0dca6e56ebb63dd10aba080a6a7c6ccf3b229c5a33",
+      "matches_accepted_S0_ready_identity": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+      "sha256": "9170d9467946fd0ce0a7cc93ebaacb3d9001871aafe6eeed345101763c89f8da",
+      "matches_accepted_S0_ready_identity": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+      "sha256": "fb428ef44bade1d2a0d62766fffd748dfd12798ad02b1d90f6b47082571911ea",
+      "matches_accepted_S0_ready_identity": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/command-fields.json",
+      "sha256": "a178825466b1d9c2f6e2aa179f3da6aac4c0eb63ec1a446f716d94af82952a63",
+      "matches_accepted_S0_ready_identity": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_process_model.json",
+      "sha256": "60f1c3cbcf99dec28109131745c862575b135c451a910df2c4657c7473ffd00f",
+      "matches_accepted_S0_ready_identity": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_limits.py",
+      "sha256": "9bf0f785a06a8da2ff1d9b972e1f766de21691f5a5f8cb7240d7561c4098887d",
+      "matches_accepted_S0_ready_identity": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_contracts.py",
+      "sha256": "6ed1145b99ab78f9e552f194aab49c1d97d83bf1b8cc6c0fbc4184314d623b6f",
+      "matches_accepted_S0_ready_identity": true
+    }
+  ],
+  "preserved_early_observations": [
+    {
+      "tool": "fe8976",
+      "result": "Exploratory maintenance run 14 cases/6 errors; invalid CapturedCut fixture plus genuine readonly blob handle bug; these are not final source-bound acceptance results."
+    },
+    {
+      "tool": "5ff253",
+      "result": "Later exploratory 14 cases/4 errors from extra seq in DocumentHandle inventory; corrected projection without changing archive hashes or frozen schema."
+    },
+    {
+      "tool": "d5b24d",
+      "result": "Exploratory graph 14 cases/1 assertion mismatch (sealed is mapping, not list); test corrected, not product certainty weakened."
+    },
+    {
+      "tool": "3581b1",
+      "result": "Formal r1 development suite 83 cases/4 failures: two stale locked dependency-count expectations plus two actual business-start distribution checks. Original outputs/source inventory retained."
+    }
+  ],
+  "open_integration_obligations": [
+    "S2-S4 actual Workshop/Library/TaskView/runtime lifecycles remain not_ready; synthetic graph fixtures do not discharge domain APIs.",
+    "Full canonical r2: 319 tests, 249 not_ready errors, 1 conditional skip; not a complete product pass.",
+    "Development-owner r2: 83 tests/2 distribution business-start failures; lock count expectations fixed, not skipped; S6 original installation integrations remain mandatory.",
+    "S6 resources/whole-chain recovery/platform/native-host/model/browser evidence retains original obligations and procurement observations."
+  ],
+  "fixture_scope": "Mechanism fixtures use fresh approved s1 runtime-tests TMPDIR. Native development owner checks also use their original project-local .test-runs temporary fixture parent; TMPDIR does not relocate those fixed-native paths. Their tests clean their own newly created temporary children. No real business data used.",
+  "authority_limits": "No S2-S6 business implementation, service/browser/model/external AI, old environment writes, business home, commit/push/release or sibling writes. Uncommitted/untracked and unanchored work.",
+  "independent_dispatch": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v2/manifest.json",
+    "sha256": "944295604628bd84b63b5ad311360e0ebe0ba333c6a1802e3140f5cfaf7a7ae9",
+    "files": 272,
+    "TT1_actual_exit": 0,
+    "tool_chunk": "c4ef39",
+    "limits": "Byte/supply/reference check only, not semantic independent acceptance."
+  },
+  "limits": "Executor receipt only. Preliminary failures retain exact observed scope and unavailable full source identities; final receipts bind their actual byte inventory. Native whole-product failures are kept visible, no checks or hooks disabled."
+}

@@ -1,9 +1,7 @@
 from __future__ import annotations
 
 import json
-import sqlite3
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import closing
 from pathlib import Path
 from threading import Event
 from typing import Any
@@ -11,7 +9,9 @@ from unittest.mock import patch
 
 from astrofairy import Capability, Context, FairyError, Workshop
 from astrofairy._capabilities import atomic_write
-from astrofairy._contracts import canonical, parse_json
+from astrofairy._contracts import canonical, digest, parse_json
+from astrofairy._graph import GraphRead
+from astrofairy._task_graph import ref_key
 from astrofairy.tests._support import WorkshopTest
 
 
@@ -26,6 +26,79 @@ def object_schema(properties: dict[str, Any], required: list[str]) -> dict[str, 
 
 
 class ReconciliationTests(WorkshopTest):
+    def test_pinned_name_requires_exact_writer_even_with_a_broad_read_contract(self) -> None:
+        seen = []
+
+        def read(context: Context, parameters: dict[str, Any]) -> dict[str, Any]:
+            seen.append(parameters)
+            return (
+                self.verify_receipt(context, parameters) if set(parameters) == {"call"} else {"outputs": []}
+            )
+
+        broad = Capability(
+            "read",
+            read,
+            admission="context",
+            description="Read with optional declared inputs",
+            input_schema=object_schema(
+                {"call": self.verifier.input_schema["properties"]["call"], "extra": {"type": "boolean"}}, []
+            ),
+        )
+        self.workshop.register("receipt.verify", broad, replace=True)
+        task = self.workshop.start("Preserve the exact recovery entry")
+        self.assertEqual(self.workshop.invoke(task, "receipt.verify", {})["status"], "ok")
+        self.prepare_task(task)
+        writer = self.workshop.invoke(
+            task,
+            "receipt.write",
+            {"text": "Original attempt"},
+            expected_context=self.workshop.state(task).context,
+        )
+        self.assertEqual(writer["status"], "unknown")
+        original = self.workshop.state(task).calls[ref_key(writer["call"])]
+        self.workshop.submit(
+            task,
+            {
+                "op": "answer",
+                "kind": "context",
+                "message_id": "recovery-context",
+                "text": "Revise future work",
+            },
+        )
+        self.assertFalse(self.workshop.state(task).work_ready())
+        before = self.workshop.state(task).seq
+        for parameters in (
+            {},
+            {"call": writer["call"], "extra": True},
+            {"call": self.workshop.state(task).created},
+        ):
+            with self.subTest(parameters=parameters), self.assertRaises(FairyError) as caught:
+                self.workshop.invoke(task, "receipt.verify", parameters)
+            self.assertEqual(caught.exception.code, "permission")
+            self.assertEqual(self.workshop.state(task).seq, before)
+            self.assertEqual(len(seen), 1)
+        self.workshop.register(
+            "ordinary.read",
+            Capability(
+                "read",
+                lambda _c, _p: {"outputs": []},
+                admission="context",
+                description="Unpinned declared read",
+                input_schema=broad.input_schema,
+            ),
+        )
+        ordinary = self.workshop.invoke(task, "ordinary.read", {"call": writer["call"]})
+        self.assertIsNone(self.workshop.state(task).calls[ref_key(ordinary["call"])]["reconciles"])
+        recovery = self.workshop.invoke(task, "receipt.verify", {"call": writer["call"]})
+        current = self.workshop.state(task)
+        recovered = current.calls[ref_key(recovery["call"])]
+        self.assertEqual(recovery["status"], "ok")
+        self.assertEqual(recovered["plan"], original["plan"])
+        self.assertEqual(recovered["agreement"], original["agreement"])
+        self.assertEqual(current.calls[ref_key(writer["call"])]["status"], "unknown")
+        self.assertTrue(current.execution_settled())
+        self.assertEqual(len(seen), 2)
+
     def setUp(self) -> None:
         super().setUp()
         self.ready, self.release = Event(), Event()
@@ -47,7 +120,21 @@ class ReconciliationTests(WorkshopTest):
             "read",
             self.verify_receipt,
             description="Inspect the authoritative attempt receipt",
-            input_schema=object_schema({"call": {"type": "string", "pattern": "^[a-f0-9]{32}$"}}, ["call"]),
+            input_schema=object_schema(
+                {
+                    "call": {
+                        "type": "object",
+                        "properties": {
+                            "store": {"type": "string"},
+                            "commit": {"type": "string"},
+                            "key": {"type": "string"},
+                        },
+                        "required": ["store", "commit", "key"],
+                        "additionalProperties": False,
+                    }
+                },
+                ["call"],
+            ),
         )
         self.workshop.register("receipt.write", self.writer)
         self.workshop.register("receipt.verify", self.verifier)
@@ -58,19 +145,15 @@ class ReconciliationTests(WorkshopTest):
             "outputs": [
                 {"ref": context.store.put(data), "path": "artifact.json", "media_type": "application/json"}
             ],
-            "receipt_id": body["call"],
+            "receipt_id": digest(canonical(body["call"])),
         }
 
     def write_receipt(self, context: Context, parameters: dict[str, Any]) -> dict[str, Any]:
         self.executions += 1
         self.assertIsNotNone(context.call_id)
         self.assertFalse(context.store.connection.in_transaction)
-        with closing(sqlite3.connect(context.store.home / "workshop.sqlite3")) as connection, connection:
-            rows = connection.execute(
-                "SELECT payload FROM events WHERE task=? AND kind='invoked' ORDER BY seq DESC",
-                (context.state.task,),
-            ).fetchall()
-        attempt = next(json.loads(row[0]) for row in rows if json.loads(row[0])["id"] == context.call_id)
+        with GraphRead.open(context.store.home, task=context.state.task) as reader:
+            attempt = reader.task_view().calls[ref_key(context.call_id)]
         data = canonical(
             {
                 "call": context.call_id,
@@ -79,9 +162,9 @@ class ReconciliationTests(WorkshopTest):
                 "contract_ref": attempt["contract_ref"],
             }
         )
-        atomic_write(self.authority / str(context.call_id), data)
+        atomic_write(self.authority / digest(canonical(context.call_id)), data)
         self.ready.set()
-        if self.mode.startswith("late") and not self.release.wait(5):
+        if self.mode.startswith("late") and not self.release.wait(30):
             raise RuntimeError("Fixture release timed out")
         if self.mode in {"unknown", "late_unknown"}:
             raise RuntimeError("Fixture observation lost after actual effect")
@@ -94,12 +177,12 @@ class ReconciliationTests(WorkshopTest):
 
     def verify_receipt(self, context: Context, parameters: dict[str, Any]) -> dict[str, Any]:
         target_id = parameters["call"]
-        target = context.state.calls[target_id]
+        target = context.state.calls[ref_key(target_id)]
         if self.proof_mode == "nonfinal":
             return {"outputs": [], "reconciliation": {"final": False}}
         if self.proof_mode == "exception":
             raise RuntimeError("SYNTHETIC_SECRET")
-        data = (self.authority / target_id).read_bytes()
+        data = (self.authority / digest(canonical(target_id))).read_bytes()
         body = parse_json(data.decode("utf-8"))
         self.assertEqual(body["call"], target_id)
         self.assertEqual(body["operation"], target["operation"])
@@ -124,16 +207,28 @@ class ReconciliationTests(WorkshopTest):
         if self.proof_mode == "mutate_input":
             parameters["call"] = "0" * 32
         if self.proof_mode == "mutate_context":
-            context.state.calls[target_id]["operation"] = "mutated"
+            context.state.calls[ref_key(target_id)]["operation"] = "mutated"
         return {"outputs": restored["outputs"], "reconciliation": proof}
 
-    def uncertain(self, task: str) -> str:
+    def uncertain(self, task: str) -> dict[str, Any]:
+        self.prepare_task(task)
         if self.mode == "pending":
             with self.assertRaises(KeyboardInterrupt):
-                self.workshop.invoke(task, "receipt.write", {"text": "agreed"})
+                self.workshop.invoke(
+                    task,
+                    "receipt.write",
+                    {"text": "agreed"},
+                    expected_context=self.workshop.state(task).context,
+                )
         else:
             self.assertEqual(
-                self.workshop.invoke(task, "receipt.write", {"text": "agreed"})["status"], "unknown"
+                self.workshop.invoke(
+                    task,
+                    "receipt.write",
+                    {"text": "agreed"},
+                    expected_context=self.workshop.state(task).context,
+                )["status"],
+                "unknown",
             )
         return next(
             call["id"]
@@ -141,7 +236,7 @@ class ReconciliationTests(WorkshopTest):
             if call["capability"] == "receipt.write"
         )
 
-    def confirm(self, task: str, identity: str) -> dict[str, Any]:
+    def confirm(self, task: str, identity: dict[str, Any]) -> dict[str, Any]:
         return self.workshop.invoke(task, "receipt.verify", {"call": identity})
 
     def test_unknown_and_pending_confirm_without_rewriting_original_observation(self) -> None:
@@ -150,20 +245,25 @@ class ReconciliationTests(WorkshopTest):
                 self.mode = mode
                 task = self.workshop.start("Produce a correlated receipt")
                 identity = self.uncertain(task)
-                before = dict(self.workshop.state(task).calls[identity])
+                before = dict(self.workshop.state(task).calls[ref_key(identity)])
                 result = self.confirm(task, identity)
                 state = self.workshop.state(task)
-                self.assertEqual(state.calls[identity]["status"], before["status"])
-                self.assertEqual(state.calls[identity].get("result"), before.get("result"))
+                self.assertEqual(state.calls[ref_key(identity)]["status"], before["status"])
+                self.assertEqual(state.calls[ref_key(identity)].get("result"), before.get("result"))
                 self.assertTrue(state.execution_settled())
                 self.assertEqual(self.workshop.next(task)["pending"], [])
                 with self.assertRaises(FairyError):
-                    self.workshop.invoke(task, "receipt.write", {"text": "agreed"})
+                    self.workshop.invoke(
+                        task,
+                        "receipt.write",
+                        {"text": "agreed"},
+                        expected_context=self.workshop.state(task).context,
+                    )
                 self.publish(task, [result["outputs"][0]])
                 self.finish(task)
                 with Workshop(self.home) as reopened:
                     self.assertTrue(reopened.state(task).complete())
-                    frozen = state.calls[identity]["reconciler"]["contract_ref"]
+                    frozen = state.calls[ref_key(identity)]["reconciler"]["contract_ref"]
                     self.assertTrue(Context(reopened.store, reopened.state(task)).content(frozen))
                     self.assertEqual(
                         reopened.inspect_contract(task, frozen)["definition"]["name"], "receipt.verify"
@@ -176,7 +276,7 @@ class ReconciliationTests(WorkshopTest):
                 identity = self.uncertain(task)
                 self.proof_mode = mode
                 result = self.confirm(task, identity)
-                self.assertEqual(result["status"], "ok" if mode == "nonfinal" else "failed")
+                self.assertEqual(result["status"], "ok" if mode == "nonfinal" else "error")
                 self.assertNotIn("SYNTHETIC_SECRET", json.dumps(result))
                 self.assertFalse(self.workshop.state(task).execution_settled())
                 self.proof_mode = "valid"
@@ -225,11 +325,15 @@ class ReconciliationTests(WorkshopTest):
         self.assertFalse(state.execution_settled())
         self.assertEqual(state.next_action(), "inspect_conflict")
         with self.assertRaises(FairyError):
-            self.workshop.submit(task, {"op": "close", "outcome": "complete"})
+            self.workshop.submit(
+                task,
+                {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+            )
 
     def test_late_native_conflict_creates_new_receipt_and_survives_export_failure(self) -> None:
         self.mode = "late_conflict"
         task = self.workshop.start("Produce a correlated receipt")
+        self.prepare_task(task)
         pool = ThreadPoolExecutor(max_workers=1)
         self.addCleanup(pool.shutdown)
         self.addCleanup(self.release.set)
@@ -238,17 +342,19 @@ class ReconciliationTests(WorkshopTest):
             with Workshop(
                 self.home, {"receipt.write": self.writer, "receipt.verify": self.verifier}
             ) as worker:
-                return worker.invoke(task, "receipt.write", {"text": "agreed"})
+                return worker.invoke(
+                    task, "receipt.write", {"text": "agreed"}, expected_context=worker.state(task).context
+                )
 
         future = pool.submit(running)
-        self.assertTrue(self.ready.wait(5))
-        identity = next(iter(self.workshop.state(task).calls))
+        self.assertTrue(self.ready.wait(30))
+        identity = next(iter(self.workshop.state(task).calls.values()))["id"]
         confirmed = self.confirm(task, identity)
         self.publish(task, [confirmed["outputs"][0]])
         closed = self.finish(task)
         with patch("astrofairy._delivery.atomic_write", side_effect=OSError("Fixture export failure")):
             self.release.set()
-            late = future.result(timeout=5)
+            late = future.result(timeout=30)
         self.assertEqual(late["status"], "ok")
         self.assertEqual(late["delivery"]["state"], "failed")
         self.assertTrue(late["delivery"]["committed"])

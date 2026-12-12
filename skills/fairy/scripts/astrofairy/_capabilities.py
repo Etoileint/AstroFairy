@@ -4,6 +4,7 @@ import mimetypes
 import os
 import tempfile
 from collections import Counter
+from copy import deepcopy
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
@@ -25,23 +26,27 @@ from astrofairy._contracts import (
     text_value,
 )
 from astrofairy._errors import FairyError
-from astrofairy._library import KINDS, Library
+from astrofairy._library import Library
 from astrofairy._limits import LIMITS
+from astrofairy._package_codec import KINDS
 from astrofairy._paths import native_path
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from astrofairy._kernel import State
+    from astrofairy._kernel import TaskView
     from astrofairy._store import Store
 
 
 @dataclass(frozen=True)
 class Context:
     store: Store
-    state: State
-    call_id: str | None = None
+    state: TaskView
+    call_id: dict[str, Any] | None = None
     search: Any | None = None
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "call_id", deepcopy(self.call_id))
 
     def path(self, relative: str) -> Path:
         root = (self.store.home / "workspaces" / self.state.task).resolve()
@@ -75,12 +80,14 @@ class Context:
         return refs
 
     def check_capture_limit(self, ref: str, size: int) -> None:
-        if size > LIMITS.content_bytes:
+        self.check_captures({ref: size})
+
+    def check_captures(self, captures: dict[str, int]) -> None:
+        if any(size > LIMITS.content_bytes for size in captures.values()):
             raise FairyError("limit", "Content exceeds its byte budget")
         refs = self.captured_refs()
         total = sum(self.store.length(item) for item in refs)
-        if ref not in refs:
-            total += size
+        total += sum(size for ref, size in captures.items() if ref not in refs)
         if total > LIMITS.task_capture_bytes:
             raise FairyError("limit", "Task capture exceeds its aggregate byte budget")
 
@@ -88,6 +95,7 @@ class Context:
 @dataclass(frozen=True, init=False)
 class Capability:
     effect: str
+    admission: str
     handler: Callable[[Context, dict[str, Any]], dict[str, Any]]
     description: str
     prepare: Callable[[Context, dict[str, Any]], None] | None
@@ -107,6 +115,7 @@ class Capability:
         prepare: Callable[[Context, dict[str, Any]], None] | None = None,
         reconciler: str | None = None,
         counted: bool = True,
+        admission: str = "work",
     ) -> None:
         if not callable(handler) or (prepare is not None and not callable(prepare)):
             raise FairyError("invalid_contract", "Capability handlers and preflight must be callable")
@@ -114,6 +123,9 @@ class Capability:
             effect != "write" or not isinstance(reconciler, str) or not CAPABILITY_NAME.fullmatch(reconciler)
         ):
             raise FairyError("invalid_contract", "Only write capabilities may declare a named reconciler")
+        if admission not in {"context", "work"} or (admission == "context" and effect != "read"):
+            raise FairyError("invalid_contract", "Context admission requires a read-only capability")
+        object.__setattr__(self, "admission", admission)
         object.__setattr__(self, "effect", effect_value(effect))
         object.__setattr__(self, "handler", handler)
         object.__setattr__(
@@ -137,6 +149,7 @@ class Capability:
         result = {
             "name": name,
             "effect": self.effect,
+            "admission": self.admission,
             "description": self.description,
             "inputSchema": self.input_schema,
         }
@@ -303,7 +316,7 @@ def _search(context: Context, parameters: dict[str, Any]) -> dict[str, Any]:
 def _asset(context: Context, parameters: dict[str, Any]) -> dict[str, Any]:
     ref = text_value(parameters.get("ref"), "asset reference")
     library = Library(context.store)
-    if ref not in context.state.assets and library.status(ref) not in {"trial", "stable"}:
+    if ref not in context.state.assets and not library.view().selectable(ref):
         raise FairyError("not_ready", "Only validated assets can be used in ordinary tasks")
     return {"outputs": [], "asset": library.get(ref), "asset_ref": ref}
 
@@ -425,6 +438,7 @@ def builtins() -> dict[str, Capability]:
         "content.read": Capability(
             "read",
             _read,
+            admission="context",
             description="Read a bounded UTF-8 fragment of known task content; free",
             input_schema=_object_schema(
                 {

@@ -1,0 +1,35 @@
+{
+  "id": "F-EX-S3-01",
+  "object": "AFKG-EX-S3 v1 R2",
+  "reviewer": "/root/awm_intake_verifier",
+  "recorded_at_utc": "2026-12-10T01:26:07.103150+00:00",
+  "status": "独立回核闭合（仅F01；非全片/用户门）",
+  "severity": "中等",
+  "original_open": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/F-EX-S3-01-open.json",
+    "sha256": "88d32bf93ef2c857302f3db7d1e85ad6c95364ca3a2454d774b3838d0bca32eb",
+    "unchanged": true
+  },
+  "current_input": {
+    "manifest_sha256": "09a1c42b61e7a0e88c8ce4595ca65f1da32f3965a12435c24ad1eb154d925f5b",
+    "sources": 399,
+    "snapshots": 399,
+    "identities_receipt": "672920/exit0",
+    "TT1": "255db5/exit0 verified399 require-original"
+  },
+  "actual_recheck": {
+    "raw": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v2/partial-commit-recheck.json",
+    "sha256": "47f19bbea4fff88465b84a89f77e58183264bab606966fa3d20d9497e33569ed",
+    "probe": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v2/partial-commit-recheck.py.source",
+    "probe_sha256": "d26acff88ac926b827d414c8fbd6385834d12442eaf85eb61123692b39d4d770",
+    "tool_chunks": "db7891/9d3e01",
+    "exit_code": 0,
+    "scenarios": 5,
+    "observations": "Same original child INSERT fault through real CLI main: exit1, retained ref/top committedtrue/partial and child committedfalse; validate-only recovery keeps one version1 package. Child and proposal actual COMMIT ack loss remain unknown with exact known refs/child identity and inspect/next recovery without new facts. Known postcommit workspace failure reports both phases. Real large-document controls + forced response fallback retain known phase fields."
+  },
+  "mechanization": {
+    "classification": "可机械化",
+    "disposition": "Current owner test_cli added5 real-fault cases read substantively; independent5-scenario same-failure/recovery/unknown/control probe actual successful. Need shared error/control new injury F02 handled separately; no aggregate pass."
+  },
+  "wave_count": "Same R2; original new cluster1 not reset to0 by closure."
+}

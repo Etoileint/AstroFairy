@@ -1,0 +1,47 @@
+# AFKG-MS-S5 v3：真实只读动态图载体
+
+2026-12-08。门G-AFKG-MS-S5待独立复核/用户裁定，高风险/完整深度、全流程。
+仅为机械计划，不是本片执行授权；七面角色/装载/写面和实际权限边界继承[共同面](README.md)§1–3。
+
+## 1. 入口、产物与意图锚
+
+- 前置：总计划v2已批准；实际执行依赖为S4，依赖产物须实际通过其独立复核/用户门。
+- 主责输出：O14、O15，原清单见[O01–18](../plan-outputs.json)；共享MC3见[契约](contracts.md)及其命令/领域/资源表，不另起一套字段。
+- 意图锚：原消费者§1/2和O-TS-01/02：同cut只读、真实安全、单调退出和文本降级；检验状态＝未检验，交本轮该片独立复核附证。
+- 编制executor=/root；verifier=/root/awm_intake_verifier；唯一recorder=/root/awm_recorder；arbiter/选派权=维护者。当前本阶段供给另有原回执；实施时逐关口再确认，不默认永久在线。
+
+## 2. 可机械步骤/复核点/证据
+
+| 步骤 | 确定动作/产物 | 复核点与原证据 |
+|---|---|---|
+| S5.01 接GraphRead帧/文本/HTTP白名单 | _viewer和CLI新增MC路由/view/graph/identity，固定cut/coverage/历史与当前assessment/ETag，node/edge页/原文认证读取；无库读不初始化。 | 相同cut图/text/CLI一致、错游标/换grant/缺图/陈旧显示明确；无任意SQL/path/upload/业务写。 |
+| S5.02 保护实例与凭据引导 | filelock单实例、私有descriptor/control/client tokens、可信register生成grant，opener fragment立即清除、header鉴权、Host/Origin/方法/body上限及日志脱敏。 | 重启/旧凭据/错实例/跨源/重放/并发注册/32客户端/未授权scope；命令输出/异常/HAR/trace不可含token。 |
+| S5.03 独立单调租期和退出 | 有效鉴权lease而非socket活跃续期；单调监视器与worker独立，idle300s工程上界内收口，不以Waitress墙钟shutdown作证明；只终止本方viewer/已核spawn句柄。 | 可控墙钟后退/busy worker/慢连接/未知任务永久pending/无有效client/单监听close，实际进程/线程/descriptor观察；退出不取消Task。 |
+| S5.04 安装本地固定图前端 | viewer_static固定Cytoscape原件与完整通知，原文安全textContent/canvas，Plan只取其anchor依赖，一般图有环；内置布局不代业务和完成判定。 | 恶意HTML/URL/标签/模型文本、strict CSP不加unsafe-eval、Function后备触发则保留失败回技术门；分页/范围明确，不拉全home。 |
+| S5.05 运行真实浏览器和HTTP攻击夹具 | 新增dev/check_process_viewer.py及私有参数传递的browser helper，以获准BROWSER_TEST_PYTHON/固定headless-shell执行真实DOM/CSP/fragment/请求；运行包test_process_viewer_http.py覆盖原始HTTP。 | 实际浏览器版本/源码/页面/结果、无秘密输出、Host-Origin/坏请求/短响应/断线/重启/fallback；受限无权限只text且对应真实项未验，不能默认通过。 |
+| S5.06 记录首次体验与多读者成本 | 同cut定位问题/局部返工演示、图与text理解成本按实际N/场景记录；轮询退避/锁/构帧/布局/内存CPU与32客户端由真实输入测量，S6再组合。 | test_process_viewer_http.py/test_process_viewer_lifecycle.py及实际browser报告，完整O14/O15独立核/用户门，无窗口批准通道。 |
+
+本片消费[RC1](read-contract.json)的精确Query/cut/Frame/覆盖/独立assessment/HTTP形状；
+未知字段/错Ref/分页裁剪/当前评估分离均为契约反例，未通过不得沿模糊别名补实现。
+
+## 3. 验证入口、复用与跨片接线
+
+本片明确新增/适配的验证目标为：`test_process_viewer_http.py`, `test_process_viewer_lifecycle.py`, `dev/check_process_viewer.py`。
+运行包测试用共同面的dev.run_tests入口/本文件给出的pattern；新增dev脚本按[TT v1](test-tools.md)固定argv实现/运行，现有脚本按已核原参数、合成新路径和工具供应运行。
+正式收集每个实际argv/源码/输入/环境/exit/输出，不把尚不存在的测试文件或脚本当作已运行。
+复用：原SQLite事务/提交不确定性、Content/Member/Snapshot值算法、认证文档、资源单源及公开接口行为反例；改变事实负载/领域消费点须真实重验，不能只复用旧成绩。
+本片依赖/共享约束按总计划IF01–11与MC3；具体字段/文件/命名以共同规格为准；S5出口变化拉回受影响后片及已消费接口独立重验。
+
+## 4. 失败、恢复与责任
+
+任一步缺资料/工具/授权、输入身份漂移、结果失败或unknown，保留原回执并停对应工作件；不继续下游、不默认通过。
+实现偏差按原规格修复并独立重验；若需改字段/版本/约束，先修订MC及影响片并重过相关门/汇合；权限/一致性/语义新选择回FDP，技术候选变更回技术门。
+无法取得实际平台/浏览器/模型证据只记未执行/范围，缺必需出口阻片门或相应接受，不靠mock/旧数据/自动降级抹平。
+主库已提交而展示/导出/记录后续失败，保留事实/原Call/未知，禁止盲重做外部效果。恢复从原源/新home/已核cut，不重置业务旧库或原设计。
+发现机械化按原AWM分类处置，B-IN/B-PL和两技术观察各依共同清单持续承接；未实现检查件不记完成。
+
+## 5. 本片过门
+
+独立报告须对MS-C01–12和S5每步检查点给结论、实际读/禁读轨迹、真实工具回执和限界；本片所有O输出有步骤承接。
+用户本片门只核定机械计划，尚不授执行。所有七片计划通过后，另交五面接口清单及正反承接的执行前全片汇合；不把本片dependency声明当该清单。
+组件产出/独立初判/用户门/落地四种状态分开，未裁定保持等待。

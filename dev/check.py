@@ -4,6 +4,7 @@ import ast
 import fnmatch
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tomllib
@@ -31,10 +32,59 @@ HISTORICAL_DOC_ROOTS = (
     "docs/optimization/2026-11-use-feedback",
     "docs/optimization/2026-11-implementation/handoff",
 )
+BYTE_EXACT_ROOTS = (
+    "dev/vendor/",
+    "dev/model_profiles/",
+    "dev/viewer_sources/",
+    "docs/plans/",
+    "docs/optimization/",
+    "docs/audit/",
+    "docs/development/notes/",
+)
+BYTE_ATTRIBUTES = ("text", "eol", "ident", "filter", "working-tree-encoding")
+
+
+def byte_attribute_checks(root: Path, files: list[Path]) -> list[str]:
+    names = sorted(
+        path.relative_to(root).as_posix()
+        for path in files
+        if path.suffix == ".source" or path.relative_to(root).as_posix().startswith(BYTE_EXACT_ROOTS)
+    )
+    if not names:
+        return ["No byte-exact authority inputs were discovered"]
+    git_program = shutil.which("git")
+    if git_program is None:
+        return ["Git is required to verify byte-exact authority attributes"]
+    result = subprocess.run(
+        [git_program, "check-attr", "-z", "--stdin", *BYTE_ATTRIBUTES],
+        cwd=root,
+        input=b"\0".join(name.encode("utf-8") for name in names) + b"\0",
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode or not result.stdout.endswith(b"\0"):
+        return ["Effective Git byte attributes could not be verified"]
+    parts = result.stdout[:-1].split(b"\0")
+    if len(parts) != len(names) * len(BYTE_ATTRIBUTES) * 3:
+        return ["Effective Git byte attribute coverage is incomplete"]
+    expected = {(name, attribute) for name in names for attribute in BYTE_ATTRIBUTES}
+    errors = []
+    for index in range(0, len(parts), 3):
+        name, attribute, value = (part.decode("utf-8") for part in parts[index : index + 3])
+        key = (name, attribute)
+        if key not in expected:
+            errors.append("Unexpected or duplicate effective Git attribute: " + str(key))
+        else:
+            expected.remove(key)
+        if value != "unset":
+            errors.append(f"Byte-exact authority allows a Git projection: {name}: {attribute}={value}")
+    if expected:
+        errors.append("Effective Git byte attribute coverage is incomplete")
+    return errors
 
 
 def project_files() -> list[Path]:
-    result = []
+    result: list[Path] = []
     for base, directories, files in os.walk(ROOT):
         directories[:] = [
             name for name in directories if name not in IGNORED and not name.endswith(".egg-info")
@@ -54,7 +104,9 @@ def structural_checks() -> list[str]:
         for surface in surfaces
         if not surface.is_dir() or not list(surface.rglob(config["tests"]["pattern"]))
     )
-    for path in project_files():
+    files = project_files()
+    errors.extend(byte_attribute_checks(ROOT, files))
+    for path in files:
         if path.suffix == ".py":
             source = path.read_text(encoding="utf-8")
             ast.parse(source, filename=str(path))
@@ -91,7 +143,7 @@ def main() -> int:
         for surface in config["tests"]["surfaces"]
     ] + config["checks"]["commands"]
     for arguments in commands:
-        result = subprocess.run([sys.executable, *arguments], cwd=ROOT, check=False)
+        result = subprocess.run([sys.executable, "-B", *arguments], cwd=ROOT, check=False)
         if result.returncode:
             return result.returncode
     core_lines = sum(

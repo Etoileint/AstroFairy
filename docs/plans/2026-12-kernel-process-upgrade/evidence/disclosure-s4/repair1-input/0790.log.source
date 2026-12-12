@@ -1,0 +1,22 @@
+RET504 Unnecessary assignment to `observed` before `return` statement
+   --> skills/fairy/scripts/astrofairy/_share_files.py:170:24
+    |
+168 |                 os.close(closing)
+169 |                 observed = {"path": str(path), "status": "created" if created else "verified-existing"}
+170 |                 return observed
+    |                        ^^^^^^^^
+171 |             finally:
+172 |                 if descriptor is not None:
+    |
+help: Remove unnecessary assignment
+    |
+168 |                 os.close(closing)
+    -                 observed = {"path": str(path), "status": "created" if created else "verified-existing"}
+    -                 return observed
+169 +                 return {"path": str(path), "status": "created" if created else "verified-existing"}
+170 |             finally:
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+Found 1 error.
+1 unsafe fix available with `--fix --unsafe-fixes`.

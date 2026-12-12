@@ -1,0 +1,23 @@
+{
+  "step_id": "S2.01-07",
+  "name": "native-smoke",
+  "source_inventory": "sources.json",
+  "input_inventory": "artifacts/s2-regression-scope.json and approved mechanical-v4; original input/spec source identities separately frozen",
+  "argv": [
+    ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "dev/smoke_task.py",
+    "--home",
+    "/home/HUAWEI/Program/AstroFairy/.evaluation/kernel-process/afkg-20261209/s2/formal-r1/smoke/home",
+    "--trace",
+    "/home/HUAWEI/Program/AstroFairy/.evaluation/kernel-process/afkg-20261209/s2/formal-r1/smoke/trace.json"
+  ],
+  "environment": "environment.json",
+  "started_at": "2026-12-09T18:21:14.738964+00:00",
+  "ended_at": "2026-12-09T18:22:29.503007+00:00",
+  "exit_code": 0,
+  "stdout": "Native task smoke passed: {'task': '7f774a3e56da4e7b9c5ea64ce63c73e2', 'state': 'validated', 'seq': 10, 'files': ['result.txt'], 'bag': '<project>/.evaluation/kernel-process/afkg-20261209/s2/formal-r1/smoke/home/deliveries/7f774a3e56da4e7b9c5ea64ce63c73e2/10'}\n",
+  "stderr": "",
+  "source_unchanged": true,
+  "limits": "Executor observation only. Full runtime includes all pending S3/S4 domain rows and any actual S2 failures; not overall product acceptance or independent judgment."
+}

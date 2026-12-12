@@ -1,0 +1,71 @@
+{
+  "recorded_at": "2026-12-09T11:52:24.971726+00:00",
+  "object": "AFKG-EX-S1 v1",
+  "role": "executor",
+  "unit": "/root",
+  "predecessor": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s1-executor-receipt-r2.json",
+    "sha256": "1e93ea34729bbb6dfc04ff2836989fcbdd8b25b01329603eacd0eff291034995"
+  },
+  "source_inventory": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-selfcheck-r4/sources.json",
+  "source_inventory_sha256": "8ab5277a28dbe4a8756b7a2c6d8640410689808ffb57f82a02d71b0917e6b726",
+  "tested_sources_still_match": true,
+  "actual_tools": {
+    "results": [
+      {
+        "name": "process-components",
+        "exit_code": 0,
+        "source_unchanged": true
+      },
+      {
+        "name": "maintenance-components",
+        "exit_code": 1,
+        "source_unchanged": true
+      },
+      {
+        "name": "ruff",
+        "exit_code": 0,
+        "source_unchanged": true
+      },
+      {
+        "name": "format",
+        "exit_code": 0,
+        "source_unchanged": true
+      },
+      {
+        "name": "mypy",
+        "exit_code": 0,
+        "source_unchanged": true
+      }
+    ],
+    "source_unchanged": true,
+    "limits": "Observed statuses, not independent review or user acceptance. Original failures preserved."
+  },
+  "observed_test_summaries": {
+    "process-components": {
+      "exit_code": 0,
+      "unittest_summary": [
+        "Ran 53 tests in 33.699s",
+        "OK"
+      ]
+    },
+    "maintenance-components": {
+      "exit_code": 1,
+      "unittest_summary": [
+        "Ran 15 tests in 17.877s",
+        "FAILED (failures=1)"
+      ]
+    }
+  },
+  "repair": "artifacts/s1-repair-r1-v4.json",
+  "state": "F01 independently rechecked; F02 corrected and sent for independent recheck; formal report/user gate not yet delivered",
+  "current_independent_input": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v4/manifest.json",
+    "files": 285,
+    "sha256": "08966ddcced38d884c29a2cd74253eb1d8f63a1f20eb2a277d722456bf94e096",
+    "TT1_actual_exit": 0,
+    "tool": "bb6cbb"
+  },
+  "historical_full_product_checks": "Original r2 canonical319/249 not_ready errors/1conditional skip and development83/2 business-start failures remain only original source observations. No full-product green claim or unperformed rerun against v4. S6 still carries full integration.",
+  "limits": "Only impacted process/maintenance/style/type rerun. Four changed product/test paths, no schema/hash algorithm/accepted budget/permission change; writer transaction/unknown behavior retained. No service/browser/model/business data or new installation/commit/push/release."
+}

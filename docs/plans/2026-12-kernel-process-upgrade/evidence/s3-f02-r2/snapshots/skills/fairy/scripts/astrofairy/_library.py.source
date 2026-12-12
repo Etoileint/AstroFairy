@@ -1,0 +1,265 @@
+from __future__ import annotations
+
+from copy import deepcopy
+from typing import TYPE_CHECKING, Any, cast
+
+from astrofairy._contracts import canonical, content_ref, criteria_value, parse_json
+from astrofairy._errors import FairyError
+from astrofairy._graph import CommitAuthority, Owner, RecordRef, library_slot, require_library_runtime
+from astrofairy._graph_batch import GraphBatch
+from astrofairy._limits import LIMITS
+from astrofairy._package_codec import KINDS, PACKAGE_FORMAT, local_references, package_value, proposal_value
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from astrofairy._graph import Commit, GraphHistory
+    from astrofairy._store import Store
+
+ASSET_STATES = frozenset({"candidate", "trial", "stable", "retired"})
+MAX_SEARCH_RESULTS = LIMITS.search_max_results
+
+
+def validation_criteria(candidate_ref: str | None = None) -> list[dict[str, Any]]:
+    return criteria_value(
+        [
+            {
+                "id": "package-json",
+                "description": "Package parses as strict JSON",
+                "checker": "json",
+                "origin": "policy",
+                "basis": "Workshop asset adoption policy",
+                "scope": "content",
+                "target": candidate_ref,
+            },
+            {
+                "id": "asset-fitness",
+                "description": (
+                    "Evidence supports the claimed benefit and scope; instructions, inputs, "
+                    "dependencies and completion conditions are usable"
+                ),
+                "checker": "semantic",
+                "origin": "policy",
+                "basis": "Workshop asset adoption policy",
+                "scope": "member",
+                "target": "candidate.json",
+            },
+        ]
+    )
+
+
+class LibraryView:
+    """Verified candidate values and quality heads; no mutable asset truth or retrieval index."""
+
+    def __init__(self, history: GraphHistory, read: Callable[[str], bytes]) -> None:
+        self.history = history
+        self.packages: dict[str, dict[str, Any]] = {}
+        self.occurrences: dict[str, list[dict[str, Any]]] = {}
+        self._qualities: dict[str, dict[str, Any]] = {}
+        records = history.records()
+        history.consume(len(records))
+        heads: dict[str, dict[str, dict[str, str]]] = {}
+        for record in records:
+            if record["kind"] != "asset.package":
+                continue
+            ref = record["value"]["package_ref"]
+            raw = read(ref)
+            value = package_value(parse_json(raw.decode("utf-8")))
+            if canonical(value) != raw or value["scope"] != record["owner"].get("scope"):
+                raise FairyError("integrity_failure", "Library package has inconsistent bytes or scope")
+            self.packages[ref] = value
+            self.occurrences.setdefault(ref, []).append(record["ref"])
+        for ref, package in self.packages.items():
+            owner = Owner("library", package["scope"])
+            if package["scope"] not in heads:
+                heads[package["scope"]] = history.semantic_heads(owner.value())
+            quality = heads[package["scope"]].get(library_slot("q", {"package_ref": ref}))
+            if quality is None:
+                raise FairyError("integrity_failure", "A package requires its declared current quality head")
+            record = history.record(quality)
+            if record["kind"] != "asset.quality":
+                raise FairyError("integrity_failure", "A package quality head has the wrong record kind")
+            self._qualities[ref] = {**record, "ref": quality}
+
+    def get(self, ref: str) -> dict[str, Any]:
+        content_ref(ref, "package reference")
+        package = self.packages.get(ref)
+        if package is None:
+            raise FairyError("missing", "Package is absent from this verified Library cut")
+        return deepcopy(package)
+
+    def status(self, ref: str) -> str:
+        self.get(ref)
+        status = str(self._qualities[ref]["value"]["status"])
+        if status != "candidate":
+            require_library_runtime()
+        return status
+
+    def record(self, ref: str) -> dict[str, Any]:
+        self.get(ref)
+        quality = self._qualities[ref]
+        links = [
+            edge
+            for edge in self.history.relations(anchor=quality["ref"])
+            if edge["kind"] == "asset.quality.package"
+        ]
+        if len(links) != 1 or links[0]["target"] not in self.occurrences[ref]:
+            raise FairyError("integrity_failure", "Quality must bind the exact package occurrence")
+        target = links[0]["target"]
+        return {**self.history.record(target), "ref": target}
+
+    def head(self, scope: str, name: str) -> str | None:
+        for ref, value in self.packages.items():
+            if value["scope"] == scope and value["name"] == name:
+                self.status(ref)
+        return None
+
+    def governance(self, scope: str | None, kind: str | None) -> list[dict[str, Any]]:
+        if scope is not None and scope not in {"personal", "team"}:
+            raise FairyError("invalid", "Unknown Library scope")
+        if kind is not None and kind not in KINDS:
+            raise FairyError("invalid", "Unknown asset kind")
+        for ref, value in self.packages.items():
+            if (scope is None or value["scope"] == scope) and (kind is None or value["kind"] == kind):
+                self.status(ref)
+        return []
+
+
+class Library:
+    def __init__(self, store: Store, search: Any | None = None) -> None:
+        self.store = store
+        self.search_index = search
+
+    def view(self, history: GraphHistory | None = None) -> LibraryView:
+        return LibraryView(self.store.graph() if history is None else history, self.store.get)
+
+    def status(self, ref: str) -> str:
+        return self.view().status(ref)
+
+    def head(self, scope: str, name: str) -> str | None:
+        return self.view().head(scope, name)
+
+    def get(self, ref: str) -> dict[str, Any]:
+        return self.view().get(ref)
+
+    def governance(self, scope: str | None = None, kind: str | None = "constraint") -> list[dict[str, Any]]:
+        return self.view().governance(scope, kind)
+
+    def propose(self, value: dict[str, Any]) -> str:
+        normalized = proposal_value(value)
+        owner = Owner("library", normalized["scope"])
+        citations = local_references(normalized)
+        result: dict[str, str] = {}
+
+        def build(history: GraphHistory) -> Commit:
+            view = self.view(history)
+            versions = [
+                item["version"]
+                for item in view.packages.values()
+                if item["scope"] == normalized["scope"] and item["name"] == normalized["name"]
+            ]
+            base = view.head(normalized["scope"], normalized["name"])
+            package = package_value(
+                {
+                    **normalized,
+                    "format": PACKAGE_FORMAT,
+                    "version": max(versions, default=0) + 1,
+                    "base": base,
+                }
+            )
+            data = canonical(package)
+            ref = self.store.put(data)
+            batch = GraphBatch(history, writes=(owner,))
+            content = batch.add(owner, "package-content", "content", {"ref": ref, "bytes": len(data)})
+            occurrence = batch.add(
+                owner, "package", "asset.package", {"package_ref": ref, "origin": "proposed"}
+            )
+            batch.link(occurrence, "package_content", content)
+            if base is not None:
+                batch.link(occurrence, "base", view.record(base)["ref"])
+            for citation in citations:
+                history.record(citation)
+                batch.link(occurrence, "cites", citation)
+            quality = batch.add(owner, "quality", "asset.quality", {"status": "candidate"})
+            batch.link(quality, "package", occurrence)
+            batch.select(owner, library_slot("q", {"package_ref": ref}), quality, basis=[occurrence])
+            result["ref"] = ref
+            return batch.seal()
+
+        try:
+            self.store.commit(
+                build,
+                authority=CommitAuthority(
+                    frozenset({"package"}),
+                    frozenset(),
+                    frozenset({owner}),
+                    records=frozenset(RecordRef.parse(ref) for ref in citations),
+                ),
+            )
+        except FairyError as exc:
+            if "ref" not in result:
+                raise
+            details = dict(exc.details or {})
+            details.setdefault("committed", False)
+            details.update(
+                ref=result["ref"],
+                operation="propose",
+                recovery={
+                    "command": "assets inspect " + result["ref"],
+                    "inspect_before_retry": True,
+                    "repropose": False,
+                },
+            )
+            raise FairyError(exc.code, exc.message, details=details) from exc
+        return result["ref"]
+
+    def adopt(self, ref: str, task: str, status: str = "trial") -> None:
+        self.get(ref)
+        _ = (task, status)
+        require_library_runtime()
+
+    def retire(self, ref: str) -> None:
+        self.get(ref)
+        require_library_runtime()
+
+    def prepare(self) -> dict[str, Any]:
+        prepare = getattr(self.search_index, "prepare", None)
+        if not callable(prepare):
+            raise FairyError(
+                "search_not_ready", "The configured search backend does not implement explicit preparation"
+            )
+        return cast("dict[str, Any]", prepare())
+
+    def search_page(
+        self,
+        query: str,
+        limit: int = LIMITS.search_default_limit,
+        scope: str | None = None,
+        kind: str | None = None,
+        cursor: str | None = None,
+        *,
+        refresh: bool = False,
+    ) -> dict[str, Any]:
+        _ = (query, limit, scope, kind, cursor, refresh)
+        require_library_runtime()
+
+    def search(
+        self,
+        query: str,
+        limit: int = LIMITS.search_default_limit,
+        scope: str | None = None,
+        kind: str | None = None,
+        *,
+        refresh: bool = False,
+    ) -> list[dict[str, Any]]:
+        return cast(
+            "list[dict[str, Any]]", self.search_page(query, limit, scope, kind, refresh=refresh)["matches"]
+        )
+
+    def export(self, ref: str) -> bytes:
+        _ = ref
+        require_library_runtime()
+
+    def import_bundle(self, data: bytes) -> str:
+        _ = data
+        require_library_runtime()

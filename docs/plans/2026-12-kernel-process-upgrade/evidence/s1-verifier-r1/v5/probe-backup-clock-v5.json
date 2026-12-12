@@ -1,0 +1,18 @@
+{
+  "name": "probe-backup-clock-v5",
+  "argv": "[\"<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python\", \"-B\", \".evaluation/kernel-process/afkg-20261209/s1/verifier-r1/v5/probe_backup_clock_v5.py\"]",
+  "cwd": "ASTROFAIRY_ROOT",
+  "environment": {
+    "TMPDIR": ".evaluation/kernel-process/afkg-20261209/s1/verifier-r1/v5/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "interpreter": ".evaluation/kernel-process/afkg-20261209/env/bin/python"
+  },
+  "input_manifest_sha256": "5d5840ea19975f69ec5cfbb580e5aa9c8d44a4752ca0e01278a24b4a977dab94",
+  "source_inventory": "Exact current289 source/snapshot manifest; selected argv/import closure only; initial identity d7c099.",
+  "started_at_utc": "2026-12-09T11:56:44.652507+00:00",
+  "ended_at_utc": "2026-12-09T11:56:49.822923+00:00",
+  "elapsed_seconds": 5.171237563015893,
+  "exit_code": 0,
+  "stdout": "{\"normal_backup_verified\": true, \"metadata_preflight_did_not_consume_injected_clock\": true, \"backup_deadline_clock_calls\": 2, \"actual_error\": \"storage_busy\", \"real_partial_database_exists\": true, \"no_manifest_published\": true, \"source_bytes_identical\": true, \"process_monotonic_unchanged\": true, \"scope\": \"real SQLite backup/progress only, no Workshop or domain end-to-end acceptance\"}\n",
+  "stderr": ""
+}

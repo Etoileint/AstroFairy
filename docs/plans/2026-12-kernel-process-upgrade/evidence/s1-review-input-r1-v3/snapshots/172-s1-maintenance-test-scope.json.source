@@ -1,0 +1,96 @@
+{
+  "original_source": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-baseline/skills/fairy/scripts/astrofairy/tests/test_maintenance.py.source",
+  "original_sha256": "e81af56d9d23c46094685adba98bdefa8fecb6d5e85d91c550693bf79b8af758",
+  "new_source": "skills/fairy/scripts/astrofairy/tests/test_maintenance.py",
+  "preserved_counterexamples": [
+    {
+      "original_test": "test_learning_decisions_and_partial_delivery_restore_with_typed_links",
+      "adapted_test": "test_learning_decisions_and_partial_delivery_restore_with_typed_links",
+      "scope": "S1 real typed graph/store/maintenance mechanisms with synthetic fixture facts; does not claim actual Workshop or Library business execution",
+      "remaining_domain_regressions": [
+        "S2 actual Workshop command/Call lifecycle",
+        "S3 actual learning/publication/delivery integrations",
+        "S4 actual asset governance integration",
+        "S6 real end-to-end recovery"
+      ]
+    },
+    {
+      "original_test": "test_unknown_event_kind_and_uncaptured_progress_ref_are_rejected",
+      "adapted_test": "test_unknown_event_kind_and_uncaptured_progress_ref_are_rejected",
+      "scope": "S1 real typed graph/store/maintenance mechanisms with synthetic fixture facts; does not claim actual Workshop or Library business execution",
+      "remaining_domain_regressions": []
+    },
+    {
+      "original_test": "test_absent_archive_is_allowed",
+      "adapted_test": "test_absent_archive_is_allowed",
+      "scope": "S1 real typed graph/store/maintenance mechanisms with synthetic fixture facts; does not claim actual Workshop or Library business execution",
+      "remaining_domain_regressions": []
+    },
+    {
+      "original_test": "test_dangling_archive_is_not_omitted",
+      "adapted_test": "test_dangling_archive_is_not_omitted",
+      "scope": "S1 real typed graph/store/maintenance mechanisms with synthetic fixture facts; does not claim actual Workshop or Library business execution",
+      "remaining_domain_regressions": []
+    },
+    {
+      "original_test": "test_single_event_reply_uses_one_verified_prestate_and_exact_commit_sequence",
+      "adapted_test": "test_single_event_reply_uses_one_verified_prestate_and_exact_commit_sequence",
+      "scope": "S1 real typed graph/store/maintenance mechanisms with synthetic fixture facts; does not claim actual Workshop or Library business execution",
+      "remaining_domain_regressions": [
+        "S2 actual Workshop response uses committed cut and exact sequence, not later current state"
+      ]
+    },
+    {
+      "original_test": "test_backup_restore_retains_documents_pins_pending_calls_and_delivery",
+      "adapted_test": "test_backup_restore_retains_documents_pins_pending_calls_and_delivery",
+      "scope": "S1 real typed graph/store/maintenance mechanisms with synthetic fixture facts; does not claim actual Workshop or Library business execution",
+      "remaining_domain_regressions": [
+        "S2 actual Workshop command/Call lifecycle",
+        "S3 actual learning/publication/delivery integrations",
+        "S4 actual asset governance integration",
+        "S6 real end-to-end recovery"
+      ]
+    },
+    {
+      "original_test": "test_main_first_backup_keeps_later_archive_superset",
+      "adapted_test": "test_main_first_backup_keeps_later_archive_superset",
+      "scope": "S1 real typed graph/store/maintenance mechanisms with synthetic fixture facts; does not claim actual Workshop or Library business execution",
+      "remaining_domain_regressions": []
+    },
+    {
+      "original_test": "test_failed_restore_keeps_marker_and_blocks_normal_store_before_ddl",
+      "adapted_test": "test_failed_restore_keeps_marker_and_blocks_normal_store_before_ddl",
+      "scope": "S1 real typed graph/store/maintenance mechanisms with synthetic fixture facts; does not claim actual Workshop or Library business execution",
+      "remaining_domain_regressions": []
+    },
+    {
+      "original_test": "test_manifest_mutations_existing_destination_and_missing_ref_refuse",
+      "adapted_test": "test_manifest_mutations_existing_destination_and_missing_ref_refuse",
+      "scope": "S1 real typed graph/store/maintenance mechanisms with synthetic fixture facts; does not claim actual Workshop or Library business execution",
+      "remaining_domain_regressions": []
+    },
+    {
+      "original_test": "test_linked_backup_file_is_refused",
+      "adapted_test": "test_linked_backup_file_is_refused",
+      "scope": "S1 real typed graph/store/maintenance mechanisms with synthetic fixture facts; does not claim actual Workshop or Library business execution",
+      "remaining_domain_regressions": []
+    },
+    {
+      "original_test": "test_typed_locator_archive_and_asset_metadata_corruption_refuse",
+      "adapted_test": "test_typed_locator_archive_and_asset_metadata_corruption_refuse",
+      "scope": "S1 real typed graph/store/maintenance mechanisms with synthetic fixture facts; does not claim actual Workshop or Library business execution",
+      "remaining_domain_regressions": [
+        "S4 semantic asset quality/choice/activation counterexamples",
+        "S6 recovery over actual domain-built facts"
+      ]
+    },
+    {
+      "original_test": "test_backup_deadline_preserves_partial_without_manifest_and_source_bytes",
+      "adapted_test": "test_backup_deadline_preserves_partial_without_manifest_and_source_bytes",
+      "scope": "S1 real typed graph/store/maintenance mechanisms with synthetic fixture facts; does not claim actual Workshop or Library business execution",
+      "remaining_domain_regressions": []
+    }
+  ],
+  "no_skips_or_check_weakening": true,
+  "limits": "Twelve original tests retain names and mechanism counterexamples. Domain fixture creation bypasses not-ready Workshop/Library; three additional mechanism cases do not discharge deferred S2-S6 integrations. Original full source remains retained."
+}

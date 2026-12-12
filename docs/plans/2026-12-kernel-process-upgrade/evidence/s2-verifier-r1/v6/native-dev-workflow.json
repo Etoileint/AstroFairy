@@ -1,0 +1,49 @@
+{
+  "name": "native-dev-workflow",
+  "argv": [
+    "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "dev.run_tests",
+    "dev/tests",
+    ".",
+    "test_process_workflow.py"
+  ],
+  "cwd": ".evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/source-image",
+  "environment": {
+    "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/python-cache",
+    "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/ruff-cache",
+    "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/origin-hooks-v2:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/source-image/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/source-image",
+    "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/source-image",
+    "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/origin-logs",
+    "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6",
+    "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v6/model-cache-no-real-model",
+    "ORT_DISABLE_TELEMETRY": "1"
+  },
+  "real_model_opt_in_removed": false,
+  "inherited_model_cache_overridden_without_opening_external_path": false,
+  "source_inventory": {
+    "manifest_sha256": "b22996c73dd6fc8e9f9396735f23470b52ab339b0338ecdc1f0c0544750afb37",
+    "current_sources": 341,
+    "snapshot_sides": 341,
+    "live_snapshot_image_preflight": true,
+    "source_image_identity": "source-image-identity.json"
+  },
+  "started_at_utc": "2026-12-09T19:56:43.014239+00:00",
+  "ended_at_utc": "2026-12-09T19:56:44.412164+00:00",
+  "elapsed_seconds": 1.3979453780921176,
+  "timeout_seconds": 180,
+  "timed_out": false,
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_b_cv01_o02_missing_s003_cannot_pass_on_output_name_alone (dev.tests.test_process_workflow.ProcessWorkflowTests.test_b_cv01_o02_missing_s003_cannot_pass_on_output_name_alone) ... ok\ntest_complete_loading_and_step_bindings_pass (dev.tests.test_process_workflow.ProcessWorkflowTests.test_complete_loading_and_step_bindings_pass) ... ok\ntest_declared_requirements_cannot_shrink_the_frozen_policy (dev.tests.test_process_workflow.ProcessWorkflowTests.test_declared_requirements_cannot_shrink_the_frozen_policy) ... ok\ntest_installed_project_metadata_matches_source_version (dev.tests.test_process_workflow.ProcessWorkflowTests.test_installed_project_metadata_matches_source_version) ... ok\ntest_missing_role_or_template_or_original_receipt_fails_closed (dev.tests.test_process_workflow.ProcessWorkflowTests.test_missing_role_or_template_or_original_receipt_fails_closed) ... ok\ntest_nonexistent_section_or_range_endpoint_fails (dev.tests.test_process_workflow.ProcessWorkflowTests.test_nonexistent_section_or_range_endpoint_fails) ... ok\ntest_offline_viewer_guard_detects_js_or_embedded_notice_loss (dev.tests.test_process_workflow.ProcessWorkflowTests.test_offline_viewer_guard_detects_js_or_embedded_notice_loss) ... ok\ntest_original_method_drift_fails (dev.tests.test_process_workflow.ProcessWorkflowTests.test_original_method_drift_fails) ... ok\ntest_public_offline_check_does_not_claim_original_verification (dev.tests.test_process_workflow.ProcessWorkflowTests.test_public_offline_check_does_not_claim_original_verification) ... ok\ntest_receipt_outside_frozen_input_or_modified_source_fails (dev.tests.test_process_workflow.ProcessWorkflowTests.test_receipt_outside_frozen_input_or_modified_source_fails) ... ok\ntest_source_path_cannot_escape_or_redirect (dev.tests.test_process_workflow.ProcessWorkflowTests.test_source_path_cannot_escape_or_redirect) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.506s\n\nOK\n",
+  "module_origin_logs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/origins-4-33d484da836c4fc388970e7443f4b5c8.json",
+      "sha256": "33e2facef298388cc864d983500667906b802e398fb5b4d4a349c67a64d52a59"
+    }
+  ],
+  "origin_limit": "Custom import guard enforces original image source for non-isolated product/dev module loads. Isolated -I-S-B commands statically use verified image paths; no whole-host source/bytecode or subject identity attestation."
+}

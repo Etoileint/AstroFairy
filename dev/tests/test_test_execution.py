@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import ast
 import subprocess
 import sys
 import tempfile
@@ -12,6 +13,26 @@ CASE = "import unittest\nclass Cases(unittest.TestCase):\n    def test_case(self
 
 
 class ExecutionTests(unittest.TestCase):
+    def test_literal_python_child_prefixes_disable_bytecode_before_entrypoint(self) -> None:
+        for base in (ROOT / "dev", ROOT / "skills/fairy/scripts"):
+            for path in base.rglob("*.py"):
+                if "model_profiles" in path.parts or "__pycache__" in path.parts:
+                    continue
+                for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+                    if not isinstance(node, ast.List) or not node.elts:
+                        continue
+                    if ast.unparse(node.elts[0]) not in {"sys.executable", "python", "str(python)"}:
+                        continue
+                    options = []
+                    for part in node.elts[1:]:
+                        if not isinstance(part, ast.Constant) or not isinstance(part.value, str):
+                            break
+                        if part.value in {"-m", "-c"} or not part.value.startswith("-"):
+                            break
+                        options.append(part.value)
+                    with self.subTest(path=path.relative_to(ROOT), line=node.lineno):
+                        self.assertIn("-B", options)
+
     def fixture(self, files: dict[str, str]) -> subprocess.CompletedProcess[str]:
         directory = ROOT / ".test-runs"
         directory.mkdir(exist_ok=True)

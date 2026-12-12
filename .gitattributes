@@ -1,5 +1,12 @@
 * text=auto eol=lf
-dev/runtime_snapshots/*.source -text
-dev/search_snapshots/*.source -text
+# Hash-bound inputs and frozen project records retain their issued bytes.
+*.source -text -eol -ident -filter -working-tree-encoding
+dev/vendor/** -text -eol -ident -filter -working-tree-encoding
+dev/model_profiles/** -text -eol -ident -filter -working-tree-encoding
+dev/viewer_sources/** -text -eol -ident -filter -working-tree-encoding
+docs/plans/** -text -eol -ident -filter -working-tree-encoding
+docs/optimization/** -text -eol -ident -filter -working-tree-encoding
+docs/audit/** -text -eol -ident -filter -working-tree-encoding
+docs/development/notes/** -text -eol -ident -filter -working-tree-encoding
 # Unified diff context has a required prefix on otherwise empty lines.
 dev/vendor/bagit-1.9.0/*.patch whitespace=-blank-at-eol

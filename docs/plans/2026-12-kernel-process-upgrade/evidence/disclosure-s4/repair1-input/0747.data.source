@@ -1,0 +1,61 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import subprocess
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+
+root = Path('.evaluation/kernel-process/afkg-disclosure-s4-next')
+evidence = Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4')
+python = '.evaluation/kernel-process/afkg-20261209/env/bin/python'
+stamp = datetime.now(UTC).strftime('%Y%m%dT%H%M%S%fZ')
+env = dict(os.environ, ORT_DISABLE_TELEMETRY='1', PYTHONDONTWRITEBYTECODE='1', TMPDIR=str((root/'tmp').absolute()))
+assert not env.get('ASTROFAIRY_TEST_E5') and not env.get('ASTROFAIRY_VERIFY_MODEL')
+package = Path('skills/fairy/scripts/astrofairy')
+sources = {p for base in (package, Path('dev')) for p in base.rglob('*') if p.is_file() and p.suffix in {'.py','.json','.toml'} and '__pycache__' not in p.parts and 'model_profiles' not in p.parts}
+sources.update(Path(p) for p in ('LICENSE','pyproject.toml','governance.toml','requirements-dev.lock','skills/fairy/scripts/astrofairy.egg-info/PKG-INFO','skills/fairy/scripts/fairy.py','skills/fairy/scripts/astrofairy.egg-info/SOURCES.txt','skills/fairy/LICENSE','skills/fairy/scripts/requirements-runtime.lock','skills/fairy/scripts/requirements-search.lock','skills/fairy/scripts/requirements-delivery.lock','dev/search-requirements.in','.claude-plugin/plugin.json','.claude-plugin/marketplace.json'))
+sources.update(p for base in ('dev/runtime_snapshots','dev/search_snapshots','dev/delivery_snapshots') for p in Path(base).rglob('*') if p.is_file())
+sources.add(Path('MANIFEST.in'))
+sources.update(p for base in ('dev/viewer_sources','skills/fairy/scripts/astrofairy/viewer_static') for p in Path(base).rglob('*') if p.is_file())
+sources.update(p for p in root.glob('*.py'))
+inventory=[]
+for p in sorted(sources):
+    if not p.is_file(): continue
+    raw=p.read_bytes(); identity=hashlib.sha256(raw).hexdigest()
+    saved=root/'source-images'/identity
+    saved.parent.mkdir(exist_ok=True)
+    if not saved.exists(): saved.write_bytes(raw)
+    inventory.append({'path':str(p),'bytes':len(raw),'sha256':identity,'copy':str(saved)})
+receipt={'UTC':datetime.now(UTC).isoformat(),'sources':inventory,'env':{k:env.get(k) for k in ('ORT_DISABLE_TELEMETRY','PYTHONDONTWRITEBYTECODE','TMPDIR','ASTROFAIRY_TEST_E5','ASTROFAIRY_VERIFY_MODEL')},'checks':[]}
+owners=['_library.py','_package_codec.py','_record_codecs.py','_store.py','_runtime.py','_cli.py','__init__.py','_sharing.py','_share_files.py','_graph.py','tests/_share_support.py','tests/test_library.py','tests/test_process_identity.py','tests/test_process_disclosure.py']
+files=[str(package/p) for p in owners]
+commands={'ruff':[python,'-B','-m','ruff','check','--no-cache',*files], 'format':[python,'-B','-m','ruff','format','--check','--no-cache',*files], 'mypy':[python,'-B','-m','mypy','--cache-dir',str(root/'mypy-cache')], 'lock':[python,'-B','dev/lock_dependencies.py','--check'], 'metadata':[python,'-B','dev/sync_metadata.py','--check']}
+targets=['process_disclosure','library','process_library','process_identity','process_learning','process_package','documents','search_contracts','maintenance','cli','process_contracts','process_plan','process_interaction','process_work','admission','reconciliation','receipt_golden','workflow']
+for name in targets:
+    commands[name]=[python,'-B',str(root/'test_runner.py'),str(package/'tests') if name!='workflow' else 'dev/tests','skills/fairy/scripts' if name!='workflow' else '.', 'test_'+name+'.py' if name!='workflow' else 'test_process_workflow.py']
+out=evidence/('checks-'+stamp+'.json')
+raw_out=root/'raw-receipts'/out.name
+assert not raw_out.exists() and not out.exists()
+def save_receipt():
+    raw=(json.dumps(receipt,indent=2)+'\n').encode('utf-8')
+    raw_out.write_bytes(raw)
+    public=raw.replace(os.fsencode(Path.cwd()),b'${PROJECT}').replace(os.fsencode(Path(sys.base_prefix)),b'${STDLIB}')
+    out.write_bytes(public)
+for name in sys.argv[1:]:
+    argv=commands[name]
+    started=datetime.now(UTC).isoformat()
+    try: result=subprocess.run(argv,env=env,capture_output=True,timeout=180,check=False)
+    except subprocess.TimeoutExpired as exc:
+        receipt['checks'].append({'name':name,'argv':argv,'UTC':started,'status':'unknown','error':'TimeoutExpired'})
+        save_receipt()
+        raise
+    raw=result.stdout+result.stderr
+    log=root/(name+'-'+stamp+'.log');log.write_bytes(raw)
+    public=raw.replace(os.fsencode(Path.cwd()),b'${PROJECT}').replace(os.fsencode(Path(sys.base_prefix)),b'${STDLIB}')
+    projection=evidence/(name+'-'+stamp+'.log');projection.write_bytes(public)
+    receipt['checks'].append({'name':name,'argv':argv,'UTC':started,'UTC_end':datetime.now(UTC).isoformat(),'exit':result.returncode,'raw':str(log),'raw_bytes':len(raw),'raw_sha256':hashlib.sha256(raw).hexdigest(),'projection':str(projection),'projection_sha256':hashlib.sha256(public).hexdigest()})
+    save_receipt()
+    print(json.dumps({'name':name,'exit':result.returncode,'receipt':str(out),'tail':public.decode('utf-8',errors='replace')[-3500:]}),flush=True)

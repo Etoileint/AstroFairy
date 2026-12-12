@@ -1,0 +1,209 @@
+{
+  "format": 1,
+  "object": "AFKG-EX-S3 v1 user presentation finalization check, not usergate signature",
+  "recorded_at_utc": "2026-12-10T03:18:56.687625+00:00",
+  "ready_input": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-ready-input/manifest.json",
+    "bytes": 228946,
+    "sha256": "0a5f1a835185f8da140c8379e53be05755b4cf9b2830e254fa2457bcc8d217f6"
+  },
+  "file_count": 802,
+  "both_sides_checked": 1604,
+  "mismatches": [],
+  "tested_native_code_rows": 132,
+  "all_tested_rows_match_ready": true,
+  "original_method_TT1": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-ready-check.json",
+    "bytes": 350,
+    "sha256": "1efab190506ee86c1a45ce9a55aae4e57fb5dda7af55fb4edf4aef7b19df9fcf"
+  },
+  "original_method_TT1_status": {
+    "format": 1,
+    "status": "verified",
+    "exit_code": 0,
+    "errors": [],
+    "frozen_sources": 802,
+    "original_bytes_checked": true,
+    "limits": "Byte identities and recorded loading claims only; not proof of reading, understanding, semantic sufficiency or human identity. Section meaning and coverage completeness remain independently reviewed."
+  },
+  "current_checks": {
+    "note-capture": {
+      "exit_code": 0,
+      "source_unchanged": true,
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-final-offline/note-capture.json",
+        "bytes": 802,
+        "sha256": "fb67a718f8bc76acb644353be598598725b82d66180e505d13c3e0b33ba0c8ee"
+      }
+    },
+    "note-index": {
+      "exit_code": 0,
+      "source_unchanged": true,
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-final-offline/note-index.json",
+        "bytes": 737,
+        "sha256": "072997545d8e281b60b27c9659722d3824bdb11c83fcf04522d38e86176c94be"
+      }
+    },
+    "notes": {
+      "exit_code": 0,
+      "source_unchanged": true,
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-final-offline/notes.json",
+        "bytes": 732,
+        "sha256": "eedeb8d660eb1f2baec01a06f5d699708de4e6c4cd57a800b1d8a14d9eb17744"
+      }
+    },
+    "structure": {
+      "exit_code": 0,
+      "source_unchanged": true,
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-final-offline/structure.json",
+        "bytes": 816,
+        "sha256": "fdb1c5fc984569f90354a969c372d3344d0ad93d5a66d76154f91abbb20acc3e"
+      }
+    },
+    "evidence": {
+      "exit_code": 0,
+      "source_unchanged": true,
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-final-offline/evidence.json",
+        "bytes": 772,
+        "sha256": "acccc07133593cd2b0699283e647104c50feb5886496b90649cfee1edc526a04"
+      }
+    },
+    "diff": {
+      "exit_code": 0,
+      "source_unchanged": true,
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-final-offline/diff.json",
+        "bytes": 774,
+        "sha256": "cda15d4d10377a86929989b59a52c458f6d7b804db69587699ead5f1727746ba"
+      }
+    },
+    "git_state_corrected_query": {
+      "exit_code": 0,
+      "source_unchanged": true,
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-final-state/git-state.json",
+        "bytes": 1161,
+        "sha256": "3f4b989cf3cfaa7ad48dc7f095bb940effa87c203c2eeabbb245e46dd466adca"
+      }
+    }
+  },
+  "administrative_probe_history": {
+    "original": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-final-offline/git-state.json",
+      "bytes": 3440,
+      "sha256": "f15f603cae8b1891e81b3e542895785e8eef55c1ca2a588d37178e597e5e226d"
+    },
+    "original_exit_code": 1,
+    "cause": "InstalledGit does not support branch --show-current. HEAD read succeeded; no source/branch mutation. Symbolic-ref --short HEAD query actually succeeded and verified same expected branch/HEAD.",
+    "corrected": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-final-state/git-state.json",
+      "bytes": 1161,
+      "sha256": "3f4b989cf3cfaa7ad48dc7f095bb940effa87c203c2eeabbb245e46dd466adca"
+    },
+    "meaning": "Administrative command compatibility only; original failure preserved, not product failure or deleted score."
+  },
+  "independent_result": {
+    "last_report": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-review-r4.json",
+      "bytes": 53104,
+      "sha256": "5d58c01d6933c52ad02c43dbfa74658420050a313d3595f298922614455d62b2"
+    },
+    "counts": {
+      "criteria_pass": 12,
+      "criteria_total": 12,
+      "steps_pass": 5,
+      "steps_total": 5,
+      "outputs_pass": 3,
+      "outputs_total": 3,
+      "new_defects": 0,
+      "new_clusters": 0,
+      "new_instances": 0,
+      "open_product_defects": 0,
+      "actual_R4_tools": 6,
+      "actual_R4_native_methods": 0,
+      "retained_R2_native_methods": 223,
+      "retained_medium_concrete_closed": 4
+    },
+    "wave": {
+      "wave": "R4",
+      "new_product_clusters": 0,
+      "new_supply_clusters": 0,
+      "old_cluster_new_instances_or_sharpenings": 0,
+      "new_defects": 0,
+      "nondefect_classification_observations": 1,
+      "new_failure_observation_clusters": 0,
+      "history": [
+        {
+          "wave": "R1",
+          "new_supply_clusters": 1,
+          "new_product_clusters": 0
+        },
+        {
+          "wave": "R2",
+          "new_product_clusters": 2,
+          "finding_items": 4,
+          "additional_instances": 2
+        },
+        {
+          "wave": "R3",
+          "new_clusters": 0
+        },
+        {
+          "wave": "R4",
+          "new_clusters": 0
+        }
+      ],
+      "consecutive_zero_new_cluster_waves": 2,
+      "N": 2,
+      "zero_signal_satisfied": true,
+      "completed_actual_waves": 4,
+      "round_budget": 7,
+      "budget_exhausted": false,
+      "severity_layering": "Observedmedium4 specificclaims repaired/reverified, currentopenblocker0/openmedium0. No newlightdefect. Knownbookkeeping/environment/tail obligations remain explicit, not erased by counts.",
+      "route_layering": "Operational review-wave N2 only. SameoneAI/unit/history does not create >=3 independentroute coreevidence, differentmodels, freshcleanroutes, or a high-level independentconvergence claim; no numeric corepromotion from repeatedgroups.",
+      "closure_recommendation": "Supported to end currentS3 operational sampling under declared source/effect/angle limits, carry dynamic-tail/rejudge duty, and submit independenttechnicalresult to user. Not automaticusergate/no remainingdefect proof.",
+      "not_waves": "429→441norm supplementation, TT1repeat, toolgroups, ownfixturesiterations, priorrepairs/refreezes or producer repeatedwholeowners.",
+      "final_authority": "Userarbiter confirms cluster/severity/stop/gate; no AI gate signature."
+    },
+    "technical_judgment": "通过（限定当前S3机制/本轮核面及明确同源承接）。MS-C12/12、五步5/5、O10–12三项3/3；本波新缺陷/簇/实例0，旧四具体闭合保留。R3/R4连续2实际零新簇支持本片操作性采样收口建议，保留动态检出/再判与同AI/实际效果限界。",
+    "limits": "Limited S3 mechanisms and explicit same-source historical inheritance, sameAI/history/platform/effect limits remain; no automaticusergate"
+  },
+  "sole_final_recording": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-s3-postreview-receipt.json",
+    "bytes": 34395,
+    "sha256": "7e6b13b83625c8e0b38b3e74a5f95f33d788c80650802bd338d052406399937f"
+  },
+  "continuity": {
+    "note": {
+      "path": "docs/development/notes/2026-12-09-kernel-graph-s3/README.md",
+      "bytes": 5438,
+      "sha256": "5444b8188c207da079d425124a68dd220ad3a18154e5a196af52c8433f50642a"
+    },
+    "state": {
+      "path": "docs/development/notes/2026-12-09-kernel-graph-s3/state.json",
+      "bytes": 5973350,
+      "sha256": "1ef71087938f73f5f093ea3254b147b7dcb9c33f16bd2acd27e8566f41f5228f"
+    },
+    "index": {
+      "path": "docs/development/notes/INDEX.md",
+      "bytes": 4330,
+      "sha256": "ceab873e3f88fe37c589181571bff54976a2967b961e1f17f0e7f10b4ba9abc9"
+    },
+    "excluded_from_ready": "Captured after presentation freeze to avoid selfreference, all current native note checks passed."
+  },
+  "user_request": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-gate-request.md",
+    "bytes": 4049,
+    "sha256": "966ab189863dd34829d6803b1bff250b81ca520c5aac5ac108f0ad326293ea72"
+  },
+  "next_scope": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-next-s4-request.md",
+    "bytes": 2503,
+    "sha256": "4a267aa8d2ce0d45d08c761c0e95d967fd22c95c21afc949019b7714c9bd5d95"
+  },
+  "state": "S3 implementation/review/soletranscription/presentationchecks complete. UserG-AFKG-EX-S3 PENDING_USER; no S4 execution, no commit/push/release; current whole390 remains exit1 with22forwardguard errors/2skip."
+}

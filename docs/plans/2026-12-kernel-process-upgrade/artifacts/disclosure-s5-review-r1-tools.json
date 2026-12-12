@@ -1,0 +1,1445 @@
+{
+  "kind": "independent_actual_tool_index",
+  "object": "AFKG-EX-DISCLOSURE-S5-001",
+  "round": "R1",
+  "unit": "/root/awm_intake_verifier",
+  "recorded_at_utc": "2026-12-11T11:14:11.947942+00:00",
+  "host_ledger": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/host-tools-final.private.json",
+    "bytes": 376381,
+    "sha256": "bc599fb2ac43373836336bd40b0fe86cd6e3238b6bfe3ab0eccc038eb41a2fc0"
+  },
+  "host_ledger_layout": "62 records preserve substantive commands/actions, tool chunks/sessions/exit/output and captured UTC; early administrative preflight rows without duplicated cmd/UTC defer to original tool call rather than fabricated timestamps. No original private method body copied.",
+  "major_actual_chunks": {
+    "v1_guard_error": "1263e5",
+    "v2_guard_image": "1a5486",
+    "environment312": "432cfb/eb3cc2",
+    "wheel_zip_os": "19b20c/833482",
+    "original_F01": "299099/b45707",
+    "F01_freeze_guard": "da3ec7",
+    "F01_recheck": "976c4e/a5f902",
+    "browser_preflight_CDP_error": "95b9e0/9965e0",
+    "corrected_preflight": "b928f0/90bcba",
+    "native_start": "a6b1b6",
+    "native_stop_workflow_error": "70a84c",
+    "complete_image": "91e3f8",
+    "remaining_real_stage": "9dc0b2/6f9467",
+    "actual_counts": "13baee",
+    "final627_guard": "0eb1f2",
+    "closure_and_resource_postcheck": "a7171b"
+  },
+  "source_images": [
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/source-index.json",
+      "bytes": 39715,
+      "sha256": "3394757e562b8f2924e8a291d0c46e49ad83f0f173e9106a7fe64e0ab907d6b5"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/source-index.json",
+      "bytes": 39715,
+      "sha256": "a8f5b6bba8a55a38c04600a011335ea5efcdc08f81c4e1e4360e7fc27f25250b"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/source-index.json",
+      "bytes": 39872,
+      "sha256": "88a91d78ac16ae694ee0b94db3bd25a817096cfe69534121addc51627ecf25e4"
+    }
+  ],
+  "runs": [
+    {
+      "name": "process_viewer_http",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_viewer_http-run.json",
+        "bytes": 4337,
+        "sha256": "9ce92e24737ec3f434e267711766a6707ecb9940605316eb47078503436e86da"
+      },
+      "full_argv_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_viewer_http-run.json#/argv",
+      "full_environment_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_viewer_http-run.json#/environment",
+      "mode_arguments_summary_not_full_argv": [
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_process_viewer_http.py"
+      ],
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "start_UTC": "2026-12-11T10:51:09.398202+00:00",
+      "end_UTC": "2026-12-11T10:51:54.867017+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "seconds": 45.47204444697127,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_viewer_http.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/projections/process_viewer_http.stdout.txt",
+          "projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_viewer_http.stderr",
+          "bytes": 3720,
+          "sha256": "b672380ec7e6f9927f2f7107423d4e42e464c58ca500787c923178c15477b3ea",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/projections/process_viewer_http.stderr.txt",
+          "projection_sha256": "b672380ec7e6f9927f2f7107423d4e42e464c58ca500787c923178c15477b3ea"
+        }
+      },
+      "actual_coordinator_origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_viewer_http-origins.json",
+        "bytes": 7971,
+        "sha256": "a75b41d3e1f011d0579c7358dd2e26ecd8d257e84fb84ec8577157d190c63778"
+      },
+      "input_manifest_sha256": "251f572bf3bd8d455035312997102a712852483f946a97d71c4b1cfa3dd492f7",
+      "actual_source_index_sha256": "a8f5b6bba8a55a38c04600a011335ea5efcdc08f81c4e1e4360e7fc27f25250b",
+      "runner_sha256": "be4fb2c599b0488e31878843ba6063b5d7d9e900ee9f0a1cd532c359d4fee574",
+      "observer_sha256": "ab36c807fbc92f9d8b9b2c7628744eb9ade05369ffbfba34604daeab8e0aa7fb",
+      "selected_methods": 17,
+      "passed_methods": 17,
+      "skipped_methods": 0
+    },
+    {
+      "name": "process_viewer_lifecycle",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_viewer_lifecycle-run.json",
+        "bytes": 4378,
+        "sha256": "6a3b440888a8bd43ecc246cf7fec3805c28b316ea686a123a90411875cf23217"
+      },
+      "full_argv_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_viewer_lifecycle-run.json#/argv",
+      "full_environment_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_viewer_lifecycle-run.json#/environment",
+      "mode_arguments_summary_not_full_argv": [
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_process_viewer_lifecycle.py"
+      ],
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "start_UTC": "2026-12-11T10:51:54.946754+00:00",
+      "end_UTC": "2026-12-11T10:52:17.940922+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "seconds": 22.997701163054444,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_viewer_lifecycle.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/projections/process_viewer_lifecycle.stdout.txt",
+          "projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_viewer_lifecycle.stderr",
+          "bytes": 3142,
+          "sha256": "5f0b6ac46641634b1288521c2f8dd9fbd2466e72436de8dc61c5b9bee0d4f1a3",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/projections/process_viewer_lifecycle.stderr.txt",
+          "projection_sha256": "5f0b6ac46641634b1288521c2f8dd9fbd2466e72436de8dc61c5b9bee0d4f1a3"
+        }
+      },
+      "actual_coordinator_origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_viewer_lifecycle-origins.json",
+        "bytes": 8679,
+        "sha256": "2b5cd077ce6c9fc71f3d1a18c289027bee8719d75ca82dbe2ca21cc598a62cb3"
+      },
+      "input_manifest_sha256": "251f572bf3bd8d455035312997102a712852483f946a97d71c4b1cfa3dd492f7",
+      "actual_source_index_sha256": "a8f5b6bba8a55a38c04600a011335ea5efcdc08f81c4e1e4360e7fc27f25250b",
+      "runner_sha256": "be4fb2c599b0488e31878843ba6063b5d7d9e900ee9f0a1cd532c359d4fee574",
+      "observer_sha256": "ab36c807fbc92f9d8b9b2c7628744eb9ade05369ffbfba34604daeab8e0aa7fb",
+      "selected_methods": 14,
+      "passed_methods": 14,
+      "skipped_methods": 0
+    },
+    {
+      "name": "process_graph_read",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_graph_read-run.json",
+        "bytes": 4329,
+        "sha256": "d8aac5c2161a91575b2e1502257b3d58dba2fcf3e19b5a18417ce6eb4fc6c6b4"
+      },
+      "full_argv_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_graph_read-run.json#/argv",
+      "full_environment_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_graph_read-run.json#/environment",
+      "mode_arguments_summary_not_full_argv": [
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_process_graph_read.py"
+      ],
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "start_UTC": "2026-12-11T10:52:18.031460+00:00",
+      "end_UTC": "2026-12-11T10:52:27.682332+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "seconds": 9.655360814998858,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_graph_read.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/projections/process_graph_read.stdout.txt",
+          "projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_graph_read.stderr",
+          "bytes": 4921,
+          "sha256": "8b59ce0d90b630de0f3194d9d114a90f5e3e5bdc2962baf2409aa0cf2a7d3af1",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/projections/process_graph_read.stderr.txt",
+          "projection_sha256": "8b59ce0d90b630de0f3194d9d114a90f5e3e5bdc2962baf2409aa0cf2a7d3af1"
+        }
+      },
+      "actual_coordinator_origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_graph_read-origins.json",
+        "bytes": 7357,
+        "sha256": "d988dd98f10c00d07ce5c315246caf296378a96279e6169e1c6f66bb4f729af1"
+      },
+      "input_manifest_sha256": "251f572bf3bd8d455035312997102a712852483f946a97d71c4b1cfa3dd492f7",
+      "actual_source_index_sha256": "a8f5b6bba8a55a38c04600a011335ea5efcdc08f81c4e1e4360e7fc27f25250b",
+      "runner_sha256": "be4fb2c599b0488e31878843ba6063b5d7d9e900ee9f0a1cd532c359d4fee574",
+      "observer_sha256": "ab36c807fbc92f9d8b9b2c7628744eb9ade05369ffbfba34604daeab8e0aa7fb",
+      "selected_methods": 23,
+      "passed_methods": 23,
+      "skipped_methods": 0
+    },
+    {
+      "name": "process_disclosure",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_disclosure-run.json",
+        "bytes": 4327,
+        "sha256": "408552aabd770dfeed8563be00c7382b9ff52af4e9d72330c1059084ec576004"
+      },
+      "full_argv_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_disclosure-run.json#/argv",
+      "full_environment_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_disclosure-run.json#/environment",
+      "mode_arguments_summary_not_full_argv": [
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_process_disclosure.py"
+      ],
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "start_UTC": "2026-12-11T10:52:27.772441+00:00",
+      "end_UTC": "2026-12-11T10:53:00.043319+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "seconds": 32.274351426051,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_disclosure.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/projections/process_disclosure.stdout.txt",
+          "projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_disclosure.stderr",
+          "bytes": 9798,
+          "sha256": "dbda399c8fb76ef68921d60ec460ef1d0d4dec8c6483db907a8a04000101420a",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/projections/process_disclosure.stderr.txt",
+          "projection_sha256": "dbda399c8fb76ef68921d60ec460ef1d0d4dec8c6483db907a8a04000101420a"
+        }
+      },
+      "actual_coordinator_origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_disclosure-origins.json",
+        "bytes": 8461,
+        "sha256": "3921ed6d20932b6cf669c9d240d51efb0c380a858893a63dd7f78d8f05e5ab5b"
+      },
+      "input_manifest_sha256": "251f572bf3bd8d455035312997102a712852483f946a97d71c4b1cfa3dd492f7",
+      "actual_source_index_sha256": "a8f5b6bba8a55a38c04600a011335ea5efcdc08f81c4e1e4360e7fc27f25250b",
+      "runner_sha256": "be4fb2c599b0488e31878843ba6063b5d7d9e900ee9f0a1cd532c359d4fee574",
+      "observer_sha256": "ab36c807fbc92f9d8b9b2c7628744eb9ade05369ffbfba34604daeab8e0aa7fb",
+      "selected_methods": 48,
+      "passed_methods": 48,
+      "skipped_methods": 0
+    },
+    {
+      "name": "process_plan",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_plan-run.json",
+        "bytes": 4282,
+        "sha256": "3d032ed55ab112203c38de11f8a387e92bc6c0e484a0410f77097f66f5c30720"
+      },
+      "full_argv_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_plan-run.json#/argv",
+      "full_environment_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_plan-run.json#/environment",
+      "mode_arguments_summary_not_full_argv": [
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_process_plan.py"
+      ],
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "start_UTC": "2026-12-11T10:53:00.129247+00:00",
+      "end_UTC": "2026-12-11T10:53:36.418310+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "seconds": 36.293680834933184,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_plan.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/projections/process_plan.stdout.txt",
+          "projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_plan.stderr",
+          "bytes": 1567,
+          "sha256": "9bc35e0fb1de40f08f13199abb8020169d611393eb87fb0ffe22bf15a44657db",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/projections/process_plan.stderr.txt",
+          "projection_sha256": "9bc35e0fb1de40f08f13199abb8020169d611393eb87fb0ffe22bf15a44657db"
+        }
+      },
+      "actual_coordinator_origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_plan-origins.json",
+        "bytes": 7355,
+        "sha256": "a7680012bf92e106447ed2c7a2dab33889ccd1fa7157b8b372fb0058352a4021"
+      },
+      "input_manifest_sha256": "251f572bf3bd8d455035312997102a712852483f946a97d71c4b1cfa3dd492f7",
+      "actual_source_index_sha256": "a8f5b6bba8a55a38c04600a011335ea5efcdc08f81c4e1e4360e7fc27f25250b",
+      "runner_sha256": "be4fb2c599b0488e31878843ba6063b5d7d9e900ee9f0a1cd532c359d4fee574",
+      "observer_sha256": "ab36c807fbc92f9d8b9b2c7628744eb9ade05369ffbfba34604daeab8e0aa7fb",
+      "selected_methods": 8,
+      "passed_methods": 8,
+      "skipped_methods": 0
+    },
+    {
+      "name": "process_interaction",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_interaction-run.json",
+        "bytes": 4338,
+        "sha256": "b7faf41d1c4e4c0d57513ad319d88453b15b3331910758df85c9750dd5a755cc"
+      },
+      "full_argv_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_interaction-run.json#/argv",
+      "full_environment_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_interaction-run.json#/environment",
+      "mode_arguments_summary_not_full_argv": [
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_process_interaction.py"
+      ],
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "start_UTC": "2026-12-11T10:53:36.507217+00:00",
+      "end_UTC": "2026-12-11T10:53:39.776273+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "seconds": 3.2727059479802847,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_interaction.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/projections/process_interaction.stdout.txt",
+          "projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_interaction.stderr",
+          "bytes": 1539,
+          "sha256": "4a7cf391a6f6e695a531d06ce8216141e62d2d61bd8c342a22cfe3ba58248927",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/projections/process_interaction.stderr.txt",
+          "projection_sha256": "4a7cf391a6f6e695a531d06ce8216141e62d2d61bd8c342a22cfe3ba58248927"
+        }
+      },
+      "actual_coordinator_origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_interaction-origins.json",
+        "bytes": 7369,
+        "sha256": "fb3ecca5cda912ec528696a8c68839cbebaf981177060d994ea0aa5cd6410eff"
+      },
+      "input_manifest_sha256": "251f572bf3bd8d455035312997102a712852483f946a97d71c4b1cfa3dd492f7",
+      "actual_source_index_sha256": "a8f5b6bba8a55a38c04600a011335ea5efcdc08f81c4e1e4360e7fc27f25250b",
+      "runner_sha256": "be4fb2c599b0488e31878843ba6063b5d7d9e900ee9f0a1cd532c359d4fee574",
+      "observer_sha256": "ab36c807fbc92f9d8b9b2c7628744eb9ade05369ffbfba34604daeab8e0aa7fb",
+      "selected_methods": 7,
+      "passed_methods": 7,
+      "skipped_methods": 0
+    },
+    {
+      "name": "process_work",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_work-run.json",
+        "bytes": 4281,
+        "sha256": "01dc1080686106e7837276fd39f337793122320999de4ea2e7285766833f8354"
+      },
+      "full_argv_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_work-run.json#/argv",
+      "full_environment_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_work-run.json#/environment",
+      "mode_arguments_summary_not_full_argv": [
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_process_work.py"
+      ],
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "start_UTC": "2026-12-11T10:53:39.871619+00:00",
+      "end_UTC": "2026-12-11T10:53:44.922820+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "seconds": 5.054752441938035,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_work.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/projections/process_work.stdout.txt",
+          "projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_work.stderr",
+          "bytes": 1679,
+          "sha256": "34cd414fe54ad7797a2aa17c0e5ba6723e719d41af10d6957ce0cf961fd6c423",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/projections/process_work.stderr.txt",
+          "projection_sha256": "34cd414fe54ad7797a2aa17c0e5ba6723e719d41af10d6957ce0cf961fd6c423"
+        }
+      },
+      "actual_coordinator_origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_work-origins.json",
+        "bytes": 7355,
+        "sha256": "4387081ca0f85a275ae24130f9084b2df4a6b07bfea099282acae7d78c95cc87"
+      },
+      "input_manifest_sha256": "251f572bf3bd8d455035312997102a712852483f946a97d71c4b1cfa3dd492f7",
+      "actual_source_index_sha256": "a8f5b6bba8a55a38c04600a011335ea5efcdc08f81c4e1e4360e7fc27f25250b",
+      "runner_sha256": "be4fb2c599b0488e31878843ba6063b5d7d9e900ee9f0a1cd532c359d4fee574",
+      "observer_sha256": "ab36c807fbc92f9d8b9b2c7628744eb9ade05369ffbfba34604daeab8e0aa7fb",
+      "selected_methods": 9,
+      "passed_methods": 9,
+      "skipped_methods": 0
+    },
+    {
+      "name": "documents",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/documents-run.json",
+        "bytes": 4257,
+        "sha256": "8e5e2b5ca8adef31a8657497e59c43366cbaf71ad3535a669b055549309d4b37"
+      },
+      "full_argv_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/documents-run.json#/argv",
+      "full_environment_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/documents-run.json#/environment",
+      "mode_arguments_summary_not_full_argv": [
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_documents.py"
+      ],
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "start_UTC": "2026-12-11T10:53:45.007522+00:00",
+      "end_UTC": "2026-12-11T10:53:50.111328+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "seconds": 5.107255306094885,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/documents.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/projections/documents.stdout.txt",
+          "projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/documents.stderr",
+          "bytes": 2068,
+          "sha256": "62c9abae651fcb61b49925911c8e359f4743c2903240a0ebdbfc6e5caeec52c7",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/projections/documents.stderr.txt",
+          "projection_sha256": "62c9abae651fcb61b49925911c8e359f4743c2903240a0ebdbfc6e5caeec52c7"
+        }
+      },
+      "actual_coordinator_origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/documents-origins.json",
+        "bytes": 7321,
+        "sha256": "d925ff8cb03cae4b85d327580672a4fa895876069f147840bd50abdfadf74551"
+      },
+      "input_manifest_sha256": "251f572bf3bd8d455035312997102a712852483f946a97d71c4b1cfa3dd492f7",
+      "actual_source_index_sha256": "a8f5b6bba8a55a38c04600a011335ea5efcdc08f81c4e1e4360e7fc27f25250b",
+      "runner_sha256": "be4fb2c599b0488e31878843ba6063b5d7d9e900ee9f0a1cd532c359d4fee574",
+      "observer_sha256": "ab36c807fbc92f9d8b9b2c7628744eb9ade05369ffbfba34604daeab8e0aa7fb",
+      "selected_methods": 11,
+      "passed_methods": 11,
+      "skipped_methods": 0
+    },
+    {
+      "name": "cli",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/cli-run.json",
+        "bytes": 4210,
+        "sha256": "efd9c67606bd702804a766f4802b96c3ce291e2f5664efbd24b746ea396e0ea1"
+      },
+      "full_argv_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/cli-run.json#/argv",
+      "full_environment_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/cli-run.json#/environment",
+      "mode_arguments_summary_not_full_argv": [
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_cli.py"
+      ],
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "start_UTC": "2026-12-11T10:53:50.206494+00:00",
+      "end_UTC": "2026-12-11T10:54:14.044044+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "seconds": 23.840975036961026,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/cli.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/projections/cli.stdout.txt",
+          "projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/cli.stderr",
+          "bytes": 3132,
+          "sha256": "7b97a6315f4d5d174cea9e9308f280c740a883266a2dabefa6ef92e9d3cc2128",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/projections/cli.stderr.txt",
+          "projection_sha256": "7b97a6315f4d5d174cea9e9308f280c740a883266a2dabefa6ef92e9d3cc2128"
+        }
+      },
+      "actual_coordinator_origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/cli-origins.json",
+        "bytes": 8449,
+        "sha256": "125bd1bf3df258136634c87b5aee8b91a870cc55cb70f20403f2002f1b23f898"
+      },
+      "input_manifest_sha256": "251f572bf3bd8d455035312997102a712852483f946a97d71c4b1cfa3dd492f7",
+      "actual_source_index_sha256": "a8f5b6bba8a55a38c04600a011335ea5efcdc08f81c4e1e4360e7fc27f25250b",
+      "runner_sha256": "be4fb2c599b0488e31878843ba6063b5d7d9e900ee9f0a1cd532c359d4fee574",
+      "observer_sha256": "ab36c807fbc92f9d8b9b2c7628744eb9ade05369ffbfba34604daeab8e0aa7fb",
+      "selected_methods": 18,
+      "passed_methods": 18,
+      "skipped_methods": 0
+    },
+    {
+      "name": "maintenance",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/maintenance-run.json",
+        "bytes": 4274,
+        "sha256": "9bc0a4f1224a0816a2aebd4f1d64550dc140d7745aa75d4a467eb63e84559888"
+      },
+      "full_argv_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/maintenance-run.json#/argv",
+      "full_environment_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/maintenance-run.json#/environment",
+      "mode_arguments_summary_not_full_argv": [
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_maintenance.py"
+      ],
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "start_UTC": "2026-12-11T10:54:14.129937+00:00",
+      "end_UTC": "2026-12-11T10:54:25.978972+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "seconds": 11.852326718973927,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/maintenance.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/projections/maintenance.stdout.txt",
+          "projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/maintenance.stderr",
+          "bytes": 2816,
+          "sha256": "573288de721801fa64b52171426ee14551e6a2d4a84ac8ed87afb6d4cab66392",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/projections/maintenance.stderr.txt",
+          "projection_sha256": "573288de721801fa64b52171426ee14551e6a2d4a84ac8ed87afb6d4cab66392"
+        }
+      },
+      "actual_coordinator_origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/maintenance-origins.json",
+        "bytes": 7531,
+        "sha256": "f4dc0000a999dee9043c328c5eb2b16343d3da54d14d7ce2ef065794cc80d637"
+      },
+      "input_manifest_sha256": "251f572bf3bd8d455035312997102a712852483f946a97d71c4b1cfa3dd492f7",
+      "actual_source_index_sha256": "a8f5b6bba8a55a38c04600a011335ea5efcdc08f81c4e1e4360e7fc27f25250b",
+      "runner_sha256": "be4fb2c599b0488e31878843ba6063b5d7d9e900ee9f0a1cd532c359d4fee574",
+      "observer_sha256": "ab36c807fbc92f9d8b9b2c7628744eb9ade05369ffbfba34604daeab8e0aa7fb",
+      "selected_methods": 15,
+      "passed_methods": 15,
+      "skipped_methods": 0
+    },
+    {
+      "name": "process_contracts",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_contracts-run.json",
+        "bytes": 4321,
+        "sha256": "4f7cb5996e1a3df757446f846ffaf53497c86ebcbb41515b945e06cddb6b7f60"
+      },
+      "full_argv_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_contracts-run.json#/argv",
+      "full_environment_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_contracts-run.json#/environment",
+      "mode_arguments_summary_not_full_argv": [
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_process_contracts.py"
+      ],
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "start_UTC": "2026-12-11T10:54:26.078716+00:00",
+      "end_UTC": "2026-12-11T10:54:30.335118+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "seconds": 4.259762026020326,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_contracts.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/projections/process_contracts.stdout.txt",
+          "projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_contracts.stderr",
+          "bytes": 3611,
+          "sha256": "46ed85c1033c17d1c94d1cc8479c572aad5ba7e25651f75c5683860938fbfc9f",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/projections/process_contracts.stderr.txt",
+          "projection_sha256": "46ed85c1033c17d1c94d1cc8479c572aad5ba7e25651f75c5683860938fbfc9f"
+        }
+      },
+      "actual_coordinator_origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/process_contracts-origins.json",
+        "bytes": 7147,
+        "sha256": "d9a0cddaba28c37751a1acd07e94973908e006fb2cccc67cb8076b03cc79c44a"
+      },
+      "input_manifest_sha256": "251f572bf3bd8d455035312997102a712852483f946a97d71c4b1cfa3dd492f7",
+      "actual_source_index_sha256": "a8f5b6bba8a55a38c04600a011335ea5efcdc08f81c4e1e4360e7fc27f25250b",
+      "runner_sha256": "be4fb2c599b0488e31878843ba6063b5d7d9e900ee9f0a1cd532c359d4fee574",
+      "observer_sha256": "ab36c807fbc92f9d8b9b2c7628744eb9ade05369ffbfba34604daeab8e0aa7fb",
+      "selected_methods": 18,
+      "passed_methods": 18,
+      "skipped_methods": 0
+    },
+    {
+      "name": "receipt_golden",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/receipt_golden-run.json",
+        "bytes": 4297,
+        "sha256": "a9da676ca9bd1c6f8e9e50603453b8bb1499cbdedd80c1ccb6ba2b054dd66792"
+      },
+      "full_argv_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/receipt_golden-run.json#/argv",
+      "full_environment_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/receipt_golden-run.json#/environment",
+      "mode_arguments_summary_not_full_argv": [
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_receipt_golden.py"
+      ],
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "start_UTC": "2026-12-11T10:54:30.431154+00:00",
+      "end_UTC": "2026-12-11T10:54:32.139369+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "seconds": 1.7115346459904686,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/receipt_golden.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/projections/receipt_golden.stdout.txt",
+          "projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/receipt_golden.stderr",
+          "bytes": 661,
+          "sha256": "bb68407da3257ca04b56c4d57780973f2d45400e0ab78d579b66868433330730",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/projections/receipt_golden.stderr.txt",
+          "projection_sha256": "bb68407da3257ca04b56c4d57780973f2d45400e0ab78d579b66868433330730"
+        }
+      },
+      "actual_coordinator_origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/receipt_golden-origins.json",
+        "bytes": 7137,
+        "sha256": "acec16f61fbe0570cc15d8c4f06b140f6e86f4fe6674df5069b26e53e9abd60c"
+      },
+      "input_manifest_sha256": "251f572bf3bd8d455035312997102a712852483f946a97d71c4b1cfa3dd492f7",
+      "actual_source_index_sha256": "a8f5b6bba8a55a38c04600a011335ea5efcdc08f81c4e1e4360e7fc27f25250b",
+      "runner_sha256": "be4fb2c599b0488e31878843ba6063b5d7d9e900ee9f0a1cd532c359d4fee574",
+      "observer_sha256": "ab36c807fbc92f9d8b9b2c7628744eb9ade05369ffbfba34604daeab8e0aa7fb",
+      "selected_methods": 3,
+      "passed_methods": 3,
+      "skipped_methods": 0
+    },
+    {
+      "name": "workflow_complete",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/workflow_complete-run.json",
+        "bytes": 4382,
+        "sha256": "517389ff6e3b63b2231fbc82f6ab969e487af2a236bad8c3868d5da3a85ce18a"
+      },
+      "full_argv_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/workflow_complete-run.json#/argv",
+      "full_environment_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/workflow_complete-run.json#/environment",
+      "mode_arguments_summary_not_full_argv": [
+        "dev.run_tests",
+        "dev/tests",
+        ".",
+        "test_process_workflow.py"
+      ],
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "start_UTC": "2026-12-11T10:56:58.003478+00:00",
+      "end_UTC": "2026-12-11T10:56:58.720218+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "seconds": 0.7201215220848098,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/workflow_complete.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/projections/workflow_complete.stdout.txt",
+          "projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/workflow_complete.stderr",
+          "bytes": 1965,
+          "sha256": "6ed54d78a20ffb47148a734f11bc59557dc0e837a6d0557c12de0cff0327d869",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/projections/workflow_complete.stderr.txt",
+          "projection_sha256": "6ed54d78a20ffb47148a734f11bc59557dc0e837a6d0557c12de0cff0327d869"
+        }
+      },
+      "actual_coordinator_origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/workflow_complete-origins.json",
+        "bytes": 7253,
+        "sha256": "70ec701a2b61b731cd1e24f45145d93967418bae02cde586da68c14799c70069"
+      },
+      "input_manifest_sha256": "251f572bf3bd8d455035312997102a712852483f946a97d71c4b1cfa3dd492f7",
+      "actual_source_index_sha256": "88a91d78ac16ae694ee0b94db3bd25a817096cfe69534121addc51627ecf25e4",
+      "runner_sha256": "be4fb2c599b0488e31878843ba6063b5d7d9e900ee9f0a1cd532c359d4fee574",
+      "observer_sha256": "ab36c807fbc92f9d8b9b2c7628744eb9ade05369ffbfba34604daeab8e0aa7fb",
+      "selected_methods": 11,
+      "passed_methods": 11,
+      "skipped_methods": 0
+    },
+    {
+      "name": "viewer_tools",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/viewer_tools-run.json",
+        "bytes": 4351,
+        "sha256": "b1335402468bdbe127b6fbd9a37fd24d1841a6e4666a6273bb3db8c5c2268bc8"
+      },
+      "full_argv_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/viewer_tools-run.json#/argv",
+      "full_environment_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/viewer_tools-run.json#/environment",
+      "mode_arguments_summary_not_full_argv": [
+        "dev.run_tests",
+        "dev/tests",
+        ".",
+        "test_process_viewer_tools.py"
+      ],
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "start_UTC": "2026-12-11T10:56:58.815111+00:00",
+      "end_UTC": "2026-12-11T10:56:59.335937+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "seconds": 0.5245183299994096,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/viewer_tools.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/projections/viewer_tools.stdout.txt",
+          "projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/viewer_tools.stderr",
+          "bytes": 1092,
+          "sha256": "dc49702b75a129ac999d7f08a63310fc5680180c21e50d47d3232313aa95139e",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/projections/viewer_tools.stderr.txt",
+          "projection_sha256": "dc49702b75a129ac999d7f08a63310fc5680180c21e50d47d3232313aa95139e"
+        }
+      },
+      "actual_coordinator_origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/viewer_tools-origins.json",
+        "bytes": 7078,
+        "sha256": "34327441cd950aea4f18a19b0e25b4140bd2a888e1d53c18953034956a3fc05c"
+      },
+      "input_manifest_sha256": "251f572bf3bd8d455035312997102a712852483f946a97d71c4b1cfa3dd492f7",
+      "actual_source_index_sha256": "88a91d78ac16ae694ee0b94db3bd25a817096cfe69534121addc51627ecf25e4",
+      "runner_sha256": "be4fb2c599b0488e31878843ba6063b5d7d9e900ee9f0a1cd532c359d4fee574",
+      "observer_sha256": "ab36c807fbc92f9d8b9b2c7628744eb9ade05369ffbfba34604daeab8e0aa7fb",
+      "selected_methods": 5,
+      "passed_methods": 5,
+      "skipped_methods": 0
+    },
+    {
+      "name": "conditional-cache-recheck",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/conditional-cache-recheck-run.json",
+        "bytes": 4238,
+        "sha256": "b7f799fd538e86a61eb5ff946136eeeaf10321b697d930d59589286b5c71eb53"
+      },
+      "full_argv_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/conditional-cache-recheck-run.json#/argv",
+      "full_environment_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/conditional-cache-recheck-run.json#/environment",
+      "mode_arguments_summary_not_full_argv": [
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/probe_conditional_cache.py"
+      ],
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "start_UTC": "2026-12-11T10:47:09.775737+00:00",
+      "end_UTC": "2026-12-11T10:47:11.441036+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "seconds": 1.6661222410621122,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/conditional-cache-recheck.stdout",
+          "bytes": 385,
+          "sha256": "1eef0bf9fdbf78c7dea47b87d1f9b869d24e55721a2a33437c1d2c18274b3eb4",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/projections/conditional-cache-recheck.stdout.txt",
+          "projection_sha256": "1eef0bf9fdbf78c7dea47b87d1f9b869d24e55721a2a33437c1d2c18274b3eb4"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/conditional-cache-recheck.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/projections/conditional-cache-recheck.stderr.txt",
+          "projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "actual_coordinator_origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/conditional-cache-recheck-origins.json",
+        "bytes": 7155,
+        "sha256": "39803143f508d26072463b8ddb3a8df551e0a8dbecb250ab65d191646404dbaa"
+      },
+      "input_manifest_sha256": "251f572bf3bd8d455035312997102a712852483f946a97d71c4b1cfa3dd492f7",
+      "actual_source_index_sha256": "a8f5b6bba8a55a38c04600a011335ea5efcdc08f81c4e1e4360e7fc27f25250b",
+      "runner_sha256": "709c5418dcd850a47efa32643983d9cbca5415959e343f6942d6c25d54029f7f",
+      "observer_sha256": null
+    },
+    {
+      "name": "browser",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/browser-run.json",
+        "bytes": 5032,
+        "sha256": "d5fe9fa1843ceb911bc42e94ca20cb1a8ff7ebab662317f6460ccc4d4e23c504"
+      },
+      "full_argv_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/browser-run.json#/argv",
+      "full_environment_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/browser-run.json#/environment",
+      "mode_arguments_summary_not_full_argv": [
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/source-image/dev/check_process_viewer.py",
+        "--python",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "--browser-python",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-20261209/browser-tool-env/bin/python",
+        "--browser-cache",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-20261209/browser-cache",
+        "--home",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/fixtures/browser-home",
+        "--out",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/browser"
+      ],
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "start_UTC": "2026-12-11T10:56:59.435640+00:00",
+      "end_UTC": "2026-12-11T10:57:30.405154+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "seconds": 30.970171144930646,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/browser.stdout",
+          "bytes": 79,
+          "sha256": "a8827245d1ee0e65567c0791e70b17d22be5b28b782dde365b4ec9eac537e752",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/projections/browser.stdout.txt",
+          "projection_sha256": "a8827245d1ee0e65567c0791e70b17d22be5b28b782dde365b4ec9eac537e752"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/browser.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/projections/browser.stderr.txt",
+          "projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "actual_coordinator_origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/browser-origins.json",
+        "bytes": 6805,
+        "sha256": "0c0c22ee1ffb0b14f4ed05790f5b4a42004e4080b91dc237b93184b5d9452cbc"
+      },
+      "input_manifest_sha256": "251f572bf3bd8d455035312997102a712852483f946a97d71c4b1cfa3dd492f7",
+      "actual_source_index_sha256": "88a91d78ac16ae694ee0b94db3bd25a817096cfe69534121addc51627ecf25e4",
+      "runner_sha256": "be4fb2c599b0488e31878843ba6063b5d7d9e900ee9f0a1cd532c359d4fee574",
+      "observer_sha256": "ab36c807fbc92f9d8b9b2c7628744eb9ade05369ffbfba34604daeab8e0aa7fb"
+    },
+    {
+      "name": "idle_default",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/idle_default-run.json",
+        "bytes": 4394,
+        "sha256": "ea5ba855b5888691cc6749173f64ef75638a41a438fdc5d9c87f629c2adb29f7"
+      },
+      "full_argv_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/idle_default-run.json#/argv",
+      "full_environment_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/idle_default-run.json#/environment",
+      "mode_arguments_summary_not_full_argv": [
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/idle_native.py"
+      ],
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "start_UTC": "2026-12-11T10:57:30.478950+00:00",
+      "end_UTC": "2026-12-11T11:03:02.174076+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "seconds": 331.6960888400208,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/idle_default.stdout",
+          "bytes": 855,
+          "sha256": "187675cf7102e024951e5bce8a572bfbc303930a63433a9053dee1c5e11bf53e",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/projections/idle_default.stdout.txt",
+          "projection_sha256": "187675cf7102e024951e5bce8a572bfbc303930a63433a9053dee1c5e11bf53e"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/idle_default.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/projections/idle_default.stderr.txt",
+          "projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "actual_coordinator_origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/idle_default-origins.json",
+        "bytes": 6805,
+        "sha256": "0c0c22ee1ffb0b14f4ed05790f5b4a42004e4080b91dc237b93184b5d9452cbc"
+      },
+      "input_manifest_sha256": "251f572bf3bd8d455035312997102a712852483f946a97d71c4b1cfa3dd492f7",
+      "actual_source_index_sha256": "88a91d78ac16ae694ee0b94db3bd25a817096cfe69534121addc51627ecf25e4",
+      "runner_sha256": "be4fb2c599b0488e31878843ba6063b5d7d9e900ee9f0a1cd532c359d4fee574",
+      "observer_sha256": "ab36c807fbc92f9d8b9b2c7628744eb9ade05369ffbfba34604daeab8e0aa7fb"
+    },
+    {
+      "name": "ruff",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/ruff-run.json",
+        "bytes": 4987,
+        "sha256": "73d727243e7255c2e8739085fc4766b9707a38b971fb6b868ae5b8869c985d39"
+      },
+      "full_argv_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/ruff-run.json#/argv",
+      "full_environment_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/ruff-run.json#/environment",
+      "mode_arguments_summary_not_full_argv": [
+        "ruff",
+        "check",
+        "--no-cache",
+        "skills/fairy/scripts/astrofairy/_graph.py",
+        "skills/fairy/scripts/astrofairy/_cli.py",
+        "skills/fairy/scripts/astrofairy/__init__.py",
+        "skills/fairy/scripts/astrofairy/_presentation.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/_viewer_runtime.py",
+        "skills/fairy/scripts/astrofairy/tests/_viewer_support.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_lifecycle.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "dev/check_process_viewer.py",
+        "dev/_process_viewer_browser.py",
+        "dev/check_process_assets.py",
+        "dev/tests/test_process_viewer_tools.py"
+      ],
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "start_UTC": "2026-12-11T11:03:02.236876+00:00",
+      "end_UTC": "2026-12-11T11:03:02.335375+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "seconds": 0.09921909403055906,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/ruff.stdout",
+          "bytes": 19,
+          "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/projections/ruff.stdout.txt",
+          "projection_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/ruff.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/projections/ruff.stderr.txt",
+          "projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "actual_coordinator_origins": {
+        "planned_output": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/ruff-origins.json",
+        "exists": false,
+        "limit": "No origin callback artifact produced; observed invocation/source targets/streams remain bound. No retrospective module-origin claim or repeated check."
+      },
+      "input_manifest_sha256": "251f572bf3bd8d455035312997102a712852483f946a97d71c4b1cfa3dd492f7",
+      "actual_source_index_sha256": "88a91d78ac16ae694ee0b94db3bd25a817096cfe69534121addc51627ecf25e4",
+      "runner_sha256": "be4fb2c599b0488e31878843ba6063b5d7d9e900ee9f0a1cd532c359d4fee574",
+      "observer_sha256": "ab36c807fbc92f9d8b9b2c7628744eb9ade05369ffbfba34604daeab8e0aa7fb"
+    },
+    {
+      "name": "format",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/format-run.json",
+        "bytes": 5017,
+        "sha256": "823f16f7da02d12ccfdd1d5d9f037b6670f97e0774417d35e2098d118a15448e"
+      },
+      "full_argv_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/format-run.json#/argv",
+      "full_environment_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/format-run.json#/environment",
+      "mode_arguments_summary_not_full_argv": [
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "skills/fairy/scripts/astrofairy/_graph.py",
+        "skills/fairy/scripts/astrofairy/_cli.py",
+        "skills/fairy/scripts/astrofairy/__init__.py",
+        "skills/fairy/scripts/astrofairy/_presentation.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/_viewer_runtime.py",
+        "skills/fairy/scripts/astrofairy/tests/_viewer_support.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_lifecycle.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "dev/check_process_viewer.py",
+        "dev/_process_viewer_browser.py",
+        "dev/check_process_assets.py",
+        "dev/tests/test_process_viewer_tools.py"
+      ],
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "start_UTC": "2026-12-11T11:03:02.408404+00:00",
+      "end_UTC": "2026-12-11T11:03:02.492831+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "seconds": 0.08528563100844622,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/format.stdout",
+          "bytes": 27,
+          "sha256": "2afb1c293434bc55d84b35d54454a0bf9aa84e41cda426817a5c6693d432e37a",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/projections/format.stdout.txt",
+          "projection_sha256": "2afb1c293434bc55d84b35d54454a0bf9aa84e41cda426817a5c6693d432e37a"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/format.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/projections/format.stderr.txt",
+          "projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "actual_coordinator_origins": {
+        "planned_output": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/format-origins.json",
+        "exists": false,
+        "limit": "No origin callback artifact produced; observed invocation/source targets/streams remain bound. No retrospective module-origin claim or repeated check."
+      },
+      "input_manifest_sha256": "251f572bf3bd8d455035312997102a712852483f946a97d71c4b1cfa3dd492f7",
+      "actual_source_index_sha256": "88a91d78ac16ae694ee0b94db3bd25a817096cfe69534121addc51627ecf25e4",
+      "runner_sha256": "be4fb2c599b0488e31878843ba6063b5d7d9e900ee9f0a1cd532c359d4fee574",
+      "observer_sha256": "ab36c807fbc92f9d8b9b2c7628744eb9ade05369ffbfba34604daeab8e0aa7fb"
+    },
+    {
+      "name": "mypy",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/mypy-run.json",
+        "bytes": 4390,
+        "sha256": "7fce761575fb433dee3b928b5aea67ab41a5b9731bd07111c0231ed182184daf"
+      },
+      "full_argv_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/mypy-run.json#/argv",
+      "full_environment_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/mypy-run.json#/environment",
+      "mode_arguments_summary_not_full_argv": [
+        "mypy",
+        "--no-incremental",
+        "--cache-dir",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/cache/mypy"
+      ],
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "start_UTC": "2026-12-11T11:03:02.556106+00:00",
+      "end_UTC": "2026-12-11T11:03:11.284526+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "seconds": 8.729052460053936,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/mypy.stdout",
+          "bytes": 44,
+          "sha256": "d65cae0083d77ec23a4483dfe03fa5cbfde2ebbad3bc4205bfa20ae5ff3edceb",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/projections/mypy.stdout.txt",
+          "projection_sha256": "d65cae0083d77ec23a4483dfe03fa5cbfde2ebbad3bc4205bfa20ae5ff3edceb"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/mypy.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/projections/mypy.stderr.txt",
+          "projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "actual_coordinator_origins": {
+        "planned_output": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/mypy-origins.json",
+        "exists": false,
+        "limit": "No origin callback artifact produced; observed invocation/source targets/streams remain bound. No retrospective module-origin claim or repeated check."
+      },
+      "input_manifest_sha256": "251f572bf3bd8d455035312997102a712852483f946a97d71c4b1cfa3dd492f7",
+      "actual_source_index_sha256": "88a91d78ac16ae694ee0b94db3bd25a817096cfe69534121addc51627ecf25e4",
+      "runner_sha256": "be4fb2c599b0488e31878843ba6063b5d7d9e900ee9f0a1cd532c359d4fee574",
+      "observer_sha256": "ab36c807fbc92f9d8b9b2c7628744eb9ade05369ffbfba34604daeab8e0aa7fb"
+    },
+    {
+      "name": "lock",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/lock-run.json",
+        "bytes": 4376,
+        "sha256": "3b4775ad3130e8d440c2bae064d5bb4214bc5cf1ce7e5dcec73a9ea386b24389"
+      },
+      "full_argv_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/lock-run.json#/argv",
+      "full_environment_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/lock-run.json#/environment",
+      "mode_arguments_summary_not_full_argv": [
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/source-image/dev/lock_dependencies.py",
+        "--check"
+      ],
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "start_UTC": "2026-12-11T11:03:11.348105+00:00",
+      "end_UTC": "2026-12-11T11:03:12.026932+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "seconds": 0.6796950509306043,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/lock.stdout",
+          "bytes": 98,
+          "sha256": "56e2ee59020dd970e658538bab5f1ac98208a2921667ed3e1beaee3559538841",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/projections/lock.stdout.txt",
+          "projection_sha256": "56e2ee59020dd970e658538bab5f1ac98208a2921667ed3e1beaee3559538841"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/lock.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/projections/lock.stderr.txt",
+          "projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "actual_coordinator_origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/lock-origins.json",
+        "bytes": 796,
+        "sha256": "6dd43b83c2647deaacd3b43ce9ab03ba9aa4f1e9d859e62c7816c6dc0bbd7e21"
+      },
+      "input_manifest_sha256": "251f572bf3bd8d455035312997102a712852483f946a97d71c4b1cfa3dd492f7",
+      "actual_source_index_sha256": "88a91d78ac16ae694ee0b94db3bd25a817096cfe69534121addc51627ecf25e4",
+      "runner_sha256": "be4fb2c599b0488e31878843ba6063b5d7d9e900ee9f0a1cd532c359d4fee574",
+      "observer_sha256": "ab36c807fbc92f9d8b9b2c7628744eb9ade05369ffbfba34604daeab8e0aa7fb"
+    },
+    {
+      "name": "metadata",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/metadata-run.json",
+        "bytes": 4401,
+        "sha256": "9d5d21000cf7189d8f3d95dbe1733e0dbc1aa324df9afb70f0c271be109af55f"
+      },
+      "full_argv_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/metadata-run.json#/argv",
+      "full_environment_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/metadata-run.json#/environment",
+      "mode_arguments_summary_not_full_argv": [
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/source-image/dev/sync_metadata.py",
+        "--check"
+      ],
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "start_UTC": "2026-12-11T11:03:12.095020+00:00",
+      "end_UTC": "2026-12-11T11:03:12.186170+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "seconds": 0.09196253202389926,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/metadata.stdout",
+          "bytes": 30,
+          "sha256": "d456aae7db7c297e5507c3c5220ac40d8aab28e6b106fe2494737888b515b0da",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/projections/metadata.stdout.txt",
+          "projection_sha256": "d456aae7db7c297e5507c3c5220ac40d8aab28e6b106fe2494737888b515b0da"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/metadata.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/projections/metadata.stderr.txt",
+          "projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "actual_coordinator_origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/metadata-origins.json",
+        "bytes": 796,
+        "sha256": "6dd43b83c2647deaacd3b43ce9ab03ba9aa4f1e9d859e62c7816c6dc0bbd7e21"
+      },
+      "input_manifest_sha256": "251f572bf3bd8d455035312997102a712852483f946a97d71c4b1cfa3dd492f7",
+      "actual_source_index_sha256": "88a91d78ac16ae694ee0b94db3bd25a817096cfe69534121addc51627ecf25e4",
+      "runner_sha256": "be4fb2c599b0488e31878843ba6063b5d7d9e900ee9f0a1cd532c359d4fee574",
+      "observer_sha256": "ab36c807fbc92f9d8b9b2c7628744eb9ade05369ffbfba34604daeab8e0aa7fb"
+    },
+    {
+      "name": "assets",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/assets-run.json",
+        "bytes": 4379,
+        "sha256": "f376a5d2d2c0ea9878d9f7f4276d3081f9cba1999327c05745f33dbea8915a96"
+      },
+      "full_argv_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/assets-run.json#/argv",
+      "full_environment_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/assets-run.json#/environment",
+      "mode_arguments_summary_not_full_argv": [
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/source-image/dev/check_process_assets.py"
+      ],
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "start_UTC": "2026-12-11T11:03:12.248370+00:00",
+      "end_UTC": "2026-12-11T11:03:12.394490+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "seconds": 0.14698859804775566,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/assets.stdout",
+          "bytes": 88,
+          "sha256": "a505a3cefcc9cf21c49f0a233c1307246ac32fbffc872808beaed7c3e95db801",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/projections/assets.stdout.txt",
+          "projection_sha256": "a505a3cefcc9cf21c49f0a233c1307246ac32fbffc872808beaed7c3e95db801"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/assets.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/projections/assets.stderr.txt",
+          "projection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "actual_coordinator_origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/assets-origins.json",
+        "bytes": 796,
+        "sha256": "6dd43b83c2647deaacd3b43ce9ab03ba9aa4f1e9d859e62c7816c6dc0bbd7e21"
+      },
+      "input_manifest_sha256": "251f572bf3bd8d455035312997102a712852483f946a97d71c4b1cfa3dd492f7",
+      "actual_source_index_sha256": "88a91d78ac16ae694ee0b94db3bd25a817096cfe69534121addc51627ecf25e4",
+      "runner_sha256": "be4fb2c599b0488e31878843ba6063b5d7d9e900ee9f0a1cd532c359d4fee574",
+      "observer_sha256": "ab36c807fbc92f9d8b9b2c7628744eb9ade05369ffbfba34604daeab8e0aa7fb"
+    }
+  ],
+  "observed_foreground_children": [
+    {
+      "events": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/native-child-events.jsonl",
+        "bytes": 73619,
+        "sha256": "cd1a2b78d38b196c67e8bd4566a6e86d792e9a9454cccd6a888310622df0cd32"
+      },
+      "count": 33,
+      "private_stdin_events": [
+        {
+          "argv_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/native-child-events.jsonl#line17",
+          "stdin": {
+            "copy": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/native-stdin-9c3d7895197a43af886b88c7f415972032c5b430a7cc55ce0d20e4c1783f1bf8",
+            "bytes": 578,
+            "sha256": "9c3d7895197a43af886b88c7f415972032c5b430a7cc55ce0d20e4c1783f1bf8"
+          }
+        },
+        {
+          "argv_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/native-child-events.jsonl#line18",
+          "stdin": {
+            "copy": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/native-stdin-cb5fc438b63e59d10a6877987087bfaa69a8105b44d1273db3513e4464f303c9",
+            "bytes": 36,
+            "sha256": "cb5fc438b63e59d10a6877987087bfaa69a8105b44d1273db3513e4464f303c9"
+          }
+        }
+      ],
+      "observed_python_flags": "-B/ORT_DISABLE_TELEMETRY=1/PYTHONDONTWRITEBYTECODE=1 verified for every observed foreground Python subprocess.run; raw env/times/output/private inputs retained"
+    },
+    {
+      "events": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/native-child-events.jsonl",
+        "bytes": 8390,
+        "sha256": "9d58c9c79ebea18cb34f2bc861d2e7289915f3bad2e81694953903be45fbb8e4"
+      },
+      "count": 4,
+      "private_stdin_events": [
+        {
+          "argv_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/native-child-events.jsonl#line1",
+          "stdin": {
+            "copy": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/native-stdin-6b3c39e0d09fb0f870ce82882c47550e911dfd605ebb606fff1e8c6e2a007ebe",
+            "bytes": 127,
+            "sha256": "6b3c39e0d09fb0f870ce82882c47550e911dfd605ebb606fff1e8c6e2a007ebe"
+          }
+        },
+        {
+          "argv_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/native-child-events.jsonl#line2",
+          "stdin": {
+            "copy": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/native-stdin-6b3c39e0d09fb0f870ce82882c47550e911dfd605ebb606fff1e8c6e2a007ebe",
+            "bytes": 127,
+            "sha256": "6b3c39e0d09fb0f870ce82882c47550e911dfd605ebb606fff1e8c6e2a007ebe"
+          }
+        },
+        {
+          "argv_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/native-child-events.jsonl#line3",
+          "stdin": {
+            "copy": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/native-stdin-a9c690339682f81cb20c91db8be23fb12671cc1593fa6109a5128a7c9460c8ea",
+            "bytes": 153,
+            "sha256": "a9c690339682f81cb20c91db8be23fb12671cc1593fa6109a5128a7c9460c8ea"
+          }
+        },
+        {
+          "argv_reference": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/native-child-events.jsonl#line4",
+          "stdin": {
+            "copy": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/native-stdin-7c8f6da8d4ac30556cb121ee8c7f9d1d8c17d411e0f8abb8aea62ff0a1fcac3b",
+            "bytes": 563,
+            "sha256": "7c8f6da8d4ac30556cb121ee8c7f9d1d8c17d411e0f8abb8aea62ff0a1fcac3b"
+          }
+        }
+      ],
+      "observed_python_flags": "-B/ORT_DISABLE_TELEMETRY=1/PYTHONDONTWRITEBYTECODE=1 verified for every observed foreground Python subprocess.run; raw env/times/output/private inputs retained"
+    }
+  ],
+  "resource_supply": {
+    "exact_permission": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/environment-reading-supply.json",
+      "bytes": 115865,
+      "sha256": "df1838d4776e39c4de6ab2b8a09d85444e68886f8dcee294a98152395d9d3412"
+    },
+    "preuse312": {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/raw/environment-bytes-verified.json",
+      "bytes": 82374,
+      "sha256": "a2077b418cbc64d5f2e184976a1c6aa1d8776d678f05b753e87a8a5a00a7b0f8"
+    },
+    "293_wheel_13_zip_matches_and_OS_ldd": {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/raw/environment-archive-os.json",
+      "bytes": 1560,
+      "sha256": "3a14a448c73c2bac7c5e5ddea57d74eb749908f6dd6cfa9e8ce5301e68f1f7a6"
+    },
+    "actual_preflight": {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/browser-preflight-v2-run.json",
+      "bytes": 2911,
+      "sha256": "72398460166e04fa1cf15653cba85b2606cb45de85c643f5b2df577c7867cdaf"
+    },
+    "actual_browser_preflight_facts": {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/browser-preflight-v2-facts.json",
+      "bytes": 541,
+      "sha256": "39f004b5d59fcc0e09cb1e6cc3c61613cfac5732e974389201d59da0bd8eb27e"
+    },
+    "postcheck": "a7171b verifies312 remain matching; no directory discovery/env-cache writes authorized or claimed globally absent."
+  },
+  "retained_failed_runs": [
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/raw/conditional-cache-run.json",
+      "bytes": 4131,
+      "sha256": "e5f448627aad2939e5694e5ba12320010817e666ddc4f37ebe00afced655b8d4"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/raw/conditional-cache-v2-run.json",
+      "bytes": 4156,
+      "sha256": "6f575d1de90083427cf42d420f4d7248890c8330c8a6d09f5e5571bf78bf69d3"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/workflow-run.json",
+      "bytes": 4211,
+      "sha256": "b471c3e488454eb17d5b0c1d0e1695c37ba78b35ee9dab127635a8eef8f46b48"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/browser-preflight-run.json",
+      "bytes": 2837,
+      "sha256": "9e63daf506295e829a9f75ddccc5d9c503850d1c39c8b377dee58694e2a88d46"
+    }
+  ],
+  "selected_own_sources": [
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/own_run.py",
+      "bytes": 4026,
+      "sha256": "06d08524b310d7981f66b5e8e120c05983259a41c4179651617c663332571d04"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/probe_conditional_cache.py",
+      "bytes": 2424,
+      "sha256": "16ed077812fbd3af3362a526a005f312ac67264651b0d90125f373b5608491a8"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/probe_conditional_cache_v2.py",
+      "bytes": 2443,
+      "sha256": "2ddcb1699916dbef2b6e6c3ed43cabde77162b36e9dc54b6b82257bd8d6e9add"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/own_run.py",
+      "bytes": 3989,
+      "sha256": "709c5418dcd850a47efa32643983d9cbca5415959e343f6942d6c25d54029f7f"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/own_run_native.py",
+      "bytes": 4124,
+      "sha256": "be4fb2c599b0488e31878843ba6063b5d7d9e900ee9f0a1cd532c359d4fee574"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/observe_child.py",
+      "bytes": 2083,
+      "sha256": "ab36c807fbc92f9d8b9b2c7628744eb9ade05369ffbfba34604daeab8e0aa7fb"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/preflight.py",
+      "bytes": 3326,
+      "sha256": "a3ff7c3c3eb5752ce19eb0784d6a42932719bdf3f37e560f9dbbd2f6a03d270d"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/preflight-v2.py",
+      "bytes": 3597,
+      "sha256": "e83663f4a7628dce9015b16a7391ea2e4470bdf6fe0fc038c3dd5b043635b407"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/own_run_native.py",
+      "bytes": 4124,
+      "sha256": "be4fb2c599b0488e31878843ba6063b5d7d9e900ee9f0a1cd532c359d4fee574"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/observe_child.py",
+      "bytes": 2083,
+      "sha256": "ab36c807fbc92f9d8b9b2c7628744eb9ade05369ffbfba34604daeab8e0aa7fb"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/idle_native.py",
+      "bytes": 3095,
+      "sha256": "a19072a8634c7c127d183a9763b3a1a7e2849c9bfdfd48905735b547b25f250b"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/after_native.py",
+      "bytes": 2232,
+      "sha256": "00fb94528a629fd72423d796bab62f17d5761778eabbf23b3f7889b573c1ee08"
+    }
+  ],
+  "source_adaptation": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01/raw/idle-source-adaptation.json",
+    "bytes": 825,
+    "sha256": "51f965e06135fb0eba86fcfa888999bb938fdae0ae6e1f1c0c2a0b2dc2be0fbe"
+  },
+  "mirror_completion": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/mirror-completion.json",
+    "bytes": 1111,
+    "sha256": "1f19f567e9d5b87eaf10bf5814cdb1a9778f776af6552babd7f58997efe0b51d"
+  },
+  "final_guard": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/final-guard.json",
+    "bytes": 934,
+    "sha256": "f3a9e1cf038ce87f990d98a08306a6e48f7a89ab22c0cd8fd05dfd636e21f2a6"
+  },
+  "F01_closure": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/F01-closure.json",
+    "bytes": 4872,
+    "sha256": "abf618f4ee927cc30e2b3ef6cd4125c6c5fc4d6799238ed2f091fd5f2376d9b4"
+  },
+  "raw_scope": "Complete original streams stored once at receipts streams.raw; alias projections separately hashed, never equivalent-to-raw claim. Private browser stdin/credentials/native inputs stay under ignored protected ancestor; public index does not embed them.",
+  "execution_origins_limit": "Actual coordinator origins and foreground run leaves observed; background Popen launch/pipe/lifecycle is grounded in frozen source and native behavior, not independent every-leaf module/syscall/pipe attestation. No zero ambient/telemetry/network proof from flags.",
+  "packaging": "This index is final assembly, no additional product test. Exact assembly source/hash and final writing tool are supplied externally with delivery.",
+  "retained_assembly_error": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/assembly-failure-01.private.json",
+    "bytes": 2425,
+    "sha256": "7752480e8f1d93a73f309555701f62055a33ffe670480ba41fc1d1ebef2c124a"
+  },
+  "assembly_source_before_error": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/assemble_final-before-optional-origins.py",
+    "bytes": 31852,
+    "sha256": "80efbe84ac29090932709032949a0ab01881ac5ffc9b5bf7f3dbf2a610bb5fc7"
+  },
+  "assembly_source_current": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/assemble_final.py",
+    "bytes": 33182,
+    "sha256": "28072c17d3ec8912863c504e49647bd615fd4fba8e3a226ee240fd4f5eddb0a4"
+  },
+  "static_origin_gap": "Ruff/format/mypy planned origin output was not created. Their source targets/argv/environment/UTC/exit/streams remain actual; no retrospective module-origin capture claim. First assembly49e8c5 assumed the file existed and failed before formal JSON/tools/MD replacement; corrected only optional indexing, not product/tool outcomes.",
+  "assembly_completed_receipt": {
+    "chunk": "68a327",
+    "exit": 0,
+    "action": "Own final assembly writes/readbacks only; no product action. Original49e8c5failure retained."
+  }
+}

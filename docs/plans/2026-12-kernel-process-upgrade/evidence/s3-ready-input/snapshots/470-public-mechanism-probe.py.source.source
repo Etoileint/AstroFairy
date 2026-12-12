@@ -1,0 +1,86 @@
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+
+from astrofairy import Workshop
+from astrofairy._contracts import canonical, parse_json
+from astrofairy._errors import FairyError
+from astrofairy._graph import GraphRead, Owner
+from astrofairy._presentation import read_document
+from astrofairy.tests._support import LiteralSearch
+
+home = Path(os.environ["AFKG_VERIFIER_RUN_ROOT"]) / "public-mechanism-home"
+home.mkdir(mode=0o700, exist_ok=False)
+observations = []
+workshop = Workshop(home, search=LiteralSearch(home))
+try:
+    source = workshop.start("Independent fixed-source and validation probe")
+    workshop.submit(source, {"op": "close", "outcome": "cancelled"})
+    workshop.submit(source, {"op": "feedback", "text": "BEFORE_CAPTURE"})
+    before = workshop.state(source)
+    learned = workshop.submit(source, {"op": "learn", "expected_seq": before.seq})
+    child = workshop.state(learned["learning_task"])
+    assert learned["source"]["commit"] == learned["record"]["commit"] == child.created["commit"]
+    assert workshop.state(source).seq == before.seq + 1 and child.seq == 1
+    assert child.plan is None and not child.confirmation_satisfied
+    root = child.captured_sources[0]["document"]
+    fixed_before = read_document(home, root, task=child.task, pointer="/feedback")["text"]
+    assert "BEFORE_CAPTURE" in fixed_before
+    late = workshop.submit(source, {"op": "feedback", "text": "AFTER_CAPTURE"})
+    fixed_after = read_document(home, root, task=child.task, pointer="/feedback")["text"]
+    assert fixed_before == fixed_after and "AFTER_CAPTURE" not in fixed_after
+    with GraphRead.open(home, task=child.task) as reader:
+        assert reader.resolve(learned["source"])["kind"] == "source.captured"
+        for operation in (lambda: reader.resolve(late["record"]), lambda: reader.heads(Owner("task", source))):
+            try:
+                operation()
+            except FairyError as exc:
+                observations.append({"operation": "source_future_denied", "code": exc.code})
+            else:
+                raise AssertionError("Captured source granted future stream")
+    observations.append({"atomic_commit": learned["record"]["commit"], "captured_cut_seq": before.seq,
+                         "source_seq_after_late": workshop.state(source).seq, "fixed_document": root})
+    proposal = {"name": "independent-captured-source", "scope": "personal", "kind": "guide",
+                "summary": "Bounded fixed evidence", "tags": ["probe"], "content": "Keep source and assessment separate",
+                "evidence": [{"id": "local", "type": "local", "records": [learned["source"]], "note": "Exact capture"},
+                             {"id": "external", "type": "external", "source": "sender claim", "note": "Not local proof"}]}
+    source_seq = workshop.state(source).seq
+    package_ref = workshop.library.propose(proposal)
+    assert workshop.library.status(package_ref) == "candidate"
+    assert workshop.library.head("personal", proposal["name"]) is None
+    assert workshop.state(source).seq == source_seq
+    lib_head = workshop.store.graph().head({"type": "library", "scope": "personal"})
+    validation = workshop.validation_task(package_ref)
+    v = workshop.state(validation)
+    assert v.plan is None and not v.confirmation_satisfied
+    assert v.captured_sources[0]["ref"] == learned["source"]
+    assert workshop.store.graph().head({"type": "library", "scope": "personal"}) == lib_head
+    assert workshop.state(source).seq == source_seq
+    assert read_document(home, root, task=validation, pointer="/feedback")["text"] == fixed_before
+    body = workshop.store.graph().commits()[v.created["commit"]].value()
+    assert any(row["owner"] == {"type": "library", "scope": "personal"} and row["mode"] == "read"
+               for row in body["footprints"])
+    try:
+        workshop.submit(validation, {"op": "request", "purpose": "Unapproved child work",
+                                    "expected_context": {"agreement": v.agreement, "plan": v.created,
+                                                         "confirmation_epoch": v.confirmation_epoch}})
+    except FairyError as exc:
+        assert exc.code == "not_ready"
+        observations.append({"validation_work_without_plan": exc.code})
+    else:
+        raise AssertionError("Candidate validation bypassed Plan")
+    with GraphRead.open(home, task=validation) as reader:
+        proof_before = workshop.store.graph().proof()
+        frame = reader.query({"kind": "issues"})
+        assert workshop.store.graph().proof() == proof_before
+        assert "plan_missing" in {issue["code"] for issue in workshop.state(validation).mechanical_issues()}
+        assert "assessment" not in frame
+    observations.append({"candidate": package_ref, "validation_task": validation,
+                         "captured_source": learned["source"], "library_head_unchanged": True,
+                         "current_quality": workshop.library.status(package_ref),
+                         "snapshot_roles": [row.get("roles") for row in v.snapshots]})
+    print(json.dumps({"status": "verified", "observations": observations}, ensure_ascii=False))
+finally:
+    workshop.store.close()

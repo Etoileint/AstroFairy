@@ -1,0 +1,43 @@
+{
+  "name": "trusted-error-consumers",
+  "argv": [
+    "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "<ASTROFAIRY_ROOT>/docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/trusted-error-consumers.py.source"
+  ],
+  "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v5",
+  "environment": {
+    "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v5/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v5/python-cache",
+    "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v5/ruff-cache",
+    "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v5/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v5/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v5",
+    "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v5",
+    "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v5/origin-logs",
+    "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v5",
+    "ORT_DISABLE_TELEMETRY": "1",
+    "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v5/no-real-model"
+  },
+  "real_model_opt_in_removed": false,
+  "started_at_utc": "2026-12-10T01:52:49.152011+00:00",
+  "ended_at_utc": "2026-12-10T01:52:57.655184+00:00",
+  "elapsed_seconds": 8.50316402700264,
+  "timeout_seconds": 600,
+  "timed_out": false,
+  "exit_code": 0,
+  "stdout": "{\"status\": \"verified\", \"scenarios\": 6, \"observations\": [{\"case\": \"start/workspace\", \"forced_projection\": false, \"task\": \"83e3f9bdfd3041fba1dfecbe6f336110\", \"code\": 1, \"result\": {\"committed\": true, \"details\": {\"committed\": true, \"stage\": \"post_commit\", \"task\": \"83e3f9bdfd3041fba1dfecbe6f336110\"}, \"error\": \"storage_failed\", \"message\": \"Task facts committed but its workspace could not be prepared\", \"recovery\": {\"command\": \"next 83e3f9bdfd3041fba1dfecbe6f336110\"}, \"task\": \"83e3f9bdfd3041fba1dfecbe6f336110\"}}, {\"case\": \"start/workspace\", \"forced_projection\": true, \"task\": \"578966de7ea849ba876ea9fba2649740\", \"code\": 1, \"result\": {\"committed\": true, \"error\": \"projection_failed\", \"message\": \"Response export failed; work may be recorded. Inspect before retrying.\", \"recovery\": {\"command\": \"next 578966de7ea849ba876ea9fba2649740\"}, \"task\": \"578966de7ea849ba876ea9fba2649740\"}}, {\"case\": \"learn/workspace\", \"forced_projection\": false, \"source\": \"2c3c821d611b4ff689399030aa2a5413\", \"child\": \"f74f861e06724e6390f3e42e045c0aab\", \"code\": 1, \"result\": {\"commit\": \"21f119cf705829f891cb0c3d9c0c305e695de51475d2c011fc9d20ee149a20ed\", \"committed\": true, \"details\": {\"commit\": \"21f119cf705829f891cb0c3d9c0c305e695de51475d2c011fc9d20ee149a20ed\", \"committed\": true, \"repeats_effect\": false, \"source\": \"2c3c821d611b4ff689399030aa2a5413\", \"stage\": \"post_commit\", \"task\": \"f74f861e06724e6390f3e42e045c0aab\"}, \"error\": \"storage_failed\", \"learning_task\": \"f74f861e06724e6390f3e42e045c0aab\", \"message\": \"Child facts committed but its workspace could not be prepared\", \"recovery\": {\"command\": \"next f74f861e06724e6390f3e42e045c0aab\", \"inspect_before_retry\": true}, \"task\": \"2c3c821d611b4ff689399030aa2a5413\"}}, {\"case\": \"learn/workspace\", \"forced_projection\": true, \"source\": \"b649288f04c3438f8249b905c9eb44f8\", \"child\": \"e8c947d62e3a473482fd004374ad699c\", \"code\": 1, \"result\": {\"commit\": \"af8c93b574271debaccb51db476de5ded75d5414fe2e37c9a8204d8509a3576c\", \"committed\": true, \"error\": \"projection_failed\", \"learning_task\": \"e8c947d62e3a473482fd004374ad699c\", \"message\": \"Response export failed; work may be recorded. Inspect before retrying.\", \"recovery\": {\"command\": \"next e8c947d62e3a473482fd004374ad699c\", \"inspect_before_retry\": true}, \"task\": \"b649288f04c3438f8249b905c9eb44f8\"}}, {\"case\": \"invoke/Observation insertion\", \"forced_projection\": false, \"task\": \"c3c2e7ca55184b23b546fb39e185bd2e\", \"call\": {\"store\": \"62c4d134956b4c7d8f15234def2416c7\", \"commit\": \"222773435f00a56141b684301cc7f6be7f6a6f3a2013d15ef7d7c90c4d58d6aa\", \"key\": \"call\"}, \"actual_handler_executions\": 1, \"no_Observation_recorded\": true, \"code\": 1, \"result\": {\"call\": {\"commit\": \"222773435f00a56141b684301cc7f6be7f6a6f3a2013d15ef7d7c90c4d58d6aa\", \"key\": \"call\", \"store\": \"62c4d134956b4c7d8f15234def2416c7\"}, \"committed\": true, \"committed_seq\": 2, \"details\": {\"call\": {\"commit\": \"222773435f00a56141b684301cc7f6be7f6a6f3a2013d15ef7d7c90c4d58d6aa\", \"key\": \"call\", \"store\": \"62c4d134956b4c7d8f15234def2416c7\"}, \"committed\": true, \"committed_seq\": 2, \"effect_state\": \"ok\", \"invoked\": true, \"observation_commit\": \"not_committed\", \"observed\": false, \"operation\": \"verifier.read:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\", \"recovery\": {\"command\": \"inspect c3c2e7ca55184b23b546fb39e185bd2e --history\", \"repeats_effect\": false}, \"rollback\": {\"state\": \"rolled_back\"}, \"sqlite_code\": null, \"sqlite_name\": null, \"stage\": \"observed\", \"task\": \"c3c2e7ca55184b23b546fb39e185bd2e\", \"transaction\": \"body\"}, \"error\": \"storage_failed\", \"message\": \"The call is committed but its observation could not be recorded; inspect before retrying\", \"recovery\": {\"command\": \"inspect c3c2e7ca55184b23b546fb39e185bd2e --history\"}, \"task\": \"c3c2e7ca55184b23b546fb39e185bd2e\"}}, {\"case\": \"invoke/Observation insertion\", \"forced_projection\": true, \"task\": \"b8d124221e7344308eefb8f8aaad1f89\", \"call\": {\"store\": \"75c6f2a2ebaf420abf7e0ab8f7a436fc\", \"commit\": \"171c476f1808379b82c6067754f1174d0b8dadc591c4edc833242f07ceae0c03\", \"key\": \"call\"}, \"actual_handler_executions\": 1, \"no_Observation_recorded\": true, \"code\": 1, \"result\": {\"call\": {\"commit\": \"171c476f1808379b82c6067754f1174d0b8dadc591c4edc833242f07ceae0c03\", \"key\": \"call\", \"store\": \"75c6f2a2ebaf420abf7e0ab8f7a436fc\"}, \"committed\": true, \"committed_seq\": 2, \"error\": \"projection_failed\", \"message\": \"Response export failed; work may be recorded. Inspect before retrying.\", \"recovery\": {\"command\": \"inspect b8d124221e7344308eefb8f8aaad1f89 --history\"}, \"task\": \"b8d124221e7344308eefb8f8aaad1f89\"}}], \"boundary\": \"Real CLI main, Task/learning Commit, registered actual synthetic read callback and SQLite transaction failure. Only actual fault sites, factory supply and stdout instrumented; response fallback fault injected separately, no natural short-response disk-I/O or SLO claim.\"}\n",
+  "stderr": "",
+  "input": {
+    "manifest_sha256": "abb63368198ae0ac89ab39b63a2bde7d15e47ba4ac47d357c37b8e7b29cf335d",
+    "sources": 414,
+    "snapshots": 414,
+    "four_sided_preflight": true
+  },
+  "module_origin_logs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v5/origins-5-eeea649da62b4ee49897ebd2d4bf1463.json",
+      "sha256": "b9dde51505b3386715524d6b4b92607de10ba01c9f83f766c9fc0e3edcfb4fc3"
+    }
+  ],
+  "limits": "Guarded Python origins, not absolute execution/native syscall identity. SDK flag prospective only; old ambient unknown. Fixed native .test-runs in own image is distinct from TMPDIR."
+}

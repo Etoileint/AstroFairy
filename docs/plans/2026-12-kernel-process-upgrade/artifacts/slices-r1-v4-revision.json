@@ -1,0 +1,105 @@
+{
+  "format": 1,
+  "recorded_at_utc": "2026-12-08T23:51:48.498066+00:00",
+  "kind": "R1 F-MS-05 producer correction, not independent closure",
+  "preserved": "v1/v2/v3 and input105+18 immutable",
+  "base_manifest_sha256": "5dfd2ee49bce06672562c9802a2d44c918eb16bca76fa3a118d5d10fa4bb7fc8",
+  "prior_supplement_sha256": "0f14444dc6396079d56f0fcf471ca09af536e28efb60a271b3017c5c52b90541",
+  "finding": {
+    "id": "F-MS-05",
+    "severity": "minor",
+    "location": "RC1 http.encoding vs /v1/record.result",
+    "problem": "General HEAD same headers clause contradicted cold-cache route ETag omission",
+    "candidate_repair": "RC2 general clause explicitly allows content-generation-dependent header omission for cold /record HEAD; warm headers match GET, all authorization/source/integrity checked, no cache writes or body",
+    "mechanization": "S0 RC shape/text consistency, S5 cold/warm HEAD/GET/304/no-cache-write, S6 integrated evidence"
+  },
+  "retained_repairs": "F-MS-01..04 unchanged in substance; only MC/version/RC identity labels adjusted across all15 files",
+  "current_objects": [
+    "AFKG-MS-S0 v4",
+    "AFKG-MS-S1 v4",
+    "AFKG-MS-S2 v4",
+    "AFKG-MS-S3 v4",
+    "AFKG-MS-S4 v4",
+    "AFKG-MS-S5 v4",
+    "AFKG-MS-S6 v4"
+  ],
+  "files": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/README.md",
+      "bytes": 9021,
+      "sha256": "36cd21cbfc4c0bda350e3a7b0e304c6a7595f51a04133e830db19c5d62a107b4"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+      "bytes": 6436,
+      "sha256": "1385aa3fa59bf4e2cb36563cb1d771641f5f78e8c3a732b26ca76792acc6b652"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+      "bytes": 5969,
+      "sha256": "d5984b28bbfde2a94b3064a7b5b13ca04c09892eec4a5879be6f586cef8a70af"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+      "bytes": 6568,
+      "sha256": "24247d8e6af683a9fde42d0dca6e56ebb63dd10aba080a6a7c6ccf3b229c5a33"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+      "bytes": 5443,
+      "sha256": "9170d9467946fd0ce0a7cc93ebaacb3d9001871aafe6eeed345101763c89f8da"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+      "bytes": 5703,
+      "sha256": "fb428ef44bade1d2a0d62766fffd748dfd12798ad02b1d90f6b47082571911ea"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+      "bytes": 5913,
+      "sha256": "ce6e6c24784bbc1aad001295720d4aebaefafb846dbf56837914eb7131a969c6"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+      "bytes": 6348,
+      "sha256": "e2e84ecfe6b1425ab9d57bea25f0dce763cdb1299c26e24dc46dd2f4fb9f0ea9"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/command-fields.json",
+      "bytes": 7543,
+      "sha256": "a178825466b1d9c2f6e2aa179f3da6aac4c0eb63ec1a446f716d94af82952a63"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md",
+      "bytes": 27254,
+      "sha256": "7794cb0f5c093236c4c9f336c9766b833f86e3037901510d6d0bfab214fedb31"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/domain-fields.json",
+      "bytes": 23092,
+      "sha256": "b3ee5de42b5afe88bcd81762c783d1938a6376515f078276f37c5f73e01fb394"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/read-contract.json",
+      "bytes": 16772,
+      "sha256": "caafc7e8363fb4b988a7ece506c1fb14f94baf7196ab2862730b7d03f4bb0ae9"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/resources.json",
+      "bytes": 2777,
+      "sha256": "6a111eee9e5efc22bf1ebca10341687d7c4d9c33142a7f7316dc8ff6903df9ee"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/slice-index.json",
+      "bytes": 5475,
+      "sha256": "04da3c7ea64bb9bfa34dc41195839a30fa95eb51e3782960ba9cd542687fe019"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/test-tools.md",
+      "bytes": 3620,
+      "sha256": "27725ad9d4306dbb8f08716816f66845d9b41b48c86df77ea67a903b82899080"
+    }
+  ],
+  "independent_status": "pending final R1 each current v4 piece",
+  "permissions": "unchanged preparation only"
+}

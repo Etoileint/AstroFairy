@@ -1,0 +1,42 @@
+{
+  "name": "probe-pinned-reconciler",
+  "argv": [
+    "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v3/probe_pinned_reconciler.py"
+  ],
+  "cwd": ".evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v3/source-image",
+  "environment": {
+    "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v3/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v3/python-cache",
+    "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v3/ruff-cache",
+    "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v3/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v3/source-image/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v3/source-image",
+    "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v3/source-image",
+    "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v3/origin-logs",
+    "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v3",
+    "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v3/model-cache-no-real-model"
+  },
+  "real_model_opt_in_removed": false,
+  "inherited_model_cache_overridden_without_opening_external_path": false,
+  "source_inventory": {
+    "manifest_sha256": "a9b61f6dc35b629b1e2a0ce7ceeba41d8176e01c025de478e1084ce7e641e106",
+    "current_sources": 331,
+    "snapshot_sides": 331,
+    "live_snapshot_image_preflight": true,
+    "source_image_identity": "source-image-identity.json"
+  },
+  "started_at_utc": "2026-12-09T18:57:30.721201+00:00",
+  "ended_at_utc": "2026-12-09T18:57:38.783552+00:00",
+  "elapsed_seconds": 8.06234600697644,
+  "exit_code": 0,
+  "stdout": "{\"source_role\": \"independent fresh synthetic fixture; no real external write/model/HTTP\", \"pre_pin_ordinary_context_positive\": \"ok\", \"writer_observation\": \"unknown\", \"pinned_reference\": {\"store\": \"c31e5c1640be422a88a81a3146902718\", \"commit\": \"7ae18b4709033da757e110dd7895efb42dbf0c0329ddb0d8c85257f7a1530215\", \"key\": \"call\"}, \"cases\": [{\"case\": \"missing-call\", \"parameters\": {}, \"contract_expected\": \"reject_before_Call_or_handler\", \"observed\": \"accepted\", \"seq_before\": 7, \"seq_after\": 9, \"handler_calls\": 1, \"new_call_reconciles\": null}, {\"case\": \"extra-field\", \"parameters\": {\"call\": {\"store\": \"c31e5c1640be422a88a81a3146902718\", \"commit\": \"7ae18b4709033da757e110dd7895efb42dbf0c0329ddb0d8c85257f7a1530215\", \"key\": \"call\"}, \"extra\": true}, \"contract_expected\": \"reject_before_Call_or_handler\", \"observed\": \"accepted\", \"seq_before\": 9, \"seq_after\": 11, \"handler_calls\": 1, \"new_call_reconciles\": null}, {\"case\": \"wrong-kind-call\", \"parameters\": {\"call\": {\"store\": \"c31e5c1640be422a88a81a3146902718\", \"commit\": \"a41b3dee634e9c62ba3b5098ea9abddb0f5564d3b2b873780d4f2afb4aee9138\", \"key\": \"created\"}}, \"contract_expected\": \"reject_before_Call_or_handler\", \"observed\": \"accepted\", \"seq_before\": 11, \"seq_after\": 13, \"handler_calls\": 1, \"new_call_reconciles\": null}], \"valid_exact_recovery_positive\": \"ok\", \"writer_unknown_remains_unsettled\": true, \"violations\": [\"missing-call\", \"extra-field\", \"wrong-kind-call\"]}\n",
+  "stderr": "Exception ignored in atexit callback: <function record_origins at 0x7fb84ab920>\nTraceback (most recent call last):\n  File \"<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v3/origin-hooks/sitecustomize.py\", line 22, in record_origins\n    with (out/('origins-'+str(os.getpid())+'.json')).open('x') as f:json.dump(row,f,ensure_ascii=False,indent=2);f.write('\\n')\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<READ_ONLY_BASE_ENV>/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileExistsError: [Errno 17] File exists: '<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v3/origin-logs/origins-4.json'\n",
+  "module_origin_logs": [],
+  "origin_limit": "Custom import guard enforces original image source for non-isolated product/dev module loads. Isolated -I-S-B commands statically use verified image paths; no whole-host source/bytecode or subject identity attestation.",
+  "privacy_redaction": {
+    "original_retained": ".evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v3/retained-original-probe-pinned-reconciler.json",
+    "original_sha256": "88c948a14ee4aaf3fe135a3d0c226ff5a64be45ca6238db645293fb8bdeeb9f2",
+    "scope": "Only base-interpreter machine absolute path in own origin-logger error is aliased; original bytes retained unchanged privately; stdout/argv/observations not altered"
+  }
+}

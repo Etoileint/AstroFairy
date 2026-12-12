@@ -1,0 +1,1860 @@
+{
+  "kind": "independent_review_tool_index",
+  "object": "AFKG-EX-DISCLOSURE-S4-001",
+  "round": "R1",
+  "unit": "/root/awm_intake_verifier",
+  "recorded_at_utc": "2026-12-11T08:03:49.570105+00:00",
+  "host_tool_ledger": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/host-tools-r1-final.private.json",
+    "bytes": 338331,
+    "sha256": "0ca3ee5da381056d4584784b9eca080d1a2652a006b29b40a42740b2d57cd8b4"
+  },
+  "ledger_layout": "records[i] holds original argv/action, UTC, tool chunk/session, exit and output; authorized private method body omitted at marker and referenced to original eb46a8. Raw actual machine/provider paths are confined to own ignored root.",
+  "host_workdir": "AstroFairy for all exec_command; native/static module children chdir exact owned source-image, probe path children retain AstroFairy; nested CLI child cwd observed/inferred as declared, not falsely TMPDIR-redirection.",
+  "major_chunks": {
+    "initial_identity": "eb46a8",
+    "repair1_identity": "3f08c6",
+    "repair2_identity": "639dab",
+    "original_counterexamples": "3cfeac",
+    "repair1_and_new_create_ack": "c7899c",
+    "repair2_outer_close": "13ee9c",
+    "repair2_nohost": "9a50bc",
+    "repair2_create_ack": "57996f",
+    "native_start": "b5c5d9",
+    "native_end": "1721b8",
+    "static_start": "6fe304",
+    "static_end": "1317ad",
+    "transport_failed_fixture": "f2917a",
+    "transport_v3": "b7866b",
+    "doc_fix_exact_byte": "0c3b85",
+    "mechanicalization_pointer": "f22786",
+    "final_guard": "a10178"
+  },
+  "runner": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/owned_runner.py",
+    "bytes": 6035,
+    "sha256": "88b373546dcc09c041efa596158d9ca56f8e2a9bfc4a0e6f28d9cae4f654c12c"
+  },
+  "source_index": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image.json",
+    "bytes": 39330,
+    "sha256": "44e738dd94e7ee181422b3f5b3457a2dfd2c1f912e9d2746639ff04b86dac55d"
+  },
+  "runs": [
+    {
+      "name": "process_disclosure",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_disclosure-run.json",
+        "bytes": 4389,
+        "sha256": "9d27ccd49355219c1180495f77ca7a55f14e9845c7182a0d311f7845f2878135"
+      },
+      "argv_alias_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-c",
+        "\nimport sys,os,runpy,json,hashlib,sysconfig\nfrom pathlib import Path\nimage=Path(sys.argv[1]);origin=Path(sys.argv[2]);mode=sys.argv[3];args=sys.argv[4:]\nsys.path[:0]=[str(image/'skills/fairy/scripts'),str(image)]\nsys.argv=args\ntry:\n if mode=='module':\n  os.chdir(image);runpy.run_module(args[0],run_name='__main__')\n else:\n  runpy.run_path(args[0],run_name='__main__')\nfinally:\n result={'cwd':str(Path.cwd()),'python':sys.version,'executable':sys.executable,'provider_binary_sha256':hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(),'stdlib':sysconfig.get_path('stdlib'),'modules':{},'environment':{k:os.environ.get(k) for k in ['ORT_DISABLE_TELEMETRY','PYTHONDONTWRITEBYTECODE','TMPDIR','ASTROFAIRY_TEST_E5','ASTROFAIRY_VERIFY_MODEL']}}\n for name,mod in list(sys.modules.items()):\n  if name=='astrofairy' or name.startswith(('astrofairy.','dev.')):\n   file=getattr(mod,'__file__',None)\n   if file:\n    p=Path(file);assert p.is_relative_to(image),(name,str(p));result['modules'][name]={'path':str(p.relative_to(image)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n graph=sys.modules.get('astrofairy._graph')\n if graph is not None:result['model_identity']=graph.model_identity()\n origin.write_text(json.dumps(result,indent=2)+'\\n')\n",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_disclosure-origins.json",
+        "module",
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_process_disclosure.py"
+      ],
+      "environment_alias_projection": {
+        "ORT_DISABLE_TELEMETRY": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/tmp",
+        "PYTHONPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts:<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "MYPYPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts",
+        "ASTROFAIRY_MODEL_CACHE": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/unprepared-model-cache"
+      },
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "started_at_utc": "2026-12-11T07:39:13.747389+00:00",
+      "ended_at_utc": "2026-12-11T07:39:45.442604+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_disclosure.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/process_disclosure.stdout.txt",
+          "projection_sha256": "a6f65613bd97ee5a4461481bc1f6c709a5fab9920d127a507d5c387c3d369256"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_disclosure.stderr",
+          "bytes": 9798,
+          "sha256": "83a689a62285bbb10a9e85fcfb656e85d16ed940dd2a595932242495c62f32af",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/process_disclosure.stderr.txt",
+          "projection_sha256": "a310a6340058c8dd59929d6458f0df67feb2e9646d97feaf657924b2f71756d1"
+        }
+      },
+      "origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_disclosure-origins.json",
+        "bytes": 8283,
+        "sha256": "6beb1b8141a61d8742662ddd2a9b1ed90f9ec34aee948f5e29999dd7b3027286"
+      },
+      "input_manifest_sha256": "b2a8264a32f53ab8fb0fe6139c30caa7aa12efd6ce925e65b30fc3d9de510e39",
+      "source_image_index_sha256": "44e738dd94e7ee181422b3f5b3457a2dfd2c1f912e9d2746639ff04b86dac55d",
+      "runner": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/owned_runner.py",
+        "sha256": "88b373546dcc09c041efa596158d9ca56f8e2a9bfc4a0e6f28d9cae4f654c12c"
+      },
+      "selected_methods": 48,
+      "passed_methods": 48,
+      "skipped_methods": 0
+    },
+    {
+      "name": "library",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/library-run.json",
+        "bytes": 4302,
+        "sha256": "bf0c461265686147ea41fd8880be9af95c20e743b25d06370163966a4b9d6d42"
+      },
+      "argv_alias_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-c",
+        "\nimport sys,os,runpy,json,hashlib,sysconfig\nfrom pathlib import Path\nimage=Path(sys.argv[1]);origin=Path(sys.argv[2]);mode=sys.argv[3];args=sys.argv[4:]\nsys.path[:0]=[str(image/'skills/fairy/scripts'),str(image)]\nsys.argv=args\ntry:\n if mode=='module':\n  os.chdir(image);runpy.run_module(args[0],run_name='__main__')\n else:\n  runpy.run_path(args[0],run_name='__main__')\nfinally:\n result={'cwd':str(Path.cwd()),'python':sys.version,'executable':sys.executable,'provider_binary_sha256':hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(),'stdlib':sysconfig.get_path('stdlib'),'modules':{},'environment':{k:os.environ.get(k) for k in ['ORT_DISABLE_TELEMETRY','PYTHONDONTWRITEBYTECODE','TMPDIR','ASTROFAIRY_TEST_E5','ASTROFAIRY_VERIFY_MODEL']}}\n for name,mod in list(sys.modules.items()):\n  if name=='astrofairy' or name.startswith(('astrofairy.','dev.')):\n   file=getattr(mod,'__file__',None)\n   if file:\n    p=Path(file);assert p.is_relative_to(image),(name,str(p));result['modules'][name]={'path':str(p.relative_to(image)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n graph=sys.modules.get('astrofairy._graph')\n if graph is not None:result['model_identity']=graph.model_identity()\n origin.write_text(json.dumps(result,indent=2)+'\\n')\n",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/library-origins.json",
+        "module",
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_library.py"
+      ],
+      "environment_alias_projection": {
+        "ORT_DISABLE_TELEMETRY": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/tmp",
+        "PYTHONPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts:<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "MYPYPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts",
+        "ASTROFAIRY_MODEL_CACHE": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/unprepared-model-cache"
+      },
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "started_at_utc": "2026-12-11T07:39:45.478357+00:00",
+      "ended_at_utc": "2026-12-11T07:40:32.941441+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/library.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/library.stdout.txt",
+          "projection_sha256": "a6f65613bd97ee5a4461481bc1f6c709a5fab9920d127a507d5c387c3d369256"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/library.stderr",
+          "bytes": 2080,
+          "sha256": "1e39332f3500d888a3ccffbcd0f7f66bde4d8a5e6f1302d4790b260c3d2f3c62",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/library.stderr.txt",
+          "projection_sha256": "e7e604d87df03cfdbd5b923dd8d5aac14e1446e6896eda78261b7e937bca8a5e"
+        }
+      },
+      "origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/library-origins.json",
+        "bytes": 7713,
+        "sha256": "bf3c03bb4276a96dce0dadc22788ff927b82defb13d598cac87017693b681708"
+      },
+      "input_manifest_sha256": "b2a8264a32f53ab8fb0fe6139c30caa7aa12efd6ce925e65b30fc3d9de510e39",
+      "source_image_index_sha256": "44e738dd94e7ee181422b3f5b3457a2dfd2c1f912e9d2746639ff04b86dac55d",
+      "runner": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/owned_runner.py",
+        "sha256": "88b373546dcc09c041efa596158d9ca56f8e2a9bfc4a0e6f28d9cae4f654c12c"
+      },
+      "selected_methods": 13,
+      "passed_methods": 13,
+      "skipped_methods": 0
+    },
+    {
+      "name": "process_library",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_library-run.json",
+        "bytes": 4365,
+        "sha256": "551e3ff65ed52d070fa31cdeb83c22411437d220a1bdc8b05c49a80910df1cde"
+      },
+      "argv_alias_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-c",
+        "\nimport sys,os,runpy,json,hashlib,sysconfig\nfrom pathlib import Path\nimage=Path(sys.argv[1]);origin=Path(sys.argv[2]);mode=sys.argv[3];args=sys.argv[4:]\nsys.path[:0]=[str(image/'skills/fairy/scripts'),str(image)]\nsys.argv=args\ntry:\n if mode=='module':\n  os.chdir(image);runpy.run_module(args[0],run_name='__main__')\n else:\n  runpy.run_path(args[0],run_name='__main__')\nfinally:\n result={'cwd':str(Path.cwd()),'python':sys.version,'executable':sys.executable,'provider_binary_sha256':hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(),'stdlib':sysconfig.get_path('stdlib'),'modules':{},'environment':{k:os.environ.get(k) for k in ['ORT_DISABLE_TELEMETRY','PYTHONDONTWRITEBYTECODE','TMPDIR','ASTROFAIRY_TEST_E5','ASTROFAIRY_VERIFY_MODEL']}}\n for name,mod in list(sys.modules.items()):\n  if name=='astrofairy' or name.startswith(('astrofairy.','dev.')):\n   file=getattr(mod,'__file__',None)\n   if file:\n    p=Path(file);assert p.is_relative_to(image),(name,str(p));result['modules'][name]={'path':str(p.relative_to(image)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n graph=sys.modules.get('astrofairy._graph')\n if graph is not None:result['model_identity']=graph.model_identity()\n origin.write_text(json.dumps(result,indent=2)+'\\n')\n",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_library-origins.json",
+        "module",
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_process_library.py"
+      ],
+      "environment_alias_projection": {
+        "ORT_DISABLE_TELEMETRY": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/tmp",
+        "PYTHONPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts:<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "MYPYPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts",
+        "ASTROFAIRY_MODEL_CACHE": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/unprepared-model-cache"
+      },
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "started_at_utc": "2026-12-11T07:40:32.977338+00:00",
+      "ended_at_utc": "2026-12-11T07:41:49.762601+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_library.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/process_library.stdout.txt",
+          "projection_sha256": "a6f65613bd97ee5a4461481bc1f6c709a5fab9920d127a507d5c387c3d369256"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_library.stderr",
+          "bytes": 2235,
+          "sha256": "525606e08fa0c494a8e3c54d12b82db7a4aeac2dd2b0e8f4cf9db79b794ba744",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/process_library.stderr.txt",
+          "projection_sha256": "0f06411c1ca5abc717b0fd7c117277bf8b69cadeed17d1f2bed0f6654d1a156d"
+        }
+      },
+      "origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_library-origins.json",
+        "bytes": 7373,
+        "sha256": "5d28efb1346f5b3a57d57908eab516035eea0c280cffa483d0b5ddf0b69f05fa"
+      },
+      "input_manifest_sha256": "b2a8264a32f53ab8fb0fe6139c30caa7aa12efd6ce925e65b30fc3d9de510e39",
+      "source_image_index_sha256": "44e738dd94e7ee181422b3f5b3457a2dfd2c1f912e9d2746639ff04b86dac55d",
+      "runner": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/owned_runner.py",
+        "sha256": "88b373546dcc09c041efa596158d9ca56f8e2a9bfc4a0e6f28d9cae4f654c12c"
+      },
+      "selected_methods": 11,
+      "passed_methods": 11,
+      "skipped_methods": 0
+    },
+    {
+      "name": "process_identity",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_identity-run.json",
+        "bytes": 4373,
+        "sha256": "9bc954626dfecf9c904034c7e8632b3848c18d2445cf7750d87ea1c717d03387"
+      },
+      "argv_alias_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-c",
+        "\nimport sys,os,runpy,json,hashlib,sysconfig\nfrom pathlib import Path\nimage=Path(sys.argv[1]);origin=Path(sys.argv[2]);mode=sys.argv[3];args=sys.argv[4:]\nsys.path[:0]=[str(image/'skills/fairy/scripts'),str(image)]\nsys.argv=args\ntry:\n if mode=='module':\n  os.chdir(image);runpy.run_module(args[0],run_name='__main__')\n else:\n  runpy.run_path(args[0],run_name='__main__')\nfinally:\n result={'cwd':str(Path.cwd()),'python':sys.version,'executable':sys.executable,'provider_binary_sha256':hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(),'stdlib':sysconfig.get_path('stdlib'),'modules':{},'environment':{k:os.environ.get(k) for k in ['ORT_DISABLE_TELEMETRY','PYTHONDONTWRITEBYTECODE','TMPDIR','ASTROFAIRY_TEST_E5','ASTROFAIRY_VERIFY_MODEL']}}\n for name,mod in list(sys.modules.items()):\n  if name=='astrofairy' or name.startswith(('astrofairy.','dev.')):\n   file=getattr(mod,'__file__',None)\n   if file:\n    p=Path(file);assert p.is_relative_to(image),(name,str(p));result['modules'][name]={'path':str(p.relative_to(image)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n graph=sys.modules.get('astrofairy._graph')\n if graph is not None:result['model_identity']=graph.model_identity()\n origin.write_text(json.dumps(result,indent=2)+'\\n')\n",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_identity-origins.json",
+        "module",
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_process_identity.py"
+      ],
+      "environment_alias_projection": {
+        "ORT_DISABLE_TELEMETRY": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/tmp",
+        "PYTHONPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts:<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "MYPYPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts",
+        "ASTROFAIRY_MODEL_CACHE": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/unprepared-model-cache"
+      },
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "started_at_utc": "2026-12-11T07:41:49.797457+00:00",
+      "ended_at_utc": "2026-12-11T07:42:07.845716+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_identity.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/process_identity.stdout.txt",
+          "projection_sha256": "a6f65613bd97ee5a4461481bc1f6c709a5fab9920d127a507d5c387c3d369256"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_identity.stderr",
+          "bytes": 720,
+          "sha256": "582b850538a4b4e5f6e681152e9bc85c6c60248e2b5a998556eaf8013b18a1a3",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/process_identity.stderr.txt",
+          "projection_sha256": "ea7d18cf9d8303e94b4efd3a26e3313643a59f5cc3002a46f3ca55fcaf4a9972"
+        }
+      },
+      "origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_identity-origins.json",
+        "bytes": 7565,
+        "sha256": "b0b9ca219db92db6217056517ba3c835dc31891f5789bf07e2204ccd36848c4c"
+      },
+      "input_manifest_sha256": "b2a8264a32f53ab8fb0fe6139c30caa7aa12efd6ce925e65b30fc3d9de510e39",
+      "source_image_index_sha256": "44e738dd94e7ee181422b3f5b3457a2dfd2c1f912e9d2746639ff04b86dac55d",
+      "runner": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/owned_runner.py",
+        "sha256": "88b373546dcc09c041efa596158d9ca56f8e2a9bfc4a0e6f28d9cae4f654c12c"
+      },
+      "selected_methods": 3,
+      "passed_methods": 3,
+      "skipped_methods": 0
+    },
+    {
+      "name": "process_learning",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_learning-run.json",
+        "bytes": 4373,
+        "sha256": "846643e68d826275681180b4a5acf6918e7b6c1d8f94589214beefae6370e856"
+      },
+      "argv_alias_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-c",
+        "\nimport sys,os,runpy,json,hashlib,sysconfig\nfrom pathlib import Path\nimage=Path(sys.argv[1]);origin=Path(sys.argv[2]);mode=sys.argv[3];args=sys.argv[4:]\nsys.path[:0]=[str(image/'skills/fairy/scripts'),str(image)]\nsys.argv=args\ntry:\n if mode=='module':\n  os.chdir(image);runpy.run_module(args[0],run_name='__main__')\n else:\n  runpy.run_path(args[0],run_name='__main__')\nfinally:\n result={'cwd':str(Path.cwd()),'python':sys.version,'executable':sys.executable,'provider_binary_sha256':hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(),'stdlib':sysconfig.get_path('stdlib'),'modules':{},'environment':{k:os.environ.get(k) for k in ['ORT_DISABLE_TELEMETRY','PYTHONDONTWRITEBYTECODE','TMPDIR','ASTROFAIRY_TEST_E5','ASTROFAIRY_VERIFY_MODEL']}}\n for name,mod in list(sys.modules.items()):\n  if name=='astrofairy' or name.startswith(('astrofairy.','dev.')):\n   file=getattr(mod,'__file__',None)\n   if file:\n    p=Path(file);assert p.is_relative_to(image),(name,str(p));result['modules'][name]={'path':str(p.relative_to(image)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n graph=sys.modules.get('astrofairy._graph')\n if graph is not None:result['model_identity']=graph.model_identity()\n origin.write_text(json.dumps(result,indent=2)+'\\n')\n",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_learning-origins.json",
+        "module",
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_process_learning.py"
+      ],
+      "environment_alias_projection": {
+        "ORT_DISABLE_TELEMETRY": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/tmp",
+        "PYTHONPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts:<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "MYPYPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts",
+        "ASTROFAIRY_MODEL_CACHE": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/unprepared-model-cache"
+      },
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "started_at_utc": "2026-12-11T07:42:07.878365+00:00",
+      "ended_at_utc": "2026-12-11T07:42:20.590812+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_learning.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/process_learning.stdout.txt",
+          "projection_sha256": "a6f65613bd97ee5a4461481bc1f6c709a5fab9920d127a507d5c387c3d369256"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_learning.stderr",
+          "bytes": 2134,
+          "sha256": "344c98b6eab4d124102d0ee2731752737a2c2b643928f335cc3c3c9cfadfd2a9",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/process_learning.stderr.txt",
+          "projection_sha256": "c997324c784c00d0974fcc4c397ea5f7e62d9bc9dae53a3ee4da1dbca53d5472"
+        }
+      },
+      "origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_learning-origins.json",
+        "bytes": 7565,
+        "sha256": "c4358c92ed7dd89555c73810f5d752ac204dcbe9f7a06a2eaa3c08f33d5b1931"
+      },
+      "input_manifest_sha256": "b2a8264a32f53ab8fb0fe6139c30caa7aa12efd6ce925e65b30fc3d9de510e39",
+      "source_image_index_sha256": "44e738dd94e7ee181422b3f5b3457a2dfd2c1f912e9d2746639ff04b86dac55d",
+      "runner": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/owned_runner.py",
+        "sha256": "88b373546dcc09c041efa596158d9ca56f8e2a9bfc4a0e6f28d9cae4f654c12c"
+      },
+      "selected_methods": 10,
+      "passed_methods": 10,
+      "skipped_methods": 0
+    },
+    {
+      "name": "process_package",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_package-run.json",
+        "bytes": 4365,
+        "sha256": "30f87387c16867b7b1cd0dd01cee0b08401123dace4013c8ad79e664f8ba4449"
+      },
+      "argv_alias_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-c",
+        "\nimport sys,os,runpy,json,hashlib,sysconfig\nfrom pathlib import Path\nimage=Path(sys.argv[1]);origin=Path(sys.argv[2]);mode=sys.argv[3];args=sys.argv[4:]\nsys.path[:0]=[str(image/'skills/fairy/scripts'),str(image)]\nsys.argv=args\ntry:\n if mode=='module':\n  os.chdir(image);runpy.run_module(args[0],run_name='__main__')\n else:\n  runpy.run_path(args[0],run_name='__main__')\nfinally:\n result={'cwd':str(Path.cwd()),'python':sys.version,'executable':sys.executable,'provider_binary_sha256':hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(),'stdlib':sysconfig.get_path('stdlib'),'modules':{},'environment':{k:os.environ.get(k) for k in ['ORT_DISABLE_TELEMETRY','PYTHONDONTWRITEBYTECODE','TMPDIR','ASTROFAIRY_TEST_E5','ASTROFAIRY_VERIFY_MODEL']}}\n for name,mod in list(sys.modules.items()):\n  if name=='astrofairy' or name.startswith(('astrofairy.','dev.')):\n   file=getattr(mod,'__file__',None)\n   if file:\n    p=Path(file);assert p.is_relative_to(image),(name,str(p));result['modules'][name]={'path':str(p.relative_to(image)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n graph=sys.modules.get('astrofairy._graph')\n if graph is not None:result['model_identity']=graph.model_identity()\n origin.write_text(json.dumps(result,indent=2)+'\\n')\n",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_package-origins.json",
+        "module",
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_process_package.py"
+      ],
+      "environment_alias_projection": {
+        "ORT_DISABLE_TELEMETRY": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/tmp",
+        "PYTHONPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts:<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "MYPYPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts",
+        "ASTROFAIRY_MODEL_CACHE": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/unprepared-model-cache"
+      },
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "started_at_utc": "2026-12-11T07:42:20.636321+00:00",
+      "ended_at_utc": "2026-12-11T07:42:22.833400+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_package.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/process_package.stdout.txt",
+          "projection_sha256": "a6f65613bd97ee5a4461481bc1f6c709a5fab9920d127a507d5c387c3d369256"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_package.stderr",
+          "bytes": 1306,
+          "sha256": "34fa5fe7be4eb394846bfaf096ed5f7fba765de02e59a64f1105ac8ba6a6be24",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/process_package.stderr.txt",
+          "projection_sha256": "8ee547faa10d2b16fc05ed4fedfdf97341fc5c5c8562f5891918497b2ee72d9e"
+        }
+      },
+      "origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_package-origins.json",
+        "bytes": 6969,
+        "sha256": "ce4ba85a09f850861405c91385f294c1c07cb0efc8c7780f2ea402939f6dc01a"
+      },
+      "input_manifest_sha256": "b2a8264a32f53ab8fb0fe6139c30caa7aa12efd6ce925e65b30fc3d9de510e39",
+      "source_image_index_sha256": "44e738dd94e7ee181422b3f5b3457a2dfd2c1f912e9d2746639ff04b86dac55d",
+      "runner": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/owned_runner.py",
+        "sha256": "88b373546dcc09c041efa596158d9ca56f8e2a9bfc4a0e6f28d9cae4f654c12c"
+      },
+      "selected_methods": 6,
+      "passed_methods": 6,
+      "skipped_methods": 0
+    },
+    {
+      "name": "documents",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/documents-run.json",
+        "bytes": 4317,
+        "sha256": "489eafacb5e0bef1fae03c5d0f629b82ae96830e848f50588ad69a7051574ebe"
+      },
+      "argv_alias_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-c",
+        "\nimport sys,os,runpy,json,hashlib,sysconfig\nfrom pathlib import Path\nimage=Path(sys.argv[1]);origin=Path(sys.argv[2]);mode=sys.argv[3];args=sys.argv[4:]\nsys.path[:0]=[str(image/'skills/fairy/scripts'),str(image)]\nsys.argv=args\ntry:\n if mode=='module':\n  os.chdir(image);runpy.run_module(args[0],run_name='__main__')\n else:\n  runpy.run_path(args[0],run_name='__main__')\nfinally:\n result={'cwd':str(Path.cwd()),'python':sys.version,'executable':sys.executable,'provider_binary_sha256':hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(),'stdlib':sysconfig.get_path('stdlib'),'modules':{},'environment':{k:os.environ.get(k) for k in ['ORT_DISABLE_TELEMETRY','PYTHONDONTWRITEBYTECODE','TMPDIR','ASTROFAIRY_TEST_E5','ASTROFAIRY_VERIFY_MODEL']}}\n for name,mod in list(sys.modules.items()):\n  if name=='astrofairy' or name.startswith(('astrofairy.','dev.')):\n   file=getattr(mod,'__file__',None)\n   if file:\n    p=Path(file);assert p.is_relative_to(image),(name,str(p));result['modules'][name]={'path':str(p.relative_to(image)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n graph=sys.modules.get('astrofairy._graph')\n if graph is not None:result['model_identity']=graph.model_identity()\n origin.write_text(json.dumps(result,indent=2)+'\\n')\n",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/documents-origins.json",
+        "module",
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_documents.py"
+      ],
+      "environment_alias_projection": {
+        "ORT_DISABLE_TELEMETRY": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/tmp",
+        "PYTHONPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts:<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "MYPYPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts",
+        "ASTROFAIRY_MODEL_CACHE": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/unprepared-model-cache"
+      },
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "started_at_utc": "2026-12-11T07:42:22.876299+00:00",
+      "ended_at_utc": "2026-12-11T07:42:27.743465+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/documents.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/documents.stdout.txt",
+          "projection_sha256": "a6f65613bd97ee5a4461481bc1f6c709a5fab9920d127a507d5c387c3d369256"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/documents.stderr",
+          "bytes": 2068,
+          "sha256": "0539f4b627ea1542bdc3a83780b7c2e5ce335056e3008bd18e604861f4b70ec5",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/documents.stderr.txt",
+          "projection_sha256": "9c4214b3d8a6434bd7c33def8cc17e55bda9c43596e8b6e7f3a898d378e5cbd0"
+        }
+      },
+      "origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/documents-origins.json",
+        "bytes": 6955,
+        "sha256": "c618cfb92273ab002517fb9da3e162b0e70094f785e4a4d32c94165e74d9fafd"
+      },
+      "input_manifest_sha256": "b2a8264a32f53ab8fb0fe6139c30caa7aa12efd6ce925e65b30fc3d9de510e39",
+      "source_image_index_sha256": "44e738dd94e7ee181422b3f5b3457a2dfd2c1f912e9d2746639ff04b86dac55d",
+      "runner": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/owned_runner.py",
+        "sha256": "88b373546dcc09c041efa596158d9ca56f8e2a9bfc4a0e6f28d9cae4f654c12c"
+      },
+      "selected_methods": 11,
+      "passed_methods": 11,
+      "skipped_methods": 0
+    },
+    {
+      "name": "search_contracts",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/search_contracts-run.json",
+        "bytes": 4372,
+        "sha256": "f92e08e5b0309b0474406508e8f671388b6a388b1cb1c288043e1a2c86b5ae69"
+      },
+      "argv_alias_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-c",
+        "\nimport sys,os,runpy,json,hashlib,sysconfig\nfrom pathlib import Path\nimage=Path(sys.argv[1]);origin=Path(sys.argv[2]);mode=sys.argv[3];args=sys.argv[4:]\nsys.path[:0]=[str(image/'skills/fairy/scripts'),str(image)]\nsys.argv=args\ntry:\n if mode=='module':\n  os.chdir(image);runpy.run_module(args[0],run_name='__main__')\n else:\n  runpy.run_path(args[0],run_name='__main__')\nfinally:\n result={'cwd':str(Path.cwd()),'python':sys.version,'executable':sys.executable,'provider_binary_sha256':hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(),'stdlib':sysconfig.get_path('stdlib'),'modules':{},'environment':{k:os.environ.get(k) for k in ['ORT_DISABLE_TELEMETRY','PYTHONDONTWRITEBYTECODE','TMPDIR','ASTROFAIRY_TEST_E5','ASTROFAIRY_VERIFY_MODEL']}}\n for name,mod in list(sys.modules.items()):\n  if name=='astrofairy' or name.startswith(('astrofairy.','dev.')):\n   file=getattr(mod,'__file__',None)\n   if file:\n    p=Path(file);assert p.is_relative_to(image),(name,str(p));result['modules'][name]={'path':str(p.relative_to(image)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n graph=sys.modules.get('astrofairy._graph')\n if graph is not None:result['model_identity']=graph.model_identity()\n origin.write_text(json.dumps(result,indent=2)+'\\n')\n",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/search_contracts-origins.json",
+        "module",
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_search_contracts.py"
+      ],
+      "environment_alias_projection": {
+        "ORT_DISABLE_TELEMETRY": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/tmp",
+        "PYTHONPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts:<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "MYPYPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts",
+        "ASTROFAIRY_MODEL_CACHE": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/unprepared-model-cache"
+      },
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "started_at_utc": "2026-12-11T07:42:27.779347+00:00",
+      "ended_at_utc": "2026-12-11T07:43:18.015277+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/search_contracts.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/search_contracts.stdout.txt",
+          "projection_sha256": "a6f65613bd97ee5a4461481bc1f6c709a5fab9920d127a507d5c387c3d369256"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/search_contracts.stderr",
+          "bytes": 2182,
+          "sha256": "89151d48819d85a498481d854bd5c18cfde3353c209dba1b2170442fc9853fa8",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/search_contracts.stderr.txt",
+          "projection_sha256": "46be74905bb629dc3aa18544a35132e3f02cc9017f5a68acf0c4dcdd46877835"
+        }
+      },
+      "origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/search_contracts-origins.json",
+        "bytes": 7525,
+        "sha256": "bfdeed764b3cc7456c030bef9f6c2372d85eb7e748dd5ac261d0a414569387a9"
+      },
+      "input_manifest_sha256": "b2a8264a32f53ab8fb0fe6139c30caa7aa12efd6ce925e65b30fc3d9de510e39",
+      "source_image_index_sha256": "44e738dd94e7ee181422b3f5b3457a2dfd2c1f912e9d2746639ff04b86dac55d",
+      "runner": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/owned_runner.py",
+        "sha256": "88b373546dcc09c041efa596158d9ca56f8e2a9bfc4a0e6f28d9cae4f654c12c"
+      },
+      "selected_methods": 12,
+      "passed_methods": 11,
+      "skipped_methods": 1
+    },
+    {
+      "name": "maintenance",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/maintenance-run.json",
+        "bytes": 4334,
+        "sha256": "96dedee61f984d6bd22116845cbd21905a4decdcd6c04c90747c126adcf73c34"
+      },
+      "argv_alias_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-c",
+        "\nimport sys,os,runpy,json,hashlib,sysconfig\nfrom pathlib import Path\nimage=Path(sys.argv[1]);origin=Path(sys.argv[2]);mode=sys.argv[3];args=sys.argv[4:]\nsys.path[:0]=[str(image/'skills/fairy/scripts'),str(image)]\nsys.argv=args\ntry:\n if mode=='module':\n  os.chdir(image);runpy.run_module(args[0],run_name='__main__')\n else:\n  runpy.run_path(args[0],run_name='__main__')\nfinally:\n result={'cwd':str(Path.cwd()),'python':sys.version,'executable':sys.executable,'provider_binary_sha256':hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(),'stdlib':sysconfig.get_path('stdlib'),'modules':{},'environment':{k:os.environ.get(k) for k in ['ORT_DISABLE_TELEMETRY','PYTHONDONTWRITEBYTECODE','TMPDIR','ASTROFAIRY_TEST_E5','ASTROFAIRY_VERIFY_MODEL']}}\n for name,mod in list(sys.modules.items()):\n  if name=='astrofairy' or name.startswith(('astrofairy.','dev.')):\n   file=getattr(mod,'__file__',None)\n   if file:\n    p=Path(file);assert p.is_relative_to(image),(name,str(p));result['modules'][name]={'path':str(p.relative_to(image)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n graph=sys.modules.get('astrofairy._graph')\n if graph is not None:result['model_identity']=graph.model_identity()\n origin.write_text(json.dumps(result,indent=2)+'\\n')\n",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/maintenance-origins.json",
+        "module",
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_maintenance.py"
+      ],
+      "environment_alias_projection": {
+        "ORT_DISABLE_TELEMETRY": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/tmp",
+        "PYTHONPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts:<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "MYPYPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts",
+        "ASTROFAIRY_MODEL_CACHE": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/unprepared-model-cache"
+      },
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "started_at_utc": "2026-12-11T07:43:18.056418+00:00",
+      "ended_at_utc": "2026-12-11T07:43:29.431489+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/maintenance.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/maintenance.stdout.txt",
+          "projection_sha256": "a6f65613bd97ee5a4461481bc1f6c709a5fab9920d127a507d5c387c3d369256"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/maintenance.stderr",
+          "bytes": 2816,
+          "sha256": "a79f0ffd1a462d9eda7dac7a1862b733bc06c5a4a1755f292fd195f5e32cf530",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/maintenance.stderr.txt",
+          "projection_sha256": "e439dbed3627744e4b6282390b26323a335fb03febbd22dd64063b2fd1610743"
+        }
+      },
+      "origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/maintenance-origins.json",
+        "bytes": 7165,
+        "sha256": "c4ceb31a98a1c1893eaf781fe8dc01f16e5e7c402886f7a1d20ec95db9323c0f"
+      },
+      "input_manifest_sha256": "b2a8264a32f53ab8fb0fe6139c30caa7aa12efd6ce925e65b30fc3d9de510e39",
+      "source_image_index_sha256": "44e738dd94e7ee181422b3f5b3457a2dfd2c1f912e9d2746639ff04b86dac55d",
+      "runner": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/owned_runner.py",
+        "sha256": "88b373546dcc09c041efa596158d9ca56f8e2a9bfc4a0e6f28d9cae4f654c12c"
+      },
+      "selected_methods": 15,
+      "passed_methods": 15,
+      "skipped_methods": 0
+    },
+    {
+      "name": "cli",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/cli-run.json",
+        "bytes": 4269,
+        "sha256": "799522b5ba4e12960146255476386c466e9db3bed9f983be5f3219dbe015a22c"
+      },
+      "argv_alias_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-c",
+        "\nimport sys,os,runpy,json,hashlib,sysconfig\nfrom pathlib import Path\nimage=Path(sys.argv[1]);origin=Path(sys.argv[2]);mode=sys.argv[3];args=sys.argv[4:]\nsys.path[:0]=[str(image/'skills/fairy/scripts'),str(image)]\nsys.argv=args\ntry:\n if mode=='module':\n  os.chdir(image);runpy.run_module(args[0],run_name='__main__')\n else:\n  runpy.run_path(args[0],run_name='__main__')\nfinally:\n result={'cwd':str(Path.cwd()),'python':sys.version,'executable':sys.executable,'provider_binary_sha256':hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(),'stdlib':sysconfig.get_path('stdlib'),'modules':{},'environment':{k:os.environ.get(k) for k in ['ORT_DISABLE_TELEMETRY','PYTHONDONTWRITEBYTECODE','TMPDIR','ASTROFAIRY_TEST_E5','ASTROFAIRY_VERIFY_MODEL']}}\n for name,mod in list(sys.modules.items()):\n  if name=='astrofairy' or name.startswith(('astrofairy.','dev.')):\n   file=getattr(mod,'__file__',None)\n   if file:\n    p=Path(file);assert p.is_relative_to(image),(name,str(p));result['modules'][name]={'path':str(p.relative_to(image)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n graph=sys.modules.get('astrofairy._graph')\n if graph is not None:result['model_identity']=graph.model_identity()\n origin.write_text(json.dumps(result,indent=2)+'\\n')\n",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/cli-origins.json",
+        "module",
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_cli.py"
+      ],
+      "environment_alias_projection": {
+        "ORT_DISABLE_TELEMETRY": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/tmp",
+        "PYTHONPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts:<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "MYPYPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts",
+        "ASTROFAIRY_MODEL_CACHE": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/unprepared-model-cache"
+      },
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "started_at_utc": "2026-12-11T07:43:29.475735+00:00",
+      "ended_at_utc": "2026-12-11T07:43:52.801216+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/cli.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/cli.stdout.txt",
+          "projection_sha256": "a6f65613bd97ee5a4461481bc1f6c709a5fab9920d127a507d5c387c3d369256"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/cli.stderr",
+          "bytes": 3132,
+          "sha256": "64c8b22d2effabe2468e78c2021be51270925ccf5c8f6c38fa4f9717e3d333e7",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/cli.stderr.txt",
+          "projection_sha256": "8d883396193b7246f6283ff8b33380c5f952e1978adc9c9d38f8702d93c4d9cb"
+        }
+      },
+      "origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/cli-origins.json",
+        "bytes": 8271,
+        "sha256": "2464392cb27d957f0c4b13cb260e259f1fc7c0582e21b1dfaa8e8607acbd2673"
+      },
+      "input_manifest_sha256": "b2a8264a32f53ab8fb0fe6139c30caa7aa12efd6ce925e65b30fc3d9de510e39",
+      "source_image_index_sha256": "44e738dd94e7ee181422b3f5b3457a2dfd2c1f912e9d2746639ff04b86dac55d",
+      "runner": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/owned_runner.py",
+        "sha256": "88b373546dcc09c041efa596158d9ca56f8e2a9bfc4a0e6f28d9cae4f654c12c"
+      },
+      "selected_methods": 18,
+      "passed_methods": 18,
+      "skipped_methods": 0
+    },
+    {
+      "name": "process_contracts",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_contracts-run.json",
+        "bytes": 4381,
+        "sha256": "dcc77bdfd181651190646e565551fe130cb2a0f288ba6fff176813730d780cb0"
+      },
+      "argv_alias_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-c",
+        "\nimport sys,os,runpy,json,hashlib,sysconfig\nfrom pathlib import Path\nimage=Path(sys.argv[1]);origin=Path(sys.argv[2]);mode=sys.argv[3];args=sys.argv[4:]\nsys.path[:0]=[str(image/'skills/fairy/scripts'),str(image)]\nsys.argv=args\ntry:\n if mode=='module':\n  os.chdir(image);runpy.run_module(args[0],run_name='__main__')\n else:\n  runpy.run_path(args[0],run_name='__main__')\nfinally:\n result={'cwd':str(Path.cwd()),'python':sys.version,'executable':sys.executable,'provider_binary_sha256':hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(),'stdlib':sysconfig.get_path('stdlib'),'modules':{},'environment':{k:os.environ.get(k) for k in ['ORT_DISABLE_TELEMETRY','PYTHONDONTWRITEBYTECODE','TMPDIR','ASTROFAIRY_TEST_E5','ASTROFAIRY_VERIFY_MODEL']}}\n for name,mod in list(sys.modules.items()):\n  if name=='astrofairy' or name.startswith(('astrofairy.','dev.')):\n   file=getattr(mod,'__file__',None)\n   if file:\n    p=Path(file);assert p.is_relative_to(image),(name,str(p));result['modules'][name]={'path':str(p.relative_to(image)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n graph=sys.modules.get('astrofairy._graph')\n if graph is not None:result['model_identity']=graph.model_identity()\n origin.write_text(json.dumps(result,indent=2)+'\\n')\n",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_contracts-origins.json",
+        "module",
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_process_contracts.py"
+      ],
+      "environment_alias_projection": {
+        "ORT_DISABLE_TELEMETRY": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/tmp",
+        "PYTHONPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts:<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "MYPYPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts",
+        "ASTROFAIRY_MODEL_CACHE": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/unprepared-model-cache"
+      },
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "started_at_utc": "2026-12-11T07:43:52.837959+00:00",
+      "ended_at_utc": "2026-12-11T07:43:56.905152+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_contracts.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/process_contracts.stdout.txt",
+          "projection_sha256": "a6f65613bd97ee5a4461481bc1f6c709a5fab9920d127a507d5c387c3d369256"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_contracts.stderr",
+          "bytes": 3611,
+          "sha256": "44d24652689bb22fd76787c3834ada68087a0c977e3b8b6c97ba003f68b40a39",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/process_contracts.stderr.txt",
+          "projection_sha256": "bc3ebfb12504fe8e24a3b17eb66608096dcf7fd5e17ce24efcfa0992eb7157d6"
+        }
+      },
+      "origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_contracts-origins.json",
+        "bytes": 6781,
+        "sha256": "ac687ebb3c68836ee1324c54acff2732130a36dbecd664257f7914f974c16345"
+      },
+      "input_manifest_sha256": "b2a8264a32f53ab8fb0fe6139c30caa7aa12efd6ce925e65b30fc3d9de510e39",
+      "source_image_index_sha256": "44e738dd94e7ee181422b3f5b3457a2dfd2c1f912e9d2746639ff04b86dac55d",
+      "runner": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/owned_runner.py",
+        "sha256": "88b373546dcc09c041efa596158d9ca56f8e2a9bfc4a0e6f28d9cae4f654c12c"
+      },
+      "selected_methods": 18,
+      "passed_methods": 18,
+      "skipped_methods": 0
+    },
+    {
+      "name": "process_plan",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_plan-run.json",
+        "bytes": 4342,
+        "sha256": "40eefd64fe6439c358a4e5ba1490fd2132f12e54acff3e8397877353a1c33bf0"
+      },
+      "argv_alias_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-c",
+        "\nimport sys,os,runpy,json,hashlib,sysconfig\nfrom pathlib import Path\nimage=Path(sys.argv[1]);origin=Path(sys.argv[2]);mode=sys.argv[3];args=sys.argv[4:]\nsys.path[:0]=[str(image/'skills/fairy/scripts'),str(image)]\nsys.argv=args\ntry:\n if mode=='module':\n  os.chdir(image);runpy.run_module(args[0],run_name='__main__')\n else:\n  runpy.run_path(args[0],run_name='__main__')\nfinally:\n result={'cwd':str(Path.cwd()),'python':sys.version,'executable':sys.executable,'provider_binary_sha256':hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(),'stdlib':sysconfig.get_path('stdlib'),'modules':{},'environment':{k:os.environ.get(k) for k in ['ORT_DISABLE_TELEMETRY','PYTHONDONTWRITEBYTECODE','TMPDIR','ASTROFAIRY_TEST_E5','ASTROFAIRY_VERIFY_MODEL']}}\n for name,mod in list(sys.modules.items()):\n  if name=='astrofairy' or name.startswith(('astrofairy.','dev.')):\n   file=getattr(mod,'__file__',None)\n   if file:\n    p=Path(file);assert p.is_relative_to(image),(name,str(p));result['modules'][name]={'path':str(p.relative_to(image)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n graph=sys.modules.get('astrofairy._graph')\n if graph is not None:result['model_identity']=graph.model_identity()\n origin.write_text(json.dumps(result,indent=2)+'\\n')\n",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_plan-origins.json",
+        "module",
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_process_plan.py"
+      ],
+      "environment_alias_projection": {
+        "ORT_DISABLE_TELEMETRY": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/tmp",
+        "PYTHONPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts:<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "MYPYPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts",
+        "ASTROFAIRY_MODEL_CACHE": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/unprepared-model-cache"
+      },
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "started_at_utc": "2026-12-11T07:43:56.941030+00:00",
+      "ended_at_utc": "2026-12-11T07:44:32.972643+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_plan.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/process_plan.stdout.txt",
+          "projection_sha256": "a6f65613bd97ee5a4461481bc1f6c709a5fab9920d127a507d5c387c3d369256"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_plan.stderr",
+          "bytes": 1567,
+          "sha256": "dca3026db9028215399ed5309a3907ca9e6bc97b0519f08435cf0f820b7193c1",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/process_plan.stderr.txt",
+          "projection_sha256": "9340155d74ada1340807711180f5cd8d93f10867072384ad3140be9d1d5f61a7"
+        }
+      },
+      "origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_plan-origins.json",
+        "bytes": 6989,
+        "sha256": "ec7645102d6f7fc78ac97c687c51202de4612172ad5eb84b1c292511c59ff9d3"
+      },
+      "input_manifest_sha256": "b2a8264a32f53ab8fb0fe6139c30caa7aa12efd6ce925e65b30fc3d9de510e39",
+      "source_image_index_sha256": "44e738dd94e7ee181422b3f5b3457a2dfd2c1f912e9d2746639ff04b86dac55d",
+      "runner": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/owned_runner.py",
+        "sha256": "88b373546dcc09c041efa596158d9ca56f8e2a9bfc4a0e6f28d9cae4f654c12c"
+      },
+      "selected_methods": 8,
+      "passed_methods": 8,
+      "skipped_methods": 0
+    },
+    {
+      "name": "process_interaction",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_interaction-run.json",
+        "bytes": 4398,
+        "sha256": "51b0fe4c631e1d6c4c7037a38bb5bcbcbb9afa82be4e89b33cf43b4ab93b57ac"
+      },
+      "argv_alias_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-c",
+        "\nimport sys,os,runpy,json,hashlib,sysconfig\nfrom pathlib import Path\nimage=Path(sys.argv[1]);origin=Path(sys.argv[2]);mode=sys.argv[3];args=sys.argv[4:]\nsys.path[:0]=[str(image/'skills/fairy/scripts'),str(image)]\nsys.argv=args\ntry:\n if mode=='module':\n  os.chdir(image);runpy.run_module(args[0],run_name='__main__')\n else:\n  runpy.run_path(args[0],run_name='__main__')\nfinally:\n result={'cwd':str(Path.cwd()),'python':sys.version,'executable':sys.executable,'provider_binary_sha256':hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(),'stdlib':sysconfig.get_path('stdlib'),'modules':{},'environment':{k:os.environ.get(k) for k in ['ORT_DISABLE_TELEMETRY','PYTHONDONTWRITEBYTECODE','TMPDIR','ASTROFAIRY_TEST_E5','ASTROFAIRY_VERIFY_MODEL']}}\n for name,mod in list(sys.modules.items()):\n  if name=='astrofairy' or name.startswith(('astrofairy.','dev.')):\n   file=getattr(mod,'__file__',None)\n   if file:\n    p=Path(file);assert p.is_relative_to(image),(name,str(p));result['modules'][name]={'path':str(p.relative_to(image)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n graph=sys.modules.get('astrofairy._graph')\n if graph is not None:result['model_identity']=graph.model_identity()\n origin.write_text(json.dumps(result,indent=2)+'\\n')\n",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_interaction-origins.json",
+        "module",
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_process_interaction.py"
+      ],
+      "environment_alias_projection": {
+        "ORT_DISABLE_TELEMETRY": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/tmp",
+        "PYTHONPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts:<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "MYPYPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts",
+        "ASTROFAIRY_MODEL_CACHE": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/unprepared-model-cache"
+      },
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "started_at_utc": "2026-12-11T07:44:33.015757+00:00",
+      "ended_at_utc": "2026-12-11T07:44:36.239480+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_interaction.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/process_interaction.stdout.txt",
+          "projection_sha256": "a6f65613bd97ee5a4461481bc1f6c709a5fab9920d127a507d5c387c3d369256"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_interaction.stderr",
+          "bytes": 1539,
+          "sha256": "089de4e3ec9b51807ee4db0f4d36e5dabbb6f76d5388054707617b752469840c",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/process_interaction.stderr.txt",
+          "projection_sha256": "1d92ca008a469cf802d5d6653f0e7178326e1f9ef0a00eb92d20ac3a99c80d10"
+        }
+      },
+      "origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_interaction-origins.json",
+        "bytes": 7003,
+        "sha256": "e7006cc8f7d3d6fe26085986996c9da9714f3533f8b06a3e7240e586272a5565"
+      },
+      "input_manifest_sha256": "b2a8264a32f53ab8fb0fe6139c30caa7aa12efd6ce925e65b30fc3d9de510e39",
+      "source_image_index_sha256": "44e738dd94e7ee181422b3f5b3457a2dfd2c1f912e9d2746639ff04b86dac55d",
+      "runner": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/owned_runner.py",
+        "sha256": "88b373546dcc09c041efa596158d9ca56f8e2a9bfc4a0e6f28d9cae4f654c12c"
+      },
+      "selected_methods": 7,
+      "passed_methods": 7,
+      "skipped_methods": 0
+    },
+    {
+      "name": "process_work",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_work-run.json",
+        "bytes": 4341,
+        "sha256": "d8da5c5b5d913ca684e3ff5eac2c65b5c85244d9eedfe9ca38cade2455cef01c"
+      },
+      "argv_alias_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-c",
+        "\nimport sys,os,runpy,json,hashlib,sysconfig\nfrom pathlib import Path\nimage=Path(sys.argv[1]);origin=Path(sys.argv[2]);mode=sys.argv[3];args=sys.argv[4:]\nsys.path[:0]=[str(image/'skills/fairy/scripts'),str(image)]\nsys.argv=args\ntry:\n if mode=='module':\n  os.chdir(image);runpy.run_module(args[0],run_name='__main__')\n else:\n  runpy.run_path(args[0],run_name='__main__')\nfinally:\n result={'cwd':str(Path.cwd()),'python':sys.version,'executable':sys.executable,'provider_binary_sha256':hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(),'stdlib':sysconfig.get_path('stdlib'),'modules':{},'environment':{k:os.environ.get(k) for k in ['ORT_DISABLE_TELEMETRY','PYTHONDONTWRITEBYTECODE','TMPDIR','ASTROFAIRY_TEST_E5','ASTROFAIRY_VERIFY_MODEL']}}\n for name,mod in list(sys.modules.items()):\n  if name=='astrofairy' or name.startswith(('astrofairy.','dev.')):\n   file=getattr(mod,'__file__',None)\n   if file:\n    p=Path(file);assert p.is_relative_to(image),(name,str(p));result['modules'][name]={'path':str(p.relative_to(image)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n graph=sys.modules.get('astrofairy._graph')\n if graph is not None:result['model_identity']=graph.model_identity()\n origin.write_text(json.dumps(result,indent=2)+'\\n')\n",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_work-origins.json",
+        "module",
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_process_work.py"
+      ],
+      "environment_alias_projection": {
+        "ORT_DISABLE_TELEMETRY": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/tmp",
+        "PYTHONPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts:<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "MYPYPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts",
+        "ASTROFAIRY_MODEL_CACHE": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/unprepared-model-cache"
+      },
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "started_at_utc": "2026-12-11T07:44:36.277105+00:00",
+      "ended_at_utc": "2026-12-11T07:44:41.342117+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_work.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/process_work.stdout.txt",
+          "projection_sha256": "a6f65613bd97ee5a4461481bc1f6c709a5fab9920d127a507d5c387c3d369256"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_work.stderr",
+          "bytes": 1679,
+          "sha256": "94cc5ac1104addd9c36f783d817bfb2e372eb5cf002c5501fd5c456ee0f8249e",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/process_work.stderr.txt",
+          "projection_sha256": "d946d1d75659490405ce081ca8cef709a3ef551f7f9e23c319c2ef1d85b2033c"
+        }
+      },
+      "origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/process_work-origins.json",
+        "bytes": 6989,
+        "sha256": "29aba47909ba85b978916a1c502bf50a4369dc68ce1b028882e109cd2a559814"
+      },
+      "input_manifest_sha256": "b2a8264a32f53ab8fb0fe6139c30caa7aa12efd6ce925e65b30fc3d9de510e39",
+      "source_image_index_sha256": "44e738dd94e7ee181422b3f5b3457a2dfd2c1f912e9d2746639ff04b86dac55d",
+      "runner": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/owned_runner.py",
+        "sha256": "88b373546dcc09c041efa596158d9ca56f8e2a9bfc4a0e6f28d9cae4f654c12c"
+      },
+      "selected_methods": 9,
+      "passed_methods": 9,
+      "skipped_methods": 0
+    },
+    {
+      "name": "admission",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/admission-run.json",
+        "bytes": 4317,
+        "sha256": "d15aca41398ab27ff8a55c903483cd99873cade7195032ed700b098e2f590317"
+      },
+      "argv_alias_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-c",
+        "\nimport sys,os,runpy,json,hashlib,sysconfig\nfrom pathlib import Path\nimage=Path(sys.argv[1]);origin=Path(sys.argv[2]);mode=sys.argv[3];args=sys.argv[4:]\nsys.path[:0]=[str(image/'skills/fairy/scripts'),str(image)]\nsys.argv=args\ntry:\n if mode=='module':\n  os.chdir(image);runpy.run_module(args[0],run_name='__main__')\n else:\n  runpy.run_path(args[0],run_name='__main__')\nfinally:\n result={'cwd':str(Path.cwd()),'python':sys.version,'executable':sys.executable,'provider_binary_sha256':hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(),'stdlib':sysconfig.get_path('stdlib'),'modules':{},'environment':{k:os.environ.get(k) for k in ['ORT_DISABLE_TELEMETRY','PYTHONDONTWRITEBYTECODE','TMPDIR','ASTROFAIRY_TEST_E5','ASTROFAIRY_VERIFY_MODEL']}}\n for name,mod in list(sys.modules.items()):\n  if name=='astrofairy' or name.startswith(('astrofairy.','dev.')):\n   file=getattr(mod,'__file__',None)\n   if file:\n    p=Path(file);assert p.is_relative_to(image),(name,str(p));result['modules'][name]={'path':str(p.relative_to(image)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n graph=sys.modules.get('astrofairy._graph')\n if graph is not None:result['model_identity']=graph.model_identity()\n origin.write_text(json.dumps(result,indent=2)+'\\n')\n",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/admission-origins.json",
+        "module",
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_admission.py"
+      ],
+      "environment_alias_projection": {
+        "ORT_DISABLE_TELEMETRY": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/tmp",
+        "PYTHONPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts:<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "MYPYPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts",
+        "ASTROFAIRY_MODEL_CACHE": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/unprepared-model-cache"
+      },
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "started_at_utc": "2026-12-11T07:44:41.379735+00:00",
+      "ended_at_utc": "2026-12-11T07:44:53.279322+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/admission.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/admission.stdout.txt",
+          "projection_sha256": "a6f65613bd97ee5a4461481bc1f6c709a5fab9920d127a507d5c387c3d369256"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/admission.stderr",
+          "bytes": 977,
+          "sha256": "e950fb926c25d26a96211d9191f48b76aef03350d9c5d738f67ec964897938a5",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/admission.stderr.txt",
+          "projection_sha256": "8874168a7cc5e7a21ac2d50debdcd9efdc62a4ccf2a3a618787ace36919074b6"
+        }
+      },
+      "origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/admission-origins.json",
+        "bytes": 7145,
+        "sha256": "e5acb156e0f9919378f351bde7219a011b601b1c99098febd2fee379328e026d"
+      },
+      "input_manifest_sha256": "b2a8264a32f53ab8fb0fe6139c30caa7aa12efd6ce925e65b30fc3d9de510e39",
+      "source_image_index_sha256": "44e738dd94e7ee181422b3f5b3457a2dfd2c1f912e9d2746639ff04b86dac55d",
+      "runner": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/owned_runner.py",
+        "sha256": "88b373546dcc09c041efa596158d9ca56f8e2a9bfc4a0e6f28d9cae4f654c12c"
+      },
+      "selected_methods": 5,
+      "passed_methods": 5,
+      "skipped_methods": 0
+    },
+    {
+      "name": "reconciliation",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/reconciliation-run.json",
+        "bytes": 4358,
+        "sha256": "172c148ba63eca024a0ad4d22cd14455fa5327efced009f400577b915b4c4061"
+      },
+      "argv_alias_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-c",
+        "\nimport sys,os,runpy,json,hashlib,sysconfig\nfrom pathlib import Path\nimage=Path(sys.argv[1]);origin=Path(sys.argv[2]);mode=sys.argv[3];args=sys.argv[4:]\nsys.path[:0]=[str(image/'skills/fairy/scripts'),str(image)]\nsys.argv=args\ntry:\n if mode=='module':\n  os.chdir(image);runpy.run_module(args[0],run_name='__main__')\n else:\n  runpy.run_path(args[0],run_name='__main__')\nfinally:\n result={'cwd':str(Path.cwd()),'python':sys.version,'executable':sys.executable,'provider_binary_sha256':hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(),'stdlib':sysconfig.get_path('stdlib'),'modules':{},'environment':{k:os.environ.get(k) for k in ['ORT_DISABLE_TELEMETRY','PYTHONDONTWRITEBYTECODE','TMPDIR','ASTROFAIRY_TEST_E5','ASTROFAIRY_VERIFY_MODEL']}}\n for name,mod in list(sys.modules.items()):\n  if name=='astrofairy' or name.startswith(('astrofairy.','dev.')):\n   file=getattr(mod,'__file__',None)\n   if file:\n    p=Path(file);assert p.is_relative_to(image),(name,str(p));result['modules'][name]={'path':str(p.relative_to(image)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n graph=sys.modules.get('astrofairy._graph')\n if graph is not None:result['model_identity']=graph.model_identity()\n origin.write_text(json.dumps(result,indent=2)+'\\n')\n",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/reconciliation-origins.json",
+        "module",
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_reconciliation.py"
+      ],
+      "environment_alias_projection": {
+        "ORT_DISABLE_TELEMETRY": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/tmp",
+        "PYTHONPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts:<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "MYPYPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts",
+        "ASTROFAIRY_MODEL_CACHE": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/unprepared-model-cache"
+      },
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "started_at_utc": "2026-12-11T07:44:53.323250+00:00",
+      "ended_at_utc": "2026-12-11T07:45:18.771447+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/reconciliation.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/reconciliation.stdout.txt",
+          "projection_sha256": "a6f65613bd97ee5a4461481bc1f6c709a5fab9920d127a507d5c387c3d369256"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/reconciliation.stderr",
+          "bytes": 1537,
+          "sha256": "93e78151d557470bcf4af0b0f3953d7b55f6c476d3764db97fe01fd881f7632a",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/reconciliation.stderr.txt",
+          "projection_sha256": "8c7fdd759ea3b815e75c7942bc9ae61133f66d25f8f65807631229c016b1d6ce"
+        }
+      },
+      "origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/reconciliation-origins.json",
+        "bytes": 7155,
+        "sha256": "d60d9c313a6f281023949f2fc6c13ccd3da72cdc140573d41280140a311892bf"
+      },
+      "input_manifest_sha256": "b2a8264a32f53ab8fb0fe6139c30caa7aa12efd6ce925e65b30fc3d9de510e39",
+      "source_image_index_sha256": "44e738dd94e7ee181422b3f5b3457a2dfd2c1f912e9d2746639ff04b86dac55d",
+      "runner": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/owned_runner.py",
+        "sha256": "88b373546dcc09c041efa596158d9ca56f8e2a9bfc4a0e6f28d9cae4f654c12c"
+      },
+      "selected_methods": 7,
+      "passed_methods": 7,
+      "skipped_methods": 0
+    },
+    {
+      "name": "receipt_golden",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/receipt_golden-run.json",
+        "bytes": 4357,
+        "sha256": "d9e42658bb8e12a940df0cb1a528fc8fae223459eb560bcdcfed8d18dab34cef"
+      },
+      "argv_alias_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-c",
+        "\nimport sys,os,runpy,json,hashlib,sysconfig\nfrom pathlib import Path\nimage=Path(sys.argv[1]);origin=Path(sys.argv[2]);mode=sys.argv[3];args=sys.argv[4:]\nsys.path[:0]=[str(image/'skills/fairy/scripts'),str(image)]\nsys.argv=args\ntry:\n if mode=='module':\n  os.chdir(image);runpy.run_module(args[0],run_name='__main__')\n else:\n  runpy.run_path(args[0],run_name='__main__')\nfinally:\n result={'cwd':str(Path.cwd()),'python':sys.version,'executable':sys.executable,'provider_binary_sha256':hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(),'stdlib':sysconfig.get_path('stdlib'),'modules':{},'environment':{k:os.environ.get(k) for k in ['ORT_DISABLE_TELEMETRY','PYTHONDONTWRITEBYTECODE','TMPDIR','ASTROFAIRY_TEST_E5','ASTROFAIRY_VERIFY_MODEL']}}\n for name,mod in list(sys.modules.items()):\n  if name=='astrofairy' or name.startswith(('astrofairy.','dev.')):\n   file=getattr(mod,'__file__',None)\n   if file:\n    p=Path(file);assert p.is_relative_to(image),(name,str(p));result['modules'][name]={'path':str(p.relative_to(image)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n graph=sys.modules.get('astrofairy._graph')\n if graph is not None:result['model_identity']=graph.model_identity()\n origin.write_text(json.dumps(result,indent=2)+'\\n')\n",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/receipt_golden-origins.json",
+        "module",
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_receipt_golden.py"
+      ],
+      "environment_alias_projection": {
+        "ORT_DISABLE_TELEMETRY": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/tmp",
+        "PYTHONPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts:<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "MYPYPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts",
+        "ASTROFAIRY_MODEL_CACHE": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/unprepared-model-cache"
+      },
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "started_at_utc": "2026-12-11T07:45:18.814427+00:00",
+      "ended_at_utc": "2026-12-11T07:45:20.606491+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/receipt_golden.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/receipt_golden.stdout.txt",
+          "projection_sha256": "a6f65613bd97ee5a4461481bc1f6c709a5fab9920d127a507d5c387c3d369256"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/receipt_golden.stderr",
+          "bytes": 661,
+          "sha256": "c101d121fad66057e3df555e4e6d5bc012f38b2c1535eb8ea719201e7b5c6ebc",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/receipt_golden.stderr.txt",
+          "projection_sha256": "b0d7197d52b40228ef5801c882722f15d98a9da348185389a7ee250fa688e05f"
+        }
+      },
+      "origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/receipt_golden-origins.json",
+        "bytes": 6771,
+        "sha256": "a7197afbdde14602e2b95c7a85770cbe49bb913e78aa513ef9365d6c48b2d9c1"
+      },
+      "input_manifest_sha256": "b2a8264a32f53ab8fb0fe6139c30caa7aa12efd6ce925e65b30fc3d9de510e39",
+      "source_image_index_sha256": "44e738dd94e7ee181422b3f5b3457a2dfd2c1f912e9d2746639ff04b86dac55d",
+      "runner": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/owned_runner.py",
+        "sha256": "88b373546dcc09c041efa596158d9ca56f8e2a9bfc4a0e6f28d9cae4f654c12c"
+      },
+      "selected_methods": 3,
+      "passed_methods": 3,
+      "skipped_methods": 0
+    },
+    {
+      "name": "workflow",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/workflow-run.json",
+        "bytes": 4271,
+        "sha256": "20560808de01b47b037ffc5659882cf03edc0a62b814fc6cedd06a5674b1ba7e"
+      },
+      "argv_alias_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-c",
+        "\nimport sys,os,runpy,json,hashlib,sysconfig\nfrom pathlib import Path\nimage=Path(sys.argv[1]);origin=Path(sys.argv[2]);mode=sys.argv[3];args=sys.argv[4:]\nsys.path[:0]=[str(image/'skills/fairy/scripts'),str(image)]\nsys.argv=args\ntry:\n if mode=='module':\n  os.chdir(image);runpy.run_module(args[0],run_name='__main__')\n else:\n  runpy.run_path(args[0],run_name='__main__')\nfinally:\n result={'cwd':str(Path.cwd()),'python':sys.version,'executable':sys.executable,'provider_binary_sha256':hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(),'stdlib':sysconfig.get_path('stdlib'),'modules':{},'environment':{k:os.environ.get(k) for k in ['ORT_DISABLE_TELEMETRY','PYTHONDONTWRITEBYTECODE','TMPDIR','ASTROFAIRY_TEST_E5','ASTROFAIRY_VERIFY_MODEL']}}\n for name,mod in list(sys.modules.items()):\n  if name=='astrofairy' or name.startswith(('astrofairy.','dev.')):\n   file=getattr(mod,'__file__',None)\n   if file:\n    p=Path(file);assert p.is_relative_to(image),(name,str(p));result['modules'][name]={'path':str(p.relative_to(image)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n graph=sys.modules.get('astrofairy._graph')\n if graph is not None:result['model_identity']=graph.model_identity()\n origin.write_text(json.dumps(result,indent=2)+'\\n')\n",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/workflow-origins.json",
+        "module",
+        "dev.run_tests",
+        "dev/tests",
+        ".",
+        "test_process_workflow.py"
+      ],
+      "environment_alias_projection": {
+        "ORT_DISABLE_TELEMETRY": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/tmp",
+        "PYTHONPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts:<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "MYPYPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts",
+        "ASTROFAIRY_MODEL_CACHE": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/unprepared-model-cache"
+      },
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "started_at_utc": "2026-12-11T07:45:20.639266+00:00",
+      "ended_at_utc": "2026-12-11T07:45:21.338920+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/workflow.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/workflow.stdout.txt",
+          "projection_sha256": "a6f65613bd97ee5a4461481bc1f6c709a5fab9920d127a507d5c387c3d369256"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/workflow.stderr",
+          "bytes": 1965,
+          "sha256": "213e5f4fea5e748c509068fd10cdfc690becc2b02edb8ba32151e5d64c7f174a",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/workflow.stderr.txt",
+          "projection_sha256": "f950f02b3c86db68e24851e558d0cf507a6f6644e349a185fc74699a96cf7d19"
+        }
+      },
+      "origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/workflow-origins.json",
+        "bytes": 6869,
+        "sha256": "6fe99eccf94c0608bb747f258e0e0de26e3209a2d5d27acdd5c87dc13e564270"
+      },
+      "input_manifest_sha256": "b2a8264a32f53ab8fb0fe6139c30caa7aa12efd6ce925e65b30fc3d9de510e39",
+      "source_image_index_sha256": "44e738dd94e7ee181422b3f5b3457a2dfd2c1f912e9d2746639ff04b86dac55d",
+      "runner": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/owned_runner.py",
+        "sha256": "88b373546dcc09c041efa596158d9ca56f8e2a9bfc4a0e6f28d9cae4f654c12c"
+      },
+      "selected_methods": 11,
+      "passed_methods": 11,
+      "skipped_methods": 0
+    },
+    {
+      "name": "recheck-outer-close",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/recheck-outer-close-run.json",
+        "bytes": 4390,
+        "sha256": "cf7b5897032bd1d4cf39905b7f2b74e5d66fdf496c777da95952d0a5752e5c78"
+      },
+      "argv_alias_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-c",
+        "\nimport sys,os,runpy,json,hashlib,sysconfig\nfrom pathlib import Path\nimage=Path(sys.argv[1]);origin=Path(sys.argv[2]);mode=sys.argv[3];args=sys.argv[4:]\nsys.path[:0]=[str(image/'skills/fairy/scripts'),str(image)]\nsys.argv=args\ntry:\n if mode=='module':\n  os.chdir(image);runpy.run_module(args[0],run_name='__main__')\n else:\n  runpy.run_path(args[0],run_name='__main__')\nfinally:\n result={'cwd':str(Path.cwd()),'python':sys.version,'executable':sys.executable,'provider_binary_sha256':hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(),'stdlib':sysconfig.get_path('stdlib'),'modules':{},'environment':{k:os.environ.get(k) for k in ['ORT_DISABLE_TELEMETRY','PYTHONDONTWRITEBYTECODE','TMPDIR','ASTROFAIRY_TEST_E5','ASTROFAIRY_VERIFY_MODEL']}}\n for name,mod in list(sys.modules.items()):\n  if name=='astrofairy' or name.startswith(('astrofairy.','dev.')):\n   file=getattr(mod,'__file__',None)\n   if file:\n    p=Path(file);assert p.is_relative_to(image),(name,str(p));result['modules'][name]={'path':str(p.relative_to(image)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n graph=sys.modules.get('astrofairy._graph')\n if graph is not None:result['model_identity']=graph.model_identity()\n origin.write_text(json.dumps(result,indent=2)+'\\n')\n",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/recheck-outer-close-origins.json",
+        "path",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/file_close_probe.py"
+      ],
+      "environment_alias_projection": {
+        "ORT_DISABLE_TELEMETRY": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/tmp",
+        "PYTHONPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts:<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "MYPYPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts",
+        "ASTROFAIRY_MODEL_CACHE": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/unprepared-model-cache"
+      },
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "AstroFairy",
+      "started_at_utc": "2026-12-11T07:39:03.586865+00:00",
+      "ended_at_utc": "2026-12-11T07:39:03.921908+00:00",
+      "exit": 0,
+      "timeout_seconds": 60,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/recheck-outer-close.stdout",
+          "bytes": 828,
+          "sha256": "c8147f2c978e3821b8e24dc5f62d41131e5385f9aeb18a95c43fb47a765572be",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/recheck-outer-close.stdout.txt",
+          "projection_sha256": "a2f287ff12d2d230846d846cb72e1074aea78467742db39e46666ad0438f7e52"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/recheck-outer-close.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/recheck-outer-close.stderr.txt",
+          "projection_sha256": "a6f65613bd97ee5a4461481bc1f6c709a5fab9920d127a507d5c387c3d369256"
+        }
+      },
+      "origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/recheck-outer-close-origins.json",
+        "bytes": 6145,
+        "sha256": "7aa87a1fc1c5c3851620707e658873ba21b0b13ed9441d9d52a53b06942c0d61"
+      },
+      "input_manifest_sha256": "b2a8264a32f53ab8fb0fe6139c30caa7aa12efd6ce925e65b30fc3d9de510e39",
+      "source_image_index_sha256": "44e738dd94e7ee181422b3f5b3457a2dfd2c1f912e9d2746639ff04b86dac55d",
+      "runner": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/owned_runner.py",
+        "sha256": "88b373546dcc09c041efa596158d9ca56f8e2a9bfc4a0e6f28d9cae4f654c12c"
+      }
+    },
+    {
+      "name": "recheck-no-host",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/recheck-no-host-run.json",
+        "bytes": 4358,
+        "sha256": "4a3bbc745eb31af0929d8e1c945b513a896aeea084fbadc6632880ef4620cbe3"
+      },
+      "argv_alias_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-c",
+        "\nimport sys,os,runpy,json,hashlib,sysconfig\nfrom pathlib import Path\nimage=Path(sys.argv[1]);origin=Path(sys.argv[2]);mode=sys.argv[3];args=sys.argv[4:]\nsys.path[:0]=[str(image/'skills/fairy/scripts'),str(image)]\nsys.argv=args\ntry:\n if mode=='module':\n  os.chdir(image);runpy.run_module(args[0],run_name='__main__')\n else:\n  runpy.run_path(args[0],run_name='__main__')\nfinally:\n result={'cwd':str(Path.cwd()),'python':sys.version,'executable':sys.executable,'provider_binary_sha256':hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(),'stdlib':sysconfig.get_path('stdlib'),'modules':{},'environment':{k:os.environ.get(k) for k in ['ORT_DISABLE_TELEMETRY','PYTHONDONTWRITEBYTECODE','TMPDIR','ASTROFAIRY_TEST_E5','ASTROFAIRY_VERIFY_MODEL']}}\n for name,mod in list(sys.modules.items()):\n  if name=='astrofairy' or name.startswith(('astrofairy.','dev.')):\n   file=getattr(mod,'__file__',None)\n   if file:\n    p=Path(file);assert p.is_relative_to(image),(name,str(p));result['modules'][name]={'path':str(p.relative_to(image)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n graph=sys.modules.get('astrofairy._graph')\n if graph is not None:result['model_identity']=graph.model_identity()\n origin.write_text(json.dumps(result,indent=2)+'\\n')\n",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/recheck-no-host-origins.json",
+        "path",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/no_host_probe.py"
+      ],
+      "environment_alias_projection": {
+        "ORT_DISABLE_TELEMETRY": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/tmp",
+        "PYTHONPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts:<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "MYPYPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts",
+        "ASTROFAIRY_MODEL_CACHE": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/unprepared-model-cache"
+      },
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "AstroFairy",
+      "started_at_utc": "2026-12-11T07:39:04.056087+00:00",
+      "ended_at_utc": "2026-12-11T07:39:04.386215+00:00",
+      "exit": 0,
+      "timeout_seconds": 60,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/recheck-no-host.stdout",
+          "bytes": 337,
+          "sha256": "d5a2faaced7fd0dd728f00f3e8a99d0a21c80e61754092696c4a6ae6da26b8c0",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/recheck-no-host.stdout.txt",
+          "projection_sha256": "176d795d66524b1381dada0cec1df8acbc9b31e1a8ca0800cedb285fa30c4b4b"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/recheck-no-host.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/recheck-no-host.stderr.txt",
+          "projection_sha256": "a6f65613bd97ee5a4461481bc1f6c709a5fab9920d127a507d5c387c3d369256"
+        }
+      },
+      "origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/recheck-no-host-origins.json",
+        "bytes": 6873,
+        "sha256": "bce4c1a1e5852084a7407969b92d03d6b0cb5af094b90710b734b3b61b8112a1"
+      },
+      "input_manifest_sha256": "b2a8264a32f53ab8fb0fe6139c30caa7aa12efd6ce925e65b30fc3d9de510e39",
+      "source_image_index_sha256": "44e738dd94e7ee181422b3f5b3457a2dfd2c1f912e9d2746639ff04b86dac55d",
+      "runner": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/owned_runner.py",
+        "sha256": "88b373546dcc09c041efa596158d9ca56f8e2a9bfc4a0e6f28d9cae4f654c12c"
+      }
+    },
+    {
+      "name": "recheck-create-ack",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/recheck-create-ack-run.json",
+        "bytes": 4382,
+        "sha256": "73051a7d9291608ca096d02b7147262c1ab2ee06dc2c99b9a3cb08274b0f3fba"
+      },
+      "argv_alias_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-c",
+        "\nimport sys,os,runpy,json,hashlib,sysconfig\nfrom pathlib import Path\nimage=Path(sys.argv[1]);origin=Path(sys.argv[2]);mode=sys.argv[3];args=sys.argv[4:]\nsys.path[:0]=[str(image/'skills/fairy/scripts'),str(image)]\nsys.argv=args\ntry:\n if mode=='module':\n  os.chdir(image);runpy.run_module(args[0],run_name='__main__')\n else:\n  runpy.run_path(args[0],run_name='__main__')\nfinally:\n result={'cwd':str(Path.cwd()),'python':sys.version,'executable':sys.executable,'provider_binary_sha256':hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(),'stdlib':sysconfig.get_path('stdlib'),'modules':{},'environment':{k:os.environ.get(k) for k in ['ORT_DISABLE_TELEMETRY','PYTHONDONTWRITEBYTECODE','TMPDIR','ASTROFAIRY_TEST_E5','ASTROFAIRY_VERIFY_MODEL']}}\n for name,mod in list(sys.modules.items()):\n  if name=='astrofairy' or name.startswith(('astrofairy.','dev.')):\n   file=getattr(mod,'__file__',None)\n   if file:\n    p=Path(file);assert p.is_relative_to(image),(name,str(p));result['modules'][name]={'path':str(p.relative_to(image)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n graph=sys.modules.get('astrofairy._graph')\n if graph is not None:result['model_identity']=graph.model_identity()\n origin.write_text(json.dumps(result,indent=2)+'\\n')\n",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/recheck-create-ack-origins.json",
+        "path",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/create_ack_probe.py"
+      ],
+      "environment_alias_projection": {
+        "ORT_DISABLE_TELEMETRY": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/tmp",
+        "PYTHONPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts:<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "MYPYPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts",
+        "ASTROFAIRY_MODEL_CACHE": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/unprepared-model-cache"
+      },
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "AstroFairy",
+      "started_at_utc": "2026-12-11T07:39:04.540813+00:00",
+      "ended_at_utc": "2026-12-11T07:39:04.871866+00:00",
+      "exit": 0,
+      "timeout_seconds": 60,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/recheck-create-ack.stdout",
+          "bytes": 817,
+          "sha256": "b491f72ae7b8255a7bdd22e55728d7568b59fa6c545d0bdbf73846caa3255b4e",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/recheck-create-ack.stdout.txt",
+          "projection_sha256": "870f66cf0dbf2ce4bde43b7596f384469e7d95f318e7f85c424202a1849a5ab3"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/recheck-create-ack.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/recheck-create-ack.stderr.txt",
+          "projection_sha256": "a6f65613bd97ee5a4461481bc1f6c709a5fab9920d127a507d5c387c3d369256"
+        }
+      },
+      "origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/recheck-create-ack-origins.json",
+        "bytes": 6145,
+        "sha256": "7aa87a1fc1c5c3851620707e658873ba21b0b13ed9441d9d52a53b06942c0d61"
+      },
+      "input_manifest_sha256": "b2a8264a32f53ab8fb0fe6139c30caa7aa12efd6ce925e65b30fc3d9de510e39",
+      "source_image_index_sha256": "44e738dd94e7ee181422b3f5b3457a2dfd2c1f912e9d2746639ff04b86dac55d",
+      "runner": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/owned_runner.py",
+        "sha256": "88b373546dcc09c041efa596158d9ca56f8e2a9bfc4a0e6f28d9cae4f654c12c"
+      }
+    },
+    {
+      "name": "independent-local-transport-v3",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/independent-local-transport-v3-run.json",
+        "bytes": 4477,
+        "sha256": "0c7f8b47c4b52112baf623755acc3d0fcab70ece445a360db09ae04689315191"
+      },
+      "argv_alias_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-c",
+        "\nimport sys,os,runpy,json,hashlib,sysconfig\nfrom pathlib import Path\nimage=Path(sys.argv[1]);origin=Path(sys.argv[2]);mode=sys.argv[3];args=sys.argv[4:]\nsys.path[:0]=[str(image/'skills/fairy/scripts'),str(image)]\nsys.argv=args\ntry:\n if mode=='module':\n  os.chdir(image);runpy.run_module(args[0],run_name='__main__')\n else:\n  runpy.run_path(args[0],run_name='__main__')\nfinally:\n result={'cwd':str(Path.cwd()),'python':sys.version,'executable':sys.executable,'provider_binary_sha256':hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(),'stdlib':sysconfig.get_path('stdlib'),'modules':{},'environment':{k:os.environ.get(k) for k in ['ORT_DISABLE_TELEMETRY','PYTHONDONTWRITEBYTECODE','TMPDIR','ASTROFAIRY_TEST_E5','ASTROFAIRY_VERIFY_MODEL']}}\n for name,mod in list(sys.modules.items()):\n  if name=='astrofairy' or name.startswith(('astrofairy.','dev.')):\n   file=getattr(mod,'__file__',None)\n   if file:\n    p=Path(file);assert p.is_relative_to(image),(name,str(p));result['modules'][name]={'path':str(p.relative_to(image)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n graph=sys.modules.get('astrofairy._graph')\n if graph is not None:result['model_identity']=graph.model_identity()\n origin.write_text(json.dumps(result,indent=2)+'\\n')\n",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/independent-local-transport-v3-origins.json",
+        "path",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/transport_identity_probe_v3.py"
+      ],
+      "environment_alias_projection": {
+        "ORT_DISABLE_TELEMETRY": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/tmp",
+        "PYTHONPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts:<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "MYPYPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts",
+        "ASTROFAIRY_MODEL_CACHE": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/unprepared-model-cache"
+      },
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "AstroFairy",
+      "started_at_utc": "2026-12-11T07:47:31.055883+00:00",
+      "ended_at_utc": "2026-12-11T07:47:36.079962+00:00",
+      "exit": 0,
+      "timeout_seconds": 60,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/independent-local-transport-v3.stdout",
+          "bytes": 1543,
+          "sha256": "7340e5681d377b7a4ab61e33a982d18133ad53cbdf326da66b6f656ce46552dc",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/independent-local-transport-v3.stdout.txt",
+          "projection_sha256": "03c2d6588f2e9e77a6d50bbb7fda1050b5b8ebbf0ab71812fcf16bd355de232a"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/independent-local-transport-v3.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/independent-local-transport-v3.stderr.txt",
+          "projection_sha256": "a6f65613bd97ee5a4461481bc1f6c709a5fab9920d127a507d5c387c3d369256"
+        }
+      },
+      "origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/independent-local-transport-v3-origins.json",
+        "bytes": 6916,
+        "sha256": "bd0b355e7871cc5b48fde204abfdb43c139665587790b8e8f511e21c529344ef"
+      },
+      "input_manifest_sha256": "b2a8264a32f53ab8fb0fe6139c30caa7aa12efd6ce925e65b30fc3d9de510e39",
+      "source_image_index_sha256": "44e738dd94e7ee181422b3f5b3457a2dfd2c1f912e9d2746639ff04b86dac55d",
+      "runner": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/owned_runner.py",
+        "sha256": "88b373546dcc09c041efa596158d9ca56f8e2a9bfc4a0e6f28d9cae4f654c12c"
+      }
+    },
+    {
+      "name": "ruff",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/ruff-run.json",
+        "bytes": 4900,
+        "sha256": "1651de853392912bc3ce58fe076fb9ca1bedb5a123f8038bc91fe484a134e42f"
+      },
+      "argv_alias_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-c",
+        "\nimport sys,os,runpy,json,hashlib,sysconfig\nfrom pathlib import Path\nimage=Path(sys.argv[1]);origin=Path(sys.argv[2]);mode=sys.argv[3];args=sys.argv[4:]\nsys.path[:0]=[str(image/'skills/fairy/scripts'),str(image)]\nsys.argv=args\ntry:\n if mode=='module':\n  os.chdir(image);runpy.run_module(args[0],run_name='__main__')\n else:\n  runpy.run_path(args[0],run_name='__main__')\nfinally:\n result={'cwd':str(Path.cwd()),'python':sys.version,'executable':sys.executable,'provider_binary_sha256':hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(),'stdlib':sysconfig.get_path('stdlib'),'modules':{},'environment':{k:os.environ.get(k) for k in ['ORT_DISABLE_TELEMETRY','PYTHONDONTWRITEBYTECODE','TMPDIR','ASTROFAIRY_TEST_E5','ASTROFAIRY_VERIFY_MODEL']}}\n for name,mod in list(sys.modules.items()):\n  if name=='astrofairy' or name.startswith(('astrofairy.','dev.')):\n   file=getattr(mod,'__file__',None)\n   if file:\n    p=Path(file);assert p.is_relative_to(image),(name,str(p));result['modules'][name]={'path':str(p.relative_to(image)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n graph=sys.modules.get('astrofairy._graph')\n if graph is not None:result['model_identity']=graph.model_identity()\n origin.write_text(json.dumps(result,indent=2)+'\\n')\n",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/ruff-origins.json",
+        "module",
+        "ruff",
+        "check",
+        "--no-cache",
+        "skills/fairy/scripts/astrofairy/__init__.py",
+        "skills/fairy/scripts/astrofairy/_cli.py",
+        "skills/fairy/scripts/astrofairy/_graph.py",
+        "skills/fairy/scripts/astrofairy/_library.py",
+        "skills/fairy/scripts/astrofairy/_package_codec.py",
+        "skills/fairy/scripts/astrofairy/_record_codecs.py",
+        "skills/fairy/scripts/astrofairy/_runtime.py",
+        "skills/fairy/scripts/astrofairy/_store.py",
+        "skills/fairy/scripts/astrofairy/_share_files.py",
+        "skills/fairy/scripts/astrofairy/_sharing.py",
+        "skills/fairy/scripts/astrofairy/tests/_share_support.py",
+        "skills/fairy/scripts/astrofairy/tests/test_library.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_identity.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py"
+      ],
+      "environment_alias_projection": {
+        "ORT_DISABLE_TELEMETRY": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/tmp",
+        "PYTHONPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts:<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "MYPYPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts",
+        "ASTROFAIRY_MODEL_CACHE": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/unprepared-model-cache"
+      },
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "started_at_utc": "2026-12-11T07:48:39.119470+00:00",
+      "ended_at_utc": "2026-12-11T07:48:39.200556+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/ruff.stdout",
+          "bytes": 19,
+          "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/ruff.stdout.txt",
+          "projection_sha256": "c6ef55dd989bb0ce61b4644b3f54167667e047d756f960cca60fd44e6be157b1"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/ruff.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/ruff.stderr.txt",
+          "projection_sha256": "a6f65613bd97ee5a4461481bc1f6c709a5fab9920d127a507d5c387c3d369256"
+        }
+      },
+      "origins": null,
+      "input_manifest_sha256": "b2a8264a32f53ab8fb0fe6139c30caa7aa12efd6ce925e65b30fc3d9de510e39",
+      "source_image_index_sha256": "44e738dd94e7ee181422b3f5b3457a2dfd2c1f912e9d2746639ff04b86dac55d",
+      "runner": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/owned_runner.py",
+        "sha256": "88b373546dcc09c041efa596158d9ca56f8e2a9bfc4a0e6f28d9cae4f654c12c"
+      }
+    },
+    {
+      "name": "format",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/format-run.json",
+        "bytes": 4928,
+        "sha256": "57f1959f75ba335c213cfb3e4aaa6260ed2056a89eb7b0881a74cb0edf991e09"
+      },
+      "argv_alias_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-c",
+        "\nimport sys,os,runpy,json,hashlib,sysconfig\nfrom pathlib import Path\nimage=Path(sys.argv[1]);origin=Path(sys.argv[2]);mode=sys.argv[3];args=sys.argv[4:]\nsys.path[:0]=[str(image/'skills/fairy/scripts'),str(image)]\nsys.argv=args\ntry:\n if mode=='module':\n  os.chdir(image);runpy.run_module(args[0],run_name='__main__')\n else:\n  runpy.run_path(args[0],run_name='__main__')\nfinally:\n result={'cwd':str(Path.cwd()),'python':sys.version,'executable':sys.executable,'provider_binary_sha256':hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(),'stdlib':sysconfig.get_path('stdlib'),'modules':{},'environment':{k:os.environ.get(k) for k in ['ORT_DISABLE_TELEMETRY','PYTHONDONTWRITEBYTECODE','TMPDIR','ASTROFAIRY_TEST_E5','ASTROFAIRY_VERIFY_MODEL']}}\n for name,mod in list(sys.modules.items()):\n  if name=='astrofairy' or name.startswith(('astrofairy.','dev.')):\n   file=getattr(mod,'__file__',None)\n   if file:\n    p=Path(file);assert p.is_relative_to(image),(name,str(p));result['modules'][name]={'path':str(p.relative_to(image)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n graph=sys.modules.get('astrofairy._graph')\n if graph is not None:result['model_identity']=graph.model_identity()\n origin.write_text(json.dumps(result,indent=2)+'\\n')\n",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/format-origins.json",
+        "module",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "skills/fairy/scripts/astrofairy/__init__.py",
+        "skills/fairy/scripts/astrofairy/_cli.py",
+        "skills/fairy/scripts/astrofairy/_graph.py",
+        "skills/fairy/scripts/astrofairy/_library.py",
+        "skills/fairy/scripts/astrofairy/_package_codec.py",
+        "skills/fairy/scripts/astrofairy/_record_codecs.py",
+        "skills/fairy/scripts/astrofairy/_runtime.py",
+        "skills/fairy/scripts/astrofairy/_store.py",
+        "skills/fairy/scripts/astrofairy/_share_files.py",
+        "skills/fairy/scripts/astrofairy/_sharing.py",
+        "skills/fairy/scripts/astrofairy/tests/_share_support.py",
+        "skills/fairy/scripts/astrofairy/tests/test_library.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_identity.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py"
+      ],
+      "environment_alias_projection": {
+        "ORT_DISABLE_TELEMETRY": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/tmp",
+        "PYTHONPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts:<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "MYPYPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts",
+        "ASTROFAIRY_MODEL_CACHE": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/unprepared-model-cache"
+      },
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "started_at_utc": "2026-12-11T07:48:39.212538+00:00",
+      "ended_at_utc": "2026-12-11T07:48:39.287168+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/format.stdout",
+          "bytes": 27,
+          "sha256": "2afb1c293434bc55d84b35d54454a0bf9aa84e41cda426817a5c6693d432e37a",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/format.stdout.txt",
+          "projection_sha256": "7d0c90e24621b954d370f35c0b707c177e5d224754b5116317b2c623a8e9269f"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/format.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/format.stderr.txt",
+          "projection_sha256": "a6f65613bd97ee5a4461481bc1f6c709a5fab9920d127a507d5c387c3d369256"
+        }
+      },
+      "origins": null,
+      "input_manifest_sha256": "b2a8264a32f53ab8fb0fe6139c30caa7aa12efd6ce925e65b30fc3d9de510e39",
+      "source_image_index_sha256": "44e738dd94e7ee181422b3f5b3457a2dfd2c1f912e9d2746639ff04b86dac55d",
+      "runner": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/owned_runner.py",
+        "sha256": "88b373546dcc09c041efa596158d9ca56f8e2a9bfc4a0e6f28d9cae4f654c12c"
+      }
+    },
+    {
+      "name": "mypy",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/mypy-run.json",
+        "bytes": 4247,
+        "sha256": "3b248f1c14cc44dab07a0c80490fac258602c03387f35cea9f5ea02e9b8e06e0"
+      },
+      "argv_alias_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-c",
+        "\nimport sys,os,runpy,json,hashlib,sysconfig\nfrom pathlib import Path\nimage=Path(sys.argv[1]);origin=Path(sys.argv[2]);mode=sys.argv[3];args=sys.argv[4:]\nsys.path[:0]=[str(image/'skills/fairy/scripts'),str(image)]\nsys.argv=args\ntry:\n if mode=='module':\n  os.chdir(image);runpy.run_module(args[0],run_name='__main__')\n else:\n  runpy.run_path(args[0],run_name='__main__')\nfinally:\n result={'cwd':str(Path.cwd()),'python':sys.version,'executable':sys.executable,'provider_binary_sha256':hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(),'stdlib':sysconfig.get_path('stdlib'),'modules':{},'environment':{k:os.environ.get(k) for k in ['ORT_DISABLE_TELEMETRY','PYTHONDONTWRITEBYTECODE','TMPDIR','ASTROFAIRY_TEST_E5','ASTROFAIRY_VERIFY_MODEL']}}\n for name,mod in list(sys.modules.items()):\n  if name=='astrofairy' or name.startswith(('astrofairy.','dev.')):\n   file=getattr(mod,'__file__',None)\n   if file:\n    p=Path(file);assert p.is_relative_to(image),(name,str(p));result['modules'][name]={'path':str(p.relative_to(image)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n graph=sys.modules.get('astrofairy._graph')\n if graph is not None:result['model_identity']=graph.model_identity()\n origin.write_text(json.dumps(result,indent=2)+'\\n')\n",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/mypy-origins.json",
+        "module",
+        "mypy",
+        "--no-incremental",
+        "--cache-dir",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/cache/mypy"
+      ],
+      "environment_alias_projection": {
+        "ORT_DISABLE_TELEMETRY": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/tmp",
+        "PYTHONPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts:<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "MYPYPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts",
+        "ASTROFAIRY_MODEL_CACHE": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/unprepared-model-cache"
+      },
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "started_at_utc": "2026-12-11T07:48:39.298842+00:00",
+      "ended_at_utc": "2026-12-11T07:48:48.047512+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/mypy.stdout",
+          "bytes": 44,
+          "sha256": "fdba5b4e396441aaf1ba0d4aee9a2b6de7229057c665772ec81bd032ce1cc3f5",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/mypy.stdout.txt",
+          "projection_sha256": "71138f666faa429c4f74cb339c49abbc56c4a475f1550c6aab50ae0cbcd058e6"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/mypy.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/mypy.stderr.txt",
+          "projection_sha256": "a6f65613bd97ee5a4461481bc1f6c709a5fab9920d127a507d5c387c3d369256"
+        }
+      },
+      "origins": null,
+      "input_manifest_sha256": "b2a8264a32f53ab8fb0fe6139c30caa7aa12efd6ce925e65b30fc3d9de510e39",
+      "source_image_index_sha256": "44e738dd94e7ee181422b3f5b3457a2dfd2c1f912e9d2746639ff04b86dac55d",
+      "runner": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/owned_runner.py",
+        "sha256": "88b373546dcc09c041efa596158d9ca56f8e2a9bfc4a0e6f28d9cae4f654c12c"
+      }
+    },
+    {
+      "name": "lock",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/lock-run.json",
+        "bytes": 4343,
+        "sha256": "21b079069b844042730b7a5f1b251e065786185c88ea316fc5c24e430545e58a"
+      },
+      "argv_alias_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-c",
+        "\nimport sys,os,runpy,json,hashlib,sysconfig\nfrom pathlib import Path\nimage=Path(sys.argv[1]);origin=Path(sys.argv[2]);mode=sys.argv[3];args=sys.argv[4:]\nsys.path[:0]=[str(image/'skills/fairy/scripts'),str(image)]\nsys.argv=args\ntry:\n if mode=='module':\n  os.chdir(image);runpy.run_module(args[0],run_name='__main__')\n else:\n  runpy.run_path(args[0],run_name='__main__')\nfinally:\n result={'cwd':str(Path.cwd()),'python':sys.version,'executable':sys.executable,'provider_binary_sha256':hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(),'stdlib':sysconfig.get_path('stdlib'),'modules':{},'environment':{k:os.environ.get(k) for k in ['ORT_DISABLE_TELEMETRY','PYTHONDONTWRITEBYTECODE','TMPDIR','ASTROFAIRY_TEST_E5','ASTROFAIRY_VERIFY_MODEL']}}\n for name,mod in list(sys.modules.items()):\n  if name=='astrofairy' or name.startswith(('astrofairy.','dev.')):\n   file=getattr(mod,'__file__',None)\n   if file:\n    p=Path(file);assert p.is_relative_to(image),(name,str(p));result['modules'][name]={'path':str(p.relative_to(image)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n graph=sys.modules.get('astrofairy._graph')\n if graph is not None:result['model_identity']=graph.model_identity()\n origin.write_text(json.dumps(result,indent=2)+'\\n')\n",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/lock-origins.json",
+        "module",
+        "dev.lock_dependencies",
+        "--check",
+        "--root",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image"
+      ],
+      "environment_alias_projection": {
+        "ORT_DISABLE_TELEMETRY": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/tmp",
+        "PYTHONPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts:<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "MYPYPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts",
+        "ASTROFAIRY_MODEL_CACHE": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/unprepared-model-cache"
+      },
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "started_at_utc": "2026-12-11T07:48:48.064567+00:00",
+      "ended_at_utc": "2026-12-11T07:48:48.741912+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/lock.stdout",
+          "bytes": 98,
+          "sha256": "56e2ee59020dd970e658538bab5f1ac98208a2921667ed3e1beaee3559538841",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/lock.stdout.txt",
+          "projection_sha256": "355a1be5ed3ce66aaf096703f2abd2248159b8ae295b8be02b14caa722de3ae2"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/lock.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/lock.stderr.txt",
+          "projection_sha256": "a6f65613bd97ee5a4461481bc1f6c709a5fab9920d127a507d5c387c3d369256"
+        }
+      },
+      "origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/lock-origins.json",
+        "bytes": 794,
+        "sha256": "de8bfc4ef449465320f5a2edd07e42f0ec801b68a0bdf8c2d64b4a9378d96451"
+      },
+      "input_manifest_sha256": "b2a8264a32f53ab8fb0fe6139c30caa7aa12efd6ce925e65b30fc3d9de510e39",
+      "source_image_index_sha256": "44e738dd94e7ee181422b3f5b3457a2dfd2c1f912e9d2746639ff04b86dac55d",
+      "runner": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/owned_runner.py",
+        "sha256": "88b373546dcc09c041efa596158d9ca56f8e2a9bfc4a0e6f28d9cae4f654c12c"
+      }
+    },
+    {
+      "name": "metadata",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/metadata-run.json",
+        "bytes": 4231,
+        "sha256": "0834cd2c77d81b3289e8997a0b6bbb1e2414e1efbb21cc32c3dac67cd4314b24"
+      },
+      "argv_alias_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-c",
+        "\nimport sys,os,runpy,json,hashlib,sysconfig\nfrom pathlib import Path\nimage=Path(sys.argv[1]);origin=Path(sys.argv[2]);mode=sys.argv[3];args=sys.argv[4:]\nsys.path[:0]=[str(image/'skills/fairy/scripts'),str(image)]\nsys.argv=args\ntry:\n if mode=='module':\n  os.chdir(image);runpy.run_module(args[0],run_name='__main__')\n else:\n  runpy.run_path(args[0],run_name='__main__')\nfinally:\n result={'cwd':str(Path.cwd()),'python':sys.version,'executable':sys.executable,'provider_binary_sha256':hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(),'stdlib':sysconfig.get_path('stdlib'),'modules':{},'environment':{k:os.environ.get(k) for k in ['ORT_DISABLE_TELEMETRY','PYTHONDONTWRITEBYTECODE','TMPDIR','ASTROFAIRY_TEST_E5','ASTROFAIRY_VERIFY_MODEL']}}\n for name,mod in list(sys.modules.items()):\n  if name=='astrofairy' or name.startswith(('astrofairy.','dev.')):\n   file=getattr(mod,'__file__',None)\n   if file:\n    p=Path(file);assert p.is_relative_to(image),(name,str(p));result['modules'][name]={'path':str(p.relative_to(image)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n graph=sys.modules.get('astrofairy._graph')\n if graph is not None:result['model_identity']=graph.model_identity()\n origin.write_text(json.dumps(result,indent=2)+'\\n')\n",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/metadata-origins.json",
+        "module",
+        "dev.sync_metadata",
+        "--check"
+      ],
+      "environment_alias_projection": {
+        "ORT_DISABLE_TELEMETRY": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/tmp",
+        "PYTHONPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts:<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image",
+        "MYPYPATH": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/source-image/skills/fairy/scripts",
+        "ASTROFAIRY_MODEL_CACHE": "<AstroFairy>/.evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/unprepared-model-cache"
+      },
+      "host_cwd": "AstroFairy",
+      "candidate_cwd": "own source-image",
+      "started_at_utc": "2026-12-11T07:48:48.757767+00:00",
+      "ended_at_utc": "2026-12-11T07:48:48.842431+00:00",
+      "exit": 0,
+      "timeout_seconds": 600,
+      "streams": {
+        "stdout": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/metadata.stdout",
+          "bytes": 30,
+          "sha256": "d456aae7db7c297e5507c3c5220ac40d8aab28e6b106fe2494737888b515b0da",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/metadata.stdout.txt",
+          "projection_sha256": "090364d84845577486d30d9e0692d2c8349baacf9557dd93acaba1f58aae7e8b"
+        },
+        "stderr": {
+          "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/metadata.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "projection": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/projections/metadata.stderr.txt",
+          "projection_sha256": "a6f65613bd97ee5a4461481bc1f6c709a5fab9920d127a507d5c387c3d369256"
+        }
+      },
+      "origins": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/metadata-origins.json",
+        "bytes": 794,
+        "sha256": "de8bfc4ef449465320f5a2edd07e42f0ec801b68a0bdf8c2d64b4a9378d96451"
+      },
+      "input_manifest_sha256": "b2a8264a32f53ab8fb0fe6139c30caa7aa12efd6ce925e65b30fc3d9de510e39",
+      "source_image_index_sha256": "44e738dd94e7ee181422b3f5b3457a2dfd2c1f912e9d2746639ff04b86dac55d",
+      "runner": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/owned_runner.py",
+        "sha256": "88b373546dcc09c041efa596158d9ca56f8e2a9bfc4a0e6f28d9cae4f654c12c"
+      }
+    }
+  ],
+  "closure_receipt": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/finding-closures.json",
+    "bytes": 3662,
+    "sha256": "ef656bea705e79f43fcab55798ff63442b26fd8075bc0ea42d0a157f3f412e36"
+  },
+  "retained_own_failed_fixture": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/raw/independent-local-transport-run.json",
+    "bytes": 4454,
+    "sha256": "466487c1638480330e5677f1462192ff3da7bd42e5b28f4dd90ffe5353f59681"
+  },
+  "own_source_scripts": [
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/file_close_probe.py",
+      "bytes": 2270,
+      "sha256": "3b2d405f5eb2af0b6a02b5a5441ee448b43d2fadc774813588c7f1d79b134f0e"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/no_host_probe.py",
+      "bytes": 1697,
+      "sha256": "c3e75974c0a8a3f176e051207dd6d6b8ba34d4973f0d398505ce58fbc707b280"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/create_ack_probe.py",
+      "bytes": 1752,
+      "sha256": "7e57a2b50ba72f9821f2708adc3157f39718eb59fa293021929219629f016b31"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/transport_identity_probe.py",
+      "bytes": 5199,
+      "sha256": "699ee88a3e679e410dc7b3bc34b3fe940b2362e81307c09293efe5def7075bda"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/repair2/transport_identity_probe_v3.py",
+      "bytes": 5165,
+      "sha256": "17bef8786d4f717827003404a5060c3a941399fd36c79532b2bd9e822359a543"
+    }
+  ],
+  "post_ledger_packaging_receipts": [
+    {
+      "chunk": "069952",
+      "purpose": "read own closures only",
+      "exit": 0
+    },
+    {
+      "chunk": "b17752",
+      "purpose": "authorized task and own raw names/old skeleton",
+      "exit": 0
+    },
+    {
+      "chunk": "d09d0e",
+      "purpose": "own raw receipt schema and authorized task criteria",
+      "exit": 0
+    },
+    {
+      "chunk": "2de185",
+      "purpose": "original FORMATS review required fields only",
+      "exit": 0
+    },
+    {
+      "chunk": "05feda",
+      "purpose": "own actual receipt field binding",
+      "exit": 0
+    },
+    {
+      "chunk": "006893",
+      "exit": 1,
+      "purpose": "Own assembly optional-null field error; no product action"
+    },
+    {
+      "chunk": "2ffee9",
+      "exit": 0,
+      "purpose": "Corrected assembly; formal three files written and read back"
+    }
+  ],
+  "full_outputs": "Exactly stored once in receipt streams.raw with bytes/SHA; projections redact project/stdlib/provider roots; index avoids duplicating output bodies.",
+  "limits": "No additional product rerun for assembly; no syscall/absolute third-party ambient certification.",
+  "packaging_observation": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/packaging-observation.json",
+    "bytes": 1161,
+    "sha256": "1392e73e0a83391b943826b0c2e155fcf6cceac6f10e4d12aa874d2dde4e338f"
+  },
+  "packaging_source": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/assemble-final.py",
+    "bytes": 26407,
+    "sha256": "dec716e426c8399eaf653f8efd53e2307fd31416f8390c62af66100837d05326"
+  }
+}

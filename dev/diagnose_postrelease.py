@@ -113,8 +113,8 @@ def installation(args: argparse.Namespace) -> int:
     def run(arguments: list[str], directory: Path, env: dict[str, str], data: Any = None) -> Any:
         if data is None or data.get("op") != "close":
             return original(arguments, directory, env, data)
-        python, _isolated, launcher, _flag, home, _submit, task = arguments
-        command = [python, "-I", str(Path(__file__).resolve()), "child", launcher, home, task]
+        python, _isolated, _bytecode, launcher, _flag, home, _submit, task = arguments
+        command = [python, "-I", "-B", str(Path(__file__).resolve()), "child", launcher, home, task]
         record: dict[str, Any] = {
             "argv": command,
             "cwd": str(directory),

@@ -1,0 +1,26 @@
+{
+  "target": "workflow",
+  "argv": [
+    ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s0/verifier-r1/run_owner.py",
+    "workflow"
+  ],
+  "cwd": "AstroFairy",
+  "input_manifest": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s0/review-input-r1-v2/manifest.json",
+  "input_sha256": "676b5461ea48c049a5bca343749447410387e74eff690c8c173fd3a8448ad91a",
+  "environment_overrides": {
+    "TMPDIR": ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/tmp",
+    "ORT_DISABLE_TELEMETRY": "1",
+    "ASTROFAIRY_MODEL_CACHE": ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/model-cache"
+  },
+  "started_at_utc": "2026-12-10T20:25:17.308137+00:00",
+  "ended_at_utc": "2026-12-10T20:25:17.394273+00:00",
+  "elapsed_seconds": 0.08613673399668187,
+  "exit": 1,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "7931505a4ece3e1be1ca8e53217087f37e6e0dbeea0a0980d7a2fd8354cc8ec5",
+  "raw_private_prefix": ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/workflow",
+  "public_projection": "project-root substitution only; full original bytes retained ignored own root",
+  "origins": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s0/verifier-r1/workflow-origins.json"
+}

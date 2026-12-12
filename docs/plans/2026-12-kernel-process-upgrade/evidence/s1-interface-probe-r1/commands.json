@@ -1,0 +1,64 @@
+{
+  "step_id": "S1-entry-interface-diagnostic",
+  "source_inventory": "input.json",
+  "input_inventory": "input.json",
+  "environment": {
+    "interpreter": ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "python": "3.12.13",
+    "toolchain": "requirements-dev.lock",
+    "scope": "offline static mypy; no runtime imports/effects/home or product edits"
+  },
+  "commands": [
+    {
+      "name": "baseline",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "mypy",
+        "--no-incremental",
+        "--cache-dir",
+        ".evaluation/kernel-process/afkg-20261209/s1/mypy-baseline-cache"
+      ],
+      "result": "baseline-tool.json",
+      "exit_code": 0
+    },
+    {
+      "name": "control",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "mypy",
+        "--no-incremental",
+        "--cache-dir",
+        ".evaluation/kernel-process/afkg-20261209/s1/mypy-control-cache",
+        ".evaluation/kernel-process/afkg-20261209/s1/interface-control/astrofairy"
+      ],
+      "result": "control-tool.json",
+      "exit_code": 0
+    },
+    {
+      "name": "probe",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "mypy",
+        "--no-incremental",
+        "--cache-dir",
+        ".evaluation/kernel-process/afkg-20261209/s1/mypy-probe-cache",
+        ".evaluation/kernel-process/afkg-20261209/s1/interface-probe/astrofairy"
+      ],
+      "result": "probe-tool.json",
+      "exit_code": 1
+    }
+  ],
+  "recorded_at": "2026-12-09T08:44:04.313793+00:00",
+  "limits": [
+    "Diagnostic paired20-source fixture, not completed Store11/S1 implementation or proof every implementation fails",
+    "Full selected29-source baseline also tested; fixture excludes tests by selecting only original20 package modules",
+    "Deletion removes events/append/tasks methods only, not legacy SQL schema; does not simulate all authorized S1 repairs",
+    "No existing test failures waived; no architecture/spec change and no current product source mutation"
+  ]
+}

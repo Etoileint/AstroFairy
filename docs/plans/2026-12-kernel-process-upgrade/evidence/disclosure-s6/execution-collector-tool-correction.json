@@ -1,0 +1,12 @@
+{
+  "old": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s6-next/collect_stage21_results.py",
+    "sha256": "a6ff80955eedf83566042d0b0d75a2754317d423bbc29fe70f89858268056e1d"
+  },
+  "failure": "Broad browser-stage21-r2-*.json glob selected provider-check metadata rather than timestamped execution receipt; KeyError exit. Subsequent obligation collector was also invoked and failed on missing execution JSON. Neither produced a final dossier or changed product state. Original tool errors retained in conversation.",
+  "new": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s6-next/collect_stage21_results_v2.py",
+    "sha256": "76d8d22a10c6b241cdf3435f4875913802cfebbdce70994236553ea150d9c75a"
+  },
+  "correction": "Only exact name-YYYYMMDDTHHMMSSffffffZ.json execution receipts are admissible. Latest matching receipt still must have exit0; never ignore a matching failure. Dependent obligation assembly waits for this actual successful output."
+}

@@ -22,9 +22,12 @@ from astrofairy.tests._support import WorkshopTest
 
 class BagDeliveryTests(WorkshopTest):
     def complete(self, task: str) -> dict[str, Any]:
-        self.workshop.submit(task, {"op": "check"})
+        self.workshop.submit(task, {"op": "check", "expected_context": self.workshop.state(task).context})
         self.semantic(task)
-        return self.workshop.submit(task, {"op": "close", "outcome": "complete"})["delivery"]
+        return self.workshop.submit(
+            task,
+            {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+        )["delivery"]
 
     def multi_member_task(self) -> tuple[str, dict[str, Any]]:
         task = self.workshop.start(
@@ -42,6 +45,8 @@ class BagDeliveryTests(WorkshopTest):
                 "required_roles": ["report", "data"],
             },
         )
+        self.prepare_task(task)
+        self.prepare_task(task)
         report = self.produce(task, "report body", publish=False, path="report.md")
         data = self.produce(task, "a,1\n", publish=False, path="data/data.csv")
         self.publish(task, [report, data], roles=["report", "data"])
@@ -152,9 +157,13 @@ class BagDeliveryTests(WorkshopTest):
                 ]
             },
         )
+        self.prepare_task(task)
+        self.prepare_task(task)
         workspace = Path(self.workshop.next(task)["workspace"])
         (workspace / "draft.txt").write_bytes(b"original bytes")
-        captured = self.workshop.invoke(task, "file.capture", {"path": "draft.txt"})["outputs"][0]
+        captured = self.workshop.invoke(
+            task, "file.capture", {"path": "draft.txt"}, expected_context=self.workshop.state(task).context
+        )["outputs"][0]
         self.publish(task, [captured], roles=["main"])
         (workspace / "draft.txt").write_bytes(b"changed after capture")
         delivery = self.complete(task)
@@ -174,6 +183,8 @@ class BagDeliveryTests(WorkshopTest):
 
     def test_cancelled_task_without_snapshot_gets_valid_empty_bag(self) -> None:
         task = self.workshop.start("No artifact")
+        self.assertIsNone(self.workshop.state(task).plan)
+        self.assertFalse(self.workshop.state(task).confirmation_satisfied)
         delivery = self.workshop.submit(task, {"op": "close", "outcome": "cancelled"})["delivery"]
         self.assertEqual(delivery["files"], {})
         self.assertIsNone(delivery["artifact_path"])
@@ -199,11 +210,15 @@ class BagDeliveryTests(WorkshopTest):
                 ]
             },
         )
+        self.prepare_task(task)
+        self.prepare_task(task)
         workspace = Path(self.workshop.next(task)["workspace"])
         payload = b"streamed" * (1024 * 1024)
         source = workspace / "large.bin"
         source.write_bytes(payload)
-        captured = self.workshop.invoke(task, "file.capture", {"path": "large.bin"})["outputs"][0]
+        captured = self.workshop.invoke(
+            task, "file.capture", {"path": "large.bin"}, expected_context=self.workshop.state(task).context
+        )["outputs"][0]
         self.assertEqual(captured["bytes"], len(payload))
         self.assertEqual(self.workshop.store.length(captured["ref"]), len(payload))
         self.publish(task, [captured], roles=["main"])
@@ -211,14 +226,25 @@ class BagDeliveryTests(WorkshopTest):
         delivered = Path(delivery["files"]["large.bin"]).read_bytes()
         self.assertEqual(hashlib.sha256(delivered).hexdigest(), hashlib.sha256(payload).hexdigest())
         aggregate = self.workshop.start("Aggregate limit")
+        self.prepare_task(aggregate)
         small = Path(self.workshop.next(aggregate)["workspace"]) / "small.bin"
         small.write_bytes(b"12345")
         with patch("astrofairy._capabilities.LIMITS", replace(LIMITS, task_capture_bytes=4)):
-            result = self.workshop.invoke(aggregate, "file.capture", {"path": "small.bin"})
-        self.assertEqual((result["status"], result["result"]["error"]), ("failed", "limit"))
+            result = self.workshop.invoke(
+                aggregate,
+                "file.capture",
+                {"path": "small.bin"},
+                expected_context=self.workshop.state(aggregate).context,
+            )
+        self.assertEqual((result["status"], result["result"]["error"]), ("error", "limit"))
         with patch("astrofairy._capabilities.LIMITS", replace(LIMITS, content_bytes=4)):
-            result = self.workshop.invoke(aggregate, "file.capture", {"path": "small.bin"})
-        self.assertEqual((result["status"], result["result"]["error"]), ("failed", "limit"))
+            result = self.workshop.invoke(
+                aggregate,
+                "file.capture",
+                {"path": "small.bin"},
+                expected_context=self.workshop.state(aggregate).context,
+            )
+        self.assertEqual((result["status"], result["result"]["error"]), ("error", "limit"))
 
     def test_backup_restore_retains_all_members_and_snapshots(self) -> None:
         task = self.workshop.start(
@@ -235,6 +261,8 @@ class BagDeliveryTests(WorkshopTest):
                 ]
             },
         )
+        self.prepare_task(task)
+        self.prepare_task(task)
         first = self.produce(task, "first", publish=False, path="a.txt")
         self.publish(task, [first], roles=["main"])
         second = self.produce(task, "second", publish=False, path="b.txt")

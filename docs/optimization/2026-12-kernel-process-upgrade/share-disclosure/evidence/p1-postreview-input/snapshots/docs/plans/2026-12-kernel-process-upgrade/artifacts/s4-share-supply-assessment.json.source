@@ -1,0 +1,191 @@
+{
+  "artifact_type": "independent_normative_supply_assessment",
+  "object": "S4.05 normative sharing/privacy supply only",
+  "unit_identity": "/root/awm_intake_verifier",
+  "recorded_at_utc": "2026-12-10 09:32:27 UTC",
+  "status": "PARTIALLY_MECHANIZABLE_CRITICAL_PRIVACY_DECISION_SUPPLY_INSUFFICIENT",
+  "product_review_wave": false,
+  "product_review_started": false,
+  "product_quality_judgment": "not assessed",
+  "user_gate_decision": "not issued",
+  "current_supply_reference": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s4-verifier-supply.json",
+    "original_delivered_sha256": "c62ea5ab465bf63269e40725882e6ce6d917de9aa1d2dfe6db9fccdd717a3e44",
+    "read_level": "Original loaded role/method lineage retained by current dispatch; not an S4 product acceptance."
+  },
+  "scope": {
+    "authorized": "Only MC4 contracts section5, domain portable bundle/privacy data, mechanicalS4, originalconsumers4.4 and reused role supply.",
+    "not_read": "No new product code, executor results/selfchecks, old whole quality reports, five records/navigation/audit/notes or unlisted linked source.",
+    "not_executed": "No product imports/tests, effect simulation, real disclosure/export/import, installation/environment/service/browser/HTTP/model/AI/businessdata/Git publishing.",
+    "write": "Only this requested independent JSON original.",
+    "independence": "Same user-selected nonproducer verifier; sameAI and own prior context retained, no cleared/newmodel/absolute identity or product pass claim."
+  },
+  "source_inventory": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md",
+      "bytes": 27254,
+      "sha256": "7794cb0f5c093236c4c9f336c9766b833f86e3037901510d6d0bfab214fedb31",
+      "read_level": "section5 only semantic read; full-file identity"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/domain-fields.json",
+      "bytes": 23092,
+      "sha256": "b3ee5de42b5afe88bcd81762c783d1938a6376515f078276f37c5f73e01fb394",
+      "read_level": "package_transport_codec bundle/privacy and directly related transport declarations only; full-file identity"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+      "bytes": 5703,
+      "sha256": "fb428ef44bade1d2a0d62766fffd748dfd12798ad02b1d90f6b47082571911ea",
+      "read_level": "full authorized mechanicalS4"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/consumers.md",
+      "bytes": 19625,
+      "sha256": "b303b12c2e4e588689ef02a91e43453aaea2a61e623cf3421313a6ce5392a0d3",
+      "read_level": "section4.4 only semantic read; full-file identity"
+    }
+  ],
+  "actual_original_quotes": [
+    {
+      "source": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md",
+      "anchor": "section5 lines188–192",
+      "quote": "用发送者现有可信grant解析每个local条目的全部精确RecordRefs，并核原Package/证据id及其字节；没有该权限或来源缺损先拒绝。",
+      "meaning": "规定来源读取/解析权限；没有把该grant定义为对外披露许可。"
+    },
+    {
+      "source": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md",
+      "anchor": "section5 lines195–197",
+      "quote": "导出前核所有实际传输字段（含name/summary/content/provenance/note/描述符/依赖/base等），仅分享用户明确请求的资产；\n默认不夹带Task原文/附件/ProcessFrame/私人profile/viewer凭据，不因省附件就宣称隐私已证。\n有私人文字/不允许公开的来源身份/超原字段或总量预算则拒绝，不静默删改后保留旧摘要；可另提出明确新候选供本地验证再分享。",
+      "meaning": "审查范围、禁止静默删改与拒绝义务明确，但没有给出任意文字/身份何时被判为私人或获准公开的决定输入/判据。"
+    },
+    {
+      "source": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md",
+      "anchor": "section5 line172",
+      "quote": "类型/计数/名称等沿既有值校验，format固定2。scope仍personal/team，不是账号权限。",
+      "meaning": "不能自行以scope personal/team推导公开/私有授权。"
+    },
+    {
+      "source": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/domain-fields.json",
+      "anchor": "/package_transport_codec/bundle (line582)",
+      "quote": "{format:2,source_ref:H,ref:H,package:Package2(external evidence only)}",
+      "meaning": "Bundle结构已给；其中未定义本次逐字段隐私核定的决定入口。"
+    },
+    {
+      "source": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/domain-fields.json",
+      "anchor": "/package_transport_codec/privacy (line585)",
+      "quote": "all transferred fields reviewed under explicit sharing request; reject private/unapproved/over-budget output, never silently redact under old ref",
+      "meaning": "复述目标/拒绝义务；不是可执行的private/unapproved判定定义。"
+    },
+    {
+      "source": "docs/optimization/2026-12-kernel-process-upgrade/consumers.md",
+      "anchor": "section4.4 lines189–192",
+      "quote": "默认只导出用户请求分享的资产，不附带任务事件、原附件、ProcessFrame、viewer令牌或私人profile。\n本地类型化证据跨库不能冒充对方可验证的本地事实：导出时明确转为发送者声明的来源描述，\n保留内容身份与限界，导入仍是待本地验证候选。对方无法解析的来源必须标为不可本地核验，不能伪造空白通过。\n分享前核对包内 provenance 文字也可能含私人资料，不能只检查结构化附件是否被省略。",
+      "meaning": "存在用户请求这一权源锚和不得附带的类别，但没有提供对包内自由文字与来源身份的逐次允许披露决定规则。"
+    },
+    {
+      "source": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+      "anchor": "section2 S4.05 row",
+      "quote": "默认不带Task/附件/私人profile/凭据并逐字段核隐私，未转换foreign local拒绝。",
+      "meaning": "S4.05把逐字段隐私核纳入当前出口，不是可留到S5/S6的义务。"
+    },
+    {
+      "source": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+      "anchor": "section4",
+      "quote": "实现偏差按原规格修复并独立重验；若需改字段/版本/约束，先修订MC及影响片并重过相关门/汇合；权限/一致性/语义新选择回FDP，技术候选变更回技术门。",
+      "meaning": "缺决定语义不能由实现岗自行补隐私分类法或新授权语义。"
+    }
+  ],
+  "domain_pointer_note": "指定文件没有字面名为portable_bundle的成员；本次可定位便携结构为/package_transport_codec/bundle，隐私要求为/package_transport_codec/privacy。这里只报告定位，不另判命名缺陷。",
+  "supply_determination": {
+    "conclusion": "当前指定规范面不足以完成S4.05逐字段隐私/公开许可的机械判定。",
+    "what_is_defined": [
+      "Package/Bundle字段与摘要、local转sender-declared的确定转换和身份分列。",
+      "可信来源读取grant、缺损/foreign local拒绝、不可自动扩大接收者grant。",
+      "全部实际传输字段必须纳入隐私审查，不能只省附件；拒绝后不得静默删改并保留旧hash。",
+      "应仅分享用户明确请求的资产，私人/未获准/超预算输出必须拒绝。",
+      "按既有字段/总量预算比较这一机械算子可落实；本轮不核具体阈值/产品实现是否正确。"
+    ],
+    "what_is_missing": [
+      "在本次准确传输内容上，谁提供/作出可披露决定，以及该决定从哪个既有可信入口取得。",
+      "如何将“用户明确请求”的对象与本次实际传输字段/转换后的字节绑定，使变更后不能沿用未覆盖的核定。",
+      "对任意provenance/note/content文字和来源身份，判为私人或允许公开的既有依据/可判规则；当前条款给的是目标而非此谓词。",
+      "现有指定规范未把读取grant、结构合格、hash相等、资产scope或候选质量定义为公开披露授权，不能拿这些替代缺失的隐私决定。"
+    ],
+    "missing_semantics_not_proposed_fields": "上述列的是待供语义/依据，不是本岗新增产品字段、授权carrier、隐私类别、检测算法或交互设计。",
+    "logical_counterexample_not_product_test": "同一段provenance字节可能在一种用户/披露语境中允许公开，在另一语境中保密。仅有当前Bundle/Package字段和读取grant，而没有已定义的披露决定或判据，不能机械区分这两种允许结果。这里不是实际产品反例或新隐私分类。",
+    "available_decision_anchor_but_not_complete_entry": "原文有“用户明确请求”“导出前核”作为权源/动作锚；没有定义使实现可判定的完整决定输入/依据。不能把请求一个资产自动等同于对所有派生provenance/来源身份的逐字段核准。",
+    "bounded_negative": "结论只针对本次准读供料，不断言仓库其他未准读材料中绝无已批准规则。若已有规则，应给精确原规范/原决定输入及身份绑定后再核。"
+  },
+  "affected_scope": {
+    "minimum": "S4.05出站分享的隐私核定/拒绝出口，以及宣称已完成安全分享的S4.06/O13整体闭环接受。",
+    "fields": "所有实际传输字段，特别是自由文字provenance/note/content与sender-declared来源身份；不只结构化附件或profile类型。",
+    "separable_defined_work": "已明确的纯结构/摘要/codec/读取权限/转换/幂等语义可分别审查；本核定不否定这些规范，也不给相应产品实现通过结论。",
+    "not_global_stop": "未证明S4.01–04全部不可做；但不能用其他步骤或泛拒绝替代S4.05完整出口。",
+    "impact_not_minimized": "后续决定若改共享字段/约束/权限语义，须据具体方案拉回MC4、domain transport、S4分享/导入/host消费者及其他实际受影响片/汇合；当前未给方案，不能预报零级联。"
+  },
+  "required_supply_route": {
+    "first": "如已有已批准的披露决定入口/规则，先补该精确原件、接受绑定与实际决定输入定义，独立核其能否闭合当前缺口；不是自动要求重新设计。",
+    "otherwise": "缺少现成依据而需要新增隐私/授权语义时，按S4.md section4回原设计/FDP供给门，由用户裁定必要选择，不由机械实现岗选择新分类或授权。",
+    "mechanical_followthrough": "经核定的供给落实到MC4/相关domain声明与受影响S4机械步骤/验证义务；若改字段/版本/约束，按原文重过受影响门/汇合，再送产品独立复核。",
+    "technical_gate": "本次没有提出依赖/模型/技术候选变更，不据此自动新开技术选型门；后续方案实际触发时再按原路受理。",
+    "current_corresponding_failure_branch": "依S4.md section4，缺资料/授权/结果unknown须保留原件并停对应工作件，不默认通过；此核定不代用户裁定或新增授权。",
+    "do_not_infer": "既有“批准进入S4”授六步实施，不自动供应尚未定义的隐私判定或允许本岗/执行岗自行补设计。"
+  },
+  "mechanization": {
+    "already_mechanical": "结构/摘要/规范转换/引用解析/已声明预算比较、是否具备已获准决定来源的核验可机械化。",
+    "currently_not_fully_mechanizable": "“私人文字/不允许公开身份”在当前输入下没有已供应判定定义，不能如实宣称已有完整机械判定。",
+    "disposition": "留规范供料缺口给原设计/授权供给链；不编造正则、敏感词名单、模型分类、全字段公开标记或新的确认参数。",
+    "tests": "此轮未测试产品；实现后的正反例需围绕获准决定入口/准确输出绑定及拒绝不变性另行正式送检。"
+  },
+  "limits": [
+    "这是一次有界规范供料核定，不是S4组件产品初判，不计独立产品复核波/零新簇收口样本。",
+    "未读取或评价当前产品/执行岗成果，不能据此把问题记成已确认实现缺陷或已修复。",
+    "逐字段语义/公开授权仍由合法供给与用户裁定承担；现有技术读取能力不是披露许可。",
+    "同AI/历史上下文/非绝对认证、未读面与其他真实效果限界保持；规范SHA不替合理性或理解。",
+    "只写本请求JSON，不改规范/产品/五表，也未设计隐私schema/算法。"
+  ],
+  "tool_evidence": [
+    {
+      "purpose": "Only explicitly authorized S4.05 norm sources: MC4section5, domain portable_bundle/privacy, mechanicalS4, original consumers4.4; identities and exact semantic selected data; no product source",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,hashlib,re\np=Path('docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4')\nfor f in [p/'contracts.md',p/'domain-fields.json',p/'S4.md',Path('docs/optimization/2026-12-kernel-process-upgrade/consumers.md')]:\n b=f.read_bytes();print('IDENTITY',str(f),len(b),hashlib.sha256(b).hexdigest())\nf=p/'contracts.md';active=False\nfor i,line in enumerate(f.read_text().splitlines(),1):\n if line.startswith('## '):active=line.startswith('## 5.')\n if active:print('MC4',i,line)\nf=p/'domain-fields.json';d=json.loads(f.read_text());print('DOMAIN_ROOT_KEYS',list(d))\ndef scan(x,path):\n if isinstance(x,dict):\n  for k,v in x.items():\n   nxt=path+'/'+k\n   if k in {'portable_bundle','privacy'}:print('DOMAIN_SELECTED',nxt,json.dumps(v,ensure_ascii=False,indent=2))\n   else:scan(v,nxt)\n elif isinstance(x,list):\n  for i,v in enumerate(x):scan(v,path+'/'+str(i))\nscan(d,'')\nf=p/'S4.md';print('S4_FULL',f.read_text())\nf=Path('docs/optimization/2026-12-kernel-process-upgrade/consumers.md');active=False\nfor i,line in enumerate(f.read_text().splitlines(),1):\n if re.match(r'^#{1,3} ',line):active=bool(re.match(r'^### 4\\.4(?:\\s|\\b)',line))\n if active:print('CONSUMERS4_4',i,line)\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "chunk_id": "c7a30a",
+      "wall_time_seconds": 0.000102075,
+      "exit_code": 0,
+      "original_token_count": 3189,
+      "output": "IDENTITY docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md 27254 7794cb0f5c093236c4c9f336c9766b833f86e3037901510d6d0bfab214fedb31\nIDENTITY docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/domain-fields.json 23092 b3ee5de42b5afe88bcd81762c783d1938a6376515f078276f37c5f73e01fb394\nIDENTITY docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md 5703 fb428ef44bade1d2a0d62766fffd748dfd12798ad02b1d90f6b47082571911ea\nIDENTITY docs/optimization/2026-12-kernel-process-upgrade/consumers.md 19625 b303b12c2e4e588689ef02a91e43453aaea2a61e623cf3421313a6ce5392a0d3\nMC4 169 ## 5. 资产、来源及分享\nMC4 170 \nMC4 171 Package格式2保留name/scope/kind/summary/tags/content/evidence/version/base和原可选applicability/dependencies/invalidation字段；\nMC4 172 类型/计数/名称等沿既有值校验，format固定2。scope仍personal/team，不是账号权限。\nMC4 173 evidence是带id的封闭联合：external=`{id,type:\"external\",source,note}`；local=`{id,type:\"local\",records:[RecordRef],note}`。\nMC4 174 所有local引用由唯一PackageCodec正规化关系/核原字节；不可解析/越权引用不得以文本声明冒充本地可信关系。\nMC4 175 profile.content=`{format:1,entries:[...]}`，entry有key/guidance/applicability/evidence_ids/nature，\nMC4 176 nature为recommendation或standing_user_instruction；evidence_ids必须属于本包且local可解析，结构通过不等于语义有效/已获用户激活。\nMC4 177 \nMC4 178 Library质量candidate/验证/trial/stable/retired与选择enable/disable及条目activation/revoke是不同事实。\nMC4 179 family目标是scope/name，version目标是精确package ref；条目激活固定精确已采用Package和entry_key、真实用户来源/future_tasks/plan_confirmation值及原控制前提。\nMC4 180 created只在仍adopted/selectable、存在本地明确激活、适用无冲突时固定初始skip来源；否则默认确认，task require优先。\nMC4 181 导入/新版本不继承激活，停用阻断未来选择/已固定历史不被删，重新enable不重建已撤销激活。\nMC4 182 共享底座S3先于学习source/child，S4补其余质量/选择/身份并回验S2非空创建，不固定返回空库。\nMC4 183 \nMC4 184 便携bundle格式2为`{format:2,source_ref:H,ref:H,package:<Package2>}`：source_ref是发送者原canonical包身份，\nMC4 185 ref是实际传输package的规范字节摘要，逐字核验；两者不能混称。source_ref只是一项发送者来源声明，不是接收者已证明的包或质量。\nMC4 186 外部证据包无需改值时两摘要相同；有本地证据时，唯一PackageCodec按以下确定转换，不改变发送端原Package/质量/选择/激活：\nMC4 187 \nMC4 188 1. 用发送者现有可信grant解析每个local条目的全部精确RecordRefs，并核原Package/证据id及其字节；没有该权限或来源缺损先拒绝。\nMC4 189 2. 保留该条目的id与note，将type变为external、移去records；source取UTF-8规范JSON字符串，封闭描述符为\nMC4 190    `{format:1,claim:\"sender-declared\",package_ref:source_ref,evidence_id:NAME,record_refs:[RecordRef],content_refs:[H],locally_verifiable:false}`。\nMC4 191    record_refs按规范字节排序/去重，仅作发送者声明文本，不登记成本地图关系；content_refs仅为这些获准记录直接登记的blob值身份，\nMC4 192    按规范顺序去重，不遍历原始Task/共享批/未来流，不将hash视为读权限。没有直接blob则空数组，不编造内容；原证据note也仍是发送者声明。\nMC4 193 3. 其余包字段、profile.content及evidence id完全保持，原内容字节和身份不因转换漂移；转换后的包有新ref，\nMC4 194    原version/base只作为该传输值的发送者谱系保留，不谎称新ref已继承原本地质量，也不无痕写回原包。\nMC4 195 4. 导出前核所有实际传输字段（含name/summary/content/provenance/note/描述符/依赖/base等），仅分享用户明确请求的资产；\nMC4 196    默认不夹带Task原文/附件/ProcessFrame/私人profile/viewer凭据，不因省附件就宣称隐私已证。\nMC4 197    有私人文字/不允许公开的来源身份/超原字段或总量预算则拒绝，不静默删改后保留旧摘要；可另提出明确新候选供本地验证再分享。\nMC4 198 \nMC4 199 接收端先完整核bundle字段/摘要/Package2结构及全部evidence/profile引用，传输包只允许external证据；\nMC4 200 未转换的foreign local仍拒绝。sender-declared描述符只是不可本地核验的来源文字，不能自动解引用、扩大grant或升格成本地证据。\nMC4 201 发送方身份/来源真实性并未由摘要证明；界面和候选说明保留来源/限界，不产空白“验证通过”。\nMC4 202 导入仍走既有本地propose语义：保留实际传输的内容/条目/evidence及可选任务知识字段，\nMC4 203 在同一Library前态用本地当前family质量头作为base、该family已发生最大version+1构造新的canonical Package2候选；\nMC4 204 不将发送者base写成本地base关系，不拿外部version冒充本地顺序。仅format/version/base因本地构造确定变化，\nMC4 205 发送者原source_ref、传输ref和完整bundle_ref存入新asset.package的import_source，三者与本地candidate ref分列；\nMC4 206 bundle_ref为本地不可变内容根，原外部声明可追溯，绝不声称四种身份相同。新候选仍须精确本地验证/采用，无激活继承。\nMC4 207 若传输ref已是本地同值Package，返回该既有ref并保留原质量；否则以Library owner内的精确transport ref查询已封存import_source映射，\nMC4 208 已有映射返回原本地候选ref，不重建版本/重置质量/激活。新导入映射随candidate在一次Commit封存，竞争只允许一个，\nMC4 209 投影可由图重建；需要rebase时另走明确的新候选动作并重新验证，不能用重复import暗中刷新base。\nMC4 210 \nDOMAIN_ROOT_KEYS ['format', 'spec', 'kinds', 'head_templates', 'aliases', 'role_interpretation', 'special_constraints', 'source', 'package_transport_codec']\nDOMAIN_SELECTED /package_transport_codec/privacy \"all transferred fields reviewed under explicit sharing request; reject private/unapproved/over-budget output, never silently redact under old ref\"\nS4_FULL # AFKG-MS-S4 v4：资产质量、选择、身份与分享\n\n2026-12-08。门G-AFKG-MS-S4待独立复核/用户裁定，高风险/完整深度、全流程。\n仅为机械计划，不是本片执行授权；七面角色/装载/写面和实际权限边界继承[共同面](README.md)§1–3。\n\n## 1. 入口、产物与意图锚\n\n- 前置：总计划v2已批准；实际执行依赖为S3，依赖产物须实际通过其独立复核/用户门。\n- 主责输出：O13，原清单见[O01–18](../plan-outputs.json)；共享MC4见[契约](contracts.md)及其命令/领域/资源表，不另起一套字段。\n- 意图锚：P3§6/7与原消费者§4.2–4.4：质量、选择/本地激活和便携分享；检验状态＝未检验，交本轮该片独立复核附证。\n- 编制executor=/root；verifier=/root/awm_intake_verifier；唯一recorder=/root/awm_recorder；arbiter/选派权=维护者。当前本阶段供给另有原回执；实施时逐关口再确认，不默认永久在线。\n\n## 2. 可机械步骤/复核点/证据\n\n| 步骤 | 确定动作/产物 | 复核点与原证据 |\n|---|---|---|\n| S4.01 完成同一LibraryView质量生命周期 | 复用O12底座补trial/stable/retire/base/validation cut与包头规则，当前查询从同图/定义解释，不以搜索投影为质量真相。 | 真实候选/验证/采用链、base冲突/晚到来源、质量记录可回源；采用不产用户激活。 |\n| S4.02 实现有来源的选择和条目激活 | choice enable/disable精确版本/家族，activation/revoke精确已采用profile entry/本地用户/控制前提；任务require覆盖，导入/新版本不继承激活。 | 停最新版露旧头/家族含新版本/按已知ref绕过/enable不重建撤销、非standing内容/模型候选不得激活。 |\n| S4.03 接通并回验S2非空创建 | Task.created在同准入里固定有效选择/本地激活/条目来源，仅read Library不推进源流；历史created不随后来的选择变化重算。 | 真实非空Package到新任务skip/require、冲突/停用/撤销/新版本/import/重import相同值；同id事实不伪造新用户决定。 |\n| S4.04 统一检索/身份卡/资产读取 | _search从GraphRead已核cut建立可丢弃投影；所有新选择同selectable函数，历史固定材料保持可读；identity区分当前经验和task已固定来源。 | 删/损搜索投影不可改变质量/选择，分数不代用户指示；prepared真实E5若受影响记录实际推理，未运行不得宣称。 |\n| S4.05 实现安全外部编解码/分享 | 落实MC4§5：本地证据显式转发送者声明，原包/传输包/本地候选身份分列；原内容/evidence id不变、转换重算hash、本地base/version独立构造、重复import映射原子去重；默认不带Task/附件/私人profile/凭据并逐字段核隐私，未转换foreign local拒绝。 | 本地证据包真实导出/跨新home导入为external不可本地核验、内容/条目身份保持而包hash差异显式；本地验证/采用/激活独立；重复/并发import与base变化不重置质量，篡摘要/私有provenance/越权来源/超限应拒绝；分享/退役/备份/删除分开。 |\n| S4.06 交完整资产闭环回归 | test_process_library.py/test_process_identity.py及S2创建/学习全链回测，S4实际源/包/选择/激活/历史证据独立核后呈用户。 | O13、X05/F05/F06与T09/T11/T13，任何非空创建未验不得沿用S2空库绿灯。 |\n\n## 3. 验证入口、复用与跨片接线\n\n本片明确新增/适配的验证目标为：`test_process_library.py`, `test_process_identity.py`, `test_process_learning.py`, `test_search_contracts.py`。\n运行包测试用共同面的dev.run_tests入口/本文件给出的pattern；新增dev脚本按[TT v1](test-tools.md)固定argv实现/运行，现有脚本按已核原参数、合成新路径和工具供应运行。\n正式收集每个实际argv/源码/输入/环境/exit/输出，不把尚不存在的测试文件或脚本当作已运行。\n复用：原SQLite事务/提交不确定性、Content/Member/Snapshot值算法、认证文档、资源单源及公开接口行为反例；改变事实负载/领域消费点须真实重验，不能只复用旧成绩。\n本片依赖/共享约束按总计划IF01–11与MC4；具体字段/文件/命名以共同规格为准；S4出口变化拉回受影响后片及已消费接口独立重验。\n\n## 4. 失败、恢复与责任\n\n任一步缺资料/工具/授权、输入身份漂移、结果失败或unknown，保留原回执并停对应工作件；不继续下游、不默认通过。\n实现偏差按原规格修复并独立重验；若需改字段/版本/约束，先修订MC及影响片并重过相关门/汇合；权限/一致性/语义新选择回FDP，技术候选变更回技术门。\n无法取得实际平台/浏览器/模型证据只记未执行/范围，缺必需出口阻片门或相应接受，不靠mock/旧数据/自动降级抹平。\n主库已提交而展示/导出/记录后续失败，保留事实/原Call/未知，禁止盲重做外部效果。恢复从原源/新home/已核cut，不重置业务旧库或原设计。\n发现机械化按原AWM分类处置，B-IN/B-PL和两技术观察各依共同清单持续承接；未实现检查件不记完成。\n\n## 5. 本片过门\n\n独立报告须对MS-C01–12和S4每步检查点给结论、实际读/禁读轨迹、真实工具回执和限界；本片所有O输出有步骤承接。\n用户本片门只核定机械计划，尚不授执行。所有七片计划通过后，另交五面接口清单及正反承接的执行前全片汇合；不把本片dependency声明当该清单。\n组件产出/独立初判/用户门/落地四种状态分开，未裁定保持等待。\n\nCONSUMERS4_4 187 ### 4.4 便携分享\nCONSUMERS4_4 188 \nCONSUMERS4_4 189 默认只导出用户请求分享的资产，不附带任务事件、原附件、ProcessFrame、viewer令牌或私人profile。\nCONSUMERS4_4 190 本地类型化证据跨库不能冒充对方可验证的本地事实：导出时明确转为发送者声明的来源描述，\nCONSUMERS4_4 191 保留内容身份与限界，导入仍是待本地验证候选。对方无法解析的来源必须标为不可本地核验，不能伪造空白通过。\nCONSUMERS4_4 192 分享前核对包内 provenance 文字也可能含私人资料，不能只检查结构化附件是否被省略。\nCONSUMERS4_4 193 \n"
+    },
+    {
+      "purpose": "Exact portable bundle/transport privacy normative data subtree and related declared structure; no product or other domainkind bodies",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json\nf=Path('docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/domain-fields.json');d=json.loads(f.read_text())\ndef show(x,path):\n if isinstance(x,dict):\n  for k,v in x.items():\n   q=path+'/'+k\n   if 'portable' in k.lower() or 'privacy' in k.lower():print('MATCH',q,json.dumps(v,ensure_ascii=False,indent=2))\n   elif isinstance(v,str) and ('portable_bundle' in v or 'privacy' in v):print('MATCH',q,v)\n   else:show(v,q)\n elif isinstance(x,list):\n  for i,v in enumerate(x):show(v,path+'/'+str(i))\nshow(d,'')\nprint('TRANSPORT_CODEC',json.dumps(d.get('package_transport_codec'),ensure_ascii=False,indent=2))\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "chunk_id": "38f122",
+      "wall_time_seconds": 0.000066141,
+      "exit_code": 0,
+      "original_token_count": 274,
+      "output": "MATCH /package_transport_codec/privacy \"all transferred fields reviewed under explicit sharing request; reject private/unapproved/over-budget output, never silently redact under old ref\"\nTRANSPORT_CODEC {\n  \"bundle\": \"{format:2,source_ref:H,ref:H,package:Package2(external evidence only)}\",\n  \"sender_declaration\": \"external.source canonical JSON text {format:1,claim:sender-declared,package_ref:H,evidence_id:NAME,record_refs:[RecordRef],content_refs:[H],locally_verifiable:false}; explicit text, no graph roles or grants\",\n  \"identity\": \"contracts.md §5; content/entry/evidence ids preserved, transformed transport hash recalculated, local candidate version/base generated from local prestate; original/transport/bundle/local identities recorded separately\",\n  \"privacy\": \"all transferred fields reviewed under explicit sharing request; reject private/unapproved/over-budget output, never silently redact under old ref\",\n  \"dedup\": \"existing exact local package value first; otherwise existing immutable import_source.transport_ref mapping; no fresh candidate/quality/activation on replay\"\n}\n"
+    },
+    {
+      "purpose": "Literal domain portable_bundle name existence and exact bundle/privacy anchors for assessment, no invented missing member",
+      "cmd": "rg -n -C 2 'portable|bundle|privacy' docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/domain-fields.json",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "chunk_id": "049ad6",
+      "wall_time_seconds": 0.000196859,
+      "exit_code": 0,
+      "original_token_count": 360,
+      "output": "439-        \"package_ref:H\",\n440-        \"origin:proposed|imported\",\n441:        \"import_source:{source_ref:H,transport_ref:H,bundle_ref:H}? (required iff origin=imported)\"\n442-      ],\n443-      \"relation_roles\": [\n--\n450-      \"blob_fields\": [\n451-        \"package_ref\",\n452:        \"import_source.bundle_ref\"\n453-      ],\n454-      \"authenticated_document_fields\": []\n--\n580-  \"source\": \"Accepted P3 definitions14families and architecture§2-7; mechanical spellings only\",\n581-  \"package_transport_codec\": {\n582:    \"bundle\": \"{format:2,source_ref:H,ref:H,package:Package2(external evidence only)}\",\n583-    \"sender_declaration\": \"external.source canonical JSON text {format:1,claim:sender-declared,package_ref:H,evidence_id:NAME,record_refs:[RecordRef],content_refs:[H],locally_verifiable:false}; explicit text, no graph roles or grants\",\n584:    \"identity\": \"contracts.md §5; content/entry/evidence ids preserved, transformed transport hash recalculated, local candidate version/base generated from local prestate; original/transport/bundle/local identities recorded separately\",\n585:    \"privacy\": \"all transferred fields reviewed under explicit sharing request; reject private/unapproved/over-budget output, never silently redact under old ref\",\n586-    \"dedup\": \"existing exact local package value first; otherwise existing immutable import_source.transport_ref mapping; no fresh candidate/quality/activation on replay\"\n587-  }\n"
+    },
+    {
+      "purpose": "Confirm requested new independent assessment target absent; no other write scope expanded",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\np=Path('docs/plans/2026-12-kernel-process-upgrade/artifacts/s4-share-supply-assessment.json');assert not p.exists(),'Refuse overwrite existing independent original';print('NEW_ASSESSMENT_TARGET_AVAILABLE')\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "chunk_id": "8f90f8",
+      "wall_time_seconds": 0.000070307,
+      "exit_code": 0,
+      "original_token_count": 8,
+      "output": "NEW_ASSESSMENT_TARGET_AVAILABLE\n"
+    }
+  ]
+}
+

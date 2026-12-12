@@ -20,6 +20,7 @@ dependencies = [
   "referencing==0.37.0",
   "rpds-py==2026.9.1",
   "typing-extensions==4.16.0",
+  "waitress==3.0.2",
 ]
 license = "Apache-2.0"
 license-files = ["LICENSE"]
@@ -44,12 +45,18 @@ include = ["astrofairy*"]
 exclude = ["astrofairy.tests*"]
 
 [tool.setuptools.package-data]
-astrofairy = ["_dependency_manifest.json", "_delivery_dependency.json"]
+astrofairy = ["_dependency_manifest.json", "_delivery_dependency.json", "_process_model.json", "viewer_static/THIRD_PARTY_NOTICES.txt", "viewer_static/app.js", "viewer_static/cytoscape.min.js", "viewer_static/index.html", "viewer_static/manifest.json", "viewer_static/style.css"]
 
 [tool.ruff]
 target-version = "py312"
 line-length = 110
-extend-exclude = ["dev/model_profiles/fastembed-0.9.1"]  # Verbatim upstream consumer sources; audited by hash, never edited.
+extend-exclude = [
+  "dev/model_profiles/fastembed-0.9.1", # Verbatim upstream consumer sources; audited by hash.
+  # Frozen original execution evidence, not maintained code; preserve source hashes.
+  # Reassess these exclusions if an archive becomes an active code dependency.
+  "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s[0-3]/verifier-r1/*.py",
+  "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/rebase_receipt_fixture.py",
+]
 
 [tool.ruff.lint]
 select = ["ALL"]
@@ -80,6 +87,9 @@ check_untyped_defs = true
 disallow_untyped_defs = true
 warn_return_any = true
 warn_unused_ignores = true
-files = ["skills/fairy/scripts/astrofairy", "dev/_records.py", "dev/notes.py", "dev/evidence.py",
-         "dev/_release_artifacts.py", "dev/_release.py", "dev/release.py", "dev/sync_metadata.py"]
+files = ["skills/fairy/scripts/astrofairy", "dev/check.py", "dev/_records.py", "dev/notes.py", "dev/evidence.py",
+         "dev/_release_artifacts.py", "dev/_release.py", "dev/release.py", "dev/sync_metadata.py", "dev/check_process_plan_evidence.py", "dev/check_process_assets.py", "dev/_build_source.py", "dev/package_skill.py",
+         "dev/_process_fixtures.py", "dev/_process_cases.py", "dev/_process_extensions.py",
+         "dev/check_process_integration.py", "dev/verify_recovery.py", "dev/check_interface_docs.py",
+         "dev/evaluate_learning.py", "dev/evaluate_retrieval.py", "dev/measure_resources.py"]
 exclude = ["skills/fairy/scripts/astrofairy/tests/"]

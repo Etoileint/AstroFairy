@@ -1,0 +1,291 @@
+{
+  "format": 1,
+  "spec": "MC5",
+  "task_commands": {
+    "revise": {
+      "required": [
+        "criteria",
+        "expected_agreement",
+        "goal",
+        "reason"
+      ],
+      "optional": [
+        "assumptions",
+        "expected_seq",
+        "governance",
+        "governance_scope",
+        "required_roles",
+        "user_basis"
+      ],
+      "precondition": "current agreement and protected criteria/source user_basis Ref; new requirements not pure approval"
+    },
+    "request": {
+      "required": [
+        "expected_context",
+        "purpose"
+      ],
+      "optional": [
+        "expected_seq",
+        "intent_refs",
+        "refs",
+        "responds_to"
+      ],
+      "precondition": "existing domain rule, graph-backed; no old event replay"
+    },
+    "report": {
+      "required": [
+        "call",
+        "text"
+      ],
+      "optional": [
+        "expected_seq",
+        "media_type",
+        "path"
+      ],
+      "precondition": "exact pending model CallRef; late result keeps original context, not new work"
+    },
+    "invoke": {
+      "required": [
+        "capability",
+        "parameters"
+      ],
+      "optional": [
+        "expected_context",
+        "expected_seq",
+        "intent_refs",
+        "responds_to"
+      ],
+      "precondition": "registered admission=work requires expected_context/work_ready; context requires open/read/no formal outputs"
+    },
+    "publish": {
+      "required": [
+        "expected_context",
+        "members"
+      ],
+      "optional": [
+        "expected_seq"
+      ],
+      "precondition": "existing domain rule, graph-backed; no old event replay"
+    },
+    "review": {
+      "required": [
+        "basis",
+        "criterion",
+        "expected_context",
+        "verdict"
+      ],
+      "optional": [
+        "evidence",
+        "expected_seq",
+        "replaces",
+        "revision",
+        "target"
+      ],
+      "precondition": "work_ready/current exact target/criterion/producer; original Review failure replacement rules"
+    },
+    "check": {
+      "required": [
+        "expected_context"
+      ],
+      "optional": [
+        "criterion",
+        "expected_seq"
+      ],
+      "precondition": "existing domain rule, graph-backed; no old event replay"
+    },
+    "ask": {
+      "required": [
+        "action"
+      ],
+      "optional": [
+        "basis",
+        "expected_seq",
+        "options",
+        "question",
+        "reason",
+        "recommendation",
+        "target"
+      ],
+      "precondition": "open requires question/recommendation; replace requires exact current QuestionRef and new question/recommendation/reason; withdraw requires exact current QuestionRef/reason; no approval"
+    },
+    "answer": {
+      "required": [
+        "kind",
+        "message_id",
+        "text"
+      ],
+      "optional": [
+        "decision",
+        "expected_seq",
+        "reply_to"
+      ],
+      "precondition": "InputCodec full canonical input dedup first; decision branch requires exact target and expected_confirmation_epoch; context may carry task-only skip/require atomically"
+    },
+    "feedback": {
+      "required": [
+        "text"
+      ],
+      "optional": [
+        "expected_seq",
+        "kind"
+      ],
+      "precondition": "existing domain rule, graph-backed; no old event replay"
+    },
+    "close": {
+      "required": [
+        "outcome"
+      ],
+      "optional": [
+        "expected_context",
+        "expected_seq",
+        "note"
+      ],
+      "precondition": "complete requires expected_context + all old and new completion checks; partial/failed/cancelled honest closure without fake plan approval"
+    },
+    "learn": {
+      "required": [],
+      "optional": [
+        "basis",
+        "decision",
+        "expected_seq",
+        "note"
+      ],
+      "precondition": "existing domain rule, graph-backed; no old event replay"
+    },
+    "plan": {
+      "required": [
+        "base_plan",
+        "dependencies",
+        "expected_agreement",
+        "intents",
+        "order",
+        "reason"
+      ],
+      "optional": [
+        "basis",
+        "expected_seq"
+      ],
+      "precondition": "open/current agreement and base PlanRef or null; build complete validated Plan/Intent DAG"
+    },
+    "plan.patch": {
+      "required": [
+        "base_plan",
+        "expected_agreement",
+        "reason"
+      ],
+      "optional": [
+        "basis",
+        "dependencies",
+        "expected_seq",
+        "order",
+        "remove",
+        "upsert"
+      ],
+      "precondition": "base PlanRef current; explicit replacement mapping from revised Intent refs; materialize and validate complete new Plan before commit"
+    }
+  },
+  "additional_adapters": {
+    "prepare-delivery": {
+      "required": [
+        "members",
+        "expected_context"
+      ],
+      "optional": [
+        "expected_seq"
+      ],
+      "precondition": "same work_ready/expected_context, explicit delivery members; not intent Plan"
+    },
+    "assets.choice": {
+      "required": [
+        "target",
+        "decision",
+        "text",
+        "expected_control"
+      ],
+      "optional": [
+        "message_id"
+      ],
+      "precondition": "exact family(scope/name) or version(package_ref) target, enable/disable with user source; adopted/quality not bypassed"
+    },
+    "assets.activate": {
+      "required": [
+        "package",
+        "entry_key",
+        "decision",
+        "value",
+        "text",
+        "expected_control"
+      ],
+      "optional": [
+        "message_id"
+      ],
+      "precondition": "exact adopted selectable profile entry, future_tasks scope, local user source; activation/revoke not candidate content"
+    },
+    "graph.read": {
+      "required": [
+        "task",
+        "query"
+      ],
+      "optional": [
+        "cut",
+        "cursor"
+      ],
+      "precondition": "trusted grant only, bounded read and explicit coverage, no store init; Query/CutRequest/PublicCut/result exact RC2 read-contract.json"
+    },
+    "identity": {
+      "required": [],
+      "optional": [
+        "task"
+      ],
+      "precondition": "same LibraryView/TaskView, current selected experience separate from task-fixed application"
+    },
+    "assets.disclosure": {
+      "required": [
+        "offer_ref",
+        "decision",
+        "privacy",
+        "text",
+        "message_id",
+        "expected_control"
+      ],
+      "optional": [],
+      "decision": [
+        "allow",
+        "deny",
+        "revoke"
+      ],
+      "privacy": [
+        "clear",
+        "restricted",
+        "unknown"
+      ],
+      "offer_ref": "H",
+      "text": "complete actual user original bounded text, not model summary",
+      "message_id": "required stable NAME from actual user input relay",
+      "expected_control": "RecordRef|null; current per-offer disclosure head",
+      "precondition": "Exact adopted ports/admission_order. Actual-user relay independent from fresh explicit context; deny/revoke may None. Same-message replay before new-effect checks."
+    }
+  },
+  "unknown_fields": "reject",
+  "reference_shapes": "contracts.md §2, all strong refs resolved by owner/kind/grant; no arbitrary graph write",
+  "plan_patch": "upsert changed existing intent names supplies revises exact base member; when dependencies omitted, uniquely map explicit replacements and drop removed members incident edges; provided dependencies replace the set. order defaults preserved base order plus new members in upsert order, or validates explicit final order. No ambiguous replacement/cycle/unknown member accepted.",
+  "input_identity": "Full normalized kind/text/reply/decision/target/epoch and submitted guard fields retained via immutable InputCodec content plus exact graph roles; same message_id different canonical input rejected. No target/epoch refresh disguised as retry.",
+  "decision_target_shapes": {
+    "brief": {
+      "action": "accept|skip",
+      "target": "{agreement:RecordRef,plan:RecordRef(current applicable)}"
+    },
+    "task": {
+      "action": "skip|require",
+      "target": "{task:TaskCreatedRef,agreement:RecordRef(current),plan:RecordRef(current applicable) or explicit null when none}"
+    },
+    "precondition": "Both also match original expected_confirmation_epoch. For mixed context, compare all target parts against one prestate before creating new agreement/control; never refresh them."
+  },
+  "disclosure_cli": {
+    "status": "mechanical adapter spelling candidate, not active CLI",
+    "prepare": "assets prepare-share FILE; closed request {package_ref:RecordRef,purpose:text}; calls prepare_share with host-supplied trusted context",
+    "decision": "assets disclosure FILE; file is exact canonical assets.disclosure command; host supplies actual-user relay and allow context separately, no JSON grants",
+    "export": "assets export DECISION_FILE --out PATH; DECISION_FILE contains exact RecordRef JSON only; replace old bare Package hash interface, no compatibility fallback; fresh host context and path permission required",
+    "rights": "Syntax/file presence is not actual user/host/read authority. Bound trusted adapter required; absence refuses. Real authorized adapter positive path is a required S4 gate evidence."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "number": 123,
+  "host_tool_receipt": {
+    "purpose": "own in-progress MD current version aligned, no final verdict",
+    "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\np=Path('docs/plans/2026-12-kernel-process-upgrade/artifacts/s2-review-r1.md');s=p.read_text().replace('当前输入为 v5/338 件','当前输入为 v6/341 件，另有 8 件精确 ONNX 只读工具资料').replace('v5 产品字节不变。','v5 保留同字节；v6 最小资源单源修正后该反例独立回核仍符合原契约。');s+='\\nF-EX-S2-02：轻微资源单源重复，v6 命名字段消费点独立小反例已拒绝；新原生回归等待完整 owner 实际结果。O-EX-S2-01：原 v5 native telemetry 警告与历史 ambient 尝试未知保留，v6 新子进程预置 ORT_DISABLE_TELEMETRY=1；不倒推历史零副作用。\\n';p.write_text(s);p.chmod(0o600);print('own MD skeleton aligned to current v6; final verdict pending')\nPY",
+    "workdir": "<PROJECT>",
+    "chunk_id": "209631",
+    "wall_time_seconds": 6.6662e-05,
+    "exit_code": 0,
+    "original_token_count": 16,
+    "output": "own MD skeleton aligned to current v6; final verdict pending\n"
+  },
+  "limits": "Actual host receipt. Truncated output and uncaptured host UTC are not inferred; product dual-time/env/output originals are separately bound. Private method text is not copied."
+}

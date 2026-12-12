@@ -1,36 +1,40 @@
 # Host protocol
 
-The conversation host does the reasoning. The local runner manages state and evidence.
-Use a single approved writable home. Keep returned task and call ids; users need not manage them.
-This development checkout uses protocol 11, stage packet 2, receipt projection 2 and store format 10.
-Unsupported existing stores or receipts are refused without a task-store migration; choose a fresh
-approved home for new work. An unsupported derived receipt can be rebuilt explicitly with `deliver --repair`.
-Use `capabilities --query TEXT` for bounded summary pages (default 12, up to 100, `--cursor`), then
-`capabilities --name NAME` for a tool's
-actual inputSchema and optional outputSchema. Read full definitions only when needed.
-`next` is a read-only stage packet and may be repeated without consuming invocation budget. It returns
-`stage_packet_version` (2), `task`, `revision`, `seq`, `action`, `payload`, `acceptance`, `delivery`,
-`deliver_command`, `inspect_command` and `recovery`.
-`payload` is a submission template generated from the current agreement and recorded outputs; replace
-angle-bracket text and choose roles/targets/verdicts from the actual work. A template is not evidence and
-does not authorize an effect. `acceptance` reports current content/evidence acceptance (provisional state,
-required roles/criteria, open issues, unresolved failures, pending questions, execution settlement) with
-the current checker-contract assessment identity; it does not certify a local export. `delivery` is a
-cheap observation for the packet's seq: `not_closed`, `absent`, `unverified` or `unsafe`.
-`acceptance.assessment.missing_checkers` names mechanical capabilities absent from the current runtime;
-missing current checkers make current acceptance fail closed while historical receipts remain reusable. A prior
-process's success never makes it permanently `validated`; a successful `deliver` returns
-`delivery.state=validated` for the operation that just completed. Closed tasks map to action `deliver`
-(absent), `verify_delivery` (candidate exists; run ordinary `deliver` to fully validate) or
-`inspect_delivery` (unsafe/inaccessible path); `inspect_conflict` keeps precedence. Use
-`deliver_command`/`inspect_command` when present. `recovery` gives task/seq/revision, workspace, snapshot,
-pending calls and the free-read route. Historical details remain available through free `read`
-fragments; do not infer missing values from a deferred handle.
-`schema` is generated from the parser's field table. `expected_seq` rejects stale submissions.
-A single-event submit's `seq` identifies its own committed event, not any later concurrent writer.
-Refresh next to observe later facts; successful receipt refresh may use a newer snapshot.
-For check, it is rechecked when recording the first invocation; the batch retains its initial target and
-checks sequence before subsequent calls. Earlier observations remain if later work conflicts.
+Use one approved persistent home. The conversation host reasons and obtains real user decisions; the
+runner owns the typed task facts and checks admission. Users do not maintain references or epochs.
+This checkout uses protocol 13, stage packet 3, receipt projection 3 and store 11. Old stores and command
+shapes are refused without aliases or migrations. Use a fresh approved home; an invalid derived delivery
+can be rebuilt explicitly, preserving its predecessor, with `deliver --repair`.
+
+`schema` is the command-field authority. A RecordRef is the closed object `{store,commit,key}` naming an
+exact immutable occurrence. A content/package hash identifies a value, not a Call, Review or agreement.
+`expected_seq` is an optional task-stream sequence check; it never replaces an exact semantic Ref.
+`next` and `inspect` read a verified fixed graph cut without initializing a missing store, preparing a
+model or recording a call. `cut` binds selected task head and internal proof; hidden dependency histories
+are not disclosed. Lost history, corrupt indices and exceeded proof budgets fail explicitly.
+
+Read `action`, `payload`, full agreement/plan, `expected_context`, `confirmation`, `acceptance`, `delivery`
+and `recovery`. Payloads are templates, not evidence or permission. Current checker assessment is separate
+from frozen historical judgments. A missing current checker cannot silently validate a historical tool
+review. `delivery` cheaply observes `not_closed`, `absent`, `unverified` or `unsafe`; only an actual
+successful `deliver`/export operation returns a fully validated bag. Conflicts take precedence over
+closed-task delivery actions. Capability summaries are bounded; inspect full registered definitions
+only when needed.
+
+## Current format authorities
+
+| Surface | Current value | Source |
+|---|---|---|
+| Protocol / stage packet / receipt projection | 13 / 3 / 3 | `_contracts.py` |
+| Store | 11 | `_store.py` |
+| Backup manifest | 2 | `_maintenance.py` |
+| Asset package / portable bundle / profile content | 2 / 2 / 1 | `_package_codec.py` |
+| Authenticated document archive / snapshot value | 1 / 1 | `_documents.py` / `_contracts.py` |
+
+Package version is read from `_version.py`; plugin metadata is generated from that literal.
+The published Alpha 4 notes describe their own frozen source and formats. This architecture series refuses old
+stores, commands and backups rather than migrating or adding compatibility paths. A successful parse
+or a historical receipt does not certify current checker applicability, source permission or export.
 
 ## Bounded responses and free context reads
 
@@ -41,7 +45,7 @@ snapshot or output refs. Treat it as a locator, not a truncated complete result.
 deferral does not turn a failed invocation or mechanical check into success.
 
 Use `read DOCUMENT --task TASK --pointer /goal` for a task response, or omit `--task` for global documents.
-Pointers follow RFC 6901 string syntax: `/criteria/0`, `/pending/0`, `/user_updates/0/payload/text`,
+Pointers follow RFC 6901 string syntax: `/criteria/0`, `/pending/0`, `/user_updates/0/text`,
 `/calls/0/result`, `/spec/goal`; escape `~` as `~0` and `/` as `~1`. The default empty pointer selects the
 whole original response. Missing values are errors, not defaults. Huge keys can be inspected through
 root fragments without putting the key on a command line.
@@ -51,7 +55,7 @@ root fragments without putting the key on a command line.
 Concatenate `text` fragments to recover the selected JSON, then interpret it. Offset/limit count Unicode
 characters in that canonical text; the server can return fewer characters to fit the final byte cap.
 `--limit` is 1–24576, default 24576. Do not assume a fixed fragment size. Reads are free: no capability,
-invocation charge, event, revision or closed-task restriction. They cannot be used as tool evidence.
+invocation charge, fact commit, revision or closed-task restriction. They cannot be used as tool evidence.
 
 `document` commits an owner-bound typed root; `selection` commits its typed subtree. Neither is the
 SHA256 of the returned text or a task snapshot ref. Fragments authenticate the consumed blocks and
@@ -64,7 +68,7 @@ not automatically on every fragment. Both commands fail safely for damaged consu
 
 Read the relevant goal, criteria and assumptions before acting. Compare seq/revision and collection
 counts when refreshing `next`; consume every unprocessed forwarded answer in order, preserving its
-event id for `user_basis`. Counts do not assert that all details were shown or read. Inspect the
+exact contextual Input RecordRef for `user_basis`. Counts do not assert that all details were shown or read. Inspect the
 identified pending/conflicting call and its pinned definition. Reuse immutable context already read;
 after context loss, recover the necessary earlier records rather than assume they were processed.
 The `/workspace` field remains reachable when deferred. A new task state never changes old documents.
@@ -75,199 +79,231 @@ uses `/files`. The bag root is a standard BagIt directory; its `data/` contains 
 `projection_failed` means work may already be committed. It retains authoritative task/call and newly
 created learning/validation task ids when available. Inspect those identities before any retry; for a
 failed start response, resume the returned task rather than create another. Nested tool fields do not
-become recovery identities. Missing/corrupt documents fail explicitly; keep the approved home intact.
+become recovery identities. Recovery controls come separately from the core boundary that established them;
+public diagnostic details cannot supply them. Missing/corrupt documents fail explicitly; keep the approved home intact.
 Native Python Workshop methods and on-disk receipts remain full values. This CLI limit is not a token,
 replay-time, disk or whole-conversation limit. Documents share unchanged values and collection subtrees;
 append histories reuse completed prefixes. Early insertion can shift metadata groups; creating snapshots
-still traverses native input. Event replay and retention remain separate work, without automatic pruning.
+still traverses native input. History verification and retention remain separate work, without automatic pruning.
 
-## First task
+## Agreement, plan and work context
 
-Run `start --request <original-request> --input <attachment>` (repeat `--input` for attachments).
-An optional `--spec <file>` carries goal, criteria, assumptions and required delivery roles. Each criterion
-has `id`, `description`, `checker`, `parameters`, `origin`, `required`, `basis`, `scope` and optional
-`target`. Scopes are `content` (digest-based, filename independent), `member` (a named member path with its
-complete descriptor) and `collection` (the full snapshot or an explicit path subset). A content target may
-be one digest or a list; a member target is one canonical relative path; a collection target is an optional
-path list. Use `origin: user` for explicit requirements; derived criteria remain revisable. The runner's
-asset-validation criteria use `origin: policy` and cannot be weakened by a task strategy.
-The defaults are provisional: relevant content (semantic collection) and nonempty bytes (mechanical
-collection). A task created without explicit criteria cannot complete until `revise` refines the agreement
-for the actual task. Supplied null/wrong types fail before task creation; valid assumptions are stored in
-the created event at revision 1. Python callers pass these fields via `Workshop.start(request, spec={...})`.
-`required_roles` lists stable role ids that every formal snapshot must cover. Adapt criteria and roles to
-the real deliverable. Available checkers are `semantic`, `nonempty`, `json`, `contains`.
-`contains` takes `parameters: {"text": "required text"}`. More capabilities can be registered in Python.
-Use `--read-only` when task operations must not write files. Internal records and delivery snapshots
-still use the approved state directory. These effects do not authorize external host actions.
-Capability effect classes are exactly `reason`, `read`, `write`; sends and deletions are writes.
-An uncertain write blocks identical retries. New capability business names do not create new permission classes.
+`start --request TEXT [--spec FILE] [--input FILE]` retains the original request and captures supplied
+bytes. A spec supplies goal, criteria, assumptions, required roles and optional governance requirements.
+Resource policy and effect classes (`reason`, `read`, `write`) are fixed at creation; neither a revision
+nor a startup-file edit expands them. Default criteria are provisional; use the `revise` payload with
+`expected_agreement`, concrete criteria and reason. Every new agreement has its own exact Ref and positive
+revision ordinal; changing explicit user criteria also needs current user context as `user_basis`.
 
-## Submit JSON
+`plan` requires `expected_agreement`, current `base_plan` (explicit null initially), `intents`, `order`,
+`dependencies` and `reason`. Intent entries are exact same-task IntentRefs or `{key,intention,reason?,revises?}`.
+Order covers each logical key once. Dependencies are `{after,before}`, have only this plan's members and
+form an AND DAG. No dependency means no declared ordering, regardless of display order. This graph does
+not execute steps or assign a universal done status.
 
-Run `submit <task> --file <json-file>` or provide JSON on stdin.
+`plan.patch` uses the same guards and reason plus `remove`/`upsert`, optional complete dependencies/order,
+and optional precise basis refs. It materializes a full new plan. Reuse unchanged IntentRefs; explicitly
+map replacements with `revises`. Omitted topology is inherited through unambiguous replacements, dropping
+removed members' incident edges. Calls from an older plan are never transferred to the new one.
 
-For conversation work:
+Before work, present the full agreement and plan text, roles, criteria and dependencies. Forward the
+actual user decision; never infer agreement from silence, similarity or a model report. All new work
+requires the packet's exact `expected_context={agreement,plan,confirmation_epoch}`. It is checked with
+open/refined/applicable-plan/confirmation/no-pending-question and command-specific permission/budget in
+the same admission transaction. `request`, work `invoke`, `check`, `publish`, `review`, `prepare-delivery`
+and complete closure use this boundary. Runtime refusal is authoritative; layout or a model's progress
+report cannot make work ready.
 
-```json
-{"op":"request","purpose":"Produce the agreed deliverable","refs":[]}
-```
+## User input and question controls
 
-The returned call id identifies the pending work. Submit the actual content:
+`answer` requires `kind`, `message_id` and verbatim `text`; optional `reply_to` is an exact QuestionRef.
+`kind=context` records corrections even without a pending question, creates a revised agreement, and
+makes the old plan inapplicable. It clears only the exact current question it answers; historical late
+answers do not dismiss a replacement. `ask` explicitly opens, replaces or withdraws the current question.
+Replace/withdraw require exact target and reason; withdrawing a question does not approve anything.
 
-```json
-{"op":"report","call":"RETURNED_CALL_ID","text":"Actual deliverable","path":"report.md"}
-```
+A decision is `{action,scope,target,expected_confirmation_epoch}`. For `scope=brief`, action is accept or
+skip and target is `{agreement,plan}` for the currently applicable plan. For `scope=task`, action is skip
+or require and target is `{task,agreement,plan}`, with exact TaskCreatedRef and explicit null plan only
+when none is currently applicable. Both match the original epoch and all target parts in one prestate.
+Task skip/require establishes a new epoch at this input; require revokes earlier skip/confirmation.
+Brief acceptance does not advance the epoch. Context may atomically carry only task control, still checked
+against the prestate before creating its new agreement. It cannot masquerade as pure approval.
 
-This returns an observed output descriptor with `ref`, `path`, `bytes` and `media_type`. Publish the
-complete member list rather than one content reference:
+Full canonical input, submitted guards and typed role relations are bound to message_id. Same id/same
+input returns the original fact and separately reports current effectiveness, even if old sequence
+checks are now stale. Same id/different words, target, epoch or guards conflicts. A new user message gets
+a new id; retrying an old decision never refreshes its target/epoch automatically.
 
-```json
-{"op":"publish","members":[
-  {"ref":"CONTENT_REFERENCE","path":"report.md","bytes":1234,"media_type":"text/markdown","role":"report"},
-  {"ref":"DATA_REFERENCE","path":"data/table.csv","bytes":456,"media_type":"text/csv","role":"data"}
-]}
-```
+## Calls, results and exact recovery
 
-A single file is simply a one-member snapshot. Every member must be an observed output or an explicit
-existing snapshot member; byte counts and stored content are verified inside the task transaction. Paths
-are canonical NFC relative paths with `/`, portable across platforms, unique under case folding and free of
-file/directory conflicts. Roles are stable machine ids; every `required_roles` entry must be covered.
-After interruption, `next` can suggest `publish` with one `publish_candidate`; inspect the task for
-alternatives. For real files created by host tools, put them in the `workspace` returned by `next`, then invoke
-`file.capture` with a relative path. Raw bytes are retained without decoding.
+Use generated work payloads, preserving `expected_context`. `request` records a model Call; `report`
+requires its exact CallRef, actual text and optional relative path/media type. It returns the committed
+Observation and output descriptors. A model report cannot become a tool observation. Late reports retain
+the original Call's agreement/plan/intent/epoch, including after closure.
 
-For several workspace files, prefer the recorded combination:
+Registered capabilities freeze their canonical definition and admission (`context` or `work`, default
+work). Context admission is read-only with no formal outputs; read names alone do not grant this bypass.
+All Calls still require an open task and fixed effect permissions. `invoke` commits a Call before running
+the handler outside the transaction, then commits an Observation separately. An unknown write or lost
+acknowledgment must be inspected, never blindly repeated. Captured inputs/outputs use immutable content
+and exact canonical member descriptors; host permissions are still independent.
 
-```sh
-python <skill-directory>/scripts/fairy.py --home HOME prepare-delivery TASK --members plan.json
-```
+A writer may freeze a separately registered read reconciler's full definition. Its input schema must
+accept `{call: ACTUAL_WRITER_RECORD_REF}` computed from the sealed candidate before any effect. Recovery
+uses exactly this input, the same task and pinned name/contract. It retains original provenance and can
+run before a new plan is confirmed; it cannot create new work or run after closure. An already-started
+recovery may record a legal late result. Different replacement provenance, contract drift, foreign targets
+and model proof are refused. Nonfinal evidence leaves unknown intact.
 
-```json
-{"members":[
-  {"path":"report.md","role":"report","media_type":"text/markdown"},
-  {"path":"data/table.csv","role":"data","media_type":"text/csv"}
-]}
-```
+Final genuine tool evidence is `{target:{call,operation,contract_ref},final:true,result,basis}` under
+`reconciliation`. The three target values match the original writer. The result satisfies its original
+frozen output schema, and its complete output multiset is captured by the read result. All positive and
+conflicting observations remain; later agreement changes never rewrite them. See [recovery](review.md).
 
-`prepare-delivery` records the complete member plan and per-member progress before publishing, captures each
-member (reusing an exact recorded output when possible), publishes the complete snapshot and runs applicable
-mechanical checks as separate recorded actions. It is resumable, not an atomic external operation: on
-interruption, `next` returns action `prepare_delivery` with the full plan; a remaining-only retry still
-resumes the recorded plan, which cannot be silently changed. It does not create semantic passes and does
-not close the task. Required roles must cover the agreement; paths are canonical, collision-free and
-portable.
+## Publish, check and deliver
 
-Registered calls use `{"op":"invoke","capability":"NAME","parameters":{}}`.
-Look up the accepted value contract through `capabilities --name NAME`. Invalid values are rejected
-before invocation or budget charge. Asset search uses the local LanceDB BM25/ICU + vector weighted-RRF projection;
-default 8, maximum 200, optional `cursor`, `scope`/`kind`. Results include the source generation, fixed model profile
-and table version. An empty query browses active heads. A missing/stale projection or model returns
-`search_not_ready` with the offending `stage` and a recovery route: `assets prepare` (download when absent,
-SHA-256 verify six fixed files, no index, no inference) or `assets search --refresh` (same preparation plus
-projection rebuild). An explicit refresh on an empty active library returns `projection.state=empty` with
-the preparation result; ordinary search passes the fixed local directory and never downloads. Reading an adopted asset pins its exact version and exposes structured applicability,
-dependencies and invalidation.
-Read large inputs with bounded `content.read` fragments.
+Publish the complete `members` list through its current-context payload. Each member has ref, canonical
+NFC relative path, byte length, media type and role; it must be an exact observed output or existing
+member. Same bytes at different paths or with different roles remain different member values. A snapshot
+has an unchanged canonical value hash and a separate publication occurrence Ref.
 
-Run `{"op":"check"}` for mechanical criteria, then semantic reviews:
+`check` invokes actual registered mechanical checkers; semantic `review` needs a concrete comparison,
+current criterion and exact target. Reviews retain exact agreement/criterion/producer, snapshot value
+and publication occurrence. Tool reviews require the recorded successful checker Call, pinned contract,
+parameters, checked result, verdict and basis. Explicit failure replacement uses ReviewRefs; publishing
+the same bytes again never silently erases a failed review.
 
-```json
-{"op":"review","criterion":"goal","verdict":"pass","basis":"Explain the concrete comparison with the goal","evidence":["CONTENT_REFERENCE"]}
-```
+`prepare-delivery TASK --members plan.json --expected-context context.json` records a complete immutable
+member plan, captures/reuses exact members, publishes and checks as separate operations. Both files are
+JSON; context.json is the exact object from the packet. Interrupted retries may supply remaining members
+but resume the full recorded plan; this never auto-passes semantic checks or closes the task.
 
-Add `"target":"CONTENT_REFERENCE"` or `"target":"data/table.csv"` when a criterion has multiple current
-targets; collection criteria usually have one snapshot target. Use `fail` or `unknown` when appropriate.
-Close with `{"op":"close","outcome":"complete"}`.
-The close response keeps the operation identity (`task`, committed `seq`, `outcome`) and adds `delivery`.
-A validated delivery carries the exported revision/seq/snapshot, paths, files and verification depth/time;
-export failure carries `state=failed`, `committed=true`, `committed_seq`, `selection`/`selected_seq` and
-`target` for the frozen export snapshot actually selected (`unknown`/null when selection did not complete),
-the typed error and `recovery.command = deliver TASK`. SQLite and other storage failures during export use
-the same envelope rather than a context-free generic error. Export failure never retracts the committed
-close/fact; do not retry the effect, close, report, feedback or learning decision. Rejected transactions
-carry `details.committed=false`; a COMMIT whose outcome cannot be confirmed carries `committed="unknown"`.
-A failed write handler carries `effect_state="unknown"` for the external effect, not commit certainty.
-An invoke failure keeps `task`, `call`, `operation`, `known_seq` (last confirmed seq) and `attempted_seq`
-(the invocation event that may exist) plus `recovery.command = inspect TASK --history`. Unknown or rejected
-invocations must be inspected before any retry; the handler may not have run, and a lost commit acknowledgment
-does not authorize replay. A delivery failure after validated staging, including a native `OSError` from a
-rename, post-publication check or lock release, retains `task`/`completed`/`published` and `quarantined` when
-present plus `recovery = deliver TASK`; a lock-release failure does not turn a published result into an
-unidentified generic failure.
-Reviews bind the agreement revision, criterion fingerprint, checker contract, scope and exact target.
-Semantic reviews bind the current snapshot. A new snapshot does not inherit semantic or collection-level
-judgments; pure content mechanical observations may be reused when criterion, checker contract,
-parameters, content and agreement revision are unchanged. Unreplaced failures for the current agreement
-remain visible and require a grounded current check or an explicit semantic `replaces: [REVIEW_EVENT_ID]`.
-Mechanical reviews link a successful recorded `content.check` or `snapshot.check` call and its exact checked
-target, checker, parameters, verdict and basis. Custom check handlers must return this witness as
-`checked`; contradictory or missing evidence cannot become a review.
-Other outcomes are `partial`, `failed`, `cancelled`. Delivery builds a standard BagIt 1.0 directory with an
-explicit `BagIt-Version: 1.0` header under `deliveries/<task>/<seq>/`: `data/` holds every formal member,
-with `bagit.txt`, a SHA256 payload manifest, tag manifests, `bag-info.txt`, `receipt.json` and a concise
-`README.txt`. Existing bags are checked against the task/revision/seq, snapshot, receipt and member digests.
-Generation uses the vendored BagIt
-wheel and performs full byte validation, never fast validation. An existing same-seq directory is revalidated
-and returned without overwriting; late facts create a new seq directory and leave the old delivery intact.
-`deliver <task> [--expected-seq S]` can regenerate or revalidate that export; a stale expected seq is a
-conflict. `deliver <task> --repair --expected-seq S` builds and fully validates a replacement first,
-quarantines an invalid derived directory without deleting it, and publishes; path-safety refusals use
-`unsafe_delivery` and are never moved or followed. A repair failure after quarantine or publication
-reports `completed`, `published` and the quarantine identity, so the host can recover without claiming the
-old state was untouched. `inspect <task> --history` shows events.
-Invocation budget limits new calls. Existing reports, answers, publication and semantic review remain
-available at zero budget; required mechanical checks still need a registered call. Follow current issues.
-Resource policy defaults are a warning at 128 calls and a final limit at 1024; the W05 calibration froze
-these engineering values. `start --resources FILE` accepts work_calls and warning_calls, with positive
-integer values and warning no larger than the limit. Omitted warning is min(128, work_calls). `content.read`
-and `asset.read` are free context operations; CLI document reads and capability-catalog lookups are free.
-Model requests, `asset.search`, checks, writes and captures remain counted. The start spec may also fix
-adopted `governance` asset refs or a `governance_scope`; `governance --scope personal|team` lists adopted
-constraint assets with structured applicability/dependencies/invalidation. Those refs must be read
-before complete. `todos` lists unresolved deferred learning decisions across tasks without a task id.
-The task records the effective policy and fingerprint once. `next`/`inspect` expose resources and warning;
-changing the startup file or revising task requirements cannot expand that task's fixed allowance.
-No cumulative question limit applies; keep one pending question and ask only consequential unresolved choices.
+Complete closure needs its exact context and all original content/role/governance/check/failure/execution
+conditions. Partial/failed/cancelled records an honest outcome without manufacturing a plan approval.
+Closing commits the outcome before export. Export failure keeps that fact and typed committed/selection
+metadata; use `deliver TASK` rather than repeat close, report, feedback or any external effect. Unknown
+commit certainty stays unknown. Capability-callback failures disclose sanitized diagnostics.
 
-CLI SQLite runtime failures return nonzero `storage_failed`, a safe message, and `sqlite_code`/`sqlite_name`
-when available. Preserve the store and inspect state before retrying. Version refusal remains `version`.
-Invocations contain contract_ref. Read one historical definition through `inspect TASK --contract REF`;
-ordinary inspect/receipts retain references without injecting full schemas. Adapter authors read
-[tool contracts](tools.md); schemas and imported asset documents do not execute code.
+The BagIt 1.0 directory is `deliveries/<task>/<seq>/`, with data, payload/tag manifests, receipt projection
+3 and README. Values and BagIt/node algorithms are unchanged. Full byte validation and publication are
+atomic; same-seq exports are revalidated/reused, and legal late facts create a new directory without
+rewriting the earlier one. `deliver --repair --expected-seq S` validates a replacement, quarantines the
+invalid derived directory and publishes it. Symlinks/junctions/reparse redirects are refused, not moved
+or followed. Native rename/post-publication/lock-release failures preserve completed and quarantined
+identities with a recovery route. `inspect TASK --history` shows typed records and relations, not events.
 
-If a pending writer has a pinned reconciler, inspect that definition, then use the read capability with
-exactly `{call: ORIGINAL_ID}`. The runner derives confirmation from a genuine final observation, without
-a separate status declaration or accept-proof command. The read uses ordinary permission and budget.
-Do not repeat the writer after confirmation. Publish the appropriate confirmed member list and check the
-current agreement; extra verifier outputs may be evidence rather than the deliverable.
-Follow [recovery rules](review.md) for nonfinal results, missing capabilities or conflicts.
+## Resources and administration
 
-## Human input
+Resource policy defaults remain warning 128/work limit 1024; context reads may be uncounted while work
+calls are counted according to frozen capability definitions. Existing reports and feedback remain
+recordable without inventing new work. Read-only GraphRead and document/capability reads do not consume
+invocation budget. Proof scopes, references, verified bytes, work and deadlines have their own explicit
+budgets; exhausting one never turns an incomplete result into complete history.
 
-Use `ask` with `question`, `recommendation` and optional `options` only for a consequential choice.
-Forward the user's actual answer or unsolicited steering with `answer` and `text`.
-It changes the task revision. Reconcile the goal and recheck affected output.
-`revise` takes `goal`, `criteria`, `reason` and optional `assumptions`.
-A canonical no-op revision is recorded but does not invalidate checks. Real agreement changes do.
-Changing explicit criteria additionally needs `user_basis`, the event sequence of the new forwarded answer.
-The runner validates that such an event exists; the host is responsible for forwarding it faithfully.
+The current task-loop snapshot verifies real Library streams. Candidate-only streams retain explicit
+plan confirmation and supply no adopted governance. Learning captures fixed sources atomically with its
+decision and a new child; validation pins the exact candidate. Both children require their own plan and
+confirmation. Adopted quality, user selection and exact local profile-entry activation are now separate
+graph facts. Ordinary task birth fixes its actual sources without advancing the Library. Sharing needs
+the separately supplied trusted adapter described below. See
+[learning](learning.md) for evidence boundaries, not an authorization to auto-promote knowledge.
 
+## Read-only process viewer
 
-## Administrative recovery
+The development CLI exposes `graph TASK --query FILE [--cut FILE] [--cursor VALUE]`,
+`view TASK [--no-open | --stop]`, and `start --viewer auto|text|browser` (default `auto`).
+Graph queries use the existing closed Query/CutRequest contracts and a trusted fixed Task reader.
+The Python `Workshop` API does not start background processes or windows.
 
-Keep the approved home; events, captured content, asset versions and document blocks do not expire
-automatically. Retirement changes selection, preserving old pins. The agent, not the member, handles
-explicit audit/backup/restore through the [operation guide](operation.md).
-`audit-state` is read-only; `backup --out NEW_DIRECTORY` captures main then document state with native
-SQLite backup; `verify-backup DIRECTORY` verifies it; `restore DIRECTORY --out NEW_HOME` validates a
-fresh home. These are full maintenance operations, not free constant-time context fragments.
-Uncaptured workspace files, exported copies, environment/credentials and external-service state are
-excluded. No handlers run or effects retry during recovery. Retain unknown/pending identities and
-investigate them normally. An incomplete restore is blocked by restore.pending; do not bypass it.
-Learning inputs expose `source_document` alongside their ordinary content locator: it is an explicit
-owner-bound reference used for retention/audit, and must equal the referenced locator bytes/metadata.
+An embedding application can inject `ViewerHost(permission=host.viewer_permission,
+opener=host.open_private_url)` through the SDK keyword `astrofairy._cli.main(..., viewer_host=...)`.
+Those callbacks belong to an independently authorized application. The permission context binds the
+home and requested action; keep that authority valid through admission. A mode flag, JSON principal,
+old disclosure allow or known hash supplies no permission. Without the host capability or a protected
+native backend the CLI returns text with a reason. `--no-open` can start/reuse an authorized instance
+without handing a URL to an opener; stdout never contains client/control tokens.
 
-Backup preserves captured record bytes exactly, including any credentials already present in them.
-The environment/credential exclusion concerns uncaptured external files; it does not promise filtering
-or redaction of captured events, blobs or documents. Treat backups with the same access control as records.
+The private opener receives a fragment-bearing URL. Treat it as a credential: do not print it, place it
+in argv, record HAR/trace or send it to untrusted handlers. The fixed page clears the fragment before
+loading data and uses an in-memory bearer header. The host callback returning confirms the handoff,
+not that a human saw the page. Control registration remains internal and generates a Task grant from
+its verified source; the page receives no control secret, arbitrary home or management grant.
+
+Only fixed local assets and four read routes are exposed: `/v1/frame`, `/v1/record`, `/v1/document`
+and `/v1/assessment`. GET/HEAD/conditional requests authenticate and recheck the source even on cache
+hits. Selected record details use the existing authenticated document archive after source verification;
+HEAD creates no archive. A cold record HEAD may omit generation-dependent headers; a warm one matches
+the GET representation. Captured source documents grant their fixed root, not the source Task's future
+history. Ordinary pages cannot read Library disclosure history or Offer reviews, approve anything or
+write task facts. Assessment explicitly reports partial inputs when no current checker registry or
+external observations were supplied; it is separate from historical frame indications.
+
+Cursors bind their reader/session, query, grant and fixed cut. Restart, another client or descriptor
+eviction makes them stale. Separate CLI invocations create separate read contexts; use a persistent
+GraphRead SDK context or the browser session for cursor pagination. Passing an explicit valid cut
+selects that historical state; it does not acquire permissions.
+
+Runtime files are private, protected local derivatives under `viewer_runtime`, excluded from backup and
+sharing. The current native backend requires Linux/POSIX protected handles and `/proc/self/fd`; it does
+not claim Windows ACL support. Instance reuse requires the private control challenge, never a saved PID
+or an occupied port. Only authenticated client lease renewal extends the monotonic lifetime. The monitor
+is independent of the HTTP/read worker; graceful cleanup consumes the same total idle deadline.
+Stopping the viewer does not close or cancel its Task. A lost stop acknowledgment remains unknown and
+is not automatically replayed. Current timing/connection/page limits come from the runtime Limits source.
+
+The graph uses fixed local Cytoscape with full notices, canvas labels and text-only detail rendering.
+Plan dependency mode selects only relations anchored to that exact Plan; the general graph is not
+interpreted as a global execution DAG. Strict CSP remains enabled. The pinned renderer recognizes the
+external stylesheet's identity rather than inserting its inline positioning rule. A blocked dynamic
+Function fallback leaves the text representation available and does not relax the security policy.
+
+## Sharing host adapter
+
+The embedding application injects a `SharingHost` through `Workshop(..., sharing_host=host)` or the
+explicit SDK keyword to `astrofairy._cli.main`. There is no argv/JSON principal or automatic default
+allow. A privileged same-process Python caller is outside the kernel's sandbox boundary.
+
+The host supplies three independent channels: `original_user(message_id)` returns the full actual
+canonical input; `read_context(request)` supplies `SharingContext`; `output_permission(path, binding)`
+holds current permission for that exact file effect. Event provenance does not imply source or path
+permission. Controlled event fixtures test the adapter's code, not actual human identity/legal rights.
+
+`SharingContext` binds logical store/model, an independently authorized exact-record resolver, a bounded
+direct-blob reader receiving the shared Budget/deadline, and `admission(binding)` as a context manager.
+Its admission receives the complete Offer/Bundle/action, yields `clear`, `restricted` or `unknown`, and
+must keep that assessment and its read authority valid through the admission. If it cannot, refuse.
+The resolver may use an already authorized fixed Task GraphRead or separately authorized management
+readers; proof closure and a Package citation never grant source access. No traversal of related/future
+records or hash-looking prose is permitted. The kernel checks only direct registered blob fields.
+
+Native Library ports are `prepare_share(package_record_ref, purpose, context)`,
+`disclosure(command, actual_user_relay, context=...)`, and `export(decision_record_ref, fresh_context)`.
+The disclosure context may be supplied by a deferred trusted factory, invoked only after original-ID
+replay/conflict identification; allow requires a current context, deny/revoke can use None. The same
+owner's choice/activation/disclosure controls share the original message identity namespace.
+`recover_disclosure(original_command)` is read-only: after COMMIT uncertainty, inspect it before any new
+effect. An old fact being found does not prove current export readiness or file success.
+
+Review documents are management-scoped and contain the entire unchanged knowledge/profile, every evidence
+ID/note/source and the exact Offer, purpose and Bundle. Read them using the existing authenticated document
+mechanism; a document handle does not assert that a person read it. Export rechecks source grants, whole
+value, current privacy and the exact current clear allow before its final local admission. It cannot be
+atomic with external reality or later OS/file operations. The file adapter reports actual observed
+creation/verification/uncertainty; protection depends on the current Linux kernel/filesystem/host boundary.
+
+`assets propose` retains a candidate before it creates the validation task. A later failure returns
+`partial=true`, the retained `ref` and `committed=true` for that first phase. Read
+`validation.committed` separately: `false` permits retrying `assets validate REF`; `true` or `unknown`
+requires inspecting the reported `validation_task` before repairing or creating anything else.
+Follow the bounded `recovery` command. Re-proposing creates another version and is not this recovery.
+The candidate ref and child-phase controls also survive response-export failure.
+If the proposal's own Commit acknowledgment is lost, its known `ref` is reported with `committed=unknown`;
+that ref identifies a value to inspect and does not assert that the candidate was saved.
+
+`audit-state`, `backup --out NEW_DIRECTORY`, `verify-backup DIRECTORY` and `restore DIRECTORY --out NEW_HOME`
+verify the common fact history, participant cuts, content and authenticated document roots. Restore keeps
+store identity and refuses incomplete/missing/forked facts. No handlers run or effects retry. Workspaces,
+exports, environments/credentials and viewer runtime caches are excluded; captured secrets are not
+redacted from facts or blobs. Without an external anchor, whole-store rollback cannot be detected.
+Preserve backups with the same access controls as the original records. See [operations](operation.md).

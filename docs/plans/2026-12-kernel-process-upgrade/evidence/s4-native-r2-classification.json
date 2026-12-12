@@ -1,0 +1,19 @@
+{
+  "recorded_at_utc": "2026-12-10T09:51:32.924644+00:00",
+  "source_receipt": "s4-native-r2/native.json",
+  "source_receipt_sha256": "151a10e0adb3b0d445547c4f00d779f906021a557665373960c84bf747838760",
+  "total": 403,
+  "passed": 399,
+  "errors": [
+    "test_share_bundle_is_data_and_requires_local_validation (astrofairy.tests.test_library.LibraryTests.test_share_bundle_is_data_and_requires_local_validation)",
+    "test_tampered_bundle_rejected (astrofairy.tests.test_library.LibraryTests.test_tampered_bundle_rejected)"
+  ],
+  "error_classification": "Both actual errors stop at Library.export not_ready while the field-level disclosure contract is missing; retained as incomplete original S4.05/S4.06/O13 obligations, not converted to skips/pass.",
+  "skipped": [
+    "test_native_windows_deep_delivery_observation_and_repair (astrofairy.tests.test_delivery_native_io.DeliveryNativeIoTests.test_native_windows_deep_delivery_observation_and_repair) ... skipped 'Native Windows extended-path I/O'",
+    "test_real_e5_model_smoke_when_explicitly_enabled (astrofairy.tests.test_search_contracts.SearchContractTests.test_real_e5_model_smoke_when_explicitly_enabled) ... skipped 'Set ASTROFAIRY_TEST_E5 and ASTROFAIRY_MODEL_CACHE for the real-model smoke'"
+  ],
+  "exit_code": 1,
+  "source_unchanged": true,
+  "limits": "Executor-only exact native-r2 source run. Later targeted presentation/management-document changes are separately source-bound; this whole run cannot be relabelled as a later whole-source pass."
+}

@@ -1,0 +1,80 @@
+from __future__ import annotations
+import json
+import os
+from pathlib import Path
+from astrofairy import Workshop
+from astrofairy._capabilities import Capability
+from astrofairy._contracts import canonical, parse_json
+from astrofairy._graph import GraphRead
+from astrofairy._presentation import read_document
+from astrofairy._task_presentation import read_task
+from astrofairy.tests._support import LiteralSearch, WorkshopTest
+
+base=Path(os.environ['AFKG_VERIFIER_RUN_ROOT'])
+home=base/'fixed-views-home'
+assert not home.exists()
+with Workshop(home,search=LiteralSearch(home)) as w:
+    fixture=WorkshopTest();fixture.home=home;fixture.workshop=w
+    task=w.start('Synthetic completed source and independent current checker')
+    fixture.produce(task,'Synthetic exact source result')
+    fixture.finish(task)
+    assert w.state(task).complete()
+    first=w.submit(task,{'op':'learn'})
+    old_child=w.state(first['learning_task']);old_capture=old_child.captured_sources[0]
+    old_assessment=parse_json(read_document(home,old_capture['document'],task=old_child.task,pointer='/current_assessment')['text'])
+    assert old_assessment['acceptance_complete'] is True
+    with GraphRead.open(home,task=task) as reader:
+        fixed=reader.task_view();cut=fixed.cut
+        frame=reader.query({'kind':'issues'},cut=cut)
+        issues=fixed.mechanical_issues()
+        proof=w.store.graph().proof()
+        shared=w.capabilities['snapshot.check']
+        w.register('snapshot.check',Capability(shared.effect,shared.handler,admission=shared.admission,description='R3 genuinely distinct current checker contract',input_schema=shared.input_schema),replace=True)
+        assert not w.state(task).complete()
+        assert canonical(reader.query({'kind':'issues'},cut=cut))==canonical(frame)
+        assert canonical(reader.task_view(cut=cut).mechanical_issues())==canonical(issues)
+        assert w.store.graph().proof()==proof
+    assert parse_json(read_document(home,old_capture['document'],task=old_child.task,pointer='/current_assessment')['text'])==old_assessment
+    second=w.submit(task,{'op':'learn'})
+    new_child=w.state(second['learning_task']);new_capture=new_child.captured_sources[0]
+    new_assessment=parse_json(read_document(home,new_capture['document'],task=new_child.task,pointer='/current_assessment')['text'])
+    assert new_assessment['acceptance_complete'] is False
+    assert new_capture['assessment_identity']!=old_capture['assessment_identity']
+    assert w.inspect(task)['mechanical_issues']==read_task(home,task)['mechanical_issues']
+    failed=w.start('Synthetic unresolved failure across text graph report and capture')
+    fixture.produce(failed)
+    fixture.semantic(failed,verdict='fail')
+    before=w.state(failed);failure=before.unresolved_failures()[0]['id']
+    call=w.submit(failed,{'op':'request','purpose':'Synthetic diagnosis, not evidence of resolution','responds_to':[failure],'expected_context':before.context})
+    w.submit(failed,{'op':'report','call':call['call'],'text':'Synthetic model says repaired, but it is ordinary report data'})
+    assert failure in [x['id'] for x in w.state(failed).unresolved_failures()]
+    text=w.inspect(failed)
+    offline=read_task(home,failed)
+    assert canonical(text['unresolved_failures'])==canonical(offline['unresolved_failures'])
+    with GraphRead.open(home,task=failed) as reader:
+        fixed=reader.task_view()
+        graph=reader.query({'kind':'issues','node_limit':200,'relation_limit':400},cut=fixed.cut)
+        node=next(x for x in graph['nodes'] if x['ref']==failure)
+        assert any(x['code']=='failed_check' for x in node['indications'])
+        assert any(x['kind']=='call.responds_to' for x in graph['relations'])
+        nodes={canonical(x['ref']):x for x in graph['nodes']}
+        for issue in fixed.mechanical_issues():
+            for target in issue['targets']:
+                assert {'code':issue['code'],'basis':issue['basis']} in nodes[canonical(target)]['indications']
+    page_task=w.start('Synthetic fixed-cut cross-view pagination')
+    with GraphRead.open(home,task=page_task) as reader:
+        query={'kind':'issues','node_limit':1,'relation_limit':1}
+        page=reader.query(query);cut=page['cut']
+        baseline=reader.query({'kind':'issues','node_limit':200,'relation_limit':400},cut=cut)
+        refs=[x['ref'] for x in page['nodes']];relations=[x['ref'] for x in page['relations']]
+        later=w.submit(page_task,{'op':'feedback','text':'Synthetic later append while paging original cut'})['record']
+        proof=w.store.graph().proof();pages=1
+        while page['coverage']['next_cursor'] is not None:
+            page=reader.query(query,cursor=page['coverage']['next_cursor']);pages+=1
+            assert page['cut']==cut
+            refs.extend(x['ref'] for x in page['nodes']);relations.extend(x['ref'] for x in page['relations'])
+        assert later not in refs and len(refs)==len({canonical(x) for x in refs})
+        assert {canonical(x) for x in refs}=={canonical(x['ref']) for x in baseline['nodes']}
+        assert {canonical(x) for x in relations}=={canonical(x['ref']) for x in baseline['relations']}
+        assert w.store.graph().proof()==proof
+    print(json.dumps({'status':'verified','current_checker_change_does_not_rewrite_fixed_graph_or_old_source':True,'old_assessment_complete':old_assessment['acceptance_complete'],'new_assessment_complete':new_assessment['acceptance_complete'],'assessment_identities_differ':True,'ordinary_synthetic_report_keeps_exact_unresolved_failure':failure,'text_graph_offline_basis_consistent':True,'pagination_pages':pages,'pagination_nodes':len(refs),'future_append_excluded':True,'readonly_queries_no_fact_writes':True,'limits':'Synthetic user confirmation/model report only, no actual model service. Historical mechanical indications and independent current assessment deliberately differ; no root cause or solution fact inferred.'}))

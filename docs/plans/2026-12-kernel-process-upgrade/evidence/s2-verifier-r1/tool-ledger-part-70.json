@@ -1,0 +1,14 @@
+{
+  "number": 70,
+  "host_tool_receipt": {
+    "purpose": "admitted unit and public consumer source index only; no linked old reports expanded",
+    "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json\nroot=Path('.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v4/source-image');m=json.loads((root/'docs/plans/2026-12-kernel-process-upgrade/evidence/s2-review-input-r1-v4/manifest.json').read_text())\nfor f in m['files']:\n if any(t in f['path'] for t in ['repair','references/','_process_task','revisions.md']):print(f['path'])\nPY",
+    "workdir": "<PROJECT>",
+    "chunk_id": "7a603c",
+    "wall_time_seconds": 0.000242698,
+    "exit_code": 0,
+    "original_token_count": 90,
+    "output": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/revisions.md\nskills/fairy/references/host.md\nskills/fairy/references/learning.md\nskills/fairy/references/operation.md\nskills/fairy/references/review.md\nskills/fairy/references/runtime.md\nskills/fairy/references/tools.md\nskills/fairy/scripts/astrofairy/tests/_process_task_support.py\n"
+  },
+  "limits": "Actual host receipt; raw output truncation and uncaptured host UTC are not inferred. Product run dual-time/environment/output receipts are separate bound artifacts."
+}

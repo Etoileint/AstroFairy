@@ -1,0 +1,325 @@
+{
+  "artifact_type": "S3 R2 F02 repair405 limited intake pause and407 resume redispatch sole recorder receipt",
+  "unit_identity": "/root/awm_recorder",
+  "role": "same user-selected sole independent recorder",
+  "current_supply_available": true,
+  "object": "AFKG-EX-S3 v1 R2 F02 repair redispatch",
+  "gate": "G-AFKG-EX-S3",
+  "v3_delta_at_utc": "2026-12-10T01:32:35.556836+00:00",
+  "v4_delta_at_utc": "2026-12-10T01:35:10.979064+00:00",
+  "redispatch_at_utc": "2026-12-10T01:35:38.420273+00:00",
+  "recorded_at_utc": "2026-12-10T01:37:51.910960+00:00",
+  "finer_405_dispatch_pause_confirmation_utc": "not supplied; actual ordering retained, no invented precise times",
+  "source_bindings": [
+    {
+      "path": "artifacts/s3-f02-repair-dispatch.json",
+      "sha256": "9f03340062f97165fd42f7e3cbd5ba82c7a8deb5ad82f03f73eb7799b0a388b8",
+      "bytes": 3394,
+      "actual_read_level": "dispatch/repair-pause-resume/supplement/delta/TT1 state metadata only, no producer scores"
+    },
+    {
+      "path": "evidence/s3-verifier-r2/v2/F-EX-S3-01-closure.json",
+      "sha256": "6eb787f7ed35dfaa9f0e7feed6f399f53bb99525de217527ad8a3d853e6be9c7",
+      "bytes": 2111,
+      "actual_read_level": "previous independent finding/closure identity only; no new judgment body read"
+    },
+    {
+      "path": "evidence/s3-verifier-r2/v2/F-EX-S3-02-open.json",
+      "sha256": "444ee85c6259a49b1cc3d7072ed68a256e5494994ee2bfcc020b197b27efcd40",
+      "bytes": 8144,
+      "actual_read_level": "previous independent finding/closure identity only; no new judgment body read"
+    },
+    {
+      "path": "evidence/s3-review-input-r2-v3/manifest.json",
+      "sha256": "064dc52a2b5480027f484cbd2cda6ec3a92cc222d450d154faae779392d78fb6",
+      "bytes": 107014,
+      "actual_read_level": "byte identity only; no405/407 source-snapshot traversal"
+    },
+    {
+      "path": "evidence/s3-review-input-r2-v4/manifest.json",
+      "sha256": "7050b34b175b84562cc75098d5c27dee55dca0bf667dcafc11a0c1da856eff5f",
+      "bytes": 107604,
+      "actual_read_level": "byte identity only; no405/407 source-snapshot traversal"
+    },
+    {
+      "path": "artifacts/s3-review-task-r2-v3-supplement.md",
+      "sha256": "97fa87c5bdd3c18cb78803b5b819bd05e1bb0e84d1e2c2556e6c853b7463bc7e",
+      "bytes": 2855,
+      "actual_read_level": "dispatch/repair-pause-resume/supplement/delta/TT1 state metadata only, no producer scores"
+    },
+    {
+      "path": "artifacts/s3-source-delta-r2-v3.json",
+      "sha256": "a88817d84eeaaa01096ce3927b1b944ebdbfd3ff9db7100cf47f3fb68350ff30",
+      "bytes": 1735,
+      "actual_read_level": "dispatch/repair-pause-resume/supplement/delta/TT1 state metadata only, no producer scores"
+    },
+    {
+      "path": "artifacts/s3-review-task-r2-v4-supplement.md",
+      "sha256": "4562c14b9b6166d9d430f3fbdaf8c64ad0c2b53df07faf36fdc495d3d16cc1a5",
+      "bytes": 1350,
+      "actual_read_level": "dispatch/repair-pause-resume/supplement/delta/TT1 state metadata only, no producer scores"
+    },
+    {
+      "path": "artifacts/s3-source-delta-r2-v4.json",
+      "sha256": "67a9a4807ceaa7b97e0444c90ffeda66a1ce161839b3e123df8aba01054d31bd",
+      "bytes": 931,
+      "actual_read_level": "dispatch/repair-pause-resume/supplement/delta/TT1 state metadata only, no producer scores"
+    },
+    {
+      "path": "artifacts/s3-send-check-r2-v4.json",
+      "sha256": "e76da46a280687d1288fd42715baca54b9d54febaae75d7f565eb851b3ea07ee",
+      "bytes": 350,
+      "actual_read_level": "dispatch/repair-pause-resume/supplement/delta/TT1 state metadata only, no producer scores"
+    }
+  ],
+  "four_current_methods": [
+    {
+      "document": "CLAUDE.md",
+      "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+      "bytes": 45685,
+      "actual_read_level": "current identity-only; retained original complete/recovery and later FORMATS full-read lineage, no fresh full reread"
+    },
+    {
+      "document": ".claude/skills/awm/SKILL.md",
+      "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+      "bytes": 7866,
+      "actual_read_level": "current identity-only; retained original complete/recovery and later FORMATS full-read lineage, no fresh full reread"
+    },
+    {
+      "document": ".claude/skills/awm/PROTOCOL.md",
+      "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+      "bytes": 14511,
+      "actual_read_level": "current identity-only; retained original complete/recovery and later FORMATS full-read lineage, no fresh full reread"
+    },
+    {
+      "document": ".claude/skills/awm/FORMATS.md",
+      "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+      "bytes": 25477,
+      "actual_read_level": "current identity-only; retained original complete/recovery and later FORMATS full-read lineage, no fresh full reread"
+    }
+  ],
+  "retained_loading_pointer": {
+    "path": "artifacts/s3-recorder-supply.json",
+    "sha256": "ffc2cb4e1abb5316249932a5eb92fb9f6e981756a37ccdcda3bda8f0caaed879",
+    "level": "original complete/recovery and FORMATS actual-read lineage; current byte identity only"
+  },
+  "previous_receipt": {
+    "path": "artifacts/recorder-s3-f01-closed-f02-open-receipt.json",
+    "sha256": "717753df3bbeca2f8443261bbcc727f32c60f042abeb63a7b0c4b6439350b282"
+  },
+  "actual_tools": [
+    {
+      "chunk": "2881f2",
+      "exit_code": 0,
+      "scope": "administrative exact repair dispatch original"
+    },
+    {
+      "chunk": "ea58e1",
+      "exit_code": 0,
+      "scope": "nine bound identities, supplement/delta/TT1 metadata, four methods and five old identities"
+    }
+  ],
+  "405_limit": {
+    "manifest_sha256": "064dc52a2b5480027f484cbd2cda6ec3a92cc222d450d154faae779392d78fb6",
+    "sender_TT1": "a5346b/exit0",
+    "verifier_confirmation": "0c80fd cited by administrative original/supplement, not read as new host source",
+    "actual_read_level": "manifest SHA/task/delta only; no all405 identity/product read/import/newimage/probe",
+    "no_live_product_session_confirmed": true
+  },
+  "407_current": {
+    "manifest_sha256": "7050b34b175b84562cc75098d5c27dee55dca0bf667dcafc11a0c1da856eff5f",
+    "changed_of_old405": 1,
+    "unchanged_of_old405": 404,
+    "added": 2,
+    "change": "only exception-local ref to known_ref and uses, according to original source metadata",
+    "sender_TT1": "6ca214/exit0",
+    "mechanical_send": {
+      "format": 1,
+      "status": "verified",
+      "exit_code": 0,
+      "errors": [],
+      "frozen_sources": 407,
+      "original_bytes_checked": true,
+      "limits": "Byte identities and recorded loading claims only; not proof of reading, understanding, semantic sufficiency or human identity. Section meaning and coverage completeness remain independently reviewed."
+    },
+    "resume_dispatched_to_original_verifier": true,
+    "independent_recheck_result_received": false
+  },
+  "finding_state": {
+    "F01": "independent local closure at399 retained, not overall/new407 pass",
+    "F02": "中等 OPEN"
+  },
+  "wave_accounting": {
+    "wave": "R2",
+    "product_new_clusters_cumulative": 2,
+    "R1_supply_new_cluster_retained": 1,
+    "not_third_wave_or_count_reset": true
+  },
+  "records": {
+    "items": {
+      "path": "records/items.md",
+      "before_sha256": "630356941e739352e5ca32dd7ecbb45ec649f69c91460483f58e616ad0084acb",
+      "before_bytes": 170009,
+      "after_sha256": "8b0597908ce05727062b2c94df60bfcb90028eb3f98a52a44d3d6e220fcd904a",
+      "after_bytes": 172531,
+      "old_prefix_preserved": true,
+      "prefix_sha256": "630356941e739352e5ca32dd7ecbb45ec649f69c91460483f58e616ad0084acb",
+      "added_lines": [
+        1320,
+        1336
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "assignments": {
+      "path": "records/assignments.md",
+      "before_sha256": "7f538607daf60d21bb52c6768340ca6966a037a95cbfe9473656ca3a7dcf4b11",
+      "before_bytes": 116210,
+      "after_sha256": "2dbc4bc8f31b93fbb2231abc87ab608242a7c554cf743163ecd4e89f3e9316d6",
+      "after_bytes": 118903,
+      "old_prefix_preserved": true,
+      "prefix_sha256": "7f538607daf60d21bb52c6768340ca6966a037a95cbfe9473656ca3a7dcf4b11",
+      "added_lines": [
+        879,
+        895
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "gates": {
+      "path": "records/gates.md",
+      "before_sha256": "fe46f5da7dd72a64546d1659e829a4d2fd6b3e1c25dafa0f39da0bcc7e4f2f0f",
+      "before_bytes": 131766,
+      "after_sha256": "5ae36d5e7242c7a5d5467820e7a2cd4dfe946f00433ea2f2199ed79e4477331e",
+      "after_bytes": 133538,
+      "old_prefix_preserved": true,
+      "prefix_sha256": "fe46f5da7dd72a64546d1659e829a4d2fd6b3e1c25dafa0f39da0bcc7e4f2f0f",
+      "added_lines": [
+        1229,
+        1243
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "reviews": {
+      "path": "records/reviews.md",
+      "before_sha256": "92fdf9c33f7f00fec5f187bb9d60dced4075716e491b9a005a8b5a39936e0cff",
+      "before_bytes": 254366,
+      "after_sha256": "ef58d033eb111cfa2cbb3c296fc5809f23d519b236119c349d714807a528765a",
+      "after_bytes": 257624,
+      "old_prefix_preserved": true,
+      "prefix_sha256": "92fdf9c33f7f00fec5f187bb9d60dced4075716e491b9a005a8b5a39936e0cff",
+      "added_lines": [
+        1891,
+        1908
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "trace": {
+      "path": "records/trace.md",
+      "before_sha256": "7f61cb8f0f62159a7adb71f742892a1bd12e93bb1b5db2c679fcabccfde8b6ab",
+      "before_bytes": 207220,
+      "after_sha256": "510483cf82b0a0f8bc21dd46fc179ff085d65cf8e0c35847adf3976d67609978",
+      "after_bytes": 211407,
+      "old_prefix_preserved": true,
+      "prefix_sha256": "7f61cb8f0f62159a7adb71f742892a1bd12e93bb1b5db2c679fcabccfde8b6ab",
+      "added_lines": [
+        1498,
+        1526
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    }
+  },
+  "new_relative_links_checked": [
+    {
+      "record": "items",
+      "target": "../artifacts/s3-f02-repair-dispatch.json",
+      "exists": true
+    },
+    {
+      "record": "assignments",
+      "target": "../artifacts/s3-f02-repair-dispatch.json",
+      "exists": true
+    },
+    {
+      "record": "gates",
+      "target": "../artifacts/s3-f02-repair-dispatch.json",
+      "exists": true
+    },
+    {
+      "record": "reviews",
+      "target": "../artifacts/s3-f02-repair-dispatch.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../artifacts/s3-f02-repair-dispatch.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../artifacts/s3-f02-repair-dispatch.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/s3-verifier-r2/v2/F-EX-S3-01-closure.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/s3-verifier-r2/v2/F-EX-S3-02-open.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/s3-review-input-r2-v3/manifest.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/s3-review-input-r2-v4/manifest.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../artifacts/s3-review-task-r2-v3-supplement.md",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../artifacts/s3-source-delta-r2-v3.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../artifacts/s3-review-task-r2-v4-supplement.md",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../artifacts/s3-source-delta-r2-v4.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../artifacts/s3-send-check-r2-v4.json",
+      "exists": true
+    }
+  ],
+  "source_originals_unchanged_after_append": true,
+  "gate_state": "PENDING_USER",
+  "S4_authorized": false,
+  "limits": [
+    "Only factual repair/stop/resume/source identity metadata transcription, no product/tests/405or407 snapshots/executor scores or product tools",
+    "405 limited mechanical receipt not promoted to product verification; known_ref-only claim and deltas are source assertions, actual impact independently pending",
+    "No F02 independent closure, formal R2 judgment or user S3 gate from implementation/TT1 success",
+    "Original405/failed receipts/pause and all prior prefixes preserved",
+    "Same-AI/history/absolute identity and understanding/platform/resources/no external anchor/ambient unknown and all later-slice obligations retained",
+    "No new role/agent/install/SDK/environment/HTTP/browser/model/Git or external write"
+  ],
+  "python_version": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:39:32) [GCC 14.3.0]",
+  "model_version": "unknown"
+}

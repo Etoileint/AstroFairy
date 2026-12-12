@@ -1,0 +1,20 @@
+{
+  "artifact_type": "Actual independent command/session returned record; assembly excluded",
+  "object": "AFKG-EX-S1 v1 R1",
+  "index": 47,
+  "started_at_utc": "2026-12-09T11:56:44.529Z",
+  "ended_at_utc": "2026-12-09T11:56:45.716Z",
+  "time_limit_note": "Actual outer orchestration UTC and tool wall/session time; subprocess UTC lives in bound raw native JSON.",
+  "record": {
+    "command": "python3 - <<'PY'\nfrom pathlib import Path\nimport importlib.util\nroot=Path('.evaluation/kernel-process/afkg-20261209/s1/verifier-r1/v5')\nscript='''from __future__ import annotations\nimport json,time,uuid\nfrom pathlib import Path\nfrom types import SimpleNamespace\nfrom unittest.mock import Mock,patch\nfrom astrofairy import _maintenance,_store\nfrom astrofairy._errors import FairyError\nfrom astrofairy._graph import Owner\nfrom astrofairy._limits import LIMITS\nfrom astrofairy._store import Store\nfrom astrofairy.tests._process_support import start\nroot=Path('.evaluation/kernel-process/afkg-20261209/s1/verifier-r1/v5/backup-clock');root.mkdir(mode=0o700);home=root/'home';store=Store(home);owner=Owner('task',uuid.uuid4().hex);start(store,owner);before=(home/'workshop.sqlite3').read_bytes();real_monotonic=time.monotonic\ntry:\n normal=_maintenance.backup_state(home,root/'healthy');assert normal['verified']\n controlled=Mock(side_effect=[0,LIMITS.backup_deadline_seconds+1]);target=root/'timed'\n with patch.object(_maintenance,'time',SimpleNamespace(monotonic=controlled)):\n  assert _store.time.monotonic is real_monotonic\n  admitted=Store.read_only(home);admitted.close();assert controlled.call_count==0\n  try:_maintenance.backup_state(home,target)\n  except FairyError as exc:assert exc.code=='storage_busy';code=exc.code\n  else:raise AssertionError('real backup progress did not enforce deadline')\n assert controlled.call_count==2 and (target/'workshop.sqlite3').is_file() and not(target/'manifest.json').exists()\n assert (home/'workshop.sqlite3').read_bytes()==before and time.monotonic is real_monotonic\n print(json.dumps({'normal_backup_verified':normal['verified'],'metadata_preflight_did_not_consume_injected_clock':True,'backup_deadline_clock_calls':controlled.call_count,'actual_error':code,'real_partial_database_exists':True,'no_manifest_published':True,'source_bytes_identical':True,'process_monotonic_unchanged':True,'scope':'real SQLite backup/progress only, no Workshop or domain end-to-end acceptance'},ensure_ascii=False))\nfinally:store.close()\n'''\nf=root/'probe_backup_clock_v5.py';f.write_text(script);f.chmod(0o600);spec=importlib.util.spec_from_file_location('own_native_v5',root/'run_native_v5.py');mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);mod.run('probe-backup-clock-v5',[str(f)],timeout=60)\nPY",
+    "workdir": "ASTROFAIRY_ROOT",
+    "started_at": "2026-12-09T11:56:44.529Z",
+    "ended_at": "2026-12-09T11:56:45.716Z",
+    "chunk_id": "ad16c3",
+    "wall_time_seconds": 1.001871651,
+    "session_id": 46796,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "command_representation": "Project/external roots use named aliases where present; exact original argv/workdir retained in host tool chunks. Returned text is exactly what tool returned; may have bounded/truncated output. Full child stdout/stderr is separately bound in own native JSON, not inferred from console tail."
+}

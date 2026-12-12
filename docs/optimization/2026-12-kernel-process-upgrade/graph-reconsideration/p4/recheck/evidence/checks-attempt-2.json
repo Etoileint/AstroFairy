@@ -1,0 +1,41 @@
+{
+  "kind": "executor-recheck-attempt-2",
+  "checks": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "ruff",
+        "command": ".venv/bin/python -B -m ruff check docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/recheck/check.py",
+        "chunk_id": "930e12",
+        "wall_time_seconds": 0.011793166,
+        "exit_code": 1,
+        "original_token_count": 337,
+        "output": "S608 Possible SQL injection vector through string-based query construction\n   --> docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/recheck/check.py:476:28\n    |\n474 |             heads = dict(db.execute(\"SELECT owner,head FROM heads\"))\n475 |             counts = tuple(\n476 |                 db.execute(f\"SELECT count(*) FROM {table}\").fetchone()[0]\n    |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n477 |                 for table in (\"commits\", \"footprints\", \"semantic\")\n478 |             )  # noqa: S608 - Fixed table names.\n    |\n\nRUF100 [*] Unused `noqa` directive (unused: `S608`)\n   --> docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/recheck/check.py:478:16\n    |\n476 |                 db.execute(f\"SELECT count(*) FROM {table}\").fetchone()[0]\n477 |                 for table in (\"commits\", \"footprints\", \"semantic\")\n478 |             )  # noqa: S608 - Fixed table names.\n    |                ^^^^^^^^^^^^\n479 |             expected = (\n480 |                 ({\"A\": \"c1\", \"B\": \"b0\"}, (1, 2, 1))\n    |\nhelp: Remove unused `noqa` directive\n    |\n477 |                 for table in (\"commits\", \"footprints\", \"semantic\")\n    -             )  # noqa: S608 - Fixed table names.\n478 +             )\n479 |             expected = (\n    |\n\nFound 2 errors.\n[*] 1 fixable with `--fix`.\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "mypy",
+        "command": ".venv/bin/python -B -m mypy docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/recheck/check.py",
+        "chunk_id": "355183",
+        "wall_time_seconds": 0.351647816,
+        "exit_code": 1,
+        "original_token_count": 265,
+        "output": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/recheck/check.py:388: error: Value of type \"tuple[str, int] | None\" is not indexable  [index]\ndocs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/recheck/check.py:420: error: Value of type \"tuple[str, int] | None\" is not indexable  [index]\ndocs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/recheck/check.py:424: error: Value of type \"tuple[str, int] | None\" is not indexable  [index]\ndocs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/recheck/check.py:516: error: Value of type \"tuple[str, int] | None\" is not indexable  [index]\ndocs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/recheck/check.py:564: error: Value of type \"tuple[str, int] | None\" is not indexable  [index]\ndocs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/recheck/check.py:620: error: Value of type \"tuple[str, int] | None\" is not indexable  [index]\nFound 6 errors in 1 file (checked 1 source file)\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "model",
+        "command": ".venv/bin/python -B docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/recheck/check.py",
+        "chunk_id": "e66834",
+        "wall_time_seconds": 0.377215224,
+        "exit_code": 0,
+        "original_token_count": 13,
+        "output": "{\"cases\": 26, \"full_cuts\": 36, \"partial_cuts\": 80}\n"
+      }
+    }
+  ]
+}

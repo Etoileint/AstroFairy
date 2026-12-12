@@ -1,0 +1,14 @@
+{
+  "artifact_type": "Actual independent host tool return; original UTC absent where not captured; native full raw separately bound",
+  "record": {
+    "command": "python - <<'PY'\nfrom pathlib import Path\nimport ast,json\np=Path('docs/plans/2026-12-kernel-process-upgrade');m=json.loads((p/'evidence/s1-review-input-r1-v6/manifest.json').read_text());x=next(x for x in m['files'] if x['path'].endswith('/_limits.py'));a=ast.parse((p/'evidence/s1-review-input-r1-v6'/x['snapshot']).read_text());b=ast.parse(Path(x['path']).read_text())\ndef fields(t):\n c=next(n for n in t.body if isinstance(n,ast.ClassDef) and n.name=='Limits');return {n.target.id:ast.dump(n.value.args[0]) for n in c.body if isinstance(n,ast.AnnAssign)}\nprint('all numeric field expressions same',fields(a)==fields(b),'fields',len(fields(a)))\nfor n,l in enumerate(Path(x['path']).read_text().splitlines(),1):\n if 199<=n<=250:print(f'{n}: {l}')\nPY",
+    "workdir": "$PROJECT",
+    "started_at": "2026-12-09T13:10:13.911Z",
+    "ended_at": "2026-12-09T13:10:14.068Z",
+    "chunk_id": "9b9eb8",
+    "wall_time_seconds": 0.000069785,
+    "exit_code": 1,
+    "original_token_count": 37,
+    "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 6, in <module>\n  File \"<stdin>\", line 5, in fields\nIndexError: list index out of range\n"
+  }
+}

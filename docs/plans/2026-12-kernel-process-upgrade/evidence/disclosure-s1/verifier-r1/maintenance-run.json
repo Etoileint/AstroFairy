@@ -1,0 +1,27 @@
+{
+  "target": "maintenance",
+  "label": "maintenance",
+  "argv": [
+    ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/verifier-r1/run_owner.py",
+    "maintenance",
+    "maintenance"
+  ],
+  "cwd": "AstroFairy",
+  "input_sha256": "85ec1bb0d51be525891861f0d6d5af584241f56b37452d5bd57c6ca425c189e9",
+  "source_image": "source-image.json matches all77 currentv2 source bytes; original source-image manifest identifies v1 code, carrier-only delta independently checked5445b7",
+  "environment_overrides": {
+    "TMPDIR": ".evaluation/kernel-process/afkg-disclosure-s1-next/verifier-r1/tmp",
+    "ORT_DISABLE_TELEMETRY": "1",
+    "ASTROFAIRY_MODEL_CACHE": ".evaluation/kernel-process/afkg-disclosure-s1-next/verifier-r1/model-cache"
+  },
+  "started_at_utc": "2026-12-10T21:52:19.570305+00:00",
+  "ended_at_utc": "2026-12-10T21:52:34.860964+00:00",
+  "elapsed_seconds": 15.291290485998616,
+  "exit": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "7b975ddb45db5652dc13b052da8024a5f805c5b4ef64185edbd4949ababdda00",
+  "public_projection": "Project/provider/stdlib aliases; exact original bytes saved first in ignored own root",
+  "origins": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/verifier-r1/maintenance-origins.json"
+}

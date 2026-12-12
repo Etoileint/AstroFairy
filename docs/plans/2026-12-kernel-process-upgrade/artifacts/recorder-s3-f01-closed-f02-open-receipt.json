@@ -1,0 +1,417 @@
+{
+  "artifact_type": "S3 R2 F01 independent closure and F02 medium OPEN sole recorder receipt",
+  "unit_identity": "/root/awm_recorder",
+  "role": "same user-selected sole independent recorder",
+  "current_supply_available": true,
+  "object": "AFKG-EX-S3 v1 R2",
+  "gate": "G-AFKG-EX-S3",
+  "finding_originals_at_utc": "2026-12-10T01:26:07.103150+00:00",
+  "counterexample_started_at_utc": "2026-12-10T01:24:48.949398+00:00",
+  "counterexample_ended_at_utc": "2026-12-10T01:24:55.467628+00:00",
+  "recorded_at_utc": "2026-12-10T01:33:53.843769+00:00",
+  "source_bindings": [
+    {
+      "path": "evidence/s3-verifier-r2/v2/F-EX-S3-01-closure.json",
+      "sha256": "6eb787f7ed35dfaa9f0e7feed6f399f53bb99525de217527ad8a3d853e6be9c7",
+      "bytes": 2111,
+      "actual_read_level": "independent finding/closure original fields only"
+    },
+    {
+      "path": "evidence/s3-verifier-r2/v2/F-EX-S3-02-open.json",
+      "sha256": "444ee85c6259a49b1cc3d7072ed68a256e5494994ee2bfcc020b197b27efcd40",
+      "bytes": 8144,
+      "actual_read_level": "independent finding/closure original fields only"
+    },
+    {
+      "path": "evidence/s3-verifier-r2/v2/callback-control-boundary-v2.json",
+      "sha256": "0b7f7b977499df362d72aa2b52c70d7af664bd5588b83ac1fc2f179ae0645b1e",
+      "bytes": 5366,
+      "actual_read_level": "necessary independent counterexample facts and metadata only"
+    },
+    {
+      "path": "evidence/s3-verifier-r2/v2/callback-control-boundary-v2.py.source",
+      "sha256": "d21b2429838a71cf46c4fe7998ee2ec9ed8e6b6cd276fe70d27bd49317204cd4",
+      "bytes": 3036,
+      "actual_read_level": "byte identity only; script body not read"
+    }
+  ],
+  "four_current_methods": [
+    {
+      "document": "CLAUDE.md",
+      "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+      "bytes": 45685,
+      "actual_read_level": "current identity only; retained original complete/recovery and later FORMATS full-read lineage, no fresh full reread"
+    },
+    {
+      "document": ".claude/skills/awm/SKILL.md",
+      "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+      "bytes": 7866,
+      "actual_read_level": "current identity only; retained original complete/recovery and later FORMATS full-read lineage, no fresh full reread"
+    },
+    {
+      "document": ".claude/skills/awm/PROTOCOL.md",
+      "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+      "bytes": 14511,
+      "actual_read_level": "current identity only; retained original complete/recovery and later FORMATS full-read lineage, no fresh full reread"
+    },
+    {
+      "document": ".claude/skills/awm/FORMATS.md",
+      "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+      "bytes": 25477,
+      "actual_read_level": "current identity only; retained original complete/recovery and later FORMATS full-read lineage, no fresh full reread"
+    }
+  ],
+  "retained_loading_pointer": {
+    "path": "artifacts/s3-recorder-supply.json",
+    "sha256": "ffc2cb4e1abb5316249932a5eb92fb9f6e981756a37ccdcda3bda8f0caaed879",
+    "read_level": "retained original complete/recovery and later FORMATS full actual-read lineage; current identity only"
+  },
+  "previous_receipt": {
+    "path": "artifacts/recorder-s3-f01-repair-receipt.json",
+    "sha256": "06da1fe928df900af4e29b5b2752a3efd3a1c84629ebd1e35b9812b26eb34ca7"
+  },
+  "actual_tool_receipt": {
+    "chunk": "b91254",
+    "exit_code": 0,
+    "scope": "four originals/necessary independent counterexample fields; script identity only; four method and five old prefix identities"
+  },
+  "F01": {
+    "severity": "中等",
+    "status": "CLOSED by independent original only for F01",
+    "original_open_preserved": true,
+    "actual_recheck": {
+      "raw": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v2/partial-commit-recheck.json",
+      "sha256": "47f19bbea4fff88465b84a89f77e58183264bab606966fa3d20d9497e33569ed",
+      "probe": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v2/partial-commit-recheck.py.source",
+      "probe_sha256": "d26acff88ac926b827d414c8fbd6385834d12442eaf85eb61123692b39d4d770",
+      "tool_chunks": "db7891/9d3e01",
+      "exit_code": 0,
+      "scenarios": 5,
+      "observations": "Same original child INSERT fault through real CLI main: exit1, retained ref/top committedtrue/partial and child committedfalse; validate-only recovery keeps one version1 package. Child and proposal actual COMMIT ack loss remain unknown with exact known refs/child identity and inspect/next recovery without new facts. Known postcommit workspace failure reports both phases. Real large-document controls + forced response fallback retain known phase fields."
+    },
+    "mechanization": {
+      "classification": "可机械化",
+      "disposition": "Current owner test_cli added5 real-fault cases read substantively; independent5-scenario same-failure/recovery/unknown/control probe actual successful. Need shared error/control new injury F02 handled separately; no aggregate pass."
+    }
+  },
+  "F02": {
+    "severity": "中等",
+    "status": "OPEN",
+    "single_claim_cluster": "Arbitrary capability preflight diagnostic details promoted to authoritative top-level recovery controls by generic CLI failure conversion",
+    "locations": [
+      {
+        "path": "skills/fairy/scripts/astrofairy/_cli.py",
+        "lines": "43-49 _failure;main catch uses_failure"
+      },
+      {
+        "path": "skills/fairy/scripts/astrofairy/_task_work.py",
+        "lines": "317-321;372-386",
+        "note": "Preexisting public callback FairyError propagation; current shared lifting creates new outward promotion"
+      }
+    ],
+    "impact": "Response/recovery identity and commit-certainty misrepresentation; fake validation child/ref appears as core controls and can misdirect host recovery. No new child, no backend grant/write escalation or actual data disclosure proven.",
+    "closure_path": "Keep proven core-produced partial/unknown controls for F01, but do not generically promote arbitrary public diagnostic details into recovery authority. Establish trusted product control provenance at concrete command/call boundaries; reject callback-supplied fake child/ref/partial/commit claims while preserving actual task/call/transaction certainty. Re-freeze changed sources and real owner guard tests, independently check both F01 and callback preflight/handler/deferred/fallback paths. Not satisfied by regex/hash shape or existence alone.",
+    "mechanization": {
+      "classification": "可机械化",
+      "destination": "Add actual CLI preflight FairyError fake-control regression (no Call/child/graph change) and handler nested comparator; keep all5 genuine candidate partial/unknown controls tests. Preserve original raw/source."
+    },
+    "owner": "original executor/root repairs and supplies exact new freeze; original verifier checks callback paths and preserved F01 genuine controls; recorder transcribes; user arbiter",
+    "actual_counterexample_necessary_facts": {
+      "status": "observed",
+      "rows": [
+        {
+          "preflight": true,
+          "code": 1,
+          "actual_task": "002a3751f6604eb58f74e5bda0d7a5d7",
+          "callback_handler_calls": 0,
+          "no_core_child_created": true,
+          "fake_validation_task_promoted": true,
+          "fake_package_ref_promoted": true,
+          "public_main_result": {
+            "committed": true,
+            "details": {
+              "attempted_seq": 2,
+              "call": null,
+              "commit": "not_committed",
+              "committed": true,
+              "effect_state": "not_started",
+              "invoked": false,
+              "known_seq": 1,
+              "note": "These ids are callback data, not core-created recovery identities",
+              "operation": "verifier.read:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "partial": true,
+              "recovery": {
+                "command": "inspect 002a3751f6604eb58f74e5bda0d7a5d7 --history",
+                "repeats_effect": false
+              },
+              "ref": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "rollback": {
+                "state": "rolled_back"
+              },
+              "stage": "call",
+              "task": "002a3751f6604eb58f74e5bda0d7a5d7",
+              "validation_task": "cccccccccccccccccccccccccccccccc"
+            },
+            "error": "synthetic_refusal",
+            "message": "Explicitly public callback diagnostic",
+            "partial": true,
+            "recovery": {
+              "command": "inspect 002a3751f6604eb58f74e5bda0d7a5d7 --history"
+            },
+            "ref": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "task": "002a3751f6604eb58f74e5bda0d7a5d7",
+            "validation_task": "cccccccccccccccccccccccccccccccc"
+          }
+        },
+        {
+          "preflight": false,
+          "code": 1,
+          "actual_task": "f9babdc38c8f4a9dbe9ffecbe6334c29",
+          "callback_handler_calls": 1,
+          "no_core_child_created": true,
+          "fake_validation_task_promoted": false,
+          "fake_package_ref_promoted": false,
+          "public_main_result": {
+            "call": {
+              "commit": "1d9dda56af0c8f9352873dd710d90b465a28de7af580ba84d06394aff97b2b54",
+              "key": "call",
+              "store": "960f0bebd1294fe692b8d2a2b019772b"
+            },
+            "delivery": {
+              "seq": null,
+              "state": "not_applicable",
+              "task": "f9babdc38c8f4a9dbe9ffecbe6334c29"
+            },
+            "effect_state": "error",
+            "origin": "tool",
+            "outputs": [],
+            "record": {
+              "commit": "7bdc0756d0f930ef78d08a94adde6cacd3e9f25038d1a10b67755d1a69966934",
+              "key": "observation",
+              "store": "960f0bebd1294fe692b8d2a2b019772b"
+            },
+            "result": {
+              "details": {
+                "committed": true,
+                "note": "These ids are callback data, not core-created recovery identities",
+                "partial": true,
+                "ref": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "validation_task": "cccccccccccccccccccccccccccccccc"
+              },
+              "error": "synthetic_refusal",
+              "message": "Explicitly public callback diagnostic",
+              "outputs": []
+            },
+            "seq": 3,
+            "status": "error",
+            "task": "f9babdc38c8f4a9dbe9ffecbe6334c29"
+          }
+        }
+      ],
+      "boundary": "Actual registered synthetic callback, transaction, original CLI main and JSON; factory supplies actual Workshop, no handler result mocked."
+    }
+  },
+  "current_coordination": {
+    "source": "current root task message, not a fabricated artifact",
+    "statement": "all verifier product tools ended/paused; root repairing and preparing exact supplement",
+    "exact_event_utc": "unknown, not supplied",
+    "new_frozen_input_or_redispatch_received": false,
+    "F02_recheck_received": false
+  },
+  "wave_accounting": {
+    "wave": "R2",
+    "product_new_clusters_cumulative": 2,
+    "R1_supply_new_cluster_retained": 1,
+    "F01_closure_does_not_reset_count": true,
+    "not_third_wave": true,
+    "overall_convergence_or_pass_claimed": false
+  },
+  "records": {
+    "items": {
+      "path": "records/items.md",
+      "before_sha256": "85527f19361d0c71e7fb0fc825b0ec3cb86e1ec34ef090101bf399d4504b6c2d",
+      "before_bytes": 167745,
+      "after_sha256": "630356941e739352e5ca32dd7ecbb45ec649f69c91460483f58e616ad0084acb",
+      "after_bytes": 170009,
+      "old_prefix_preserved": true,
+      "prefix_sha256": "85527f19361d0c71e7fb0fc825b0ec3cb86e1ec34ef090101bf399d4504b6c2d",
+      "added_lines": [
+        1303,
+        1319
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "assignments": {
+      "path": "records/assignments.md",
+      "before_sha256": "7b390fd909f5a4b2a092c37c45ab791a2a86c43420200b83196bd2b9abd77f74",
+      "before_bytes": 113605,
+      "after_sha256": "7f538607daf60d21bb52c6768340ca6966a037a95cbfe9473656ca3a7dcf4b11",
+      "after_bytes": 116210,
+      "old_prefix_preserved": true,
+      "prefix_sha256": "7b390fd909f5a4b2a092c37c45ab791a2a86c43420200b83196bd2b9abd77f74",
+      "added_lines": [
+        861,
+        878
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "gates": {
+      "path": "records/gates.md",
+      "before_sha256": "72a3ad8d4411486ddd6a944a31bb2aa1f84139d3d40e0410a92dc748efe30159",
+      "before_bytes": 130192,
+      "after_sha256": "fe46f5da7dd72a64546d1659e829a4d2fd6b3e1c25dafa0f39da0bcc7e4f2f0f",
+      "after_bytes": 131766,
+      "old_prefix_preserved": true,
+      "prefix_sha256": "72a3ad8d4411486ddd6a944a31bb2aa1f84139d3d40e0410a92dc748efe30159",
+      "added_lines": [
+        1214,
+        1228
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "reviews": {
+      "path": "records/reviews.md",
+      "before_sha256": "de63bcacbe766451573063b0f4e940e33bf43517bfb23dc7ad253bfb8e539179",
+      "before_bytes": 247072,
+      "after_sha256": "92fdf9c33f7f00fec5f187bb9d60dced4075716e491b9a005a8b5a39936e0cff",
+      "after_bytes": 254366,
+      "old_prefix_preserved": true,
+      "prefix_sha256": "de63bcacbe766451573063b0f4e940e33bf43517bfb23dc7ad253bfb8e539179",
+      "added_lines": [
+        1849,
+        1890
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "trace": {
+      "path": "records/trace.md",
+      "before_sha256": "50807259b22bc5ef62cbf8382f5ed9b97c45d5312e17bd051518795b1b3b8032",
+      "before_bytes": 204141,
+      "after_sha256": "7f61cb8f0f62159a7adb71f742892a1bd12e93bb1b5db2c679fcabccfde8b6ab",
+      "after_bytes": 207220,
+      "old_prefix_preserved": true,
+      "prefix_sha256": "50807259b22bc5ef62cbf8382f5ed9b97c45d5312e17bd051518795b1b3b8032",
+      "added_lines": [
+        1475,
+        1497
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    }
+  },
+  "new_relative_links_checked": [
+    {
+      "record": "items",
+      "target": "../evidence/s3-verifier-r2/v2/F-EX-S3-01-closure.json",
+      "exists": true
+    },
+    {
+      "record": "items",
+      "target": "../evidence/s3-verifier-r2/v2/F-EX-S3-02-open.json",
+      "exists": true
+    },
+    {
+      "record": "items",
+      "target": "../evidence/s3-verifier-r2/v2/callback-control-boundary-v2.json",
+      "exists": true
+    },
+    {
+      "record": "assignments",
+      "target": "../evidence/s3-verifier-r2/v2/F-EX-S3-01-closure.json",
+      "exists": true
+    },
+    {
+      "record": "assignments",
+      "target": "../evidence/s3-verifier-r2/v2/F-EX-S3-02-open.json",
+      "exists": true
+    },
+    {
+      "record": "assignments",
+      "target": "../evidence/s3-verifier-r2/v2/callback-control-boundary-v2.json",
+      "exists": true
+    },
+    {
+      "record": "gates",
+      "target": "../evidence/s3-verifier-r2/v2/F-EX-S3-01-closure.json",
+      "exists": true
+    },
+    {
+      "record": "gates",
+      "target": "../evidence/s3-verifier-r2/v2/F-EX-S3-02-open.json",
+      "exists": true
+    },
+    {
+      "record": "gates",
+      "target": "../evidence/s3-verifier-r2/v2/callback-control-boundary-v2.json",
+      "exists": true
+    },
+    {
+      "record": "reviews",
+      "target": "../evidence/s3-verifier-r2/v2/F-EX-S3-01-closure.json",
+      "exists": true
+    },
+    {
+      "record": "reviews",
+      "target": "../evidence/s3-verifier-r2/v2/F-EX-S3-02-open.json",
+      "exists": true
+    },
+    {
+      "record": "reviews",
+      "target": "../evidence/s3-verifier-r2/v2/callback-control-boundary-v2.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/s3-verifier-r2/v2/F-EX-S3-01-closure.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/s3-verifier-r2/v2/F-EX-S3-02-open.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/s3-verifier-r2/v2/callback-control-boundary-v2.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/s3-verifier-r2/v2/F-EX-S3-01-closure.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/s3-verifier-r2/v2/F-EX-S3-02-open.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/s3-verifier-r2/v2/callback-control-boundary-v2.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/s3-verifier-r2/v2/callback-control-boundary-v2.py.source",
+      "exists": true
+    }
+  ],
+  "source_originals_unchanged_after_append": true,
+  "gate_state": "PENDING_USER",
+  "S4_authorized": false,
+  "limits": [
+    "Only factual independent closure/OPEN transcription; no product/test/snapshot/executor score read or product tool run",
+    "Callback raw necessary facts explicitly read for transcription; probe source byte identity only, not body",
+    "F01 closure is local, F02 medium OPEN and R2 final judgment pending",
+    "No fabricated new freeze/TT1/dispatch or F02 closure from preparation state",
+    "F02 is control provenance/recovery certainty misrepresentation, no backend grant/write escalation or actual data disclosure proven",
+    "Original same-AI/history/identity/platform/resources/no external anchor/ambient unknown and later-slice obligations retained",
+    "No user S3 acceptance/S4 implementation/new role/new-agent/install/SDK/HTTP/browser/model/Git or external write"
+  ],
+  "python_version": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:39:32) [GCC 14.3.0]",
+  "model_version": "unknown"
+}

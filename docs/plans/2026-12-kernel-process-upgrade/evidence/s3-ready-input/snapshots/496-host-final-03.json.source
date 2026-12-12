@@ -1,0 +1,50 @@
+{
+  "range": [
+    46,
+    50
+  ],
+  "receipts": [
+    {
+      "purpose": "Fresh422 instrumentation/require-original TT1 then exact original F04 actual context reference mutation/control comparator",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport runpy\nB=Path('.evaluation/kernel-process/afkg-20261209/s3/verifier-r2');v=B/'v6';s=(B/'v5/run_tool.py').read_text().replace('verifier-r2/v5','verifier-r2/v6').replace('source-image-v5','source-image-v6').replace('s3-review-input-r2-v5','s3-review-input-r2-v6').replace('evidence/s3-verifier-r2/v5','evidence/s3-verifier-r2/v6').replace('abb63368198ae0ac89ab39b63a2bde7d15e47ba4ac47d357c37b8e7b29cf335d','dff39c2d78899789a4cb3255f1a17aa99561d28e28b41f296ca958b23631ab60').replace(\"'sources': 414, 'snapshots': 414\",\"'sources': 422, 'snapshots': 422\")\nwith (v/'run_tool.py').open('x') as h:h.write(s)\n(v/'run_tool.py').chmod(0o600);s=(B/'v5/origin-hooks/sitecustomize.py').read_text().replace('s3-review-input-r2-v5','s3-review-input-r2-v6').replace('OWN_S3_R2_V5_IMAGE','OWN_S3_R2_V6_IMAGE')\nwith (v/'origin-hooks/sitecustomize.py').open('x') as h:h.write(s)\n(v/'origin-hooks/sitecustomize.py').chmod(0o600);r=runpy.run_path(str(v/'run_tool.py'))['run'];P='docs/plans/2026-12-kernel-process-upgrade';r('formal-original-method-loading',['dev/check_process_plan_evidence.py','--input',P+'/evidence/s3-review-input-r2-v6/manifest.json','--role-loads',P+'/artifacts/s3-loading-bindings.json','--references',P+'/artifacts/s3-reference-bindings.json','--method-source','<AUTHORIZED_EXTERNAL_METHOD_ROOT>','--require-original','--out',str(Path(P+'/evidence/s3-verifier-r2/v6/tt1-result.json').resolve())])\nr('F04-original-context-recheck',[str(Path(P+'/evidence/s3-verifier-r2/v5/context-call-reference-boundary.py.source').resolve())])\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "chunk_id": "88c151",
+      "wall_time_seconds": 1.001431015,
+      "session_id": 99100,
+      "original_token_count": 102,
+      "output": "{\"name\": \"formal-original-method-loading\", \"exit_code\": 0, \"elapsed_seconds\": 0.5232178720179945, \"stdout_tail\": \"{\\\"status\\\": \\\"verified\\\", \\\"exit_code\\\": 0}\\n\", \"stderr_tail\": \"\", \"origin_logs\": [{\"path\": \"docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-4-e3b327f007f345f084629e52b8db96ca.json\", \"sha256\": \"ec4b27202efc488290d0f32b968b4dbd7e8fea27d41321bd39826f8bf21d3c7b\"}]}\n"
+    },
+    {
+      "purpose": "Current422 necessary final short neighbor/F01-F03/forged-callback/delivery+restore regressions, configured no-cache style/format and owned no-incremental types before CPUrelease",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport runpy,json\nr=runpy.run_path('.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v6/run_tool.py')['run'];E=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2')\nfor name,source in [('F01-five-paths-recheck',E/'v2/partial-commit-recheck.py.source'),('F03-direct-validation-recheck',E/'v4/direct-validation-fallback.py.source'),('trusted-error-consumers',E/'trusted-error-consumers.py.source'),('F02-forged-core-callback-recheck',E/'v5/forged-core-error-callback.py.source'),('delivery-failure-and-restore',E/'export-failure-and-restore.py.source')]:\n r(name,[str(source.resolve())])\nmp=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/s3-review-input-r2-v6/manifest.json');m=json.loads(mp.read_text());paths=[f['path'] for f in m['files'] if f['path'].endswith('.py')]\nr('ruff-check-no-cache',['-m','ruff','check','--no-cache','--force-exclude',*paths])\nr('ruff-format-no-cache',['-m','ruff','format','--check','--no-cache','--force-exclude',*paths])\nr('mypy-no-incremental',['-m','mypy','--no-incremental','--cache-dir',str(Path('.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v6/mypy-final-owned').resolve())])\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "chunk_id": "548e21",
+      "wall_time_seconds": 1.000969907,
+      "session_id": 61560,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "purpose": "Current422 allowlist-only native impact selection for changed exception/core transaction/Context/reconciler consumers before bounded owner runs",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,ast\nP=Path('docs/plans/2026-12-kernel-process-upgrade');R=Path('.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v6');m=json.loads((R/P/'evidence/s3-review-input-r2-v6/manifest.json').read_text());rows=[]\nfor f in m['files']:\n p=f['path']\n if '/astrofairy/tests/test_' not in p or not p.endswith('.py'):continue\n s=(R/p).read_text();methods=[n.name for n in ast.walk(ast.parse(s)) if isinstance(n,ast.FunctionDef) and n.name.startswith('test_')]\n if any(k in p for k in ['test_process_','test_cli.py','test_presentation','test_tool_contracts','test_storage_errors','test_maintenance','test_learning_admission','test_delivery_hardening','test_resource_limits']) or any(any(k in n for k in ['reconcil','commit_failure','observation_failure']) for n in methods):print(p,'methods='+str(len(methods)),','.join(n for n in methods if any(k in n for k in ['reconcil','commit_failure','observation_failure'])))\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "chunk_id": "39ae83",
+      "wall_time_seconds": 0.144378662,
+      "exit_code": 0,
+      "original_token_count": 406,
+      "output": "skills/fairy/scripts/astrofairy/tests/test_cli.py methods=18 test_observation_failure_preserves_committed_call_in_fallback\nskills/fairy/scripts/astrofairy/tests/test_delivery_hardening.py methods=22 test_precommit_failure_reports_false_explicitly\nskills/fairy/scripts/astrofairy/tests/test_delivery_recovery.py methods=17 test_precommit_failure_is_not_reported_as_committed\nskills/fairy/scripts/astrofairy/tests/test_learning_admission.py methods=5 \nskills/fairy/scripts/astrofairy/tests/test_maintenance.py methods=15 \nskills/fairy/scripts/astrofairy/tests/test_presentation.py methods=9 \nskills/fairy/scripts/astrofairy/tests/test_process_codecs.py methods=3 \nskills/fairy/scripts/astrofairy/tests/test_process_contracts.py methods=18 \nskills/fairy/scripts/astrofairy/tests/test_process_diagnosis.py methods=4 \nskills/fairy/scripts/astrofairy/tests/test_process_graph.py methods=17 \nskills/fairy/scripts/astrofairy/tests/test_process_graph_read.py methods=23 \nskills/fairy/scripts/astrofairy/tests/test_process_interaction.py methods=7 \nskills/fairy/scripts/astrofairy/tests/test_process_learning.py methods=10 \nskills/fairy/scripts/astrofairy/tests/test_process_package.py methods=6 \nskills/fairy/scripts/astrofairy/tests/test_process_plan.py methods=8 \nskills/fairy/scripts/astrofairy/tests/test_process_validation.py methods=2 \nskills/fairy/scripts/astrofairy/tests/test_process_work.py methods=9 \nskills/fairy/scripts/astrofairy/tests/test_resource_limits.py methods=4 \nskills/fairy/scripts/astrofairy/tests/test_storage_errors.py methods=3 \nskills/fairy/scripts/astrofairy/tests/test_tool_contracts.py methods=16 \n"
+    },
+    {
+      "purpose": "Allowlist actual reconciler/confirmation owner discovery, no guessed filename or unlisted source",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,ast\nP=Path('docs/plans/2026-12-kernel-process-upgrade');R=Path('.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v6');m=json.loads((R/P/'evidence/s3-review-input-r2-v6/manifest.json').read_text())\nfor f in m['files']:\n p=f['path']\n if '/astrofairy/tests/' not in p or not p.endswith('.py'):continue\n s=(R/p).read_text()\n if 'reconciler' in s or 'reconciliation' in s:\n  print('FILE',p)\n  t=ast.parse(s)\n  for n in ast.walk(t):\n   if isinstance(n,ast.FunctionDef) and any(w in '\\n'.join(s.splitlines()[n.lineno-1:n.end_lineno]) for w in ['reconciler','reconciliation']):print(n.lineno,n.end_lineno,n.name)\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "chunk_id": "dd4e42",
+      "wall_time_seconds": 0.000079689,
+      "exit_code": 0,
+      "original_token_count": 81,
+      "output": "FILE skills/fairy/scripts/astrofairy/tests/test_maintenance.py\n166 249 test_backup_restore_retains_documents_pins_pending_calls_and_delivery\nFILE skills/fairy/scripts/astrofairy/tests/test_reconciliation.py\n102 140 setUp\n178 211 verify_receipt\n242 270 test_unknown_and_pending_confirm_without_rewriting_original_observation\n"
+    }
+  ],
+  "limits": "Host command launch/inspection receipts; candidate subprocess argv/env/double UTC/exit/stdout/stderr and origins separately bound in own raw evidence. Some intermediate host wait chunks are not serialized; never infer inner success from wrapper exit. Machine roots alias-normalized, method body not included."
+}
+

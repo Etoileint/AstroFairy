@@ -1,0 +1,94 @@
+{
+  "commands": [
+    {
+      "started_at_utc": "2026-12-10T16:39:03.273413+00:00",
+      "ended_at_utc": "2026-12-10T16:39:08.307620+00:00",
+      "exit": 0,
+      "outputs": [
+        {
+          "path": "1.stdout.txt",
+          "bytes": 67,
+          "sha256": "ce5ddcdebba68d267bae59a225f34a49a655ab26bbf6a3bfc1dc53e2a6484e19"
+        },
+        {
+          "path": "1.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "original_argv_sha256": "288cbe294624b9b6b759e265e35cb6ad9feeca1c030d23d6024949853691cabd",
+      "argv_public_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "dev.notes",
+        "capture",
+        "2026-12-10-kernel-graph-s4"
+      ]
+    },
+    {
+      "started_at_utc": "2026-12-10T16:39:08.308034+00:00",
+      "ended_at_utc": "2026-12-10T16:39:10.701102+00:00",
+      "exit": 0,
+      "outputs": [
+        {
+          "path": "2.stdout.txt",
+          "bytes": 40,
+          "sha256": "2fdab1f0929258aca22afed6373cc0a602b70664669d2d3df9c456cd37abc25a"
+        },
+        {
+          "path": "2.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "original_argv_sha256": "108ec370ce4a41c09a6ab69f16a0f640ef2ba4055f6430f6d0ae60e9b07070e0",
+      "argv_public_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "dev.notes",
+        "index",
+        "--write"
+      ]
+    },
+    {
+      "started_at_utc": "2026-12-10T16:39:10.701912+00:00",
+      "ended_at_utc": "2026-12-10T16:39:12.997464+00:00",
+      "exit": 0,
+      "outputs": [
+        {
+          "path": "3.stdout.txt",
+          "bytes": 40,
+          "sha256": "2fdab1f0929258aca22afed6373cc0a602b70664669d2d3df9c456cd37abc25a"
+        },
+        {
+          "path": "3.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "original_argv_sha256": "309c2ed3776782ecd3bbc3ff3765d385c35772aa8e6aa2f44732cf986706f7d6",
+      "argv_public_projection": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "dev.notes",
+        "check"
+      ]
+    }
+  ],
+  "all_exit_zero": true,
+  "scope": "Note capture/index/check only; capture-time source state, not final-tree equality, product tests or gate approval. Exact original venv entry preserved, no executable symlink resolution or install.",
+  "record_projection": {
+    "kind": "Explicit public command projection, not literal actual argv",
+    "actual_raw_receipt_sha256": "1044114278cc2c236f133bc513800e0d9eaad4b975e2b5bd2ee185dfcc639019",
+    "actual_raw_receipt_bytes": 2394,
+    "private_original": "Ignored task-local evidence directory; exact bytes retained0600, identity-only authority separate",
+    "tool_evidence": [
+      "88edcd start",
+      "992870 completed with three exit0 outputs"
+    ],
+    "limit": "Project-relative executable denotes same original candidate env. Actual machine path is intentionally withheld from public records, not rewritten as an observed literal argv."
+  }
+}

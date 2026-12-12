@@ -1,0 +1,105 @@
+{
+  "recorded_at": "2026-12-09T13:10:05.316273+00:00",
+  "object": "AFKG-EX-S1 v1",
+  "unit": "/root",
+  "role": "executor",
+  "predecessor": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s1-executor-receipt-r4.json",
+    "sha256": "5e59747108193019af8b6053abefbea7d6d4e46213a375b6804bd0a5d9074f6d"
+  },
+  "source_inventory": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-selfcheck-r6/sources.json",
+  "source_inventory_sha256": "c371e9b07d35ca0a091d26e8ceb944ca9fb08425d958e66f375bdfb5e50e8765",
+  "tested_source_still_matches": true,
+  "actual_tools": {
+    "results": [
+      {
+        "name": "process-components",
+        "exit_code": 0,
+        "source_unchanged": true
+      },
+      {
+        "name": "maintenance-components",
+        "exit_code": 0,
+        "source_unchanged": true
+      },
+      {
+        "name": "ruff",
+        "exit_code": 0,
+        "source_unchanged": true
+      },
+      {
+        "name": "format",
+        "exit_code": 0,
+        "source_unchanged": true
+      },
+      {
+        "name": "mypy",
+        "exit_code": 0,
+        "source_unchanged": true
+      },
+      {
+        "name": "lock",
+        "exit_code": 0,
+        "source_unchanged": true
+      },
+      {
+        "name": "metadata",
+        "exit_code": 0,
+        "source_unchanged": true
+      },
+      {
+        "name": "static-assets",
+        "exit_code": 0,
+        "source_unchanged": true
+      },
+      {
+        "name": "dependency-consistency",
+        "exit_code": 0,
+        "source_unchanged": true
+      },
+      {
+        "name": "development-process",
+        "exit_code": 0,
+        "source_unchanged": true
+      }
+    ],
+    "source_unchanged": true,
+    "limits": "Observed statuses, not independent review or user acceptance. Original failures preserved."
+  },
+  "test_summaries": {
+    "process-components": {
+      "exit_code": 0,
+      "summary": [
+        "Ran 58 tests in 36.616s",
+        "OK"
+      ]
+    },
+    "maintenance-components": {
+      "exit_code": 0,
+      "summary": [
+        "Ran 15 tests in 17.519s",
+        "OK"
+      ]
+    },
+    "development-process": {
+      "exit_code": 0,
+      "summary": [
+        "Ran 11 tests in 0.468s",
+        "OK"
+      ]
+    }
+  },
+  "current_repair": "artifacts/s1-repair-r1-v7.json",
+  "current_independent_input": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v7/manifest.json",
+    "files": 305,
+    "sha256": "66312f4b343b021eda2741e65fdbf879b276ce62cb2f940b0cf74f88baf9d8d9",
+    "TT1_exit_code": 0,
+    "tool": "162cd3"
+  },
+  "state": "F01/F02 previously independently rechecked; F03 corrected and submitted, current independent recheck/formal report and user gate pending",
+  "unchanged_contracts": "All Limits field value ASTs unchanged, accepted numerical values/model/MC4/RC2 unchanged; Budget implementation and unit metadata corrected. Do not claim _limits.py byte identity unchanged from S0.",
+  "preserved_exploration": "db1d98/b8d476 root parser two uses/one distinct Ref under process-only G05=1 accepted on v6; no default-cap exploit claim. 74e0cc exploratory new document test used allowance for an unrelated blob outside child proof; corrected test cap to actually selected verified roots, original exploratory failure not a product counterexample.",
+  "historical_full_checks": "r2 canonical319/249not_ready/1skip and development83/2business-startfail remain only original source observations; not relabelled current. No complete product pass; S2-S6 domain integration and complete checks mandatory.",
+  "limits": "Executor results only, no independent acceptance. No numeric/schema/grant/value-format change; no services/browser/model/business home/old env/commit/push/release or sibling write."
+}

@@ -1,0 +1,76 @@
+from __future__ import annotations
+
+import base64
+import hashlib
+import json
+import unittest
+from pathlib import Path
+from typing import Any
+
+from astrofairy._capabilities import Capability, builtins
+from astrofairy._contracts import RECEIPT_PROJECTION_FORMAT, canonical
+from astrofairy._delivery import _receipt
+from astrofairy._graph import GraphHistory
+from astrofairy._kernel import TaskView
+from astrofairy._task_presentation import TaskPresentation
+
+FIXTURE = Path(__file__).parent / "fixtures/receipt-projection-3-v2.json"
+
+
+class ReceiptGoldenTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.fixture = json.loads(FIXTURE.read_text(encoding="utf-8"))
+        self.assertEqual(self.fixture["format"], 1)
+        self.history = GraphHistory(
+            self.fixture["store"],
+            {identity: value.encode("utf-8") for identity, value in self.fixture["commits"].items()},
+        )
+        self.content = {
+            identity: base64.b64decode(raw, validate=True)
+            for identity, raw in self.fixture["content"].items()
+        }
+        for identity, value in self.content.items():
+            self.assertEqual(hashlib.sha256(value).hexdigest(), identity)
+
+    def view(self) -> TaskView:
+        return TaskView.from_history(self.history, self.fixture["task"], self.content.__getitem__)
+
+    def receipt(self, view: TaskView, capabilities: dict[str, Capability]) -> dict[str, Any]:
+        presenter = TaskPresentation(Path(), capabilities)
+        return _receipt(view, presenter.inspect(view))
+
+    def test_frozen_graph_commits_produce_the_committed_receipt_bytes(self) -> None:
+        state = self.view()
+        self.assertEqual(RECEIPT_PROJECTION_FORMAT, 3)
+        self.assertFalse(state.live_checkers)
+        self.assertEqual(state.checker_contracts, {})
+        self.assertTrue(state.complete())
+        self.assertFalse(state.work_ready())
+        receipt = self.receipt(state, builtins())
+        encoded = canonical(receipt)
+        self.assertEqual(encoded, canonical(self.fixture["receipt"]["body"]))
+        self.assertEqual(hashlib.sha256(encoded).hexdigest(), self.fixture["receipt"]["canonical_sha256"])
+
+    def test_changed_live_checkers_do_not_change_the_historical_receipt(self) -> None:
+        capabilities = builtins()
+        shared = capabilities["snapshot.check"]
+        capabilities["snapshot.check"] = Capability(
+            shared.effect,
+            shared.handler,
+            admission=shared.admission,
+            description="Changed checker definition",
+            input_schema=shared.input_schema,
+        )
+        historical = self.view()
+        self.assertTrue(historical.complete())
+        rebuilt = self.receipt(historical, capabilities)
+        self.assertEqual(canonical(rebuilt), canonical(self.fixture["receipt"]["body"]))
+        current = self.view()
+        current.live_checkers = True
+        current.checker_contracts = {
+            name: hashlib.sha256(canonical(capability.definition(name))).hexdigest()
+            for name, capability in capabilities.items()
+            if name in {"content.check", "snapshot.check"}
+        }
+        self.assertFalse(current.complete())
+        self.assertEqual(canonical(self.receipt(self.view(), capabilities)), canonical(rebuilt))

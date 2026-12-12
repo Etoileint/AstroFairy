@@ -1,0 +1,20 @@
+{
+  "artifact_type": "Actual independent command/session returned record; assembly excluded",
+  "object": "AFKG-EX-S1 v1 R1",
+  "index": 20,
+  "started_at_utc": "2026-12-09T11:30:36.951Z",
+  "ended_at_utc": "2026-12-09T11:30:36.967Z",
+  "time_limit_note": "Actual outer orchestration UTC and tool wall/session time; subprocess UTC lives in bound raw native JSON.",
+  "record": {
+    "command": "write_stdin(session_id=44200, chars='', yield_time_ms=1000)",
+    "workdir": "ASTROFAIRY_ROOT",
+    "started_at": "2026-12-09T11:30:36.951Z",
+    "ended_at": "2026-12-09T11:30:36.967Z",
+    "chunk_id": "673f6a",
+    "wall_time_seconds": 0.00005833,
+    "exit_code": 0,
+    "original_token_count": 259,
+    "output": "{\"name\": \"probe-local-budget\", \"exit_code\": 0, \"elapsed_seconds\": 5.531299741007388, \"stdout\": \"{\\\"healthy_kind\\\": \\\"agreement\\\", \\\"results\\\": [{\\\"limit\\\": \\\"read_scopes\\\", \\\"operation\\\": \\\"resolve-local\\\", \\\"outcome\\\": \\\"accepted\\\", \\\"returned_keys\\\": [\\\"ref\\\", \\\"owner\\\", \\\"kind\\\", \\\"format\\\", \\\"value\\\", \\\"relations\\\"]}, {\\\"limit\\\": \\\"read_scopes\\\", \\\"operation\\\": \\\"query-record-full-cut\\\", \\\"outcome\\\": \\\"refused\\\", \\\"code\\\": \\\"read_budget\\\"}, {\\\"limit\\\": \\\"read_ref_total\\\", \\\"operation\\\": \\\"resolve-local\\\", \\\"outcome\\\": \\\"accepted\\\", \\\"returned_keys\\\": [\\\"ref\\\", \\\"owner\\\", \\\"kind\\\", \\\"format\\\", \\\"value\\\", \\\"relations\\\"]}, {\\\"limit\\\": \\\"read_ref_total\\\", \\\"operation\\\": \\\"query-record-full-cut\\\", \\\"outcome\\\": \\\"refused\\\", \\\"code\\\": \\\"read_budget\\\"}, {\\\"limit\\\": \\\"read_commit_bytes\\\", \\\"operation\\\": \\\"resolve-local\\\", \\\"outcome\\\": \\\"refused\\\", \\\"code\\\": \\\"read_budget\\\"}, {\\\"limit\\\": \\\"read_commit_bytes\\\", \\\"operation\\\": \\\"query-record-full-cut\\\", \\\"outcome\\\": \\\"refused\\\", \\\"code\\\": \\\"read_budget\\\"}]}\\n\", \"stderr\": \"\"}\n"
+  },
+  "command_representation": "Project/external roots use named aliases where present; exact original argv/workdir retained in host tool chunks. Returned text is exactly what tool returned; may have bounded/truncated output. Full child stdout/stderr is separately bound in own native JSON, not inferred from console tail."
+}

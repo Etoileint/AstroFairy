@@ -1,6 +1,9 @@
 # Checks and recovery
 
 - `next` returns the current task revision, snapshot members, role coverage, unresolved calls, criteria and issues.
+- `mechanical_issues` and the graph issue view derive matching codes and exact supporting RecordRefs
+  from a fixed cut. A diagnostic report can explain them, but `responds_to` cannot clear a failed review
+  or turn a model explanation into a proved cause. Current checker applicability remains separate.
 - Tool success, model reports and quality judgments are different records. Check the current snapshot members,
   not a paraphrase.
 - Mechanical reviews can only be submitted by the runner's check path. A model cannot mark them passed.
@@ -9,11 +12,11 @@
   needs its own checks; a new snapshot does not inherit semantic or collection-level judgments. Pure content
   mechanical observations may be reused under identical criterion/checker/parameter/content/agreement identity.
 - A new pass does not silently erase a failure. Unreplaced failures for the current agreement remain visible
-  and block required completion. For a semantic reassessment, list matching failure event ids in `replaces`,
+  and block required completion. For a semantic reassessment, list matching exact failure ReviewRefs in `replaces`,
   provide evidence and explain the correction in `basis`. A new actual mechanical check on the exact current
   target may replace prior mechanical failures; a model cannot replace a tool review.
 - Unresolved calls block complete delivery. Reopen the same home to recover the ledger. Fulfil a pending model
-  request using its original call id; do not issue duplicate work. An interrupted tool call remains pending or
+  request using its original exact CallRef; do not issue duplicate work. An interrupted tool call remains pending or
   unknown. Inspect the original attempt and its pinned reconciliation declaration before choosing a next step.
 - Closed tasks reject new work but retain late reports, tool receipts and feedback. `next` reports `closed`
   facts through the separate `delivery` observation; a closed outcome never implies a validated local bag.
@@ -27,7 +30,7 @@
 ## Authoritative attempt confirmation
 
 For a writer that explicitly declares a reconciler, inspect that pinned definition with
-`inspect TASK --contract REF`, then invoke the declared read tool with exactly `{call: ORIGINAL_ID}`.
+`inspect TASK --contract REF`, then invoke the declared read tool with exactly `{call: ORIGINAL_CALL_REF}`.
 Its real final observation must bind the original attempt/operation/writer contract, satisfy the frozen
 writer result schema, and capture the outputs. The runner derives confirmation from those recorded facts;
 the original unknown/pending status and original result remain visible. A model or human success claim
@@ -51,7 +54,7 @@ and future adoption cannot use a conflicted validation. Existing sent files/adop
 Late facts commit before the shared receipt refresh; export failure preserves the ledger and returns
 `committed=true` with a `deliver` recovery command. Retry only the derived export, never the recorded
 effect, close, report, feedback or learning decision. A receipt's `seq` identifies its snapshot and can lag
-the ledger. The receipt projection (format 2) is regenerated from recorded facts and recorded checker
+the ledger. The receipt projection (format 3) is regenerated from recorded facts and recorded checker
 identities; changing the installed checker registry changes the current assessment, not historical receipt
 bytes. Read `next`/`inspect` for current facts, and check integrity fields as well as the historical
 outcome. Never advertise a disputed complete as an unqualified current success. An existing invalid or

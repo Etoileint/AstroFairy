@@ -12,6 +12,8 @@ from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+from packaging.version import Version
+
 from dev._records import (
     ROOT,
     atomic_write,
@@ -230,12 +232,18 @@ def build(commit: str, output: Path, *, root: Path = ROOT) -> dict[str, Any]:
             SOURCE_DATE_EPOCH=git("show", "-s", "--format=%ct", commit, root=root).decode().strip(),
         )
         run.run(
-            [sys.executable, "-m", "build", "--no-isolation", "--outdir", str(artifacts)],
+            [sys.executable, "-B", "-m", "build", "--no-isolation", "--outdir", str(artifacts)],
             profile.source,
             environment=environment,
         )
         run.run(
-            [sys.executable, str(profile.source / "dev/package_skill.py"), "--out", str(artifacts)],
+            [
+                sys.executable,
+                "-B",
+                str(profile.source / "dev/package_skill.py"),
+                "--out",
+                str(artifacts / "fairy.zip"),
+            ],
             profile.source,
             environment=environment,
         )
@@ -303,6 +311,18 @@ def _python(prefix: Path) -> str:
     return str(prefix / ("Scripts/python.exe" if os.name == "nt" else "bin/python"))
 
 
+def _check_runtime_identity(observed: dict[str, Any], prefix: Path, version: str, *, installed: bool) -> None:
+    path = observed.get("path")
+    if not isinstance(path, str) or not Path(path).resolve().is_relative_to(prefix.resolve()):
+        raise ValueError("Artifact import did not originate in its fresh environment")
+    for key in ("runtime_version", "metadata_version") if installed else ("runtime_version",):
+        value = observed.get(key)
+        if not isinstance(value, str) or str(Version(value)) != version:
+            raise ValueError("Installed runtime and distribution versions differ from the frozen candidate")
+    if not installed and observed.get("metadata_version") is not None:
+        raise ValueError("A copied portable skill has no installed project distribution metadata")
+
+
 def smoke(workspace: Path, *, root: Path = ROOT, temp_root: Path | None = None) -> dict[str, Any]:
     workspace = workspace_path(workspace, root=root)
     candidate, profile = verify(workspace, root=root)
@@ -317,11 +337,12 @@ def smoke(workspace: Path, *, root: Path = ROOT, temp_root: Path | None = None) 
                 work = directory / kind
                 work.mkdir()
                 prefix = work / "venv"
-                run.run([sys.executable, "-m", "venv", str(prefix)], work)
+                run.run([sys.executable, "-B", "-m", "venv", str(prefix)], work)
                 python = _python(prefix)
                 run.run(
                     [
                         python,
+                        "-B",
                         "-m",
                         "pip",
                         "install",
@@ -336,6 +357,7 @@ def smoke(workspace: Path, *, root: Path = ROOT, temp_root: Path | None = None) 
                 run.run(
                     [
                         python,
+                        "-B",
                         "-m",
                         "pip",
                         "install",
@@ -363,6 +385,7 @@ def smoke(workspace: Path, *, root: Path = ROOT, temp_root: Path | None = None) 
                         run.run(
                             [
                                 python,
+                                "-B",
                                 "-m",
                                 "pip",
                                 "install",
@@ -373,30 +396,47 @@ def smoke(workspace: Path, *, root: Path = ROOT, temp_root: Path | None = None) 
                             work,
                         )
                     run.run(
-                        [python, "-m", "pip", "install", "--no-deps", "--no-build-isolation", str(artifact)],
+                        [
+                            python,
+                            "-B",
+                            "-m",
+                            "pip",
+                            "install",
+                            "--no-deps",
+                            "--no-build-isolation",
+                            str(artifact),
+                        ],
                         work,
                     )
-                    package = profile.project["tool"]["setuptools"]["dynamic"]["version"]["attr"].split(".")[
-                        0
-                    ]
-                    observed = (
-                        run.run(
-                            [
-                                python,
-                                "-I",
-                                "-B",
-                                "-c",
-                                "import importlib,sys;print(importlib.import_module(sys.argv[1]).__file__)",
-                                package,
-                            ],
-                            work,
-                        )
-                        .decode()
-                        .strip()
+                package = profile.project["tool"]["setuptools"]["dynamic"]["version"]["attr"].split(".")[0]
+                runtime_identity = json_value(
+                    run.run(
+                        [
+                            python,
+                            "-I",
+                            "-B",
+                            "-c",
+                            (
+                                "import importlib,importlib.metadata,json,sys;"
+                                "sys.path.insert(0,sys.argv[2]) if sys.argv[2] else None;"
+                                "p=importlib.import_module(sys.argv[1]);"
+                                "print(json.dumps({'path':p.__file__,'runtime_version':p.__version__,"
+                                "'metadata_version':None if sys.argv[2] else "
+                                "importlib.metadata.version(sys.argv[1])}))"
+                            ),
+                            package,
+                            str(launcher.parent) if launcher is not None else "",
+                        ],
+                        work,
                     )
-                    if not Path(observed).resolve().is_relative_to(prefix.resolve()):
-                        raise ValueError("Artifact import did not originate in its fresh environment")
-                run.run([python, "-m", "pip", "check"], work)
+                )
+                _check_runtime_identity(
+                    runtime_identity,
+                    launcher.parent if launcher is not None else prefix,
+                    profile.version,
+                    installed=launcher is None,
+                )
+                run.run([python, "-B", "-m", "pip", "check"], work)
                 trace = run.path / (kind + "-cli.json")
                 command = [
                     python,
@@ -414,7 +454,12 @@ def smoke(workspace: Path, *, root: Path = ROOT, temp_root: Path | None = None) 
                     command += ["--launcher", str(launcher)]
                 run.run(command, work)
                 results.append(
-                    {"kind": kind, "trace": trace.relative_to(workspace).as_posix(), "outside_checkout": True}
+                    {
+                        "kind": kind,
+                        "trace": trace.relative_to(workspace).as_posix(),
+                        "outside_checkout": True,
+                        "runtime_identity": runtime_identity,
+                    }
                 )
         verify(workspace, root=root)
         return run.finish(

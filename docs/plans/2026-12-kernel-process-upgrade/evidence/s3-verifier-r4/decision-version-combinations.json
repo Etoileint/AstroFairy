@@ -1,0 +1,43 @@
+{
+  "name": "decision-version-combinations",
+  "argv": [
+    "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "<ASTROFAIRY_ROOT>/docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r4/decision-version-combinations.py.source"
+  ],
+  "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r4/source-image",
+  "environment": {
+    "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4/python-cache",
+    "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4/ruff-cache",
+    "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4/source-image/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4/source-image",
+    "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4/source-image",
+    "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4/origin-logs",
+    "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4",
+    "ORT_DISABLE_TELEMETRY": "1",
+    "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4/no-real-model"
+  },
+  "real_model_opt_in_removed": false,
+  "started_at_utc": "2026-12-10T02:52:42.906366+00:00",
+  "ended_at_utc": "2026-12-10T02:53:21.782550+00:00",
+  "elapsed_seconds": 38.876179225044325,
+  "timeout_seconds": 600,
+  "timed_out": false,
+  "exit_code": 0,
+  "stdout": "{\"status\": \"verified\", \"maintain_occurrences\": 3, \"unique_children\": 3, \"defer_no_change_source_only\": true, \"stale_admission_error\": \"conflict\", \"stale_proof_heads_taskset_blobs_unchanged\": true, \"old_capture_excludes_later_feedback\": true, \"new_capture_has_later_feedback\": true, \"candidate_versions\": [1, 2], \"candidate_bases\": [null, null], \"duplicate_local_ref_normalized\": true, \"repeated_validation_unique_children\": 3, \"exact_candidate_pins\": [\"f98c64f7e757a7ec64a2b2db932d88125e25cf3db607fd1563ff188a5ae7efad\", \"f98c64f7e757a7ec64a2b2db932d88125e25cf3db607fd1563ff188a5ae7efad\", \"00cf06b2c61f26b7247629081bd3760ce5883d6d5e153d831b3833408db3e902\"], \"completed_validation_still_candidate\": true, \"source_Library_heads_unchanged_by_validation_and_child_completion\": true, \"boundary\": \"Actual public closed-source decisions/Library proposal/validation/Plan-confirm-check-review-close and typed graph/doc reads; base remains None without selected adopted family head, not last proposed candidate. Synthetic user/semantic reports only, no S4 adoption/activation executed.\"}\n",
+  "stderr": "",
+  "input": {
+    "manifest_sha256": "3c650b1713ee2e6a6b25e62c0e6207c4abdd5600e2a4790e356f4d6eabe8e9bc",
+    "sources": 429,
+    "snapshots": 429,
+    "four_sided_preflight": true
+  },
+  "module_origin_logs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r4/origins-31-b784b9c578f6486abb642e797d2ef70e.json",
+      "sha256": "8e0a6d7d7e3eadd5a9bef0a39865330c62d4d8c5404ae223131c7ae5deef587e"
+    }
+  ],
+  "limits": "Python guard not native/syscall/network or absolute execution identity. Prospective ORTflag not historicalambientzero. Own .test-runs distinct from TMPDIR."
+}

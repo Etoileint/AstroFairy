@@ -1,0 +1,95 @@
+{
+  "artifact_type": "selection-verifier-method-identity-and-supply-receipt",
+  "unit_identity": "/root/awm_intake_verifier",
+  "role": "verifier only",
+  "recorded_at_utc": "2026-12-08T20:19:35.467787+00:00",
+  "work_object": "AFKG-TS-001 technical selection; formal input pending",
+  "state": "current verifier supply available; selection review not started",
+  "phase": {
+    "current": "technical selection preparation",
+    "predecessor_gate": "G-AFKG-IN-001 released by maintainer",
+    "current_gate": "technical-selection user gate, not yet reviewed or approved",
+    "not_authorized": "product implementation, dependency installation, commit/push/release or later-stage gate approval"
+  },
+  "gate_source": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/entry-gate-approval.json",
+    "sha256": "1695496ef8ae0eca9d0897af90e8d9293e296830e52fbf29dbe9d8b1b7930ab4",
+    "user_response": "批准放行",
+    "gate_id": "G-AFKG-IN-001",
+    "decision": "release",
+    "allowed_next_phase": "technical selection",
+    "risk_level": "high",
+    "review_depth": "full",
+    "read_tool_chunk": "182a48",
+    "exit_code": 0,
+    "limits": "Executor-captured conversational source; no cryptographic-signature or new technical-selection approval claim."
+  },
+  "method_identity_check": {
+    "prior_full_load_receipt": "artifacts/verifier-load.json",
+    "prior_full_load_receipt_sha256": "c15fa20d0a6d8dbabd77e947cd91b27a78df67985490e7a598398214ad52de6d",
+    "current_source_sha256_observed": [
+      {
+        "identity": "authorized external router",
+        "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+        "changed_from_loaded_identity": false
+      },
+      {
+        "identity": "awm/SKILL.md",
+        "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+        "changed_from_loaded_identity": false
+      },
+      {
+        "identity": "awm/PROTOCOL.md v1.2.0",
+        "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+        "changed_from_loaded_identity": false
+      },
+      {
+        "identity": "awm/FORMATS.md v0.2",
+        "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+        "changed_from_loaded_identity": false
+      },
+      {
+        "identity": "awm-verifier/SKILL.md",
+        "sha256": "8294ced8222c27691d5975e248181ea7625cc4143a9c7e0e5c7c89cca428939f",
+        "changed_from_loaded_identity": false
+      }
+    ],
+    "required_source_drift": false,
+    "tool_chunk": "2d72c1",
+    "exit_code": 0,
+    "load_action": "Retained prior complete original loads; current SHA comparison finds no source drift. No unnecessary full reread or other role-package load."
+  },
+  "capability_floor": "Original AWM protocol, record family and verifier package remain loaded and unchanged; can execute the bounded formal selection-review workflow when an exact task/input is supplied.",
+  "role_separation": {
+    "executor": "/root",
+    "verifier": "/root/awm_intake_verifier",
+    "recorder": "/root/awm_recorder",
+    "arbiter": "maintainer user"
+  },
+  "independence": {
+    "structural_distance": "Continuing the originally isolated verifier child context, separate from technical-selection producer. This is not a newly reset context; no technical-selection production performed.",
+    "information_isolation": "Contains own prior entry review and allowed prior entry/role/record sources plus accepted P3/P5 semantics; these are historical context, not proof of new selection conformance. No new technical selection product, self-check or other technical review read. Formal selection allow/deny list pending.",
+    "perspective": "Same general-purpose AI technical perspective explicitly declared; no cross-model, model-version or cryptographic identity assurance."
+  },
+  "actual_read_delta": [
+    "Entry-gate-approval source full text",
+    "Required unchanged external method/router sources SHA metadata only",
+    "Own gate source bytes for receipt hash"
+  ],
+  "prior_context_disclosure": [
+    "Own entry R1 report and source/role/initial-record context retained",
+    "Accepted P3/P5 normative semantic inputs retained",
+    "No prior FDP/P4 reports or producer self-checks read"
+  ],
+  "conditional_references": "None newly triggered by this loading/supply-only action; formal review may trigger additional exact authorized method branches.",
+  "limits": [
+    "Supply confirmed only for the present unit/turn, not perpetual availability at later gates.",
+    "Formal selection object/version, criteria, permitted/prohibited material set and report destinations have not yet been received.",
+    "User entry release permits technical selection; it does not preapprove this phase or later gates.",
+    "No technical review, network/technology investigation, product/model/SQL/performance execution, record writing, design mutation, installation, service startup or publication performed.",
+    "Identity and information isolation are declarations plus explicit read trajectory, not host-attested proof."
+  ],
+  "write_scope": [
+    "Own artifacts/selection-verifier-load.json only"
+  ]
+}

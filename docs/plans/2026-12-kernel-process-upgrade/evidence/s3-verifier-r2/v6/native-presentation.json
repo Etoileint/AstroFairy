@@ -1,0 +1,47 @@
+{
+  "name": "native-presentation",
+  "argv": [
+    "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "dev.run_tests",
+    "skills/fairy/scripts/astrofairy/tests",
+    "skills/fairy/scripts",
+    "test_presentation.py"
+  ],
+  "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v6",
+  "environment": {
+    "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v6/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v6/python-cache",
+    "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v6/ruff-cache",
+    "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v6/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v6/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v6",
+    "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v6",
+    "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v6/origin-logs",
+    "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v6",
+    "ORT_DISABLE_TELEMETRY": "1",
+    "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v6/no-real-model"
+  },
+  "real_model_opt_in_removed": false,
+  "started_at_utc": "2026-12-10T02:08:29.207979+00:00",
+  "ended_at_utc": "2026-12-10T02:10:21.775472+00:00",
+  "elapsed_seconds": 112.56759486801457,
+  "timeout_seconds": 600,
+  "timed_out": false,
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_exact_wire_cap_and_lossless_all_shapes_with_escaping (astrofairy.tests.test_presentation.PresentationTests.test_exact_wire_cap_and_lossless_all_shapes_with_escaping) ... ok\ntest_free_read_reuses_locked_runtime_authority_and_refuses_broken_import (astrofairy.tests.test_presentation.PresentationTests.test_free_read_reuses_locked_runtime_authority_and_refuses_broken_import) ... ok\ntest_large_next_free_selected_context_and_immutable_pages_at_zero_budget (astrofairy.tests.test_presentation.PresentationTests.test_large_next_free_selected_context_and_immutable_pages_at_zero_budget) ... ok\ntest_learning_uses_small_locator_for_large_exact_history (astrofairy.tests.test_presentation.PresentationTests.test_learning_uses_small_locator_for_large_exact_history) ... ok\ntest_oversized_failed_check_batch_retains_nonzero_exit_status (astrofairy.tests.test_presentation.PresentationTests.test_oversized_failed_check_batch_retains_nonzero_exit_status) ... ok\ntest_real_effect_fact_survives_presentation_failure (astrofairy.tests.test_presentation.PresentationTests.test_real_effect_fact_survives_presentation_failure) ... ok\ntest_rfc_pointer_errors_are_fixed_safe_and_never_return_the_source (astrofairy.tests.test_presentation.PresentationTests.test_rfc_pointer_errors_are_fixed_safe_and_never_return_the_source) ... ok\ntest_scope_integrity_offsets_reuse_and_restart (astrofairy.tests.test_presentation.PresentationTests.test_scope_integrity_offsets_reuse_and_restart) ... ok\ntest_start_projection_failure_keeps_committed_recovery_identity (astrofairy.tests.test_presentation.PresentationTests.test_start_projection_failure_keeps_committed_recovery_identity) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 111.639s\n\nOK\n",
+  "input": {
+    "manifest_sha256": "dff39c2d78899789a4cb3255f1a17aa99561d28e28b41f296ca958b23631ab60",
+    "sources": 422,
+    "snapshots": 422,
+    "four_sided_preflight": true
+  },
+  "module_origin_logs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-27-1cc4219b85a6404e804d0073797d3ba0.json",
+      "sha256": "106e7ed85c8e543da5ca83944f7ae22af61cc500fe7a218dfc9aad4bd53ae7b9"
+    }
+  ],
+  "limits": "Guarded Python origins, not absolute execution/native syscall identity. SDK flag prospective only; old ambient unknown. Fixed native .test-runs in own image is distinct from TMPDIR."
+}

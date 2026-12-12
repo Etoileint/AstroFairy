@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "status": "proposed P4 engineering bounds, not adopted product Limits or measured SLO",
+  "values": {
+    "commit_bytes": 67108864,
+    "commit_records": 8192,
+    "commit_relations": 32768,
+    "commit_participants": 256,
+    "commit_existing_refs": 65536,
+    "plan_dependencies": 4096,
+    "read_scopes": 256,
+    "read_ref_depth": 64,
+    "read_ref_total": 65536,
+    "read_commit_bytes": 268435456,
+    "read_records_and_relations": 262144
+  },
+  "semantics": "Independent named limits, all conditions apply together. Participant count is the union of read and write scopes. Read depth counts cross-scope/reference expansion, not linear events within one owner stream. Reject oversized new transactions atomically, never split required atomicity or truncate. If post-effect observation recording fails, preserve unresolved original Call and report failure/unknown; do not retry the effect. Read exhaustion is explicit unavailable/partial coverage, not complete success or extra disclosure.",
+  "limits": "Counts and samples do not establish simultaneous worst-case feasibility, runtime interruption, OS resource limits, production acceptance or new performance guarantees."
+}

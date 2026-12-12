@@ -1,0 +1,328 @@
+{
+  "artifact_type": "sole_RP1_source_projection_failure_and_finite_byte_identity_repair_transcription",
+  "unit_identity": "/root/awm_recorder",
+  "current_supply_available": true,
+  "recorded_at_utc": "2026-12-12T03:11:02.521719+00:00",
+  "user_occurrence_utc": null,
+  "object": "EX-AFKG-RELEASE-PREP-001",
+  "two_exact_source_identity_checks": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/source-projection-failure.json",
+      "bytes": 4121,
+      "sha256": "f94ed63d528456257f14892ee238bf32794eac38c6cef1f2339030c74add54cb",
+      "read_level": "complete exact failure and bounded source-identity report; no linked snapshots/product/raw/index read"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/precommit-byte-identity-review-r1.json",
+      "bytes": 19249,
+      "sha256": "69fd0aab322524f5af2a506ef434ef81881efe3695737dc2627d28cfc77a3603",
+      "read_level": "complete exact failure and bounded source-identity report; no linked snapshots/product/raw/index read"
+    }
+  ],
+  "original_staging_failure": {
+    "format": 1,
+    "recorded_at": "2026-12-12T02:58:08.703406+00:00",
+    "source_manifest_sha256": "71b331112121be03722340965964ac7167e9a95869248341f55fc8aa161af216",
+    "stage": "First exact staging failed before any commit; source files not rewritten",
+    "mismatches": [
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/review-input/0540.source",
+        "original": {
+          "bytes": 11601,
+          "sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb"
+        },
+        "staged": {
+          "bytes": 11399,
+          "sha256": "7fab1461b41970ff376f1c9303a637076bfaaeb71cd12dd3a1c44aaf59a1a2b9"
+        },
+        "original_unchanged": true,
+        "original_crlf": 202
+      },
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-procurement/browser-tool-official/licenses/playwright/playwright/driver/package/LICENSE",
+        "original": {
+          "bytes": 11601,
+          "sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb"
+        },
+        "staged": {
+          "bytes": 11399,
+          "sha256": "7fab1461b41970ff376f1c9303a637076bfaaeb71cd12dd3a1c44aaf59a1a2b9"
+        },
+        "original_unchanged": true,
+        "original_crlf": 202
+      },
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-procurement/browser-tool/licenses/playwright/playwright/driver/package/LICENSE",
+        "original": {
+          "bytes": 11601,
+          "sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb"
+        },
+        "staged": {
+          "bytes": 11399,
+          "sha256": "7fab1461b41970ff376f1c9303a637076bfaaeb71cd12dd3a1c44aaf59a1a2b9"
+        },
+        "original_unchanged": true,
+        "original_crlf": 202
+      },
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-review-input-r1-v2/snapshots/docs/plans/2026-12-kernel-process-upgrade/evidence/s0-procurement/browser-tool-official/licenses/playwright/playwright/driver/package/LICENSE.source",
+        "original": {
+          "bytes": 11601,
+          "sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb"
+        },
+        "staged": {
+          "bytes": 11399,
+          "sha256": "7fab1461b41970ff376f1c9303a637076bfaaeb71cd12dd3a1c44aaf59a1a2b9"
+        },
+        "original_unchanged": true,
+        "original_crlf": 202
+      },
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-review-input-r1-v3/snapshots/docs/plans/2026-12-kernel-process-upgrade/evidence/s0-procurement/browser-tool-official/licenses/playwright/playwright/driver/package/LICENSE.source",
+        "original": {
+          "bytes": 11601,
+          "sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb"
+        },
+        "staged": {
+          "bytes": 11399,
+          "sha256": "7fab1461b41970ff376f1c9303a637076bfaaeb71cd12dd3a1c44aaf59a1a2b9"
+        },
+        "original_unchanged": true,
+        "original_crlf": 202
+      },
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-review-input-r1-v4/snapshots/docs/plans/2026-12-kernel-process-upgrade/evidence/s0-procurement/browser-tool-official/licenses/playwright/playwright/driver/package/LICENSE.source",
+        "original": {
+          "bytes": 11601,
+          "sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb"
+        },
+        "staged": {
+          "bytes": 11399,
+          "sha256": "7fab1461b41970ff376f1c9303a637076bfaaeb71cd12dd3a1c44aaf59a1a2b9"
+        },
+        "original_unchanged": true,
+        "original_crlf": 202
+      },
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-review-input-r1/snapshots/docs/plans/2026-12-kernel-process-upgrade/evidence/s0-procurement/browser-tool-official/licenses/playwright/playwright/driver/package/LICENSE.source",
+        "original": {
+          "bytes": 11601,
+          "sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb"
+        },
+        "staged": {
+          "bytes": 11399,
+          "sha256": "7fab1461b41970ff376f1c9303a637076bfaaeb71cd12dd3a1c44aaf59a1a2b9"
+        },
+        "original_unchanged": true,
+        "original_crlf": 202
+      }
+    ]
+  },
+  "finding": {
+    "id": "RP-SOURCE-F01",
+    "classification": "Release source-representation correctness defect; commit blocker before repair",
+    "original_counterexample": "Default * text=auto eol=lf transformed seven hash-bound CRLF originals from11601 bytes/202CRLF to11399 bytes/LF when entering the index. A valid-looking staged tree therefore violated the frozen source hashes. Initial staging stopped before commit; worktree source originals were retained.",
+    "source_evidence": {
+      "original_sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb",
+      "bad_index_sha256": "7fab1461b41970ff376f1c9303a637076bfaaeb71cd12dd3a1c44aaf59a1a2b9",
+      "bad_git_blob": "4ace03ddb607e2b81b92c584c8d3630e8a333b1e",
+      "independent_check": "All seven old/index pairs independently hash-checked; old bytes with CRLF replaced by LF equal index bytes exactly. Git SHA-1 object header+bad bytes recomputes the declared blob ID. This verifies supplied blob content identity, not a fresh root index read."
+    },
+    "repair": "Attribute rules unset text/eol/ident/filter/working-tree-encoding for any .source and seven semantic roots. byte_attribute_checks discovers the scope from independent fixed source-root/suffix definitions, asks real Git for effective five-attribute NUL triples and rejects missing, duplicate, unknown, failed or projecting responses. structural_checks calls it; dev/check.py is added to mypy scope.",
+    "classification_of_fix": "Same source preservation obligation and canonical developer entry; no product runtime/schema/limits/permission/support change or wholesale adoption of an external governance framework.",
+    "status": "CLOSED_FOR_FROZEN_REPAIR_COMPONENT",
+    "closure_basis": "Own five methods passed, including actual synthetic Git index comparisons of all seven original samples, all seven semantic roots and arbitrary .source, plus default LF namespace controls and effective override/response failure cases.",
+    "mechanicalization": "Permanent effective-Git-attribute guard in existing structural entry and two owner methods, supplemented by this finite independent sensitivity test. Missing attribute lines cannot define the semantic protected set away.",
+    "remaining_release_obligation": "Root exact restaging and every actual candidate index/blob comparison, final committed Git source identity and archive equality still require later actual evidence. This finite closure is not confirmation of current root index correctness."
+  },
+  "severity": "Original report has classification/commit-blocker wording but no light/medium enumeration; no recorder-invented grade",
+  "finite_semantic_checks": [
+    {
+      "criterion": "Independent discovery",
+      "result": "SUPPORTED",
+      "evidence": "BYTE_EXACT_ROOTS contains dev/vendor,dev/model_profiles,dev/viewer_sources,docs/plans,docs/optimization,docs/audit,docs/development/notes; suffix .source is independent of .gitattributes lines. project_files enumerates names before structural check; this review did not execute its forbidden full Markdown scanner."
+    },
+    {
+      "criterion": "Effective attribute coverage",
+      "result": "SUPPORTED",
+      "evidence": "Actual Git check-attr -z --stdin receives path names and all five attributes. Exact3xN triple length, trailing NUL, full expected(name,attr) set and unset values are enforced; incomplete/duplicate/unexpected/malformed/nonzero outcomes are not green."
+    },
+    {
+      "criterion": "Attribute precedence and ordinary namespace",
+      "result": "SUPPORTED",
+      "evidence": "Owner removes each required scope rule and appends each five-trait override. Independent real Git tests also apply each trait via .git/info/attributes and nested .gitattributes. Ordinary.md,docs/plans-other and future.source.txt retain LF; protected files preserve issued CRLF."
+    },
+    {
+      "criterion": "Integration and typing scope",
+      "result": "SOURCE_SUPPORTED",
+      "evidence": "structural_checks extends errors with byte_attribute_checks(ROOT, files); pyproject mypy includes dev/check.py. Full repo structural/static/hooks were not run by verifier in this increment; producer reported checks are not independent scores."
+    }
+  ],
+  "actual_effect_counts": {
+    "distinct_methods": 5,
+    "owner_methods": 2,
+    "independent_methods": 3,
+    "failures": 0,
+    "errors": 0,
+    "skip": 0,
+    "subtests_not_counted_as_new_methods": true
+  },
+  "actual_effect_start": "2026-12-12T03:05:15.940081+00:00",
+  "actual_effect_end": "2026-12-12T03:05:16.232208+00:00",
+  "window_end_and_custody": {
+    "UTC": "2026-12-12T03:05:32.202917+00:00",
+    "input_21_unchanged": true,
+    "own_image5_unchanged": true,
+    "methods": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": [],
+    "module_origins": 4,
+    "git_commands_with_complete_streams": 22,
+    "original_pairs": 7,
+    "all_original_CRLF_counts": 202,
+    "all_bad_index_CRLF_counts": 0,
+    "bad_index_blob_recomputed": "4ace03ddb607e2b81b92c584c8d3630e8a333b1e",
+    "all_seven_are_exact_CRLF_to_LF_projection": true,
+    "candidate_reaped": true,
+    "active_owned_product_session": false
+  },
+  "original_input21_and_owncopy5_guard_attributed_not_redone": true,
+  "root_final_index_blob_passed": false,
+  "root_r3_channel_as_parent_reports": {
+    "affected_owner_methods": 6,
+    "all_nontest_checks": "exit0",
+    "format_files": 753,
+    "mypy_files": 59,
+    "runtime_model_budgets": "No change reported; source/guard/typing addition only",
+    "read_level": "Current parent statement only; named primary r3 raw not supplied here, not an independent actual grade"
+  },
+  "semantic_protected_scope": [
+    "dev/vendor",
+    "dev/model_profiles",
+    "dev/viewer_sources",
+    "docs/plans",
+    "docs/optimization",
+    "docs/audit",
+    "docs/development/notes",
+    "any lowercase .source suffix"
+  ],
+  "effective_traits_unset": [
+    "text",
+    "eol",
+    "ident",
+    "filter",
+    "working-tree-encoding"
+  ],
+  "guard_not_a_substitute_for_final_git_consumer_identity": true,
+  "previous_five_baseline": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/recorder-precommit-repair-receipt.json",
+    "bytes": 19381,
+    "sha256": "769eebef38a17a7a28f197809a4dc8f61d98f196b7b038ebbf0763392693ec23"
+  },
+  "original_independent_write_as_dispatched": {
+    "chunk_id": "3c8290",
+    "exit_code": 0,
+    "attribution": "Original independent bounded report write/readback per parent; not recorder execution"
+  },
+  "actual_completed_recorder_tools": [
+    {
+      "chunk_id": "47c7fb",
+      "exit_code": 0,
+      "scope": "Exact two named failure/review originals full read and identity, no linked source/raw expansion"
+    }
+  ],
+  "write_tool": "This exact-source-guarded append/exclusive own receipt action; returned actual chunk reported separately, not fabricated before completion.",
+  "method_loading": "Retained actual full/incremental/recovery and current preparation method identities; no new blanket load or identity recheck claimed in narrow source transcription.",
+  "limits": [
+    "Current semantic scope is seven explicit roots and any lowercase .source suffix. Future authority surfaces outside those definitions need discovery/scope review; no universal classification/completeness claim.",
+    "NUL-response checks enforce current Git UTF-8 path/triple assumptions; unsupported decoding raises rather than silently producing a green result. No arbitrary hostile Git implementation or system-provider proof.",
+    "Effective current attributes are checked; actual final Git add/export/blob byte identity remains a separate required consumer check, and is not replaced by attribute syntax or this owner suite.",
+    "No release archive/fresh install/full hooks/WinCI/publication, existing13 repeats, kernel resource/browser/model effects, procurement, root Git command or old record/body read performed.",
+    "Synthetic Git copies prove this local Git behavior and guard sensitivity; not every OS/filesystem/ambient process behavior. Hash identity is not comprehension/identity/rights certification.",
+    "Source-projection failure and first bad index bytes remain unchanged; originals were not normalized or overwritten. Earlier finite reports do not silently expand to this new repair.",
+    "Recorder did not open actual7sourcepairs/21snapshots/rootindex/blob/Gitobject/ignored backup scripts/raw; those remain original author evidence levels.",
+    "No product/tests/DB/build/environment/network/Git/agent operation by recorder.",
+    "No user technical acceptance/finalC06-C08/release/commit/hooks/finalarchiveinstall signed or claimed; restage/index verification still pending.",
+    "Same original R1, no fresh/N2; all old13/workflow/S6/producer failed source and reality/23/H6 limits preserved."
+  ],
+  "no_new_user_gate_or_publication": true,
+  "records": {
+    "items": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/items.md",
+      "before_bytes": 343194,
+      "before_sha256": "6ec4f17b3b7b9b4946963d8d57be99acb1c44800c11a0d87bc421ac122c2c480",
+      "after_bytes": 345168,
+      "after_sha256": "b934730e4d896abfdd1776cbffc2a6484b3cf9a542a86756140cd76a21d60893",
+      "old_prefix_preserved": true,
+      "added_lines": [
+        2207,
+        2216
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "assignments": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/assignments.md",
+      "before_bytes": 289258,
+      "before_sha256": "c1af7208464ee6e214eac74d4220812625b2b6d0bc26a138bb07e3257041d9dd",
+      "after_bytes": 291315,
+      "after_sha256": "61722e30d1a0cc0a79b11f116ecaf7402fc5a4625f6217dc27d25bd89cfc235c",
+      "old_prefix_preserved": true,
+      "added_lines": [
+        1721,
+        1730
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "gates": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/gates.md",
+      "before_bytes": 284448,
+      "before_sha256": "eeeaaea440c24ce5c051d390fb78b7dd51f976761f676030a704ebe20dcadf96",
+      "after_bytes": 285973,
+      "after_sha256": "8d1f208d877f74a5688a6a36db216ced9c1464a860353f9a510bfda0ed13f004",
+      "old_prefix_preserved": true,
+      "added_lines": [
+        2043,
+        2051
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "reviews": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/reviews.md",
+      "before_bytes": 581697,
+      "before_sha256": "b47129eb76bd4bf73e57cac913472d5ca630444728f8098c9a7380199f750451",
+      "after_bytes": 585522,
+      "after_sha256": "362cad700df9096f301267d19c36bfc2789e21e1361dab6ebca904e3161fb3b7",
+      "old_prefix_preserved": true,
+      "added_lines": [
+        3480,
+        3493
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "trace": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/trace.md",
+      "before_bytes": 468530,
+      "before_sha256": "796c967acbc7f397d5453fe0caca4945f252d4273dcd09efdee1b8953dd3f91a",
+      "after_bytes": 470255,
+      "after_sha256": "aa9cf697507576bda195095bc122a623ed64716557f4c1f3e0ca7daaa7b8098e",
+      "old_prefix_preserved": true,
+      "added_lines": [
+        2864,
+        2872
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    }
+  },
+  "all_old_prefixes_preserved": true,
+  "format_unique": true,
+  "new_marker_unique": true,
+  "new_relative_links_checked": true,
+  "new_relative_link_count": 9,
+  "five_writes_stop_after_completion": true
+}

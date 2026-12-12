@@ -1,0 +1,20 @@
+{
+  "artifact_type": "Actual independent command/session returned record; assembly excluded",
+  "object": "AFKG-EX-S1 v1 R1",
+  "index": 45,
+  "started_at_utc": "2026-12-09T11:55:28.212Z",
+  "ended_at_utc": "2026-12-09T11:55:28.229Z",
+  "time_limit_note": "Actual outer orchestration UTC and tool wall/session time; subprocess UTC lives in bound raw native JSON.",
+  "record": {
+    "command": "write_stdin(session_id=85565, chars='', yield_time_ms=1000)",
+    "workdir": "ASTROFAIRY_ROOT",
+    "started_at": "2026-12-09T11:55:28.212Z",
+    "ended_at": "2026-12-09T11:55:28.229Z",
+    "chunk_id": "5edbed",
+    "wall_time_seconds": 0.000060412,
+    "exit_code": 0,
+    "original_token_count": 603,
+    "output": "{\"name\": \"probe-read-deadline-v4\", \"exit_code\": 0, \"elapsed_seconds\": 9.386267586960457, \"stdout\": \"{\\\"results\\\": [{\\\"case\\\": \\\"warm1s-after0.7s-work\\\", \\\"elapsed_seconds\\\": 1.0023267520591617, \\\"code\\\": \\\"deadline\\\", \\\"consumer_observed\\\": [{\\\"busy_timeout_ms\\\": 299, \\\"remaining_seconds\\\": 0.2997301450232044}], \\\"timeout_trace\\\": [\\\"PRAGMA busy_timeout = 999\\\", \\\"PRAGMA busy_timeout = 299\\\", \\\"PRAGMA busy_timeout\\\", \\\"PRAGMA busy_timeout = 299\\\"]}, {\\\"case\\\": \\\"main-early-transient-lock\\\", \\\"code\\\": \\\"source_unavailable\\\"}, {\\\"case\\\": \\\"opening-early-transient-lock\\\", \\\"code\\\": \\\"source_unavailable\\\"}, {\\\"case\\\": \\\"document-shared-deadline\\\", \\\"code\\\": \\\"deadline\\\", \\\"elapsed_seconds\\\": 1.0048907609889284}, {\\\"case\\\": \\\"document-early-lock\\\", \\\"code\\\": \\\"source_unavailable\\\", \\\"elapsed_seconds\\\": 0.0688606749754399}, {\\\"case\\\": \\\"release-reuse-and-read-purity\\\", \\\"all_existing_files_identical\\\": true, \\\"no_new_source_sidecars\\\": true}], \\\"scope\\\": \\\"real synthetic SQLite/archives, process-only bounded deadline injection, no production/model/HTTP/browser\\\", \\\"limits\\\": \\\"No hardOS scheduling or default5s production worst-case claim\\\"}\\n\", \"stderr\": \"\"}\n{\"name\": \"probe-local-budget-v4\", \"exit_code\": 0, \"elapsed_seconds\": 9.38700304494705, \"stdout\": \"eration\\\": \\\"resolve-cut\\\", \\\"code\\\": \\\"read_budget\\\"}, {\\\"limit\\\": \\\"read_scopes\\\", \\\"operation\\\": \\\"query-record\\\", \\\"code\\\": \\\"read_budget\\\"}, {\\\"limit\\\": \\\"read_ref_total\\\", \\\"operation\\\": \\\"resolve-local\\\", \\\"code\\\": \\\"read_budget\\\"}, {\\\"limit\\\": \\\"read_ref_total\\\", \\\"operation\\\": \\\"resolve-cut\\\", \\\"code\\\": \\\"read_budget\\\"}, {\\\"limit\\\": \\\"read_ref_total\\\", \\\"operation\\\": \\\"query-record\\\", \\\"code\\\": \\\"read_budget\\\"}, {\\\"limit\\\": \\\"read_commit_bytes\\\", \\\"operation\\\": \\\"resolve-local\\\", \\\"code\\\": \\\"read_budget\\\"}, {\\\"limit\\\": \\\"read_commit_bytes\\\", \\\"operation\\\": \\\"resolve-cut\\\", \\\"code\\\": \\\"read_budget\\\"}, {\\\"limit\\\": \\\"read_commit_bytes\\\", \\\"operation\\\": \\\"query-record\\\", \\\"code\\\": \\\"read_budget\\\"}, {\\\"cross_scope\\\": [1, 100, 64], \\\"outcome\\\": \\\"read_budget\\\"}, {\\\"cross_scope\\\": [2, 2, 64], \\\"outcome\\\": \\\"read_budget\\\"}, {\\\"cross_scope\\\": [2, 3, 0], \\\"outcome\\\": \\\"read_budget\\\"}, {\\\"cross_scope\\\": [2, 3, 1], \\\"outcome\\\": \\\"accepted\\\"}, {\\\"missing_index\\\": \\\"local accepted/full query integrity_failure\\\"}], \\\"exact_one_reference_scope_boundary\\\": \\\"accepted\\\", \\\"grant_or_full_history_not_expanded\\\": true}\\n\", \"stderr\": \"\"}\n"
+  },
+  "command_representation": "Project/external roots use named aliases where present; exact original argv/workdir retained in host tool chunks. Returned text is exactly what tool returned; may have bounded/truncated output. Full child stdout/stderr is separately bound in own native JSON, not inferred from console tail."
+}

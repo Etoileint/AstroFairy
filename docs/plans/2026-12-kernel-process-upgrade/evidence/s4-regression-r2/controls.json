@@ -1,0 +1,23 @@
+{
+  "step_id": "S4.01-06 affected component",
+  "name": "controls",
+  "source_inventory": "sources.json",
+  "input_inventory": "commands.json; approved MC4/S4 in s3-preimplementation plus current task",
+  "argv": [
+    "<project>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "dev.run_tests",
+    "skills/fairy/scripts/astrofairy/tests",
+    "skills/fairy/scripts",
+    "test_process_library.py"
+  ],
+  "environment": "environment.json",
+  "started_at": "2026-12-10T09:32:50.880130+00:00",
+  "ended_at": "2026-12-10T09:34:11.364532+00:00",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_adoption_does_not_activate_and_birth_pins_exact_user_source (astrofairy.tests.test_process_library.ProcessLibraryTests.test_adoption_does_not_activate_and_birth_pins_exact_user_source) ... ok\ntest_candidate_and_recommendation_cannot_be_activated (astrofairy.tests.test_process_library.ProcessLibraryTests.test_candidate_and_recommendation_cannot_be_activated) ... ok\ntest_controls_preserve_original_input_and_idempotency_without_ignoring_guards (astrofairy.tests.test_process_library.ProcessLibraryTests.test_controls_preserve_original_input_and_idempotency_without_ignoring_guards) ... ok\ntest_disabled_known_ref_is_denied_but_recorded_pin_remains_readable (astrofairy.tests.test_process_library.ProcessLibraryTests.test_disabled_known_ref_is_denied_but_recorded_pin_remains_readable) ... ok\ntest_forged_control_without_original_user_source_rolls_back (astrofairy.tests.test_process_library.ProcessLibraryTests.test_forged_control_without_original_user_source_rolls_back) ... ok\ntest_import_deduplicates_and_keeps_local_base_and_adopted_quality (astrofairy.tests.test_process_library.ProcessLibraryTests.test_import_deduplicates_and_keeps_local_base_and_adopted_quality) ... ok\ntest_new_version_and_family_disable_do_not_inherit_permission (astrofairy.tests.test_process_library.ProcessLibraryTests.test_new_version_and_family_disable_do_not_inherit_permission) ... ok\ntest_require_and_conflict_and_applicability_remain_conservative (astrofairy.tests.test_process_library.ProcessLibraryTests.test_require_and_conflict_and_applicability_remain_conservative) ... ok\ntest_revoke_then_enable_does_not_resurrect_activation (astrofairy.tests.test_process_library.ProcessLibraryTests.test_revoke_then_enable_does_not_resurrect_activation) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 80.157s\n\nOK\n",
+  "source_unchanged": true,
+  "limits": "Executor observation at exact source; not independent acceptance or user gate. Old failed/unknown observations remain."
+}

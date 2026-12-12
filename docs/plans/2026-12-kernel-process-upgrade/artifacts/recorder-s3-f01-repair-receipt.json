@@ -1,0 +1,460 @@
+{
+  "artifact_type": "S3 R2 F01 OPEN and same-wave399 repair redispatch sole recorder receipt",
+  "unit_identity": "/root/awm_recorder",
+  "role": "same user-selected sole independent recorder",
+  "current_supply_available": true,
+  "object": "AFKG-EX-S3 v1 R2 F01 repair recheck",
+  "gate": "G-AFKG-EX-S3",
+  "finding_recorded_at_utc": "2026-12-10T00:57:28.946550+00:00",
+  "probe_started_at_utc": "2026-12-10T00:56:37.593373+00:00",
+  "probe_ended_at_utc": "2026-12-10T00:56:41.579676+00:00",
+  "repair_delta_at_utc": "2026-12-10T01:18:27.137346+00:00",
+  "repair_dispatch_at_utc": "2026-12-10T01:20:20.638665+00:00",
+  "recorded_at_utc": "2026-12-10T01:22:41.577543+00:00",
+  "source_bindings": [
+    {
+      "path": "artifacts/s3-f01-repair-dispatch.json",
+      "sha256": "e3548abe02e261bb2b0686a580f7b91f5a907998e5309e1962a14dfb0255a8c3",
+      "bytes": 2988,
+      "actual_read_level": "repair/dispatch/delta/TT1 identity and state metadata, no selfcheck scores"
+    },
+    {
+      "path": "evidence/s3-verifier-r2/F-EX-S3-01-open.json",
+      "sha256": "88d32bf93ef2c857302f3db7d1e85ad6c95364ca3a2454d774b3838d0bca32eb",
+      "bytes": 5654,
+      "actual_read_level": "independent OPEN original necessary finding facts"
+    },
+    {
+      "path": "evidence/s3-verifier-r2/compound-propose-failure-v4.json",
+      "sha256": "b87aa28b2d96151406ba8cf603bce2284e35ee3a92aae8f2c9504face15373f5",
+      "bytes": 3397,
+      "actual_read_level": "independent raw counterexample necessary fact/stdout metadata only, no product rerun"
+    },
+    {
+      "path": "evidence/s3-review-input-r2-v2/manifest.json",
+      "sha256": "09a1c42b61e7a0e88c8ce4595ca65f1da32f3965a12435c24ad1eb154d925f5b",
+      "bytes": 105255,
+      "actual_read_level": "byte identity only; no399snapshot traversal"
+    },
+    {
+      "path": "artifacts/s3-review-task-r2-v2-supplement.md",
+      "sha256": "4854439c56329f3b0f9da467752bbf3e887504b2f86981653a7cd71811b2daa5",
+      "bytes": 3567,
+      "actual_read_level": "repair/dispatch/delta/TT1 identity and state metadata, no selfcheck scores"
+    },
+    {
+      "path": "artifacts/s3-source-delta-r2-v2.json",
+      "sha256": "520e5759b14f331d189a7de0f74dc50ddb73abb170de88815eba56ba81c958b4",
+      "bytes": 4035,
+      "actual_read_level": "repair/dispatch/delta/TT1 identity and state metadata, no selfcheck scores"
+    },
+    {
+      "path": "artifacts/s3-send-check-r2-v2.json",
+      "sha256": "ba77bfaf971473770e9333aa43066d304651e29705095bfea7360699bbe0fe74",
+      "bytes": 350,
+      "actual_read_level": "repair/dispatch/delta/TT1 identity and state metadata, no selfcheck scores"
+    }
+  ],
+  "four_current_methods": [
+    {
+      "document": "CLAUDE.md",
+      "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+      "bytes": 45685,
+      "actual_read_level": "current identity only, retained original complete/recovery and later FORMATS full-read lineage; no new full reread"
+    },
+    {
+      "document": ".claude/skills/awm/SKILL.md",
+      "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+      "bytes": 7866,
+      "actual_read_level": "current identity only, retained original complete/recovery and later FORMATS full-read lineage; no new full reread"
+    },
+    {
+      "document": ".claude/skills/awm/PROTOCOL.md",
+      "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+      "bytes": 14511,
+      "actual_read_level": "current identity only, retained original complete/recovery and later FORMATS full-read lineage; no new full reread"
+    },
+    {
+      "document": ".claude/skills/awm/FORMATS.md",
+      "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+      "bytes": 25477,
+      "actual_read_level": "current identity only, retained original complete/recovery and later FORMATS full-read lineage; no new full reread"
+    }
+  ],
+  "retained_loading_pointer": {
+    "path": "artifacts/s3-recorder-supply.json",
+    "sha256": "ffc2cb4e1abb5316249932a5eb92fb9f6e981756a37ccdcda3bda8f0caaed879",
+    "level": "retained original full/recovery and later FORMATS actual read; current identity only"
+  },
+  "previous_receipt": {
+    "path": "artifacts/recorder-s3-r1-r2-receipt.json",
+    "sha256": "3c0100a9ed7f50ae4245119e7dc77edecff920a10d2c43393cc08775af4f9af7"
+  },
+  "actual_tools": [
+    {
+      "chunk": "86b0d7",
+      "exit_code": 0,
+      "scope": "repair redispatch administrative original"
+    },
+    {
+      "chunk": "389261",
+      "exit_code": 0,
+      "scope": "six bound sources, OPEN/necessary raw fact/repair-delta-TT1 metadata, four method and old five identities"
+    }
+  ],
+  "finding": {
+    "id": "F-EX-S3-01",
+    "severity": "中等",
+    "current_status": "OPEN",
+    "single_claim_cluster": "Public compound proposal partial-commit notification loses already retained candidate identity",
+    "impact": "Caller cannot identify the retained candidate from the failure and may treat operation as rolled back/retry propose, producing another version. Existing candidate facts remain intact; no current loss/corruption or external side-effect duplication proven.",
+    "mechanization": {
+      "classification": "可机械化",
+      "destination": "Owner regression for public compound propose: real later child failure after prior Package Commit must report partial state/existing candidate identity and child phase accurately; validate/ref recovery must not re-propose. Preserve raw failure."
+    },
+    "owner": "executor/root supplies owner regression and repair; original verifier actual same-case/recovery/impact recheck; recorder facts; user arbiter",
+    "closure_not_received": true
+  },
+  "raw_necessary_facts": {
+    "status": "observed",
+    "actual_command": "assets propose FILE",
+    "real_package_commit": "39ec0db03cbe51c9790491bb35390e13534dad0060b8860d920f60197c349ced",
+    "retained_package_ref": "2b6933c5560ae1416dc3bf65759eb5410fc4199084dbebee088cfef1a1539d6c",
+    "retained_package_version": 1,
+    "retained_package_count": 1,
+    "validation_child_count": 0,
+    "public_handler_error": {
+      "error": "storage_failed",
+      "message": "The recorded-state transaction failed and was rolled back",
+      "details": {
+        "transaction": "body",
+        "commit": "not_committed",
+        "committed": false,
+        "sqlite_code": 1811,
+        "sqlite_name": "SQLITE_CONSTRAINT_TRIGGER",
+        "rollback": {
+          "state": "rolled_back"
+        }
+      }
+    },
+    "package_ref_present_in_error": false,
+    "boundary": "Actual public command handler with real SQLite trigger failure; no real HTTP/model. Factory supplies actual Workshop only, no product method result mocked."
+  },
+  "source_delta_metadata": {
+    "changed_original_files": [
+      {
+        "path": "docs/guides/operation.md",
+        "before": {
+          "bytes": 23270,
+          "sha256": "ea872ab020d79c3e3725f021cb7c595dd3b5cd669f24260f0565371d66f9feb2"
+        },
+        "after": {
+          "bytes": 24104,
+          "sha256": "f3256c29dbca56cdb24cdc796a5c20a1aaf24c34aaf8ec2942d2271b2befdbbb"
+        }
+      },
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-regression-scope.json",
+        "before": {
+          "bytes": 131413,
+          "sha256": "31f3e7d0020d65f2a1154d386a40685211028ddeddd6fdeee4a35c1d6805c240"
+        },
+        "after": {
+          "bytes": 133409,
+          "sha256": "4a9e7da855f13c5774b40ba647b42f74eaa92ab123e277b914f3d5334c57914a"
+        }
+      },
+      {
+        "path": "skills/fairy/references/host.md",
+        "before": {
+          "bytes": 16081,
+          "sha256": "c526456eb60a79ba7022e08f8335ef4f93fc8a5a8cd85d6b4624401b65d010da"
+        },
+        "after": {
+          "bytes": 16842,
+          "sha256": "1753da96bd7ba789d7af37990db2749245ea408366b9ce9cc65e228f083893e1"
+        }
+      },
+      {
+        "path": "skills/fairy/references/learning.md",
+        "before": {
+          "bytes": 5120,
+          "sha256": "96684ddda2d6888fee0561050f901336b0caf84b4c708c1194328b367c1a161c"
+        },
+        "after": {
+          "bytes": 5497,
+          "sha256": "97c8d7eaf6c381e58dc482bd5212c1f264b3e24848ab42171bcaf2dc15c8032e"
+        }
+      },
+      {
+        "path": "skills/fairy/scripts/astrofairy/_cli.py",
+        "before": {
+          "bytes": 15366,
+          "sha256": "bb3614342a7c8e95023035502e3f2d96fa707c5cea8e43f8296607543c62fbdf"
+        },
+        "after": {
+          "bytes": 17668,
+          "sha256": "e51371d1556f09b91cee92286136b7263bba563ab25b611b3bf964fb7aefb5ee"
+        }
+      },
+      {
+        "path": "skills/fairy/scripts/astrofairy/_library.py",
+        "before": {
+          "bytes": 9910,
+          "sha256": "6f76ece80877c5558385dff511495496bd5f2dd0311c47777bcfc94f6c926d8b"
+        },
+        "after": {
+          "bytes": 10542,
+          "sha256": "93c7ce2a2a12ba16ffd578cd88d3907e5003993a0568ad576d29285787416bf7"
+        }
+      },
+      {
+        "path": "skills/fairy/scripts/astrofairy/_presentation.py",
+        "before": {
+          "bytes": 6391,
+          "sha256": "6ac1c9fa7b2b78ad75751f2eac9c0ab18c4f406773415901f1f01d075cfd3b7f"
+        },
+        "after": {
+          "bytes": 7145,
+          "sha256": "2edbcfbaf9ceeb887008da94e5a100e0a6de5e0e97bf93c53314aa6a2179a0ab"
+        }
+      },
+      {
+        "path": "skills/fairy/scripts/astrofairy/_task_learning.py",
+        "before": {
+          "bytes": 10765,
+          "sha256": "0bd5423e1f5f3b0502b3efc0ed4800e2c78f8e96d24bb4ce596667e769cc3d2c"
+        },
+        "after": {
+          "bytes": 12016,
+          "sha256": "3c2cc6e2af4602e1d4f5ee0f74c36d9adf1da339ad63930a3a07a4f2f4f5f02c"
+        }
+      },
+      {
+        "path": "skills/fairy/scripts/astrofairy/tests/test_cli.py",
+        "before": {
+          "bytes": 6262,
+          "sha256": "ec395620b9c8cfcab3c9ca9bdc3f5adb07748619c95727c5dc0cef3c596a51f7"
+        },
+        "after": {
+          "bytes": 13541,
+          "sha256": "eb9b75ea0ef3f6b9e36eb69b0bce432fc2ed1c4c279f6ca845b8f0a0934619b3"
+        }
+      }
+    ],
+    "unchanged_original_files": 385,
+    "added_files": 5,
+    "current_input_count": 399,
+    "actual_impact_independent_check_pending": true
+  },
+  "wave_accounting": {
+    "wave": "R2",
+    "input_revision": "v2/399",
+    "F01_actual_new_product_claim_cluster_retained": true,
+    "repair_does_not_reset_to_zero": true,
+    "not_third_wave": true,
+    "final_R2_cluster_total_and_conclusion_pending": true
+  },
+  "records": {
+    "items": {
+      "path": "records/items.md",
+      "before_sha256": "146ca8262b01ad43240e096c0bd2231272eee6d14914e6cefd9600b48cd5e366",
+      "before_bytes": 165447,
+      "after_sha256": "85527f19361d0c71e7fb0fc825b0ec3cb86e1ec34ef090101bf399d4504b6c2d",
+      "after_bytes": 167745,
+      "old_prefix_preserved": true,
+      "prefix_sha256": "146ca8262b01ad43240e096c0bd2231272eee6d14914e6cefd9600b48cd5e366",
+      "added_lines": [
+        1286,
+        1302
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "assignments": {
+      "path": "records/assignments.md",
+      "before_sha256": "38cbf928189ee3f2ad492b248657483962b7bfa551baf63d281adbf39874d7e1",
+      "before_bytes": 111164,
+      "after_sha256": "7b390fd909f5a4b2a092c37c45ab791a2a86c43420200b83196bd2b9abd77f74",
+      "after_bytes": 113605,
+      "old_prefix_preserved": true,
+      "prefix_sha256": "38cbf928189ee3f2ad492b248657483962b7bfa551baf63d281adbf39874d7e1",
+      "added_lines": [
+        844,
+        860
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "gates": {
+      "path": "records/gates.md",
+      "before_sha256": "f00ac28fa7620cd13c5160481b5aaee413f2988bea053c987d8c027a60923552",
+      "before_bytes": 128528,
+      "after_sha256": "72a3ad8d4411486ddd6a944a31bb2aa1f84139d3d40e0410a92dc748efe30159",
+      "after_bytes": 130192,
+      "old_prefix_preserved": true,
+      "prefix_sha256": "f00ac28fa7620cd13c5160481b5aaee413f2988bea053c987d8c027a60923552",
+      "added_lines": [
+        1199,
+        1213
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "reviews": {
+      "path": "records/reviews.md",
+      "before_sha256": "e30918d1b5b7d3fe54a98c7e20f3c626b6fbcb4cfcf0616f6a4ed7f27a2f47cd",
+      "before_bytes": 240501,
+      "after_sha256": "de63bcacbe766451573063b0f4e940e33bf43517bfb23dc7ad253bfb8e539179",
+      "after_bytes": 247072,
+      "old_prefix_preserved": true,
+      "prefix_sha256": "e30918d1b5b7d3fe54a98c7e20f3c626b6fbcb4cfcf0616f6a4ed7f27a2f47cd",
+      "added_lines": [
+        1817,
+        1848
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "trace": {
+      "path": "records/trace.md",
+      "before_sha256": "36de1530053af1360789c992e0aa6ff7f4c42b92af68cf1da7b3b719fca08565",
+      "before_bytes": 200465,
+      "after_sha256": "50807259b22bc5ef62cbf8382f5ed9b97c45d5312e17bd051518795b1b3b8032",
+      "after_bytes": 204141,
+      "old_prefix_preserved": true,
+      "prefix_sha256": "36de1530053af1360789c992e0aa6ff7f4c42b92af68cf1da7b3b719fca08565",
+      "added_lines": [
+        1449,
+        1474
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    }
+  },
+  "new_relative_links_checked": [
+    {
+      "record": "items",
+      "target": "../evidence/s3-verifier-r2/F-EX-S3-01-open.json",
+      "exists": true
+    },
+    {
+      "record": "items",
+      "target": "../evidence/s3-verifier-r2/compound-propose-failure-v4.json",
+      "exists": true
+    },
+    {
+      "record": "items",
+      "target": "../artifacts/s3-f01-repair-dispatch.json",
+      "exists": true
+    },
+    {
+      "record": "assignments",
+      "target": "../evidence/s3-verifier-r2/F-EX-S3-01-open.json",
+      "exists": true
+    },
+    {
+      "record": "assignments",
+      "target": "../evidence/s3-verifier-r2/compound-propose-failure-v4.json",
+      "exists": true
+    },
+    {
+      "record": "assignments",
+      "target": "../artifacts/s3-f01-repair-dispatch.json",
+      "exists": true
+    },
+    {
+      "record": "gates",
+      "target": "../evidence/s3-verifier-r2/F-EX-S3-01-open.json",
+      "exists": true
+    },
+    {
+      "record": "gates",
+      "target": "../evidence/s3-verifier-r2/compound-propose-failure-v4.json",
+      "exists": true
+    },
+    {
+      "record": "gates",
+      "target": "../artifacts/s3-f01-repair-dispatch.json",
+      "exists": true
+    },
+    {
+      "record": "reviews",
+      "target": "../evidence/s3-verifier-r2/F-EX-S3-01-open.json",
+      "exists": true
+    },
+    {
+      "record": "reviews",
+      "target": "../evidence/s3-verifier-r2/compound-propose-failure-v4.json",
+      "exists": true
+    },
+    {
+      "record": "reviews",
+      "target": "../artifacts/s3-f01-repair-dispatch.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/s3-verifier-r2/F-EX-S3-01-open.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/s3-verifier-r2/compound-propose-failure-v4.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../artifacts/s3-f01-repair-dispatch.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../artifacts/s3-f01-repair-dispatch.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/s3-verifier-r2/F-EX-S3-01-open.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/s3-verifier-r2/compound-propose-failure-v4.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/s3-review-input-r2-v2/manifest.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../artifacts/s3-review-task-r2-v2-supplement.md",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../artifacts/s3-source-delta-r2-v2.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../artifacts/s3-send-check-r2-v2.json",
+      "exists": true
+    }
+  ],
+  "source_originals_unchanged_after_append": true,
+  "gate_state": "PENDING_USER",
+  "S4_authorized": false,
+  "limits": [
+    "Factual transcription only, no product/test/snapshot/parent selfcheck or old opinion read; no product tool run",
+    "Independent raw stdout read only as explicitly authorized necessary counterexample facts; old probe source/body and other raw failures not opened",
+    "Repair supplied is not independent closure; current F01 medium OPEN until actual independent recheck",
+    "R1 old393 scores retained historical, not399 current quality claims; 9changed385unchanged is original delta metadata not recorder actual impact ruling",
+    "Two existing commits remain; no invented atomicity/lifecycle/permission or S4 full import acceptance",
+    "No new role/new-agent/environment/SDK/HTTP/browser/model/Git/external write; original same-AI/platform/resources/no external anchor and native ambient unknown retained"
+  ],
+  "python_version": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:39:32) [GCC 14.3.0]",
+  "model_version": "unknown"
+}

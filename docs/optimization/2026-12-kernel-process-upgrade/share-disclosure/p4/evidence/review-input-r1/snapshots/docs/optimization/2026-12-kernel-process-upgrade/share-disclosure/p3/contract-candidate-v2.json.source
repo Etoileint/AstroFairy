@@ -1,0 +1,136 @@
+{
+  "candidate": "AFKG-SH-P3-v2",
+  "status": "DRAFT_NOT_PRODUCT_OR_MC",
+  "schema_policy": "closed exact fields; named existing H/U/RecordRef/NAME/text and LIMITS validators reused; duplicate keys/bool-as-int rejected by existing mechanisms",
+  "offer": {
+    "fields": {
+      "format": "literal 1",
+      "store": "U",
+      "model": "H",
+      "nonce": "U generated per prepare, not a Package field",
+      "package": "exact local asset.package RecordRef",
+      "bundle_ref": "H of entire canonical Bundle2",
+      "purpose": "nonempty bounded text"
+    },
+    "identity": "H(canonical(offer)); content-only, not an approval fact"
+  },
+  "command": {
+    "op": "assets.disclosure",
+    "required": [
+      "offer_ref",
+      "decision",
+      "privacy",
+      "text",
+      "message_id",
+      "expected_control"
+    ],
+    "optional": [],
+    "decision": [
+      "allow",
+      "deny",
+      "revoke"
+    ],
+    "privacy": [
+      "clear",
+      "restricted",
+      "unknown"
+    ],
+    "offer_ref": "H",
+    "text": "complete actual user original bounded text, not model summary",
+    "message_id": "required stable NAME from actual user input relay",
+    "expected_control": "RecordRef|null; current per-offer disclosure head"
+  },
+  "record": {
+    "kind": "asset.disclosure",
+    "owner": "same Library Owner as exact package occurrence",
+    "format": 1,
+    "fields": {
+      "offer_ref": "H",
+      "decision": "allow|deny|revoke",
+      "privacy": "clear|restricted|unknown",
+      "text": "exact command.text"
+    },
+    "raw_input": "existing content record of canonical command, via based_on",
+    "offer_content": "existing content record of canonical Offer; registered typed refs and blob roots decoded by same domain codec",
+    "writers": [
+      "disclose"
+    ],
+    "safe_display": "management-only full original text; ordinary Task/viewer grant must not gain Library history",
+    "export_category": "local control fact, not part of portable Bundle",
+    "policy": "trusted disclosure-control-v1 checks raw input/Offer/typed roles/birth head and roots; no code or policy from asset text"
+  },
+  "relations": [
+    {
+      "role": "based_on",
+      "source": "new asset.disclosure",
+      "target": "same-batch original-input content",
+      "cardinality": "exactly 1",
+      "anchor": "same new asset.disclosure",
+      "owner": "anchor Library owner"
+    },
+    {
+      "role": "disclosure_offer",
+      "source": "new asset.disclosure",
+      "target": "same-batch offer content",
+      "cardinality": "exactly 1",
+      "anchor": "same new asset.disclosure",
+      "owner": "anchor Library owner"
+    },
+    {
+      "role": "package",
+      "source": "new asset.disclosure",
+      "target": "exact Offer.package asset.package",
+      "cardinality": "exactly 1",
+      "anchor": "same new asset.disclosure",
+      "owner": "anchor Library owner"
+    }
+  ],
+  "head": {
+    "slot": "d.<offer_ref>",
+    "expected": "command.expected_control",
+    "next": "new disclosure Ref",
+    "basis": [
+      "same-batch original-input content",
+      "same-batch offer content",
+      "exact package occurrence"
+    ],
+    "authority": "existing Store.commit, same Library write footprint, no Task source write"
+  },
+  "ports": {
+    "prepare_share": "(package_ref, purpose, trusted_read_context) -> offer_ref + full bounded review document",
+    "disclosure": "(canonical command, trusted actual-user relay, trusted_read_context=None) -> decision Ref + duplicate/current_effective; allow requires non-None fresh context; deny/revoke do not require source reread or clear",
+    "export": "(decision Ref, fresh trusted_read_context) -> exact canonical Bundle bytes; no file-write success fact",
+    "cli_export": "explicit decision Ref + host-authorized out path, exclusive create; no overwrite or blind retry"
+  },
+  "admission_order": [
+    "validate sizes/schema/source/model/store and trusted caller role",
+    "for decision command: identify message_id across registered Library original user controls before current-effect tests; exact replay returns original fact plus current effect without changing head",
+    "decode Offer + exact package/bundle through single Codec and registered roots/typed relations",
+    "for allow/export: independent read grant resolves every required local evidence record, collect only direct declared blob identities, deterministically reproduce full Bundle; byte hash and actual bytes must match frozen bundle",
+    "for allow: B01 trusted contextual privacy judgment clear + explicit whole-object user consent; known restricted/unknown fail closed",
+    "compare exact current per-offer head/expected; decision only one same-owner Commit with original command and typed roots",
+    "for export: final fresh coherent read admission observes supplied decision as current allow/clear, no stale-preview cut; copy only already-verified exact bytes",
+    "file adapter requires separate current host path permission; exclusive-create and verify/fsync; report actual outcome only"
+  ],
+  "lifetime": "fixed offer/store/model/purpose/representation, until explicit deny/revoke/current head change or required grant/context fails; repeat reads of identical allowed bytes allowed, no new publication or changed object",
+  "restore": "history stays original; no automatic export, imports never import this permission. Restored selected history can contain old allow; without external rollback anchor cannot prove unseen revocation absent. Fresh grants/host disclosure policy still required; do not promise anti-rollback.",
+  "privacy_boundary": "B01 is proposed guarantee-interface clarification requiring explicit user decision; not adopted by prior P1/P2 approvals or this draft",
+  "active_product_versions_changed": false,
+  "trusted_context_contract": {
+    "issuer": "trusted adapter, separately authorized management home access or existing fixed Task GraphRead; never a JSON-selected principal/grant",
+    "read": "resolve exact granted local Ref, supply only trusted declared direct blob identities under one shared operation Budget/deadline",
+    "privacy": "supply current clear/restricted/unknown from trusted contextual assessment, not by reusing old allow as proof",
+    "withholding": "no issuer or unknown/current restriction -> refuse",
+    "cli": "management command itself must be authorized by host; arbitrary shell/file access is host authority, not an inner Task grant",
+    "consistency": "issuer supplies a context valid for this admission; snapshot judgment is as-of that admission, not atomic proof of external reality; if stability/authority cannot be established refuse",
+    "decision_port": "allow must receive this context explicitly, valid for admission, and use its independently authorized source reader/current B01 judgment/shared Budget-deadline; actual-user relay supplies only provenance/original input, never implicit read or privacy authority. deny/revoke may use None; no source reread requirement."
+  },
+  "candidate_versions": {
+    "protocol": "12 -> 13 proposed",
+    "model": "manifest layout1 remains; new trusted definitions produce new model H",
+    "store": "layout11 unchanged; unknown/old model rejected, no migration",
+    "backup": "layout2 unchanged; new typed roots and current model required",
+    "Package_Bundle_Profile": "2/2/1 unchanged",
+    "Offer": "new1"
+  }
+}

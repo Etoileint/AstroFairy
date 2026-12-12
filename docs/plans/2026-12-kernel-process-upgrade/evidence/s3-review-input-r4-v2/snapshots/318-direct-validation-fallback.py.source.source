@@ -1,0 +1,53 @@
+from __future__ import annotations
+
+import io
+import json
+import os
+from contextlib import nullcontext
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from astrofairy import Workshop, _cli
+from astrofairy.tests._support import LiteralSearch
+
+base = Path(os.environ['AFKG_VERIFIER_RUN_ROOT'])
+rows = []
+for fallback in [False, True]:
+    home = base/('direct-validation-fallback-'+str(fallback))
+    home.mkdir(mode=0o700, exist_ok=False)
+    work = Workshop(home, search=LiteralSearch(home))
+    ref = work.library.propose({'name': 'direct-validation-recovery', 'scope': 'personal', 'kind': 'guide',
+        'summary': 'Keep known child after current failure', 'tags': ['verifier'], 'content': 'Synthetic passive data',
+        'evidence': [{'id': 'external', 'type': 'external', 'source': 'Synthetic fixture', 'note': 'Not local proof'}]})
+    original_mkdir = Path.mkdir
+    def refuse_workspace(path, *args, **kwargs):
+        if path.parent == home/'workspaces':
+            raise PermissionError('Controlled actual workspace failure after validation child Commit')
+        return original_mkdir(path, *args, **kwargs)
+    output = io.BytesIO()
+    try:
+        with patch.object(_cli, 'Workshop', return_value=nullcontext(work)), patch.object(_cli.sys, 'stdout', SimpleNamespace(buffer=output)), patch.object(Path, 'mkdir', refuse_workspace):
+            if fallback:
+                with patch.object(_cli, 'encode_response', side_effect=OSError('Controlled encoding/projection boundary failure')):
+                    status = _cli.main(['--home', str(home), 'assets', 'validate', ref])
+            else:
+                status = _cli.main(['--home', str(home), 'assets', 'validate', ref])
+        result = json.loads(output.getvalue())
+        children = [r for r in work.store.graph().records() if r['kind'] == 'task.created']
+        assert status == 1 and len(children) == 1
+        child = children[0]['owner']['id']
+        assert not (home/'workspaces'/child).exists()
+        assert work.state(child).seq == 1 and work.library.status(ref) == 'candidate'
+        assert child not in {'c'*32, 'd'*32}
+        if not fallback:
+            assert result['details']['task'] == child and result['details']['committed'] is True
+        rows.append({'forced_response_fallback': fallback, 'status': status,
+                     'candidate_ref': ref, 'actual_committed_child': child,
+                     'actual_child_commit': children[0]['ref']['commit'],
+                     'known_child_identity_retained_in_response': child in json.dumps(result),
+                     'public_main_result': result})
+    finally:
+        work.store.close()
+print(json.dumps({'status': 'observed', 'rows': rows,
+    'boundary': 'Real direct CLI assets validate, candidate and child Commit, actual workspace PermissionError; separate forced encode-response OSError tests implemented fallback. No short-response natural disk failure claim, no mocked product result.'}, ensure_ascii=False))

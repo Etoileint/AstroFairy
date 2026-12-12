@@ -1,0 +1,299 @@
+from __future__ import annotations
+
+import copy
+import json
+import unittest
+from dataclasses import replace
+from pathlib import Path
+from typing import Any
+from unittest.mock import Mock, patch
+
+from astrofairy._contracts import canonical, digest
+from astrofairy._errors import FairyError
+from astrofairy._graph import (
+    Commit,
+    expand_reference,
+    library_slot,
+    model_identity,
+    model_manifest,
+    parse_commit,
+    validate,
+)
+from astrofairy._library import Library
+from astrofairy._library_codec import disclosure_roots
+from astrofairy._library_policy import LibraryView, control_command, control_kinds, control_operation
+from astrofairy._limits import LIMITS
+from astrofairy._record_codecs import CodecContext, codec_kinds, verify_record
+
+STORE = "b" * 32
+OWNER = {"type": "library", "scope": "personal"}
+PACKAGE = {"store": STORE, "commit": "c" * 64, "key": "package"}
+
+
+def fixture() -> tuple[dict[str, Any], list[dict[str, Any]], CodecContext, dict[str, Any]]:
+    offer = {
+        "format": 1,
+        "store": STORE,
+        "model": model_identity(),
+        "nonce": "d" * 32,
+        "package": PACKAGE,
+        "bundle_ref": "e" * 64,
+        "purpose": "Share this exact package",
+    }
+    offer_bytes = canonical(offer)
+    command = {
+        "op": "assets.disclosure",
+        "offer_ref": digest(offer_bytes),
+        "decision": "allow",
+        "privacy": "clear",
+        "text": "User text contains an unrelated hash " + "f" * 64,
+        "message_id": "original-message",
+        "expected_control": None,
+    }
+    command_bytes = canonical(command)
+    blobs = {digest(command_bytes): command_bytes, digest(offer_bytes): offer_bytes}
+    records = [
+        {
+            "key": "decision",
+            "owner": OWNER,
+            "kind": "asset.disclosure",
+            "format": 1,
+            "value": {key: command[key] for key in ("offer_ref", "decision", "privacy", "text")},
+        },
+        {
+            "key": "input",
+            "owner": OWNER,
+            "kind": "content",
+            "format": 1,
+            "value": {"ref": digest(command_bytes), "bytes": len(command_bytes)},
+        },
+        {
+            "key": "offer",
+            "owner": OWNER,
+            "kind": "content",
+            "format": 1,
+            "value": {"ref": digest(offer_bytes), "bytes": len(offer_bytes)},
+        },
+    ]
+    relations = [
+        {
+            "key": role,
+            "kind": "asset.disclosure." + role,
+            "format": 1,
+            "anchor": {"local": "decision"},
+            "source": {"local": "decision"},
+            "target": target,
+            "value": {},
+        }
+        for role, target in [
+            ("based_on", {"local": "input"}),
+            ("disclosure_offer", {"local": "offer"}),
+            ("package", PACKAGE),
+        ]
+    ]
+    body = {
+        "format": 1,
+        "model": model_identity(),
+        "store": STORE,
+        "nonce": "a" * 32,
+        "footprints": [{"owner": OWNER, "access": "write", "expected_head": None, "next_seq": 1}],
+        "records": records,
+        "relations": relations,
+        "heads": [
+            {
+                "owner": OWNER,
+                "slot": "d." + command["offer_ref"],
+                "expected": None,
+                "next": {"local": "decision"},
+                "basis": [{"local": "input"}, {"local": "offer"}, PACKAGE],
+            }
+        ],
+    }
+    commit = parse_commit(body)
+    expanded = {
+        record["key"]: {**record, "ref": commit.reference(record["key"]).value()} for record in records
+    }
+    expanded["package"] = {
+        "kind": "asset.package",
+        "owner": OWNER,
+        "value": {"package_ref": "f" * 64},
+        "ref": PACKAGE,
+    }
+    edges = [
+        {
+            **edge,
+            **{
+                key: expand_reference(edge[key], STORE, commit.digest)
+                for key in ("anchor", "source", "target")
+            },
+        }
+        for edge in relations
+    ]
+    context = CodecContext(
+        read=blobs.__getitem__,
+        resolve=lambda ref: expanded[ref["key"]],
+        home=Path(),
+        history_at=None,
+        commit_at=lambda _identity: commit,
+    )
+    return expanded["decision"], edges, context, command
+
+
+class DisclosureContractTests(unittest.TestCase):
+    def test_closed_schemas_registry_roles_and_budget_names(self) -> None:
+        model = model_manifest()
+        registry = model["policies"]["library_user_controls"]
+        self.assertEqual(control_kinds(), {"asset.choice", "asset.activation", "asset.disclosure"})
+        self.assertTrue(control_kinds().issubset(codec_kinds()))
+        self.assertEqual(control_operation("asset.disclosure"), "assets.disclosure")
+        self.assertTrue(registry["asset.disclosure"]["message_id_required"])
+        self.assertFalse(registry["asset.choice"]["message_id_required"])
+        for role in ("based_on", "disclosure_offer", "package"):
+            definition = model["relations"]["asset.disclosure." + role]
+            self.assertEqual((definition["minimum"], definition["maximum"]), (1, 1))
+        for field in model["policies"]["disclosure-control-v1"]["budget_consumers"]:
+            self.assertGreater(getattr(LIMITS, field), 0)
+        self.assertEqual(library_slot("d", {"offer_ref": "a" * 64}), "d." + "a" * 64)
+        with self.assertRaises(FairyError):
+            library_slot("d", {"package_ref": "a" * 64})
+
+    def test_exact_typed_roots_do_not_scan_original_text(self) -> None:
+        record, edges, context, command = fixture()
+        references, blobs = disclosure_roots(record, edges, context)
+        self.assertEqual(references, [PACKAGE])
+        self.assertEqual(blobs, {digest(canonical(command)), command["offer_ref"], "e" * 64})
+        self.assertNotIn("f" * 64, blobs)
+        self.assertEqual(control_command("assets.disclosure", command), command)
+
+    def test_original_command_is_closed_and_requires_explicit_identity(self) -> None:
+        _record, _edges, _context, command = fixture()
+        for field in command:
+            candidate = copy.deepcopy(command)
+            del candidate[field]
+            with self.subTest(missing=field), self.assertRaises(FairyError):
+                control_command("assets.disclosure", candidate)
+        for field, value in [
+            ("extra", True),
+            ("offer_ref", "legacy"),
+            ("decision", "enable"),
+            ("privacy", "safe"),
+            ("message_id", "unstable identity"),
+            ("expected_control", {"local": "prior"}),
+            ("text", ""),
+        ]:
+            with self.subTest(field=field), self.assertRaises(FairyError):
+                control_command("assets.disclosure", {**command, field: value})
+
+    def test_offer_is_closed_and_validates_each_typed_path(self) -> None:
+        record, _edges, context, _command = fixture()
+        offer = json.loads(context.read(record["value"]["offer_ref"]))
+        validate("DisclosureOffer", offer)
+        for field, value in [
+            ("extra", True),
+            ("format", True),
+            ("store", "wrong"),
+            ("model", "wrong"),
+            ("nonce", "wrong"),
+            ("bundle_ref", "wrong"),
+            ("package", {"local": "package"}),
+            ("purpose", ""),
+        ]:
+            with self.subTest(field=field), self.assertRaises(FairyError):
+                validate("DisclosureOffer", {**offer, field: value})
+
+    def test_structural_binding_rejects_wrong_owner_roles_content_and_head(self) -> None:
+        for defect in (
+            "owner",
+            "package_owner",
+            "package_kind",
+            "role",
+            "anchor",
+            "source",
+            "command_size",
+            "command_hash",
+            "value",
+            "head",
+            "basis",
+            "expected",
+        ):
+            record, edges, context, _command = fixture()
+            if defect == "owner":
+                record["owner"] = {"type": "library", "scope": "team"}
+            elif defect.startswith("package_"):
+                context.resolve(PACKAGE)["owner" if defect == "package_owner" else "kind"] = (
+                    {"type": "library", "scope": "team"} if defect == "package_owner" else "content"
+                )
+            elif defect == "role":
+                edges.pop()
+            elif defect in {"anchor", "source"}:
+                edges[0][defect] = PACKAGE
+            elif defect.startswith("command_"):
+                source = context.resolve(next(e["target"] for e in edges if e["kind"].endswith("based_on")))
+                source["value"]["bytes" if defect == "command_size" else "ref"] = (
+                    0 if defect == "command_size" else "f" * 64
+                )
+                if defect == "command_hash":
+                    context = replace(context, read=lambda _ref: b"{}")
+            elif defect == "value":
+                record["value"]["privacy"] = "restricted"
+            else:
+                body = context.commit_at(record["ref"]["commit"]).value()
+                head = body["heads"][0]
+                if defect == "head":
+                    head["slot"] = "d." + "f" * 64
+                elif defect == "basis":
+                    head["basis"] = []
+                else:
+                    head["expected"] = PACKAGE
+                context = replace(context, commit_at=lambda _ref, body=body: Commit(canonical(body)))
+            with self.subTest(defect=defect), self.assertRaises(FairyError):
+                disclosure_roots(record, edges, context)
+
+    def test_new_fact_and_adapter_fail_closed_until_domain_integration(self) -> None:
+        record, edges, context, command = fixture()
+        with self.assertRaises(FairyError) as caught:
+            verify_record(record, edges, context)
+        self.assertEqual(caught.exception.code, "not_ready")
+        self.assertFalse(context.verified_library)
+        self.assertFalse(context.verifying_library)
+        with self.assertRaises(FairyError) as caught:
+            Library.__new__(Library).control("assets.disclosure", command)
+        self.assertEqual(caught.exception.code, "not_ready")
+
+    def test_same_owner_message_collision_crosses_control_kinds_before_effect_checks(self) -> None:
+        _record, _edges, _context, disclosure = fixture()
+        command = {
+            "op": "assets.choice",
+            "target": {"scope": "personal", "name": "example"},
+            "decision": "enable",
+            "text": "Enable this family",
+            "expected_control": None,
+            "message_id": disclosure["message_id"],
+        }
+        history, view, store = Mock(), Mock(), Mock()
+        history.records.return_value = [{"owner": OWNER, "kind": "asset.disclosure", "ref": PACKAGE}]
+        view.source_command.return_value = disclosure
+        view.control.side_effect = AssertionError("Current effect checks ran before message identity checks")
+        store.commit.side_effect = lambda build, **_kwargs: build(history)
+        library = Library(store)
+        with patch.object(library, "view", return_value=view), self.assertRaises(FairyError) as caught:
+            library.control("assets.choice", command)
+        self.assertEqual(caught.exception.code, "conflict")
+        view.control.assert_not_called()
+
+    def test_message_registry_does_not_expand_selection_to_disclosure(self) -> None:
+        class History:
+            @staticmethod
+            def record(_ref: dict[str, Any]) -> dict[str, Any]:
+                return {"kind": "asset.disclosure", "value": {"decision": "allow"}}
+
+        view = LibraryView.__new__(LibraryView)
+        view.history = History()
+        view._heads = {"personal": {"d." + "a" * 64: PACKAGE}}
+        view._scope = None
+        view.packages = {}
+        self.assertEqual(view.selection_records(), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

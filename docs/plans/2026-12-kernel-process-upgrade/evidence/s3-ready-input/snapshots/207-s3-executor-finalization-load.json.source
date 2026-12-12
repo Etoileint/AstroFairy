@@ -1,0 +1,30 @@
+{
+  "object": "AFKG-EX-S3 v1 gate preparation",
+  "unit": "/root",
+  "role": "executor/admin only; arbiter remains user",
+  "recorded_at_utc": "2026-12-10T00:26:17.443745+00:00",
+  "original_loading_lineage": "artifacts/s3-executor-load.json; original complete core-method lineage retained, unchanged SHA",
+  "incremental_original_reads": [
+    {
+      "document": ".claude/skills/awm/CONVERGENCE.md",
+      "bytes": 16458,
+      "sha256": "99bfda52aa40d72269d595c7ac44f2193fbe26190a3cc6f93ef30a28c4e7c997",
+      "read_level": "full original text via standalone cat, untruncated",
+      "tool_chunk": "d24a8f",
+      "exit_code": 0
+    },
+    {
+      "document": ".claude/skills/awm-arbiter/SKILL.md",
+      "bytes": 3076,
+      "sha256": "43b8a05cd606551604a56012e33d6fe023b94997c8d2f35b40184519632095b7",
+      "read_level": "full original text via standalone cat, untruncated",
+      "tool_chunk": "08748c",
+      "exit_code": 0
+    }
+  ],
+  "triggers": [
+    "eventual review-wave closure must evaluate original convergence condition if applicable, independent initial judgment plus user confirmation",
+    "gate intake formatting/readiness only; no AI adjudication or five-record writing"
+  ],
+  "limits": "Private method bodies/absolute machine paths not copied. No new quality result/phase release declared, no required load binding overwritten. Independent side evaluates its own conditionals/stop-sampling basis."
+}

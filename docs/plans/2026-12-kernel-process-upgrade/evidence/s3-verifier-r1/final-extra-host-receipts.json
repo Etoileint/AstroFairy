@@ -1,0 +1,44 @@
+{
+  "receipts": [
+    {
+      "cmd": "python3 -B - <<'PY'\nimport json,hashlib,datetime\nfrom pathlib import Path\nP=Path('docs/plans/2026-12-kernel-process-upgrade');E=P/'evidence/s3-verifier-r1';R=Path('.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2');mp=P/'evidence/s3-review-input-r1-v2/manifest.json';m=json.loads(mp.read_text());allow={f['path'] for f in m['files']};origins=json.loads((E/'v2/final-identity-and-origins.json').read_text());bad=[]\nfor row in origins['origin_logs']:\n for event in json.loads(Path(row['path']).read_text()).get('events',[]):\n  if 'relative_origin' in event and event['relative_origin'] not in allow:bad.append(event)\nassert not bad\nfull=['_package_codec.py','_library.py','_sources.py','_task_learning.py','_graph_batch.py','_task_graph.py','_diagnostics.py','_record_codecs.py']\nd={'recorded_at_utc':datetime.datetime.now(datetime.UTC).isoformat(),'unit_identity':'/root/awm_intake_verifier','allowlist_manifest':str(mp),'sha256':hashlib.sha256(mp.read_bytes()).hexdigest(),'identity_read':{'sources':393,'snapshots':393,'also_own_image_and_own_image_snapshots':393,'result':'all match final ec83ac'},'semantic_full_sources':['skills/fairy/scripts/astrofairy/'+x for x in full]+['skills/fairy/scripts/astrofairy/tests/test_process_learning.py','skills/fairy/scripts/astrofairy/tests/test_process_package.py','skills/fairy/scripts/astrofairy/tests/test_process_diagnosis.py','dev/tests/test_process_workflow.py','dev/check_process_plan_evidence.py'],'targeted_or_diff_not_full':['Core _graph/_store/_documents/_kernel/_contracts/_runtime/_task_commands/_task_presentation/_presentation: actual current-to-admitted-baseline changes, relevant grants/budgets/authority/projection bodies and AST signatures','All83 admitted preimplementation files byte comparison; old owner359 method names retained, no removed method; changed owner assertions and actual failed/mixed cases inspected','P3 architecture sections3-8; P3 consumers and P5 acceptance full; MC4 contracts/closed domain schemas/source restrictions and S3/README full','Public SKILL/host/review/tools relevant S3 lines; learning reference full; configured governance/style/type and offline checker branches','Remaining admitted source bytes/copied sources may be consumed by actual owner/type/style/lock/assets tools; do not claim all393 semantically read full'],'runtime_origins_reverse_scan':{'origin_logs':len(origins['origin_logs']),'origin_events':sum(x['events'] for x in origins['origin_logs']),'out_of_allowlist_product_or_dev_module_origin_events':bad,'limits':'Guarded events only; isolated native children bypass hook; source hashes do not prove absolute execution identity or all third-party/native accesses.'},'forbidden_surface_reverse_scan':{'declared_surfaces':['executor selfchecks/results/logs/opinions','old review opinion bodies, including own S0/S1/S2 reports','five records bodies','STATUS/run/navigation/audit/notes bodies','unlisted source/link targets'],'actual_body_reads_from_these_surfaces':'none declared/observed in actual static/tool read trajectory','SOURCES_index_exception':'The expressly allowed SOURCES.txt contains forbidden file NAMES. Its byte diff was read; named bodies were not followed. Not equivalent to opinion-body ingestion.','attempted_nonexistent_unlisted_path':{'path':'skills/fairy/scripts/astrofairy/tests/test_learning_contracts.py','chunk':'272127','outcome':'FileNotFoundError before body read; verifier guessed a filename instead of checking allowlist. Corrected c41448 by selecting from allowlist; not claimed zero attempted boundary mistakes.'},'not_run':['full dev.check or Markdown structural sweep','full development owner/sdist build tests','HTTP/browser/model/AI tools','old reports/record-body reads or external method links']},'writes':['Own evidence/artifacts and fresh verifier-r1 source images/fixtures/cache only','native ROOT fixed .test-runs actually source-v2/.test-runs; TMPDIR does not relocate it','No product/test/spec/five-record/environment/install/sibling writes by verifier; no blanket host/native-syscall no-write guarantee'],'unknowns':['Third-party/native initialization accesses and historical ambient effects','Absolute role/runtime identity, semantic understanding and complete isolation cannot be established by SHA','R1 alone supplies no continuous-two-independent-waves convergence evidence']}\np=E/'v2/read-boundary-and-levels.json'\nwith p.open('x') as h:json.dump(d,h,ensure_ascii=False,indent=2);h.write('\\n')\np.chmod(0o600);print(json.dumps({'path':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'out_of_allowlist_guarded_origins':len(bad)}))\nPY",
+      "chunk_id": "ad578f",
+      "wall_time_seconds": 0.000371873,
+      "exit_code": 0,
+      "original_token_count": 57,
+      "output": "{\"path\": \"docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/read-boundary-and-levels.json\", \"sha256\": \"69ffe1796596169c7e7d685165a94c024e59a1106faedaee91e2a5f2e11b1479\", \"out_of_allowlist_guarded_origins\": 0}\n"
+    }
+  ],
+  "method_reads": {
+    "main_condition": {
+      "chunk": "cd67a8",
+      "exit": 0
+    },
+    "conditional_convergence_full": [
+      {
+        "chunk": "063c26",
+        "exit": 0,
+        "lines": "1-75"
+      },
+      {
+        "chunk": "0be4cb",
+        "exit": 0,
+        "lines": "76-131"
+      }
+    ],
+    "convergence_identity": {
+      "chunk": "d11df2",
+      "exit": 0,
+      "sha256": "99bfda52aa40d72269d595c7ac44f2193fbe26190a3cc6f93ef30a28c4e7c997"
+    },
+    "verifier_full": {
+      "chunk": "db1217",
+      "exit": 0
+    },
+    "formats_section5": {
+      "chunk": "517d3b",
+      "exit": 0
+    },
+    "privacy": "Original method body intentionally not copied; exact original read argv/chunks remain in this verifier tool transcript."
+  }
+}

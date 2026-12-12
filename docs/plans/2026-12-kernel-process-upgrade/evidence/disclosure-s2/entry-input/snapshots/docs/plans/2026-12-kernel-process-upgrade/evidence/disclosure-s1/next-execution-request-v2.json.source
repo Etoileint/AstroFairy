@@ -1,0 +1,113 @@
+{
+  "format": 1,
+  "object": "Proposed affectedS2 Task-consumer revalidation after actualS1 component acceptance; no execution permission yet",
+  "precondition": "User G-AFKG-EX-DISCLOSURE-S1-ACCEPT-001 actual component acceptance plus explicit G-AFKG-EX-DISCLOSURE-S2-001 affected action release; original S1 action gate is not component acceptance",
+  "plan": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/S2.md",
+    "bytes": 8465,
+    "sha256": "f9dc55003915c7878ea83b2b402f2010a2c73cb4b23ca597ed26c0e43347ef6e"
+  },
+  "scope": "Retain original implemented S2; revalidate new trusted model/shared read mechanism across TaskView/plan/interaction/admission/original Call/late recovery/packet3/receipt3/CLI and fixed Task grants. Disclosure must not become Task instruction, approval, activation or capability. Recheck existing nonempty Package/profile creation paths; no new S4 sharing code or S3/S5/S6 execution.",
+  "owners": [
+    "skills/fairy/scripts/astrofairy/_kernel.py",
+    "skills/fairy/scripts/astrofairy/_task_graph.py",
+    "skills/fairy/scripts/astrofairy/_task_input.py",
+    "skills/fairy/scripts/astrofairy/_task_commands.py",
+    "skills/fairy/scripts/astrofairy/_task_work.py",
+    "skills/fairy/scripts/astrofairy/_task_presentation.py",
+    "skills/fairy/scripts/astrofairy/_runtime.py",
+    "skills/fairy/scripts/astrofairy/_cli.py"
+  ],
+  "conditional_owners": "Existing graph/library reader seams only for concrete adopted Task consumption defects discovered in this revalidation, no new authority or policy. Current protocol/model/schema source remains accepted S1 definition unless actual implementation gap is reported; no numeric/layout/value changes. Existing owner tests/helpers and guidance only when required by exact Task-consumer behavior.",
+  "tests": [
+    "test_process_plan.py",
+    "test_process_interaction.py",
+    "test_process_work.py",
+    "test_admission.py",
+    "test_reconciliation.py",
+    "test_receipt_golden.py",
+    "test_cli.py",
+    "test_process_library.py",
+    "test_process_contracts.py",
+    "test_process_disclosure.py",
+    "dev/tests/test_process_workflow.py"
+  ],
+  "fixture_permission": "Before running WorkshopTest-based targets, change only the existing owner tests/_support.py fixture root from hardcoded shared .test-runs to standard tempfile.TemporaryDirectory(), honoring explicit TMPDIR. No new test surface or third root, no unapproved shared-root writes. Normal CLI children lacking -B must inherit PYTHONDONTWRITEBYTECODE=1; isolated -I/-S children already explicitly -B. Inspect final exact helper/import/resource/native CLI effect closure before running.",
+  "golden_permission": "Current receipt fixture embeds the old trusted model. If it fails current-model validation, create a separately named current-model synthetic fixture (e.g. receipt-projection-3-v4.json) and update only current owner selection/identities. Preserve original/v3 bytes as historical evidence; no runtime old-home migration or compatibility shim. Keep independently specified semantic expectations/negative cases; do not blindly mirror actual output or delete failing cases to manufacture green. Lack of a reconstructible semantic oracle is an actual source gap to report.",
+  "effects": "Synthetic Task/Library/SQLite/BagIt files, actual approved bounded native CLI entrypoint checks and controlled fake capabilities/late fault callbacks; standard tempfile below new root. Nonempty preexisting quality/activation/import used only to revalidate Task consumers; not actual share/export authorization or real model/host proof. Linux current environment only; Windows/junction actual execution needs its later platform gate.",
+  "environment": {
+    "python": ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "new_root": ".evaluation/kernel-process/afkg-disclosure-s2-next",
+    "newness": "Require absent/nonredirected root then own marker/tmp/fixtures/results; never reset/reuse unknown targets. Verify current provider/locks before use, no reinstall or resolving venv Python path.",
+    "env": "TMPDIR=new_root/tmp; PYTHONDONTWRITEBYTECODE=1; no enabled real-model flags or model cache activity. Same current-source and explicit provider/stdlib projection discipline.",
+    "static": "Ruff check/format --check --no-cache; mypy --cache-dir new_root/mypy-cache. Same unchanged project config; no --fix or mutating formatter."
+  },
+  "argv_templates": [
+    [
+      "CANDIDATE_PYTHON",
+      "-B",
+      "-m",
+      "dev.run_tests",
+      "skills/fairy/scripts/astrofairy/tests",
+      "skills/fairy/scripts",
+      "TARGET_BASENAME"
+    ],
+    [
+      "CANDIDATE_PYTHON",
+      "-B",
+      "-m",
+      "dev.run_tests",
+      "dev/tests",
+      ".",
+      "test_process_workflow.py"
+    ],
+    [
+      "CANDIDATE_PYTHON",
+      "-B",
+      "-m",
+      "ruff",
+      "check",
+      "--no-cache",
+      "TOUCHED_APPROVED_PY_FILES"
+    ],
+    [
+      "CANDIDATE_PYTHON",
+      "-B",
+      "-m",
+      "ruff",
+      "format",
+      "--check",
+      "--no-cache",
+      "TOUCHED_APPROVED_PY_FILES"
+    ],
+    [
+      "CANDIDATE_PYTHON",
+      "-B",
+      "-m",
+      "mypy",
+      "--cache-dir",
+      "NEW_ROOT/mypy-cache"
+    ],
+    [
+      "CANDIDATE_PYTHON",
+      "-B",
+      "dev/lock_dependencies.py",
+      "--check"
+    ],
+    [
+      "CANDIDATE_PYTHON",
+      "-B",
+      "dev/sync_metadata.py",
+      "--check"
+    ]
+  ],
+  "exclusions": "No installation/network/real model/browser/HTTP/service/business data/external output/publication/Git commit-push-release/full live devcheck/build/sdist/SOURCES writer. No new S4 share business port, S3/S5/S6 implementation/acceptance, blanket old-home relabel/migration/compatibility.",
+  "completion": "Actual source/argv/UTC/exit/failure receipts and independent affectedS2 component review, then user component gate before next actual consumer; no redoing all seven stages or claiming mainS4 complete. Global original23/U01–U08/H responsibilities remain.",
+  "revision_source": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/next-execution-request.json",
+    "bytes": 6012,
+    "sha256": "c345e2a3bdc008a9a79008b2261d15836de99b1964c49515d879e2c1043f6887"
+  },
+  "revision": "Before user authorization, concretize native CLI child timeout/bytecode preparation from actual test_cli source; no new product semantics, numeric resources, test targets or business permissions.",
+  "native_child_effects": "Before executing test_cli.py, add explicit -B and timeout=30 to its existing Python CLI subprocess calls that lack them, preserving existing argv/data/expected outcomes. 30 seconds is the existing contract-owner native CLI fixture ceiling, not a new product LIMITS value. All normal children also inherit PYTHONDONTWRITEBYTECODE=1; -I/-S children must retain explicit -B. Only listed synthetic CLI entrypoint operations/homes are allowed. Timeout uses standard owned child lifecycle; no added shell/group signalling, service, installer, browser/model/network or business data action. Preserve any actual timeout/unknown and stop relevant step rather than blind effect retry."
+}

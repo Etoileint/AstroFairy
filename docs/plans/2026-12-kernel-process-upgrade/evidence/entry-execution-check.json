@@ -1,0 +1,93 @@
+{
+  "format": 1,
+  "kind": "executor-post-entry-review-source-and-record-check",
+  "recorded_at": "2026-12-08T20:01:14.801410+00:00",
+  "baseline_commit": "83e5806831068a8ad2e06ab599da65c134d3bb01",
+  "branch": "main",
+  "executor": "/root",
+  "verifier": "/root/awm_intake_verifier",
+  "recorder": "/root/awm_recorder",
+  "arbiter": "AstroFairy maintainer",
+  "current_phase": "entry independently reviewed, awaiting user gate",
+  "gate_id": "G-AFKG-IN-001",
+  "entry_gate_passed": false,
+  "convergence_gate_passed": false,
+  "technical_selection_started": false,
+  "product_execution_started": false,
+  "role_selection_pending": false,
+  "bootstrap_recorder_exception_used": false,
+  "review_input_manifest_sha256": "ff62bf432f0205203eefac9e42f53768b54c7ab2070c4651a994b77f1c433111",
+  "supplement_manifest_sha256": "791e0bd56ac29ce7e9fd86f830ef6604b71213820cb9de7376f4a8d67c5d84ce",
+  "gate_input_manifest_sha256": "87fcb02997412178cdbda6db7ca08af26535ed0033243ef9596b3216f4b041e9",
+  "object_sha256": "b27b8eacba780d5094eddf793722b722486306c42670372ed9efe0b2789cf2d5",
+  "review_sha256": "1a309aeaf930d5d584ce88eaa8fe1c04fc562920c58900da42180b19b50f2bb3",
+  "review_receipt_sha256": "328a37ef235b52271a4b81b1b680d077ec5e9040f1c9c122a52e17a6029a3041",
+  "recorder_receipt_sha256": "7e70061495cfbe20a956afbccc8722bfe77a1952943e08958755ce0dc3cd8f95",
+  "gate_input_files": 18,
+  "identity_checks": {
+    "review_snapshots": 26,
+    "current_nonrecord_sources": 22,
+    "historical_record_prefixes": 5
+  },
+  "independent_review": {
+    "criteria_passed": 10,
+    "criteria_total": 10,
+    "preliminary_conclusion": "pass entry review only; user gate not passed",
+    "findings": {
+      "blocking": 0,
+      "medium": 1,
+      "minor": 0,
+      "closed": 1,
+      "unclosed": 0
+    },
+    "backlog": [
+      {
+        "id": "B-IN-01",
+        "target": "per-gate loading-source identity coverage",
+        "status": "registered recommendation; future gate-preparation/total-plan uptake required, not implemented",
+        "limit": "Does not prove actual reading, understanding, identity or future supply"
+      }
+    ],
+    "limits": "Original independent entry report governs its scope; no product/implementation/security/performance or host attestation."
+  },
+  "current_record_hashes": {
+    "items.md": "211da19f2daf12512b989acc5f516a02adb82cef97e766fb0e3050b4110aedec",
+    "assignments.md": "ba402fee3e2eb29a80c63767035513f7ca2c86ae09fa3dc97db967394b6b2d11",
+    "gates.md": "d3c28880e43a75e611aa21a185cccea413d353c4d88ea013edc98bbea87ba6ee",
+    "reviews.md": "e1f9531b987d7a46284a933a4e5553b8b97404356687a7ef66e13460ca69a4eb",
+    "trace.md": "1a5eb7948202abae8e6ae3206854a5fd57034c2a278e36a1f47bfcf44e2c1b63"
+  },
+  "original_design_files_current_match": 23,
+  "original_and_supplement_observed_sources_current_match": [
+    57,
+    18
+  ],
+  "product_and_existing_dev_status": "",
+  "checks": [
+    {
+      "name": "structure",
+      "command": ".venv/bin/python -B -c 'from dev.check import structural_checks; errors = structural_checks(); print(errors); raise SystemExit(bool(errors))'",
+      "exit_code": 0,
+      "output": "[]\n"
+    },
+    {
+      "name": "diff",
+      "command": "git diff --check",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "name": "notes",
+      "command": ".venv/bin/python -B -m dev.notes check",
+      "exit_code": 0,
+      "output": "Developer notes and derived index agree\n"
+    },
+    {
+      "name": "identity",
+      "command": ".venv/bin/python -B - <<'PY'\nfrom pathlib import Path\nimport json,hashlib\np=Path('docs/plans/2026-12-kernel-process-upgrade');e=p/'evidence';a=p/'artifacts'\ndef read(f):return json.loads(f.read_text(encoding='utf-8'))\ndef sha(f):return hashlib.sha256(f.read_bytes()).hexdigest()\nv=read(e/'entry-execution-check.json');r=read(a/'entry-review-r1.json');t=read(a/'recorder-entry-r1-postreview-receipt.json')\nfor row in read(e/'entry-ready-input/manifest.json')['files']:\n assert sha(Path(row['path']))==row['sha256'] and sha(e/'entry-ready-input'/row['snapshot'])==row['sha256']\nfor key,f in [('review_input_manifest_sha256',e/'entry-r1-input/manifest.json'),('supplement_manifest_sha256',e/'entry-r1-supplement/manifest.json'),('gate_input_manifest_sha256',e/'entry-ready-input/manifest.json'),('object_sha256',a/'intake-v2.md'),('review_sha256',a/'entry-review-r1.md'),('review_receipt_sha256',a/'entry-review-r1.json'),('recorder_receipt_sha256',a/'recorder-entry-r1-postreview-receipt.json')]:assert v[key]==sha(f)\nfor folder in [e/'entry-r1-input',e/'entry-r1-supplement']:\n for row in read(folder/'manifest.json')['files']:\n  snap=folder/row['snapshot'];source=Path(row['path'])\n  assert sha(snap)==row['sha256']\n  if source.parent==p/'records':assert source.read_bytes().startswith(snap.read_bytes())\n  else:assert sha(source)==row['sha256']\nassert (p/'records/reviews.md').read_bytes().startswith((e/'recorder-initial-reviews.md.source').read_bytes())\nfor row in t['outputs']:\n raw=Path(row['path']).read_bytes()\n assert sha(Path(row['path']))==row['sha256']==v['current_record_hashes'][Path(row['path']).name]\n assert hashlib.sha256(raw[:row['before_bytes']]).hexdigest()==row['before_sha256']\nassert r['criteria_passed']==r['criteria_total']==10 and r['counts']['unclosed']==0\nassert r['read_set_reverse_scan']['exact_allowset_difference']==[]\nassert not v['entry_gate_passed'] and not v['convergence_gate_passed'] and not v['technical_selection_started'] and not v['product_execution_started']\nassert not v['role_selection_pending'] and v['product_and_existing_dev_status']==''\nprint('26 review snapshots, append-only five records, original independent report and 18-file gate package match; only user entry gate remains.')\nPY",
+      "exit_code": 0,
+      "output": "26 review snapshots, append-only five records, original independent report and 18-file gate package match; only user entry gate remains.\n"
+    }
+  ],
+  "limits": "Executor source/transcription/document checks only, not replacement of the independent report or user gate. Primary review snapshots remain fixed; current records append later evidence while preserving original prefixes. No product/model/SQL/performance tests, new design changes, dependency installation/service/business data/sibling write/commit/push/release. User entry gate remains pending."
+}

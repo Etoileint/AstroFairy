@@ -1,0 +1,89 @@
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+from unittest.mock import patch
+
+from astrofairy import Workshop
+from astrofairy._contracts import canonical
+from astrofairy._errors import FairyError
+from astrofairy._graph import GraphRead
+from astrofairy._maintenance import audit_state, backup_state, restore_state, verify_backup
+from astrofairy._presentation import read_document
+from astrofairy.tests._support import LiteralSearch
+
+base = Path(os.environ['AFKG_VERIFIER_RUN_ROOT'])
+home = base/'export-failure-home'
+home.mkdir(mode=0o700, exist_ok=False)
+workshop = Workshop(home, search=LiteralSearch(home))
+closed = False
+try:
+    task = workshop.start('R2 export failure must not erase committed learning')
+    workshop.submit(task, {'op': 'close', 'outcome': 'cancelled'})
+    workshop.submit(task, {'op': 'feedback', 'text': 'retained-failure-source'})
+    before = workshop.state(task)
+    with patch('astrofairy._runtime.deliver_bag', side_effect=PermissionError('Controlled derived BagIt failure')):
+        reply = workshop.submit(task, {'op': 'learn', 'expected_seq': before.seq})
+    child = workshop.state(reply['learning_task'])
+    assert reply['delivery']['state'] == 'failed'
+    assert reply['delivery']['committed'] is True
+    assert reply['delivery']['committed_seq'] == reply['seq'] == before.seq+1
+    assert reply['delivery']['recovery']['repeats_effect'] is False
+    assert child.created['commit'] == reply['record']['commit'] == reply['source']['commit']
+    assert workshop.state(task).learning_decisions[-1]['learning_task'] == child.task
+    capture = child.captured_sources[0]
+    doc_before = read_document(home, capture['document'], task=child.task, pointer='/feedback')['text']
+    proof = workshop.store.graph().proof()
+    delivery = workshop.deliver(task)
+    assert delivery['state'] == 'validated'
+    assert workshop.store.graph().proof() == proof
+    assert workshop.state(task).seq == reply['seq']
+    issues = canonical(workshop.state(child.task).mechanical_issues())
+    late = workshop.submit(task, {'op': 'feedback', 'text': 'late fact outside captured grant'})
+    history = workshop.store.graph()
+    expected_proof = history.proof()
+    expected_records = canonical(history.records())
+    expected_relations = canonical(history.relations())
+    backup = base/'export-failure-backup'
+    result = backup_state(home, backup)
+    assert verify_backup(backup)['verified'] is True
+    manifest = json.loads((backup/'manifest.json').read_text(encoding='utf-8'))
+    assert reply['commit'] in manifest['commits']
+    workshop.store.close()
+    closed = True
+    destination = base/'export-failure-restored'
+    restored_result = restore_state(backup, destination)
+    restored = Workshop(destination, search=LiteralSearch(destination))
+    try:
+        actual = restored.store.graph()
+        assert actual.proof() == expected_proof
+        assert canonical(actual.records()) == expected_records
+        assert canonical(actual.relations()) == expected_relations
+        assert restored.store.store_id == reply['source']['store']
+        assert restored.state(task).learning_decisions[-1]['learning_task'] == child.task
+        assert restored.state(child.task).created['commit'] == reply['commit']
+        assert canonical(restored.state(child.task).mechanical_issues()) == issues
+        assert read_document(destination, capture['document'], task=child.task, pointer='/feedback')['text'] == doc_before
+        assert (destination/'workspaces'/child.task).is_dir()
+        with GraphRead.open(destination, task=child.task) as reader:
+            assert reader.resolve(capture['ref'])['kind'] == 'source.captured'
+            try:
+                reader.resolve(late['record'])
+            except FairyError as exc:
+                assert exc.code == 'not_found'
+            else:
+                raise AssertionError('Restoring authenticated facts expanded captured-source grant')
+        print(json.dumps({'status': 'verified', 'export_failure': reply['delivery'],
+                          'learning_commit': reply['commit'], 'child': child.task,
+                          'deliver_only_recovery_changed_no_fact': True,
+                          'backup_manifest_commits': len(manifest['commits']),
+                          'backup_result': result, 'restore_result': restored_result,
+                          'audit_restored': audit_state(destination),
+                          'exact_records_relations_proof_and_source_doc_restored': True,
+                          'future_grant_still_denied': True}, ensure_ascii=False))
+    finally:
+        restored.store.close()
+finally:
+    if not closed:
+        workshop.store.close()

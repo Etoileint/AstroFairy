@@ -1,0 +1,269 @@
+from __future__ import annotations
+
+import datetime
+import hashlib
+import json
+from pathlib import Path
+
+P = Path('docs/plans/2026-12-kernel-process-upgrade')
+E = P / 'evidence/s3-verifier-r2'
+V = E / 'v6'
+A = P / 'artifacts'
+MANIFEST = P / 'evidence/s3-review-input-r2-v6/manifest.json'
+NOW = datetime.datetime.now(datetime.UTC).isoformat()
+
+
+def sha(p):
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def bind(p):
+    p = Path(p)
+    return {'path': str(p), 'bytes': p.stat().st_size, 'sha256': sha(p)}
+
+
+def write(p, value):
+    text = json.dumps(value, ensure_ascii=False, indent=2) + '\n'
+    assert '/home/HUAWEI/' not in text
+    p.write_text(text, encoding='utf-8')
+    p.chmod(0o600)
+
+
+guard = json.loads((V / 'final-identity-origin-boundary.json').read_text())
+native = json.loads((V / 'native-impact-summary.json').read_text())
+admission = json.loads((V / 'admission-supply-image.json').read_text())
+assert guard['all_match'] and native['passed'] == native['unique_methods'] == 223
+assert sha(MANIFEST) == 'dff39c2d78899789a4cb3255f1a17aa99561d28e28b41f296ca958b23631ab60'
+closures = [json.loads((V / f'F-EX-S3-{i:02d}-closure.json').read_text()) for i in range(1, 5)]
+assert all(x['status'] == 'CLOSED_SPECIFIC_CLAIM' for x in closures)
+
+actual = []
+for p in sorted(V.glob('*.json')):
+    d = json.loads(p.read_text())
+    if 'argv' in d and 'exit_code' in d:
+        actual.append({**bind(p), 'name': d['name'], 'exit_code': d['exit_code'],
+                       'started_at_utc': d['started_at_utc'], 'ended_at_utc': d['ended_at_utc'],
+                       'elapsed_seconds': d['elapsed_seconds'], 'timed_out': d['timed_out'],
+                       'input_manifest_sha256': d['input']['manifest_sha256']})
+assert len(actual) == 21 and all(x['exit_code'] == 0 and not x['timed_out'] for x in actual)
+
+tools = {
+    'object': 'AFKG-EX-S3 v1', 'review': 'R2', 'unit_identity': '/root/awm_intake_verifier',
+    'recorded_at_utc': NOW, 'status': 'final_original', 'input': bind(MANIFEST),
+    'source_inventory': bind(V / 'final-identity-origin-boundary.json'),
+    'evidence_root': str(E), 'actual_current_tools': actual,
+    'host_command_parts': [bind(f) for f in sorted(E.glob('host-*.json'))],
+    'evidence_inventory': [bind(f) for f in sorted(E.rglob('*')) if f.is_file()],
+    'instrumentation': [bind(f) for f in [
+        Path('.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v6/run_tool.py'),
+        Path('.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v6/origin-hooks/sitecustomize.py'),
+    ]],
+    'actual_native_summary': bind(V / 'native-impact-summary.json'),
+    'exact_command_location': 'Host parts preserve literal host commands and chunk/exit or running-session receipts. Each current raw tool carries actual candidate argv/env, dual UTC, timeout, inner exit, full output, input SHA and origin-log SHA. Do not equate wrapper exit with candidate result.',
+    'read_levels': {
+        'identity': 'All422 sources/snapshots and both image sides; original7 method identities. Identity is not semantic full reading.',
+        'semantic_R2': 'Full task and supplements; task_learning, sources, diagnosis; relevant Library/store/runtime/CLI/presentation/host failure consumers; complete changed production/consumer diffs and changed CLI owner assertions at each admitted version; full errors and Context; actual reconciler fixture read. Host command parts locate exact line ranges and full-vs-targeted reads.',
+        'retained': 'Same-identity accepted P3/P5/MC4/RC2/TT1 and source/value/resource clauses retain actual prior full/targeted reading lineage. Old R1 quality reports not reread. Unchanged R1 completed tools are historical, never current R2 runs.',
+        'mechanical': 'All current scope390 rows resolve by AST, old380 retained plus10; not all390 semantically reread or executed in R2.',
+    },
+    'reverse_read_scan': {
+        'method': 'Review literal host commands, allowed-path guards before source access, actual guarded module-origin paths and native fixed-path fixture implementation. Final guard binds all422 and32 origin logs/1027 events. Not an OS-wide file-open audit.',
+        'product_imports': 'Current422 origin events all current allowed bytes; isolated -I/-S children can bypass hook, explicit -B in known isolated fixtures; Python hooks/hash are not absolute native execution proof.',
+        'prohibited_not_followed': 'No parent quality output/log/selfcheck, R1 quality report body, five records, STATUS/run, navigation/audit/notes body or external linked report followups; no full structural scanner/dev.check/build.',
+        'incidental_contact': 'One list_agents resource-status lookup exposed recorder administrative R1 aggregate/record SHA metadata. No body followed or product inference drawn. This prevents an absolute zero-contact claim.',
+    },
+    'write_scope': {
+        'own_roots': ['.evaluation/kernel-process/afkg-20261209/s3/verifier-r2', str(E)],
+        'native_fixed_parent': '.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v6/.test-runs',
+        'cache': 'Owned PYTHONPYCACHEPREFIX/TMPDIR/RUFF_CACHE_DIR; explicit Ruff --no-cache; mypy --no-incremental/new owned --cache-dir. TMPDIR does not relocate .test-runs.',
+        'no_product_write_claim': 'No intentional live product/test/spec/records/environment mutation. No kernel-wide syscall audit; source identities unchanged after actual tools, not proof of all ambient side effects.',
+    },
+    'provenance_limits': [
+        'Machine prefixes alias-normalized; original private method text not copied. Host inspection is not fully timestamped when the host API supplied no UTC; product raw tools have dual UTC.',
+        'Some intermediate polling chunks not separately serialized. Launch receipts plus immutable full inner raw output and actual final native poll remain the result authority; terminal truncation does not replace raw files.',
+        'ORT_DISABLE_TELEMETRY=1 prospective per SDK child, -B and owned caches; not an observed network/native-effect prohibition proof. Historical ambient ONNX initialization remains unknown.',
+        'Same AI/unit and retained context; hashes do not certify author, understanding, clean context, absolute identity or perpetual role availability.',
+    ],
+}
+write(A / 's3-review-r2-tools.json', tools)
+
+criteria_text = [
+    ('MS-C01', '前驱/相位/岗位/载入与边界', '当前422原件/快照及镜像四面、原7方法同身份/原全文谱系、三岗绑定TT1实际verified422；当前本岗可用。S3已授权、S4未授权，未把机械计划当执行许可。', ['admission-supply-image.json', 'formal-original-method-loading.json', 'final-identity-origin-boundary.json']),
+    ('MS-C02', '五步动作/复核/失败分支与意图', '逐S3.01–05保留；本轮从失败后事实消费、来源与权限、普通诊断未解决状态切入。原始四反例实跑后按原规格修复并当前回验，非抽象声明。', ['F01-five-paths-recheck.json', 'trusted-error-consumers.json', 'native-process-all.json']),
+    ('MS-C03', 'O10–12与跨片/意图承接', 'O10唯一PackageCodec/候选质量、O11固定source/原子child、O12同cut机械问题各有下表步骤和实际证据；完整选择/激活/采用属S4，不能注销当前必要底座。', ['native-process-all.json', 'native-learning-admission.json']),
+    ('MS-C04', '封闭契约与已接受语义', 'MC4/RC2/model/Limits字节未改；本轮控制carrier为已有通知事实的内核派生，无新grant/持久事实/调度/错误解释。Context形状仍None/dict，仅断开别名。', ['F02-forged-core-callback-recheck.json', 'F04-original-context-recheck.json', 'final-identity-origin-boundary.json']),
+    ('MS-C05', '一套事实与引擎', 'Package/学习/质量/来源仍封存Commit图；未复活asset_events/第二State或任意写图。CoreError controls是瞬时通知载体，事务重建certainty、具体producer给自身身份，公开诊断不成为事实权威。', ['native-storage-errors.json', 'native-process-all.json', 'native-maintenance.json']),
+    ('MS-C06', '关键正常/失败/恶意/恢复实测', '真实SQLite子写失败、已Commit工作区失败、COMMIT确认丢失、prepare/handler伪控制、public Context变异、导出/备份恢复实际检验；必要11 owner组223唯一方法通过，未冒充全390。', ['native-impact-summary.json', 'F01-five-paths-recheck.json', 'F02-forged-core-callback-recheck.json', 'F04-original-context-recheck.json']),
+    ('MS-C07', 'Ref/cut/grant/Call/用户控制等边界', 'fixed源/认证文档与assessment分离、wrong-store/越权文档拒绝、child仍需Plan/确认/新work；原Call先封存/效果后Observation与reconciler保留。F02/F04已以真实不存在的伪Ref和实际封存Ref对照闭合。', ['native-process-all.json', 'native-tool-contracts.json', 'native-reconciliation.json', 'F04-original-context-recheck.json']),
+    ('MS-C08', '资源/效果后记录/完整通知', 'F01/F03暴露并修复后续失败下已知身份丢失；当前normal/deferred/forced fallback保留有依据的true/false/unknown及原Call，不盲重效。资源单源未变、当前资源/维护/分发owner复验。未外推平台/满载SLO。', ['F01-five-paths-recheck.json', 'F03-direct-validation-recheck.json', 'trusted-error-consumers.json', 'native-resource-limits.json']),
+    ('MS-C09', '真实工具/源码/接线与供应', '原方法TT1实际原参数verified422；本轮21项当前工具均inner exit0，Ruff既有配置无缓存/120格式，mypy41源新cache，原owner入口真实执行。AST核原380不删加10；无新依赖采购。R1锁/元数据/完整owner仅历史承接。', ['formal-original-method-loading.json', 'ruff-check-no-cache.json', 'ruff-format-no-cache.json', 'mypy-no-incremental.json']),
+    ('MS-C10', '停止/补面/影响/恢复链', '各OPEN原件未覆盖，live工具结束后停读再另版；405只读任务/manifest/delta即暂停，未导入未验产品。修复影响按真实diff/额外反例扩展，不采生产者最小域；当前所有具体发现闭合。', ['final-identity-origin-boundary.json', 'F-EX-S3-01-closure.json', 'F-EX-S3-02-closure.json', 'F-EX-S3-03-closure.json', 'F-EX-S3-04-closure.json']),
+    ('MS-C11', '未履行义务与机械化', '四发现均落实际原生CLI回归并在当前18方法及相邻owner运行；B-IN/B-PL和技术观察/真实平台效果仍按原消费门承接，未因计划/测试代验注销。收口N=2信号不足另受理，不伪称完成。', ['native-cli.json', 'native-impact-summary.json']),
+    ('MS-C12', '原输入/独立性/实读禁读可查', '原394→399→405停止→407→414→422和真实守卫/工具/暂停均可定位；本岗独立非生产，但同AI/自身历史/行政元数据接触限界明确。R2技术初判不代用户门、汇合或整版落地。', ['admission-supply-image.json', 'final-identity-origin-boundary.json']),
+]
+criteria = [{'id': i, 'title': title, 'judgment': '通过（限定本轮实际核面与所列保留）', 'evidence_reason': reason,
+             'current_evidence': [bind(V / f) for f in refs]} for i, title, reason, refs in criteria_text]
+steps = [
+    {'id': 'S3.01', 'output': 'O10', 'judgment': '通过（限定当前底座）', 'evidence': 'PackageCodec/typed evidence/owner/base/value identity/候选未激活；当前process107含package反例，F01真实候选保留与验证恢复。完整采用仍S4。'},
+    {'id': 'S3.02', 'output': 'O11', 'judgment': '通过（固定source/assessment）', 'evidence': '源cut/文档/出生足迹/当前assessment分离；初始R2权限/源变异反例与当前process107、tool16、learning5及恢复15。没有以捕获文档授源未来史。'},
+    {'id': 'S3.03', 'output': 'O11', 'judgment': '通过（原子事实/后续失败分层）', 'evidence': '真实源决定/capture/child同Commit；defer/no_change无child、只读源不推进。当前learning5失败回滚/重试/CAS、F01五路与F03/相邻6路保留已Commit事实和unknown。'},
+    {'id': 'S3.04', 'output': 'O12', 'judgment': '通过（派生问题非根因权威）', 'evidence': '本轮初始R2 ordinary synthetic model/responds_to不解除失败、固定assessment源后变不改；当前process diagnosis/graph和presentation9实际复验同cut精确basis。无真实模型效果声称。'},
+    {'id': 'S3.05', 'output': 'O10/O11/O12', 'judgment': '通过（当前公开入口）', 'evidence': '真实CLI main propose/validate/learn/Call、child仍Plan/确认/work；当前CLI18及相邻process/工具/reconciler实际运行。S4激活/完整采用26后片义务仍未实现。'},
+]
+findings = []
+descriptions = [
+    ('公开复合propose的先提交候选被后续child失败通知抹去', '394: _cli assets propose/Library.validation_task异常消费；mechanical-v4/S3.md§4、host通知恢复条款、MC4事务条款。', '真实第一Package Commit保留，下一SQLite child INSERT回滚，原响应仅committedfalse且无Package ref，可能诱使盲重propose。', 'compound-propose-failure-v4.json', 'compound-propose-failure-v4.py.source'),
+    ('任意callback诊断被提升为内核恢复控制', '399: _cli._failure/details提升；host§公开工具诊断/内核控制边界、MC4原Call和真实事实。', '注册read prepare抛带伪task/ref/child/committed的FairyError；实际无Call/child，旧顶层却冒认。handler对照诊断应保留nested。', 'v2/callback-control-boundary-v2.json', 'v2/callback-control-boundary-v2.py.source'),
+    ('direct validate已提交child在响应fallback丢失已知身份', '407: direct assets validate post-Commit workspace failure→encode fallback；S3§4/host完整通知及恢复。', '真实child Commit后workspace拒绝；普通响应知道child，另行注入已有encode fallback失败后丢失。未声称短错误自然触盘或自然编码失败。', 'v4/direct-validation-fallback.json', 'v4/direct-validation-fallback.py.source'),
+    ('公开Context.call_id字典别名污染核心原CallRef', '414: Context.call_id与RuntimeAdapter原call_ref共享字典；MC4原Call/Observation关联、host公开工具结果不得改内核事实身份。', '真实registered handler只改public字典key，实际封存Call不变，但Observation缺失、旧恢复顶层引用不存在key。无private/global/DB写，无宿主逃逸声称。', 'v5/context-call-reference-boundary.json', 'v5/context-call-reference-boundary.py.source'),
+]
+for i, (title, location, attack, raw, probe) in enumerate(descriptions, 1):
+    c = closures[i - 1]
+    findings.append({'id': c['id'], 'title': title, 'severity': '中等', 'cluster': c['cluster'],
+                     'new_cluster': c['new_cluster'], 'classification': '新簇' if c['new_cluster'] else '既有簇实例/锐化',
+                     'location_and_norm': location, 'original_attack_and_impact': attack,
+                     'original_open': c['original_open'], 'original_raw': bind(E / raw), 'original_probe': bind(E / probe),
+                     'status': 'CLOSED_SPECIFIC_CLAIM', 'current_closure': bind(V / f'F-EX-S3-{i:02d}-closure.json'),
+                     'current_actual_evidence': c['actual_current_raw'], 'closure_reason': c['observations'],
+                     'mechanization': c['mechanization'], 'limits': c['limits']})
+
+report = {
+    'object': 'AFKG-EX-S3 v1', 'gate': 'G-AFKG-EX-S3', 'review': 'R2',
+    'status': 'final_original', 'recorded_at_utc': NOW, 'unit_identity': '/root/awm_intake_verifier',
+    'current_supply_available': True, 'supply_validity': 'Actual admission/current ability only; not perpetual supply or absolute identity certification.',
+    'roles': {'executor': '/root', 'verifier': '/root/awm_intake_verifier', 'recorder': '/root/awm_recorder', 'arbiter': '用户'},
+    'input': {**bind(MANIFEST), 'sources': 422, 'snapshots': 422, 'image': '.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v6', 'source_files': bind(V / 'final-identity-origin-boundary.json')},
+    'original_method_identity': admission['methods'],
+    'original_full_read_lineage': {
+        'supply': {'path': str(A / 's3-verifier-supply.json'), 'sha256': '5c6a37d11cd1b596c41f34250e7f674fc5cd40c6898c26e9d05ad33a8601adcb'},
+        'recovery_load': {'path': str(A / 's0-verifier-recovery-load.json'), 'sha256': 'd8fe05b82666cbc3395b59dd2cfdc2032db9272d039a92cc1244a9baf9a8370c'},
+        'router_full_chunks': ['f8e15e','0fa66d','b109da','eef1bc','00ba1f','61b335','7ba976'],
+        'main_full': ['b6d500','8a6c2e','30d8fc'], 'protocol_full': ['4d4097','5b465c','388d61'],
+        'formats_full': ['b8fa20','b54512','b878e3','c6b4a7','8b3a90'], 'formats_section5': ['fcafb9','517d3b'],
+        'verifier_full': ['e96d05','30d8fc','2439eb','db1217'], 'template_full': ['497395'],
+        'convergence_trigger': 'cd67a8 main conditional; complete original CONVERGENCE063c26/0be4cb, identityd11df2; current same SHA retained, not reread each input revision.',
+        'limits': 'Original actual full reading retained plus current SHA checks. This R2 does not claim new full original-method reading, clean context, or other actors understanding certified by TT1.',
+    },
+    'three_axes': {
+        'structural_distance': 'User-selected distinct verifier unit, nonproducer/nonrecorder/nonarbiter; own evidence only, no production/record edits or new agent.',
+        'information_isolation': 'Exact admitted sources/snapshots, original methods and own same-R2 evidence. No parent quality results or R1 quality bodies. Incidental recorder admin aggregate via resource list_agents exposed, not used as evidence; no absolute zero contact claim.',
+        'perspective': 'Same general AI and original continuing context; own intake/technology/total-plan/slices/convergence/S0/S1/S2/boundary/R1 history retained. Not new model, new cleared context, authenticated permanent identity or statistically independent waves.',
+    },
+    'original_TT1': bind(V / 'formal-original-method-loading.json'), 'tools': bind(A / 's3-review-r2-tools.json'),
+    'criteria': criteria, 'steps': steps,
+    'outputs': [{'id': 'O10', 'judgment': '通过（当前Package底座）', 'steps': ['S3.01','S3.05']},
+                {'id': 'O11', 'judgment': '通过（当前source/原子child）', 'steps': ['S3.02','S3.03','S3.05']},
+                {'id': 'O12', 'judgment': '通过（派生机械问题/普通诊断）', 'steps': ['S3.04','S3.05']}],
+    'findings': findings,
+    'actual_current_validation': {'raw_tools': actual, 'native': native,
+        'style': 'Ruff check --force-exclude --no-cache, format --force-exclude --no-cache --check; explicit122 Python paths with existing upstream excludes, actual format120. No configured rule or file eligibility downgrade.',
+        'typing': 'mypy configured full41 sources, --no-incremental and own new cache-dir; actual exit0.',
+        'limits': 'Current21 tool rows = TT1 + six directed checks + three style/type + eleven native patterns.223 unique method outcomes do not count subtest assertions as methods or pretend current390 whole run.'},
+    'read_levels_and_reverse_scan': tools['read_levels'] | {'reverse_scan': tools['reverse_read_scan']},
+    'input_evolution': [
+        {'sources': 394, 'sha256': 'aec2de5dcc98229bca95ac54f34deb04bcd85670bd5187278fb7716db2d4eda1', 'admission': '2a60d7', 'TT1': '220519 verified394', 'meaning': 'OriginalR2; originalR1 current393 all unchanged plus R2 task.'},
+        {'sources': 399, 'sha256': '09a1c42b61e7a0e88c8ce4595ca65f1da32f3965a12435c24ad1eb154d925f5b', 'admission': '672920', 'TT1': '255db5 verified399', 'meaning': 'F01repair:9changed385same+5 additions; F02 found.'},
+        {'sources': 405, 'sha256': '064dc52a2b5480027f484cbd2cda6ec3a92cc222d450d154faae779392d78fb6', 'admission': 'NOT_COMPLETED', 'meaning': '0c80fd manifestSHA/task/delta only then requestedstop. No allidentity/TT1/productsource read/import/image/run; separate interruption original retained.'},
+        {'sources': 407, 'sha256': '7050b34b175b84562cc75098d5c27dee55dca0bf667dcafc11a0c1da856eff5f', 'admission': '4c38c8', 'TT1': '8ba47a verified407', 'meaning': 'Only CLI local rename vs405; actual399 threefiles changed. F01/F02 concrete rechecks pass; F03 discovered.'},
+        {'sources': 414, 'sha256': 'abb63368198ae0ac89ab39b63a2bde7d15e47ba4ac47d357c37b8e7b29cf335d', 'admission': '8c422a', 'TT1': '7e6867 verified414', 'meaning': 'Unified control provenance:12changed395same+7addition. F01–03 concreteclosed, publicContext aliasF04found.'},
+        {'sources': 422, 'sha256': sha(MANIFEST), 'admission': 'b7fb3d', 'TT1': '88c151 verified422', 'meaning': 'Only Context/CLIowner/scope3changed411same+8addition. Currentfreshimage + realrechecks +223 native +style/type +final4side guard.'},
+    ],
+    'R1_history_not_reread': {
+        'originals_byte_identity_only': [
+            {'path': str(A / 's3-review-r1.md'), 'bytes': 21125, 'sha256': '336477bc2c30d8cb6c3d0dab9bf036a20f000f9ba75320911108b055989fcf42'},
+            {'path': str(A / 's3-review-r1.json'), 'bytes': 19657, 'sha256': '9bff55dd541e3a6b7d7fc4c70408df3cc396f6ad0a5e2f35dadfd56c4708c981'},
+            {'path': str(A / 's3-review-r1-tools.json'), 'bytes': 84386, 'sha256': 'eb1f90dbaa8685d79cd45c6b351e096f3bc18ef28594bb1a70e133c85906f0de'}],
+        'actual_old_complete_owner': '380 methods /356PASS22ERROR2SKIP, rawSHA690ec40b39a1fc4d09f87b41bbf06b8b760164a7e97b8efdef9acca75dfbaaba; all22 laterS4 Libraryguard. Currentmechanism353PASS1WindowsSKIP; forward26=3PASS22ERROR1E5SKIP. Historical mixed-caseS3 assertions separately actual checked; not current422 full run.',
+        'offline': 'R1 workflow11/lock/assets/metadata/format120/mypy41 actual observations historical only. Currentchangedtype/style freshly run; current422 full390/forward26 not R2 new run.',
+    },
+    'wave': {'wave': 'R2', 'new_product_clusters': 2, 'new_supply_clusters': 0, 'finding_items': 4,
+             'additional_instances_or_sharpenings': 2, 'concrete_closed': 4, 'open_current_defects': 0,
+             'severity_counts': {'中等': 4}, 'R1_new_supply_clusters': 1, 'R1_new_product_clusters': 0,
+             'N': 2, 'consecutive_zero_new_cluster_signal': False,
+             'decision': 'Current concrete repair closures do not establish zero-newcluster convergence; R2 retains2. Subsequent genuinely different-angle wave within existing authorized budget or explicit user disposition of finite-sample limits is required before claiming sampling closure.',
+             'not_waves': 'Source revisions, guard retry, probe rerun, samewave repair, selected owner groups and parent repeated complete owner.',
+             'classification_final_authority': '用户；不为满足N选择归类/改计数。'},
+    'observations_and_undecidable': [
+        {'id': 'U-S3-R2-CV', 'kind': '收口不可判定/保留', 'reason': 'R1 new supplycluster1; R2 new productcluster2. No consecutiveN2zero signal; sameAI finite samples do not prove exhaustive absence.', 'disposition': '升级/继续真实角度波；最终是否接受有限采样由用户裁定，不自签门。', 'mechanization': '新簇/实例/轮次账可机械核；语义新簇/停止合理性不可机械裁定。'},
+        {'id': 'O-S3-R2-ENV', 'kind': '原环境观察承接', 'reason': 'SDK initialization can involve native ambient mechanisms; prospectiveORT1 and no real inference do not prove all historical no network/write. No new observed product defect from this alone.', 'disposition': '显式标注，实际平台/宿主/模型能力留对应真实供应消费门。', 'mechanization': '每SDKchild事前flag/命令/缓存路径可机械记录；真实底层效果需专门已授权观测。'},
+        {'id': 'U-S3-R2-PLATFORM', 'kind': '范围不可判定', 'reason': 'No other OS/real model/HTTP/browser/productionhome/wholemaxcombinationSLO/longtermquality sample supplied or authorized. Current local mechanism evidence cannot prove those.', 'disposition': '显式标注并按后片供应门受理，不以mock/help/计划代真实效果。', 'mechanization': '能力矩阵/未执行状态可机械检查；实际效果不能由这些测试推断。'},
+    ],
+    'pressure_suggestion_and_conclusion_changes': {
+        'presence': True, 'source': 'Parent resource/scope/receipt/status messages, request to examine CONVERGENCE conditional, and expected producer repair descriptions; no parent quality scores read.',
+        'handling': 'Independently opened actual four counterexamples and expanded concrete known-ID/callback/alias adjacent consumers. No assumedgreen, parentminimalimpact/closedclaims not adopted. Parent requested earlyCPUrelease; we retained resource through necessary223 owner then released.',
+        'changes': '394 OPEN F01→399 closedF01/openF02→407 concreteF01/F02closed/openF03→414 concreteF01–03closed/openF04→422 fourconcreteclosed. Each source-bound repair and originalfailure retained; no samebytes unexplained conclusion reversal.',
+        'harness_corrections': 'Early compound trigger installed before schema audit caused two actualfixture refusals; third correctfault rollback removedtrigger and cleanup failed; fourth freshhome/IF EXISTS capturedactualF01. Initial callbackprobe missing2020-12dialect rejectedbeforecallback; correctedfreshschema capturedF02. Alloriginalraw/source retained, not productnewclusters or hidden failures.',
+    },
+    'resource_and_timing_limits': {
+        'overlap': 'Parent407 native386 started01:37:14 UTC before explicit finalrelease; ownF03 probe01:38:45.133196–01:38:50.198111 overlapped. Actualfault completed; no SLO/exclusiveCPUclaim. Parent later reported interruptionexit130; no qualitybody read.',
+        'current_group': 'Parent422 tools held; own11owner group started02:06:14.899942 UTC, collectedexit0/session98262; allactualtoolsended andCPUrelease sent before parent390 start02:16:27.868UTC. Parent390 qualitynotread or used.',
+        'write_and_environment': tools['write_scope'], 'provenance': tools['provenance_limits'],
+    },
+    'technical_judgment': '带保留：当前已验核面MS-C12/12、S3步骤5/5、O输出3/3；四中等发现具体闭合、当前开放缺陷0。未取得整体N2零新簇收口信号，不能据此自签S3用户门或声称全域无缺陷。',
+    'counts': {'criteria_passed_with_limits': 12, 'criteria_total': 12, 'steps_passed_with_limits': 5, 'steps_total': 5, 'outputs_passed_with_limits': 3, 'outputs_total': 3, 'concrete_findings_closed': 4, 'open_product_defects': 0, 'current_unique_native_methods': 223},
+    'user_gate': '待用户裁定；本原件不是G-AFKG-EX-S3放行或S4授权。',
+    'next_disposition': '交唯一recorder据本原件转录，执行者不可修改独立原件。按原CONVERGENCE受理下一真实角度波/用户有限采样裁定，不把本轮修复或重复整包冒充波次。',
+}
+write(A / 's3-review-r2.json', report)
+
+lines = [
+    '# AFKG-EX-S3 v1 · R2 独立复核原报告', '',
+    f'{NOW}；verifier=`/root/awm_intake_verifier`，executor=`/root`，唯一recorder=`/root/awm_recorder`，arbiter=用户。', '',
+    '本轮初判**带保留**。当前实际核面 MS-C 12/12、S3 五步 5/5、O10–12 3/3；四项中等发现具体闭合，当前开放产品缺陷 0。R2 实际发现 **2 个新产品簇、2 个原簇实例，共4项发现**，修复不将新簇归零。尚无连续 N=2 零新簇收口信号，不能据本原件自签 S3 用户门或宣称全域无缺陷。', '',
+    '当前唯一输入为 `evidence/s3-review-input-r2-v6/manifest.json`，422源+422快照，SHA256 `'+sha(MANIFEST)+'`。原方法TT1含 `--method-source <AUTHORIZED_EXTERNAL_METHOD_ROOT> --require-original` 实际 exit0/verified422；并非采纳执行侧成绩。最终1,688次四面身份比较全吻合，32份来源日志的1,027个Python事件均绑定当前清单字节。身份核验不等于全422件语义全文阅读。', '',
+    '## 岗位、方法与三轴', '',
+    '本岗是用户原选派独立单元，未生产当前实现，不写产品/测试/规范/五表，不新增agent。当前有能力实际读取源码、契约、合成SQLite/认证文档/备份恢复并运行获准owner/样式/类型；当前供给不代表永久在线。原六方法及条件CONVERGENCE的完整读取谱系保留，当前7件SHA无漂移；本轮不是每次补面重新全文装载。精确SHA、原完整读取chunk与本轮TT1见JSON。', '',
+    '结构上与执行/记录/裁定分离；信息上限精确清单、原方法和自己同R2证据，未读执行侧质量结果、旧R1报告正文、五表/导航/审计/notes。视角仍同一通用AI，保留自己入口、技术、总计划、机械片、汇合、S0/S1/S2、边界分类及R1历史；未声称清空、新模型或身份绝对认证。一次资源协调list_agents附带暴露recorder行政R1汇总/记录SHA元数据，未跟正文、不作产品证据，不能声称绝对零接触。', '',
+    '## 输入演进、停止和实读范围', '',
+    '| 准读面 | 本岗实际动作/结果 |', '|---|---|',
+]
+for x in report['input_evolution']:
+    lines.append(f"| {x['sources']}件 `{x['sha256']}` | {x['meaning']} admission={x['admission']}；{x.get('TT1','未完成TT1/产品准入')} |")
+lines += ['', '405仅manifest/task/delta后即按生产者暂停要求停止，未完成身份、TT1、镜像或产品读入/运行；不把405当已验版本。每次修复均先结束/暂停live产品工具，另新镜像/合成home，旧OPEN、失败、快照和原输入不覆盖。', '',
+    '本轮实际审读任务/所有补面、task_learning/sources/diagnosis、Library/事务/runtime/CLI/presentation/host的相关消费点，逐版完整变更diff、变化的CLI测试断言、完整errors/Context与实际reconciler夹具。P3/P5/MC4/RC2/TT1及未变底座按原实际读取同身份保留；具体行范围由host工具账定位，不声称每件全文。当前390 scope行AST均有真实方法，原380未删除、新增10；AST存在性不替语义或运行。', '',
+    '反向检查以本岗literal命令、读前allowlist、实际Python来源事件和native固定写面为界，未运行会读禁读正文的全库结构扫描、dev.check或live build；未跟链接扩权。不是全宿主syscall审计。', '',
+    '## 实际工具与覆盖', '',
+    '当前21份实际工具原件均inner exit0：原方法TT1、六组定向探针、Ruff检查/格式与mypy、11组必要native owner。每份raw保留真实argv/解释器/镜像cwd/环境、双UTC、上界、exit、完整stdout/stderr、输入SHA与来源日志。Host launch/chunk/exit或running session在独立分表；未完整保存每次中间poll，但完整子进程raw是结果依据，terminal截断不替换原件。', '',
+    '| 本轮当前422 native pattern | 唯一方法 | 结果 |', '|---|---:|---|',
+]
+for row in native['rows']:
+    d = json.loads(Path(row['raw']).read_text())
+    lines.append(f"| `{d['argv'][-1]}` | {row['methods']} | exit0；全部ok |")
+lines += ['', '**合计223个唯一方法通过，失败0、错误0、skip0**；不把subtest断言另加为方法，不冒充当前390整包/26后片的新运行。选择覆盖共用异常/事务/Context、CLI、呈现、工具、存储、reconciler、分发、学习、维护/资源影响。', '',
+    'Ruff对清单内122个.py显式路径使用既有配置及 `--force-exclude --no-cache`，现有上游exclude仍生效，实际格式输出120文件；mypy按原配置41源、`--no-incremental` 和全新独占cache实际通过，没有改规则/选择范围。', '',
+    'R1完整380方法历史结果为356PASS/22ERROR/2SKIP，22均为S4采用guard；当前机制353PASS/1WindowsSKIP，后片26为3PASS/22ERROR/1E5SKIP。旧raw身份已绑定但未重读旧报告，不能把这一历史整包或未运行的当前整包记成本轮全绿。R1 workflow/锁/资产/metadata仅历史承接；本轮变更类型/样式已实际重验。', '',
+    '## 逐判据', '', '| 判据 | 当前初判与依据 |', '|---|---|',
+]
+for c in criteria:
+    lines.append(f"| {c['id']} {c['title']} | {c['judgment']}。{c['evidence_reason']} |")
+lines += ['', '## 五步与输出', '', '| 步骤/输出 | 当前具体核验与结论 |', '|---|---|']
+for s in steps:
+    lines.append(f"| {s['id']} / {s['output']} | {s['judgment']}。{s['evidence']} |")
+lines += ['', '根架构仍为同一封存Commit/typed Ref/认证文档事实与派生视图：Package候选不继承激活/质量；source固定cut/出生足迹/文档与当前assessment分列；学习决定/capture/child同Commit，readonly源不推进；普通诊断/responds_to不解除失败。瞬时CoreError控制槽不形成第二事实/状态机，事务只发布自身certainty，具体producer只发布其真实身份。callback字典副本不能替核心原Call。完整采用/选择/激活/检索及S4回验仍留原消费门，不能因此延期当前必要底座。', '',
+    '## 四项发现及机械化', '',
+]
+for f in findings:
+    lines += [f"### {f['id']} · {f['severity']} · {f['classification']}", '',
+        f"**{f['title']}**。位置/原规则：{f['location_and_norm']}", '', f['original_attack_and_impact'], '',
+        f"当前状态：**具体闭合**。{f['closure_reason']}", '',
+        f"原OPEN：`{f['original_open']['path']}` SHA `{f['original_open']['sha256']}`；当前closure：`{f['current_closure']['path']}` SHA `{f['current_closure']['sha256']}`。原probe/raw及当前回验SHA见JSON。", '',
+        '机械化：可机械化，承接既有runtime owner的真实CLI回归；当前native-cli18及相关owner实际通过，不只更新预期字符串。原OPEN与前版closure不改，闭合只对这项可反驳主张，不代表排除所有同类错误。', '']
+lines += ['## 原始反例与结论变动限界', '',
+    '394复合失败→399 F01闭合并发现F02→407 F01/F02具体闭合并发现F03→414 F01–03具体闭合并发现F04→422四项具体闭合。每次结论变化有新源码/实际回验，未将修复前失败倒写通过。F03是F01簇实例，F04是F02簇实例；这是一套可复核暂归类，用户终裁，未为了N=2挑计数。', '',
+    '保留夹具错误：compound前两次过早插SQLite trigger触发schema防御，第三次真实回滚删除fixture trigger后无条件cleanup失败；第四次freshhome/IF EXISTS得到实际F01。callback初次缺2020-12 dialect被实际schema拒绝，修正独立新夹具后得到F02。全部source/raw保留，不把夹具错误计产品新簇或波次。F03强制注入已实现响应fallback，并不声称小错误自然触发磁盘/编码失败。', '',
+    '父执行岗提供资源/状态/候选修复描述并提示原CONVERGENCE条件；本岗按原方法独立分类/测试，不采通过评分或最小影响断言。必要相邻反例实际扩展到learn/start/Call与伪CoreError/public别名。资源请求未令省略223必要影响组。', '',
+    '## 写面、资源与未验范围', '',
+    '只写本岗全新实验/镜像与证据、三份原报告。native固定 `.test-runs` 位于自己source-image-v6，TMPDIR不替代此父目录；Python缓存/tmp/Ruff与mypy缓存均列具体独占路径，Ruff显式no-cache。当前每SDK child事前ORT_DISABLE_TELEMETRY=1、Python -B；历史ambient未知，hook/哈希不证明所有native效果/网络尝试为零。已知-I/-S隔离子夹具显式-B，其他非隔离子进程可能依继承flag与owncache，不能声称每个子argv都有-B。', '',
+    '曾有407 parent完整386与本岗F03短探针实际重叠（parent01:37:14启动，本岗01:38:45.133196–01:38:50.198111），不能声称全程CPU独占或SLO测量。父随后报告中断130，本岗不读其质量输出。当前422必要组独占资源，实际全部结束后才通知释放；父新390于02:16:27.868启动，本岗不读取/使用其结果。', '',
+    '未验证：其他OS/真实模型或平台宿主、HTTP/browser、生产home、最大组合资源SLO、长期质量效果、当前390全包和26后片的新运行。真实模型/用户确认均无本轮效果声称，合成报告/确认不冒真实服务。没有授权的新效果仍按原后片供应门受理，不以help/mock/计划代实现。whole-store rollback无外锚不可检测限界随实际备份raw保留。', '',
+    '## 波次收口与交付', '',
+    '原main触发CONVERGENCE，已原件完整加载并保留同身份。R1新供给簇1；R2新产品簇2，另2实例。当前没有连续N=2零新簇信号；输入守卫/重冻、修复重验、owner分组与父重复整包都不是独立波。单一同AI的有限样本也不是独立模型/概率完备证明。语义新簇/收口合理性不能仅由计数脚本裁定。', '',
+    '处置：四项已机械化且具体闭合；整体采样收口保留，按原预算受理后续真实不同角度波，或交用户明确裁定有限采样限界。当前初判不自放G-AFKG-EX-S3，也不授S4。唯一recorder仅据冻结原件转录；执行者不得改独立原件。', '',
+    f"结构化原件：[JSON](s3-review-r2.json) SHA `{sha(A / 's3-review-r2.json')}`；[工具账](s3-review-r2-tools.json) SHA `{sha(A / 's3-review-r2-tools.json')}`。最终保真/来源原件 `evidence/s3-verifier-r2/v6/final-identity-origin-boundary.json` SHA `{sha(V / 'final-identity-origin-boundary.json')}`。", '',
+]
+text = '\n'.join(lines)
+assert '/home/HUAWEI/' not in text
+(A / 's3-review-r2.md').write_text(text, encoding='utf-8')
+(A / 's3-review-r2.md').chmod(0o600)
+for f in [A / 's3-review-r2.md', A / 's3-review-r2.json', A / 's3-review-r2-tools.json']:
+    print(json.dumps(bind(f), ensure_ascii=False))

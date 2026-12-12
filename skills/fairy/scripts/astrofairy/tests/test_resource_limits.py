@@ -1,12 +1,35 @@
 from __future__ import annotations
 
+from dataclasses import fields, replace
+from unittest.mock import patch
+
 from astrofairy import FairyError
 from astrofairy._contracts import SchemaContract, schema, text_value
-from astrofairy._limits import LIMITS
+from astrofairy._limits import LIMITS, Budget
 from astrofairy.tests._support import WorkshopTest, mock_capability
 
 
 class ResourceLimitTests(WorkshopTest):
+    def test_budget_resolves_immutable_field_metadata_once_and_keeps_all_guards(self) -> None:
+        limits = replace(LIMITS, read_records_and_relations=3)
+        with patch("astrofairy._limits.fields", wraps=fields) as declarations:
+            budget = Budget(limits)
+            budget.charge("read_records_and_relations")
+            budget.charge("read_records_and_relations", 2)
+            self.assertEqual(budget.snapshot(), {"read_records_and_relations": 3})
+            for name in ("not_a_budget", "http_host"):
+                with self.assertRaises(FairyError) as invalid:
+                    budget.measure(name, 0)
+                self.assertEqual(invalid.exception.code, "invalid_contract")
+            with self.assertRaises(FairyError) as limited:
+                budget.charge("read_records_and_relations")
+            self.assertEqual(limited.exception.code, "limit")
+            self.assertTrue(budget.exhausted)
+            with self.assertRaises(FairyError) as exhausted:
+                budget.measure("read_records_and_relations", 0)
+            self.assertEqual(exhausted.exception.code, "limit")
+            self.assertEqual(declarations.call_count, 1)
+
     def test_limits_manifest_is_the_single_typed_source(self) -> None:
         manifest = LIMITS.manifest()
         budgets = {item["budget"] for item in manifest}

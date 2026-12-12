@@ -1,0 +1,87 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+
+root=Path('.evaluation/kernel-process/afkg-disclosure-s4-next')
+e=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4')
+base_path=e/'review-manifest.json'
+base=json.loads(base_path.read_text(encoding='utf-8'))
+old_paths={r['path'] for r in base['main']}
+def project(raw):
+    return raw.replace(os.fsencode(Path.cwd()),b'${PROJECT}').replace(os.fsencode(Path(sys.base_prefix)),b'${STDLIB}').replace(os.fsencode(Path.home()),b'${USERHOME}')
+def identity(path):
+    raw=path.read_bytes();return {'path':str(path),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
+
+raw_pairs=[]
+for path in sorted(e.glob('checks-*.json')):
+    if str(path) in old_paths:continue
+    rawpath=root/'raw-receipts'/path.name
+    if rawpath.exists():
+        raw=rawpath.read_bytes()
+    else:
+        raw=path.read_bytes();rawpath.write_bytes(raw)
+    path.write_bytes(project(raw))
+    raw_pairs.append({'raw':identity(rawpath),'projection':identity(path)})
+for path in sorted(root.glob('native-*.jsonl')):
+    public=e/path.name
+    if str(public) in old_paths:continue
+    assert not public.exists();public.write_bytes(project(path.read_bytes()))
+    raw_pairs.append({'raw':identity(path),'projection':identity(public)})
+path=root/'close-probe.log';public=e/path.name
+assert not public.exists();public.write_bytes(project(path.read_bytes()))
+raw_pairs.append({'raw':identity(path),'projection':identity(public)})
+
+main=[];seen=set()
+for row in base['main']:
+    if row['kind']=='current_source_or_resource':continue
+    for field in ('path','snapshot'):
+        raw=Path(row[field]).read_bytes();assert len(raw)==row['bytes'] and hashlib.sha256(raw).hexdigest()==row['sha256'],row[field]
+    main.append(row);seen.add(row['path'])
+snapshots=e/'repair1-input';snapshots.mkdir(exist_ok=False)
+private=root/'repair1-private-input';private.mkdir(exist_ok=False)
+def add(path,kind,original=None):
+    if str(path) in seen:return
+    seen.add(str(path));raw=path.read_bytes();row=identity(path)
+    folder=private if kind=='actual_private_raw' or os.fsencode(Path.home()) in raw else snapshots
+    snap=folder/(str(len(main)+1).zfill(4)+(path.suffix or '.data')+'.source');snap.write_bytes(raw)
+    row.update(kind=kind,snapshot=str(snap),snapshot_sha256=hashlib.sha256(snap.read_bytes()).hexdigest())
+    if original is not None:row['original_path']=original
+    assert row['sha256']==row['snapshot_sha256'];main.append(row)
+
+latest=e/'checks-20261211T071008942497Z.json'
+value=json.loads(latest.read_text(encoding='utf-8'))
+assert len(value['checks'])==23 and all(r['exit']==0 for r in value['checks'])
+for row in value['sources']:
+    path=Path(row['path']);assert identity(path)['sha256']==row['sha256'];add(path,'current_source_or_resource')
+for path in sorted(e.glob('checks-*.json')):
+    if str(path) not in seen:
+        v=json.loads((root/'raw-receipts'/path.name).read_text(encoding='utf-8'))
+        for row in v['sources']:
+            copy=Path(row['copy']);assert identity(copy)['sha256']==row['sha256'];add(copy,'actual_earlier_source',row['path'])
+        add(path,'tool_receipt_projection')
+for pair in raw_pairs:
+    add(Path(pair['raw']['path']),'actual_private_raw');add(Path(pair['projection']['path']),'actual_native_or_diagnostic_projection')
+for path in sorted(e.glob('*.log')):
+    add(path,'actual_tool_projection')
+for path in sorted((root/'native-inputs').glob('*')):
+    add(path,'actual_native_input')
+for name in ('metadata-supply.json','recorder-current-supply.json','recorder-entry-metadata-projection.json'):
+    add(e/name,'role_or_metadata_supplement')
+for name in ('F-EX-DISCLOSURE-S4-01-open.json','F-EX-DISCLOSURE-S4-02-open.json'):
+    add(root/'verifier-r1'/name,'independent_open_finding')
+for row in base['future_metadata_only']:
+    assert identity(Path(row['path']))['sha256']==row['sha256']
+
+manifest={'format':1,'revision':'repair1','object':base['object'],'UTC':datetime.now(UTC).isoformat(),'supersedes_for_current_execution':identity(base_path),'main':main,'future_metadata_only':base['future_metadata_only'],'raw_projection_additions':raw_pairs,'new_current_source_count':len(value['sources']),'fixed_issues':['F-EX-DISCLOSURE-S4-01','F-EX-DISCLOSURE-S4-02'],'change_scope':'Only _share_files entire native resource lifetime and _cli pre-composition missing-host refusal, owner regressions; same schema/model/Package codec/rights. Root tools/PKG-INFO/current recorder metadata supply increments explicit. No independent closure until actual new-source verification.','exclusions':base['exclusions'],'scope':base['scope'],'restart':'Same original selected verifier/same R1/history, no N2. Preserve old probes/OPEN/v3 source snapshots; create a new owned repair source image, no overwrite/reset of old evidence.'}
+out=e/'review-manifest-repair1.json';assert not out.exists();out.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+for row in main:
+    for field in ('path','snapshot'):
+        assert identity(Path(row[field]))['sha256']==row['sha256'],row[field]
+leaks=[str(p) for p in e.rglob('*') if p.is_file() and os.fsencode(Path.home()) in p.read_bytes()]
+assert not leaks,leaks
+print(json.dumps({'manifest':identity(out),'main_pairs':len(main),'future_metadata':len(manifest['future_metadata_only']),'current_sources':len(value['sources']),'public_actual_home_matches':len(leaks)}))

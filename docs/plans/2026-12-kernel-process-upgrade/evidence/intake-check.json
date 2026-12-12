@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "kind": "executor-awm-startup-preparation-not-formal-entry",
+  "recorded_at": "2026-12-08T19:35:19.405846+00:00",
+  "baseline_commit": "83e5806831068a8ad2e06ab599da65c134d3bb01",
+  "branch": "main",
+  "anchor_status": "untracked/unanchored preparation; no commit or push",
+  "awm_protocol_version": "1.2.0",
+  "awm_record_format_version": "0.2",
+  "taskbook_template_version": "0.2",
+  "loaded_method_sources": {
+    "awm/SKILL.md": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+    "awm/PROTOCOL.md": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+    "awm/FORMATS.md": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+    "awm/TASKBOOK-TEMPLATE.md": "f8a26bda4361b1a3c7bdc26d55c3606e2ef2c4e47726258523e04c84437bb540",
+    "awm/REFERENCES.md": "97f1d01ee66c4f5af100ca5d4ebf4b3aa15a330c379657fb11f78e070b9b6030",
+    "awm-executor/SKILL.md": "341515636c2c4937321d60396c8f4360702dca4a5f94c2159f95c317b3319f55",
+    "awm-verifier/SKILL.md": "8294ced8222c27691d5975e248181ea7625cc4143a9c7e0e5c7c89cca428939f",
+    "awm-arbiter/SKILL.md": "43b8a05cd606551604a56012e33d6fe023b94997c8d2f35b40184519632095b7"
+  },
+  "method_scope": "Original authorized method packages read only; no private method body or machine path copied. Role package reading is not role assignment or completed independent verification.",
+  "current_phase": "pre-entry preparation",
+  "formal_awm_entered": false,
+  "entry_gate_passed": false,
+  "execution_convergence_gate_passed": false,
+  "product_execution_started": false,
+  "independent_review_performed": false,
+  "recorder_assigned": false,
+  "role_selection_pending": true,
+  "bootstrap_recorder_exception_used": false,
+  "open_entry_decisions": [
+    "Maintainer selection of independent verifier and recorder, and actual named assignment",
+    "Independent entry review supply and subsequent maintainer entry gate"
+  ],
+  "upstream_design_accepted": true,
+  "accepted_design_manifest_sha256": "f5375425739b3bc52fea34d235abb20514aceb8b988f92cc2139ba52f82eac73",
+  "accepted_design_record_sha256": "ec53827c879b168cfc37c0ee152b6d255f80201ef397b6ff1bed6013bf1c022a",
+  "acceptance_check_sha256": "18694b6f782e43482c268d1b0e4979ddb30f32baf9d061d1c8279641e557fb9d",
+  "proposal_sha256": "1fca4827d469f0d05e8b6b3a9bf34e630bf035a95e71c2b4e50ac677cb29bf52",
+  "readme_sha256": "0f32b9edd320f65b730601d51ab257582af7f04879b9c7bec66f0920edd5b5af",
+  "counts": {
+    "accepted_candidate": 23,
+    "accepted_records": 2,
+    "current_p3": 7,
+    "recheck_outputs": 3,
+    "original_p5": 14,
+    "supplement_p2": 6,
+    "original_source_inventory": 57,
+    "supplement_source_inventory": 18
+  },
+  "product_and_existing_dev_status": "",
+  "checks": [
+    {
+      "name": "structure",
+      "command": ".venv/bin/python -B -c 'from dev.check import structural_checks; errors = structural_checks(); print(errors); raise SystemExit(bool(errors))'",
+      "exit_code": 0,
+      "output": "[]\n"
+    },
+    {
+      "name": "diff",
+      "command": "git diff --check",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "name": "notes",
+      "command": ".venv/bin/python -B -m dev.notes check",
+      "exit_code": 0,
+      "output": "Developer notes and derived index agree\n"
+    },
+    {
+      "name": "identity",
+      "command": ".venv/bin/python -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nplan=Path('docs/plans/2026-12-kernel-process-upgrade');v=json.loads((plan/'evidence/intake-check.json').read_text(encoding='utf-8'))\ndef sha(f):return hashlib.sha256(f.read_bytes()).hexdigest()\nassert v['proposal_sha256']==sha(plan/'intake-proposal.md') and v['readme_sha256']==sha(plan/'README.md')\np=Path('docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5');e=p/'evidence'\na=json.loads((e/'acceptance.json').read_text(encoding='utf-8'))\nassert v['accepted_design_record_sha256']==sha(e/'acceptance.json') and a['final_design_accepted']\nassert v['accepted_design_manifest_sha256']==sha(e/'final-input/manifest.json')\nassert v['acceptance_check_sha256']==sha(e/'acceptance-check.json')\nfor row in json.loads((e/'final-input/manifest.json').read_text(encoding='utf-8'))['files']:\n assert sha(Path(row['path']))==row['sha256']\nassert v['upstream_design_accepted'] and v['role_selection_pending']\nassert not v['formal_awm_entered'] and not v['entry_gate_passed'] and not v['execution_convergence_gate_passed']\nassert not v['independent_review_performed'] and not v['recorder_assigned'] and not v['product_execution_started']\nassert not v['bootstrap_recorder_exception_used'] and v['product_and_existing_dev_status']==''\nprint('Startup proposal/input identities match; formal role selection, independent entry review and execution gates remain pending.')\nPY",
+      "exit_code": 0,
+      "output": "Startup proposal/input identities match; formal role selection, independent entry review and execution gates remain pending.\n"
+    }
+  ],
+  "limits": "Preparation artifacts only, not the five recorder-authored AWM formal records. No independent verifier or recorder selected/spawned, no gate decision, product/model/SQL/performance tests, code change, dependency installation, service, real business data, sibling writes, commit/push/release. Upstream FDP acceptance remains unchanged; concrete assignments and gate approvals are still required."
+}

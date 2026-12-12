@@ -1,0 +1,26 @@
+# 统一过程图实施：S1独立复核通过，待用户组件门
+
+2026-12-09。维护者已[放行S0并授权S1.01–07](artifacts/s0-gate-approval.json)，[唯一入口转录](artifacts/recorder-s1-intake-receipt.json)保留原裁定。当前工作件AFKG-EX-S1 v1，高风险/完整深度；S1已完成实施及独立技术复核，G-AFKG-EX-S1待用户裁定，S2未授权、未执行。
+
+## 当前结果
+
+- Store11封存Commit为共同事实，owner/record/relation/head仅派生索引；同事务核权限与前态/CAS，保留unknown，不迁移旧库。
+- GraphRead固定cut，区分最小认证闭包与公开授权，按RC2给出只读结果；显式索引重建及format2备份/验证/新目录恢复已实际执行。
+- [正式独立报告](artifacts/s1-review-r1.md)、[结构化结论](artifacts/s1-review-r1.json)、[工具及原始证据绑定](artifacts/s1-review-r1-tools.json)已冻结：12/12判据、7/7步骤、O04–06三项输出通过；三项中等发现均闭合，未闭合产品发现0。
+- [元数据澄清](artifacts/s1-review-r1-metadata-clarification.json)保留原三件不改，精确纠正JSON /limits/6残留的旧53文字；当前原回执为58过程、15维护、11流程。限定面Ruff无缓存/mypy29源及锁/元数据/静态制品检查通过。
+- [当前v7/305源与快照](evidence/s1-review-input-r1-v7/manifest.json)绑定独立实际检查；[执行R5](artifacts/s1-executor-receipt-r5.json)与[CLI五步R2](evidence/s1-cli-mechanisms-r2.json)各自保留源身份，不代替独立报告。
+- [唯一最终转录回执](artifacts/recorder-s1-postreview-receipt.json)及[呈批件](artifacts/s1-gate-request.md)承接最终技术结论与用户待裁定状态；[呈批快照](evidence/s1-ready-input/manifest.json)固定本次决策材料。
+
+## 发现与历史
+
+F-EX-S1-01局部resolve遗漏scope/Ref计数；F-EX-S1-02 SQL等待未扣剩余期限且暂时锁误归完整性；F-EX-S1-03原G05/G10/G11单位消费不足。均按原规格片内修正、另版供料并由原独立岗实际复验核闭，原输入/失败保留。备份clock测试自身注入隔离不改storage_busy预期。
+[本片此前导航原样副本](evidence/run-s1-pre-presentation.md.source)、[S0此前导航](evidence/run-s0-predecessor.md.source)、[本批审计](../../audit/changes/2026-12-09_kernel-graph-s1.md)及[连续性笔记](../../development/notes/2026-12-09-kernel-graph-s1/README.md)保留全过程；历史待验状态不冒充当前状态。
+
+## 边界与接续
+
+完整canonical原r2实跑319项仍249个not_ready错误/1条件skip，开发owner83项仍2个业务start失败；均绑定原源，未删反例或换贴为当前全绿。TaskView/Library业务、实际计划交互、学习及可视化仍待S2–S6；[原维护反例承接表](artifacts/s1-maintenance-test-scope.json)保留领域集成义务。
+15机械规格、MC4/RC2和model/contracts保持已批身份，102个Limits字段数值不变；Budget实现/单位说明已改，不沿用旧_limits.py raw相同结论。16KiB清单预算超限仍拒绝；容量/组合资源/真实平台须后续核，无外锚不能检测整库回滚。
+沿用原用户选派四岗：执行/行政调度root，独立awm_intake_verifier，唯一记录awm_recorder，用户裁定。根会话不写五表或自签组件门。同AI视角/历史上下文、S0 READ-TIMING-01、v3旧清单描述、早期Ruff缓存归属未知与最终no-cache补证、mypy原独立缓存目录、browser预备支持范围等限界继续保留，详见正式报告。
+所有机制夹具在新S1合成子域；原生开发工具另用项目本地.test-runs/缓存路径，不假称TMPDIR重定向固定目录。未进入业务home、改原环境、启动HTTP/browser/model/外部AI，未提交/推送/发布或写兄弟仓。分支dev/kernel-process-graph-20261209，HEAD仍83e5806831068a8ad2e06ab599da65c134d3bb01，旧未提交设计工作保留。
+
+下一步只请用户裁定S1组件门及[具体S2七步请求](artifacts/s1-gate-request.md)。没有本次明确批准，不登记或执行S2。

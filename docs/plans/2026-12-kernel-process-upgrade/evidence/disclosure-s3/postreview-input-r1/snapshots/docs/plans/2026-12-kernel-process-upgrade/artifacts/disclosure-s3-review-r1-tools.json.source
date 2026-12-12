@@ -1,0 +1,1298 @@
+{
+  "artifact_type": "Actual bounded disclosure S3 R1 independent tool account",
+  "unit_identity": "/root/awm_intake_verifier",
+  "recorded_at_utc": "2026-12-11T00:31:43.869346+00:00",
+  "input_manifests": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/review-input-r1/manifest.json",
+      "bytes": 70273,
+      "sha256": "6187c67e4a8b1cb8d3525bc498c061b0cc0d4df586bc467f0713ad23e7624650"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/next-scope-review-input-r1/manifest.json",
+      "bytes": 3206,
+      "sha256": "75e06754d9844d6454e44fc1e3f110b29690bd46cd9d968326b90a604634372e"
+    }
+  ],
+  "host_ledger": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+    "bytes": 499169,
+    "sha256": "5568de893d279b71524040f5696a77d8bbb9d1c603ff6fe5a9638292b04bd188"
+  },
+  "host_receipts": [
+    {
+      "index": 0,
+      "chunk_id": "446573",
+      "exit": 0,
+      "session": null,
+      "started_at_utc": "2026-12-11T00:10:12.613Z",
+      "returned_at_utc": "2026-12-11T00:10:12.738Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "2784467d265959a10f0ef25a0ad5501c829e01f3d2f15d7f5b58a5aa89bbb7b5",
+      "public_command_preview": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nr=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3')\np=r/'review-input-r1/manifest.json';b=p.read_bytes();print('MANIFEST',len(b),hashlib.sha256(b).hexdigest());j=json.loads(b);print('KEYS',list(j));print('TASK');print((r/'review-task-r1.md').read_text());print('FIRST',json.dumps(j,ensure_ascii=False)[:10000])\nPY",
+      "observed_output_preview": "MANIFEST 70273 6187c67e4a8b1cb8d3525bc498c061b0cc0d4df586bc467f0713ad23e7624650\nKEYS ['recorded_at_utc', 'object', 'files']\nTASK\n# Actual affected S3 R1 independent review\n\nObject AFKG-EX-DISCLOSURE-S3-001; task S3-C01–08 and original S3v5 five steps/O10–12. User accepted actual finite S2 and explicitly released exact nextS3-v2. Original selected executor/root, verifier/root/awm_intake_verifier, sole recorder/root/awm_recorder, user arbiter. Same AI/history/context, not fresh/statistical indepen",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/0"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 1,
+      "chunk_id": "16607f",
+      "exit": 0,
+      "session": null,
+      "started_at_utc": "2026-12-11T00:10:27.035Z",
+      "returned_at_utc": "2026-12-11T00:10:27.193Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "9ede3ad416b9c5fa502a7a5faf85ebd63e13539daaa1b6b9cc69a5eebf91d820",
+      "public_command_preview": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,hashlib\nm=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/review-input-r1/manifest.json');j=json.loads(m.read_bytes());bad=[]\nfor f in j['files']:\n for label,p in [('current',Path(f['path'])),('snapshot',m.parent/f['snapshot'])]:\n  b=p.read_bytes()\n  if (len(b),hashlib.sha256(b).hexdigest())!=(f['bytes'],f['sha256']):bad.append([f['path'],label])\nprint('DUAL_IDENTITY',len(j['files']),bad)\nfor i,f in enumerate(j['files']):print(i,f['path'],f['bytes'])\nroot=Path('@ORG_METHOD_ROOT@')\nsupply=json.loads(Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-supply.json'",
+      "observed_output_preview": "Original method body intentionally not republished; original reading receipt16607f locates actual semantic read. Full current identity and input path prefix retained separately.",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/1"
+      },
+      "original_method_body_not_republished": true
+    },
+    {
+      "index": 2,
+      "chunk_id": "231526",
+      "exit": 0,
+      "session": null,
+      "started_at_utc": "2026-12-11T00:10:38.203Z",
+      "returned_at_utc": "2026-12-11T00:10:38.335Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "f6831e2a90df0da118e7d4df61641eb0733d7f6273c6f8635671c5cf9bda0abf",
+      "public_command_preview": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,ast\nE=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3')\nfor p in ['AGENTS.md','CONTRIBUTING.md','pyproject.toml','dev/run_tests.py','dev/_testing.py','skills/fairy/scripts/fairy.py',str(E/'task.md'), 'docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/S3.md',str(E/'effect-closure.json'),str(E/'environment.json'),str(E/'execution-attempts.json'),'.evaluation/kernel-process/afkg-disclosure-s3-next/run_checks.py']:\n print('\\nSOURCE',p);print(Path(p).read_text())\nfor p in [E/'user-approval.json',E/'executor-load.json',E/'recorder-supply.json',E/'recorder-entry-receipt.json']:\n j=json.loads(p.read_bytes",
+      "observed_output_preview": "Warning: truncated output (original token count: 15953)\nTotal output lines: 856\n\n\nSOURCE AGENTS.md\n# AstroFairy development\n\nIndependent project. Keep all project changes here; do not change sibling repositories.\nBefore implementation, read [current status](STATUS.md) and [contributor guide](CONTRIBUTING.md).\nUse this project's [GitHub Issues](https://github.com/Etoileint/AstroFairy/issues); reports need verification.\nWhen using an authorized external development organization, load its original ",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/2"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 3,
+      "chunk_id": "88cc83",
+      "exit": 0,
+      "session": null,
+      "started_at_utc": "2026-12-11T00:10:46.704Z",
+      "returned_at_utc": "2026-12-11T00:10:46.846Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "0e7b8313c5e48f21b1242232e910f945d0f8560003f0dadf85e6b1e047af993c",
+      "public_command_preview": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json\nE=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3')\nfor p in [E/'task.md',Path('docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/S3.md'),Path('dev/run_tests.py'),Path('dev/_testing.py'),Path('skills/fairy/scripts/astrofairy/tests/_process_task_support.py')]:\n print('SOURCE',p);print(p.read_text())\nfor p in [E/'environment.json',E/'execution-attempts.json']:\n print('DATA',p.name,p.read_text())\nf=json.loads((E/'effect-closure.json').read_bytes());print('EFFECT_KEYS',list(f));print(json.dumps(f,ensure_ascii=False)[:12000])\nPY",
+      "observed_output_preview": "SOURCE docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/task.md\n# Actual affected S3 source/document/learning consumer revalidation\n\nAFKG-EX-DISCLOSURE-S3-001, current phase execution. [User acceptance/action](user-approval.json) binds exact [nextS3-v2](../disclosure-s2/next-execution-request-v2.json) and [original S3v5 five steps/O10–12](../../artifacts/mechanical-v5/S3.md). Main S4 remains incomplete; preserve implemented predecessors and only repair adopted current consumer de",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/3"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 4,
+      "chunk_id": "27226e",
+      "exit": 0,
+      "session": null,
+      "started_at_utc": "2026-12-11T00:10:58.280Z",
+      "returned_at_utc": "2026-12-11T00:10:58.456Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "671c5f7485fcf3dbf4eab42ac65b9e454170b8a23f2185e0f62c71f89929d373",
+      "public_command_preview": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport ast\nbase=Path('skills/fairy/scripts/astrofairy')\nfor name in ['_sources.py','_task_learning.py','_diagnostics.py']:\n p=base/name;print('SOURCE',p)\n for n,line in enumerate(p.read_text().splitlines(),1):print(f'{n}: {line}')\nfor name in ['test_process_learning.py','test_process_diagnosis.py','test_process_package.py','test_documents.py','test_process_library.py','test_process_contracts.py','test_process_disclosure.py']:\n p=base/'tests'/name;t=ast.parse(p.read_text());print('TARGET',name)\n for n in ast.walk(t):\n  if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef)) and n.name.startswith('test_'):print(n.lineno,n.name)\nPY",
+      "observed_output_preview": "SOURCE skills/fairy/scripts/astrofairy/_sources.py\n1: from __future__ import annotations\n2: \n3: from typing import TYPE_CHECKING, Any\n4: \n5: from astrofairy._contracts import canonical, content_ref, digest, object_value, parse_json\n6: from astrofairy._documents import audit_document, freeze, select\n7: from astrofairy._errors import FairyError\n8: from astrofairy._graph import expand_reference\n9: from astrofairy._kernel import TaskView\n10: \n11: if TYPE_CHECKING:\n12:     from pathlib import Path\n13",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/4"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 5,
+      "chunk_id": "11bb94",
+      "exit": 0,
+      "session": null,
+      "started_at_utc": "2026-12-11T00:11:10.474Z",
+      "returned_at_utc": "2026-12-11T00:11:10.605Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "b33acc5c96d4169585c6516b3a91d3e22af3649b944cafcaf4c513fe6cbf2989",
+      "public_command_preview": "python3 -B - <<'PY'\nfrom pathlib import Path\nb=Path('skills/fairy/scripts/astrofairy')\nfor p in [b/'tests/test_process_learning.py',b/'tests/test_process_diagnosis.py',b/'tests/test_process_package.py']:\n print('SOURCE',p)\n for n,l in enumerate(p.read_text().splitlines(),1):print(f'{n}: {l}')\nPY",
+      "observed_output_preview": "SOURCE skills/fairy/scripts/astrofairy/tests/test_process_learning.py\n1: from __future__ import annotations\n2: \n3: from dataclasses import replace\n4: from typing import Any\n5: from unittest.mock import patch\n6: \n7: from astrofairy._contracts import parse_json\n8: from astrofairy._documents import freeze\n9: from astrofairy._errors import FairyError\n10: from astrofairy._graph import CommitAuthority, GraphRead, Owner, RecordRef\n11: from astrofairy._presentation import read_document\n12: from astrofai",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/5"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 6,
+      "chunk_id": "49bf14",
+      "exit": 0,
+      "session": null,
+      "started_at_utc": "2026-12-11T00:11:10.474Z",
+      "returned_at_utc": "2026-12-11T00:11:10.608Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "766b0a7766b541be14089bf481d0690d93e7173ee8615339f64c7b430cffdcfd",
+      "public_command_preview": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport ast\nb=Path('skills/fairy/scripts/astrofairy')\nfor p in [b/'tests/test_documents.py',b/'tests/_support.py',Path('dev/tests/test_process_workflow.py')]:\n print('SOURCE',p)\n for n,l in enumerate(p.read_text().splitlines(),1):print(f'{n}: {l}')\nPY",
+      "observed_output_preview": "SOURCE skills/fairy/scripts/astrofairy/tests/test_documents.py\n1: from __future__ import annotations\n2: \n3: import hashlib\n4: import os\n5: import sqlite3\n6: import sys\n7: import time\n8: import unittest\n9: from concurrent.futures import ThreadPoolExecutor\n10: from contextlib import closing, contextmanager\n11: from typing import TYPE_CHECKING\n12: from unittest.mock import patch\n13: \n14: import filelock\n15: \n16: from astrofairy import FairyError\n17: from astrofairy import _documents as documents\n18",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/6"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 7,
+      "chunk_id": "cd2c44",
+      "exit": 0,
+      "session": null,
+      "started_at_utc": "2026-12-11T00:11:23.030Z",
+      "returned_at_utc": "2026-12-11T00:11:23.295Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "8cb60807592de5c3d881e9db99cc9e3d06fa7a4270e2a90a029293cfc02c40b4",
+      "public_command_preview": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport ast\nb=Path('skills/fairy/scripts/astrofairy')\nfor name in ['_documents.py','_runtime.py','_task_presentation.py','_library_policy.py','_library_codec.py','_graph.py','_store.py']:\n p=b/name;t=ast.parse(p.read_text());print('DEFS',name)\n for n in ast.walk(t):\n  if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef)):print(n.lineno,n.end_lineno,n.name)\nfor p,start,end in [(b/'tests/_support.py',1,175),(b/'tests/test_documents.py',1,155),(b/'tests/test_process_package.py',1,196)]:\n print('SOURCE_RANGE',p,start,end)\n for n,l in enumerate(p.read_text().splitlines(),1):\n  if start<=n<=end: print(f'{n}: {l}')\nPY",
+      "observed_output_preview": "DEFS _documents.py\n37 38 _invalid\n41 43 _require\n46 48 _owner\n67 73 _edge\n165 183 _version\n187 208 _schema_admission\n211 247 _writer\n585 586 _view\n589 599 _root\n602 612 _metadata\n615 623 freeze\n627 657 select\n660 689 _audit_nodes\n692 704 audit_archive\n707 728 audit_document\n59 64 encoded\n77 135 __init__\n138 139 _entries\n142 145 _children\n148 154 _joined\n156 159 edge\n161 162 __repr__\n251 290 __init__\n292 293 __enter__\n295 303 __exit__\n305 315 fetch\n317 322 _remember\n324 340 get\n342 354 expect\n356",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/7"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 8,
+      "chunk_id": "41e075",
+      "exit": 0,
+      "session": null,
+      "started_at_utc": "2026-12-11T00:11:39.831Z",
+      "returned_at_utc": "2026-12-11T00:11:39.983Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "c2b9091d7b161bc0e19871208739c683e572824a51848fe9fb61c9f178676f9e",
+      "public_command_preview": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport ast,json\nb=Path('skills/fairy/scripts/astrofairy')\nrequests={'_documents.py':[(211,323),(589,728)],'_graph.py':[(1465,1538)],'_library_codec.py':[(376,435)],'_runtime.py':[(43,96),(148,175),(270,278)],'_kernel.py':[]}\nt=ast.parse((b/'_kernel.py').read_text())\nfor n in ast.walk(t):\n if isinstance(n,ast.FunctionDef) and n.name in ['from_history','history','captured_sources','assets']:requests['_kernel.py'].append((n.lineno,n.end_lineno))\nfor name,ranges in requests.items():\n lines=(b/name).read_text().splitlines()\n for start,end in ranges:\n  print('SOURCE_RANGE',name,start,end)\n  for n in range(start,min(end,len(lines))+1): print(f'{n}: {line",
+      "observed_output_preview": "SOURCE_RANGE _documents.py 211 323\n211: def _writer(path: Path) -> sqlite3.Connection:\n212:     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)\n213:     path.parent.chmod(0o700)\n214:     connection = None\n215:     try:\n216:         with _schema_admission(path):\n217:             fresh = False\n218:             try:\n219:                 descriptor = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)\n220:             except FileExistsError:\n221:                 pass\n222:          ",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/8"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 9,
+      "chunk_id": "6f6b98",
+      "exit": 0,
+      "session": null,
+      "started_at_utc": "2026-12-11T00:12:07.433Z",
+      "returned_at_utc": "2026-12-11T00:12:07.976Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "5054e88a5381924682e549b818babbe22450e09f0e7339a88c36a201aaa1a855",
+      "public_command_preview": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,ast,tomllib\nm=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/review-input-r1/manifest.json');j=json.loads(m.read_bytes());allowed={f['path'] for f in j['files']}\nconf=tomllib.loads(Path('pyproject.toml').read_text());print('MYPY',conf['tool']['mypy'])\npaths=[f['path'] for f in j['files'] if f['path'].endswith('.py') and (f['path'].startswith('dev/') or f['path'].startswith('skills/fairy/scripts/'))]\nmods={p[:-3].replace('/','.') : p for p in paths if p.startswith('dev/')}\nmods.update({p[len('skills/fairy/scripts/'):-3].replace('/','.'):p for p in paths if p.startswith('skills/fairy/scripts/')})\nroots=['astrofair",
+      "observed_output_preview": "MYPY {'python_version': '3.12', 'check_untyped_defs': True, 'disallow_untyped_defs': True, 'warn_return_any': True, 'warn_unused_ignores': True, 'files': ['skills/fairy/scripts/astrofairy', 'dev/_records.py', 'dev/notes.py', 'dev/evidence.py', 'dev/_release_artifacts.py', 'dev/_release.py', 'dev/release.py', 'dev/sync_metadata.py', 'dev/check_process_plan_evidence.py', 'dev/check_process_assets.py'], 'exclude': ['skills/fairy/scripts/astrofairy/tests/']}\nLOCAL_STATIC_CLOSURE 45 UNLISTED ['astrof",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/9"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 10,
+      "chunk_id": "d92ac5",
+      "exit": 0,
+      "session": null,
+      "started_at_utc": "2026-12-11T00:14:18.825Z",
+      "returned_at_utc": "2026-12-11T00:14:19.300Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "bc6f746a7f0bd9749f13bd27ca8d6c2eac6415a95f78ac17b9ce6eeff55f719b",
+      "public_command_preview": "python3 -B - <<'PY'\nfrom pathlib import Path\nfrom datetime import datetime,timezone\nimport hashlib,json,ast\nE=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3')\nW=Path('.evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1');W.mkdir(mode=0o700,exist_ok=False)\nfor n in ['tmp','cache','raw','model-cache']:(W/n).mkdir(mode=0o700)\n(E/'verifier-r1').mkdir(exist_ok=False)\nm=E/'review-input-r1/manifest.json';j=json.loads(m.read_bytes());rows=[]\nfor f in j['files']:\n p=f['path']\n if p.startswith(('skills/fairy/scripts/','dev/')) or p in {'pyproject.toml','governance.toml','requirements-dev.lock','MANIFEST.in','LICENSE','.claude-plugin/plugin.json','.claude-plugin/marke",
+      "observed_output_preview": "IMAGE 179 STATIC_LOCAL_CLOSURE 45 MISSING [] INDEX_SHA 5ab535c27de328fff66b838403563907e83456dd78d5c8277838859227670bb8\nRUNNER 5713 00e54681b6b14ca43e7fa65c6f1e1ea096ca9c1517528ffc235df36db284f299\n",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/10"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 11,
+      "chunk_id": "dadf16",
+      "exit": null,
+      "session": 10040,
+      "started_at_utc": "2026-12-11T00:14:25.330Z",
+      "returned_at_utc": "2026-12-11T00:14:26.513Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "bcf366e71de6a0ee92c1f1a7c70e98ff6071a3e900a6b37bd96d6d43109972f8",
+      "public_command_preview": "python3 -B docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/run_checks.py native",
+      "observed_output_preview": "",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/11"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 12,
+      "chunk_id": "78288a",
+      "exit": 0,
+      "session": null,
+      "started_at_utc": "2026-12-11T00:14:39.940Z",
+      "returned_at_utc": "2026-12-11T00:14:40.083Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "d5b1d116ce4513ad523c59f357e0de40b904452508624efb72e488ae7993d58b",
+      "public_command_preview": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport ast,json\nb=Path('skills/fairy/scripts/astrofairy')\nreq={'_library_codec.py':[(50,165)],'_package_codec.py':[(1,260)],'_task_graph.py':[(1,165)],'_presentation.py':[(1,190)],'tests/test_process_disclosure.py':[(1,155),(300,412),(566,591)]}\nfor name,ranges in req.items():\n ls=(b/name).read_text().splitlines()\n for lo,hi in ranges:\n  print('RANGE',name,lo,hi)\n  for n in range(lo,min(hi,len(ls))+1):print(f'{n}: {ls[n-1]}')\nPY",
+      "observed_output_preview": "RANGE _library_codec.py 50 165\n50: def _targets(relations: list[dict[str, Any]], kind: str) -> list[dict[str, Any]]:\n51:     return [edge[\"target\"] for edge in relations if edge[\"kind\"] == kind]\n52: \n53: \n54: def _before(record: dict[str, Any], context: CodecContext) -> GraphHistory:\n55:     if context.history_at is None:\n56:         raise FairyError(\"integrity_failure\", \"Library codec requires an authenticated prestate\")\n57:     return context.history_at(\n58:         [\n59:             {\"owner\":",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/12"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 13,
+      "chunk_id": "075f35",
+      "exit": null,
+      "session": 10040,
+      "started_at_utc": null,
+      "returned_at_utc": null,
+      "observed_at_utc": "2026-12-11T00:15:03.657Z",
+      "action": "native output collection",
+      "actual_command_sha256": null,
+      "public_command_preview": null,
+      "observed_output_preview": "process_learning 0 seconds 21.81 ocess_learning.ProcessLearningTests.test_validation_pins_only_explicit_captured_evidence_and_keeps_source_heads) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 21.422s\n\nOK\n\n",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/13"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 14,
+      "chunk_id": "ccaeb2",
+      "exit": 0,
+      "session": null,
+      "started_at_utc": "2026-12-11T00:15:52.050Z",
+      "returned_at_utc": "2026-12-11T00:15:52.199Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "99b1abcf9c07204799141cfb0a1a5bb5da62d4975f55f7346a46dfdc6d089d50",
+      "public_command_preview": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport hashlib\ns=\"from __future__ import annotations\\nimport json\\nfrom pathlib import Path\\nfrom astrofairy._contracts import canonical,parse_json\\nfrom astrofairy._documents import audit_document\\nfrom astrofairy._errors import FairyError\\nfrom astrofairy._graph import GraphRead,Owner\\nfrom astrofairy._presentation import read_document\\nfrom astrofairy.tests.test_process_disclosure import DisclosureMechanismTests\\nfrom astrofairy.tests.test_process_package import proposal\\ndef full_document(home,root,task):\\n parts=[];offset=0;selection=None\\n while True:\\n  row=read_document(home,root,task=task,pointer='',offset=offset,limit=4096)\\n  assert row",
+      "observed_output_preview": "PROBE_SOURCE 4480 70dba1b11e2a988ba9d6f6cf90aa7f48a67f4addc4f65730446e2afbbe493023\n",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/14"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 15,
+      "chunk_id": "4a7e11",
+      "exit": 0,
+      "session": null,
+      "started_at_utc": "2026-12-11T00:16:03.385Z",
+      "returned_at_utc": "2026-12-11T00:16:03.540Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "0b428e365c908057dd13d57165536fa4448830fa8d6fced97b6b7016dbf2ccc7",
+      "public_command_preview": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json\nj=json.loads(Path('skills/fairy/scripts/astrofairy/_process_model.json').read_bytes())\nprint('MODEL_TOP',list(j))\nfor k,v in j.items():\n if isinstance(v,dict):\n  for name,body in v.items():\n   if name in ['Query','GraphQuery','ProcessQuery','TaskSpec'] or 'Query' in name:print(name,json.dumps(body,ensure_ascii=False)[:9000])\nprint('READ_QUERY')\nr=json.loads(Path('docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/read-contract.json').read_bytes())\nprint(json.dumps({k:v for k,v in r.items() if 'query' in k.lower()},ensure_ascii=False))\nPY",
+      "observed_output_preview": "MODEL_TOP ['commands', 'format', 'heads', 'kinds', 'policies', 'relations']\nREAD_QUERY\n{\"query_union\": [{\"kind\": \"record\", \"required\": {\"kind\": \"literal record\", \"ref\": \"RecordRef\"}, \"optional\": {}, \"semantics\": \"One granted record node plus its granted sealed birth relations only; endpoints may be reference-only. Not full Task state.\"}, {\"kind\": \"neighborhood\", \"required\": {\"kind\": \"literal neighborhood\", \"roots\": \"unique RecordRef[1..query_roots_max]\"}, \"optional\": {\"roles\": \"unique qualified ",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/15"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 16,
+      "chunk_id": "6e6a55",
+      "exit": null,
+      "session": 10040,
+      "started_at_utc": null,
+      "returned_at_utc": null,
+      "observed_at_utc": "2026-12-11T00:16:17.733Z",
+      "action": "native output collection",
+      "actual_command_sha256": null,
+      "public_command_preview": null,
+      "observed_output_preview": "process_diagnosis 0 seconds 18.36 t_process_diagnosis.ProcessDiagnosisTests.test_text_and_graph_share_exact_fixed_cut_problem_basis_without_writes) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 18.026s\n\nOK\n\nprocess_package 0 seconds 3.84 y.tests.test_process_package.ProcessPackageTests.test_transport_is_external_claim_and_does_not_create_local_proof) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 3.520",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/16"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 17,
+      "chunk_id": "2534c4",
+      "exit": 0,
+      "session": null,
+      "started_at_utc": "2026-12-11T00:16:39.496Z",
+      "returned_at_utc": "2026-12-11T00:16:39.690Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "0f30a13960fc22bf5fdaff017bfb2eaea5b1434b49509c47cfa9fa7aeba8ceae",
+      "public_command_preview": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport ast,json\nb=Path('skills/fairy/scripts/astrofairy')\nfor name,names in {'_kernel.py':['_project_task','__init__','value'], '_task_presentation.py':['_payload','inspect','_inspection'], '_library_policy.py':['__init__','selection_records','governance','applied_policy']}.items():\n t=ast.parse((b/name).read_text());lines=(b/name).read_text().splitlines()\n for n in ast.walk(t):\n  if isinstance(n,ast.FunctionDef) and n.name in names:\n   if name=='_kernel.py' and n.name=='__init__' and n.lineno<300:continue\n   print('METHOD',name,n.lineno,n.end_lineno,n.name)\n   for i in range(n.lineno,n.end_lineno+1):print(f'{i}: {lines[i-1]}')\nPY",
+      "observed_output_preview": "METHOD _kernel.py 389 595 _project_task\n389: def _project_task(history: GraphHistory, task: str, content: Callable[[str], bytes]) -> TaskView:\n390:     facts = TaskFacts(history, task)\n391:     created = facts.of_kind(\"task.created\")\n392:     if len(created) != 1 or facts.head is None:\n393:         raise FairyError(\"missing\", \"Task requires exactly one authenticated creation\")\n394:     creation = created[0]\n395:     initial = facts.one(creation[\"ref\"], \"initial_agreement\")\n396:     agreement = f",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/17"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 18,
+      "chunk_id": "6b168b",
+      "exit": 0,
+      "session": null,
+      "started_at_utc": "2026-12-11T00:17:02.565Z",
+      "returned_at_utc": "2026-12-11T00:17:02.688Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "80ccb8a3c39f79f93279856b828fcba737b5eb91bf13fbb6630951d8490fe453",
+      "public_command_preview": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nE=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3');m=E/'next-scope-review-input-r1/manifest.json';b=m.read_bytes();print('FUTURE_MANIFEST',len(b),hashlib.sha256(b).hexdigest());j=json.loads(b)\nfor f in j['files']:\n for p in [Path(f['path']),m.parent/f['snapshot']]:\n  b=p.read_bytes();assert len(b)==f['bytes'] and hashlib.sha256(b).hexdigest()==f['sha256']\n print('PAIR',f['path'],f['sha256'])\n if 'next-execution-request' in f['path']:print(Path(f['path']).read_text())\nPY",
+      "observed_output_preview": "FUTURE_MANIFEST 3206 75e06754d9844d6454e44fc1e3f110b29690bd46cd9d968326b90a604634372e\nPAIR docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/next-execution-request.json b66c9a19ed4f8e7a0aa7eccf35e62aa3d862283cc67b1fab8ea0f6b76258552b\n{\n  \"format\": 1,\n  \"object\": \"Proposed return to original S4.05/.06 implementation and affected existing S4 consumers; no execution authority yet\",\n  \"precondition\": \"User G-AFKG-EX-DISCLOSURE-S3-ACCEPT-001 actual finite S3 acceptance plus G-AFKG-EX-D",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/18"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 19,
+      "chunk_id": "c02698",
+      "exit": 0,
+      "session": null,
+      "started_at_utc": "2026-12-11T00:17:20.985Z",
+      "returned_at_utc": "2026-12-11T00:17:21.128Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "2546e81b5969f35cc8a41c9131dd15bd6d93ff5c6e67ec2f25e31c802aa81f35",
+      "public_command_preview": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,ast\nfor p in ['docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p5/contract.json','docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/S4.md']:\n print('SOURCE',p);print(Path(p).read_text())\np=Path('docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p5/obligations.json');j=json.loads(p.read_bytes());print('OBLIGATION_KEYS',list(j));print(json.dumps(j,ensure_ascii=False)[:10000])\nfor name in ['test_library.py','test_process_identity.py','test_search_contracts.py']:\n p=Path('skills/fairy/scripts/astrofairy/tests')/name;text=p.read_text();t=ast.parse(text);print('FUTURE_STATIC',name)\n for n in ",
+      "observed_output_preview": "SOURCE docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p5/contract.json\n{\n  \"candidate\": \"AFKG-SH-FINAL-v1\",\n  \"status\": \"FINAL_DESIGN_CANDIDATE_PENDING_USER_G_NOT_PRODUCT_OR_MC\",\n  \"schema_policy\": \"closed exact fields; named existing H/U/RecordRef/NAME/text and LIMITS validators reused; duplicate keys/bool-as-int rejected by existing mechanisms\",\n  \"offer\": {\n    \"fields\": {\n      \"format\": \"literal 1\",\n      \"store\": \"U\",\n      \"model\": \"H\",\n      \"nonce\": \"U generated per p",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/19"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 20,
+      "chunk_id": "185156",
+      "exit": 0,
+      "session": null,
+      "started_at_utc": null,
+      "returned_at_utc": null,
+      "observed_at_utc": "2026-12-11T00:17:26.526Z",
+      "action": "native final collection",
+      "actual_command_sha256": null,
+      "public_command_preview": null,
+      "observed_output_preview": "process_library 0 seconds 86.04 astrofairy.tests.test_process_library.ProcessLibraryTests.test_revoke_then_enable_does_not_resurrect_activation) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 85.689s\n\nOK\n\nprocess_contracts 0 seconds 17.63 iry.tests.test_process_contracts.ProcessContractTests.test_write_footprint_and_closed_record_value_are_required) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 17.29",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/20"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 21,
+      "chunk_id": "64624a",
+      "exit": 1,
+      "session": null,
+      "started_at_utc": "2026-12-11T00:17:40.064Z",
+      "returned_at_utc": "2026-12-11T00:17:40.201Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "377d1385bae68a266afb3750a74431cd98c1c3a19dd8bd3eb0126e94826b3bfb",
+      "public_command_preview": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport importlib.util,sys\np=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/run_checks.py');s=importlib.util.spec_from_file_location('own_runner',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\nm.BOOT=m.BOOT.replace(\"runpy.run_module(args[0],run_name='__main__')\",\"runpy.run_path(args[0],run_name='__main__')\")\nprobe=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/private_source_probe.py').absolute()\ncode=m.run('private-source-learning-validation',[str(probe)],'independent synthetic composition')\nsys.exit(code if code is not None else 1)\nPY",
+      "observed_output_preview": "Traceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\n  File \"<frozen importlib._bootstrap_external>\", line 999, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"@PROJECT@/docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/run_checks.py\", line 59, in <module>\n    if sys.argv[1]=='native':\n       ~~~~~~~~^^^\nIndexError: list index out of range\n",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/21"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 22,
+      "chunk_id": "b55abc",
+      "exit": null,
+      "session": 83458,
+      "started_at_utc": "2026-12-11T00:17:58.493Z",
+      "returned_at_utc": "2026-12-11T00:17:59.663Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "8206361db86c0c5d147036a8bd9f5d7114a90567af64bb5e957a5d360db4860d",
+      "public_command_preview": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport importlib.util,sys\nsys.argv=['own_runner','probe']\np=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/run_checks.py');s=importlib.util.spec_from_file_location('own_runner',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\nm.BOOT=m.BOOT.replace(\"runpy.run_module(args[0],run_name='__main__')\",\"runpy.run_path(args[0],run_name='__main__')\")\nprobe=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/private_source_probe.py').absolute()\ncode=m.run('private-source-learning-validation',[str(probe)],'independent synthetic composition')\nsys.exit(code if code is not None els",
+      "observed_output_preview": "",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/22"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 23,
+      "chunk_id": "a623ae",
+      "exit": 0,
+      "session": null,
+      "started_at_utc": null,
+      "returned_at_utc": null,
+      "observed_at_utc": "2026-12-11T00:18:18.992Z",
+      "action": "private composition output collection",
+      "actual_command_sha256": null,
+      "public_command_preview": null,
+      "observed_output_preview": "private-source-learning-validation 0 seconds 19.25 \n",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/23"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 24,
+      "chunk_id": "038deb",
+      "exit": 0,
+      "session": null,
+      "started_at_utc": "2026-12-11T00:18:30.286Z",
+      "returned_at_utc": "2026-12-11T00:18:30.421Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "28813dac2192eda3c78a4ccf47c05af583b0ca62e08847098f87684034228209",
+      "public_command_preview": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,re,hashlib\nE=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1')\nprint((E/'private-source-learning-validation.stdout.txt').read_text())\ntotal=0\nfor n in ['process_learning','process_diagnosis','process_package','documents','process_library','process_contracts','process_disclosure','workflow']:\n r=json.loads((E/(n+'-run.json')).read_bytes());o=json.loads((E/(n+'-origins.json')).read_bytes());text=(E/(n+'.stderr.txt')).read_text();count=int(re.search(r'Ran (\\d+) tests?',text).group(1));total+=count\n print('NATIVE',n,count,r['exit_code'],r['started_at_utc'],r['ended_at_utc'],'ORIGINS',len(o['modules']),'MO",
+      "observed_output_preview": "Public projection: @PROJECT@/@PROVIDER@ replace roots; full raw retained in ignored own root.\n{\"probe\": \"private-disclosure-before-source-to-learning-and-validation\", \"private_resolve_rejections\": 16, \"source_records\": 5, \"source_seq\": 2, \"child_seq\": 1, \"fixed_document_unchanged_after_source_append\": true, \"captured_document_full_audit\": true, \"new_package_quality\": \"candidate\", \"child_confirmed\": false, \"validation_confirmed\": false, \"scope\": \"real synthetic Store/codec/Task/Library/document; ",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/24"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 25,
+      "chunk_id": "ce088f",
+      "exit": null,
+      "session": 45960,
+      "started_at_utc": "2026-12-11T00:18:37.967Z",
+      "returned_at_utc": "2026-12-11T00:18:39.150Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "1600fbfd924546a5381c83fff2e47c927ab4076efa8470335d81df3c3b1b5a00",
+      "public_command_preview": "python3 -B docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/run_checks.py static",
+      "observed_output_preview": "ruff 0 seconds 0.06 \nformat 0 seconds 0.07 \n",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/25"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 26,
+      "chunk_id": "e67b1d",
+      "exit": 0,
+      "session": null,
+      "started_at_utc": "2026-12-11T00:19:16.154Z",
+      "returned_at_utc": "2026-12-11T00:19:16.292Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "bc07194bf6b6edb35582d49052d447ceca4938c7027a654600decd4e5a43c709",
+      "public_command_preview": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,re,hashlib\nE=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3');m=json.loads((E/'review-input-r1/manifest.json').read_bytes());allowed={f['path']:f for f in m['files']};count=0\nfor f in m['files']:\n if '/checks/' not in f['path'] or not f['path'].endswith('.json'):continue\n j=json.loads(Path(f['path']).read_bytes());sources=j.get('source_files',[])\n matched=0\n for x in sources:\n  if x['path'] in allowed: assert x['sha256']==allowed[x['path']]['sha256'];matched+=1\n print('PARENT_RAW',j['name'],j['exit_code'],j['env_overrides'],'SOURCE_BINDINGS',len(sources),'MATCHED_ALLOWLIST',matched,'WRAPPER',any(x['path']=='skil",
+      "observed_output_preview": "PARENT_RAW ruff 0 {'TMPDIR': '.evaluation/kernel-process/afkg-disclosure-s3-next/tmp', 'PYTHONDONTWRITEBYTECODE': '1', 'ORT_DISABLE_TELEMETRY': '1'} SOURCE_BINDINGS 107 MATCHED_ALLOWLIST 107 WRAPPER True\nPARENT_RAW format 0 {'TMPDIR': '.evaluation/kernel-process/afkg-disclosure-s3-next/tmp', 'PYTHONDONTWRITEBYTECODE': '1', 'ORT_DISABLE_TELEMETRY': '1'} SOURCE_BINDINGS 107 MATCHED_ALLOWLIST 107 WRAPPER True\nPARENT_RAW documents 0 {'TMPDIR': '.evaluation/kernel-process/afkg-disclosure-s3-next/tmp'",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/26"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 27,
+      "chunk_id": "863f44",
+      "exit": 0,
+      "session": null,
+      "started_at_utc": "2026-12-11T00:19:35.996Z",
+      "returned_at_utc": "2026-12-11T00:19:36.157Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "2e198ad0bbcfec2863c4629e97fff43ffe941f9976d3f3383dc70b04b614915d",
+      "public_command_preview": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport ast\np=Path('skills/fairy/scripts/astrofairy/_store.py');lines=p.read_text().splitlines()\nfor lo,hi in [(122,150),(480,540),(669,723)]:\n print('STORE',lo,hi)\n for n in range(lo,hi+1):print(f'{n}: {lines[n-1]}')\np=Path('skills/fairy/scripts/astrofairy/tests/test_cli.py');text=p.read_text();t=ast.parse(text)\nfor n in ast.walk(t):\n if isinstance(n,(ast.ClassDef,ast.FunctionDef)) and any(x in n.name for x in ['ack','committed','learning','workspace']):print('EXISTING_FIXTURE',n.lineno,n.end_lineno,n.name,ast.get_source_segment(text,n))\nPY",
+      "observed_output_preview": "STORE 122 150\n122: def _transaction_failure(\n123:     exc: sqlite3.Error,\n124:     *,\n125:     stage: str,\n126:     certainty: str,\n127:     rollback: dict[str, Any] | None = None,\n128: ) -> FairyError:\n129:     details: dict[str, Any] = {\n130:         \"transaction\": stage,\n131:         \"commit\": certainty,\n132:         \"committed\": False if certainty == \"not_committed\" else \"unknown\",\n133:         \"sqlite_code\": getattr(exc, \"sqlite_errorcode\", None),\n134:         \"sqlite_name\": getattr(exc, \"s",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/27"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 28,
+      "chunk_id": "776d12",
+      "exit": 1,
+      "session": null,
+      "started_at_utc": null,
+      "returned_at_utc": null,
+      "observed_at_utc": "2026-12-11T00:19:45.185Z",
+      "action": "static final collection",
+      "actual_command_sha256": null,
+      "public_command_preview": null,
+      "observed_output_preview": "mypy 0 seconds 8.73 \nlock 0 seconds 0.69 \nmetadata 1 seconds 0.08 \n",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/28"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 29,
+      "chunk_id": "12d562",
+      "exit": 0,
+      "session": null,
+      "started_at_utc": "2026-12-11T00:19:53.771Z",
+      "returned_at_utc": "2026-12-11T00:19:53.911Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "1db2b425651da8719a38a3f6052bc1477b576b272d480d843d10b7eba60a625d",
+      "public_command_preview": "python3 -B - <<'PY'\nfrom pathlib import Path\nE=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1')\nprint('METADATA_STDOUT');print((E/'metadata.stdout.txt').read_text());print('METADATA_STDERR');print((E/'metadata.stderr.txt').read_text())\nprint('SYNC_SOURCE');print(Path('dev/sync_metadata.py').read_text())\nPY",
+      "observed_output_preview": "METADATA_STDOUT\nPublic projection: @PROJECT@/@PROVIDER@ replace roots; full raw retained in ignored own root.\nGenerated metadata drift: skills/fairy/LICENSE\n\nMETADATA_STDERR\nPublic projection: @PROJECT@/@PROVIDER@ replace roots; full raw retained in ignored own root.\n\nSYNC_SOURCE\nfrom __future__ import annotations\n\nimport argparse\nimport ast\nimport json\nimport tomllib\nfrom pathlib import Path\n\nfrom packaging.version import Version\n\nROOT = Path(__file__).resolve().parents[1]\n\n\ndef package_version",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/29"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 30,
+      "chunk_id": "b6fef3",
+      "exit": 0,
+      "session": null,
+      "started_at_utc": "2026-12-11T00:20:51.199Z",
+      "returned_at_utc": "2026-12-11T00:20:51.336Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "578b7d21ecf733c3a411222547dab53065722149110854678246a062bf4368f9",
+      "public_command_preview": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nE=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1');W=Path('.evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1')\ns=\"from __future__ import annotations\\nimport json,sqlite3\\nfrom pathlib import Path\\nfrom unittest.mock import patch\\nfrom astrofairy._errors import FairyError,_CoreError\\nfrom astrofairy.tests._support import WorkshopTest\\nclass AckLost:\\n def __init__(self,connection):self.real=connection\\n def __getattr__(self,name):return getattr(self.real,name)\\n def execute(self,sql,*args,**kwargs):\\n  result=self.real.execute(sql,*args,**kwargs)\\n  if sql.strip().upper()=='COMMIT",
+      "observed_output_preview": "FAULT_PROBE 3010 08774b649903f8dd7344b35167e02de22e1ef4a1bd9f81d20a58bc6a9e2ca79c\nRUNNER_V2 5908 94fb6b751bd381b93774d5c16a5f6f8a17a9530f3df0e7a349a0f280db854279\nIMAGE_V2 180 344445ee1087b9c7c38d609fa73984688caeff3c11873814e1433f88585d567d\n",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/30"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 31,
+      "chunk_id": "4bdbf3",
+      "exit": 0,
+      "session": null,
+      "started_at_utc": "2026-12-11T00:20:58.352Z",
+      "returned_at_utc": "2026-12-11T00:20:58.566Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "cd72a0eefc5f1790aefc9f1a7ff76fc7b7e50da9fec8be6b4caa639fd854a4b2",
+      "public_command_preview": "python3 -B docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/run_checks_v2.py metadata-only",
+      "observed_output_preview": "metadata-license-complete 0 seconds 0.08 \n",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/31"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 32,
+      "chunk_id": "8f4dbe",
+      "exit": null,
+      "session": 38064,
+      "started_at_utc": "2026-12-11T00:21:07.985Z",
+      "returned_at_utc": "2026-12-11T00:21:09.162Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "8878eed2439d39c3f3154ca92589b087ec04c1f8ac66961a4eefb6323dcfb33d",
+      "public_command_preview": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport importlib.util,sys\nsys.argv=['own_runner','probe']\np=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/run_checks_v2.py');s=importlib.util.spec_from_file_location('own_runner',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\nm.BOOT=m.BOOT.replace(\"runpy.run_module(args[0],run_name='__main__')\",\"runpy.run_path(args[0],run_name='__main__')\")\nprobe=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/learning_fault_probe.py').absolute()\ncode=m.run('learning-atomic-fault-certainty',[str(probe)],'independent SQLite/post-commit fault probe')\nsys.exit(code if code is not",
+      "observed_output_preview": "",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/32"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 33,
+      "chunk_id": "3d434b",
+      "exit": 0,
+      "session": null,
+      "started_at_utc": null,
+      "returned_at_utc": null,
+      "observed_at_utc": "2026-12-11T00:21:27.091Z",
+      "action": "fault probe output collection",
+      "actual_command_sha256": null,
+      "public_command_preview": null,
+      "observed_output_preview": "learning-atomic-fault-certainty 0 seconds 8.14 \n",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/33"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 34,
+      "chunk_id": "061c75",
+      "exit": 0,
+      "session": null,
+      "started_at_utc": "2026-12-11T00:21:51.789Z",
+      "returned_at_utc": "2026-12-11T00:21:51.960Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "91d21f930033c40c86ccf8de3758e14dcef2950c84aa13e25b78121fd7210b3c",
+      "public_command_preview": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,hashlib\nE=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3');V=E/'verifier-r1'\nprint('FAULT', (V/'learning-atomic-fault-certainty.stdout.txt').read_text())\nfor n in ['ruff','format','mypy','lock','metadata','metadata-license-complete']:\n r=json.loads((V/(n+'-run.json')).read_bytes());print('STATIC',n,r['exit_code'],r['started_at_utc'],r['ended_at_utc']);print((V/(n+'.stdout.txt')).read_text());print((V/(n+'.stderr.txt')).read_text())\nall_rows=[]\nfor name in ['review-input-r1/manifest.json','next-scope-review-input-r1/manifest.json']:\n m=E/name;j=json.loads(m.read_bytes())\n for f in j['files']:\n  for p in [Path(f['",
+      "observed_output_preview": "FAULT Public projection: @PROJECT@/@PROVIDER@ replace roots; full raw retained in ignored own root.\n{\"probe\": \"learning-fault-certainty-and-read-only-recovery\", \"cases\": [{\"case\": \"workspace-after-commit\", \"error\": \"storage_failed\", \"reported_committed\": true, \"actual_source_delta\": 1, \"actual_new_children\": 1, \"child_seq\": 1, \"same_atomic_commit\": true, \"read_only_recovery_no_append\": true, \"workspace_not_created\": true, \"recovery\": {\"command\": \"next 625ee3cb1a3241e795d9054cc615c28d\", \"inspect_",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/34"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 35,
+      "chunk_id": "c6a5e7",
+      "exit": 0,
+      "session": null,
+      "started_at_utc": "2026-12-11T00:24:31.109Z",
+      "returned_at_utc": "2026-12-11T00:24:31.283Z",
+      "observed_at_utc": null,
+      "action": "exec_command",
+      "actual_command_sha256": "3c84dfed933c5aacea53f27f3546103ab007d2e673b4565417abf5f722cba11a",
+      "public_command_preview": "python3 -B - <<'PY'\nfrom pathlib import Path\nfrom datetime import datetime,timezone\nimport hashlib,json\nE=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1');W=Path('.evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1')\nrows=[]\nfor name in ['run_checks.py','run_checks_v2.py']:\n p=E/name;b=p.read_bytes();raw=W/'raw'/('executed-'+name)\n with raw.open('xb') as f:f.write(b)\n raw.chmod(0o600)\n # Public carrier only; original executed bytes remain immutable and separately bound.\n text=b.decode().replace('@USER_ROOT@/','@USER_ROOT@/')\n projected=('# Public evidence source projection; not the executed bytes.\\n# Executed original: '+str(raw)+'\\n'+text).enc",
+      "observed_output_preview": "{\"recorded_at_utc\": \"2026-12-11T00:24:31.241227+00:00\", \"stage\": \"after all actual tools ended, before formal delivery\", \"files\": [{\"public_path\": \"docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/run_checks.py\", \"executed_source\": {\"path\": \".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/raw/executed-run_checks.py\", \"bytes\": 5713, \"sha256\": \"00e54681b6b14ca43e7fa65c6f1e1ea096ca9c1517528ffc235df36db284f299\"}, \"projection\": {\"bytes\": 5884, \"sha256\": \"af5",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/35"
+      },
+      "original_method_body_not_republished": false
+    },
+    {
+      "index": 36,
+      "chunk_id": null,
+      "exit": null,
+      "session": null,
+      "started_at_utc": null,
+      "returned_at_utc": null,
+      "observed_at_utc": null,
+      "action": "orchestration-only failures",
+      "actual_command_sha256": null,
+      "public_command_preview": null,
+      "observed_output_preview": "",
+      "full_command_and_observed_output": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/host-tools.private.json",
+        "json_pointer": "/36"
+      },
+      "original_method_body_not_republished": false
+    }
+  ],
+  "ledger_limits": "Full observed commands/outputs indexed once in ignored own root; original private method bodies omitted,16607f original tool receipt retains actual read. Host231526 and aggregate-context clipping not reconstructed. Assembly-only later tool errors are recorded in O-DS3-01; no invented nested chunk/UTC.",
+  "actual_children": {
+    "native": [
+      {
+        "target": "process_learning",
+        "methods": 10,
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_learning-run.json",
+          "bytes": 3744,
+          "sha256": "cc14e9ec7a1c331d3f43055925b1f1120f1de5e7e55c569e2e83a28e6f1c106e"
+        },
+        "origins": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_learning-origins.json",
+          "bytes": 7092,
+          "sha256": "ee28aa641dc92a01816b2c89314a0b088efa8fc5bdd71d0cac4820dd7e27855a"
+        },
+        "started_at_utc": "2026-12-11T00:14:25.447762+00:00",
+        "ended_at_utc": "2026-12-11T00:14:47.245304+00:00",
+        "exit": 0
+      },
+      {
+        "target": "process_diagnosis",
+        "methods": 4,
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_diagnosis-run.json",
+          "bytes": 3750,
+          "sha256": "8ecceace4f05f000c4c211953be56aa4426d6fa858e00b18519b0c21a9ea9616"
+        },
+        "origins": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_diagnosis-origins.json",
+          "bytes": 6688,
+          "sha256": "5c6172b525a9e786994a0a8001f8c2abbb0455755363a341065f1d00d95d2285"
+        },
+        "started_at_utc": "2026-12-11T00:14:47.278192+00:00",
+        "ended_at_utc": "2026-12-11T00:15:05.631959+00:00",
+        "exit": 0
+      },
+      {
+        "target": "process_package",
+        "methods": 6,
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_package-run.json",
+          "bytes": 3735,
+          "sha256": "93a02072ee0a8c1a47fd955c8e52511a089758c695aa318aff20fcfcdf0c3b1b"
+        },
+        "origins": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_package-origins.json",
+          "bytes": 6496,
+          "sha256": "cfb0afe550ab2c9482ceb29cfb997997ee3b7563b3c9c3c7bc3f7052c4168fa4"
+        },
+        "started_at_utc": "2026-12-11T00:15:05.672961+00:00",
+        "ended_at_utc": "2026-12-11T00:15:09.501463+00:00",
+        "exit": 0
+      },
+      {
+        "target": "documents",
+        "methods": 11,
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/documents-run.json",
+          "bytes": 3687,
+          "sha256": "a7b675f96fdcb00d1b944011d733d8eeee6600d0a5761a9c0913c9b5b9b9ed95"
+        },
+        "origins": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/documents-origins.json",
+          "bytes": 6290,
+          "sha256": "f84d1dad7e05c30afb4faabe722dd1b73f5276338ddf85cd26cfdadfe4a39f01"
+        },
+        "started_at_utc": "2026-12-11T00:15:09.536142+00:00",
+        "ended_at_utc": "2026-12-11T00:15:14.629212+00:00",
+        "exit": 0
+      },
+      {
+        "target": "process_library",
+        "methods": 11,
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_library-run.json",
+          "bytes": 3734,
+          "sha256": "906f0d328a9ca62c198a30d6e457bd12ae4185faab64462fc2848d92944feee1"
+        },
+        "origins": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_library-origins.json",
+          "bytes": 6900,
+          "sha256": "94c93a3f733921e74ac3f61fb695aad4ac97c5a01e0162d8a53a9b7bb9ae38fa"
+        },
+        "started_at_utc": "2026-12-11T00:15:14.662537+00:00",
+        "ended_at_utc": "2026-12-11T00:16:40.692496+00:00",
+        "exit": 0
+      },
+      {
+        "target": "process_contracts",
+        "methods": 18,
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_contracts-run.json",
+          "bytes": 3751,
+          "sha256": "ea01cbfa0e0722ecd6023ec2020c7327bf0d7e11e49a0547a3c73e4188d5a561"
+        },
+        "origins": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_contracts-origins.json",
+          "bytes": 6308,
+          "sha256": "d32fed5390737c233a925d1bb860b0771eb828eddc9a6eb4db4e9f9cec8cd1df"
+        },
+        "started_at_utc": "2026-12-11T00:16:40.740360+00:00",
+        "ended_at_utc": "2026-12-11T00:16:58.363166+00:00",
+        "exit": 0
+      },
+      {
+        "target": "process_disclosure",
+        "methods": 23,
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_disclosure-run.json",
+          "bytes": 3760,
+          "sha256": "f210a63aa303dedd1cdb136ac0e464ae5eec227c35539be072ae9fa86f5b41f4"
+        },
+        "origins": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_disclosure-origins.json",
+          "bytes": 6498,
+          "sha256": "dde25dad3fde49463c06e81c7af5b2bc921da7c1de8be72203b3fb5fe1afe06f"
+        },
+        "started_at_utc": "2026-12-11T00:16:58.395999+00:00",
+        "ended_at_utc": "2026-12-11T00:17:10.765044+00:00",
+        "exit": 0
+      },
+      {
+        "target": "workflow",
+        "methods": 11,
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/workflow-run.json",
+          "bytes": 3641,
+          "sha256": "01a30984a40d51404c71debdb3473fe4c3990b67be3d91f0c885d37d41fc45ee"
+        },
+        "origins": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/workflow-origins.json",
+          "bytes": 6204,
+          "sha256": "e0dc17dde3c4b81a69764377a910e47112bb8fbc26c2d4ee9cee0b9bbd6eca51"
+        },
+        "started_at_utc": "2026-12-11T00:17:10.796726+00:00",
+        "ended_at_utc": "2026-12-11T00:17:11.495540+00:00",
+        "exit": 0
+      }
+    ],
+    "methods": 94,
+    "static": [
+      {
+        "name": "ruff",
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/ruff-run.json",
+          "bytes": 4035,
+          "sha256": "73b3e8c74c0f7844a01748057dfb1e945ae098c634b12a1c64ddfa5052cd24fd"
+        },
+        "exit": 0
+      },
+      {
+        "name": "format",
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/format-run.json",
+          "bytes": 4063,
+          "sha256": "ff8679cb83271d8f874e1b90161e41dd41d8d073bcb88a6164fca4826e31f131"
+        },
+        "exit": 0
+      },
+      {
+        "name": "mypy",
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/mypy-run.json",
+          "bytes": 3585,
+          "sha256": "55d2a893d5845bb53c0b75102b8ee20a8d8c370a9358a6dc28b377ba8b81111c"
+        },
+        "exit": 0
+      },
+      {
+        "name": "lock",
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/lock-run.json",
+          "bytes": 3683,
+          "sha256": "5bb5bd4d03f507c6e9ed9be9b4a0a10cc9c0b83851acd3ec7c9aaa91c9949fbe"
+        },
+        "exit": 0
+      },
+      {
+        "name": "metadata",
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/metadata-run.json",
+          "bytes": 3601,
+          "sha256": "25dcdd8222c3afa7c3426924cc214f427bba97ef83079734e1ae0151aff3907c"
+        },
+        "exit": 1
+      },
+      {
+        "name": "metadata-license-complete",
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/metadata-license-complete-run.json",
+          "bytes": 3750,
+          "sha256": "4f3bfc21973809adb67af062ada82ab6e8cae836edaa275dcd25dfd02b3651bc"
+        },
+        "exit": 0
+      }
+    ],
+    "bounded_probes": [
+      {
+        "name": "private-source-learning-validation",
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/private-source-learning-validation-run.json",
+          "bytes": 3886,
+          "sha256": "ce0e9d701504d6004ff808e75b5db81923c186762b120e5e58c76a521ca44fdf"
+        },
+        "stdout": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/private-source-learning-validation.stdout.txt",
+          "bytes": 543,
+          "sha256": "5474b3c580e5edd2a7c06dddd66a6398000a78a369e79ef4ad5ad8c7a6833ff8"
+        },
+        "stderr": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/private-source-learning-validation.stderr.txt",
+          "bytes": 94,
+          "sha256": "62664afb365984662b81610329036616cc2fd7a7851eeaf5cb4967b2deb59e62"
+        },
+        "origins": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/private-source-learning-validation-origins.json",
+          "bytes": 7139,
+          "sha256": "fa228587f02c049d36239f76dbaeeb1b26e63099ea96678b9a36edb824cff4ae"
+        }
+      },
+      {
+        "name": "learning-atomic-fault-certainty",
+        "receipt": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/learning-atomic-fault-certainty-run.json",
+          "bytes": 3873,
+          "sha256": "5e3e95f1d2a373c8ce45d67f339aa6384dc71c9e93c043e4121bd10e75b6acc6"
+        },
+        "stdout": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/learning-atomic-fault-certainty.stdout.txt",
+          "bytes": 1022,
+          "sha256": "9b09e3be9aefc77137e796959fa95fb61031dacd185c45320c5d393c5cdfd747"
+        },
+        "stderr": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/learning-atomic-fault-certainty.stderr.txt",
+          "bytes": 94,
+          "sha256": "62664afb365984662b81610329036616cc2fd7a7851eeaf5cb4967b2deb59e62"
+        },
+        "origins": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/learning-atomic-fault-certainty-origins.json",
+          "bytes": 6323,
+          "sha256": "94c4a04947149d25f998f293d19debdef0e3de51b820ad1126e7732f136c5aca"
+        }
+      }
+    ],
+    "complete_raw": "Every named run JSON binds full stdout/stderr SHA and ignored raw path, public projection and private raw argv;600s per child; original5s policy not increased. All ended."
+  },
+  "own_evidence": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/documents-origins.json",
+      "bytes": 6290,
+      "sha256": "f84d1dad7e05c30afb4faabe722dd1b73f5276338ddf85cd26cfdadfe4a39f01"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/documents-run.json",
+      "bytes": 3687,
+      "sha256": "a7b675f96fdcb00d1b944011d733d8eeee6600d0a5761a9c0913c9b5b9b9ed95"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/documents.stderr.txt",
+      "bytes": 2162,
+      "sha256": "92e274191a3b55a31d22c70c3fe07e0c2cfa09b997d070f012f16c59b2b4e4c2"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/documents.stdout.txt",
+      "bytes": 94,
+      "sha256": "62664afb365984662b81610329036616cc2fd7a7851eeaf5cb4967b2deb59e62"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/format-run.json",
+      "bytes": 4063,
+      "sha256": "ff8679cb83271d8f874e1b90161e41dd41d8d073bcb88a6164fca4826e31f131"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/format.stderr.txt",
+      "bytes": 94,
+      "sha256": "62664afb365984662b81610329036616cc2fd7a7851eeaf5cb4967b2deb59e62"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/format.stdout.txt",
+      "bytes": 121,
+      "sha256": "8f6500965e3f947bf268bbfa74aafbd183f762f8f30bcf3063068198f0be387a"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/learning-atomic-fault-certainty-origins.json",
+      "bytes": 6323,
+      "sha256": "94c4a04947149d25f998f293d19debdef0e3de51b820ad1126e7732f136c5aca"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/learning-atomic-fault-certainty-run.json",
+      "bytes": 3873,
+      "sha256": "5e3e95f1d2a373c8ce45d67f339aa6384dc71c9e93c043e4121bd10e75b6acc6"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/learning-atomic-fault-certainty.stderr.txt",
+      "bytes": 94,
+      "sha256": "62664afb365984662b81610329036616cc2fd7a7851eeaf5cb4967b2deb59e62"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/learning-atomic-fault-certainty.stdout.txt",
+      "bytes": 1022,
+      "sha256": "9b09e3be9aefc77137e796959fa95fb61031dacd185c45320c5d393c5cdfd747"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/learning_fault_probe.py",
+      "bytes": 3010,
+      "sha256": "08774b649903f8dd7344b35167e02de22e1ef4a1bd9f81d20a58bc6a9e2ca79c"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/lock-origins.json",
+      "bytes": 527,
+      "sha256": "0dca31372f12e1ff425346b20e77b194025ed05559c6f3676bd78446ebe733c7"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/lock-run.json",
+      "bytes": 3683,
+      "sha256": "5bb5bd4d03f507c6e9ed9be9b4a0a10cc9c0b83851acd3ec7c9aaa91c9949fbe"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/lock.stderr.txt",
+      "bytes": 94,
+      "sha256": "62664afb365984662b81610329036616cc2fd7a7851eeaf5cb4967b2deb59e62"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/lock.stdout.txt",
+      "bytes": 192,
+      "sha256": "91f081f692ef8ed0daed61647c8ce8b012256df458485365ceea253d7f6e67b9"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/metadata-license-complete-origins.json",
+      "bytes": 527,
+      "sha256": "0dca31372f12e1ff425346b20e77b194025ed05559c6f3676bd78446ebe733c7"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/metadata-license-complete-run.json",
+      "bytes": 3750,
+      "sha256": "4f3bfc21973809adb67af062ada82ab6e8cae836edaa275dcd25dfd02b3651bc"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/metadata-license-complete.stderr.txt",
+      "bytes": 94,
+      "sha256": "62664afb365984662b81610329036616cc2fd7a7851eeaf5cb4967b2deb59e62"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/metadata-license-complete.stdout.txt",
+      "bytes": 124,
+      "sha256": "31d7b88d9a74bcc716c0c80bd32a8a4203aa34db92cfdc58f6fcedee32a32f79"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/metadata-origins.json",
+      "bytes": 527,
+      "sha256": "0dca31372f12e1ff425346b20e77b194025ed05559c6f3676bd78446ebe733c7"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/metadata-run.json",
+      "bytes": 3601,
+      "sha256": "25dcdd8222c3afa7c3426924cc214f427bba97ef83079734e1ae0151aff3907c"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/metadata.stderr.txt",
+      "bytes": 94,
+      "sha256": "62664afb365984662b81610329036616cc2fd7a7851eeaf5cb4967b2deb59e62"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/metadata.stdout.txt",
+      "bytes": 141,
+      "sha256": "55dfcce35889c857fc5f744564052b7de4df9056b9b52a53e60cd97cdfe02051"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/mypy-run.json",
+      "bytes": 3585,
+      "sha256": "55d2a893d5845bb53c0b75102b8ee20a8d8c370a9358a6dc28b377ba8b81111c"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/mypy.stderr.txt",
+      "bytes": 94,
+      "sha256": "62664afb365984662b81610329036616cc2fd7a7851eeaf5cb4967b2deb59e62"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/mypy.stdout.txt",
+      "bytes": 138,
+      "sha256": "80299eda227cb8b07d4251e6f66fdf08284c65aee2e102cda0a6a82d29cb92f1"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/own-source-projection.json",
+      "bytes": 1514,
+      "sha256": "15865e304c57d280364205c2dba06d0402340af0b2d622e5814f091a232ddc68"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/private-source-learning-validation-origins.json",
+      "bytes": 7139,
+      "sha256": "fa228587f02c049d36239f76dbaeeb1b26e63099ea96678b9a36edb824cff4ae"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/private-source-learning-validation-run.json",
+      "bytes": 3886,
+      "sha256": "ce0e9d701504d6004ff808e75b5db81923c186762b120e5e58c76a521ca44fdf"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/private-source-learning-validation.stderr.txt",
+      "bytes": 94,
+      "sha256": "62664afb365984662b81610329036616cc2fd7a7851eeaf5cb4967b2deb59e62"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/private-source-learning-validation.stdout.txt",
+      "bytes": 543,
+      "sha256": "5474b3c580e5edd2a7c06dddd66a6398000a78a369e79ef4ad5ad8c7a6833ff8"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/private_source_probe.py",
+      "bytes": 4480,
+      "sha256": "70dba1b11e2a988ba9d6f6cf90aa7f48a67f4addc4f65730446e2afbbe493023"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_contracts-origins.json",
+      "bytes": 6308,
+      "sha256": "d32fed5390737c233a925d1bb860b0771eb828eddc9a6eb4db4e9f9cec8cd1df"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_contracts-run.json",
+      "bytes": 3751,
+      "sha256": "ea01cbfa0e0722ecd6023ec2020c7327bf0d7e11e49a0547a3c73e4188d5a561"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_contracts.stderr.txt",
+      "bytes": 3706,
+      "sha256": "29b4792280b94a74818ff285506d36a3122ccd895e3f9df5849ef16a6d703921"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_contracts.stdout.txt",
+      "bytes": 94,
+      "sha256": "62664afb365984662b81610329036616cc2fd7a7851eeaf5cb4967b2deb59e62"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_diagnosis-origins.json",
+      "bytes": 6688,
+      "sha256": "5c6172b525a9e786994a0a8001f8c2abbb0455755363a341065f1d00d95d2285"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_diagnosis-run.json",
+      "bytes": 3750,
+      "sha256": "8ecceace4f05f000c4c211953be56aa4426d6fa858e00b18519b0c21a9ea9616"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_diagnosis.stderr.txt",
+      "bytes": 997,
+      "sha256": "d5389ad404d9c3c52b8376c9322f6b8dae3565d060f076048931607ea4957e74"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_diagnosis.stdout.txt",
+      "bytes": 94,
+      "sha256": "62664afb365984662b81610329036616cc2fd7a7851eeaf5cb4967b2deb59e62"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_disclosure-origins.json",
+      "bytes": 6498,
+      "sha256": "dde25dad3fde49463c06e81c7af5b2bc921da7c1de8be72203b3fb5fe1afe06f"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_disclosure-run.json",
+      "bytes": 3760,
+      "sha256": "f210a63aa303dedd1cdb136ac0e464ae5eec227c35539be072ae9fa86f5b41f4"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_disclosure.stderr.txt",
+      "bytes": 4767,
+      "sha256": "e191110da6bf959531128be7c8a098f988e7351f1e62a1d005956a66d38465e2"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_disclosure.stdout.txt",
+      "bytes": 94,
+      "sha256": "62664afb365984662b81610329036616cc2fd7a7851eeaf5cb4967b2deb59e62"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_learning-origins.json",
+      "bytes": 7092,
+      "sha256": "ee28aa641dc92a01816b2c89314a0b088efa8fc5bdd71d0cac4820dd7e27855a"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_learning-run.json",
+      "bytes": 3744,
+      "sha256": "cc14e9ec7a1c331d3f43055925b1f1120f1de5e7e55c569e2e83a28e6f1c106e"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_learning.stderr.txt",
+      "bytes": 2228,
+      "sha256": "c454b7834b6d0c2fc50eb6e3eb291ccad7277e42ba07a925c5206345f737225a"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_learning.stdout.txt",
+      "bytes": 94,
+      "sha256": "62664afb365984662b81610329036616cc2fd7a7851eeaf5cb4967b2deb59e62"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_library-origins.json",
+      "bytes": 6900,
+      "sha256": "94c93a3f733921e74ac3f61fb695aad4ac97c5a01e0162d8a53a9b7bb9ae38fa"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_library-run.json",
+      "bytes": 3734,
+      "sha256": "906f0d328a9ca62c198a30d6e457bd12ae4185faab64462fc2848d92944feee1"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_library.stderr.txt",
+      "bytes": 2329,
+      "sha256": "3a0db44079aeb070d3b59db2eef38c31680ee78fa6a28381551807d2b99d7ab3"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_library.stdout.txt",
+      "bytes": 94,
+      "sha256": "62664afb365984662b81610329036616cc2fd7a7851eeaf5cb4967b2deb59e62"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_package-origins.json",
+      "bytes": 6496,
+      "sha256": "cfb0afe550ab2c9482ceb29cfb997997ee3b7563b3c9c3c7bc3f7052c4168fa4"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_package-run.json",
+      "bytes": 3735,
+      "sha256": "93a02072ee0a8c1a47fd955c8e52511a089758c695aa318aff20fcfcdf0c3b1b"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_package.stderr.txt",
+      "bytes": 1400,
+      "sha256": "50b908aea05afcf60a2818faaa29c38105471733deee99726ae589552acee7ef"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/process_package.stdout.txt",
+      "bytes": 94,
+      "sha256": "62664afb365984662b81610329036616cc2fd7a7851eeaf5cb4967b2deb59e62"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/ruff-run.json",
+      "bytes": 4035,
+      "sha256": "73b3e8c74c0f7844a01748057dfb1e945ae098c634b12a1c64ddfa5052cd24fd"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/ruff.stderr.txt",
+      "bytes": 94,
+      "sha256": "62664afb365984662b81610329036616cc2fd7a7851eeaf5cb4967b2deb59e62"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/ruff.stdout.txt",
+      "bytes": 113,
+      "sha256": "044d5d19114f88a208b4ca3a99dbb5b61cfe6ffa5675475c4d9c37d1fab71af4"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/run_checks.py",
+      "bytes": 5884,
+      "sha256": "af5b443d49ed12cb5966fbea6dfa4658e1729aa73f007cf13893eb31e8b68ca9"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/run_checks_v2.py",
+      "bytes": 6082,
+      "sha256": "297a3f79182788525ef73d9e2a9d637495d181e0ed7ef1d807b225881dbbcb2f"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/source-image-v2.json",
+      "bytes": 33049,
+      "sha256": "344445ee1087b9c7c38d609fa73984688caeff3c11873814e1433f88585d567d"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/source-image.json",
+      "bytes": 32768,
+      "sha256": "5ab535c27de328fff66b838403563907e83456dd78d5c8277838859227670bb8"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/workflow-origins.json",
+      "bytes": 6204,
+      "sha256": "e0dc17dde3c4b81a69764377a910e47112bb8fbc26c2d4ee9cee0b9bbd6eca51"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/workflow-run.json",
+      "bytes": 3641,
+      "sha256": "01a30984a40d51404c71debdb3473fe4c3990b67be3d91f0c885d37d41fc45ee"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/workflow.stderr.txt",
+      "bytes": 2059,
+      "sha256": "243c2f0fa48c8154108179c701632536bb43a3ed68edf11585a401367ed97a3e"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/workflow.stdout.txt",
+      "bytes": 94,
+      "sha256": "62664afb365984662b81610329036616cc2fd7a7851eeaf5cb4967b2deb59e62"
+    }
+  ],
+  "executed_source_vs_projection": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/own-source-projection.json",
+    "bytes": 1514,
+    "sha256": "15865e304c57d280364205c2dba06d0402340af0b2d622e5814f091a232ddc68"
+  },
+  "packaging": {
+    "source": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/assemble_final.py",
+      "bytes": 28947,
+      "sha256": "69530102a9a618cf183f29d8b0cca60f2439fd4b8116dc0ddccf976c19bbe140"
+    },
+    "argv": [
+      "python3",
+      "-B",
+      "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/assemble_final.py"
+    ],
+    "cwd": "AstroFairy",
+    "actual_chunk": "Reported in final handoff outside this self-hash-bound file; packaging is not product execution"
+  }
+}

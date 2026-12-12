@@ -1,0 +1,135 @@
+from __future__ import annotations
+
+import json
+import os
+from copy import deepcopy
+from pathlib import Path
+from unittest.mock import patch
+
+from astrofairy import Workshop
+from astrofairy._contracts import canonical
+from astrofairy._errors import FairyError
+from astrofairy._graph import GraphRead, Owner
+from astrofairy._presentation import read_document
+from astrofairy.tests._support import LiteralSearch
+
+base = Path(os.environ['AFKG_VERIFIER_RUN_ROOT'])
+home = base/'post-commit-grants-home'
+home.mkdir(mode=0o700, exist_ok=False)
+workshop = Workshop(home, search=LiteralSearch(home))
+observations = []
+
+def ids():
+    return {r['owner']['id'] for r in workshop.store.graph().records() if r['kind'] == 'task.created'}
+
+def blocked_new_workspace(operation):
+    before_ids = ids()
+    original = Path.mkdir
+    def fail(path, *args, **kwargs):
+        if path.parent == home/'workspaces' and path.name not in before_ids:
+            raise PermissionError('Controlled new child workspace refusal after Commit')
+        return original(path, *args, **kwargs)
+    try:
+        with patch.object(Path, 'mkdir', fail):
+            operation()
+    except FairyError as exc:
+        details = dict(exc.details or {})
+        assert exc.code == 'storage_failed' and details['committed'] is True
+        assert details['stage'] == 'post_commit' and details['repeats_effect'] is False
+        child = details['task']
+        assert ids()-before_ids == {child}
+        assert workshop.state(child).created['commit'] == details['commit']
+        assert not (home/'workspaces'/child).exists()
+        observations.append({'injected': 'workspace after real Commit', 'error': exc.code, 'details': details,
+                             'new_child_present': True, 'workspace_absent': True})
+        return child
+    raise AssertionError('Controlled workspace refusal was not observed')
+
+def deny_document(task, document):
+    try:
+        read_document(home, document, task=task, pointer='/feedback')
+    except FairyError as exc:
+        observations.append({'no_implicit_document_grant': task, 'code': exc.code})
+    else:
+        raise AssertionError('Unrelated local/external evidence granted captured document')
+
+try:
+    source = workshop.start('R2 source with a real post-Commit failure')
+    workshop.submit(source, {'op': 'close', 'outcome': 'cancelled'})
+    workshop.submit(source, {'op': 'feedback', 'text': 'captured-before-workspace-failure'})
+    previous = workshop.state(source)
+    child = blocked_new_workspace(lambda: workshop.submit(source, {'op': 'learn', 'expected_seq': previous.seq}))
+    state = workshop.state(child)
+    source_now = workshop.state(source)
+    assert source_now.seq == previous.seq+1
+    assert source_now.learning_decisions[-1]['learning_task'] == child
+    capture = state.captured_sources[0]
+    assert capture['ref']['commit'] == state.created['commit']
+    fixed = read_document(home, capture['document'], task=child, pointer='/feedback')['text']
+    assert 'captured-before-workspace-failure' in fixed
+    late = workshop.submit(source, {'op': 'feedback', 'text': 'future-after-postcommit-failure'})
+    assert read_document(home, capture['document'], task=child, pointer='/feedback')['text'] == fixed
+    with GraphRead.open(home, task=child) as reader:
+        try:
+            reader.resolve(late['record'])
+        except FairyError as exc:
+            assert exc.code == 'not_found'
+        else:
+            raise AssertionError('Post-Commit recovery expanded source grant')
+    proposal = {'name': 'r2-pinned-capture', 'scope': 'personal', 'kind': 'guide',
+                'summary': 'Value and occurrence remain separate', 'tags': ['r2'], 'content': 'Passive bounded knowledge',
+                'evidence': [{'id': 'local', 'type': 'local', 'records': [capture['ref']], 'note': 'Exact capture'}]}
+    package_ref = workshop.library.propose(proposal)
+    package_before = workshop.library.get(package_ref)
+    raw_before = workshop.store.get(package_ref)
+    returned = workshop.library.get(package_ref)
+    returned['content'] = 'MUTATED RETURN VALUE'
+    returned['evidence'][0]['records'][0]['key'] = 'forged-copy'
+    assert workshop.library.get(package_ref) == package_before
+    assert workshop.store.get(package_ref) == raw_before == canonical(package_before)
+    library_head = workshop.store.graph().head({'type': 'library', 'scope': 'personal'})
+    source_seq = workshop.state(source).seq
+    validation = blocked_new_workspace(lambda: workshop.validation_task(package_ref))
+    v = workshop.state(validation)
+    assert v.captured_sources[0]['ref'] == capture['ref']
+    assert workshop.store.graph().head({'type': 'library', 'scope': 'personal'}) == library_head
+    assert workshop.state(source).seq == source_seq
+    assert workshop.library.status(package_ref) == 'candidate'
+    assert v.plan is None and not v.confirmation_satisfied
+    assert read_document(home, capture['document'], task=validation, pointer='/feedback')['text'] == fixed
+    for target in [child, validation]:
+        current = workshop.state(target)
+        try:
+            workshop.submit(target, {'op': 'request', 'purpose': 'Bypass missing Plan after recovery',
+                                    'expected_context': {'agreement': current.agreement, 'plan': current.created,
+                                                         'confirmation_epoch': current.confirmation_epoch}})
+        except FairyError as exc:
+            assert exc.code == 'not_ready'
+        else:
+            raise AssertionError('Post-Commit child bypassed Plan/confirmation')
+    for evidence, label in [([{'id': 'plain', 'type': 'local', 'records': [previous.created], 'note': 'Task birth only'}], 'birth-only'),
+                            ([{'id': 'foreign', 'type': 'external', 'source': json.dumps(capture['ref']), 'note': 'Sender text only'}], 'external-text')]:
+        value = {**proposal, 'name': 'r2-'+label, 'evidence': evidence}
+        ref = workshop.library.propose(value)
+        unrelated = workshop.validation_task(ref)
+        assert workshop.state(unrelated).captured_sources == []
+        deny_document(unrelated, capture['document'])
+    bad = deepcopy(proposal)
+    bad['name'] = 'r2-wrong-store'
+    bad['evidence'][0]['records'][0]['store'] = '0'*32
+    proof = workshop.store.graph().proof()
+    try:
+        workshop.library.propose(bad)
+    except FairyError as exc:
+        observations.append({'wrong_store_local_ref_rejected': exc.code})
+    else:
+        raise AssertionError('Foreign local Ref accepted')
+    assert workshop.store.graph().proof() == proof
+    observations.append({'deepcopy_and_canonical_package_stable': package_ref,
+                         'source_seq_unchanged_by_validation': source_seq,
+                         'validation_readonly_library_head': library_head,
+                         'learn_child': child, 'validation_child': validation,
+                         'source_document': capture['document'], 'facts_committed_once_per_failed_operation': True})
+    print(json.dumps({'status': 'verified', 'observations': observations}, ensure_ascii=False))
+finally:
+    workshop.store.close()

@@ -1,0 +1,635 @@
+{
+  "object": "AFKG-EX-S2 v1",
+  "gate": "G-AFKG-EX-S2",
+  "review": "R1",
+  "unit_identity": "/root/awm_intake_verifier",
+  "status": "final_frozen_on_delivery",
+  "completed_at_utc": "2026-12-09T20:08:03.288982+00:00",
+  "technical_initial_judgment": "pass_in_S2_current_Linux_synthetic_scope; O-EX-S2-01 historical native boundary unknown explicitly retained",
+  "conclusion_line": "AFKG-EX-S2 v1·R1｜MS-C 12/12＋S2.01–07 7/7＋O07–09 3/3｜本片初判通过；原生整包仍exit1、O1带保留｜v6 current source and originals below",
+  "user_gate": "pending user arbiter; not signed/released by this verifier",
+  "counts": {
+    "criteria_pass": 12,
+    "criteria_total": 12,
+    "steps_pass": 7,
+    "steps_total": 7,
+    "outputs_covered": 3,
+    "closed_defects": 2,
+    "open_confirmed_product_defects": 0,
+    "retained_observations": 1
+  },
+  "input_versions": [
+    {
+      "version": "r1",
+      "manifest_sha256": "c95ea64dc15e271ee134cd741bb49bdbca8388b29de498c3453358b9c2b45878",
+      "sources": 324
+    },
+    {
+      "version": "r1-v2",
+      "manifest_sha256": "7d4a8a6427349e467a5badc04f5dfb0098fd8a08f188108be6809539764b1617",
+      "sources": 327
+    },
+    {
+      "version": "r1-v3",
+      "manifest_sha256": "a9b61f6dc35b629b1e2a0ce7ceeba41d8176e01c025de478e1084ce7e641e106",
+      "sources": 331
+    },
+    {
+      "version": "r1-v4",
+      "manifest_sha256": "517950946b3ff9466570c9c4d408e8a18aeeadbb7136eebb2d7cc0f10d71f65d",
+      "sources": 335
+    },
+    {
+      "version": "r1-v5",
+      "manifest_sha256": "5955ebf601aa8a6886447b5a51b8f80b6d3b503f25ac316a2927be4975ecd985",
+      "sources": 338
+    },
+    {
+      "version": "r1-v6",
+      "manifest_sha256": "b22996c73dd6fc8e9f9396735f23470b52ab339b0338ecdc1f0c0544750afb37",
+      "sources": 341
+    }
+  ],
+  "current_input": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-review-input-r1-v6/manifest.json",
+    "sha256": "b22996c73dd6fc8e9f9396735f23470b52ab339b0338ecdc1f0c0544750afb37",
+    "sources": 341,
+    "snapshots": 341
+  },
+  "additional_tool_input": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-onnx-local-supply/manifest.json",
+    "sha256": "84b2e8eded5e7d54d5bc09548782e2364711d3532ca1b13fd9d3a88b9db375b0",
+    "installed_files": 8,
+    "matching_text_copies": 6
+  },
+  "roles": {
+    "executor": "/root",
+    "verifier": "/root/awm_intake_verifier",
+    "recorder": "/root/awm_recorder",
+    "arbiter": "maintainer user",
+    "verifier_current_supply_available": true,
+    "supply_lineage": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s2-verifier-supply.json",
+      "sha256": "c1247ca87de356dc16dd9742ec77e0c78459473b6204743de98ea00d3d775554"
+    },
+    "loading": "16 logical role-method bindings (6executor/6verifier/4recorder), including two taskbook bindings;7 unique original method types. Current require-original TT1 verified. Original full reads retained separately, no fresh all-method full-reread claim.",
+    "recorder_scope": "Original selected S2 supply receipt bound; recording has not been done by verifier. Latest administrative postreview-supply message was not opened as unlisted evidence and is not a product-proof input. No permanent availability guarantee."
+  },
+  "three_axes": {
+    "structural_distance": "Existing user-selected independent unit, not object producer. Own intake/selection/total-plan/mechanical-slices/convergence/S0/bounded-S1/S1/S2 histories continue; no newly cleared context or independent-model claim.",
+    "information_isolation": "Exact manifests/supplements, approved original methods/loading metadata and own current evidence. No executor selfcheck/opinion/old report bodies/five-record bodies/navigation/audit/notes. Materials are data, no link widens authorization.",
+    "perspective": "Same general AI; exact deployed model/human identity/absolute isolation/understanding are not authenticated by hash. Historical S0 timing and S1 metadata/cache limits remain history, not current proof."
+  },
+  "read_levels_and_reverse_scan": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/read-levels-and-reverse-scan.json",
+    "sha256": "df4161603ad98bf60b310bc925f5656c17cad7426a889ce2928bbe1120396ede",
+    "full_manual_read_of_all341": false,
+    "summary": "S2 main source and public consumers full bounded reads plus complete actual diffs; retained base mechanisms checked by byte identity, targeted current diffs and fresh native execution. Remaining inputs explicitly identity/tool-consumed, not all-human-full-read."
+  },
+  "loading_current_identity": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/admission-identity.json",
+    "sha256": "3b4402793c81e371b0aa783cc4a264076186e5eced8dcaee2a1d52116b496dd0",
+    "own_current_full_increment": "verifier role full2439eb; FORMATS current section5 fcafb9; remaining complete original method reads retained with source identity, not invented fresh rereads"
+  },
+  "criteria": [
+    {
+      "id": "MS-C01",
+      "status": "pass_with_declared_scope",
+      "subject": "前驱/权限/岗位",
+      "judgment": "S1原用户裁定仅授权S2七步；三岗16逻辑装载绑定含两模板，原7类方法/current与retained-full来源经原方法TT1实核；本岗不是生产者，终裁仍用户。",
+      "evidence": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/formal-loading-source-image.json",
+        "sha256": "b51874310a11566fbe85de842e3159335399387f0a6ccb41c0009f5a966ff294"
+      }
+    },
+    {
+      "id": "MS-C02",
+      "status": "pass_with_declared_scope",
+      "subject": "七步实际产出",
+      "judgment": "S2.01–07均有当前源码及实际入口/反例；没有将抽象计划、未执行模型或单项闭合冒全片结果。",
+      "evidence": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/native-runtime-owner.json",
+        "sha256": "0c4640e4e9c87c138e6f211636b27c13bc1d69b5c50301e5a8ff761c2e971288"
+      }
+    },
+    {
+      "id": "MS-C03",
+      "status": "pass_with_declared_scope",
+      "subject": "O与正反追踪",
+      "judgment": "O07由TaskView/Plan/输入控制，O08由work/Review/交付，O09由Python/CLI/packet3/receipt3/消费者承接；TT1实际核O07–09六条映射，S2.07实际空库边界另人工核。",
+      "evidence": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/formal-loading-source-image.json",
+        "sha256": "b51874310a11566fbe85de842e3159335399387f0a6ccb41c0009f5a966ff294"
+      }
+    },
+    {
+      "id": "MS-C04",
+      "status": "pass_with_declared_scope",
+      "subject": "既定字段/封闭合同",
+      "judgment": "MC4/RC2/TT1字段与权限未另选；InputCodec核原规范字节/typed roles，恢复合同按实际sealed CallRef固定，F01/F02修正未改数据值/数值/格式。",
+      "evidence": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/probe-pinned-reconciler-recheck.json",
+        "sha256": "31f1abc5f61f3b04cf222ac955db8baa6986f154d8131109c7d797c0519b789a"
+      }
+    },
+    {
+      "id": "MS-C05",
+      "status": "pass_with_declared_scope",
+      "subject": "一套事实/引擎",
+      "judgment": "TaskView是graph_commits同cut纯投影，无持久第二State或旧events双写；统一parse/slot/authority/codec核验，缓存仅派生sealed bytes，原值算法按直接差异核。",
+      "evidence": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/native-runtime-owner.json",
+        "sha256": "0c4640e4e9c87c138e6f211636b27c13bc1d69b5c50301e5a8ff761c2e971288"
+      }
+    },
+    {
+      "id": "MS-C06",
+      "status": "pass_with_declared_scope",
+      "subject": "真实机制证据",
+      "judgment": "当前原生359全收集，320个本片/保留机制方法PASS+Windows原SKIP1；独立SQLite短反例、实际Workshop/CLI/回执/恢复覆盖关键入口。完整整包仍FAILED，不把后片或mock当通过。",
+      "evidence": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/native-runtime-owner.json",
+        "sha256": "0c4640e4e9c87c138e6f211636b27c13bc1d69b5c50301e5a8ff761c2e971288"
+      }
+    },
+    {
+      "id": "MS-C07",
+      "status": "pass_with_declared_scope",
+      "subject": "精确身份/控制/质量边界",
+      "judgment": "同一前态task/agreement/plan/epoch与无Plan控制、幂等输入、历史晚答、旧Call来源、Review值/发生/checker及失败持续性有直接当前断言；Library未实施能力仍显式拒绝。",
+      "evidence": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/native-runtime-owner.json",
+        "sha256": "0c4640e4e9c87c138e6f211636b27c13bc1d69b5c50301e5a8ff761c2e971288"
+      }
+    },
+    {
+      "id": "MS-C08",
+      "status": "pass_with_declared_scope",
+      "subject": "资源/效果/平台",
+      "judgment": "256成员+4096依赖组合实跑；字节/遍历/期限/锁及效果后未决保持。F02已消费LIMITS单源，当前合成Linux证据不外推Windows/生产SLO；ONNX历史ambient未知明确保留。",
+      "evidence": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/probe-named-ref-budget-recheck.json",
+        "sha256": "dad2bba7e8af0c70a0ac56204bdd4d6ae2fe1f95273cb39843e55dd327b18d0b"
+      }
+    },
+    {
+      "id": "MS-C09",
+      "status": "pass_with_declared_scope",
+      "subject": "工具/资产/规范链",
+      "judgment": "原生workflow11/11、原方法TT1、离线锁core11/search41、静态完整通知/元数据、Ruff无缓存及mypy独立新cache均实际成功；完整dev.check与真实HTTP/browser/model不声称已执行。",
+      "evidence": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/native-dev-workflow.json",
+        "sha256": "0109686a4a888d849a5faa2d7cfdd098be85ec3c9e458a090a5258c8b3d7c1f6"
+      }
+    },
+    {
+      "id": "MS-C10",
+      "status": "pass_with_declared_scope",
+      "subject": "失败/停止/版本恢复",
+      "judgment": "324→327→331→335→338→341逐版原件保留；修改前停live，不混源。原起源日志失败/缺料exit1/不具判别力夹具保留并新home补证；原生真实失败未删未skip。",
+      "evidence": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/probe-pinned-reconciler-recheck.json",
+        "sha256": "31f1abc5f61f3b04cf222ac955db8baa6986f154d8131109c7d797c0519b789a"
+      }
+    },
+    {
+      "id": "MS-C11",
+      "status": "pass_with_declared_scope",
+      "subject": "机械化/继承义务",
+      "judgment": "F01/F02均已有原生反例并当前实际PASS，两个原OPEN件不改；O1工具旗标已实际转化而历史未知保留。B-IN/B-PL/B-CV加载/引用/覆盖检查有真实TT1及11例workflow，不把S4/S6义务注销。",
+      "evidence": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/native-dev-workflow.json",
+        "sha256": "0109686a4a888d849a5faa2d7cfdd098be85ec3c9e458a090a5258c8b3d7c1f6"
+      }
+    },
+    {
+      "id": "MS-C12",
+      "status": "pass_with_declared_scope",
+      "subject": "输入/实读/三轴/裁定",
+      "judgment": "341源/快照/新镜像四面1364项最终零漂移，另列8工具文件；全文/差异/选段/身份分列，禁读反扫无正文命中，保留同AI/历史/工具起源限界。组件初判不是用户门或整版接受。",
+      "evidence": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/formal-loading-source-image.json",
+        "sha256": "b51874310a11566fbe85de842e3159335399387f0a6ccb41c0009f5a966ff294"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "S2.01",
+      "status": "pass_in_S2_scope",
+      "outputs": "O07",
+      "judgment": "TaskView/图读同cut，无第二State；InputCodec伪造合法blob但字段不符在提交/全根/局部读均拒绝。",
+      "actual_native_family": "test_process_codecs.py/test_process_graph_read.py/test_process_plan.py",
+      "evidence": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/native-runtime-owner.json",
+        "sha256": "0c4640e4e9c87c138e6f211636b27c13bc1d69b5c50301e5a8ff761c2e971288"
+      }
+    },
+    {
+      "id": "S2.02",
+      "status": "pass_in_S2_scope",
+      "outputs": "O07",
+      "judgment": "Plan-local AND DAG、局部patch/显式revises、同Intent跨Plan不迁旧Call、错owner/环与256+4096组合实际通过。",
+      "actual_native_family": "test_process_plan.py 8 methods",
+      "evidence": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/native-runtime-owner.json",
+        "sha256": "0c4640e4e9c87c138e6f211636b27c13bc1d69b5c50301e5a8ff761c2e971288"
+      }
+    },
+    {
+      "id": "S2.03",
+      "status": "pass_in_S2_scope",
+      "outputs": "O07",
+      "judgment": "输入完整原文/guards绑定幂等，context不冒批准、旧问题晚答、混合同前态、task null-plan及epoch撤销均实际覆盖。",
+      "actual_native_family": "test_process_interaction.py 7 + test_admission.py 5 + test_initial_agreement.py 4",
+      "evidence": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/native-runtime-owner.json",
+        "sha256": "0c4640e4e9c87c138e6f211636b27c13bc1d69b5c50301e5a8ff761c2e971288"
+      }
+    },
+    {
+      "id": "S2.04",
+      "status": "pass_in_S2_scope",
+      "outputs": "O08",
+      "judgment": "所有work同准入，先Call后效果、Observation原Call、unknown不盲重做；F01固定恢复名严格输入，F02资源field真实消费并在持久Call前拒绝。",
+      "actual_native_family": "test_process_work.py 9 + test_reconciliation.py 7 + test_tool_contracts.py 16 + independent probes",
+      "evidence": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/native-runtime-owner.json",
+        "sha256": "0c4640e4e9c87c138e6f211636b27c13bc1d69b5c50301e5a8ff761c2e971288"
+      }
+    },
+    {
+      "id": "S2.05",
+      "status": "pass_in_S2_scope",
+      "outputs": "O08",
+      "judgment": "Review精确agreement/snapshot值及发生/checker和旧失败处置；partial/cancelled无假批准，outcome与BagIt分开、晚到/导出失败仅恢复派生件。",
+      "actual_native_family": "test_review_contracts current7; member current12; bag/delivery/recovery/native source-bound cases",
+      "evidence": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/native-runtime-owner.json",
+        "sha256": "0c4640e4e9c87c138e6f211636b27c13bc1d69b5c50301e5a8ff761c2e971288"
+      }
+    },
+    {
+      "id": "S2.06",
+      "status": "pass_in_S2_scope",
+      "outputs": "O09",
+      "judgment": "Python/CLI/schema/next/inspect、协议12/store11、packet3/receipt3和完整原文/24KiB文档入口一致；旧接口显式拒绝，主skill与六references实读。",
+      "actual_native_family": "test_cli.py 8 + test_fairy_stage_packets.py 7 + test_presentation current8 + test_receipt_golden.py 2",
+      "evidence": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/native-runtime-owner.json",
+        "sha256": "0c4640e4e9c87c138e6f211636b27c13bc1d69b5c50301e5a8ff761c2e971288"
+      }
+    },
+    {
+      "id": "S2.07",
+      "status": "pass_in_S2_scope",
+      "outputs": "O07/O09",
+      "judgment": "Library.governance真实先核统一图，只在无Library事实时返回空策略，正常创建默认require；非空Library/学习/检索未接通仍not_ready，S4.03必须回测真实非空创建。",
+      "actual_native_family": "actual initial agreement/task loop/GraphRead tests; mechanical-v4 S2:23 / S4:19-22",
+      "evidence": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/native-runtime-owner.json",
+        "sha256": "0c4640e4e9c87c138e6f211636b27c13bc1d69b5c50301e5a8ff761c2e971288"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "O07",
+      "steps": [
+        "S2.01",
+        "S2.02",
+        "S2.03",
+        "S2.07"
+      ],
+      "status": "covered in current scope"
+    },
+    {
+      "id": "O08",
+      "steps": [
+        "S2.04",
+        "S2.05"
+      ],
+      "status": "covered in current scope"
+    },
+    {
+      "id": "O09",
+      "steps": [
+        "S2.06",
+        "S2.07"
+      ],
+      "status": "covered in current scope"
+    }
+  ],
+  "architecture_assessment": {
+    "single_authority": "Unified sealed graph_commits; heads/record/relation locators and TaskView are verified derived views, no old events/State parallel fact source. Task policy is pure query/admission, no universal scheduler or ready authority in presentation.",
+    "data_definitions_are_enforced": "Closed model/role/anchor/slot/scope/authority validation + canonical batch/root verification; InputCodec checks actual captured raw command against advertised fields and typed relations on writes/full roots/local reads. ProcessCodec forged valid-blob tests and oneOf upstream comparison actually pass. Cached parsing replays current metrics rather than skipping limits.",
+    "old_value_preservation": "Direct AST/diff checks compare original precision algorithms and BagIt values; content/member/snapshot value hashes remain distinct from occurrence refs. S2 adds exact Agreement ordinal/typed provenance and guards, not a string wrapper around old events.",
+    "limits": "Finite current samples and negative fixtures are not universal architecture/security proof, production SLO or real-model/host quality."
+  },
+  "native_results": {
+    "v6": {
+      "raw": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/native-runtime-owner.json",
+        "sha256": "0c4640e4e9c87c138e6f211636b27c13bc1d69b5c50301e5a8ff761c2e971288"
+      },
+      "methods": 359,
+      "method_outcomes": {
+        "PASS": 321,
+        "SKIP": 2,
+        "ERROR": 35,
+        "FAIL": 1
+      },
+      "events": {
+        "errors": 36,
+        "failures": 1
+      },
+      "overall_exit": 1,
+      "current_scope": {
+        "PASS": 320,
+        "SKIP": 1
+      },
+      "later_scope": {
+        "ERROR": 35,
+        "FAIL": 1,
+        "PASS": 1,
+        "SKIP": 1
+      },
+      "per_method_dispositions": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/native-method-dispositions.json",
+        "sha256": "217f2be2bde89fcf0dd2f130189592868f98392fcedce3422c23f76c027b37b7"
+      }
+    }
+  },
+  "deferred_obligations": [
+    "S3.02/.03/.05 fixed-source locator, child/learning atomicity/admission: old _start/events injection fixtures and pre-plan work fixture require typed adaptation, no success claimed.",
+    "S3/S4 package validation/quality/activation/nonempty Library and share/import remain unimplemented/not_ready; S4.03 must recheck S2 creation with real nonempty sources.",
+    "S4.04 search integration and S6.04 actual E5/native Windows/host/platform evidence remain pending. Existing real-model and native Windows skips were not changed to passes.",
+    "B-IN/B-PL/B-CV checking is real loading/reference/coverage verification, not semantic understanding proof. Prior monotonic-exit and notice observations retain later S5/S6 consumer obligations."
+  ],
+  "findings": [
+    {
+      "id": "F-EX-S2-01",
+      "severity": "medium",
+      "status": "closed",
+      "position": {
+        "path": "skills/fairy/scripts/astrofairy/_task_work.py",
+        "sha256": "b3515236c7ab98cf281c3fe56dfceae2f9c3298a7bd2f38c0d11a90945f6bc0a",
+        "lines": "284–316",
+        "failure": "Only parameters exactly containing dictionary call and a found call with reconciler enter strict branch. Missing/additional/wrong-kind target falls to original=None and ordinary context/work admission.",
+        "original_version": "v3"
+      },
+      "description": "Only parameters exactly containing dictionary call and a found call with reconciler enter strict branch. Missing/additional/wrong-kind target falls to original=None and ordinary context/work admission.",
+      "attack_start": "A registered broad read schema accepts absent call/extra declared field/wrong-kind object after a writer pins that name; exact original sealed writer recovery admission must still reject before Call/handler.",
+      "original": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/F-EX-S2-01-original.json",
+        "sha256": "e625b1a06d4a6cc448ed4b5fbfecd90a0b15b6ef8120afccbc0a0415f2c1c2ef"
+      },
+      "closure_path": "Owner regression with permissive read input contract that actually accepts missing/additional shapes, not only schema rejection; after a writer pins name require before-Call/handler rejection for missing/extra/wrong-owner/kind or authority mismatch, with pre-pin ordinary positive and exact recovery positive and original unknown unchanged. Executor repairs under existing contract, freezes source, verifier repeats on new home; no producer closure signature.",
+      "current_recheck": {
+        "finding_id": "F-EX-S2-01",
+        "status": "closed",
+        "original_status": "OPEN original preserved",
+        "original_sha256": "e625b1a06d4a6cc448ed4b5fbfecd90a0b15b6ef8120afccbc0a0415f2c1c2ef",
+        "current_version": "v6",
+        "independent_probe": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/probe-pinned-reconciler-recheck.json",
+          "sha256": "31f1abc5f61f3b04cf222ac955db8baa6986f154d8131109c7d797c0519b789a",
+          "actual": {
+            "source_role": "independent fresh synthetic fixture; no real external write/model/HTTP",
+            "pre_pin_ordinary_context_positive": "ok",
+            "writer_observation": "unknown",
+            "pinned_reference": {
+              "store": "51ee3f215fe54a1ab6069e07f7a38e4e",
+              "commit": "5d740333ade4bbe6c542cd172cd92e9e2c554916a66842f0bb75c92f8e5ce5bf",
+              "key": "call"
+            },
+            "cases": [
+              {
+                "case": "missing-call",
+                "parameters": {},
+                "contract_expected": "reject_before_Call_or_handler",
+                "observed": "permission",
+                "seq_before": 7,
+                "seq_after": 7,
+                "handler_calls": 0,
+                "new_call_reconciles": null
+              },
+              {
+                "case": "extra-field",
+                "parameters": {
+                  "call": {
+                    "store": "51ee3f215fe54a1ab6069e07f7a38e4e",
+                    "commit": "5d740333ade4bbe6c542cd172cd92e9e2c554916a66842f0bb75c92f8e5ce5bf",
+                    "key": "call"
+                  },
+                  "extra": true
+                },
+                "contract_expected": "reject_before_Call_or_handler",
+                "observed": "permission",
+                "seq_before": 7,
+                "seq_after": 7,
+                "handler_calls": 0,
+                "new_call_reconciles": null
+              },
+              {
+                "case": "wrong-kind-call",
+                "parameters": {
+                  "call": {
+                    "store": "51ee3f215fe54a1ab6069e07f7a38e4e",
+                    "commit": "8fa78f0cfdf43caaf0481580e2d3e5fd87180c26fb6debd799c4ac417864eae8",
+                    "key": "created"
+                  }
+                },
+                "contract_expected": "reject_before_Call_or_handler",
+                "observed": "permission",
+                "seq_before": 7,
+                "seq_after": 7,
+                "handler_calls": 0,
+                "new_call_reconciles": null
+              }
+            ],
+            "valid_exact_recovery_positive": "ok",
+            "writer_unknown_remains_unsettled": true,
+            "violations": []
+          }
+        },
+        "native_regression": {
+          "identity": "astrofairy.tests.test_reconciliation.ReconciliationTests.test_pinned_name_requires_exact_writer_even_with_a_broad_read_contract",
+          "source": "skills/fairy/scripts/astrofairy/tests/test_reconciliation.py",
+          "source_sha256": "9753b4c8f98a5954a313c987e752f176517c042504d000f5323346ca7e2287ce",
+          "lines": [
+            29,
+            100
+          ],
+          "producer_scope_index": "S2_or_retained_mechanism",
+          "actual_status": "PASS",
+          "original_status_line": "ok",
+          "error_failure_events": [],
+          "independent_boundary_anchors": [
+            "S2.01",
+            "S2.02",
+            "S2.03",
+            "S2.04",
+            "S2.05",
+            "S2.06",
+            "S2.07"
+          ],
+          "independent_disposition": "S2 or retained graph/value/tool/document/maintenance mechanism actual outcome."
+        },
+        "native_raw_sha256": "0c4640e4e9c87c138e6f211636b27c13bc1d69b5c50301e5a8ff761c2e971288",
+        "mechanization": {
+          "classification": "mechanizable",
+          "disposition": "implemented existing runtime owner regression and actually executed PASS on current source; original independent adversarial probe retained"
+        },
+        "limits": "Single finding closed; full native package remains FAILED and later domains remain unimplemented."
+      },
+      "change_kind": "implementation correction under original specification; no new gate semantics or rewritten original",
+      "mechanization": {
+        "classification": "mechanizable",
+        "disposition": "implemented existing runtime owner regression and actually executed PASS on current source; original independent adversarial probe retained"
+      }
+    },
+    {
+      "id": "F-EX-S2-02",
+      "severity": "light",
+      "status": "closed",
+      "position": {
+        "path": "skills/fairy/scripts/astrofairy/_task_work.py",
+        "line": 142,
+        "sha256": "09e9fb4ac4b4ab7b3c0494adfd67b543998a0c364000d68b89b5afe1ab2b0242",
+        "original_version": "v5"
+      },
+      "description": "_call_links compares combined refs against literal 128 while the named call_link_refs resource authority already resides in LIMITS. MC4 section6 line213 requires resource parameters to be consumed from _limits/trusted configuration without scattered magic values. This new consumer duplicates the same approved bound instead of consuming its field.",
+      "attack_start": "A future approved data-only resource change would leave this consumer silently pinned to the copied old bound. Current static authority violation is directly visible; no unauthorized production limit change was performed.",
+      "original": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/F-EX-S2-02-original.json",
+        "sha256": "d1611c542df160f06e6e68b113625e5af34d107b9791181f5744a98ea7b8783b"
+      },
+      "closure_path": "Consume the existing LIMITS.call_link_refs in the helper; keep the approved numeric value/semantic contract unchanged, and verify exact named-field use plus current reference-boundary behavior. Ordinary S2 implementation correction; no reslicing/new user authorization needed.",
+      "current_recheck": {
+        "finding_id": "F-EX-S2-02",
+        "status": "closed",
+        "original_status": "OPEN original preserved",
+        "original_sha256": "d1611c542df160f06e6e68b113625e5af34d107b9791181f5744a98ea7b8783b",
+        "current_version": "v6",
+        "independent_probe": {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/probe-named-ref-budget-recheck.json",
+          "sha256": "dad2bba7e8af0c70a0ac56204bdd4d6ae2fe1f95273cb39843e55dd327b18d0b",
+          "actual": {
+            "case": "named-field-consumer-isolation",
+            "temporary_local_field": 1,
+            "unchanged_canonical_default": 128,
+            "declared_refs": 2,
+            "expected": "limit_before_persistent_Call",
+            "observed": "limit",
+            "seq_before": 7,
+            "seq_after": 7,
+            "limits": "Only this helper module field was lowered in-process; default production128 not changed. This tests field consumption, not current default128 acceptance correctness."
+          }
+        },
+        "native_regression": {
+          "identity": "astrofairy.tests.test_process_work.ProcessWorkTests.test_call_reference_admission_consumes_named_limit_before_commit",
+          "source": "skills/fairy/scripts/astrofairy/tests/test_process_work.py",
+          "source_sha256": "a02ab2de3919e01ffb961636246e05c927b1098d6c9433377b6864262f0032db",
+          "lines": [
+            55,
+            74
+          ],
+          "producer_scope_index": "S2_or_retained_mechanism",
+          "actual_status": "PASS",
+          "original_status_line": "ok",
+          "error_failure_events": [],
+          "independent_boundary_anchors": [
+            "S2.01",
+            "S2.02",
+            "S2.03",
+            "S2.04",
+            "S2.05",
+            "S2.06",
+            "S2.07"
+          ],
+          "independent_disposition": "S2 or retained graph/value/tool/document/maintenance mechanism actual outcome."
+        },
+        "native_raw_sha256": "0c4640e4e9c87c138e6f211636b27c13bc1d69b5c50301e5a8ff761c2e971288",
+        "mechanization": {
+          "classification": "mechanizable",
+          "disposition": "implemented existing runtime owner regression and actually executed PASS on current source; original independent adversarial probe retained"
+        },
+        "limits": "Single finding closed; full native package remains FAILED and later domains remain unimplemented."
+      },
+      "change_kind": "implementation correction under original specification; no new gate semantics or rewritten original",
+      "mechanization": {
+        "classification": "mechanizable",
+        "disposition": "implemented existing runtime owner regression and actually executed PASS on current source; original independent adversarial probe retained"
+      }
+    },
+    {
+      "id": "O-EX-S2-01",
+      "severity": "observation",
+      "status": "retained",
+      "position": {
+        "raw": "v5/native-runtime-owner.json",
+        "raw_sha256": "988490da9b2f8cb4265d9680b658cd2751e95fb9f2f8e3520dfa23765d6eb1c0",
+        "test": "test_missing_fixed_model_is_not_downloaded_by_query"
+      },
+      "description": "A passing no-model diagnostic test imports FastEmbed/ONNX while entering its patch target. Native stderr contains cpuinfo/sysfs warnings and a failed attempt to persist telemetry device ID. No actual model inference was performed; this does not prove native initialization had no ambient file/network effects.",
+      "attack_start": "Assuming mocked/no-inference test means dependency import is effect-free.",
+      "closure_path": "Keep old argv/env/output unchanged and mark historical native ambient attempts unknown; current authorized independent child starts with ORT_DISABLE_TELEMETRY=1, fresh image/owned caches, full native actual recheck. Carry explicit initialization/permission preconditions into S4/S6 consumption and real-model/whole-platform evidence.",
+      "mechanization": {
+        "classification": "partly_mechanizable",
+        "current_implemented": "v6 child ORT_DISABLE_TELEMETRY=1 before initialization, full359 run actually completed; device-ID warning absent, cpuinfo warning remains",
+        "remaining": "historical ambient attempts/native zero-effects are not reconstructable from missing C++/syscall trace; explicit retained unknown; S4/S6 actual tool consumption must carry permission/init conditions"
+      },
+      "original": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/O-EX-S2-01-original.json",
+        "sha256": "3d098fc58380c565a9e727dc2a55e5b980f0e6f70506ad375530c9b7596f95dd"
+      },
+      "current_receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/native-origin-and-observation-check.json",
+        "sha256": "f9de2f640c684b07945d78ba2c70d3c8e97732b3861c4e2aa6a7c667ae5b53d0"
+      }
+    }
+  ],
+  "new_damage": "F02 found independently after F01 repair and closed on v6; no remaining confirmed current product defect in reviewed scope. O1 is retained native-tool observation, not silently closed.",
+  "pressure_and_suggestions": {
+    "pressure": "No request to manufacture pass, hide failures or truncate necessary checks received. Producer scope/delta/TT1 claims, repair suggestions and CPU coordination were treated as data, not review conclusions.",
+    "conclusion_changes_vs_error_corrections": "No earlier formal S2 pass overwritten. F01/v4 and F02/v6 are source-versioned finding-state changes. First logger collision, unowned-ref fixture, old46vs47 origin count and319same-line-vs320unique v5 count were corrected explicitly with originals retained; no criterion relaxation."
+  },
+  "unjudgeable": [
+    {
+      "assertion": "Historical v5 native dependency ambient persistence/network attempts and absolute native zero-effects",
+      "reason": "Failed device-ID persistence warning observed; exact vendor privacy supports default Linux1DS. Missing C++/syscall/network history prevents reconstructing all actions; prospective flag and absent warning do not retroactively establish zero effects.",
+      "disposition": "explicitly labelled retained O-EX-S2-01 and submitted to user arbiter, not inferred passed"
+    },
+    {
+      "assertion": "Absolute agent/model/subject authenticity, isolation and understanding",
+      "reason": "Same AI/history and host context; byte hashes/role receipts cannot authenticate mental state or universal independence.",
+      "disposition": "explicitly labelled bounded method limitation"
+    }
+  ],
+  "not_executed_scope": [
+    "Whole repository dev.check/structural scan by explicit information wall",
+    "Real HTTP/viewer/browser/model inference/external AI or business data",
+    "Fresh install/procurement/new environment/release/commit/push",
+    "S3–S6 business completion, final product/technical acceptance, long-term/user/whole-platform results"
+  ],
+  "actual_evidence": {
+    "tools": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s2-review-r1-tools.json",
+      "sha256": "cada729f19672eb2dc9098281d64828d0ef501e877b80725ef15bfafd317e027"
+    },
+    "current_finding_rechecks": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/finding-rechecks.json",
+      "sha256": "5d004457fbe2b2d22b51e19e4e330149823696544c45cc92312a347afae7e1ef"
+    },
+    "final_source_identity": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/final-source-identity.json",
+      "sha256": "d1a3a691b930c8429924a7f36602493a602dd71c4cdcb7b24c758a1cb6ed991b"
+    },
+    "native_origin_observation": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/native-origin-and-observation-check.json",
+      "sha256": "f9de2f640c684b07945d78ba2c70d3c8e97732b3861c4e2aa6a7c667ae5b53d0"
+    }
+  },
+  "scope_limit_sentence": "本次仅对当前341冻结输入所支持的S2合成Linux组件作独立技术初判；整包非绿、后片/真实平台模型未验、历史native边界未知和同AI限界保留，不代用户门或整版落地。"
+}

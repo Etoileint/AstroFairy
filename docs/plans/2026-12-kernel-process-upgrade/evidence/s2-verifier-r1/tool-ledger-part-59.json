@@ -1,0 +1,14 @@
+{
+  "number": 59,
+  "host_tool_receipt": {
+    "purpose": "v4 independent F01 fresh-home real core negative+positive recheck",
+    "cmd": "python3 -B - <<'PY'\nimport runpy\nfrom pathlib import Path\nr=runpy.run_path('.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v4/run_tool_v4.py')\nr['run']('probe-pinned-reconciler-recheck',[str(Path.cwd()/'.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v4/probe_pinned_reconciler.py')])\nPY",
+    "workdir": "<PROJECT>",
+    "chunk_id": "6e5c26",
+    "wall_time_seconds": 8.846246859,
+    "exit_code": 0,
+    "original_token_count": 465,
+    "output": "{\"name\": \"probe-pinned-reconciler-recheck\", \"exit_code\": 0, \"elapsed_seconds\": 8.77050766395405, \"stdout_tail\": \"{\\\"source_role\\\": \\\"independent fresh synthetic fixture; no real external write/model/HTTP\\\", \\\"pre_pin_ordinary_context_positive\\\": \\\"ok\\\", \\\"writer_observation\\\": \\\"unknown\\\", \\\"pinned_reference\\\": {\\\"store\\\": \\\"3f37ebffbcd442199fb886b249b4ed41\\\", \\\"commit\\\": \\\"52a4fdd4de235829ebf4ae0c160864396e8f0138f0a61b6449ab6a4209b7f3d8\\\", \\\"key\\\": \\\"call\\\"}, \\\"cases\\\": [{\\\"case\\\": \\\"missing-call\\\", \\\"parameters\\\": {}, \\\"contract_expected\\\": \\\"reject_before_Call_or_handler\\\", \\\"observed\\\": \\\"permission\\\", \\\"seq_before\\\": 7, \\\"seq_after\\\": 7, \\\"handler_calls\\\": 0, \\\"new_call_reconciles\\\": null}, {\\\"case\\\": \\\"extra-field\\\", \\\"parameters\\\": {\\\"call\\\": {\\\"store\\\": \\\"3f37ebffbcd442199fb886b249b4ed41\\\", \\\"commit\\\": \\\"52a4fdd4de235829ebf4ae0c160864396e8f0138f0a61b6449ab6a4209b7f3d8\\\", \\\"key\\\": \\\"call\\\"}, \\\"extra\\\": true}, \\\"contract_expected\\\": \\\"reject_before_Call_or_handler\\\", \\\"observed\\\": \\\"permission\\\", \\\"seq_before\\\": 7, \\\"seq_after\\\": 7, \\\"handler_calls\\\": 0, \\\"new_call_reconciles\\\": null}, {\\\"case\\\": \\\"wrong-kind-call\\\", \\\"parameters\\\": {\\\"call\\\": {\\\"store\\\": \\\"3f37ebffbcd442199fb886b249b4ed41\\\", \\\"commit\\\": \\\"cb27caad8e0137a9df6f448f9983387dba11eb9e8335b5cff00eb52b72d600a8\\\", \\\"key\\\": \\\"created\\\"}}, \\\"contract_expected\\\": \\\"reject_before_Call_or_handler\\\", \\\"observed\\\": \\\"permission\\\", \\\"seq_before\\\": 7, \\\"seq_after\\\": 7, \\\"handler_calls\\\": 0, \\\"new_call_reconciles\\\": null}], \\\"valid_exact_recovery_positive\\\": \\\"ok\\\", \\\"writer_unknown_remains_unsettled\\\": true, \\\"violations\\\": []}\\n\", \"stderr_tail\": \"\", \"origin_logs\": [{\"path\": \"docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v4/origins-4-d25b508f7c7d41649f84c9b537923017.json\", \"sha256\": \"09313fe71ecf142f3626a7dcc6c3169d82b0237710af7cf0bbcc8dd0e150f027\"}]}\n"
+  },
+  "limits": "Actual host receipt; raw output truncation and uncaptured host UTC are not inferred. Product run dual-time/environment/output receipts are separate bound artifacts."
+}

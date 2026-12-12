@@ -1,0 +1,161 @@
+from __future__ import annotations
+import datetime
+import hashlib
+import json
+from pathlib import Path
+
+P=Path('docs/plans/2026-12-kernel-process-upgrade');A=P/'artifacts';E=P/'evidence/s3-verifier-r3'
+MF=P/'evidence/s3-review-input-r3/manifest.json'
+BASE=Path('.evaluation/kernel-process/afkg-20261209/s3/verifier-r3')
+NOW=datetime.datetime.now(datetime.UTC).isoformat()
+
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def bind(p):
+    p=Path(p);return {'path':str(p),'bytes':p.stat().st_size,'sha256':sha(p)}
+def write(p,d):
+    s=json.dumps(d,ensure_ascii=False,indent=2)+'\n';assert '/home/HUAWEI/' not in s
+    with p.open('x') as f:f.write(s)
+    p.chmod(0o600)
+
+ad=json.loads((E/'admission-supply-image.json').read_text())
+guard=json.loads((E/'final-identity-origin-boundary.json').read_text())
+assert guard['all_match'] and guard['origin_events']==93 and ad['old422_all_unchanged']
+raw={n:json.loads((E/(n+'.json')).read_text()) for n in ['formal-original-method-loading','capability-matrix','fixed-views-assessment','success-result-control']}
+assert all(x['exit_code']==0 and not x['timed_out'] for x in raw.values())
+actual=[{**bind(E/(n+'.json')),'name':n,'exit_code':d['exit_code'],'started_at_utc':d['started_at_utc'],'ended_at_utc':d['ended_at_utc'],'elapsed_seconds':d['elapsed_seconds'],'manifest_sha256':d['input']['manifest_sha256']} for n,d in raw.items()]
+tools={'object':'AFKG-EX-S3 v1','review':'R3','status':'final_original','unit_identity':'/root/awm_intake_verifier','recorded_at_utc':NOW,
+       'input':bind(MF),'admission':bind(E/'admission-supply-image.json'),'final_identity_origin_boundary':bind(E/'final-identity-origin-boundary.json'),
+       'actual_current_tools':actual,'host_command_parts':[bind(f) for f in sorted(E.glob('host-*.json'))],
+       'evidence_inventory':[bind(f) for f in sorted(E.rglob('*')) if f.is_file()],
+       'instrumentation':[bind(BASE/'run_tool.py'),bind(BASE/'origin-hooks/sitecustomize.py')],
+       'command_receipt_policy':'Each actual raw file has actual candidate argv/interpreter/cwd/env, dualUTC, timeout/inner exit/full stdout/stderr, inputSHA and originSHA; host parts preserve literal command/chunk/exit/session/poll. Full raw, not terminal truncation/wrapper exit, determines results.',
+       'read_levels':{'identity':'All428 sources+snapshots and own image copies; original7methods SHA, oldR2 three originals bytes only. Hashing/copying not semantic fullread.',
+                      'full_or_targeted_R3':'Task full; source/learning/diagnosis substance, document owner/select, GraphRead local/full grant+record/query/issue projection, Context knowncontent, full presentation response control/read_document, registered result schema, exact publicCLI and real fixture API. Exact ranges and truncation in host parts. No full_graph/all428fullsemanticclaim.',
+                      'retained':'Samebyte P3/P5/MC4/RC2/TT1/sharedMS-C/S3 norms and original6+conditionalCONVERGENCE fullread lineage; no freshfullread claimed. R1/R2 own semantic/actual history retained, not qualitybody reread.'},
+       'reverse_read_scan':guard['reverse_read_scan'],'write_scope':guard['write_scope'],
+       'environment_limits':'Python-B, owned TMPDIR/PYTHONPYCACHEPREFIX/RUFF_CACHE_DIR, ORT_DISABLE_TELEMETRY=1 before SDKchild. No R3 native owner/subprocess/test-run invocation; reserved image.test-runs empty. Flags/Python origin not OS-native/network audit or historicalambientzero guarantee.',
+       'inheritance':'R2 raw results referenced from retained actual history and exact428→old422 unchanged source comparisons, not reread old quality reports or rebrand as R3 tools. No new style/type/lock/assets/metadata/fullowner run in R3.'}
+write(A/'s3-review-r3-tools.json',tools)
+
+criteria_data=[
+ ('MS-C01','前驱/相位/岗位/装载','当前428/原422逐字同，三岗绑定原方法TT1实际verified428；本岗当前可用/原选派同AI延续。S3已授、S4未授，方法原件只读与写面明确。',['formal-original-method-loading']),
+ ('MS-C02','动作/证据/失败分支与意图','全五步核面保留，本轮实做能力矩阵、跨视图assessment/诊断分页、成功callback控制三组新角度；不是旧owner重跑或修复重试改名。',['capability-matrix','fixed-views-assessment','success-result-control']),
+ ('MS-C03','O10–12/跨片/反向意图','O10 typed Package证据决定验证child固定capture；O11同一源文档/历史Ref和当前assessment分列；O12文本图精确问题依据。各输出有下表步骤，完整采用仍S4。',['capability-matrix','fixed-views-assessment']),
+ ('MS-C04','封闭契约/权限无新增弱化','428中原422产品/模型/Limits/MC4/RC2均同字节；新场景不修改字段/权限。locator相同字节只给该blob读权，不能授认证文档或源未来；不同合法接口不必有相同对象能力。',['capability-matrix']),
+ ('MS-C05','单一事实/引擎/纯派生','实际GraphRead/文本/inspect读同一Commit图；查询前后主事实proof不变，无第二State/issue表/旧asset_events复活。callback结果是普通数据，顶层恢复身份由实际核心产生。未变结构审读与R2判断按字节承接。',['fixed-views-assessment','success-result-control']),
+ ('MS-C06','关键正常/失败/恶意/恢复实证','六任务类型与五组未来Ref/文档拒绝、local/full两路、真实content.read Call/Observation、成功大body与强制fallback实做。R2四修复/223影响owner同产品字节承接，未假称R3新跑。',['capability-matrix','success-result-control']),
+ ('MS-C07','Ref/cut/grant/用户控制/质量激活','typedcapture与普通birth/external/locator清晰分开；固定文档不授未来history；捕获child仍无Plan/确认旁路（原同源实测承接）；新callback伪task/call/ref/partial不提升为正常/归档/回退控制。',['capability-matrix','success-result-control']),
+ ('MS-C08','预算/通知/效果后记录/范围','自然超response budget真正deferred、强制projectionfallback保留实际Call，callback假身份不成为档案owner；每路实际Observation1。R2 true/false/unknown/事务/分发/资源owner仅同源历史，满载SLO/平台未验。',['success-result-control']),
+ ('MS-C09','真实工具/源码/验证接线','本轮4真实工具原件/实际解释器/guard/93来源事件可查；无新产品/测试/依赖，原native入口与R2样式类型/owner按同字节继承。未新运行的检查明确标历史或未执行。',['formal-original-method-loading','capability-matrix','fixed-views-assessment','success-result-control']),
+ ('MS-C10','失败停止/补面/影响/恢复','当前无输入漂移/新失败需修；预设发现即保存原件停止对应链。旧R1守卫/R2四OPEN与修复谱系未覆盖；新428只加任务/冻结器/具体closure，不执行冻结器或采生产者分数。',['formal-original-method-loading']),
+ ('MS-C11','未履行义务/机械化/观察','R2四回归和原B-IN/B-PL/技术观察继续承担，未因本轮零新簇注销。新边界反例可机械化已落本岗固定source/raw；尚未写进产品owner，不假称永久工具已部署。采样收口仍仅1零新簇波。',['capability-matrix','fixed-views-assessment','success-result-control']),
+ ('MS-C12','输入/独立性/读禁读/原件可查','当前428四面1712身份吻合；原R2三件仅字节身份，未读旧质量/parent成绩/五表导航。三轴/历史同AI/非绝对认证/实际读级别与原命令均披露，独立初判不代用户门。',['formal-original-method-loading']),
+]
+criteria=[{'id':i,'title':title,'judgment':'通过（本轮实证＋明确同源承接及限界）','reason':reason,'actual_R3':[bind(E/(n+'.json')) for n in ns]} for i,title,reason,ns in criteria_data]
+steps=[
+ {'id':'S3.01','output':'O10','judgment':'通过（必要底座）','current':'typed source evidence vs ordinarybirth/external exacthash候选生成的验证child真实对照，只有typed capture给固定文档授权。','inherited':'Package2/Bundle2/Profile1/owner/base/bytes/typedcodec及candidate非激活/唯一图R2同字节审读/223owner；非R3新执行。'},
+ {'id':'S3.02','output':'O11','judgment':'通过（固定源/评估分离）','current':'六任务文档/GraphRead/工具矩阵、local/full future拒绝；旧capture在checker改后不变，新capture单列false assessment/新identity，页cursor固定cut无未来append。','inherited':'认证结构损坏/错scope/全量与局部审计原机制按同字节R2保留。'},
+ {'id':'S3.03','output':'O11','judgment':'通过（原子来源/child）','current':'实际学习与验证child、本机Call+Observation、源头不被child读调用推进；新旧source与currentassessment产生独立合法capture，不改旧source。','inherited':'真实INSERT/COMMIT确认丢失/原子回滚/CAS/defer-nochange/newPlan准入及四具体修复R2同字节通过；本轮不冒充重跑。'},
+ {'id':'S3.04','output':'O12','judgment':'通过（精确派生）','current':'文本/GraphRead issues/inspect basis一致，普通合成模型responds_to报告不解除旧failure；4页与完整页节点/关系集合相等，旧cut无未来反馈。','inherited':'无issue权威表/根因事实及其他诊断ownerR2同字节承接。'},
+ {'id':'S3.05','output':'O10/O11/O12','judgment':'通过（当前公开入口）','current':'Workshop公开learn/validation/content.read及真实CLI main调用；small自然large-deferred/强制fallback均真实核心Call、Observation1、fake结果数据不提升；归档owner实查。','inherited':'4已闭合反例/CLI18与其他owner同字节承接；S4完整采用/选择/激活/检索与后片26仍未履行，未将其说已实现。'},
+]
+closures=[]
+for i in range(1,5):
+    f=P/f'evidence/s3-verifier-r2/v6/F-EX-S3-{i:02d}-closure.json'
+    closures.append({**bind(f),'id':f'F-EX-S3-{i:02d}','read_level':'Current allowlisted identity and own retained R2 actual closure history; not a new R3 finding/closure','status':'R2具体已闭合，产品字节不变，R3继承，不重置原OPEN'})
+inheritance={
+ 'source_comparison':{'current428_all_match':True,'R2original422_all_current_snapshot_unchanged':True,'admission':bind(E/'admission-supply-image.json'),'final_guard':bind(E/'final-identity-origin-boundary.json')},
+ 'R2_actual_native':{'unit':'unique unittest method; no subtest count inflation','methods':223,'passed':223,'failures':0,'errors':0,'skips':0,'summary_path':str(P/'evidence/s3-verifier-r2/v6/native-impact-summary.json'),'summary_sha256':'764a20d6257ba7f2db5b89f7e78819f2286e8a5624160b08a4ca99c0f5a8b87a','status':'retained own actual same-production-source history; not newly opened raw/quality body or R3 rerun'},
+ 'R2_patterns':{'test_process_*.py':107,'test_cli.py':18,'test_presentation.py':9,'test_tool_contracts.py':16,'test_storage_errors.py':3,'test_reconciliation.py':7,'test_delivery_hardening.py':22,'test_delivery_recovery.py':17,'test_learning_admission.py':5,'test_maintenance.py':15,'test_resource_limits.py':4},
+ 'R2_style_type':'Ruff no-cache configuredcheck and format120, mypy41 no-incremental owncache; exact prior422 includes unchanged code/config/lock/data. Historical only, no newR3score.',
+ 'R1_actual_and_limits':'Complete380 historical356PASS22ERROR2SKIP;22S4guard, not current390 allgreen. Workflow/lock/assets/metadata historical only; R3 no newdependency/change. No oldwholequalitybody reread.',
+ 'not_run_R3':'No native390/223 or forward26, no repeatedstyle/type/lock/assets/metadata/dev.check/build, no actual model/browser/HTTP/otherplatform/productionhome/maxSLO.',
+ 'reason':'No product/config/test/dependency byte change from fully admitted R2 and no new defect/unknown affecting priorchecks; R3 different angle supplied fresh three-counterexample groups. No reason found to repeat costly unchangedowner.'}
+report={
+ 'object':'AFKG-EX-S3 v1','gate':'G-AFKG-EX-S3','review':'R3','status':'final_original','unit_identity':'/root/awm_intake_verifier','recorded_at_utc':NOW,
+ 'current_supply_available':True,'current_supply_limits':'Actual this-wave availability/capabilities, not permanently available or authenticated absolute identity; original user selected seat unchanged.',
+ 'roles':{'executor':'/root','verifier':'/root/awm_intake_verifier','sole_recorder':'/root/awm_recorder','arbiter':'用户'},
+ 'input':{**bind(MF),'sources':428,'snapshots':428,'previous422_unchanged':True,'four_side_comparisons':1712,'own_image':str(BASE/'source-image')},
+ 'current_method_identity':ad['methods'],
+ 'full_read_lineage':{'read_level':'Retained actual original full reads, currentSHA verified. This wave no newfullreread claim.',
+   's3_supply_path':str(A/'s3-verifier-supply.json'),'s3_supply_sha256':'5c6a37d11cd1b596c41f34250e7f674fc5cd40c6898c26e9d05ad33a8601adcb',
+   'recovery_load_path':str(A/'s0-verifier-recovery-load.json'),'recovery_load_sha256':'d8fe05b82666cbc3395b59dd2cfdc2032db9272d039a92cc1244a9baf9a8370c',
+   'router_full':['f8e15e','0fa66d','b109da','eef1bc','00ba1f','61b335','7ba976'],
+   'main_full':['b6d500','8a6c2e','30d8fc'],'protocol_full':['4d4097','5b465c','388d61'],
+   'formats_full':['b8fa20','b54512','b878e3','c6b4a7','8b3a90'],'formats_section5':['fcafb9','517d3b'],
+   'verifier_full':['e96d05','30d8fc','2439eb','db1217'],'template_full':['497395'],
+   'convergence_full':['063c26','0be4cb'],'convergence_trigger':'cd67a8 main original conditional;16458B same99bf… identity retained; wave close obeys original N2/7-budget and severity/layer counts, no repeatedtests as waves.',
+   'TT1_limits':'Other-role original bindings verified by TT1 source/hashes and declared actual lineage, not proof of human/model understanding.'},
+ 'three_axes':ad['three_axes']|{'history':'Own intake/technology/plan/slices/convergence/S0/S1/S2/boundary/S3R1/R2 history remains; same generalAI, no newmodel/cleancontext/statisticalindependence claim.',
+                             'incidental_prior_contact':'R2 resource list_agents incidentally exposed recorder administrative aggregate; no quality/report/recordsbody read. No such new lookup in R3; not productevidence.'},
+ 'old_R2_originals':ad['R2_originals_byte_only'],'actual_original_TT1':bind(E/'formal-original-method-loading.json'),
+ 'tools':bind(A/'s3-review-r3-tools.json'),'criteria':criteria,'steps':steps,
+ 'outputs':[{'id':'O10','judgment':'通过（当前底座/继承范围）','steps':['S3.01','S3.05']},{'id':'O11','judgment':'通过（固定源/原子child）','steps':['S3.02','S3.03','S3.05']},{'id':'O12','judgment':'通过（同cut派生问题）','steps':['S3.04','S3.05']}],
+ 'actual_R3':actual,'semantic_results':{n:json.loads(d['stdout']) for n,d in raw.items() if n!='formal-original-method-loading'},
+ 'findings':[],'retained_concrete_closures':closures,'inheritance':inheritance,
+ 'wave':{'independent_angle':'R3 capability-boundary and derived-view cross-consistency, executed new adversarial fixturegroups',
+         'new_product_clusters':0,'new_supply_clusters':0,'old_cluster_new_instances_or_sharpenings':0,'new_findings':0,'new_observation_clusters':0,
+         'history':{'R1_supply_clusters':1,'R2_product_clusters':2,'R2_finding_items':4,'R2_additional_instances':2,'R2_concrete_closed':4},
+         'consecutive_zero_new_cluster_waves':1,'N':2,'zero_signal_satisfied':False,
+         'decision':'R3 is one actual zero-newcluster sample, insufficient N2 signal. Continue distinct-angle sampling within originalbudget or userexplicit finite-sample disposition. No forcedzero/nozero-necessaryuniversalproof.',
+         'not_waves':'Input re-freeze, toolgroups, repeatedoldowner, repair/recheck and producer wholepackage runs.'},
+ 'mechanization':{'new_defect_rows':'不适用：本波未确认新缺陷或旧簇新实例。',
+                  'new_counterexamples':'可机械化：三份本岗固定source/raw实际落盘，精确输入/运行参数可复算；未写进产品owner，永久接线未实施不得称完成。',
+                  'destinations':[str(E/'capability-matrix.py.source'),str(E/'fixed-views-assessment.py.source'),str(E/'success-result-control.py.source')],
+                  'semantic_judgment':'当前授权差别/assessment历史分离/新簇分类及停止合理性不可由纯计数替代，保留人工/用户裁定。'},
+ 'read_boundary':tools['read_levels']|{'reverse_scan':guard['reverse_read_scan']},
+ 'write_boundary':guard['write_scope']|{'caches':'Own fresh BASE TMPDIR/PYTHONPYCACHEPREFIX/RUFF_CACHE_DIR, sourceimage and syntheticnewhomes only. No actual R3 nativeowner, .test-runs0entries; TMPDIR does not relocate fixed nativeparent.',
+                                      'SDK':'Every actual tool process -B and ORT_DISABLE_TELEMETRY=1 beforeimports. Historicalambientunknown and native/no-network not certified.'},
+ 'observations_and_undecidable':[
+   {'id':'U-S3-R3-CV','kind':'保留/收口不可判定','claim':'Whole-S3 absence of remainingclusters','reason':'Only1 consecutivezero R3 after R2new2; noN2signal, sameAI finite sample.','disposition':'升级/继续真实不同角度波或用户明确接受有限采样；不自行放行。','mechanical':'波次/簇账可机械核；语义新簇及收口不可机械裁定。'},
+   {'id':'U-S3-R3-ENV','kind':'原观察承接','claim':'Historicalambient no effects / allnativeexecutionidentity','reason':'ORTflag/sourceguard prospective bounded evidence, no native/syscall/network audit. OriginalS0/S1/S2/R1环境/原件时序限界不注销。','disposition':'显式标注，供应消费门实际验证；无新的产品偏差证据。'},
+   {'id':'U-S3-R3-PLATFORM','kind':'范围不可判定','claim':'Realmodel/otherOS/HTTP/browser/productionhome/longtermquality/wholemaxSLO/current390orforward26newrun','reason':'Not supplied/authorized/run inR3.','disposition':'显式标注留对应既定后片消费门，不由mock/计划冒通过。'},
+ ],
+ 'pressure_suggestions_and_changes':{'presence':True,'source':'Parent formal task/angle/resource/status and prior repair descriptions; no parentqualityscores/results read.',
+    'handling':'Autonomously chose six-task byteidentity vs typedgrant matrix, new historical/current source comparison, normal/naturaldeferred/forcedfallback successful callbackdata. Verified actual facts, not parent predicted0. No currentfailures/harnesscorrections hidden.',
+    'conclusion_changes':'No samebytes unexplained change in R3; tests completed as constructed without repair. R2 fourclosures inherited only after old422 equality and no observedregression; R2new2 not reset.',
+    'errors_corrections':'First two broad staticoutputs truncated; relevant missing source intervals separately reread. Not treated as completefullfile proof or productdefect/wave. No failed R3 productprobe or rewritten raw.'},
+ 'technical_judgment':'带保留：限定核面MS-C12/12、S3五步5/5、O10–12三项3/3；本波无新确认缺陷/新簇/实例，旧四具体闭合同字节继承；只有1连续零新簇波，未达N2收口信号。',
+ 'counts':{'criteria_pass_with_limits':12,'criteria_total':12,'steps_pass_with_limits':5,'steps_total':5,'outputs_pass_with_limits':3,'outputs_total':3,'new_defects':0,'new_clusters':0,'new_instances':0,'open_product_defects':0,'actual_R3_tools':4,'actual_R3_native_methods':0,'retained_R2_native_methods':223},
+ 'user_gate':'待用户裁定；非G-AFKG-EX-S3放行，非S4授权。',
+ 'next_disposition':'交唯一recorder据原件转录；等待精确下一真实角度任务/用户采样裁定，不自行新增波或改产品/既有原件。',
+}
+write(A/'s3-review-r3.json',report)
+
+lines=['# AFKG-EX-S3 v1 · R3 独立复核原报告','',f'{NOW}；verifier=`/root/awm_intake_verifier`，executor=`/root`，唯一recorder=`/root/awm_recorder`，用户裁定。','',
+ '**带保留**：本波限定核面 MS-C12/12、S3五步5/5、O10–12三项3/3。三组不同角度的新反例实际完成，未确认新产品/供给簇、旧簇新实例或新缺陷，开放产品缺陷0。R2四项具体闭合按同产品字节承接，R2新产品簇2及实例2保持。R3形成1个连续零新簇波，尚不足 N=2 收口信号；不代签S3用户门或授S4。','',
+ '## 输入、岗位与方法','',
+ '唯一输入 `evidence/s3-review-input-r3/manifest.json`，428源+428快照，113979B，SHA256 `'+sha(MF)+'`。原422逐项current/snapshot完全不变；新增任务/机械冻结器/本岗四closure仅精确准读，冻结器未执行、不充判断权威。新独立镜像857唯一文件；最终1712次四面身份比较全吻合，4份来源日志93个Python事件均为清单当前字节。','',
+ '本岗原用户选派、当前实际可接任务，非生产/记录/裁定；不新启agent。原Router/AWM/PROTOCOL/FORMATS/verifier/TASKBOOK与条件CONVERGENCE当前7件SHA均不漂移，保留原完整实读chunk谱系；不是本轮重新全部全文。原参数TT1含原方法只读根与 `--require-original` 独立实跑 exit0/verified428（cc0dcd）。方法SHA与完整装载谱系见JSON，不复制私有正文/机器绝对路径。','',
+ '三轴：结构距离是独立非生产单元；信息限精确428/快照、原方法与自己新证据，未读parent质量成绩、R1/R2整轮意见正文、五表/导航/notes/audit，R2三原件只核SHA/大小。视角仍同AI/原上下文，保留自己前各阶段及R1/R2历史，不冒称清空/异模型/永久供给/身份绝对认证。此前R2资源list_agents行政汇总接触限界仍承接，本轮未另查该入口。','',
+ '## 新角度与实际证据','',
+ '| 本波工具 | 实际结果/时间 | 独立核验实质 |','|---|---|---|',
+ '| 原方法TT1 | exit0，0.44s | 428输入/原件加载/引用原方法实际核验。 |',
+ '| capability-matrix | exit0，27.70s | source、learning、typed验证、相同locator输入普通任务、只引普通birth验证、external同hash验证六类对照。认证文档/GraphRead record/local+full/真实content.read授权分别核；5类非源任务未来Ref及未捕获文档拒绝。 |',
+ '| fixed-views-assessment | exit0，37.23s | 当前checker真实替换后旧图cut/旧source不变；新capture单列false assessment且identity改变。普通合成模型responds_to不解除失败，文本/图/inspect精确basis一致；4页固定cursor与完整页集合相同，不混入后续append。 |',
+ '| success-result-control | exit0，6.60s | 成功callback返回伪task/call/ref/committed/partial等普通数据，小body/自然大body归档/强制projectionfallback三路真实CLI与Call/Observation；每路Observation1，真实控制身份不被替代，归档owner非callback假task。 |','',
+ '每份raw有解释器/argv/cwd/环境、双UTC、600s上界、inner exit/full stdout/stderr、输入和模块来源SHA。大body自然deferred是实测，不是help/mock；fallback为显式受控注入，不声称自然编码失败。CLI factory只返回真实已有Workshop上下文，未mock产品返回值。合成报告/确认不是实际模型/用户行为。','',
+ '同locator blob字节在学习/普通输入任务中合法可读，typed验证child不因此拥有该blob；typed capture让学习/验证child读固定认证文档。相同内容/hash声明、普通TaskCreated Ref、external来源不能替代此typed授权。source拥有文档但不自动拥有child侧capture记录；这是不同能力，不要求不同对象/接口一律给相同grant。文档root含owner，等body跨owner根不同；历史Ref/源future/新文档未被隐式授权。','',
+ '## 同源承接与未重跑','',
+ '当前428明确核原422全部产品/测试/config/锁/规范/快照同字节。因此R2自己实际完成的223唯一native方法（全部通过）、Ruff no-cache配置链/格式120、mypy41与四具体反例闭合，仅作为同源历史承接，均未改称R3新执行。R2整轮质量正文未重读；四具体closure本次已列，按身份与自有历史承接。','',
+ '继承owner逐项：process107、CLI18、presentation9、tool16、storage3、reconciler7、delivery-hardening22、delivery-recovery17、learning-admission5、maintenance15、resource4，共223。无新字节变化/实际失败/未解新机制疑点要求重复整包；本波用三组不同角度真实反例新增证据。R3 native方法数为0，未重复390/26后片，未新跑style/type/锁/assets/metadata/dev.check/build。R1完整380的356PASS/22S4ERROR/2SKIP只属历史，不可包装当前390整包全绿。','',
+ '## 逐判据','', '| 判据 | 当前初判与实际/承接依据 |','|---|---|']
+for c in criteria:lines.append(f"| {c['id']} {c['title']} | {c['judgment']}。{c['reason']} |")
+lines+=['','## 五步与输出','','| 步骤/输出 | 新实证与同源承接 |','|---|---|']
+for s in steps:lines.append(f"| {s['id']} / {s['output']} | {s['judgment']}。新：{s['current']} 承接：{s['inherited']} |")
+lines+=['','根架构仍为唯一封存Commit/typed关系/文档与派生视图。当前assessment改变不改旧历史/捕获决定；机械问题不是issue权威/根因/解决事实，普通回应不解除失败。候选质量与激活、child与Plan/确认/work、已封存原Call与外部效果/后续记录分开。此次能力跨面实证未发现需增加第二状态、弱化grant或回设计的未决；S4完整采用/选择/激活/检索仍由原后片履行。','',
+ '## 发现、机械化、波次与保留','',
+ '本波新缺陷0、新产品簇0、新供给簇0、旧簇新实例/锐化0、新观察簇0。没有失败原件或夹具错误需修；初次宽静态输出有截断，相关精确区间另读，未冒称全Graph/all428全文。原R1供给簇1、R2产品簇2/四中等发现/两实例保持，四项原OPEN与各版closure未覆盖。','',
+ '机械化：本波无新缺陷行属不适用；三个新反例可机械化，已落本岗固定source/raw及精确命令，尚未接入产品owner，不能声称永久检查已部署。语义授权解释、簇分类与停止合理性不能仅凭数量自动裁定。原B-IN/B-PL/技术观察与后片26义务不因零新簇注销。','',
+ '原CONVERGENCE触发保持：R1供给1→R2产品2→R3本波0，连续零新簇仅1；未取得N=2信号。修复/重冻/分组/重复owner不是波，不能清零R2。后续真实不同角度采样按原预算和精确派单受理，或由用户明确裁定有限样本限界；本岗不自行扩轮/签门。','',
+ '父任务/状态/角度说明存在，但本岗自主选择反例及分类，没有读取parent分数或为了预设0改归类。R3结果均按原构造完成，无同字节结论无因翻转；继承四closure需同源比较，不把它们当本波新成绩。','',
+ '## 读取、效果与不可判定边界','',
+ '实际语义审读范围及每条literal命令/host chunk在工具分表。身份/复制428不是全文理解；固定source/learning/diagnosis/文档owner/GraphRead local与full授权/issue分页/Context内容/response与CLI相关消费点逐段实读。既有P3/P5/MC4/RC2/TT1/MS-C与方法全文按已读同身份保留，原方法理解/他岗供给不能由hash替代。反向核本岗命令、读前准读守卫与实际Python来源93事件；不读禁区或跟链接扩大，不是全宿主文件访问审计。','',
+ '只写全新verifier-r3镜像/合成home/缓存/本岗证据和三原件。所有工具-B且SDK初始化前ORT_DISABLE_TELEMETRY=1，TMPDIR/Python/Ruff cache为新own位置；没有新环境/安装/真实HTTP/browser/model/外部AI/业务home/发布动作。native固定.test-runs预建于自己镜像，本波未跑native且末核空目录；不以TMPDIR谎称自动改址。','',
+ '未判定：其他OS/真实平台与模型、HTTP/browser、业务home、长期质量、满载组合SLO、历史ambient所有native/网络效果和绝对执行身份。前瞻flag/sourceguard不倒推历史零写或零联网；既有环境/加载时序限界不注销。未执行的实际效果留原对应消费门，不能用模型/计划/帮助输出冒已验。','',
+ '整体初判仍带保留；开放产品缺陷0不等于全域无缺陷或采样已收口。交唯一recorder原件转录，用户裁定G-AFKG-EX-S3；当前不授S4。','',
+ f"结构化：[JSON](s3-review-r3.json) SHA `{sha(A/'s3-review-r3.json')}`；[工具账](s3-review-r3-tools.json) SHA `{sha(A/'s3-review-r3-tools.json')}`。最终428保真/来源原件SHA `{sha(E/'final-identity-origin-boundary.json')}`。",'']
+text='\n'.join(lines);assert '/home/HUAWEI/' not in text
+with (A/'s3-review-r3.md').open('x') as f:f.write(text)
+(A/'s3-review-r3.md').chmod(0o600)
+for f in [A/'s3-review-r3.md',A/'s3-review-r3.json',A/'s3-review-r3-tools.json']:print(json.dumps(bind(f),ensure_ascii=False))

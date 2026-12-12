@@ -1,0 +1,14 @@
+{
+  "artifact_type": "Actual independent host tool return; original UTC absent where not captured; native full raw separately bound",
+  "record": {
+    "command": "python - <<'PY'\nfrom pathlib import Path\nfor n,l in enumerate(Path('skills/fairy/scripts/astrofairy/_store.py').read_text().splitlines(),1):\n if 556<=n<=584:print(f'{n}: {l}')\nPY",
+    "workdir": "$PROJECT",
+    "started_at": "2026-12-09T13:12:21.882Z",
+    "ended_at": "2026-12-09T13:12:22.006Z",
+    "chunk_id": "24bf25",
+    "wall_time_seconds": 0.000063537,
+    "exit_code": 0,
+    "original_token_count": 375,
+    "output": "556:                     if member[\"ref\"] not in blobs:\n557:                         self.hash_ref(member[\"ref\"], deadline=deadline, budget=budget)\n558:                         blobs.add(member[\"ref\"])\n559:                     if self.length(member[\"ref\"]) != member[\"bytes\"]:\n560:                         raise FairyError(\n561:                             \"integrity_failure\", \"Embedded member disagrees with its captured content\"\n562:                         )\n563:             for path in definition[\"authenticated_document_fields\"]:\n564:                 root = record[\"value\"][path]\n565:                 content_ref(root)\n566:                 with select(\n567:                     self.home, root, task=record[\"value\"][\"source\"], deadline=deadline, budget=budget\n568:                 ) as (\n569:                     _node,\n570:                     audited,\n571:                 ):\n572:                     handle = {key: audited[key] for key in (\"document\", \"task\", \"bytes\")}\n573:                 documents[canonical(handle)] = handle\n574:         return sorted(blobs), [documents[key] for key in sorted(documents)]\n575: \n576:     def close(self) -> None:\n577:         self.connection.close()\n578: \n579:     @contextmanager\n580:     def transaction(self) -> Iterator[None]:\n581:         try:\n582:             self.connection.execute(\"BEGIN IMMEDIATE\")\n583:         except sqlite3.Error as exc:\n584:             raise _transaction_failure(exc, stage=\"begin\", certainty=\"not_committed\") from exc\n"
+  }
+}

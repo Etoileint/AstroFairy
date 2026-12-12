@@ -1,0 +1,104 @@
+{
+  "object": "EX-AFKG-RELEASE-PREP-001 Windows pre-checkout path preparation annex",
+  "recorded_at_utc": "2026-12-12T02:42:52.730533+00:00",
+  "unit": "/root/awm_intake_verifier",
+  "context": "Same selected verifier, same release preparation R1 and AI history; partial isolation; no new wave/N2. Original 13-method component report is immutable.",
+  "input_manifest": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/review-input-workflow-annex.json",
+    "bytes": 3031,
+    "sha256": "293175467d37699654c5c679e70858e34b879e45caa91160d43cdd9ee6dd4530"
+  },
+  "actual_inputs": [
+    {
+      "path": ".evaluation/release-preparation-20261212/review-input-workflow-v1/check.yml",
+      "bytes": 1473,
+      "sha256": "057ffb15e5e10c56c1060b8729a8dacf8f7f78484a462ccb3c7bb2a94bf83e34"
+    },
+    {
+      "path": ".evaluation/release-preparation-20261212/checkout-authority/manifest.json",
+      "bytes": 808,
+      "sha256": "e11aae8d9bb4b2ed320462c97469f7dee9cf1ddac01f1e88719406b54535a474"
+    },
+    {
+      "path": ".evaluation/release-preparation-20261212/checkout-authority/git-auth-helper.ts",
+      "bytes": 21925,
+      "sha256": "5cd92240cd3e51b4e2be5b14d1df84ac314c427c5d0980b13b45d622998db430"
+    },
+    {
+      "path": ".evaluation/release-preparation-20261212/checkout-authority/git-source-provider.ts",
+      "bytes": 12701,
+      "sha256": "aaad769029fde263ba2c9fd26287ada2eed4d7d0c89676a04b78c0bfd52dc7a2"
+    },
+    {
+      "path": ".evaluation/release-preparation-20261212/checkout-authority/git-command-manager.ts",
+      "bytes": 21381,
+      "sha256": "39ba33fed160031cca20f6481fc25e65803cbf4c0a711ce9604ac0d139e3e7e0"
+    },
+    {
+      "path": ".evaluation/release-preparation-20261212/actionlint-authority/manifest.json",
+      "bytes": 1034,
+      "sha256": "27ba46546f1c5ea7d2ab55a659d7696369cbc5e5d2fa4d9fe1461079ed54540d"
+    }
+  ],
+  "current_workflow": {
+    "source": ".github/workflows/check.yml",
+    "bytes": 1473,
+    "sha256": "057ffb15e5e10c56c1060b8729a8dacf8f7f78484a462ccb3c7bb2a94bf83e34"
+  },
+  "judgment": "SUPPORTED_AS_BOUNDED_CI_PREPARATION; exact old/new diff not independently established from this supplied annex",
+  "semantic_checks": [
+    {
+      "check": "Ordering and scope",
+      "result": "SUPPORTED",
+      "evidence": "Windows-only runner.os condition and git config --global core.longpaths true precede pinned actions/checkout. Job remains Ubuntu/Windows, default bash. No local-machine command was executed by this review."
+    },
+    {
+      "check": "Checkout configuration handoff",
+      "result": "SUPPORTED_WITH_SOURCE_SCOPE",
+      "evidence": "Pinned official-source snapshots use the exact workflow checkout OID 3d3c42e5aac5ba805825da76410c181273ba90b1. git-auth-helper.ts97-123 locates and copies the existing global config at112-114 before overriding HOME. No longpaths occurrence exists in these three supplied TypeScript files. This supports preserving the configured value through this temporary HOME path; it is not a proof about every unprovided action dependency or platform."
+    },
+    {
+      "check": "Authority and actionlint",
+      "result": "METADATA_AND_SOURCE_CONSISTENCY_ONLY",
+      "evidence": "Checkout metadata points to three repository blob URLs at the pinned OID; all supplied snapshots match their declared SHA. Actionlint metadata names official GitHub release API v1.7.12, archive/checksum digests and binary hash consistently with the lint validation declaration. Exact downloaded API/archive/checksum/binary/actual stdout/stderr are not in this annex, so this review did not independently re-procure or rehash those artifacts and did not execute actionlint. Declared lint exit0 with empty streams supports a reported static syntax/action check, not actual Windows checkout/test success."
+    },
+    {
+      "check": "Minimality and unchanged obligations",
+      "result": "NO_NEW_PRODUCT_SEMANTIC_CHOICE_SEEN",
+      "evidence": "The displayed preparation step changes runner-local Git path handling, without changing tool pins, runtime, schema, budgets, support platform matrix or existing check/build steps. It addresses checkout preparation rather than relaxing code/tests or shortening frozen paths."
+    }
+  ],
+  "source_delta_limit": {
+    "before_sha256_declared": "a04a981125fc4c02ddb7347d06a7453d47f5f7a20a032f202e9101c1ddb2e548",
+    "before_workflow_in_265_base": false,
+    "result": "The sole before hash is not old bytes. Exact diff remains unverified; a precise old snapshot was requested from executor. No assertion that all other workflow bytes are unchanged is made by this report."
+  },
+  "path_count_limit": "Longest initial relative path256 and66 paths over230 are producer metadata in this annex; their full initial names list is not included here and was not independently recounted. core.longpaths addresses Git handling, not all Windows subprocess/filesystem APIs.",
+  "effects": {
+    "candidate_tests_run": 0,
+    "previous_13_repeated": false,
+    "actionlint_run_by_verifier": false,
+    "git_config_executed_by_verifier": false,
+    "real_windows_ci": "PENDING_AFTER_SEPARATELY_AUTHORIZED_PUSH",
+    "root_git_write_or_publication": false
+  },
+  "read_write_boundary": "Only admitted annex and its six snapshots plus prior admitted manifest metadata were read; no mutable workflow followed, old quality/records/notes/audit bodies read, or live source changed. Report is the sole new public output for this read-only increment.",
+  "tool_receipts": [
+    {
+      "chunk": "553e6c",
+      "exit": 0,
+      "purpose": "annex identity/full metadata"
+    },
+    {
+      "chunk": "cd367b",
+      "exit": 0,
+      "purpose": "six snapshot identities, workflow and authority reading, before-source lookup"
+    },
+    {
+      "chunk": "ca8910",
+      "exit": 0,
+      "purpose": "exact config-copy branch and three-file longpaths absence"
+    }
+  ],
+  "next_state": "No blocking product defect established by the bounded current source read. Exact delta and platform effects retain stated limits; final Git freeze, complete hooks, final artifacts/install and public Windows CI require their own actual evidence. User retains publication decisions."
+}

@@ -12,9 +12,10 @@ Give it a task, provide the relevant files, and answer an occasional consequenti
 Receive the result, a concise account of its assumptions and limitations, and a detailed receipt
 when you need to inspect the work.
 
-> Early alpha · `0.1.0a4`: the local runtime and portable skill are implemented and tested.
+> Early alpha · `0.2.0a1`: unified process-graph architecture with kernel-managed plans and local rework.
 > Native application discovery, plugin management and update behavior have not been verified in every
-> installation target. See the [release notes and validation scope](docs/releases/v0.1.0a4.md).
+> installation target. See the [release notes and validation scope](docs/releases/v0.2.0a1.md).
+> Publication status is recorded in [GitHub Releases](https://github.com/Etoileint/AstroFairy/releases).
 
 For a conceptual walkthrough, read [Understanding AstroFairy](docs/guides/understanding-astrofairy.md)
 (Chinese). The [review workspace](docs/reviews/README.md) contains the full architecture/mechanism inventory
@@ -45,12 +46,13 @@ npx skills@latest add Etoileint/AstroFairy --skill fairy --copy
 For this exact release with the verified installer, use:
 
 ```sh
-npx skills@1.7.4 add https://github.com/Etoileint/AstroFairy/tree/v0.1.0a4 --skill fairy --copy
+npx skills@1.7.4 add https://github.com/Etoileint/AstroFairy/tree/v0.2.0a1 --skill fairy --copy
 ```
 
-The fixed tag URL becomes available when this version is published. When updating from an earlier
-alpha, refresh the locked delivery dependencies and explicitly prepare the model in its new verified
-directory; see the [update notes](docs/releases/v0.1.0a4.md#install-and-data).
+The fixed tag URL becomes available when this version is published. Before publication, explicitly
+select a local checkout or the published `v0.1.0a4` tag. For this architecture series, preserve old
+data and use an approved **new home**; old stores, backups and asset packages are not migrated.
+Refresh locked dependencies separately; see the [update notes](docs/releases/v0.2.0a1.md#install-and-data).
 
 The installer lets you select the target agent. For an unattended, user-wide installation, specify
 the agent and add `-g --yes`:
@@ -76,6 +78,9 @@ copy the entire `skills/fairy/` folder into a skill directory supported by your 
 The folder is self-contained; no separate `pip install` is needed. If the application does not show
 the new skill immediately, reload its skills or start a new session.
 
+> The `0.2` series uses the unified process graph. Use a new approved home when adopting it.
+> See the [architecture-upgrade release notes](docs/releases/v0.2.0a1.md) for changes and validation limits.
+
 ## Use
 
 For the first session, ask your agent:
@@ -98,7 +103,7 @@ automatic selection depends on the host application.
 ## How it works
 
 1. **Define:** capture the request and materials; derive the goal, checks, delivery roles and important assumptions. Refine the provisional default agreement for the actual task.
-2. **Produce:** retrieve relevant assets and execute an appropriate workflow until every formal member exists.
+2. **Plan and produce:** record a bounded plan, obtain the applicable confirmation, then execute an appropriate workflow until every formal member exists. A plan states intent; Calls and Observations record execution.
 3. **Check:** run applicable mechanical checks and review the current snapshot against its semantic criteria.
 4. **Deliver:** close with an honest complete, partial, failed or cancelled outcome. The runner keeps that committed fact and records a separate delivery observation; a successful export returns every formal member in a fully validated BagIt directory plus its receipt. If export fails, the fact remains committed and the response gives a bounded error and a `deliver` recovery command without asking to repeat the work.
 
@@ -108,9 +113,10 @@ scope and exact target, so a changed snapshot needs fresh semantic or collection
 mechanical checks may be reused under identical identity. Unreplaced failures remain visible and require
 explicit disposition. Tool observations and model judgments remain distinguishable.
 The receipt records the goal, assumptions, inputs, snapshot members, actions and review basis for inspection.
-Receipt projection 2 is generated from recorded facts and recorded checker identities, so the same task
+Receipt projection 3 is generated from recorded facts and recorded checker identities, so the same task
 sequence keeps identical receipt bytes across restarts and checker-registry changes; the current assessment
-is reported separately. This release uses protocol 11, stage packet 2 and store format 10. Old stores are
+is reported separately. This development candidate uses protocol 13, stage packet 3, store 11 and backup manifest 2.
+The portable asset package and bundle use format 2; profile content stays format 1. Old stores are
 refused without migration; the agent should use a fresh approved state directory for new tasks. An invalid
 or unsupported derived export is rebuilt only by an explicit repair that quarantines (never deletes) the
 old directory.
@@ -132,6 +138,11 @@ specialist capabilities depend on the tools available in that host; AstroFairy d
 file-format engine.
 
 ## Learning and sharing
+
+Development checkout: the graph-backed asset lifecycle and controlled sharing are being verified.
+Sharing requires a bound trusted host for actual user consent, current source/privacy and path permission;
+standalone command syntax supplies no grant. This is not whole-version acceptance or a new release.
+See [current status](STATUS.md).
 
 Successful approaches, corrections, feedback and repeated task structures can support improvements
 to an external asset library. Methods and workflows are retrieved as needed rather than accumulated
@@ -164,6 +175,12 @@ Structured work can require more calls and time than a direct answer, especially
 Controlled examples establish feasibility, not a universal quality, speed or cost advantage. Real-user
 experience, long-term learning benefits and resource tradeoffs remain subjects for observation.
 
+The development checkout also includes a read-only local process explorer for recorded issues,
+neighborhoods, exact Plan dependencies and text/detail views. Background/browser access requires a
+trusted host adapter; the mode flag itself grants no permission. Current controlled Linux/browser
+checks are development evidence, not a release or all-host/platform acceptance. See the
+[operation guide](docs/guides/operation.md#read-only-process-exploration).
+
 ## Development
 
 New contributors and coding agents: start with [CONTRIBUTING.md](CONTRIBUTING.md) and
@@ -187,7 +204,7 @@ Build the optional Python package and portable skill archive:
 
 ```sh
 .venv/bin/python -m build --no-isolation
-.venv/bin/python dev/package_skill.py
+.venv/bin/python -B dev/package_skill.py --out dist/fairy.zip
 ```
 
 The standard skill folder is the canonical distribution unit. `dist/fairy.zip` contains that same
@@ -225,6 +242,8 @@ The [optimization acceptance](docs/optimization/2026-11-acceptance/final-2026-11
 - `0.1.0a3` (2026-11-08): universal conditional dependency locks, explicit model preparation and diagnostics, native Windows BagIt/junction validation, and recoverable delivery with committed facts and stable receipts. [Release notes](docs/releases/v0.1.0a3.md).
 
 - `0.1.0a4` (prepared 2026-12-03): verified model-file recovery, native Windows deep-path delivery, and BagIt 1.0 manifest generation with corrected percent encoding. [Release notes](docs/releases/v0.1.0a4.md).
+
+- `0.2.0a1` (prepared 2026-12-12): unified typed process graph, dependency-aware plans and local rework, linked learning/sharing, and a derived local process viewer. [Release notes](docs/releases/v0.2.0a1.md).
 
 ## Acknowledgments and license
 

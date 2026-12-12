@@ -1,0 +1,40 @@
+# AFKG-MS-S6 v5：整体校准、技术接受及交接
+
+2026-12-10。门G-AFKG-MS-S6-V5待本轮独立复核/用户；高风险/完整深度/全流程。只编制新计划，无产品执行许可；七面与共享规范继承[共同面](README.md)。
+
+## 1. 入口、产物与意图锚
+
+前驱：[用户局部采用及AWM回接许可](../../evidence/disclosure-replan/user-approval.json)。原v4片门/旧实际S0–S3接受保持历史，S4未完成，S5/S6未获实施授权。当前是受影响上游回接，不把所有旧步骤重置为未做，也不称新source已过旧门。
+
+主责输出：O16, O17, O18，原[18条清单](../plan-outputs.json)不变；共享MC5见[contracts](contracts.md)、[字段/根](domain-fields.json)、[输入适配](command-fields.json)、[读](read-contract.json)、[预算](resources.json)。
+
+意图锚值：P5实施§4/closure§2–3：真实整合证据、独立接受、后验与发布分开；追加[披露SH-R01–14](../../../../optimization/2026-12-kernel-process-upgrade/share-disclosure/p1-scope.md)及[已采用交接](../../../../optimization/2026-12-kernel-process-upgrade/share-disclosure/p5/handoff.md)§2–4。检验状态：未检验，当前片独立报告及用户门另附，不借旧批准补新源通过。
+
+角色executor/root、verifier/root/awm_intake_verifier、arbiter及选派权/user、唯一recorder/root/awm_recorder；能力/装载/实际三轴/current supply继承共同面。实际依赖仍为S5，这是组件消费/回验依赖，不是恢复整套采购；新的影响域由独立岗判断，不自免回验。
+
+## 2. 机械步骤、复核点与证据
+
+以下为未来实际动作/验证，45主步骤总身份保持；每原步骤的旧状态/当前处置逐条见[step-dispositions](step-dispositions.json)。当前没有执行这些产品动作。
+
+|步骤|确定动作/产物|复核点及原证据|
+|---|---|---|
+| S6.01 冻结实际候选源码/制品输入 | 核S0–S5实际输出/修正链，固定HEAD+全部未提交源码/锁/资产/测试/环境，创建全新staging；a5候选_version单源及元数据同步，不宣称已发布或调用release的旧commit当新源码。 未来按实际新model/受影响所有源与制品核整版；当前不执行S6，不以计划核/局部设计结束/旧产品测试替代真实接受。 | 新源码inventory可定位到每项测试/制品，旧a4/原FDP/全部未提交设计保留，生成物只到本次新目录。 新model/控制隔离相关反例按实际源复验。 |
+| S6.02 全量语义与架构扩展复验 | 按plan-traceability R/T/X/K/F/G逐项取得真实接口结果；X01描述kind如需局部命令如实计成本，X02–06实际扩展/删除审查，无平行ready/SQL/关系/State或移文件规避。 未来按实际新model/受影响所有源与制品核整版；当前不执行S6，不以计划核/局部设计结束/旧产品测试替代真实接受。 | 原例与修复反例同测，18输出未漏/无额外未锚产物；缺观测不靠ID计数或旧模型补绿。 新model/控制隔离相关反例按实际源复验。 |
+| S6.03 组合资源和故障/恢复 | 未来执行原组合故障/资源恢复，并加入新disclosure全源集共享Budget/原输入/Offer/Bundle typed根、并发/unknown/旧backup与在途撤回真实组合；保持新home/无外锚边界。 | 缺根/漏revocation/越权/累计预算/全部字段/文件partial与恢复必须实际检验，原P4模型和文件原型只供反例。 |
+| S6.04 执行规范测试链 | CANDIDATE_PYTHON -B dev/check.py及owner全部测试、locks/vendor/metadata/notes、Ruff/mypy/skill检查；适用真实E5/recovery/browser与已声明平台/宿主分别记证据。 未来按实际新model/受影响所有源与制品核整版；当前不执行S6，不以计划核/局部设计结束/旧产品测试替代真实接受。 | 任何失败分设计/实现/环境保留，不能降级检查/跳hooks/删除反例；不同环境不默认等价。 新model/控制隔离相关反例按实际源复验。 |
+| S6.05 构建并隔离核三制品 | 未来隔离构建三制品前先取得B-S3-R1-01的实际构建写入者/执行环境隔离证据；不在live全dev/sdist重写SOURCES。实际同源制品/许可/资源及fresh安装按原scope另门执行。 | 制品与当前新source inventory一致，原SOURCES/native未知不追认零效果，缺真实渠道阻对应声称。 |
+| S6.06 更新现行事实文档和范围 | 联动双语README/SKILL/references/architecture/operation/schema与support事实；列原生宿主/平台/真实用户/长期N/T的实际范围，不把未验新增UI能力或老a4证据泛化成支持。 未来按实际新model/受影响所有源与制品核整版；当前不执行S6，不以计划核/局部设计结束/旧产品测试替代真实接受。 | 版本/命令/归档/恢复与指南消费者对账；旧报告/发布记录保持历史，外部方法/环境不是运行依赖。 新model/控制隔离相关反例按实际源复验。 |
+| S6.07 独立产品验收与用户接受 | 固定实际源码/制品/环境/全部回执后交独立岗；每项义务已履行/未履行/后验保管逐条核，用户作技术接受，提交推送发布另行授权。 未来按实际新model/受影响所有源与制品核整版；当前不执行S6，不以计划核/局部设计结束/旧产品测试替代真实接受。 | O16–18、所有已承诺出口证据/差异/限界，维护者接U07评估触发/N/T与发布责任；未得接受不宣告整版已落地/终止。 新model/控制隔离相关反例按实际源复验。 |
+
+## 3. 验证入口、复用与接线
+
+未来验证目标：`test_process_*.py`, `dev/check_process_integration.py`, `dev/check_installation.py`, `dev/verify_recovery.py`、`test_process_disclosure.py`（既有运行包owner）。
+沿共同面dev.run_tests入口逐文件/pattern运行，所有实际argv/source/输入/环境/UTC/exit/完整输出另存；不存在/未执行不称通过。原值算法、唯一Store/GraphBatch/PackageCodec/纯视图/认证文档继续复用，原失败/未知保留；新model全部消费点与原测试关联须实际回验。测试清单及F01/F02/根/host义务见[TT2](test-tools.md)。
+
+## 4. 失败、恢复与责任
+
+源漂移、失供/缺权限、unknown或真正反例停相应件并保留原回执。实现偏差按冻结规格修，字段/端口/权限/保证新选择回局部设计并重验影响域；新技术采购回技术门，不临场增加依赖。主事实/文件/发送独立，未知只读核对不盲重做效果。维护者保留U01–U08全局保管裁定，root接受本局部H执行/证据，五表仅recorder写。逐发现机械化分类/具体归属不丢。
+
+## 5. 计划门与实际执行分位
+
+独立逐MS-C01–12/DR-C与本片每步骤/意图锚判断，用户G-AFKG-MS-S6-V5单独裁定。七片可合装呈批但保留明细。计划通过后正式全片汇合复核/用户门，再呈具体实际执行范围；本片计划门不授产品动作，不声明实际组件/S4/整版接受。全部新source回验门由后续实际证据支持。

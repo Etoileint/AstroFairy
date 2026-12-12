@@ -1,0 +1,14 @@
+{
+  "artifact_type": "Actual independent host tool return; original UTC absent where not captured; native full raw separately bound",
+  "record": {
+    "command": "python - <<'PY'\nfrom pathlib import Path\nimport os\nos.umask(0o077);base=Path('.evaluation/kernel-process/afkg-20261209/s1/verifier-r1');root=base/'v7';root.mkdir(mode=0o700,exist_ok=False);(root/'tmp').mkdir();text=(base/'v5/run_native_v5.py').read_text().replace('/verifier-r1/v5','/verifier-r1/v7').replace('/s1-verifier-r1/v5','/s1-verifier-r1/v7').replace('s1-review-input-r1-v5/manifest.json','s1-review-input-r1-v7/manifest.json').replace('Exact current289','Exact current305').replace('initial identity d7c099.','initial identity7ab27e.');q=root/'run_native_v7.py';q.write_text(text);q.chmod(0o600)\ns=(base/'v6/probe_budget_units.py').read_text().replace('/verifier-r1/v6','/verifier-r1/v7').replace(\"for n in [1,0]:\",\"for n in [1,2,0]:\").replace(\"['accepted','limit','accepted','accepted']\",\"['limit','accepted','limit','read_budget','read_budget']\")\ns=s.replace(\"reader=GraphRead.open(store.home,task=owner.key)\",\"reader=GraphRead.open(store.home,task=owner.key)\\noriginal=reader.resolve(saved.reference('content'));original['value']['bytes']=-1\\nassert reader.resolve(saved.reference('content'))['value']['bytes']==len(blob)\\nassert reader.query({'kind':'record','ref':saved.reference('content').value()})['nodes'][0]['kind']=='content'\")\ns=s.replace(\"from astrofairy.tests._process_support import start,plan,change,record,relation,save\",\"from astrofairy.tests._process_support import start,plan,change,record,relation,save\")\ns=s.replace(\"'Observed budget bypasses; reduced process-only Budget, no default-limit performance claim'\",\"'Original bypasses now refused, occurrence positive control accepted, returned-value mutation detached; no default-limit SLO claim'\")\nq=root/'probe_budget_units_v7.py';q.write_text(s);q.chmod(0o600)\nprint('own new v7 wrapper and original counterexample replay prepared')\nPY",
+    "workdir": "$PROJECT",
+    "started_at": "2026-12-09T13:09:36.252Z",
+    "ended_at": "2026-12-09T13:09:36.373Z",
+    "chunk_id": "2789d0",
+    "wall_time_seconds": 0.000070306,
+    "exit_code": 0,
+    "original_token_count": 16,
+    "output": "own new v7 wrapper and original counterexample replay prepared\n"
+  }
+}

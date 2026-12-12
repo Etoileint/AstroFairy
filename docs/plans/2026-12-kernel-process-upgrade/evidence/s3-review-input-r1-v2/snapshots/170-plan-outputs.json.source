@@ -1,0 +1,495 @@
+{
+  "format": 1,
+  "id": "AFKG-PL-001-output-inventory-v1",
+  "state": "compiled candidate, frozen by review-input snapshot; no mechanical plans/convergence or product completion",
+  "outputs": [
+    {
+      "id": "O01",
+      "name": "核心契约、可信定义、格式影响及预算消费规格",
+      "owner_slice": "S0",
+      "source": {
+        "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md",
+        "section": "§2/3",
+        "phrase": "封闭定义、原子Commit和统一读取"
+      },
+      "requirements": [
+        "R01",
+        "R02",
+        "R03",
+        "R12",
+        "R13",
+        "R14"
+      ],
+      "scenarios": [
+        "T01",
+        "T03",
+        "T10",
+        "T14"
+      ],
+      "acceptance": "机械编制冻结字段/版本/计数规格；执行落实schema/常量并以解析正反例验证",
+      "intent_check_state": "未检验；本总计划独立复核附证，产品未实施",
+      "implementation_state": "not implemented"
+    },
+    {
+      "id": "O02",
+      "name": "载体采购、锁、完整通知、静态资产及显式HTTP配置",
+      "owner_slice": "S0",
+      "source": {
+        "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/implementation-plan.md",
+        "section": "§2 S0",
+        "phrase": "HTTP/布局采购及权限前置"
+      },
+      "requirements": [
+        "R11",
+        "R12",
+        "R13",
+        "R14"
+      ],
+      "scenarios": [
+        "T08",
+        "T10",
+        "T13"
+      ],
+      "acceptance": "固定Waitress/Cytoscape原件/hash及内嵌通知，锁/分发/参数和权限矩阵，不默认安装/启动",
+      "intent_check_state": "未检验；本总计划独立复核附证，产品未实施",
+      "implementation_state": "not implemented"
+    },
+    {
+      "id": "O03",
+      "name": "测试/证据夹具、owner测试面与逐门加载检查接线",
+      "owner_slice": "S0",
+      "source": {
+        "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/implementation-plan.md",
+        "section": "§2 S0/§4",
+        "phrase": "夹具、测试面和实际证据"
+      },
+      "requirements": [
+        "R01",
+        "R13",
+        "R15"
+      ],
+      "scenarios": [
+        "T14"
+      ],
+      "acceptance": "B-IN-01检查件在机械片明确调用和缺项阻送负例；不冒称当前永久门禁已完成",
+      "intent_check_state": "未检验；本总计划独立复核附证，产品未实施",
+      "implementation_state": "not implemented"
+    },
+    {
+      "id": "O04",
+      "name": "唯一Commit权威、Ref/anchor/足迹/同前态槽及可重建索引",
+      "owner_slice": "S1",
+      "source": {
+        "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md",
+        "section": "§2",
+        "phrase": "原子封存、local引用和条件头"
+      },
+      "requirements": [
+        "R01",
+        "R02",
+        "R12",
+        "R13"
+      ],
+      "scenarios": [
+        "T01",
+        "T03",
+        "T10",
+        "T14"
+      ],
+      "acceptance": "真实事务/并发/整批失败/只读不写流、重复槽/错Ref/旧anchor拒绝",
+      "intent_check_state": "未检验；本总计划独立复核附证，产品未实施",
+      "implementation_state": "not implemented"
+    },
+    {
+      "id": "O05",
+      "name": "GraphRead、完整历史依赖闭合cut、grant与领域视图接口",
+      "owner_slice": "S1",
+      "source": {
+        "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md",
+        "section": "§3/7",
+        "phrase": "统一读取、最小前缀、披露分离"
+      },
+      "requirements": [
+        "R01",
+        "R02",
+        "R06",
+        "R12",
+        "R14"
+      ],
+      "scenarios": [
+        "T01",
+        "T08",
+        "T10",
+        "T12"
+      ],
+      "acceptance": "丢边/Review/索引/历史、矛盾显式头、范围外出生批/只读前提和预算耗尽正反例",
+      "intent_check_state": "未检验；本总计划独立复核附证，产品未实施",
+      "implementation_state": "not implemented"
+    },
+    {
+      "id": "O06",
+      "name": "图完整性、认证内容和管理备份恢复机制",
+      "owner_slice": "S1",
+      "source": {
+        "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md",
+        "section": "§7",
+        "phrase": "管理清单、闭包与恢复分叉"
+      },
+      "requirements": [
+        "R06",
+        "R12",
+        "R13",
+        "R15"
+      ],
+      "scenarios": [
+        "T06",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "acceptance": "固定参与范围/内容清单，缺历史/分叉/篡改拒绝；排除运行秘密，S6再测全消费者",
+      "intent_check_state": "未检验；本总计划独立复核附证，产品未实施",
+      "implementation_state": "not implemented"
+    },
+    {
+      "id": "O07",
+      "name": "Agreement/Plan/独立Intent、输入/确认/问题控制及TaskView",
+      "owner_slice": "S2",
+      "source": {
+        "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md",
+        "section": "§4/5/6",
+        "phrase": "Plan-local DAG、局部返工、用户控制"
+      },
+      "requirements": [
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R08",
+        "R12"
+      ],
+      "scenarios": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T07"
+      ],
+      "acceptance": "真实命令检查AND/复用/改法/约定变化、消息幂等/epoch/主动纠正/历史晚答，内容确认呈完整原文",
+      "intent_check_state": "未检验；本总计划独立复核附证，产品未实施",
+      "implementation_state": "not implemented"
+    },
+    {
+      "id": "O08",
+      "name": "统一work准入、Call/Observation/Output/Review与交付关闭",
+      "owner_slice": "S2",
+      "source": {
+        "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md",
+        "section": "§3/6",
+        "phrase": "同ready、原Call、先事实后效果"
+      },
+      "requirements": [
+        "R02",
+        "R04",
+        "R05",
+        "R06",
+        "R12",
+        "R13"
+      ],
+      "scenarios": [
+        "T01",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T14"
+      ],
+      "acceptance": "所有真实work入口同准入，效果后记录失败保留未决，未知不重做，Review适用/失败处置与导出分开",
+      "intent_check_state": "未检验；本总计划独立复核附证，产品未实施",
+      "implementation_state": "not implemented"
+    },
+    {
+      "id": "O09",
+      "name": "Python/CLI/schema/packet/receipt/主skill及历史消费闭环",
+      "owner_slice": "S2",
+      "source": {
+        "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/implementation-plan.md",
+        "section": "§3",
+        "phrase": "格式与全部消费者联动"
+      },
+      "requirements": [
+        "R05",
+        "R06",
+        "R08",
+        "R13",
+        "R15"
+      ],
+      "scenarios": [
+        "T01",
+        "T02",
+        "T06",
+        "T14"
+      ],
+      "acceptance": "命令契约、next/inspect、历史回执/BagIt和认证大文档同源；S6最终指南/分发复验",
+      "intent_check_state": "未检验；本总计划独立复核附证，产品未实施",
+      "implementation_state": "not implemented"
+    },
+    {
+      "id": "O10",
+      "name": "机械问题及普通Call诊断的统一来源视图",
+      "owner_slice": "S3",
+      "source": {
+        "path": "docs/optimization/2026-12-kernel-process-upgrade/consumers.md",
+        "section": "§3",
+        "phrase": "诊断普通报告，不判根因/结案"
+      },
+      "requirements": [
+        "R02",
+        "R06",
+        "R07",
+        "R08",
+        "R12"
+      ],
+      "scenarios": [
+        "T05",
+        "T07",
+        "T10"
+      ],
+      "acceptance": "同cut问题依据/模型假设分开，不以responds_to解除失败或扩权",
+      "intent_check_state": "未检验；本总计划独立复核附证，产品未实施",
+      "implementation_state": "not implemented"
+    },
+    {
+      "id": "O11",
+      "name": "固定source、学习决定与child原子链",
+      "owner_slice": "S3",
+      "source": {
+        "path": "docs/optimization/2026-12-kernel-process-upgrade/consumers.md",
+        "section": "§4.1/4.4",
+        "phrase": "冻结来源与child原子"
+      },
+      "requirements": [
+        "R02",
+        "R09",
+        "R12",
+        "R13"
+      ],
+      "scenarios": [
+        "T09",
+        "T10",
+        "T11",
+        "T14"
+      ],
+      "acceptance": "使用O12底座，source+child跨范围失败不半提交，捕获不授源未来历史；完整采用链在S4/S6",
+      "intent_check_state": "未检验；本总计划独立复核附证，产品未实施",
+      "implementation_state": "not implemented"
+    },
+    {
+      "id": "O12",
+      "name": "学习必需的共享Package/验证/质量事实底座及唯一外部编解码",
+      "owner_slice": "S3",
+      "source": {
+        "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/implementation-plan.md",
+        "section": "§2 S3/S4",
+        "phrase": "S3先接必要Library定义，S4完成其余"
+      },
+      "requirements": [
+        "R01",
+        "R09",
+        "R10",
+        "R12",
+        "R13"
+      ],
+      "scenarios": [
+        "T09",
+        "T11",
+        "T14"
+      ],
+      "acceptance": "同图Package/来源/验证/必要质量事实和规范值身份；S3先此底座再O11，S4不另造资产事实格式",
+      "intent_check_state": "未检验；本总计划独立复核附证，产品未实施",
+      "implementation_state": "not implemented"
+    },
+    {
+      "id": "O13",
+      "name": "其余Library质量、选择/激活、profile/身份/检索与分享闭环",
+      "owner_slice": "S4",
+      "source": {
+        "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md",
+        "section": "§6/7",
+        "phrase": "质量、选择、本地用户激活不同"
+      },
+      "requirements": [
+        "R04",
+        "R05",
+        "R09",
+        "R10",
+        "R12",
+        "R13"
+      ],
+      "scenarios": [
+        "T02",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14"
+      ],
+      "acceptance": "完整候选验证采用/停用旧头/新版导入/重启选择/当前require；接通并回验S2创建，分享默认裁剪",
+      "intent_check_state": "未检验；本总计划独立复核附证，产品未实施",
+      "implementation_state": "not implemented"
+    },
+    {
+      "id": "O14",
+      "name": "受保护HTTP、GraphRead帧/text适配与viewer生命周期",
+      "owner_slice": "S5",
+      "source": {
+        "path": "docs/optimization/2026-12-kernel-process-upgrade/consumers.md",
+        "section": "§1/2",
+        "phrase": "只读、同cut、私有实例/凭据和单调租期"
+      },
+      "requirements": [
+        "R06",
+        "R08",
+        "R11",
+        "R12",
+        "R14"
+      ],
+      "scenarios": [
+        "T07",
+        "T08",
+        "T10",
+        "T12",
+        "T13"
+      ],
+      "acceptance": "真实Host/Origin/鉴权/fragment清除/无泄漏/无库不初始化/重启/断线/无有效客户端退出；O-TS-02反例",
+      "intent_check_state": "未检验；本总计划独立复核附证，产品未实施",
+      "implementation_state": "not implemented"
+    },
+    {
+      "id": "O15",
+      "name": "本地固定JS的只读图界面、安全文本及同cut一致性",
+      "owner_slice": "S5",
+      "source": {
+        "path": "docs/optimization/2026-12-kernel-process-upgrade/consumers.md",
+        "section": "§2.1/2.4",
+        "phrase": "概览按需展开、真实关系、文本sink"
+      },
+      "requirements": [
+        "R02",
+        "R06",
+        "R07",
+        "R08",
+        "R11",
+        "R12"
+      ],
+      "scenarios": [
+        "T01",
+        "T05",
+        "T07",
+        "T08",
+        "T10",
+        "T13"
+      ],
+      "acceptance": "Cytoscape固定文件/内置布局，严格CSP/恶意文本/循环图/Plan-local关系与范围覆盖；不代业务判断",
+      "intent_check_state": "未检验；本总计划独立复核附证，产品未实施",
+      "implementation_state": "not implemented"
+    },
+    {
+      "id": "O16",
+      "name": "资源组合校准、故障与全图恢复整合证据",
+      "owner_slice": "S6",
+      "source": {
+        "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/implementation-plan.md",
+        "section": "§4",
+        "phrase": "实际对象、最大典型事务与故障/恢复"
+      },
+      "requirements": [
+        "R04",
+        "R06",
+        "R12",
+        "R13",
+        "R14",
+        "R15"
+      ],
+      "scenarios": [
+        "T03",
+        "T06",
+        "T08",
+        "T10",
+        "T12",
+        "T14"
+      ],
+      "acceptance": "11参数和继承上限同时，最大Plan/source+child/资产应用/完整历史/32客户端/壁钟回退与busy线程；不跳验拆原子",
+      "intent_check_state": "未检验；本总计划独立复核附证，产品未实施",
+      "implementation_state": "not implemented"
+    },
+    {
+      "id": "O17",
+      "name": "全消费者规范检查、当前指南/格式事实及隔离三制品验证",
+      "owner_slice": "S6",
+      "source": {
+        "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/implementation-plan.md",
+        "section": "§3/4",
+        "phrase": "全部消费者/格式/分发和独立技术核验"
+      },
+      "requirements": [
+        "R01",
+        "R05",
+        "R06",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15"
+      ],
+      "scenarios": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "acceptance": "canonical check、扩展/删除架构审查、owner测试、lock/vendor/通知/成员、fresh wheel/sdist/ZIP、恢复及实际平台范围",
+      "intent_check_state": "未检验；本总计划独立复核附证，产品未实施",
+      "implementation_state": "not implemented"
+    },
+    {
+      "id": "O18",
+      "name": "独立产品技术验收/用户接受原件及后验与发布责任交接",
+      "owner_slice": "S6",
+      "source": {
+        "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/closure.md",
+        "section": "§2/3",
+        "phrase": "真实效果和发布分别授权/评估"
+      },
+      "requirements": [
+        "R01",
+        "R08",
+        "R10",
+        "R14",
+        "R15"
+      ],
+      "scenarios": [
+        "T07",
+        "T09",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "acceptance": "固定源码/制品/环境独立核验、用户技术裁定；维护者保管N/T/真实宿主/长期评估及发布未授权状态",
+      "intent_check_state": "未检验；本总计划独立复核附证，产品未实施",
+      "implementation_state": "not implemented"
+    }
+  ]
+}

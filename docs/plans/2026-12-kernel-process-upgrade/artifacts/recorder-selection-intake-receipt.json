@@ -1,0 +1,111 @@
+{
+  "artifact_type": "recorder-selection-intake-transcription-receipt",
+  "recorder": "/root/awm_recorder",
+  "recorded_at_utc": "2026-12-08T20:30:48.759354+00:00",
+  "object": "AFKG-TS-001 v1",
+  "criteria": "TS-C01-TS-C12 v1",
+  "record_family": "v0.2",
+  "sources": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/technical-selection.md",
+      "sha256": "6853399a6ebe795a92bd9658e567497b69c33a30eb308243c4fdda7040206497",
+      "bytes": 19401
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/selection-sources.md",
+      "sha256": "17bfecc2097ff02b01cd417c51c16f041752993ff10f501e0143c8cb48019dd8",
+      "bytes": 7161
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/selection-verifier-load.json",
+      "sha256": "2862d6a16d12dac95847032e99c63d7049069c99fe2924835b40542b5dd44c1d",
+      "bytes": 5160
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-entry-gate-receipt.json",
+      "sha256": "3194649fd7013fcec03bff2f9bf133eae99d61e30929e040012688685909bffc",
+      "bytes": 8549
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/entry-gate-approval.json",
+      "sha256": "1695496ef8ae0eca9d0897af90e8d9293e296830e52fbf29dbe9d8b1b7930ab4",
+      "bytes": 1314
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/items.md",
+      "sha256": "106c78acd172fbdb54df7626545a8315499121d058dfeb41445a46ea581b18af",
+      "bytes": 12638,
+      "before_sha256": "8cea50ee6560efda89cec3178ea90a15f9bf9a9e9eb0b957fc42cbe35d57080f",
+      "before_bytes": 7871,
+      "prefix_unchanged": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/assignments.md",
+      "sha256": "75f5be12ed590e278014693bfe27e7c4ff14ac1be063bc3902d4f35670aeb1d3",
+      "bytes": 8166,
+      "before_sha256": "d19eef25abd12d5ee6311a370564c9b954a7dd8ef6697842c9dc2814b6e83dba",
+      "before_bytes": 5840,
+      "prefix_unchanged": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/gates.md",
+      "sha256": "985260db059cc56a1a9bae2945084214cb0560a90289189ee25d96ddff51ad1c",
+      "bytes": 9098,
+      "before_sha256": "8154bffdbb3d8c824ac7c8b65d157a698ba2a70f4caf6a765beeec0741689be3",
+      "before_bytes": 6855,
+      "prefix_unchanged": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/reviews.md",
+      "sha256": "49e4fda82d05a13ff59e926ea95db01070aadee2a386aa70a75813f65c42f886",
+      "bytes": 8767,
+      "before_sha256": "c8daa7f929ad7b567bfa96dd222803fbe176e3e484e77d4b67ae00064cfbecc4",
+      "before_bytes": 7099,
+      "prefix_unchanged": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/trace.md",
+      "sha256": "c965e6555bab8e05295e328abe094eb128582a484e218cb320bf2cc7cbc45653",
+      "bytes": 11441,
+      "before_sha256": "59e4767db494ed178eb6bad2839373dfc413f02c61592b6a634955b8ae3a0e39",
+      "before_bytes": 8751,
+      "prefix_unchanged": true
+    }
+  ],
+  "all_old_prefixes_unchanged": true,
+  "phase": "technical selection, not product execution",
+  "gate": "G-AFKG-TS-001 default non-release; independent review and user arbitration pending",
+  "verifier_supply": {
+    "unit": "/root/awm_intake_verifier",
+    "original_recorded_at": "2026-12-08T20:19:35.467787+00:00",
+    "state": "current verifier supply available; selection review not started",
+    "method_drift": false,
+    "limits": "continuing prior entry-review context, same AI perspective; formal selection allow/deny surface pending"
+  },
+  "recorder_supply": {
+    "unit": "/root/awm_recorder",
+    "available_now": true,
+    "loaded_original_method_identity_retained": true,
+    "identity_check_source": "artifacts/recorder-entry-gate-receipt.json",
+    "prior_drift_check_chunk": "a501b9",
+    "prior_sha_all_match": true,
+    "scope": "recording only; no technical review or user arbitration"
+  },
+  "not_yet_received": [
+    "formal selection review task",
+    "selection frozen input manifest",
+    "actual independent selection report",
+    "user G-AFKG-TS-001 decision"
+  ],
+  "limits": [
+    "file/source and append-prefix checks only; no technical correctness determination",
+    "candidate suggestions not approved technology decisions",
+    "B-IN-01 bounded evidence check and full frozen input completeness not claimed complete",
+    "no product/third-party execution, installation, service, business data, commit/push/publication",
+    "original artifacts and historical record bytes unchanged"
+  ],
+  "model_version": "unknown",
+  "git_anchor": "untracked; no commit or push"
+}

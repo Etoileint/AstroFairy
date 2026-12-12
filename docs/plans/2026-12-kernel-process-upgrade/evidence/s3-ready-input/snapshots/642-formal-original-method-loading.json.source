@@ -1,0 +1,54 @@
+{
+  "name": "formal-original-method-loading",
+  "argv": [
+    "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "dev/check_process_plan_evidence.py",
+    "--input",
+    "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-review-input-r3/manifest.json",
+    "--role-loads",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-loading-bindings.json",
+    "--references",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-reference-bindings.json",
+    "--method-source",
+    "<AUTHORIZED_EXTERNAL_METHOD_ROOT>",
+    "--require-original",
+    "--out",
+    "<ASTROFAIRY_ROOT>/docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/tt1-result.json"
+  ],
+  "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r3/source-image",
+  "environment": {
+    "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/python-cache",
+    "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/ruff-cache",
+    "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/source-image/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/source-image",
+    "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/source-image",
+    "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/origin-logs",
+    "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3",
+    "ORT_DISABLE_TELEMETRY": "1",
+    "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/no-real-model"
+  },
+  "real_model_opt_in_removed": false,
+  "started_at_utc": "2026-12-10T02:33:40.969757+00:00",
+  "ended_at_utc": "2026-12-10T02:33:41.408170+00:00",
+  "elapsed_seconds": 0.438416738063097,
+  "timeout_seconds": 600,
+  "timed_out": false,
+  "exit_code": 0,
+  "stdout": "{\"status\": \"verified\", \"exit_code\": 0}\n",
+  "stderr": "",
+  "input": {
+    "manifest_sha256": "130a5eaba025c263b68ad6ee776b5d08ee98a2081b76f210b2d72876e2eb5a5b",
+    "sources": 428,
+    "snapshots": 428,
+    "four_sided_preflight": true
+  },
+  "module_origin_logs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/origins-0-6ba7d552251344e387182a186a6d90e1.json",
+      "sha256": "ee87f5bd5a628cac0349e4bf35189d09cf3fa8a746c690ac4b580d20171f0b10"
+    }
+  ],
+  "limits": "Python source/origin guard not absolute native execution or host syscall audit. Prospective ORT flag does not prove historical ambient effects absent. Own image .test-runs distinct from TMPDIR."
+}

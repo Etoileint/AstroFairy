@@ -1,0 +1,37 @@
+[
+  {
+    "command": "timeout 600 env PYTHONDONTWRITEBYTECODE=1 .evaluation/kernel-process/afkg-20261209/env/bin/python -B dev/check_process_plan_evidence.py --input docs/plans/2026-12-kernel-process-upgrade/evidence/s0-review-input-r1-v3/manifest.json --role-loads docs/plans/2026-12-kernel-process-upgrade/artifacts/s0/loading-bindings.json --references docs/plans/2026-12-kernel-process-upgrade/artifacts/s0/reference-bindings.json --method-source <AUTHORIZED_EXTERNAL_METHOD_ROOT> --require-original --out docs/plans/2026-12-kernel-process-upgrade/evidence/s0-verifier-r1/formal-loading-v3.json",
+    "private_root_alias_required": true,
+    "chunk_id": "bcb7fd",
+    "wall_time_seconds": 0.226944495,
+    "exit_code": 0,
+    "original_token_count": 10,
+    "output": "{\"status\": \"verified\", \"exit_code\": 0}\n",
+    "original_returned_command_text_sha256": "fe772ccbdf9bf316194e8905de4063a49946208d6bb88582412f191c48bdeccc",
+    "original_returned_output_text_sha256": "658a56b1b450e9a682e12d9f7c42453a03093d5edd07f853fe5d44d5208f0102",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  },
+  {
+    "command": "timeout 600 env PYTHONDONTWRITEBYTECODE=1 .evaluation/kernel-process/afkg-20261209/env/bin/python -B dev/sync_metadata.py --check",
+    "private_root_alias_required": false,
+    "chunk_id": "62a1c8",
+    "wall_time_seconds": 6.875e-05,
+    "exit_code": 0,
+    "original_token_count": 8,
+    "output": "Generated metadata is current\n",
+    "original_returned_command_text_sha256": "82a5c2de45b2cbb6a26b20b92f01119b691ab2bf55bf84a4e529fb469b26313d",
+    "original_returned_output_text_sha256": "d456aae7db7c297e5507c3c5220ac40d8aab28e6b106fe2494737888b515b0da",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  },
+  {
+    "command": "timeout 600 cat docs/plans/2026-12-kernel-process-upgrade/evidence/s0-supply/install_runtime.py.source",
+    "chunk_id": "cb5798",
+    "wall_time_seconds": 6.8229e-05,
+    "exit_code": 0,
+    "original_token_count": 431,
+    "output": "from pathlib import Path\nimport os,subprocess,json,time,sys\nroot=Path.cwd();run=root/'.evaluation/kernel-process/afkg-20261209';python=run/'env/bin/python';cache=run/'pip-cache';tmp=run/'tmp';tmp.mkdir(exist_ok=True)\nenv={k:v for k,v in os.environ.items() if not k.startswith(('PIP_','UV_','PYTHON')) and k not in {'VIRTUAL_ENV','CONDA_PREFIX','CONDA_DEFAULT_ENV'}};env.update({'PIP_CONFIG_FILE':os.devnull,'PYTHONDONTWRITEBYTECODE':'1','PYTHONNOUSERSITE':'1','TMPDIR':str(tmp)})\ncommands=[['--index-url','https://pypi.org/simple','--require-hashes','--only-binary=:all:','-r','skills/fairy/scripts/requirements-runtime.lock'],['--no-index','--find-links','skills/fairy/scripts/wheels','--require-hashes','-r','skills/fairy/scripts/requirements-delivery.lock'],['--index-url','https://pypi.org/simple','--require-hashes','--only-binary=:all:','-r','skills/fairy/scripts/requirements-search.lock']];rows=[]\nfor i,args in enumerate(commands,1):\n started=time.monotonic();argv=[str(python),'-B','-m','pip','install','--cache-dir',str(cache),*args];result=subprocess.run(argv,cwd=root,env=env,capture_output=True,text=True,check=False,timeout=600);(run/f's0/install-{i}.log').write_text(result.stdout+'\\n'+result.stderr);rows.append({'step':i,'arguments':args,'exit_code':result.returncode,'seconds':round(time.monotonic()-started,3),'log':f's0/install-{i}.log'});print('install profile',i,'exit',result.returncode,flush=True)\n if result.returncode:break\n(run/'s0/runtime-install.json').write_text(json.dumps({'format':1,'python':'<new-root>/env/bin/python','cache':'<new-root>/pip-cache','rows':rows,'old_environment_modified':False},indent=2)+'\\n');sys.exit(0 if len(rows)==3 and all(x['exit_code']==0 for x in rows) else 1)\n",
+    "original_returned_command_text_sha256": "77e6024541c3e70b06a825c0ac60fdcd36b0e0420b2f8abe1950329374108358",
+    "original_returned_output_text_sha256": "e5a365df16192698f05a09d54b7a153c5870891e439b576f6a40c895022eb4b9",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  }
+]

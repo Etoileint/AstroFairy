@@ -1,0 +1,36 @@
+[
+  {
+    "command": "timeout 600 python3 - <<'PY'\nfrom pathlib import Path\nimport json,subprocess,os,time\nm=json.loads(Path('docs/plans/2026-12-kernel-process-upgrade/evidence/s0-review-input-r1-v2/manifest.json').read_text());targets=[r['path'] for r in m['files'] if r['path'].endswith('.py') and (r['path'].startswith('dev/') or r['path'].startswith('skills/fairy/scripts/astrofairy/'))]\nargv=['.evaluation/kernel-process/afkg-20261209/env/bin/python','-B']+[\"-m\",\"mypy\",\"--no-incremental\",\"--cache-dir\",\".evaluation/kernel-process/afkg-20261209/s0-verifier-r1/mypy-cache\"]\nenv=os.environ.copy();env.update({'PYTHONDONTWRITEBYTECODE':'1','PYTHONNOUSERSITE':'1','TMPDIR':str(Path('.evaluation/kernel-process/afkg-20261209/s0-verifier-r1/tmp').resolve())});start=time.monotonic();p=subprocess.run(argv,capture_output=True,timeout=590,check=False,env=env);r={'argv':argv,'cwd_alias':'ASTROFAIRY_ROOT','environment_overrides':{k:env[k] for k in ['PYTHONDONTWRITEBYTECODE','PYTHONNOUSERSITE','TMPDIR']},'exit_code':p.returncode,'seconds':time.monotonic()-start,'stdout':p.stdout.decode('utf-8','replace'),'stderr':p.stderr.decode('utf-8','replace')};out=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/s0-verifier-r1/mypy-v2.json')\nwith out.open('x',encoding='utf-8') as f:f.write(json.dumps(r,ensure_ascii=False,indent=2)+'\\n')\nprint(json.dumps({'evidence':str(out),'argv_count':len(argv),'exit_code':p.returncode,'seconds':r['seconds'],'stdout':r['stdout'],'stderr':r['stderr']}));raise SystemExit(p.returncode)\nPY",
+    "check": "mypy-v2",
+    "chunk_id": "20b99a",
+    "wall_time_seconds": 1.001346397,
+    "session_id": 39320,
+    "original_token_count": 0,
+    "output": "",
+    "original_returned_command_text_sha256": "b794e6215116d7f4f96e26cd371ed7332ae3d0deba7c8fce7c68308945d03f36",
+    "original_returned_output_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  },
+  {
+    "command": "timeout 600 sed -n '45,87p' pyproject.toml",
+    "chunk_id": "2fe6c7",
+    "wall_time_seconds": 7.9683e-05,
+    "exit_code": 0,
+    "original_token_count": 507,
+    "output": "exclude = [\"astrofairy.tests*\"]\n\n[tool.setuptools.package-data]\nastrofairy = [\"_dependency_manifest.json\", \"_delivery_dependency.json\", \"_process_model.json\", \"viewer_static/*\"]\n\n[tool.ruff]\ntarget-version = \"py312\"\nline-length = 110\nextend-exclude = [\"dev/model_profiles/fastembed-0.9.1\"]  # Verbatim upstream consumer sources; audited by hash, never edited.\n\n[tool.ruff.lint]\nselect = [\"ALL\"]\nignore = [\n  \"D\", # Short internal modules use names and contracts rather than boilerplate docstrings.\n  \"ANN401\", # The JSON protocol boundary contains heterogeneous values.\n  \"TRY003\", \"EM101\", \"EM102\", # Structured FairyError codes identify protocol failures.\n  \"COM812\", # Formatting owns trailing commas.\n  \"CPY001\", # Repository LICENSE carries attribution; no repeated file headers.\n  \"TRY300\", \"TRY301\", # Boundary validation and transaction results stay next to the protected operations.\n  \"C901\", \"PLR0911\", \"PLR0912\", \"PLR0913\", \"PLR0915\", # Protocol dispatch is explicit and table-validated.\n  \"PLR2004\", # Protocol constants and test examples are local and named by context.\n  \"S603\", # Development subprocesses use argument arrays, never a shell.\n]\n\n[tool.ruff.lint.isort]\nrequired-imports = [\"from __future__ import annotations\"]\n\n[tool.ruff.lint.per-file-ignores]\n\"skills/fairy/scripts/astrofairy/tests/**\" = [\"S101\", \"SLF001\", \"PLR0914\", \"PT009\", \"PT027\"] # Standard-library unittest assertions.\n\"dev/**\" = [\"T201\", \"INP001\"]\n\"dev/tests/**\" = [\"PT009\", \"PT027\"] # Standard-library unittest assertions.\n\"skills/fairy/scripts/fairy.py\" = [\"INP001\", \"E402\"]\n\n[tool.mypy]\npython_version = \"3.12\"\ncheck_untyped_defs = true\ndisallow_untyped_defs = true\nwarn_return_any = true\nwarn_unused_ignores = true\nfiles = [\"skills/fairy/scripts/astrofairy\", \"dev/_records.py\", \"dev/notes.py\", \"dev/evidence.py\",\n         \"dev/_release_artifacts.py\", \"dev/_release.py\", \"dev/release.py\", \"dev/sync_metadata.py\", \"dev/check_process_plan_evidence.py\", \"dev/check_process_assets.py\"]\nexclude = [\"skills/fairy/scripts/astrofairy/tests/\"]\n",
+    "original_returned_command_text_sha256": "3a7047701c81a4b40e4945ac7e8dddda4fb50e8f36a7e578830b59738403a859",
+    "original_returned_output_text_sha256": "8414a4d33140cc709bc78d0616f6162dba0ed02081441876d7010a5f60dbcdfb",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  },
+  {
+    "command": "timeout 600 python3 - <<'PY'\nfrom pathlib import Path\nimport json,subprocess,os,time\nm=json.loads(Path('docs/plans/2026-12-kernel-process-upgrade/evidence/s0-review-input-r1-v2/manifest.json').read_text());targets=[r['path'] for r in m['files'] if r['path'].endswith('.py') and (r['path'].startswith('dev/') or r['path'].startswith('skills/fairy/scripts/astrofairy/'))];argv=['.evaluation/kernel-process/afkg-20261209/env/bin/python','-B']+[\"-m\",\"ruff\",\"check\",\"--no-cache\",\"--force-exclude\"]+targets;env=os.environ.copy();env.update({'PYTHONDONTWRITEBYTECODE':'1','PYTHONNOUSERSITE':'1'});start=time.monotonic();p=subprocess.run(argv,capture_output=True,timeout=590,check=False,env=env);r={'argv':argv,'cwd_alias':'ASTROFAIRY_ROOT','environment_overrides':{'PYTHONDONTWRITEBYTECODE':'1','PYTHONNOUSERSITE':'1'},'exit_code':p.returncode,'seconds':time.monotonic()-start,'stdout':p.stdout.decode('utf-8','replace'),'stderr':p.stderr.decode('utf-8','replace'),'correction':'Explicit file-list selection bypassed pre-existing configured vendor snapshot exclusions; force-exclude applies native unchanged configuration.'};out=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/s0-verifier-r1/ruff-check-v2-native-exclusions.json')\nwith out.open('x',encoding='utf-8') as f:f.write(json.dumps(r,ensure_ascii=False,indent=2)+'\\n')\nprint(json.dumps({'evidence':str(out),'exit_code':p.returncode,'stdout':r['stdout'],'stderr':r['stderr']}));raise SystemExit(p.returncode)\nPY",
+    "chunk_id": "e44a25",
+    "wall_time_seconds": 0.051761486,
+    "exit_code": 0,
+    "original_token_count": 46,
+    "output": "{\"evidence\": \"docs/plans/2026-12-kernel-process-upgrade/evidence/s0-verifier-r1/ruff-check-v2-native-exclusions.json\", \"exit_code\": 0, \"stdout\": \"All checks passed!\\n\", \"stderr\": \"\"}\n",
+    "original_returned_command_text_sha256": "96c393d63b7ca7c3bd8498a4855d1b8a03b73ad6cabf6e408506a3efa8da2bcb",
+    "original_returned_output_text_sha256": "9ee7fbcabc20c12fec819bdecb3f1119cb3e817a1e720d7b3a290ba38314f69d",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  }
+]

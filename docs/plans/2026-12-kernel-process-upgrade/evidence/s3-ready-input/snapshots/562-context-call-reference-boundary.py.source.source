@@ -1,0 +1,52 @@
+from __future__ import annotations
+
+import io
+import json
+import os
+from contextlib import nullcontext
+from copy import deepcopy
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from astrofairy import Capability, Workshop, _cli
+from astrofairy.tests._support import LiteralSearch
+
+base = Path(os.environ['AFKG_VERIFIER_RUN_ROOT'])
+rows = []
+for mutate in [False, True]:
+    home = base/('context-call-reference-'+str(mutate))
+    home.mkdir(mode=0o700, exist_ok=False)
+    work = Workshop(home, search=LiteralSearch(home))
+    task = work.start('Keep core CallRef independent of mutable callback context data')
+    seen = []
+    def handler(context, _parameters):
+        seen.append(deepcopy(context.call_id))
+        if mutate:
+            context.call_id['key'] = 'mutated-by-callback'
+        return {'outputs': [], 'text': 'Synthetic actual read completed'}
+    work.register('verifier.read', Capability('read', handler, admission='context',
+        description='Synthetic read callback; no business or model access',
+        input_schema={'$schema': 'https://json-schema.org/draft/2020-12/schema', 'type': 'object', 'properties': {}, 'additionalProperties': False}))
+    payload = home/'invoke.json'
+    with payload.open('x', encoding='utf-8') as f:
+        json.dump({'op': 'invoke', 'capability': 'verifier.read', 'parameters': {}}, f)
+    payload.chmod(0o600)
+    output = io.BytesIO()
+    try:
+        with patch.object(_cli, 'Workshop', return_value=nullcontext(work)), patch.object(_cli.sys, 'stdout', SimpleNamespace(buffer=output)):
+            code = _cli.main(['--home', str(home), 'submit', task, '--file', str(payload)])
+        reply = json.loads(output.getvalue())
+        records = work.store.graph().records()
+        actual = [r for r in records if r['kind'] == 'call']
+        assert len(actual) == 1 and seen == [actual[0]['ref']]
+        actual_ref = actual[0]['ref']
+        rows.append({'mutate_callback_context': mutate, 'code': code, 'actual_sealed_call': actual_ref,
+                     'reply_call_is_actual_sealed_ref': reply.get('call') == actual_ref,
+                     'reply_call_exists_as_record': any(r['ref'] == reply.get('call') for r in records),
+                     'observation_count': sum(r['kind'] == 'observation' for r in records),
+                     'public_main_result': reply})
+    finally:
+        work.store.close()
+print(json.dumps({'status': 'observed', 'rows': rows,
+    'boundary': 'Actual public Context.call_id dictionary mutation only; no private kernel/global/DB writes from callback, actual registered synthetic read, actual CLI main. No product return mocked.'}, ensure_ascii=False))

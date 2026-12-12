@@ -1,0 +1,65 @@
+import hashlib
+import json
+import os
+import pathlib
+import subprocess
+import urllib.request
+import zipfile
+from packaging.utils import parse_wheel_filename, canonicalize_name
+from packaging.requirements import Requirement
+from packaging.tags import parse_tag, sys_tags
+
+root=pathlib.Path('.evaluation/kernel-process/afkg-20261209')
+out=pathlib.Path('docs/plans/2026-12-kernel-process-upgrade/evidence/s0-procurement/browser-tool-official')
+out.mkdir(parents=True,exist_ok=True)
+probe="""import json,sys,platform
+from importlib.metadata import distribution
+rows=[]
+for name in ['playwright','pyee','greenlet','typing-extensions']:
+ d=distribution(name); rows.append({'name':d.metadata['Name'],'version':d.version,'requires':d.requires or [],'wheel':d.read_text('WHEEL'),'root':str(d.locate_file('')),'headers':{str(f).split('/')[-1]:str(d.locate_file(f)) for f in (d.files or []) if str(f).endswith('.h')}})
+print(json.dumps({'executable':sys.executable,'python':platform.python_version(),'rows':rows}))
+"""
+data=json.loads(subprocess.check_output([str(root/'browser-tool-env/bin/python'),'-B','-c',probe],text=True))
+(root/'s0/browser-official-private-binding.json').write_text(json.dumps(data,indent=2)+'\n',encoding='utf-8');os.chmod(root/'s0/browser-official-private-binding.json',0o600)
+known={canonicalize_name(r['name']):r for r in data['rows']}
+rows=[]
+for row in data['rows']:
+ name,version=row['name'],row['version']
+ for text in row['requires']:
+  req=Requirement(text)
+  if req.marker is None or req.marker.evaluate({'extra':''}):
+   assert canonicalize_name(req.name) in known and known[canonicalize_name(req.name)]['version'] in req.specifier
+ url=f'https://pypi.org/pypi/{name}/{version}/json'
+ raw=urllib.request.urlopen(url,timeout=45).read();(out/(name+'.json')).write_bytes(raw);metadata=json.loads(raw)
+ tags=set()
+ for line in row['wheel'].splitlines():
+  if line.startswith('Tag: '):tags.update(parse_tag(line.removeprefix('Tag: ')))
+ rank={tag:index for index,tag in enumerate(sys_tags())}
+ candidates=[f for f in metadata['urls'] if f['filename'].endswith('.whl') and parse_wheel_filename(f['filename'])[3].intersection(rank)]
+ candidates=sorted(candidates,key=lambda f:min(rank[t] for t in parse_wheel_filename(f['filename'])[3] if t in rank))[:1]
+ if len(candidates)!=1:
+  result={'format':1,'status':'unverified','reason':'installed WHEEL tags do not uniquely identify an official distribution','name':name,'version':version,'installed_tags':sorted(map(str,tags)),'candidates':[f['filename'] for f in candidates],'official_wheels':[f['filename'] for f in metadata['urls'] if f['filename'].endswith('.whl')]}
+  (out/'result.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8'); print(json.dumps(result));raise SystemExit(2)
+ selected=candidates[0];destination=root/'browser-tool-wheels'/selected['filename'];destination.parent.mkdir(exist_ok=True)
+ if destination.exists():payload=destination.read_bytes()
+ else:
+  with urllib.request.urlopen(selected['url'],timeout=60) as response:payload=response.read(128*1024*1024+1)
+ assert len(payload)==selected['size'] and hashlib.sha256(payload).hexdigest()==selected['digests']['sha256'];destination.write_bytes(payload)
+ mismatches=[];files=[];licenses=[]
+ with zipfile.ZipFile(destination) as archive:
+  for member in archive.infolist():
+   if member.is_dir() or member.filename.endswith('.dist-info/RECORD'):continue
+   body=archive.read(member)
+   target=pathlib.Path(row['root'])/member.filename
+   if '.data/headers/' in member.filename:
+    target=pathlib.Path(row['headers'].get(member.filename.split('/')[-1],str(target)))
+   if not target.is_file() or target.read_bytes()!=body:mismatches.append(member.filename)
+   files.append({'path':member.filename,'sha256':hashlib.sha256(body).hexdigest(),'size':len(body)})
+   if any(word in member.filename.lower().split('/')[-1] for word in ['license','notice','copying']):
+    licensepath=out/'licenses'/name/member.filename;licensepath.parent.mkdir(parents=True,exist_ok=True);licensepath.write_bytes(body);licenses.append(str(licensepath.relative_to(out)))
+ item={'name':name,'version':version,'wheel':selected['filename'],'url':selected['url'],'sha256':hashlib.sha256(payload).hexdigest(),'bytes':len(payload),'installed_mismatches':mismatches,'licenses':licenses,'files':files,'requires_dist':row['requires']}
+ rows.append(item)
+ if mismatches:
+  (out/'result.json').write_text(json.dumps({'format':1,'status':'unverified','rows':rows},indent=2)+'\n',encoding='utf-8');print(name,'installed bytes differ:',len(mismatches));raise SystemExit(2)
+(out/'result.json').write_text(json.dumps({'format':1,'status':'verified byte identity only','python':data['python'],'rows':rows,'limitations':'No execution, vulnerability-absence or OS support claim'},indent=2)+'\n',encoding='utf-8')
+print('Verified entire official browser-tool runtime closure:',len(rows))

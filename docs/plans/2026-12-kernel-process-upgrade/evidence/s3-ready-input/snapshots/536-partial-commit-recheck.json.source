@@ -1,0 +1,43 @@
+{
+  "name": "partial-commit-recheck",
+  "argv": [
+    "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "<ASTROFAIRY_ROOT>/docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v2/partial-commit-recheck.py.source"
+  ],
+  "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v2",
+  "environment": {
+    "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v2/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v2/python-cache",
+    "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v2/ruff-cache",
+    "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v2/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v2/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v2",
+    "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v2",
+    "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v2/origin-logs",
+    "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v2",
+    "ORT_DISABLE_TELEMETRY": "1",
+    "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v2/no-real-model"
+  },
+  "real_model_opt_in_removed": false,
+  "started_at_utc": "2026-12-10T01:23:33.167944+00:00",
+  "ended_at_utc": "2026-12-10T01:23:39.703923+00:00",
+  "elapsed_seconds": 6.535974869970232,
+  "timeout_seconds": 600,
+  "timed_out": false,
+  "exit_code": 0,
+  "stdout": "{\"status\": \"verified\", \"scenarios\": 5, \"observations\": [{\"case\": \"same original SQLite child insert fault\", \"projection_fallback_forced\": false, \"code\": 1, \"reply\": {\"committed\": true, \"error\": \"storage_failed\", \"message\": \"Candidate is retained; validation task preparation did not complete\", \"partial\": true, \"recovery\": {\"command\": \"assets validate 2b6933c5560ae1416dc3bf65759eb5410fc4199084dbebee088cfef1a1539d6c\", \"inspect_before_retry\": false, \"repropose\": false}, \"ref\": \"2b6933c5560ae1416dc3bf65759eb5410fc4199084dbebee088cfef1a1539d6c\", \"status\": \"candidate\", \"validation\": {\"commit\": \"not_committed\", \"committed\": false, \"error\": {\"committed\": false, \"details\": {\"commit\": \"not_committed\", \"committed\": false, \"operation\": \"validation_task\", \"rollback\": {\"state\": \"rolled_back\"}, \"sqlite_code\": 1811, \"sqlite_name\": \"SQLITE_CONSTRAINT_TRIGGER\", \"stage\": \"admission\", \"task\": \"44f3da18e4ab4152af4a353f3a161216\", \"transaction\": \"body\"}, \"error\": \"storage_failed\", \"message\": \"The recorded-state transaction failed and was rolled back\", \"task\": \"44f3da18e4ab4152af4a353f3a161216\"}, \"state\": \"not_committed\", \"task\": \"44f3da18e4ab4152af4a353f3a161216\", \"transaction\": \"body\"}, \"validation_task\": \"44f3da18e4ab4152af4a353f3a161216\"}, \"recovery_code\": 0, \"recovered_child\": \"466781e607d1410aa06ac5d74ebbe015\", \"one_package_version1_only\": true}, {\"case\": \"same original SQLite child insert fault\", \"projection_fallback_forced\": true, \"code\": 1, \"reply\": {\"committed\": true, \"error\": \"projection_failed\", \"message\": \"Response export failed; work may be recorded. Inspect before retrying.\", \"partial\": true, \"recovery\": {\"command\": \"assets validate 2b6933c5560ae1416dc3bf65759eb5410fc4199084dbebee088cfef1a1539d6c\", \"inspect_before_retry\": false, \"repropose\": false}, \"ref\": \"2b6933c5560ae1416dc3bf65759eb5410fc4199084dbebee088cfef1a1539d6c\", \"status\": \"candidate\", \"validation\": {\"commit\": \"not_committed\", \"committed\": false, \"error\": \"storage_failed\", \"state\": \"not_committed\", \"task\": \"0a0676270f2b422eb55e45b9bcc1390e\", \"transaction\": \"body\"}, \"validation_task\": \"0a0676270f2b422eb55e45b9bcc1390e\"}, \"recovery_code\": 0, \"recovered_child\": \"619e753d611f428a8132a69dd91b73df\", \"one_package_version1_only\": true}, {\"case\": \"real Commit acknowledgment lost\", \"proposal_phase\": false, \"code\": 1, \"reply\": {\"committed\": true, \"error\": \"storage_failed\", \"message\": \"Candidate is retained; validation task preparation did not complete\", \"partial\": true, \"recovery\": {\"command\": \"next 665ca690e31146208b73aeddb24ddf5e\", \"inspect_before_retry\": true, \"repropose\": false}, \"ref\": \"2b6933c5560ae1416dc3bf65759eb5410fc4199084dbebee088cfef1a1539d6c\", \"status\": \"candidate\", \"validation\": {\"commit\": \"unknown\", \"committed\": \"unknown\", \"error\": {\"committed\": \"unknown\", \"details\": {\"commit\": \"unknown\", \"committed\": \"unknown\", \"operation\": \"validation_task\", \"sqlite_code\": null, \"sqlite_name\": null, \"stage\": \"admission\", \"task\": \"665ca690e31146208b73aeddb24ddf5e\", \"transaction\": \"commit\"}, \"error\": \"storage_failed\", \"message\": \"The recorded-state transaction could not be confirmed; inspect before retrying\", \"task\": \"665ca690e31146208b73aeddb24ddf5e\"}, \"state\": \"unknown\", \"task\": \"665ca690e31146208b73aeddb24ddf5e\", \"transaction\": \"commit\"}, \"validation_task\": \"665ca690e31146208b73aeddb24ddf5e\"}, \"recovery_code\": 0, \"recovery_changed_no_fact\": true}, {\"case\": \"real Commit acknowledgment lost\", \"proposal_phase\": true, \"code\": 1, \"reply\": {\"committed\": \"unknown\", \"details\": {\"commit\": \"unknown\", \"committed\": \"unknown\", \"operation\": \"propose\", \"recovery\": {\"command\": \"assets inspect 2b6933c5560ae1416dc3bf65759eb5410fc4199084dbebee088cfef1a1539d6c\", \"inspect_before_retry\": true, \"repropose\": false}, \"ref\": \"2b6933c5560ae1416dc3bf65759eb5410fc4199084dbebee088cfef1a1539d6c\", \"sqlite_code\": null, \"sqlite_name\": null, \"transaction\": \"commit\"}, \"error\": \"storage_failed\", \"message\": \"The recorded-state transaction could not be confirmed; inspect before retrying\", \"recovery\": {\"command\": \"assets inspect 2b6933c5560ae1416dc3bf65759eb5410fc4199084dbebee088cfef1a1539d6c\", \"inspect_before_retry\": true, \"repropose\": false}, \"ref\": \"2b6933c5560ae1416dc3bf65759eb5410fc4199084dbebee088cfef1a1539d6c\"}, \"recovery_code\": 0, \"recovery_changed_no_fact\": true}, {\"case\": \"known committed workspace failure\", \"code\": 1, \"reply\": {\"committed\": true, \"error\": \"storage_failed\", \"message\": \"Candidate is retained; validation task preparation did not complete\", \"partial\": true, \"recovery\": {\"command\": \"next 64e6053f6d314e08aab62ddcb7520bf7\", \"inspect_before_retry\": true, \"repropose\": false}, \"ref\": \"2b6933c5560ae1416dc3bf65759eb5410fc4199084dbebee088cfef1a1539d6c\", \"status\": \"candidate\", \"validation\": {\"commit\": \"bc4039d3e5a7feb5e958488692c5905c65031914b981596a7d8bff81cbee9122\", \"committed\": true, \"error\": {\"committed\": true, \"details\": {\"commit\": \"bc4039d3e5a7feb5e958488692c5905c65031914b981596a7d8bff81cbee9122\", \"committed\": true, \"operation\": \"validation_task\", \"repeats_effect\": false, \"source\": null, \"stage\": \"post_commit\", \"task\": \"64e6053f6d314e08aab62ddcb7520bf7\"}, \"error\": \"storage_failed\", \"message\": \"Child facts committed but its workspace could not be prepared\", \"task\": \"64e6053f6d314e08aab62ddcb7520bf7\"}, \"state\": \"failed_after_commit\", \"task\": \"64e6053f6d314e08aab62ddcb7520bf7\"}, \"validation_task\": \"64e6053f6d314e08aab62ddcb7520bf7\"}}], \"boundary\": \"Real CLI main/JSON exit and original SQLite/storage mechanisms; factory supplies actual Workshop; only fault sites/stdout capture are instrumented. Forced response fallback is fault injection, separate from actual large-document path.\"}\n",
+  "stderr": "",
+  "input": {
+    "manifest_sha256": "09a1c42b61e7a0e88c8ce4595ca65f1da32f3965a12435c24ad1eb154d925f5b",
+    "sources": 399,
+    "snapshots": 399,
+    "four_sided_preflight": true
+  },
+  "module_origin_logs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v2/origins-4-6688fd7acc0a418f9d1603e5c5c4ca64.json",
+      "sha256": "38cc31b71c5525b986b6c3f5668a3bdc586b55c72b15d766447634d5e1c9b9e1"
+    }
+  ],
+  "limits": "Guarded Python origins, not absolute execution/native syscall identity. SDK flag prospective only; old ambient unknown. Fixed native .test-runs in own image is distinct from TMPDIR."
+}

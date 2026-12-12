@@ -1,0 +1,248 @@
+{
+  "format": 1,
+  "object": "AFKG-EX-DISCLOSURE-S4-001 executor delivery after final independent R1; user acceptance pending",
+  "UTC": "2026-12-11T07:38:03.328325+00:00",
+  "branch": "dev/kernel-process-graph-20261209",
+  "head": "83e5806831068a8ad2e06ab599da65c134d3bb01",
+  "uncommitted_WIP_preserved": true,
+  "user_authority": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/user-approval.json",
+    "bytes": 2325,
+    "sha256": "6eb37b0613f3df44421e4e12242c7def0a2299a3d9b6b546636e1aa0389e7b4f"
+  },
+  "task": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/task.json",
+    "bytes": 6146,
+    "sha256": "36f907eb0264a65f45504d5690e6e88d8150e2cd5ff529da5d8036c463e64006"
+  },
+  "review_candidate": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/review-manifest-repair2.json",
+    "bytes": 451348,
+    "sha256": "b2a8264a32f53ab8fb0fe6139c30caa7aa12efd6ce925e65b30fc3d9de510e39"
+  },
+  "source_current_count": 225,
+  "before99": {
+    "changed_existing": [
+      "skills/fairy/scripts/astrofairy/_library.py",
+      "skills/fairy/scripts/astrofairy/_record_codecs.py",
+      "skills/fairy/scripts/astrofairy/_cli.py",
+      "skills/fairy/scripts/astrofairy/__init__.py",
+      "skills/fairy/scripts/astrofairy/_store.py",
+      "skills/fairy/scripts/astrofairy/_package_codec.py",
+      "skills/fairy/scripts/astrofairy/_runtime.py",
+      "skills/fairy/scripts/astrofairy/_graph.py",
+      "skills/fairy/scripts/astrofairy/tests/test_process_identity.py",
+      "skills/fairy/scripts/astrofairy/tests/test_library.py",
+      "skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py",
+      "governance.toml"
+    ],
+    "unchanged_count": 87,
+    "new_runtime": [
+      "skills/fairy/scripts/astrofairy/_sharing.py",
+      "skills/fairy/scripts/astrofairy/_share_files.py"
+    ],
+    "new_owner_helper": "skills/fairy/scripts/astrofairy/tests/_share_support.py"
+  },
+  "runtime_model": "67458967984d1ebda7e2cbc84878d2716a7ff91f229d329b2585c5338cd1a8bf",
+  "definitions_limits_layouts_unchanged": true,
+  "checks": [
+    {
+      "name": "ruff",
+      "exit": 0,
+      "methods": null,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/ruff-20261211T072837920059Z.log",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/ruff-20261211T072837920059Z.log"
+    },
+    {
+      "name": "format",
+      "exit": 0,
+      "methods": null,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/format-20261211T072837920059Z.log",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/format-20261211T072837920059Z.log"
+    },
+    {
+      "name": "mypy",
+      "exit": 0,
+      "methods": null,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/mypy-20261211T072837920059Z.log",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/mypy-20261211T072837920059Z.log"
+    },
+    {
+      "name": "lock",
+      "exit": 0,
+      "methods": null,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/lock-20261211T072837920059Z.log",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/lock-20261211T072837920059Z.log"
+    },
+    {
+      "name": "metadata",
+      "exit": 0,
+      "methods": null,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/metadata-20261211T072837920059Z.log",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/metadata-20261211T072837920059Z.log"
+    },
+    {
+      "name": "process_disclosure",
+      "exit": 0,
+      "methods": 48,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/process_disclosure-20261211T072837920059Z.log",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/process_disclosure-20261211T072837920059Z.log"
+    },
+    {
+      "name": "library",
+      "exit": 0,
+      "methods": 13,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/library-20261211T072837920059Z.log",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/library-20261211T072837920059Z.log"
+    },
+    {
+      "name": "process_library",
+      "exit": 0,
+      "methods": 11,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/process_library-20261211T072837920059Z.log",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/process_library-20261211T072837920059Z.log"
+    },
+    {
+      "name": "process_identity",
+      "exit": 0,
+      "methods": 3,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/process_identity-20261211T072837920059Z.log",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/process_identity-20261211T072837920059Z.log"
+    },
+    {
+      "name": "process_learning",
+      "exit": 0,
+      "methods": 10,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/process_learning-20261211T072837920059Z.log",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/process_learning-20261211T072837920059Z.log"
+    },
+    {
+      "name": "process_package",
+      "exit": 0,
+      "methods": 6,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/process_package-20261211T072837920059Z.log",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/process_package-20261211T072837920059Z.log"
+    },
+    {
+      "name": "documents",
+      "exit": 0,
+      "methods": 11,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/documents-20261211T072837920059Z.log",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/documents-20261211T072837920059Z.log"
+    },
+    {
+      "name": "search_contracts",
+      "exit": 0,
+      "methods": 12,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/search_contracts-20261211T072837920059Z.log",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/search_contracts-20261211T072837920059Z.log"
+    },
+    {
+      "name": "maintenance",
+      "exit": 0,
+      "methods": 15,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/maintenance-20261211T072837920059Z.log",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/maintenance-20261211T072837920059Z.log"
+    },
+    {
+      "name": "cli",
+      "exit": 0,
+      "methods": 18,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/cli-20261211T072837920059Z.log",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/cli-20261211T072837920059Z.log"
+    },
+    {
+      "name": "process_contracts",
+      "exit": 0,
+      "methods": 18,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/process_contracts-20261211T072837920059Z.log",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/process_contracts-20261211T072837920059Z.log"
+    },
+    {
+      "name": "process_plan",
+      "exit": 0,
+      "methods": 8,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/process_plan-20261211T072837920059Z.log",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/process_plan-20261211T072837920059Z.log"
+    },
+    {
+      "name": "process_interaction",
+      "exit": 0,
+      "methods": 7,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/process_interaction-20261211T072837920059Z.log",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/process_interaction-20261211T072837920059Z.log"
+    },
+    {
+      "name": "process_work",
+      "exit": 0,
+      "methods": 9,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/process_work-20261211T072837920059Z.log",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/process_work-20261211T072837920059Z.log"
+    },
+    {
+      "name": "admission",
+      "exit": 0,
+      "methods": 5,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/admission-20261211T072837920059Z.log",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/admission-20261211T072837920059Z.log"
+    },
+    {
+      "name": "reconciliation",
+      "exit": 0,
+      "methods": 7,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/reconciliation-20261211T072837920059Z.log",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/reconciliation-20261211T072837920059Z.log"
+    },
+    {
+      "name": "receipt_golden",
+      "exit": 0,
+      "methods": 3,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/receipt_golden-20261211T072837920059Z.log",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/receipt_golden-20261211T072837920059Z.log"
+    },
+    {
+      "name": "workflow",
+      "exit": 0,
+      "methods": 11,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s4-next/workflow-20261211T072837920059Z.log",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/workflow-20261211T072837920059Z.log"
+    }
+  ],
+  "actual_methods": 215,
+  "actual_pass": 214,
+  "actual_conditional_skip": 1,
+  "skip": "test_search_contracts real E5 smoke; flag absent, no real inference",
+  "static": "Ruff check/format --check --no-cache14 approved Python owners; configured mypy45 in owned cache, unchanged config/ignores; offline core11/search41 lock and generated metadata --check.",
+  "execution": "prepare_share whole Bundle/authenticated complete review -> actual independent original-user relay -> exact same-owner typed disclosure Commit/head/CAS/replay -> fresh full-value/source/privacy export -> exact current path lease/exclusive protected file -> fresh-home candidate import and typed backup/restore. All controlled synthetic fixtures, actual production SDK/CLI/Store/file adapters.",
+  "self_findings": "Three producer-discovered defects retained/fixed: repeated cold schema proof/deadline, host suppressing kernel failure, declared direct Member root omission. See observations-followup.",
+  "independent_findings": "Original verifier final R1 specifically closes three medium implementation findings and one light current-doc mismatch; original OPEN and exact rechecks preserved. This executor receipt does not replace verifier judgement.",
+  "source_and_effect_limits": "No mutation of model/kinds/numeric limits/versions/Package-Bundle algorithms/old v3-v4 receipt fixtures/SOURCES. Source high-level schema validation reuses one complete trusted proof with same strict per-value rules. File backend current Linux O_PATH/proc, unsupported protection refuses. Host caller is privileged SDK application; context/relay/path separate and never JSON principal.",
+  "unknowns": "Controlled relay not real human/legal rights/ChatGPT-Claude/native host/platform proof. Original23/U01-U08/H05/H06 and model/ambient/long-term/SLO/power-loss/SOURCES writer-isolation/whole-store rollback without external anchor remain. No N2, whole suite acceptance, S5/S6 execution, install/network/model/browser/HTTP/service/business/outbound/Git/build authorization.",
+  "method_load": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/methods-load-increment.json",
+    "bytes": 1870,
+    "sha256": "576d0b5686fa36f7fb6a4a360a5ef850ec21e74d6d0db4f90e640ac213643324"
+  },
+  "tool_corrections": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/observations-followup.json",
+    "bytes": 9205,
+    "sha256": "0f462ccd7710fb415405d0b3b928ce68501d1b6817ae04e9ae95c6c6b02196f3"
+  },
+  "next_action": "Sole-recorder finite postreview transcription, final native notes capture/index/check, then user finite S4 acceptance and separately bound original S5 action. No S5 effects before release.",
+  "doc_only_replacement": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/doc-repair-supply.json",
+    "bytes": 1411,
+    "sha256": "7be36a92b41e0e08c1f4db0a82356cbe768e62818389ee2a4824226ad04e131e"
+  },
+  "mechanicalization": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/mechanicalization.json",
+    "bytes": 3477,
+    "sha256": "d1ec164b810d95095b99d850b2d18479ccbd8c14a39d97e99332ce30d2c26f60"
+  },
+  "finalized_UTC": "2026-12-11T08:04:57.738989+00:00",
+  "independent_delivery": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/review-delivery-custody.json",
+    "bytes": 1525,
+    "sha256": "6fad116eee2de1bf6de405d07fc46919634c744b5f7c69330f0637fe320aef4a"
+  }
+}

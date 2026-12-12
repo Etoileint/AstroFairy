@@ -1,0 +1,14 @@
+{
+  "artifact_type": "Actual independent host tool return; original UTC absent where not captured; native full raw separately bound",
+  "record": {
+    "command": "python - <<'PY'\nfrom pathlib import Path\np=Path('.evaluation/kernel-process/afkg-20261209/s1/verifier-r1/v7');s=(p/'probe_document_budget_v7.py').read_text().replace(\"/v7/doc-unit-home'\",\"/v7/doc-unit-home-2'\").replace('from astrofairy import GraphRead','from astrofairy import GraphRead, _documents')\na=s.index(' for cap in [sealed,sealed+docbytes-1,sealed+docbytes]:');b=s.index(' candidate=next(iter(catalog.values()))',a)\ns=s[:a]+''' observed=[]\n original_fetch=_documents._Archive.fetch\n def tracked(archive,key):\n  data=original_fetch(archive,key)\n  if data is not None:observed.append(len(data))\n  return data\n for full in [False,True]:\n  observed.clear()\n  with patch.object(_documents._Archive,'fetch',tracked):\n   value=reader.query({'kind':'record','ref':ref.value()}) if full else reader.resolve(ref)\n  actual=sum(observed);assert actual>0\n  for cap in [sealed,sealed+actual-1,sealed+actual]:\n   with patch('astrofairy._graph.Budget',lambda cap=cap:Budget(replace(LIMITS,read_commit_bytes=cap))):\n    try:value=reader.query({'kind':'record','ref':ref.value()}) if full else reader.resolve(ref);code='accepted'\n    except FairyError as exc:code=exc.code\n    assert code==('accepted' if cap==sealed+actual else 'read_budget'),(cap,full,code,actual)\n    out.append({'cap':cap,'full':full,'actual_selected_verification_bytes':actual,'outcome':code})\n''' + s[b:]\nq=p/'probe_document_budget_v7b.py';q.write_text(s);q.chmod(0o600);print('old failed probe retained; new selected-verification-byte fixture prepared')\nPY",
+    "workdir": "$PROJECT",
+    "started_at": "2026-12-09T13:12:58.601Z",
+    "ended_at": "2026-12-09T13:12:58.721Z",
+    "chunk_id": "011972",
+    "wall_time_seconds": 0.000061975,
+    "exit_code": 0,
+    "original_token_count": 19,
+    "output": "old failed probe retained; new selected-verification-byte fixture prepared\n"
+  }
+}

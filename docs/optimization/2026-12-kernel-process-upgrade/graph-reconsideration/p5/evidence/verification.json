@@ -1,0 +1,93 @@
+{
+  "format": 1,
+  "kind": "executor-unified-graph-p5-document-and-identity-check",
+  "recorded_at": "2026-12-08T17:34:53.395339+00:00",
+  "baseline_commit": "83e5806831068a8ad2e06ab599da65c134d3bb01",
+  "branch": "main",
+  "executor": "current AI",
+  "verifier": "AstroFairy maintainer",
+  "arbiter": "AstroFairy maintainer",
+  "method": "FDP A v1.1.0",
+  "method_source_identities": {
+    "SKILL.md": "7ee5c321a4d35e1bc64d40c842b2741ae4fa97cc2f22d7010c5ce6fca2254d2b",
+    "METHOD.md": "42659d870d42cb5d77268dce92c17d42480f36773e677f590dc63d02404cd657",
+    "CHANGELOG.md": "174f16b0f00f604b9df81d6b8d21e3434711ee90bd97297f979e032e74bef012",
+    "REFERENCES.md": "2a64b4fb15c3d379ffab0f01679c4ced7de2929a77971fe0fa170323ff637932"
+  },
+  "method_scope": "Original authorized package read and hashes matched original design identity. No external method text or machine paths copied; source self-description is not project acceptance.",
+  "p4_exit_passed": true,
+  "p5_entered": true,
+  "p5_exit_passed": false,
+  "final_design_accepted": false,
+  "termination_effective": false,
+  "obligation_receipt_received": false,
+  "independent_ai_verification": false,
+  "implementation_authorized": false,
+  "counts": {
+    "new_final_candidate": 23,
+    "current_merged_p3": 7,
+    "recheck_outputs": 3,
+    "first_p4_inputs": 6,
+    "first_p4_outputs": 7,
+    "first_p3_snapshots": 6,
+    "supplement_p2": 6,
+    "old_p5": 14,
+    "original_source_inventory": 57,
+    "supplement_source_inventory": 18
+  },
+  "entry_sha256": "18f25dad90943214f0b9c023f23dc71b0fcb6b0ed280c5950428797a15c29438",
+  "final_manifest_sha256": "f5375425739b3bc52fea34d235abb20514aceb8b988f92cc2139ba52f82eac73",
+  "current_p3_manifest_sha256": "eec477ec7f429d346c8f7392021edc47c10d1421ab65481e024f181b4b888e72",
+  "p4_output_manifest_sha256": "9c9f368eb36dbd23e75f7bc412440f9beb698bbfcd34aa6e709485185ebafb36",
+  "p4_receipt_sha256": "1300eed50b6c87716d82844a36295129704ac83e299a27932da945d5619dab53",
+  "p4_model_source_sha256": "12b20c19a5324bad488a472bcf2e6431afe21d130049dedba1fb4212695beb45",
+  "p4_model_receipt_sha256": "74513dc02b55a15f39497fc533966d7ccdb96dfdfc69d9db1883dabdd51519bc",
+  "reference_catalogs": {
+    "original": "ad77df5b7697865f3c92e9fdec2213a0cb0e542ed84022281df338e7847898b4",
+    "supplement": "e6be3828b6ecf58efb92935f7746a2493cf28bd5b683512591bccd70434be126"
+  },
+  "inherited_results_not_reexecuted": {
+    "new_model_observations": 26,
+    "full_cuts": 36,
+    "partial_choices": 80,
+    "sql_readonly_fixture_runs": 6,
+    "first_p4_observations": 30,
+    "retained_guard_observations": 25
+  },
+  "current_protocol_constants_read_without_product_import": {
+    "PROTOCOL_VERSION": 11,
+    "STAGE_PACKET_VERSION": 2,
+    "RECEIPT_PROJECTION_FORMAT": 2,
+    "STORE_VERSION": 10
+  },
+  "product_and_existing_dev_status": "",
+  "p4_rules_changed_in_p5": false,
+  "new_conceptual_findings": [],
+  "checks": [
+    {
+      "name": "structure",
+      "command": ".venv/bin/python -B -c 'from dev.check import structural_checks; errors = structural_checks(); print(errors); raise SystemExit(bool(errors))'",
+      "exit_code": 0,
+      "output": "[]\n"
+    },
+    {
+      "name": "diff",
+      "command": "git diff --check",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "name": "notes",
+      "command": ".venv/bin/python -B -m dev.notes check",
+      "exit_code": 0,
+      "output": "Developer notes and derived index agree\n"
+    },
+    {
+      "name": "identity",
+      "command": ".venv/bin/python -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nroot=Path('docs/optimization/2026-12-kernel-process-upgrade');g=root/'graph-reconsideration';e=g/'p5/evidence'\ndef sha(f):return hashlib.sha256(f.read_bytes()).hexdigest()\ndef read(f):return json.loads(f.read_text(encoding='utf-8'))\nfor folder,current in [(e/'final-input',True),(g/'p4/recheck/evidence/input',True),(g/'p4/recheck/evidence/output',True),(g/'p4/evidence/input',False),(g/'p4/evidence/output',True),(g/'p3/evidence/p3-input',False),(g/'evidence/p2-input',True),(root/'evidence/p5-final-input',True)]:\n for row in read(folder/'manifest.json')['files']:\n  snapshot=folder/row['snapshot']\n  assert sha(snapshot)==row['sha256'] and snapshot.stat().st_size==row['bytes']\n  if current:assert sha(Path(row['path']))==row['sha256']\nfor file in [root/'evidence/observations.json',g/'evidence/source-observations.json']:\n for row in read(file)['source_inventory']:assert sha(Path(row['path']))==row['sha256']\nv=read(e/'verification.json');entry=read(e/'entry.json');old=read(g/'p4/recheck/evidence/verification.json')\nfor key,file in [('entry_sha256',e/'entry.json'),('final_manifest_sha256',e/'final-input/manifest.json'),('current_p3_manifest_sha256',g/'p4/recheck/evidence/input/manifest.json'),('p4_output_manifest_sha256',g/'p4/recheck/evidence/output/manifest.json'),('p4_receipt_sha256',g/'p4/recheck/evidence/verification.json'),('p4_model_source_sha256',g/'p4/recheck/check.py'),('p4_model_receipt_sha256',g/'p4/recheck/evidence/model.json')]:assert v[key]==sha(file)\nassert entry['p4_exit_passed'] and entry['p5_entered'] and v['p4_exit_passed'] and v['p5_entered']\nassert not old['p4_gate_passed'] and not old['p5_entered']\nassert not v['p5_exit_passed'] and not v['final_design_accepted'] and not v['termination_effective']\nassert not v['obligation_receipt_received'] and not v['independent_ai_verification'] and not v['implementation_authorized']\nassert not v['p4_rules_changed_in_p5'] and v['product_and_existing_dev_status']==''\nassert read(g/'p3/limits.json')['values']==read(g/'p4/limits.json')['values']\nassert v['new_conceptual_findings']==[]\nprint('23 final candidate files, all prior freezes and 57+18 sources match; P4 acceptance recorded separately; P5/obligation receipt/termination pending.')\nPY",
+      "exit_code": 0,
+      "output": "23 final candidate files, all prior freezes and 57+18 sources match; P4 acceptance recorded separately; P5/obligation receipt/termination pending.\n"
+    }
+  ],
+  "limits": "P5 document and byte-identity checks only. P4/earlier model, SQL and calibration results remain historical, not reexecuted. No product tests, full schema/permission implementation, real viewer/security/performance/concurrency/crash recovery/host or long-term evaluation. P5 acceptance/obligation receipt/design termination await maintainer; no implementation/install/commit/push/release."
+}

@@ -1,0 +1,527 @@
+{
+  "purpose": "Actual public Library control operation preflight vs commit operation accounting; independently generated, no product source modification",
+  "maximum_stage_work": 336,
+  "whole_operation_work": 430,
+  "rows": [
+    {
+      "label": "unbounded-public",
+      "cap": null,
+      "explicit_outer_operation": false,
+      "result": {
+        "outcome": "accepted",
+        "value": {
+          "record": {
+            "store": "4b8979f6c1d4499ea7b71b6ce5761ea2",
+            "commit": "9d8253b03adc9f8cc912443bc4a41e77fe8f7ed95f8de262afae7d0da990afcf",
+            "key": "decision"
+          },
+          "duplicate": false,
+          "original_effective": true
+        }
+      },
+      "budgets": [
+        {
+          "values": {
+            "read_commit_bytes": 1653,
+            "read_records_and_relations": 94
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 3,
+            "commit_relations": 2,
+            "commit_existing_refs": 0,
+            "commit_bytes": 1383
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 3,
+            "commit_relations": 2,
+            "commit_existing_refs": 0,
+            "commit_bytes": 1383
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "read_commit_bytes": 3417,
+            "read_records_and_relations": 336,
+            "read_scopes": 1,
+            "read_ref_total": 1,
+            "read_ref_depth": 0
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 3,
+            "commit_relations": 2,
+            "commit_existing_refs": 0,
+            "commit_bytes": 1383
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 3,
+            "commit_relations": 2,
+            "commit_existing_refs": 0,
+            "commit_bytes": 1383
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 2,
+            "commit_relations": 2,
+            "commit_existing_refs": 1,
+            "commit_bytes": 1520
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 2,
+            "commit_relations": 2,
+            "commit_existing_refs": 1,
+            "commit_bytes": 1520
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 3,
+            "commit_relations": 2,
+            "commit_existing_refs": 0,
+            "commit_bytes": 1383
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 2,
+            "commit_relations": 2,
+            "commit_existing_refs": 1,
+            "commit_bytes": 1520
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 3,
+            "commit_relations": 2,
+            "commit_existing_refs": 0,
+            "commit_bytes": 1383
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 3,
+            "commit_relations": 2,
+            "commit_existing_refs": 0,
+            "commit_bytes": 1383
+          },
+          "exhausted": false
+        }
+      ]
+    },
+    {
+      "label": "unbounded-explicit-one-operation",
+      "cap": null,
+      "explicit_outer_operation": true,
+      "result": {
+        "outcome": "accepted",
+        "value": {
+          "record": {
+            "store": "55b8d67038bb4b3aa1c78c897fcfe777",
+            "commit": "75293bb50098b5c762e0928b6fa344c66ef52bd1a78b767d1af36adc39284915",
+            "key": "decision"
+          },
+          "duplicate": false,
+          "original_effective": true
+        }
+      },
+      "budgets": [
+        {
+          "values": {
+            "read_commit_bytes": 3417,
+            "read_records_and_relations": 430,
+            "read_scopes": 1,
+            "read_ref_total": 1,
+            "read_ref_depth": 0
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 3,
+            "commit_relations": 2,
+            "commit_existing_refs": 0,
+            "commit_bytes": 1383
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 3,
+            "commit_relations": 2,
+            "commit_existing_refs": 0,
+            "commit_bytes": 1383
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 3,
+            "commit_relations": 2,
+            "commit_existing_refs": 0,
+            "commit_bytes": 1383
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 3,
+            "commit_relations": 2,
+            "commit_existing_refs": 0,
+            "commit_bytes": 1383
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 2,
+            "commit_relations": 2,
+            "commit_existing_refs": 1,
+            "commit_bytes": 1520
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 2,
+            "commit_relations": 2,
+            "commit_existing_refs": 1,
+            "commit_bytes": 1520
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 3,
+            "commit_relations": 2,
+            "commit_existing_refs": 0,
+            "commit_bytes": 1383
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 2,
+            "commit_relations": 2,
+            "commit_existing_refs": 1,
+            "commit_bytes": 1520
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 3,
+            "commit_relations": 2,
+            "commit_existing_refs": 0,
+            "commit_bytes": 1383
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 3,
+            "commit_relations": 2,
+            "commit_existing_refs": 0,
+            "commit_bytes": 1383
+          },
+          "exhausted": false
+        }
+      ]
+    },
+    {
+      "label": "tightened-public",
+      "cap": 336,
+      "explicit_outer_operation": false,
+      "result": {
+        "outcome": "accepted",
+        "value": {
+          "record": {
+            "store": "b7bd3db9246e423cacec44ae07ae77e2",
+            "commit": "13fe0a9fcec2fdbea8e7c619602faeb447c0559eb6b0580e39f2a28252e5378c",
+            "key": "decision"
+          },
+          "duplicate": false,
+          "original_effective": true
+        }
+      },
+      "budgets": [
+        {
+          "values": {
+            "read_commit_bytes": 1653,
+            "read_records_and_relations": 94
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 3,
+            "commit_relations": 2,
+            "commit_existing_refs": 0,
+            "commit_bytes": 1383
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 3,
+            "commit_relations": 2,
+            "commit_existing_refs": 0,
+            "commit_bytes": 1383
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "read_commit_bytes": 3417,
+            "read_records_and_relations": 336,
+            "read_scopes": 1,
+            "read_ref_total": 1,
+            "read_ref_depth": 0
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 3,
+            "commit_relations": 2,
+            "commit_existing_refs": 0,
+            "commit_bytes": 1383
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 3,
+            "commit_relations": 2,
+            "commit_existing_refs": 0,
+            "commit_bytes": 1383
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 2,
+            "commit_relations": 2,
+            "commit_existing_refs": 1,
+            "commit_bytes": 1520
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 2,
+            "commit_relations": 2,
+            "commit_existing_refs": 1,
+            "commit_bytes": 1520
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 3,
+            "commit_relations": 2,
+            "commit_existing_refs": 0,
+            "commit_bytes": 1383
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 2,
+            "commit_relations": 2,
+            "commit_existing_refs": 1,
+            "commit_bytes": 1520
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 3,
+            "commit_relations": 2,
+            "commit_existing_refs": 0,
+            "commit_bytes": 1383
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 3,
+            "commit_relations": 2,
+            "commit_existing_refs": 0,
+            "commit_bytes": 1383
+          },
+          "exhausted": false
+        }
+      ]
+    },
+    {
+      "label": "tightened-explicit-one-operation",
+      "cap": 336,
+      "explicit_outer_operation": true,
+      "result": {
+        "outcome": "rejected",
+        "code": "limit",
+        "details": {
+          "budget": "read_records_and_relations",
+          "commit": "not_committed",
+          "committed": false,
+          "rollback": {
+            "state": "rolled_back"
+          }
+        }
+      },
+      "budgets": [
+        {
+          "values": {
+            "read_commit_bytes": 3417,
+            "read_records_and_relations": 336,
+            "read_scopes": 1,
+            "read_ref_total": 1,
+            "read_ref_depth": 0
+          },
+          "exhausted": true
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 3,
+            "commit_relations": 2,
+            "commit_existing_refs": 0,
+            "commit_bytes": 1383
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 3,
+            "commit_relations": 2,
+            "commit_existing_refs": 0,
+            "commit_bytes": 1383
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 3,
+            "commit_relations": 2,
+            "commit_existing_refs": 0,
+            "commit_bytes": 1383
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 3,
+            "commit_relations": 2,
+            "commit_existing_refs": 0,
+            "commit_bytes": 1383
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 2,
+            "commit_relations": 2,
+            "commit_existing_refs": 1,
+            "commit_bytes": 1520
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 2,
+            "commit_relations": 2,
+            "commit_existing_refs": 1,
+            "commit_bytes": 1520
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 3,
+            "commit_relations": 2,
+            "commit_existing_refs": 0,
+            "commit_bytes": 1383
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 2,
+            "commit_relations": 2,
+            "commit_existing_refs": 1,
+            "commit_bytes": 1520
+          },
+          "exhausted": false
+        },
+        {
+          "values": {
+            "commit_participants": 1,
+            "commit_records": 3,
+            "commit_relations": 2,
+            "commit_existing_refs": 0,
+            "commit_bytes": 1383
+          },
+          "exhausted": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+from __future__ import annotations
+import json
+from astrofairy.tests._support import WorkshopTest
+from astrofairy.tests._share_support import ControlledSharing
+
+case=WorkshopTest();case.setUp()
+try:
+    w=case.workshop
+    task=w.start('Synthetic directly registered Member source')
+    output=case.produce(task,publish=False)
+    w.prepare_delivery(task,{'members':[{'path':output['path'],'role':'main','media_type':output['media_type']}]},expected_context=w.state(task).context)
+    progress=next(r for r in w.store.graph().records() if r['kind']=='delivery.progress')
+    host=ControlledSharing(w);host.tasks.add(task)
+    value=case.proposal();value['evidence']=[{'id':'progress','type':'local','records':[progress['ref']],'note':'Direct typed Member'}]
+    package=w.library.propose(value)
+    prepared=w.library.prepare_share(w.library.view().record(package)['ref'],'Direct typed Member',host.context())
+    offer=w.library._offer(prepared['offer_ref'])
+    bundle=json.loads(w.store.get(offer['bundle_ref']))
+    descriptor=json.loads(bundle['package']['evidence'][0]['source'])
+    print(json.dumps({'expected_content_refs':[progress['value']['member']['ref']],'actual_content_refs':descriptor['content_refs']}))
+    assert descriptor['content_refs']==[progress['value']['member']['ref']]
+finally:
+    case.doCleanups()

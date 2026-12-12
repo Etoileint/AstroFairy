@@ -1,0 +1,23 @@
+unformatted: File would be reformatted
+   --> dev/check_process_viewer.py:192:58
+    |
+191 |         result["readers"].update(
+    -             viewer_instance_cpu_seconds=children.ru_utime + children.ru_stime
+    -             - child_baseline.ru_utime - child_baseline.ru_stime,
+192 +             viewer_instance_cpu_seconds=children.ru_utime
+193 +             + children.ru_stime
+194 +             - child_baseline.ru_utime
+195 +             - child_baseline.ru_stime,
+196 |             viewer_maxrss_native_units=children.ru_maxrss,
+--------------------------------------------------------------------------------
+222 |         argv = [
+    -             str(arguments.browser_python), "-B", "dev/_process_viewer_browser.py", "--parameters", str(private)
+223 +             str(arguments.browser_python),
+224 +             "-B",
+225 +             "dev/_process_viewer_browser.py",
+226 +             "--parameters",
+227 +             str(private),
+228 |         ]
+    |
+
+1 file would be reformatted, 11 files already formatted

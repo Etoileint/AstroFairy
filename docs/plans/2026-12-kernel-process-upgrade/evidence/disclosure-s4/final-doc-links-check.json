@@ -1,0 +1,25 @@
+{
+  "scope": "Native existing check_links for six current authored navigation/audit/gate docs; no product test",
+  "argv": [
+    ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-c",
+    "from pathlib import Path; from dev._records import check_links; import sys; paths=[Path(x) for x in sys.argv[1:]]; [check_links(p.read_text(encoding=\"utf-8\"),p) for p in paths]; print(\"Current six navigation/audit/gate relative links resolve\")",
+    "STATUS.md",
+    "docs/plans/2026-12-kernel-process-upgrade/run.md",
+    "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/README.md",
+    "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/gate-request.md",
+    "docs/audit/changes/2026-12-11_kernel-graph-disclosure-s4.md",
+    "docs/audit/INDEX.md"
+  ],
+  "start_UTC": "2026-12-11T08:08:57.318878+00:00",
+  "end_UTC": "2026-12-11T08:08:57.599322+00:00",
+  "exit": 0,
+  "stdout": "Current six navigation/audit/gate relative links resolve\n",
+  "stderr": "",
+  "flags": {
+    "ORT_DISABLE_TELEMETRY": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "<owned final-doc-links-tmp>"
+  }
+}

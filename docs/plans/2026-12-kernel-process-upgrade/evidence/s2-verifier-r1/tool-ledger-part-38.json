@@ -1,0 +1,15 @@
+{
+  "number": 38,
+  "host_tool_receipt": {
+    "command": "python - <<'PY'\nfrom pathlib import Path\nimport json\nmp=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/s2-review-input-r1-v2/manifest.json');m=json.loads(mp.read_text())\nfor x in m['files']:\n if not x['path'].endswith('.py') or '/tests/' not in x['path']:continue\n lines=(mp.parent/x['snapshot']).read_text().splitlines()\n for n,l in enumerate(lines,1):\n  if '\"-I\"' in l or '\"-S\"' in l or \"'-I'\" in l or \"'-S'\" in l:print(x['path'],n,l.strip())\nPY",
+    "workdir": "$PROJECT",
+    "started_at": "2026-12-09T18:46:53.601Z",
+    "ended_at": "2026-12-09T18:46:53.733Z",
+    "chunk_id": "0febeb",
+    "wall_time_seconds": 7.135e-05,
+    "exit_code": 0,
+    "original_token_count": 217,
+    "output": "dev/tests/test_dependency_lock.py 232 self.assertEqual(command[:2], [sys.executable, \"-I\"])\ndev/tests/test_dependency_lock.py 247 [str(python), \"-I\", \"-c\", \"import sysconfig; print(sysconfig.get_path('purelib'))\"],\ndev/tests/test_dependency_lock.py 261 [str(python), \"-I\", \"-c\", \"import uv; print(uv.find_uv_bin())\"],\ndev/tests/test_diagnostic_capture.py 28 arguments = [\"python\", \"-I\", \"fairy.py\", \"--home\", \"state\", \"submit\", \"task\"]\ndev/tests/test_package_skill.py 42 [sys.executable, \"-I\", \"-c\", probe, str(source)],\ndev/tests/test_package_skill.py 76 \"-I\",\ndev/tests/test_package_skill.py 112 \"-I\",\nskills/fairy/scripts/astrofairy/tests/test_cli.py 38 [sys.executable, \"-I\", \"-S\", str(ROOT / \"skills/fairy/scripts/fairy.py\")],\nskills/fairy/scripts/astrofairy/tests/test_cli.py 39 [sys.executable, \"-I\", \"-S\", \"-c\", module, str(ROOT / \"skills/fairy/scripts\")],\n"
+  },
+  "limits": "Actual host receipt; raw output truncation and uncaptured host UTC are not inferred. Product run dual-time/environment/output receipts are separate bound artifacts."
+}

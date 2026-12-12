@@ -1,0 +1,178 @@
+# 件声明面
+
+format: v0.2
+
+本轮唯一规范记录写入者：`/root/awm_recorder`。本次为入口原件的初次转录，记录时点 `2026-12-08T19:48:54.937523+00:00`（UTC）。
+仅转录已存在的工件、令派与加载回执；技术语义、完整材料身份核验与用户裁定另由各岗位承接。
+
+## AFKG-IN-001 · v2 · 初始送检状态
+
+| 字段 | 值 |
+|---|---|
+| ID | AFKG-IN-001 |
+| 意图锚／检验状态 | 已接受 implementation-plan §2『S0–S6统一过程图实施与验收』；design §2.2 R01–R15（R01『统一自洽/变化局部化』、R13『全消费者与格式联动』）；**未检验**。来源：[入口件 §1](../artifacts/intake-v2.md#1-设计继承意图锚和当前交付范围)。 |
+| 输入 | 执行者产出的 intake-v2.md v2、role-appointment.json、两加载回执、run.md；上游已接受设计及23件身份清单仅按原件引用，本次不复验设计。完整材料 manifest 待执行者供应。 |
+| 输出 | 本件入口对象/材料/判据/相位/分派/写面/记录源/版本锚及义务边界；入口原件在 artifacts/intake-v2.md；规范记录在本目录五件；后续独立原报告由 verifier 产出。 |
+| 判据（含判据版本） | IN-C01–IN-C10 v1，逐条完整定义见[入口件 §4](../artifacts/intake-v2.md#4-本门判据-in-c-v1)；本件 v2 送检，尚无检验通过声称。 |
+| 依赖·汇合 | 依赖已接受统一图 P5 与用户岗位令派；当前门 G-AFKG-IN-001；后续技术选型→总计划→机械片→执行前全片汇合，逐段独立复核和用户门，当前不承接其放行。 |
+| 状态 | 入口核验（独立入口复核尚未开始；当前门挂起）。 |
+| 落地状态（终点面） | 未落地；无落地口效果或产品实现声称。 |
+| 风险与检查深度 | 执行者建议高风险／完整入口审查及逐片技术和消费者核对；**定级者＝用户门，尚未定级**，不得把建议转为用户决定。 |
+| 材料面申报 | 送检材料＝本节输入及文末原件身份表；允许按身份抽查。完整 manifest 尚未收到，未声明材料闭合；若材料内容/身份/适用范围变质，须停止消费、通知调度与裁定侧并追加修正链。 |
+| 痕迹指针 | [trace.md · T-AFKG-IN-001-R1](trace.md#t-afkg-in-001-r1) |
+| 剖面标记 | 全流程 |
+| 剖面依据 | —（全流程不适用） |
+| 门批准指针 | —（全流程不适用；当前入口门未放行） |
+| 留痕指针 | —（轻剖面未触发；一般痕迹见 T-AFKG-IN-001-R1） |
+| 模糊带标记 | 有——风险难定（最终风险/深度待用户门）；完整材料身份清单待补，不把缺证当已核。 |
+| 模糊带处置 | 执行者已增强信号并给高风险建议；本次明确标注、按高风险全流程保守准备，维持入口挂起。最终定级仍待用户门；记录岗不代判。 |
+| 当前阶段／当前门／前驱／下一门／禁止动作 | 意图接入交付及入口核验／G-AFKG-IN-001／FDP接受及岗位令派（不代替入口门）／用户裁定入口后才可进入技术选型／未过入口不进入技术选型，未过全片汇合不编产品实现。 |
+| 写面及记录源 | 执行＝本主题 artifacts/evidence、run 导航及项目 audit/笔记/STATUS；复核＝自己的原件；记录＝本目录五件及自己的加载/转录回执。均依入口件 §3，不授权改冻结上游/产品、业务旧库、依赖服务、提交发布。记录源限原件及此后真实复核、用户原文。 |
+| 版本锚 | Git 基础点 `83e5806831068a8ad2e06ab599da65c134d3bb01`；本件及新增输入 **untracked（未锚）**，未提交推送；当前逐件工作区 SHA 只标识本轮观察字节，不冒充 Git blob 冻结锚。 |
+
+## 本次转录原件身份
+
+- [artifacts/role-appointment.json](../artifacts/role-appointment.json)：`4dff04afaccb3437f1e9df705eeacee1ec8bb7f5fa748b3f4cfa58ee62ee41dc`。
+- [artifacts/intake-v2.md](../artifacts/intake-v2.md)：`b27b8eacba780d5094eddf793722b722486306c42670372ed9efe0b2789cf2d5`。
+- [run.md](../run.md)：`f59c79ae0d996a108f098e7b13f37599fc826c2de281bfb976686daa773216dd`。
+- [artifacts/recorder-load.json](../artifacts/recorder-load.json)：`07356b2b9ba5b43707b26daa294ca995b0e5c18294b88102b207216c800c5dcf`。
+- [artifacts/verifier-load.json](../artifacts/verifier-load.json)：`c15fa20d0a6d8dbabd77e947cd91b27a78df67985490e7a598398214ad52de6d`。
+
+
+## R1 独立复核后追加 · 2026-12-08T19:59:32.887212+00:00
+
+本节为较晚原件的追加转录；以上初始送检记录保持其原始字节和当时状态。复核发生 `2026-12-08T19:50:31.887015+00:00` 至 `2026-12-08T19:55:37.052017+00:00`（UTC），本次记录 `2026-12-08T19:59:32.887212+00:00`（UTC）。
+
+| 字段 | 值 |
+|---|---|
+| ID／版本 | AFKG-IN-001 v2；对象SHA `b27b8eacba780d5094eddf793722b722486306c42670372ed9efe0b2789cf2d5`，IN-C01–IN-C10 v1。 |
+| 意图锚／检验状态 | 同本件初始意图锚：implementation-plan §2『S0–S6统一过程图实施与验收』及design §2.2 R01–R15；**已检验**＋[独立报告](../artifacts/entry-review-r1.md)及[原回执](../artifacts/entry-review-r1.json) §3、§8（本次入口核面初判10/10通过）。初始“未检验”是送检时状态，保留；不将已检验等同用户门通过。 |
+| 状态／落地状态 | 门（独立复核已收到，G-AFKG-IN-001仍待用户裁定）；未落地。 |
+| 材料面追加 | 25件原清单于2026-12-08T19:49:52.752119+00:00采集；独立原件记载25件源/snapshot一致。单件加载补证于2026-12-08T19:52:23.033096+00:00采集；原25件不改。完整身份由两manifest及原报告/原回执承载，本次可按身份抽查，变质仍须停线申报。 |
+| 风险与检查深度／模糊带 | 复核保留高风险/检查深度及长尾owner建议给用户本门最终确认；未将建议升格。初始材料待补已由上述晚到清单与补证承接；风险难定标记保留至用户定级。 |
+| 当前待办／依赖 | 当前入口仅缺用户门；不进入技术选型。B-IN-01登记为后续每门准备/总计划接入须承接的检查backlog，尚未实现；全部U01–U08及原S0–S6义务保持。 |
+| 痕迹指针 | [T-AFKG-IN-001-R1-POSTREVIEW](trace.md#t-afkg-in-001-r1-postreview)。 |
+| 版本锚 | 基础HEAD未变；本轮产物仍untracked（未锚），无提交/推送；本次SHA绑定观察字节，不声称Git blob冻结。 |
+
+
+## 用户入口门放行追加 · 2026-12-08T20:20:16.510987+00:00
+
+以下转录[用户裁定原源](../artifacts/entry-gate-approval.json)。原待门、独立报告与补证各自的字节和发生时点保持不变。
+
+| 字段 | 值 |
+|---|---|
+| ID／意图锚／检验状态 | AFKG-IN-001 v2；原implementation-plan §2『S0–S6统一过程图实施与验收』、design §2.2 R01–R15锚不变；已检验＋entry-review-r1.md §3/§8。 |
+| 状态 | 门（G-AFKG-IN-001已获用户放行）；意图接入件已消费，允许转入技术选型AFKG-TS-001的准备/产出；尚未形成或通过技术选型结论。 |
+| 风险与检查深度 | 高风险／完整检查深度，定级者＝维护者用户G-AFKG-IN-001；按全流程继续，未采用轻剖面。 |
+| 模糊带标记／处置 | 当前无：初始材料待补已由两清单/独立报告承接，风险难定由本门确认高风险/完整深度；此处只更新入口待定面，未来选型/资源/真实效果待办按原归属继续保留。 |
+| 依赖·汇合／消费状态 | AFKG-IN-001已消费进下一技术选型阶段；B-IN-01由下一门准备/总计划接入继续承接，尚未实现；全片汇合门尚未通过。 |
+| 落地状态（终点面） | 未落地；入口放行不等于产品实现、安装、接受或发布。 |
+| 痕迹指针 | [T-AFKG-IN-001-GATE](trace.md#t-afkg-in-001-gate)。 |
+
+
+## AFKG-TS-001 · v1 · 技术选型登记 · 2026-12-08T20:30:48.759354+00:00
+
+本节转录[技术选型原件](../artifacts/technical-selection.md)及[来源说明](../artifacts/selection-sources.md)，不是技术复核、用户选择或产品执行。前述入口历史字节全部保留。
+
+| 字段 | 值 |
+|---|---|
+| ID | AFKG-TS-001 v1 |
+| 意图锚／检验状态 | 已接受P3 architecture §1–3“同一对象模型、唯一Commit事实、共同准入与读取”；P5 implementation-plan §2–4“S0准备、S1–S6全消费者替换及真实验收”；**未检验**，待本轮独立复核逐条附证。 |
+| 输入 | technical-selection.md、selection-sources.md、当前selection-verifier-load.json、记录岗上轮供给/方法核对原回执、入口用户放行原源；选型正式review-task和冻结manifest尚待执行者补交。完整一手机器目录/摘录及产品源码等后续按正式允许面交复核，本岗不跟读扩面。 |
+| 输出 | 八项TS-01–08技术路线/采购候选决策、来源身份及验证责任；原件在artifacts/technical-selection.md与selection-sources.md。正式送检清单/独立原报告尚待供给，规范记录由本岗在records/追加。 |
+| 判据（含判据版本） | TS-C01–TS-C12 v1，完整失败条件见technical-selection.md §7；对象候选v1，暂无独立核验结论。 |
+| 依赖·汇合 | 前驱G-AFKG-IN-001已放行并消费进本阶段；依赖已接受G2/P3/P5及当前四岗供给。当前门G-AFKG-TS-001；下一阶段为切片化总计划及其用户门，之后机械片/执行前全片汇合，不能跳门编码。 |
+| 状态 | 复核（候选登记/待正式输入；本次独立技术复核尚未开始）。 |
+| 落地状态（终点面） | 未落地；无产品实现、采购安装、服务启动或发布效果声明。 |
+| 风险与检查深度 | 高风险／完整检查深度／全流程，继承已获维护者入口门确认的运行要求；技术选型本门仍待用户裁定。 |
+| 材料面申报 | 本节输入及文末来源身份可抽查；完整冻结manifest/正式任务待补，不声明材料已齐或B-IN-01检查已完成。检出材料身份/语义/允许范围变质时须停止消费并报调度/裁定侧，追加修正链。 |
+| 痕迹指针 | [T-AFKG-TS-001-INTAKE](trace.md#t-afkg-ts-001-intake)。 |
+| 剖面标记 | 全流程 |
+| 剖面依据 | —（全流程不适用） |
+| 门批准指针 | —（轻剖面未触发；入口门放行不是当前TS门放行） |
+| 留痕指针 | —（轻剖面未触发；一般痕迹见T-AFKG-TS-001-INTAKE） |
+| 模糊带标记 | 无（原件已给本阶段对象/边界；这只是本次登记状态，不是独立充分性或无缺陷判定）。 |
+| 模糊带处置 | —；发现新模糊/未知语义须增强信号、明确标注并按最坏处理，不默认技术选择已获批。 |
+| 候选范围与义务 | TS-01规范JSON/SHA；TS-02既锁schema与可信纯规则；TS-03SQLite/不可变内容；TS-04GraphRead及纯视图；TS-05标准图算法；TS-06Waitress 3.0.2；TS-07Cytoscape.js 3.35.0固定本地分发；TS-08条件轮询及只读生命周期。均为候选建议，用户未核定；U01–U08、B-IN-01、TS-B01–06按原件§6保留，不提前记履行。 |
+| 当前阶段／门序／禁止动作 | 技术选型／G-AFKG-TS-001待复核与用户门／前驱G-AFKG-IN-001已放行／下一总计划门／TS门前不进入总计划；执行前全片汇合未过，不编产品。安装、服务、业务数据、提交/推送/发布无本件授权。 |
+| 写面／记录源／版本锚 | 执行者只按本阶段artifacts/evidence及项目导航/笔记/审计写面；复核者只写自己的原件；本岗唯一写五件规范及自己回执。记录源限真实源/复核/用户原文；基础HEAD=83e5806831068a8ad2e06ab599da65c134d3bb01，新产物untracked（未锚），逐件SHA仅为观察字节身份，未提交/推送/冻结用户门。 |
+
+### 技术选型登记来源身份
+
+- [artifacts/technical-selection.md](../artifacts/technical-selection.md)：`6853399a6ebe795a92bd9658e567497b69c33a30eb308243c4fdda7040206497`。
+- [artifacts/selection-sources.md](../artifacts/selection-sources.md)：`17bfecc2097ff02b01cd417c51c16f041752993ff10f501e0143c8cb48019dd8`。
+- [artifacts/selection-verifier-load.json](../artifacts/selection-verifier-load.json)：`2862d6a16d12dac95847032e99c63d7049069c99fe2924835b40542b5dd44c1d`。
+- [artifacts/recorder-entry-gate-receipt.json](../artifacts/recorder-entry-gate-receipt.json)：`3194649fd7013fcec03bff2f9bf133eae99d61e30929e040012688685909bffc`。
+- [artifacts/entry-gate-approval.json](../artifacts/entry-gate-approval.json)：`1695496ef8ae0eca9d0897af90e8d9293e296830e52fbf29dbe9d8b1b7930ab4`。
+
+
+## AFKG-TS-001 · R1独立复核后追加 · 2026-12-08T20:52:57.111697+00:00
+
+以下按[正式独立报告](../artifacts/selection-review-r1.md)、[原JSON](../artifacts/selection-review-r1.json)及晚到原源转录，保留此前登记/待门字节与当时时点。本次不作新的技术复核或用户裁定。
+
+| 字段 | 值 |
+|---|---|
+| ID／判据 | AFKG-TS-001 v1；对象SHA `6853399a6ebe795a92bd9658e567497b69c33a30eb308243c4fdda7040206497`；TS-C01–TS-C12 v1。 |
+| 意图锚／检验状态 | 沿本件原P3 architecture §1–3和P5 implementation-plan §2–4意图锚；**已检验**＋selection-review-r1.md §3/§4/§8：12/12初判通过。初始“未检验”保留为送检时状态；非用户已批准。 |
+| 状态／落地状态 | 门（R1独立复核已收到，G-AFKG-TS-001仍待维护者用户裁定）；未落地，不进入总计划或产品执行。 |
+| 材料面追加 | 正式selection-review-task与46件冻结manifest已承接初始待补项，manifest采集2026-12-08T20:31:41.272416+00:00；输入SHA ff8dc99f0f3f92727ff91b7ac9d147c33b6e45705e59ccd784001098dd1ad2cd。本次转录前46源/snapshot/长度/SHA再次一致；独立原件另记录31附面核身份、77源最终不变；不把本岗身份绑定当技术核验。 |
+| 风险／剖面／模糊带 | 高风险／完整深度／全流程继续，未裁剪。原待正式输入缺证已由晚到清单/任务承接；当前无新增已申报的件边界模糊，技术现实效果仍显式未知，不因此默认通过。 |
+| 当前缺陷及观察 | 独立原件当前阻塞/中等/轻微0；O-TS-01和O-TS-02为两项非阻塞观测，带保留至既有后续门，不能记未来实现已闭合。 |
+| 义务承接 | B-IN-01本技术门独立核14项必读身份/原回执/冻结收录通过；通用工具化继续backlog。O-TS-01→TS-B03/S0/S6完整内嵌通知；O-TS-02→TS-B04/05/S5/S6单调租期/退出反例。执行者selection-observation-handoff已作未来承诺；U01–08、TS-B01–06全量继续。 |
+| 依赖／消费·汇合 | 前驱入口门已消费；当前TS件尚未消费为用户门通过。下一总计划及其首节继承、机械片/全片汇合仍须各自供给/复核/用户门。 |
+| 痕迹指针 | [T-AFKG-TS-001-R1-POSTREVIEW](trace.md#t-afkg-ts-001-r1-postreview)。 |
+
+
+## G-AFKG-TS-001 · 用户技术门放行追加 · 2026-12-08T21:39:51.599035+00:00
+
+以下转录[用户裁定原源](../artifacts/selection-gate-approval.json)；此前候选、待门、复核及历史时点保持原字节。
+
+| 字段 | 值 |
+|---|---|
+| ID／检验状态 | AFKG-TS-001 v1，原P3/P5意图锚与已检验＋selection-review-r1.md §3/§4/§8不变。 |
+| 状态／消费 | 门（G-AFKG-TS-001已获用户放行）；技术件已消费到下一切片化总计划AFKG-PL-001的准备/产出，尚未形成或通过总计划结论。 |
+| 采用内容 | TS-01–08按原候选采用：现有规范JSON/SHA、封闭schema/可信纯规则、SQLite原生Commit、GraphRead、标准库图算法、Waitress3.0.2、Cytoscape.js3.35.0固定本地制品、条件轮询与只读生命周期；两项观测及原实施义务一并保留。 |
+| 风险与检查深度／剖面 | 高风险／完整检查深度／全流程，用户本门再次确认；无轻剖面或门序裁剪。 |
+| 义务与汇合 | O-TS-01→TS-B03/S0/S6完整许可通知；O-TS-02→TS-B04/05/S5/S6适配器单调租期/退出反例；B-IN-01本门有界核已完成、通用工具化继续backlog；U01–08、TS-B01–06全量保留。下一总计划首节/机械片应落实，未记未来实现闭合。 |
+| 落地状态（终点面） | 未落地；技术核定不等于机械片/全片汇合/产品实施或运行安装接受。 |
+| 痕迹指针 | [T-AFKG-TS-001-GATE](trace.md#t-afkg-ts-001-gate)。 |
+
+
+## AFKG-PL-001 · v1 · 总计划登记 · 2026-12-08T21:49:00.579292+00:00
+
+本节按[总计划原件](../artifacts/total-plan.md)、输出/追踪数据与本阶段任务/供给原源登记，非独立符合性审查或用户门。前述全部历史字节保留。
+
+| 字段 | 值 |
+|---|---|
+| ID | AFKG-PL-001 v1 |
+| 意图锚／检验状态 | design §2.2 R01“优雅统一/无平行事实”、P3 architecture §1–3“单一图事实/共同准入与读取”、P5 implementation-plan §2–4“S0–S6/全消费者/真实验收”；**未检验**，待本轮独立总计划复核附证。七片另有plan-traceability具体节号/短语及未检验状态，不以R编号替代。 |
+| 输入 | total-plan.md、plan-outputs.json、plan-traceability.json、plan-review-task.md、两本阶段加载/供给原件、前驱技术裁定及记录岗当前原回执；producer-plan-v1-receipt仅为产出来源。正式evidence/plan-r1-input/manifest.json待本次登记后生成，尚未送检/启动独立计划复核。 |
+| 输出 | 总计划含首节设计继承、S0–S6范围/依赖/验收/角色接线、失败/恢复/落地/后验；18项O01–O18清单与R/T/X/K/F/G及7片追踪数据；原址artifacts/。独立报告预定artifacts/plan-review-r1.md及.json，尚不存在实际结论；五规范由recorder唯一追加。 |
+| 判据（含判据版本） | PL-C01–PL-C12 v1，完整失败条件见total-plan.md §7；本候选尚未经独立检验和用户裁定。 |
+| 依赖·汇合 | 前驱G-AFKG-TS-001已放行并消费进本总计划；当前G-AFKG-PL-001待门。若获准，仅进入全部S0–S6机械片编制/逐片复核用户门，再另过执行前全片汇合，之后才执行。不能先执行S0再补接口/机械计划；IF01–11仅计划约束，不是已核五面汇合清单。 |
+| 状态 | 复核（候选登记/待冻结输入，独立总计划复核尚未启动）。 |
+| 落地状态（终点面） | 未落地；本轮仅计划编制，未实施产品，不表示机械片、汇合或产品验收。 |
+| 风险与检查深度 | 高风险／完整检查深度／全流程，承接已批运行要求；本总计划本门仍需用户裁定。 |
+| 材料面申报 | 本节及文末9项来源身份可抽查；正式冻结manifest待补，不声称完整已收录或本门加载检查已过。身份/适用范围变质即停止消费，报调度/裁定侧并追加修正链。独立复核只按正式精确允许面，不因链接扩读自查/历史报告。 |
+| 痕迹指针 | [T-AFKG-PL-001-INTAKE](trace.md#t-afkg-pl-001-intake)。 |
+| 剖面标记 | 全流程 |
+| 剖面依据 | —（全流程不适用） |
+| 门批准指针 | —（轻剖面未触发；技术前驱门不是本门批准） |
+| 留痕指针 | —（轻剖面未触发；一般痕迹另列） |
+| 模糊带标记 | 无（本登记未宣告新模糊；对象/阶段由原件明确，非独立无缺陷判定）。 |
+| 模糊带处置 | —；如独立核出未知语义/边界，增强信号并明确标注按最坏处理，不在执行时自行补决定。 |
+| 继承和输出关系 | 首节逐条承接U01–08/B-IN-01/TS-B01–06/O-TS-01/02，未注销未来实证。O01–03→S0，O04–06→S1，O07–09→S2，O10–12→S3，O13→S4，O14–15→S5，O16–18→S6；这些是计划主责，不是产品实现/真实测试通过。R15/T14/X6/K8/F7/G2为追踪数据声明，充分性待独立核。 |
+| 当前阶段／禁止动作 | 总计划候选；当前门G-AFKG-PL-001，下一阶段机械切片编制及逐片门（非直接执行）。无本门用户放行不进下一阶段；无全片汇合不产品编码，安装/服务/业务数据/提交推送发布另依授权。 |
+| 写面／记录源／版本锚 | executor产本阶段artifacts/evidence及导航/笔记/审计，verifier只写自己原件，recorder唯一写records及自己回执，不改设计/候选原件。记录源为真实工件/工具/复核/用户原文；基础HEAD=83e5806831068a8ad2e06ab599da65c134d3bb01，新产物untracked（未锚），逐件SHA非已提交blob/用户冻结门。 |
+
+### 总计划登记来源身份
+
+- [artifacts/total-plan.md](../artifacts/total-plan.md)：`15fd92659a9c46da0266d80634a9747da1cf475f963bb5659a4bc588fa61b086`。
+- [artifacts/plan-outputs.json](../artifacts/plan-outputs.json)：`63ff1faccba9ebc00895677094759d1168778aa265918840c080a6680ae846bb`。
+- [artifacts/plan-traceability.json](../artifacts/plan-traceability.json)：`da55ff78a88b32f3467208749c92a8b17232bba94ba9f761ecbc64a6a6386144`。
+- [artifacts/plan-review-task.md](../artifacts/plan-review-task.md)：`e0a33e2d55dfb044721f1354bad62450b2accd8f0983ea1008c70ea33fea987e`。
+- [artifacts/plan-executor-load.json](../artifacts/plan-executor-load.json)：`d418f44feb9f804c39a6ac8893cb405127ce4ae99e06f4da250bbfba50fe13f9`。
+- [artifacts/plan-verifier-load.json](../artifacts/plan-verifier-load.json)：`460f2a6082218ba3db896de185bf6acaf403f182a0e4e1e956c8b4c9ef88f3af`。
+- [artifacts/producer-plan-v1-receipt.json](../artifacts/producer-plan-v1-receipt.json)：`5e90732d0a2463167a35bd0d650f73f716c6c536568675f331130b180cf759fd`。
+- [artifacts/recorder-selection-gate-receipt.json](../artifacts/recorder-selection-gate-receipt.json)：`6e2d964793da22defe5f9af9c8b56fd4dceb61919fcb3cbe23fb032536fd63ea`。
+- [artifacts/selection-gate-approval.json](../artifacts/selection-gate-approval.json)：`7d26c6f5cf3b2b29280d8f7ed998e7cb944702deedf65c9c36a3ea9709c0b1ea`。

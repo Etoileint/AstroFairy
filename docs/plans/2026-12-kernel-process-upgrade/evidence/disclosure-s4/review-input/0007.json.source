@@ -1,0 +1,51 @@
+{
+  "recorded_at_utc": "2026-12-11T06:02:52.074966+00:00",
+  "user_message": "\u6279\u51c6",
+  "user_occurrence_UTC": null,
+  "binding": {
+    "presentation": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/gate-request.md",
+      "bytes": 1811,
+      "sha256": "6ec4c7bd1db50c9c9151398b6bc7d8bbbb0fce52b15f27728a67a6713e074770"
+    },
+    "objects": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/gate-objects.json",
+      "bytes": 3242,
+      "sha256": "bec523600623029dfe361c2a3408bf04fb793e684671ad02bbabd5e08ba11233"
+    },
+    "request": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/next-execution-request.json",
+      "bytes": 10028,
+      "sha256": "b66c9a19ed4f8e7a0aa7eccf35e62aa3d862283cc67b1fab8ea0f6b76258552b"
+    },
+    "S3_report": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/disclosure-s3-review-r1.json",
+      "bytes": 31183,
+      "sha256": "b25c41bc1c837131f00713277e52a20e3cd504112d1f3d0f07030bb9c9472742"
+    },
+    "custody": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/review-delivery-custody.json",
+      "bytes": 1752,
+      "sha256": "3414b8c6d9d00838bbf3e6e6dba2cc8cede444a1e24af77d3d8b97a87b8be1a2"
+    }
+  },
+  "gates": [
+    {
+      "id": "G-AFKG-EX-DISCLOSURE-S3-ACCEPT-001",
+      "user_decision": "PASS",
+      "scope": "Actual finite S3 R1;0 product findings/1 tool observation/all source identity and ambient limits retained; no N2."
+    },
+    {
+      "id": "G-AFKG-EX-DISCLOSURE-S4-001",
+      "user_decision": "PASS",
+      "scope": "Exact original S4.05a-f/.06 implementation/18 targets and controlled owned SDK/CLI/Store/files, subject to supplied issuer/current-context/read/privacy/path authority; unavailable stops dependent branch, new conceptual choices return design/user."
+    }
+  ],
+  "roles": {
+    "executor": "/root",
+    "verifier": "/root/awm_intake_verifier",
+    "sole_recorder": "/root/awm_recorder",
+    "arbiter": "user"
+  },
+  "limits": "Controlled relay not human/rights/native-host/platform proof. H05/H06/original23/U01-U08 retained. No S5/S6, install/network/real model/browser/HTTP/service/business home/external send/commit-push-release/full devcheck/build/SOURCES writer or migration."
+}

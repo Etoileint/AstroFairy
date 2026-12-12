@@ -1,0 +1,14 @@
+{
+  "artifact_type": "Actual independent host tool return; original UTC absent where not captured; native full raw separately bound",
+  "record": {
+    "command": "python - <<'PY'\nfrom pathlib import Path\nimport importlib.util\nroot=Path('.evaluation/kernel-process/afkg-20261209/s1/verifier-r1/v7');s=importlib.util.spec_from_file_location('own_native_v7',root/'run_native_v7.py');r=importlib.util.module_from_spec(s);s.loader.exec_module(r)\nfor name in ['document_budget','local_budget','read_deadline','backup_clock']:\n r.run('probe-'+name.replace('_','-')+'-v7',[str(root/('probe_'+name+'_v7.py'))],120)\nPY",
+    "workdir": "$PROJECT",
+    "started_at": "2026-12-09T13:11:19.440Z",
+    "ended_at": "2026-12-09T13:11:20.617Z",
+    "chunk_id": "b67633",
+    "wall_time_seconds": 1.001179119,
+    "session_id": 65291,
+    "original_token_count": 0,
+    "output": ""
+  }
+}

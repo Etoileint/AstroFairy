@@ -1,0 +1,189 @@
+{
+  "format": 1,
+  "object": "S0-S6 mechanical candidates v3",
+  "shared_spec": "MC3",
+  "items": [
+    {
+      "id": "AFKG-MS-S0",
+      "version": 3,
+      "gate": "G-AFKG-MS-S0",
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v3/S0.md",
+      "outputs": [
+        "O01",
+        "O02",
+        "O03"
+      ],
+      "execution_dependencies": [],
+      "step_ids": [
+        "S0.01",
+        "S0.02",
+        "S0.03",
+        "S0.04",
+        "S0.05",
+        "S0.06",
+        "S0.07"
+      ],
+      "intent_anchor": "P5实施§2 S0：契约、计数、夹具、采购与权限",
+      "intent_check_state": "未检验；本轮独立复核附证",
+      "criteria": "MS-C01-MS-C12 v1 plus per-step checks",
+      "state": "compiled candidate, not executed/user-gated"
+    },
+    {
+      "id": "AFKG-MS-S1",
+      "version": 3,
+      "gate": "G-AFKG-MS-S1",
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v3/S1.md",
+      "outputs": [
+        "O04",
+        "O05",
+        "O06"
+      ],
+      "execution_dependencies": [
+        "S0"
+      ],
+      "step_ids": [
+        "S1.01",
+        "S1.02",
+        "S1.03",
+        "S1.04",
+        "S1.05",
+        "S1.06",
+        "S1.07"
+      ],
+      "intent_anchor": "P3§2/3/7：唯一Commit、前态、闭合cut与披露分离",
+      "intent_check_state": "未检验；本轮独立复核附证",
+      "criteria": "MS-C01-MS-C12 v1 plus per-step checks",
+      "state": "compiled candidate, not executed/user-gated"
+    },
+    {
+      "id": "AFKG-MS-S2",
+      "version": 3,
+      "gate": "G-AFKG-MS-S2",
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v3/S2.md",
+      "outputs": [
+        "O07",
+        "O08",
+        "O09"
+      ],
+      "execution_dependencies": [
+        "S1"
+      ],
+      "step_ids": [
+        "S2.01",
+        "S2.02",
+        "S2.03",
+        "S2.04",
+        "S2.05",
+        "S2.06",
+        "S2.07"
+      ],
+      "intent_anchor": "P3§4–6：Plan-local意图、用户控制、统一准入与原Call",
+      "intent_check_state": "未检验；本轮独立复核附证",
+      "criteria": "MS-C01-MS-C12 v1 plus per-step checks",
+      "state": "compiled candidate, not executed/user-gated"
+    },
+    {
+      "id": "AFKG-MS-S3",
+      "version": 3,
+      "gate": "G-AFKG-MS-S3",
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v3/S3.md",
+      "outputs": [
+        "O10",
+        "O11",
+        "O12"
+      ],
+      "execution_dependencies": [
+        "S2"
+      ],
+      "step_ids": [
+        "S3.01",
+        "S3.02",
+        "S3.03",
+        "S3.04",
+        "S3.05"
+      ],
+      "intent_anchor": "P5实施§2 S3及原消费者§3/4.1：普通诊断、固定source与child原子",
+      "intent_check_state": "未检验；本轮独立复核附证",
+      "criteria": "MS-C01-MS-C12 v1 plus per-step checks",
+      "state": "compiled candidate, not executed/user-gated"
+    },
+    {
+      "id": "AFKG-MS-S4",
+      "version": 3,
+      "gate": "G-AFKG-MS-S4",
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v3/S4.md",
+      "outputs": [
+        "O13"
+      ],
+      "execution_dependencies": [
+        "S3"
+      ],
+      "step_ids": [
+        "S4.01",
+        "S4.02",
+        "S4.03",
+        "S4.04",
+        "S4.05",
+        "S4.06"
+      ],
+      "intent_anchor": "P3§6/7与原消费者§4.2–4.4：质量、选择/本地激活和便携分享",
+      "intent_check_state": "未检验；本轮独立复核附证",
+      "criteria": "MS-C01-MS-C12 v1 plus per-step checks",
+      "state": "compiled candidate, not executed/user-gated"
+    },
+    {
+      "id": "AFKG-MS-S5",
+      "version": 3,
+      "gate": "G-AFKG-MS-S5",
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v3/S5.md",
+      "outputs": [
+        "O14",
+        "O15"
+      ],
+      "execution_dependencies": [
+        "S4"
+      ],
+      "step_ids": [
+        "S5.01",
+        "S5.02",
+        "S5.03",
+        "S5.04",
+        "S5.05",
+        "S5.06"
+      ],
+      "intent_anchor": "原消费者§1/2和O-TS-01/02：同cut只读、真实安全、单调退出和文本降级",
+      "intent_check_state": "未检验；本轮独立复核附证",
+      "criteria": "MS-C01-MS-C12 v1 plus per-step checks",
+      "state": "compiled candidate, not executed/user-gated"
+    },
+    {
+      "id": "AFKG-MS-S6",
+      "version": 3,
+      "gate": "G-AFKG-MS-S6",
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v3/S6.md",
+      "outputs": [
+        "O16",
+        "O17",
+        "O18"
+      ],
+      "execution_dependencies": [
+        "S5"
+      ],
+      "step_ids": [
+        "S6.01",
+        "S6.02",
+        "S6.03",
+        "S6.04",
+        "S6.05",
+        "S6.06",
+        "S6.07"
+      ],
+      "intent_anchor": "P5实施§4/closure§2–3：真实整合证据、独立接受、后验与发布分开",
+      "intent_check_state": "未检验；本轮独立复核附证",
+      "criteria": "MS-C01-MS-C12 v1 plus per-step checks",
+      "state": "compiled candidate, not executed/user-gated"
+    }
+  ],
+  "convergence": "Not performed. Each slice review/user gate then separate five-face+forward/reverse convergence and execution authorization.",
+  "limits": "These are product implementation plans. No product/SQL/HTTP/browser/model/install/service/commit/push/release action executed during compilation."
+}

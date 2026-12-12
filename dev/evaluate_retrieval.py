@@ -7,16 +7,22 @@ import math
 import os
 import platform
 import resource
-import sqlite3
+import sys
 import time
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 from astrofairy import Workshop
+from astrofairy._library import Library
 from astrofairy._search import PROFILE, PROFILE_ID, SearchIndex
 
-FIXTURE = Path(__file__).resolve().parent / "retrieval_eval/af-retrieval-v1.json"
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from dev._process_fixtures import finish, ready  # noqa: E402 - standalone development entry resolves its own package.
+
+FIXTURE = Path(__file__).resolve().parent / "retrieval_eval/af-retrieval-v2.json"
 MIB = 1024 * 1024
 
 
@@ -38,17 +44,8 @@ def _adopt(workshop: Workshop, asset: dict[str, Any], *, metadata_only: bool) ->
             proposal["content"] = "placeholder body for body-benefit comparison"
     ref = workshop.library.propose(proposal)
     task = workshop.validation_task(ref)
-    workshop.submit(task, {"op": "check"})
-    workshop.submit(
-        task,
-        {
-            "op": "review",
-            "criterion": "asset-fitness",
-            "verdict": "pass",
-            "basis": "Frozen retrieval fixture adopted to exercise the real index; not a user-quality claim",
-        },
-    )
-    workshop.submit(task, {"op": "close", "outcome": "complete"})
+    ready(workshop, task)
+    finish(workshop, task, "asset-fitness")
     workshop.library.adopt(ref, task, "stable")
     return ref
 
@@ -119,22 +116,12 @@ def _table_query(
 
 
 def _baseline(store: Any, query: str, scope: str | None, kind: str | None) -> list[str]:
-    connection = sqlite3.connect(store.home / "workshop.sqlite3")
-    connection.row_factory = sqlite3.Row
-    try:
-        rows = connection.execute(
-            "WITH active AS ("
-            " SELECT a.name, a.scope, a.kind, a.summary, a.tags,"
-            " e.seq AS adoption, e.status"
-            " FROM assets a JOIN asset_events e ON e.ref = a.ref"
-            " WHERE e.status IN ('trial', 'stable')"
-            " AND e.seq = (SELECT MAX(x.seq) FROM asset_events x WHERE x.ref = a.ref)),"
-            " ranked AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY scope, name"
-            " ORDER BY adoption DESC) AS rank FROM active)"
-            " SELECT name, scope, kind, summary, tags FROM ranked WHERE rank = 1"
-        ).fetchall()
-    finally:
-        connection.close()
+    view = Library(store).view()
+    rows = [
+        value
+        for ref, value in view.packages.items()
+        if view.selectable(ref) and view.head(value["scope"], value["name"]) == ref
+    ]
     words = query.casefold().split()
     scored = []
     for row in rows:
@@ -142,7 +129,7 @@ def _baseline(store: Any, query: str, scope: str | None, kind: str | None) -> li
             continue
         if kind is not None and row["kind"] != kind:
             continue
-        tags = json.loads(row["tags"])
+        tags = row["tags"]
         text = " ".join([row["name"], row["summary"], *tags]).casefold()
         score = sum(word in text for word in words)
         if words and score == 0:
@@ -212,7 +199,7 @@ def _search_all(
     scope: str | None = None,
     kind: str | None = None,
 ) -> tuple[dict[str, dict[str, list[str]]], dict[str, float]]:
-    results = {mode: {} for mode in modes}
+    results: dict[str, dict[str, list[str]]] = {mode: {} for mode in modes}
     timings = dict.fromkeys(modes, 0.0)
     for query in queries:
         for mode in modes:
@@ -240,10 +227,14 @@ def _evaluate(root: Path) -> dict[str, Any]:
     built = time.perf_counter() - started
     try:
         index = full.library.search_index
+        if not isinstance(index, SearchIndex):
+            raise TypeError("The full retrieval fixture did not retain its selected SearchIndex")
         started = time.perf_counter()
         projection = index.refresh()
         refresh_seconds = time.perf_counter() - started
         metadata_index = metadata.library.search_index
+        if not isinstance(metadata_index, SearchIndex):
+            raise TypeError("The metadata retrieval fixture did not retain its selected SearchIndex")
         started = time.perf_counter()
         metadata_index.refresh()
         metadata_refresh_seconds = time.perf_counter() - started

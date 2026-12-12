@@ -1,0 +1,20 @@
+{
+  "artifact_type": "Actual independent command/session returned record; assembly excluded",
+  "object": "AFKG-EX-S1 v1 R1",
+  "index": 40,
+  "started_at_utc": "2026-12-09T11:48:49.519Z",
+  "ended_at_utc": "2026-12-09T11:48:49.710Z",
+  "time_limit_note": "Actual outer orchestration UTC and tool wall/session time; subprocess UTC lives in bound raw native JSON.",
+  "record": {
+    "command": "python3 - <<'PY'\nfrom pathlib import Path\nimport ast,json\np=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v3');rows={r['path']:r for r in json.loads((p/'manifest.json').read_text())['files']}\ndef text(path):return(p/rows[path]['snapshot']).read_text()\ng=ast.parse(text('skills/fairy/scripts/astrofairy/_graph.py'));actual=next(ast.literal_eval(n.value) for n in g.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='_LABEL_FIELDS' for t in n.targets));expected=json.loads(text('docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/read-contract.json'))['label_fields'];print('RC2_EXPECTED_LABEL_MAP',json.dumps(expected,ensure_ascii=False));print('DIFFS',json.dumps({k:{'code':actual.get(k),'RC2':expected.get(k)} for k in actual.keys()|expected.keys() if actual.get(k)!=expected.get(k)},ensure_ascii=False));print('EQUIVALENT_WITH_DECLARED_NULL_FALLBACK',all(actual.get(k)==v for k,v in expected.items()) and not(actual.keys()-expected.keys()))\nPY",
+    "workdir": "ASTROFAIRY_ROOT",
+    "started_at": "2026-12-09T11:48:49.519Z",
+    "ended_at": "2026-12-09T11:48:49.710Z",
+    "chunk_id": "318153",
+    "wall_time_seconds": 0.00005573,
+    "exit_code": 0,
+    "original_token_count": 173,
+    "output": "RC2_EXPECTED_LABEL_MAP {\"task.created\": \"request\", \"agreement\": \"goal\", \"criterion\": \"description\", \"intent\": \"intention\", \"plan\": \"reason\", \"call\": \"capability\", \"observation\": \"status\", \"output\": \"path\", \"content\": \"ref\", \"member\": \"path\", \"snapshot\": \"ref\", \"review\": null, \"question\": \"question\", \"question.control\": \"reason\", \"input\": \"text\", \"feedback\": \"text\", \"learning.decision\": \"decision\", \"source.captured\": null, \"delivery.plan\": null, \"delivery.progress\": \"status\", \"outcome\": \"outcome\", \"asset.package\": \"package_ref\", \"asset.validation\": null, \"asset.quality\": \"status\", \"asset.choice\": \"text\", \"asset.activation\": \"text\"}\nDIFFS {}\nEQUIVALENT_WITH_DECLARED_NULL_FALLBACK True\n"
+  },
+  "command_representation": "Project/external roots use named aliases where present; exact original argv/workdir retained in host tool chunks. Returned text is exactly what tool returned; may have bounded/truncated output. Full child stdout/stderr is separately bound in own native JSON, not inferred from console tail."
+}

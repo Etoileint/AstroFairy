@@ -1,0 +1,23 @@
+{
+  "step_id": "S3.01-05 affected component",
+  "name": "admission",
+  "source_inventory": "sources.json",
+  "input_inventory": "commands.json; approved MC4/S3 in s3-preimplementation plus current task",
+  "argv": [
+    "<project>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "dev.run_tests",
+    "skills/fairy/scripts/astrofairy/tests",
+    "skills/fairy/scripts",
+    "test_learning_admission.py"
+  ],
+  "environment": "environment.json",
+  "started_at": "2026-12-09T23:47:29.277028+00:00",
+  "ended_at": "2026-12-09T23:48:01.761846+00:00",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "test_child_failure_rolls_back_summary_blob_and_events (astrofairy.tests.test_learning_admission.LearningAdmissionTests.test_child_failure_rolls_back_summary_blob_and_events) ... ok\ntest_learn_export_failure_keeps_decision_and_child (astrofairy.tests.test_learning_admission.LearningAdmissionTests.test_learn_export_failure_keeps_decision_and_child) ... ok\ntest_learning_decision_failure_rolls_back_child_and_allows_same_revision_retry (astrofairy.tests.test_learning_admission.LearningAdmissionTests.test_learning_decision_failure_rolls_back_child_and_allows_same_revision_retry) ... ok\ntest_learning_snapshot_child_and_decision_share_one_transaction (astrofairy.tests.test_learning_admission.LearningAdmissionTests.test_learning_snapshot_child_and_decision_share_one_transaction) ... FAIL\ntest_stale_learning_command_cannot_create_a_child_or_decision (astrofairy.tests.test_learning_admission.LearningAdmissionTests.test_stale_learning_command_cannot_create_a_child_or_decision) ... ok\n\n======================================================================\nFAIL: test_learning_snapshot_child_and_decision_share_one_transaction (astrofairy.tests.test_learning_admission.LearningAdmissionTests.test_learning_snapshot_child_and_decision_share_one_transaction)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<project>/skills/fairy/scripts/astrofairy/tests/test_learning_admission.py\", line 46, in test_learning_snapshot_child_and_decision_share_one_transaction\n    child = self.workshop.submit(task, {\"op\": \"learn\", \"expected_seq\": seq})[\"learning_task\"]\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<project>/skills/fairy/scripts/astrofairy/_runtime.py\", line 154, in submit\n    result = self._learning.learn(task, command)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<project>/skills/fairy/scripts/astrofairy/_task_learning.py\", line 140, in learn\n    commit = self.store.commit(\n             ^^^^^^^^^^^^^^^^^^\n  File \"<project>/skills/fairy/scripts/astrofairy/_store.py\", line 476, in commit\n    candidate = build(history)\n                ^^^^^^^^^^^^^^\n  File \"<project>/skills/fairy/scripts/astrofairy/_task_learning.py\", line 125, in build\n    captured, locator = capture_source(self.store.home, historical, assessment)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<base-python>/lib/python3.12/unittest/mock.py\", line 1139, in __call__\n    return self._mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<base-python>/lib/python3.12/unittest/mock.py\", line 1143, in _mock_call\n    return self._execute_mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<base-python>/lib/python3.12/unittest/mock.py\", line 1204, in _execute_mock_call\n    result = effect(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<project>/skills/fairy/scripts/astrofairy/tests/test_learning_admission.py\", line 42, in capture_with_writer\n    self.assertIsInstance(busy.exception.__cause__, sqlite3.OperationalError)\nAssertionError: FairyError('The recorded-state transaction could not begin') is not an instance of <class 'sqlite3.OperationalError'>\n\n----------------------------------------------------------------------\nRan 5 tests in 32.042s\n\nFAILED (failures=1)\n",
+  "source_unchanged": true,
+  "limits": "Executor observation at exact source; not independent acceptance or user gate. Old failed/unknown observations remain."
+}

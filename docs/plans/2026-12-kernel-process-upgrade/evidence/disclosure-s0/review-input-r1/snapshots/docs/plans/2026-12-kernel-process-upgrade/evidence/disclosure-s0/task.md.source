@@ -1,0 +1,11 @@
+# AFKG-EX-DISCLOSURE-S0-001: affected shared-definition increment
+
+Actual user release binds first-execution-request-v2, S0v5/MC5. Main S4 remains unfinished; old S0–S3 acceptance remains historical.
+
+Object: protocol13, 27th kind, closed roles/head/writer, typed Offer/raw roots, registry and pure owner contracts; new admission remains not_ready until S1 integration. Existing numeric limits and all other layout/value algorithms unchanged. Exact allowed surfaces/effects/check commands are the approved request, not general product authority.
+
+Executor/slicing/criteria/admin=/root, verifier=/root/awm_intake_verifier, arbiter and selection=user, sole recorder=/root/awm_recorder. Roles retain user appointment; recorder alone writes five canonical records. Production/review can load original role/template; fallback: 读 SKILL.md 按其流程执行. Six+six+four role slots use current load/supply and retained full originals. Same AI/context-history and perspective limitations declared; independent verifier must not read parent self-check conclusions or old quality. Current own observed tool effects are evidence, not human/host identity proof.
+
+Criteria S0-C01: exact accepted scope/source and preserved WIP. C02: version13/closed27 kinds and unchanged old26. C03: exact three roles/head/authority/root registration with negative guards, no permissive domain admission. C04: single control registry/raw codec, kind-specific consumers preserved. C05: limits/layouts unchanged, operation-sharing implementation deferred explicitly to S1. C06: owned existing environment/fresh confined fixtures; no acquisition or outside-root writes. C07: targeted owner/static/lock/metadata actual outputs/source identities; failed and unknown retained. C08: independent actual component review and user gate before affected S1.
+
+Deliveries: before/after identities, actual code and tests, executor receipt, independent source-bound report, sole-record receipt. Methods remain external original sources and are not copied into project. All uncommitted/unanchored. Missing supply, drift or unapproved effects stop relevant action; novel semantics require design return. H01–H06 local execution accepted, global U01–U08 custody/old23 obligations unchanged. No new whole S4/S5/S6 acceptance.

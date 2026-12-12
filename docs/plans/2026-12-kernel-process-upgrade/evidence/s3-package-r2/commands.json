@@ -1,0 +1,32 @@
+[
+  [
+    "package",
+    [
+      "-m",
+      "dev.run_tests",
+      "skills/fairy/scripts/astrofairy/tests",
+      "skills/fairy/scripts",
+      "test_process_package.py"
+    ]
+  ],
+  [
+    "ruff",
+    [
+      "-m",
+      "ruff",
+      "check",
+      "--no-cache",
+      "."
+    ]
+  ],
+  [
+    "mypy",
+    [
+      "-m",
+      "mypy",
+      "--no-incremental",
+      "--cache-dir",
+      ".evaluation/kernel-process/afkg-20261209/s3/package-mypy-r2"
+    ]
+  ]
+]

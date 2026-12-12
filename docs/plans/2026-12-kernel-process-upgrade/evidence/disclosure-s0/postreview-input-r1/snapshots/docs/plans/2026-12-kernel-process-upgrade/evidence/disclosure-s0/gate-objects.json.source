@@ -1,0 +1,107 @@
+{
+  "recorded_at_utc": "2026-12-10T20:52:00.168996+00:00",
+  "state_at_compilation": "PENDING_USER, two concrete proposed decisions, not permission inferred",
+  "decisions": [
+    {
+      "gate": "G-AFKG-EX-DISCLOSURE-S0-ACCEPT-001",
+      "object": "Accept actual affectedS0 code component under first requestv2",
+      "criteria": "S0-C01–08 v1; independently supported8/8 with explicit source/read/single-R1 limits",
+      "review_reports": [
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/disclosure-s0-review-r1.md",
+          "bytes": 16352,
+          "sha256": "2d9644eca6f2f621b29fbb5b157d503c8f8930e5709d1b51782598159bde42c3"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/disclosure-s0-review-r1.json",
+          "bytes": 27359,
+          "sha256": "c6a5a4f2d1b47c04bac908858258b35dff46cac19bc54486391ea4b138589314"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/disclosure-s0-review-r1-tools.json",
+          "bytes": 249858,
+          "sha256": "557493f6c1844d95fd6da77716cdea080fa9d296be346ab967c4ec86991ada60"
+        }
+      ],
+      "current_changed_code": [
+        {
+          "path": "skills/fairy/scripts/astrofairy/_contracts.py",
+          "before_sha256": "c06a9fd0a3428469b1e234382292c37ef73b36e3d6b480fef8bd0ffc8e57e3ee",
+          "bytes": 29939,
+          "sha256": "29eb8204776b5b7e76817a6e09c5ab34437ccb21ae409ea54d1c68f3db8bb661"
+        },
+        {
+          "path": "skills/fairy/scripts/astrofairy/_graph.py",
+          "before_sha256": "46a48c19713fadcf0bc8f717ed27a81bd79d67f0cf8b3337a1ada97d9a9e9e15",
+          "bytes": 88478,
+          "sha256": "665d53110489a38b0f10f5d96bbd1ae6ebc1d39d5fffe07ddd566d390ff43bff"
+        },
+        {
+          "path": "skills/fairy/scripts/astrofairy/_library.py",
+          "before_sha256": "59c5e3c6c6a10b8be76d7faf39875b5bae96d036ab9d80250cc02702350198ee",
+          "bytes": 16128,
+          "sha256": "42492ee13484c8cd8f597eed237edc8d3b57c2c5a594973bb334295857d268dd"
+        },
+        {
+          "path": "skills/fairy/scripts/astrofairy/_library_codec.py",
+          "before_sha256": "0415a2b7542a282214bf5469303b6492c5574bdbcb70e2832b4256797c6978ca",
+          "bytes": 22469,
+          "sha256": "cd1d69d9a1376eada704642726a318b74796c456e8175203a7129793a9a3c3e8"
+        },
+        {
+          "path": "skills/fairy/scripts/astrofairy/_library_policy.py",
+          "before_sha256": "dcd5ee9a0e04a040ee6313ffa6665a96eff5759fe486640357c4e2bdc024ef5f",
+          "bytes": 17848,
+          "sha256": "fbfd8a83455bc83a8c41dbf73b5eb1481dd3f061f3510d876f5234bdd3578a5c"
+        },
+        {
+          "path": "skills/fairy/scripts/astrofairy/_process_model.json",
+          "before_sha256": "60f1c3cbcf99dec28109131745c862575b135c451a910df2c4657c7473ffd00f",
+          "bytes": 135695,
+          "sha256": "e0351d52c7794e5d7c2814a99f013527af452407688a3eaacb9dfb1947b9a89d"
+        },
+        {
+          "path": "skills/fairy/scripts/astrofairy/_record_codecs.py",
+          "before_sha256": "cbe91c9b0f04c8e9de51902dcd31a67f04cceebbdd5432fc4a11d4e57dbb1d62",
+          "bytes": 3657,
+          "sha256": "0fb678a2e16fc9319939e03d2882f55156339e9bab292fe37b8c437e7a3c0315"
+        },
+        {
+          "path": "skills/fairy/scripts/astrofairy/tests/test_process_contracts.py",
+          "before_sha256": "141a945bdea7ec08bead70010f60ba0eb7b4ff132a2908ee4c18c6f85f9dcffd",
+          "bytes": 21425,
+          "sha256": "5f1461d87a9874ccb7e1a5e4bef154ce2fcbb55d0fbb69608e69281fe04470b1"
+        },
+        {
+          "path": "skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py",
+          "before": "absent",
+          "bytes": 11882,
+          "sha256": "c7964d0fed75ac80666e6257b87cdec1e51a9bf675f058865234dbebe8c2be32"
+        }
+      ],
+      "sampling_boundary": "Accept this finite singleR1 evidence/declared limits for component; not a claim N2 sampling convergence or full product acceptance. If further sampling is required, same component stays pending.",
+      "observations": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s0/observations-followup.json",
+        "bytes": 1671,
+        "sha256": "9ca873f37b4f6731e2a44a0a18b69b53dc2b591549107934ec168e670825b50c"
+      }
+    },
+    {
+      "gate": "G-AFKG-EX-DISCLOSURE-S1-001",
+      "object": "Authorize only adopted affectedS1 mechanism increment after preceding component acceptance",
+      "request": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s0/next-execution-request.json",
+        "bytes": 5779,
+        "sha256": "3b2d7ed29ef8ed7ee64c39734c9ddda7ae8418f839236d848d46dd5a91aeea74"
+      },
+      "human_readable": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s0/next-execution-request.md",
+        "bytes": 731,
+        "sha256": "3836fe05a0791efa4ed7be93b6638658ed157d54b5c856eff638605c4ddb0e36"
+      },
+      "effects": "OriginalS1v5 current-model graph/transaction/typed roots/operation Budget/backup recovery, new synthetic owned root and existing verified env, exact owner tests/static; full S4 sharing still closed",
+      "not_authorized": "No S2–S6 execution or acceptance, install/network/model/browser/service/HTTP/business data/build/SOURCES regeneration/commit-push-release"
+    }
+  ],
+  "global_context": "Original mainS4 unfinished; old S0–S3 historical accepts retained. Not a new seven-stage restart. Global U01–U08/old23/H local responsibilities remain."
+}

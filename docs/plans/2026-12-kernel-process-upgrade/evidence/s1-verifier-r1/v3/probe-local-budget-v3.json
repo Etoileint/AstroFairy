@@ -1,0 +1,18 @@
+{
+  "name": "probe-local-budget-v3",
+  "argv": "[\"<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python\", \"-B\", \".evaluation/kernel-process/afkg-20261209/s1/verifier-r1/v3/probe_local_budget_v3.py\"]",
+  "cwd": "ASTROFAIRY_ROOT",
+  "environment": {
+    "TMPDIR": ".evaluation/kernel-process/afkg-20261209/s1/verifier-r1/v3/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "interpreter": ".evaluation/kernel-process/afkg-20261209/env/bin/python"
+  },
+  "input_manifest_sha256": "4637c00e2fd8cf350de4347efccec56490e23f947736f9d9f36442da7846c263",
+  "source_inventory": "Exact272 source/snapshot manifest; selected argv and actual import closure as bounded by declared test sources",
+  "started_at_utc": "2026-12-09T11:37:46.988735+00:00",
+  "ended_at_utc": "2026-12-09T11:37:55.926367+00:00",
+  "elapsed_seconds": 8.938248495105654,
+  "exit_code": 0,
+  "stdout": "{\"fresh_home\": \".evaluation/kernel-process/afkg-20261209/s1/verifier-r1/v3/local-budget-home\", \"results\": [{\"limit\": \"read_scopes\", \"operation\": \"resolve-local\", \"code\": \"read_budget\"}, {\"limit\": \"read_scopes\", \"operation\": \"resolve-cut\", \"code\": \"read_budget\"}, {\"limit\": \"read_scopes\", \"operation\": \"query-record\", \"code\": \"read_budget\"}, {\"limit\": \"read_ref_total\", \"operation\": \"resolve-local\", \"code\": \"read_budget\"}, {\"limit\": \"read_ref_total\", \"operation\": \"resolve-cut\", \"code\": \"read_budget\"}, {\"limit\": \"read_ref_total\", \"operation\": \"query-record\", \"code\": \"read_budget\"}, {\"limit\": \"read_commit_bytes\", \"operation\": \"resolve-local\", \"code\": \"read_budget\"}, {\"limit\": \"read_commit_bytes\", \"operation\": \"resolve-cut\", \"code\": \"read_budget\"}, {\"limit\": \"read_commit_bytes\", \"operation\": \"query-record\", \"code\": \"read_budget\"}, {\"cross_scope\": [1, 100, 64], \"outcome\": \"read_budget\"}, {\"cross_scope\": [2, 2, 64], \"outcome\": \"read_budget\"}, {\"cross_scope\": [2, 3, 0], \"outcome\": \"read_budget\"}, {\"cross_scope\": [2, 3, 1], \"outcome\": \"accepted\"}, {\"missing_index\": \"local accepted/full query integrity_failure\"}], \"exact_one_reference_scope_boundary\": \"accepted\", \"grant_or_full_history_not_expanded\": true}\n",
+  "stderr": ""
+}

@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "kind": "executor-final-acceptance-record-check",
+  "recorded_at": "2026-12-08T18:48:18.835015+00:00",
+  "baseline_commit": "83e5806831068a8ad2e06ab599da65c134d3bb01",
+  "branch": "main",
+  "writer": "current AI executor",
+  "maintainer_decision_source": "acceptance.json",
+  "accepted_manifest_sha256": "f5375425739b3bc52fea34d235abb20514aceb8b988f92cc2139ba52f82eac73",
+  "acceptance_sha256": "ec53827c879b168cfc37c0ee152b6d255f80201ef397b6ff1bed6013bf1c022a",
+  "acceptance_document_sha256": "38672585c1dfe18305bdc3cb21a5fcbfcff3b5af72fb9c8314410ae76ecf4485",
+  "accepted_record_manifest_sha256": "55cfae8617e4a01033ea48c004cc959878d2b7b4651203b114e3ba13ef3b4f74",
+  "historical_p5_verification_sha256": "064b4f47058f52e3c112565c15e7ec651c9d8c0989a7550598fff8160b6b31c0",
+  "counts": {
+    "accepted_candidate": 23,
+    "current_p3": 7,
+    "recheck_outputs": 3,
+    "first_p4_inputs": 6,
+    "first_p4_outputs": 7,
+    "first_p3_snapshots": 6,
+    "supplement_p2": 6,
+    "original_p5": 14,
+    "original_source_inventory": 57,
+    "supplement_source_inventory": 18
+  },
+  "design_obligations_settled": 7,
+  "residual_obligations_transferred": 8,
+  "receiver": "AstroFairy maintainer",
+  "cancelled_obligations": 0,
+  "p5_exit_passed": true,
+  "termination_effective": true,
+  "termination_mode": "choice",
+  "evaluation_handoff_accepted": true,
+  "product_and_existing_dev_status": "",
+  "checks": [
+    {
+      "name": "structure",
+      "command": ".venv/bin/python -B -c 'from dev.check import structural_checks; errors = structural_checks(); print(errors); raise SystemExit(bool(errors))'",
+      "exit_code": 0,
+      "output": "[]\n"
+    },
+    {
+      "name": "diff",
+      "command": "git diff --check",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "name": "notes",
+      "command": ".venv/bin/python -B -m dev.notes check",
+      "exit_code": 0,
+      "output": "Developer notes and derived index agree\n"
+    },
+    {
+      "name": "identity",
+      "command": ".venv/bin/python -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nroot=Path('docs/optimization/2026-12-kernel-process-upgrade');g=root/'graph-reconsideration';p=g/'p5';e=p/'evidence'\ndef sha(f):return hashlib.sha256(f.read_bytes()).hexdigest()\ndef read(f):return json.loads(f.read_text(encoding='utf-8'))\nfor folder in [e/'final-input',e/'accepted-record']:\n for row in read(folder/'manifest.json')['files']:\n  assert sha(Path(row['path']))==row['sha256'] and sha(folder/row['snapshot'])==row['sha256']\na=read(e/'acceptance.json');v=read(e/'acceptance-check.json');old=read(e/'verification.json')\nfor key,file in [('accepted_manifest_sha256',e/'final-input/manifest.json'),('acceptance_sha256',e/'acceptance.json'),('acceptance_document_sha256',p/'acceptance.md'),('accepted_record_manifest_sha256',e/'accepted-record/manifest.json'),('historical_p5_verification_sha256',e/'verification.json')]:assert v[key]==sha(file)\nassert a['p5_prior_verification_sha256']==sha(e/'verification.json') and a['acceptance_document_sha256']==sha(p/'acceptance.md')\nassert a['p5_exit_passed'] and a['final_design_accepted'] and a['obligation_receipt_received'] and a['termination_effective']\nassert not old['p5_exit_passed'] and not old['termination_effective']\nassert a['termination_mode']=='choice' and len(a['design_obligations'])==7\nassert [row['id'] for row in a['transferred_obligations']]==[f'U{i:02d}' for i in range(1,9)]\nassert all(row['status']=='transferred' and row['receiver']=='AstroFairy maintainer' and row['remaining_work_unfulfilled'] for row in a['transferred_obligations'])\nassert a['cancelled_obligations']==[] and a['evaluation_handoff']['accepted']\nassert not a['implementation_authorized'] and not a['dependency_installation_authorized'] and not a['commit_push_release_authorized']\nassert v['product_and_existing_dev_status']==''\nprint('Accepted 23-file candidate and acceptance records match; maintainer receipt and choice termination effective, original pending receipt preserved.')\nPY",
+      "exit_code": 0,
+      "output": "Accepted 23-file candidate and acceptance records match; maintainer receipt and choice termination effective, original pending receipt preserved.\n"
+    }
+  ],
+  "limits": "Record/document/byte identity checks only. The maintainer provided final acceptance; executor checks do not substitute for independent arbitration. No product/model/SQL/calibration tests reexecuted, no implementation or dependency installation/commit/push/release; actual remaining obligations remain unfulfilled under maintainer custody."
+}

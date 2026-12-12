@@ -1,0 +1,47 @@
+{
+  "name": "native-delivery-recovery",
+  "argv": [
+    "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "dev.run_tests",
+    "skills/fairy/scripts/astrofairy/tests",
+    "skills/fairy/scripts",
+    "test_delivery_recovery.py"
+  ],
+  "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v6",
+  "environment": {
+    "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v6/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v6/python-cache",
+    "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v6/ruff-cache",
+    "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v6/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v6/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v6",
+    "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v6",
+    "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v6/origin-logs",
+    "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v6",
+    "ORT_DISABLE_TELEMETRY": "1",
+    "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v6/no-real-model"
+  },
+  "real_model_opt_in_removed": false,
+  "started_at_utc": "2026-12-10T02:12:05.964320+00:00",
+  "ended_at_utc": "2026-12-10T02:12:51.773691+00:00",
+  "elapsed_seconds": 45.80939077003859,
+  "timeout_seconds": 600,
+  "timed_out": false,
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_checker_registry_change_keeps_receipt_and_updates_assessment (astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_checker_registry_change_keeps_receipt_and_updates_assessment) ... ok\ntest_close_export_failure_is_committed_and_recoverable (astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_close_export_failure_is_committed_and_recoverable) ... ok\ntest_concurrent_delivery_after_deletion_serializes (astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_concurrent_delivery_after_deletion_serializes) ... ok\ntest_deferred_control_retains_delivery_identity (astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_deferred_control_retains_delivery_identity) ... ok\ntest_expected_sequence_and_export_identity_are_separate (astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_expected_sequence_and_export_identity_are_separate) ... ok\ntest_late_feedback_export_failure_keeps_fact_and_old_bag (astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_late_feedback_export_failure_keeps_fact_and_old_bag) ... ok\ntest_late_tool_observation_export_failure_preserves_observed_status (astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_late_tool_observation_export_failure_preserves_observed_status) ... ok\ntest_next_probe_does_not_create_delivery_paths (astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_next_probe_does_not_create_delivery_paths) ... ok\ntest_post_commit_export_binds_frozen_snapshot_and_next_sees_later_seq (astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_post_commit_export_binds_frozen_snapshot_and_next_sees_later_seq) ... ok\ntest_precommit_failure_is_not_reported_as_committed (astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_precommit_failure_is_not_reported_as_committed) ... ok\ntest_repair_interruption_keeps_old_object_and_recovery (astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_repair_interruption_keeps_old_object_and_recovery) ... ok\ntest_repair_never_follows_a_redirect (astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_repair_never_follows_a_redirect) ... ok\ntest_repair_quarantines_invalid_export_and_preserves_facts (astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_repair_quarantines_invalid_export_and_preserves_facts) ... ok\ntest_restored_closed_task_offers_deliver (astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_restored_closed_task_offers_deliver) ... ok\ntest_self_consistent_replacement_is_not_accepted_as_current (astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_self_consistent_replacement_is_not_accepted_as_current) ... ok\ntest_short_lived_staging_cleanup_does_not_touch_quarantine (astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_short_lived_staging_cleanup_does_not_touch_quarantine) ... ok\ntest_valid_bag_is_reused_not_replaced_by_repair (astrofairy.tests.test_delivery_recovery.DeliveryRecoveryTests.test_valid_bag_is_reused_not_replaced_by_repair) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 44.853s\n\nOK\n",
+  "input": {
+    "manifest_sha256": "dff39c2d78899789a4cb3255f1a17aa99561d28e28b41f296ca958b23631ab60",
+    "sources": 422,
+    "snapshots": 422,
+    "four_sided_preflight": true
+  },
+  "module_origin_logs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-34-51c51631786244e492bfdb0edfc67c1d.json",
+      "sha256": "dcee0ec2ed3222be07b493af1c0f92c7de078e9740f62cc51fa9680eeda37e52"
+    }
+  ],
+  "limits": "Guarded Python origins, not absolute execution/native syscall identity. SDK flag prospective only; old ambient unknown. Fixed native .test-runs in own image is distinct from TMPDIR."
+}

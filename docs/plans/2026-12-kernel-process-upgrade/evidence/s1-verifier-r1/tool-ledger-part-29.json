@@ -1,0 +1,20 @@
+{
+  "artifact_type": "Actual independent command/session returned record; assembly excluded",
+  "object": "AFKG-EX-S1 v1 R1",
+  "index": 29,
+  "started_at_utc": "2026-12-09T11:35:00.203Z",
+  "ended_at_utc": "2026-12-09T11:35:00.325Z",
+  "time_limit_note": "Actual outer orchestration UTC and tool wall/session time; subprocess UTC lives in bound raw native JSON.",
+  "record": {
+    "command": "python3 - <<'PY'\nfrom pathlib import Path\nimport json\np=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v2');m=json.loads((p/'manifest.json').read_text());target={'K1','K2','K8','G01','G02'}\nfor row in m['files']:\n if row['path'].endswith('.json') and ('traceability' in row['path'] or '/convergence-v2/' in row['path'] or '/plan-outputs.json' in row['path']):\n  data=json.loads((p/row['snapshot']).read_text())\n  def walk(value,parts):\n   if isinstance(value,dict):\n    if any(v in target for v in value.values() if isinstance(v,str)):print('EXACT_NORM_ROW',row['path'],'/'.join(parts),json.dumps(value,ensure_ascii=False))\n    for k,v in value.items():walk(v,[*parts,k])\n   elif isinstance(value,list):\n    for i,v in enumerate(value):walk(v,[*parts,str(i)])\n  walk(data,[])\nPY",
+    "workdir": "ASTROFAIRY_ROOT",
+    "started_at": "2026-12-09T11:35:00.203Z",
+    "ended_at": "2026-12-09T11:35:00.325Z",
+    "chunk_id": "2e2813",
+    "wall_time_seconds": 0.000032824,
+    "exit_code": 0,
+    "original_token_count": 436,
+    "output": "EXACT_NORM_ROW docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-traceability.json invariants/0 {\"id\": \"K1\", \"meaning\": \"唯一事实权威\", \"outputs\": [\"O04\", \"O05\", \"O12\", \"O13\", \"O17\"], \"source\": {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md\", \"section\": \"§8\"}}\nEXACT_NORM_ROW docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-traceability.json invariants/1 {\"id\": \"K2\", \"meaning\": \"精确身份/来源与披露分开\", \"outputs\": [\"O01\", \"O04\", \"O05\", \"O11\", \"O13\", \"O14\", \"O17\"], \"source\": {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md\", \"section\": \"§8\"}}\nEXACT_NORM_ROW docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-traceability.json invariants/7 {\"id\": \"K8\", \"meaning\": \"消费恢复同源\", \"outputs\": [\"O05\", \"O06\", \"O09\", \"O11\", \"O13\", \"O14\", \"O16\", \"O17\"], \"source\": {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md\", \"section\": \"§8\"}}\nEXACT_NORM_ROW docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-traceability.json accepted_amendments/7 {\"id\": \"G01\", \"meaning\": \"只读足迹、同cut依赖闭包\", \"outputs\": [\"O04\", \"O05\", \"O06\", \"O11\", \"O13\", \"O16\"], \"source\": {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md\", \"section\": \"§2.2/7\"}}\nEXACT_NORM_ROW docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-traceability.json accepted_amendments/8 {\"id\": \"G02\", \"meaning\": \"每槽唯一及同一前态\", \"outputs\": [\"O04\", \"O07\", \"O13\", \"O16\"], \"source\": {\"path\": \"docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md\", \"section\": \"§2.2\"}}\n"
+  },
+  "command_representation": "Project/external roots use named aliases where present; exact original argv/workdir retained in host tool chunks. Returned text is exactly what tool returned; may have bounded/truncated output. Full child stdout/stderr is separately bound in own native JSON, not inferred from console tail."
+}

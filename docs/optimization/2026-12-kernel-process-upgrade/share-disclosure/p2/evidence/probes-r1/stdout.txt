@@ -1,0 +1,90 @@
+{"environment": {"python": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:39:32) [GCC 14.3.0]", "executable": "/home/HUAWEI/Program/AstroFairy/.evaluation/kernel-process/afkg-20261209/env/bin/python", "platform": "Linux-5.10.97-arm64-desktop-full-aarch64-with-glibc2.28", "sqlite": "3.53.0", "telemetry": "1"}, "fixture": {"name": "probe-guide", "scope": "personal", "kind": "guide", "summary": "Synthetic material only", "tags": ["probe"], "content": "Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. Synthetic instructions. ", "evidence": [{"id": "probe-evidence", "type": "external", "source": "https://example.invalid/synthetic", "note": "EXAMPLE_PRIVATE_NOTE_NOT_REAL"}], "format": 2, "version": 1, "base": null}}
+{
+  "results": [
+    {
+      "id": "X01-whole-representation",
+      "ok": true,
+      "observed": {
+        "same_transport_different_source_whole_digest": [
+          "f899ed445ba537bf0a99726fc39128671bff0a076b5b45c64740a393ad8a72ec",
+          "8e4e08aad2981d5faf25b04ac95aad3ae36f0965211fa8f09be3f15306e2d784"
+        ],
+        "same_body_different_note_transport": [
+          "ae8c95a3d908046c7224f0ad2fd9d11f32211bcd6194d4d2ff6e2d245a580474",
+          "eb7c1dff6f366d07a441538f922747c3b43f0d7dec3f8ae13a5ab64712caf35c"
+        ],
+        "whitespace_normalized": true
+      }
+    },
+    {
+      "id": "X02-rfc-sort-comparison",
+      "ok": true,
+      "observed": {
+        "python_codepoints": [
+          [
+            "0xe000"
+          ],
+          [
+            "0x1f600"
+          ]
+        ],
+        "utf16_codepoints": [
+          [
+            "0x1f600"
+          ],
+          [
+            "0xe000"
+          ]
+        ],
+        "existing_canonical_hex": "7b22ee8080223a312c22f09f9880223a317d",
+        "not_full_jcs_test": true
+      }
+    },
+    {
+      "id": "X03-bounded-preview-owner",
+      "ok": false,
+      "error": "AssertionError('source_unavailable')",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/HUAWEI/Program/AstroFairy/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes.py.source\", line 24, in run\n    result=action(); results.append({\"id\":name,\"ok\":True,\"observed\":result})\n           ^^^^^^^^\n  File \"/home/HUAWEI/Program/AstroFairy/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes.py.source\", line 58, in document\n    assert code==\"permission\",code\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: source_unavailable\n"
+    },
+    {
+      "id": "X04-read-grants-and-command-dedup",
+      "ok": true,
+      "observed": {
+        "task_a": "ac198350e0ab4f80b97e449a56c5ffa9",
+        "task_b": "154727108b22499db66b0ae71be53ecc",
+        "cross_task": "not_found",
+        "cited_task_from_library": "not_found",
+        "package": "1cbb8179180db1282aab1195d9d9380121890c3236550019961d1f2f191b4888",
+        "original_record": {
+          "store": "008a305e1460449fb6c39242554eb857",
+          "commit": "7f9f3960c4a9f44a70a8bfb66fdd2a21cf5226b0b4254852ddbfc10475efc7f6",
+          "key": "decision"
+        },
+        "duplicate": {
+          "record": {
+            "store": "008a305e1460449fb6c39242554eb857",
+            "commit": "7f9f3960c4a9f44a70a8bfb66fdd2a21cf5226b0b4254852ddbfc10475efc7f6",
+            "key": "decision"
+          },
+          "duplicate": true,
+          "original_effective": true
+        },
+        "changed_original": "conflict",
+        "not_share_authority": true
+      }
+    },
+    {
+      "id": "X05-atomic-file-failure",
+      "ok": true,
+      "observed": {
+        "file_sha256": "f899ed445ba537bf0a99726fc39128671bff0a076b5b45c64740a393ad8a72ec",
+        "mode": "0o600",
+        "failed_replace_preserves_original": true,
+        "temporary_removed": true,
+        "not_crash_durability_or_transaction_proof": true
+      }
+    }
+  ],
+  "passed": 4,
+  "total": 5
+}

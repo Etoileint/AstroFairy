@@ -1,0 +1,91 @@
+{
+  "kind": "TARGETED_EXISTING_MECHANISM_SUPPLEMENT",
+  "cases": [
+    {
+      "case": "every-transfer-leaf-affects-whole-hash",
+      "groups": [
+        "T02"
+      ],
+      "leaf_count": 19,
+      "paths": [
+        "/format",
+        "/source_ref",
+        "/ref",
+        "/package/name",
+        "/package/scope",
+        "/package/kind",
+        "/package/summary",
+        "/package/tags/0",
+        "/package/content",
+        "/package/evidence/0/id",
+        "/package/evidence/0/type",
+        "/package/evidence/0/note",
+        "/package/evidence/0/source",
+        "/package/applicability/use_when/0",
+        "/package/dependencies/0",
+        "/package/invalidation/0",
+        "/package/format",
+        "/package/version",
+        "/package/base"
+      ],
+      "limits": "Byte identity only; not every mutation is a valid Package; schemas separately guard validity"
+    },
+    {
+      "case": "actual-control-replay-after-override",
+      "groups": [
+        "T05",
+        "T13"
+      ],
+      "first": {
+        "record": {
+          "store": "17b333837bc8421696f1d490b86ec4f3",
+          "commit": "81b41edfb1dc8779d9a53cce385221004619acf3c101bc418f304b0b778e702f",
+          "key": "decision"
+        },
+        "duplicate": false,
+        "original_effective": true
+      },
+      "second": {
+        "record": {
+          "store": "17b333837bc8421696f1d490b86ec4f3",
+          "commit": "647091aa63c391e2070ea386ed236a621b015d791da1839179c2117a308fbdc1",
+          "key": "decision"
+        },
+        "duplicate": false,
+        "original_effective": true
+      },
+      "replay": {
+        "record": {
+          "store": "17b333837bc8421696f1d490b86ec4f3",
+          "commit": "81b41edfb1dc8779d9a53cce385221004619acf3c101bc418f304b0b778e702f",
+          "key": "decision"
+        },
+        "duplicate": true,
+        "original_effective": false
+      },
+      "same_id_changed_target": "conflict",
+      "new_commits_from_replay": 0,
+      "limits": "Existing choice mechanism, not new disclosure implementation"
+    },
+    {
+      "case": "actual-partial-import-no-fact",
+      "groups": [
+        "T11",
+        "T15"
+      ],
+      "refusal": "invalid",
+      "new_commits": 0
+    },
+    {
+      "case": "actual-wrong-model-restore-refusal",
+      "groups": [
+        "T16",
+        "T18"
+      ],
+      "manifest_file": "manifest.json",
+      "refusal": "invalid",
+      "limits": "Current native model, not future Offer root codec"
+    }
+  ],
+  "product_changes": false
+}

@@ -29,9 +29,11 @@ class StorageErrorTests(WorkshopTest):
         return result
 
     def test_current_format_wrong_events_schema_returns_json_without_traceback(self) -> None:
-        self.workshop.store.connection.executescript("DROP TABLE events; CREATE TABLE events(sensitive TEXT)")
+        self.workshop.store.connection.executescript(
+            "DROP TABLE graph_heads; CREATE TABLE graph_heads(sensitive TEXT)"
+        )
         result = subprocess.run(
-            [sys.executable, "-B", "-m", "astrofairy", "--home", str(self.home), "inspect", "fixture"],
+            [sys.executable, "-B", "-m", "astrofairy", "--home", str(self.home), "inspect", "a" * 32],
             cwd=ROOT,
             capture_output=True,
             text=True,
@@ -41,7 +43,7 @@ class StorageErrorTests(WorkshopTest):
         self.assertEqual(result.returncode, 1)
         self.assertEqual(result.stderr, "")
         data = json.loads(result.stdout)
-        self.assertEqual((data["error"], data["sqlite_name"]), ("storage_failed", "SQLITE_ERROR"))
+        self.assertEqual(data["error"], "integrity_failure")
         self.assertNotIn("sensitive", result.stdout)
         self.assertNotIn("no such column", result.stdout)
 

@@ -1,0 +1,70 @@
+E501 Line too long (116 > 110)
+   --> dev/check_process_viewer.py:195:111
+    |
+193 |             - child_baseline.ru_utime - child_baseline.ru_stime,
+194 |             viewer_maxrss_native_units=children.ru_maxrss,
+195 |             cost_scope="Single exclusively spawned viewer lifetime, including launch, registration, reads and stop",
+    |                                                                                                               ^^^^^^
+196 |         )
+197 |         if result["reader_stop"]["shutdown_unconfirmed"]:
+    |
+
+E501 Line too long (111 > 110)
+   --> dev/check_process_viewer.py:221:111
+    |
+219 |         )
+220 |         argv = [
+221 |             str(arguments.browser_python), "-B", "dev/_process_viewer_browser.py", "--parameters", str(private)
+    |                                                                                                               ^
+222 |         ]
+223 |         child = subprocess.run(argv, env=environment, capture_output=True, timeout=120, check=False)
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py:1:1
+   |
+ 1 | / from __future__ import annotations
+ 2 | |
+ 3 | | import json
+ 4 | | import os
+ 5 | | import unittest
+ 6 | | import socket
+ 7 | | import sqlite3
+ 8 | | import time
+ 9 | | from concurrent.futures import ThreadPoolExecutor
+10 | | from copy import deepcopy
+11 | |
+12 | | from astrofairy import GraphRead
+13 | | from astrofairy._contracts import canonical, digest, task_spec_value
+14 | | from astrofairy._errors import FairyError
+15 | | from astrofairy._viewer_runtime import _control
+16 | | from astrofairy.tests._process_support import captured_pair
+17 | | from astrofairy.tests._process_task_support import ProcessTaskCase
+18 | | from astrofairy.tests._viewer_support import LiveViewer
+   | |_______________________________________________________^
+help: Organize imports
+  |
+4 | import os
+  - import unittest
+5 | import socket
+6 | import sqlite3
+7 | import time
+8 + import unittest
+9 | from concurrent.futures import ThreadPoolExecutor
+  |
+
+SIM117 Use a single `with` statement with multiple contexts instead of nested `with` statements
+   --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_lifecycle.py:346:9
+    |
+344 |       def test_incomplete_connection_cannot_hold_explicit_stop(self) -> None:
+345 |           before = (self.home / "workshop.sqlite3").read_bytes()
+346 | /         with LiveViewer(self.home, self.task) as live:
+347 | |             with socket.create_connection(("127.0.0.1", live.descriptor["port"]), timeout=5) as slow:
+    | |_____________________________________________________________________________________________________^
+348 |                   slow.sendall(b"GET /v1/frame HTTP/1.1\r\nHost:")
+349 |                   start = time.monotonic()
+    |
+help: Combine `with` statements
+
+Found 4 errors.
+[*] 1 fixable with `--fix`.

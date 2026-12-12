@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "B-IN-01-plan-load-policy-v1",
+  "object": "AFKG-PL-001 v1",
+  "required_by_role": {
+    "executor": [
+      "authorized external router",
+      "awm/SKILL.md",
+      "awm/PROTOCOL.md",
+      "awm/FORMATS.md",
+      "awm-executor/SKILL.md",
+      "awm/TASKBOOK-TEMPLATE.md"
+    ],
+    "verifier": [
+      "authorized external router",
+      "awm/SKILL.md",
+      "awm/PROTOCOL.md",
+      "awm/FORMATS.md",
+      "awm-verifier/SKILL.md",
+      "awm/TASKBOOK-TEMPLATE.md"
+    ],
+    "recorder": [
+      "CLAUDE.md",
+      ".claude/skills/awm/SKILL.md",
+      ".claude/skills/awm/PROTOCOL.md",
+      ".claude/skills/awm/FORMATS.md"
+    ]
+  },
+  "current_receipts": {
+    "executor": "artifacts/plan-executor-load.json",
+    "verifier": "artifacts/plan-verifier-load.json",
+    "recorder": "artifacts/recorder-selection-gate-receipt.json"
+  },
+  "historical_full_load_receipts": {
+    "executor": "artifacts/executor-load.json",
+    "verifier": "artifacts/verifier-load.json",
+    "recorder": "artifacts/recorder-load.json"
+  },
+  "new_conditional_sources": "Taskbook template v0.2 original full reading for executor and verifier in their current receipts",
+  "method_versions": {
+    "protocol": "v1.2.0",
+    "record_family": "v0.2",
+    "taskbook_template": "v0.2"
+  },
+  "check": "Each of16 role-required sources must match actual original source and role full-load evidence; current/historical receipts admitted to exact manifest. Conditional template actual new full-read required. Missing/changed/unadmitted source or receipt blocks submission.",
+  "limits": "Bounded stage check only; generic repeatable check implementation still O03/S0 mechanical plan, no completed permanent gate claim."
+}

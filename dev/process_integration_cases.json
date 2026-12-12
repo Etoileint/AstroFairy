@@ -1,0 +1,417 @@
+{
+  "format": 1,
+  "native_cases": [
+    "astrofairy.tests.test_process_plan.ProcessPlanTests.test_empty_library_requires_an_explicit_plan_and_confirmation",
+    "astrofairy.tests.test_process_interaction.ProcessInteractionTests.test_idempotency_precedes_stale_guards_but_rejects_changed_input",
+    "astrofairy.tests.test_process_graph.ProcessGraphTests.test_simultaneous_connections_have_exactly_one_cas_winner",
+    "astrofairy.tests.test_process_graph.ProcessGraphTests.test_cross_batch_endpoint_kind_owner_and_old_anchor_fail_atomically",
+    "astrofairy.tests.test_process_diagnosis.ProcessDiagnosisTests.test_text_and_graph_share_exact_fixed_cut_problem_basis_without_writes",
+    "astrofairy.tests.test_process_interaction.ProcessInteractionTests.test_historical_answer_does_not_clear_a_replacement_question",
+    "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_pages_stay_on_the_same_cut_after_new_commits_and_bind_query_and_context",
+    "astrofairy.tests.test_process_library.ProcessLibraryTests.test_adoption_does_not_activate_and_birth_pins_exact_user_source",
+    "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_source_mutation_after_cursor_is_still_rechecked",
+    "astrofairy.tests.test_process_disclosure.DisclosureMechanismTests.test_public_control_preflight_and_commit_share_one_cumulative_budget",
+    "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_work_budget_covers_history_and_footprints_and_is_shared_through_projection",
+    "astrofairy.tests.test_process_graph.ProcessGraphTests.test_new_identity_and_schema_have_one_fact_authority",
+    "astrofairy.tests.test_process_identity.ProcessIdentityTests.test_management_identity_document_never_enters_task_only_read_scope",
+    "astrofairy.tests.test_process_work.ProcessWorkTests.test_model_call_requires_exact_context_and_report_keeps_original_plan",
+    "astrofairy.tests.test_process_interaction.ProcessInteractionTests.test_mixed_context_control_compares_one_prestate_then_changes_agreement",
+    "astrofairy.tests.test_process_work.ProcessWorkTests.test_context_read_cannot_create_formal_outputs",
+    "astrofairy.tests.test_process_diagnosis.ProcessDiagnosisTests.test_ordinary_model_diagnosis_does_not_resolve_a_failed_review",
+    "astrofairy.tests.test_process_codecs.ProcessCodecTests.test_local_history_and_full_root_verification_use_the_same_input_codec",
+    "astrofairy.tests.test_process_viewer_lifecycle.ProcessViewerLifecycleTests.test_explicit_stop_and_restart_change_all_credentials_without_changing_task"
+  ],
+  "coverage": {
+    "R01": {
+      "evidence": [
+        "X01",
+        "X02",
+        "K1"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "R02": {
+      "evidence": [
+        "T01",
+        "T05",
+        "K2"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "R03": {
+      "evidence": [
+        "T01",
+        "T04"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "R04": {
+      "evidence": [
+        "T03",
+        "T04",
+        "T06"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "R05": {
+      "evidence": [
+        "T02",
+        "T03",
+        "T07"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "R06": {
+      "evidence": [
+        "T01",
+        "T06",
+        "T08"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "R07": {
+      "evidence": [
+        "T03",
+        "T07"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "R08": {
+      "evidence": [
+        "T07",
+        "T08"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "R09": {
+      "evidence": [
+        "T09",
+        "T11"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "R10": {
+      "evidence": [
+        "T09"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope",
+      "additional_canonical_evidence": {
+        "execution_channel": "Current source-bound complete runtime owner suite; separate from the selected TT2 native subset. Caller must bind the actual canonical receipt.",
+        "cases": [
+          "astrofairy.tests.test_process_identity.ProcessIdentityTests.test_identity_distinguishes_current_experience_and_task_pins_without_writes",
+          "astrofairy.tests.test_process_library.ProcessLibraryTests.test_new_version_and_family_disable_do_not_inherit_permission",
+          "astrofairy.tests.test_process_library.ProcessLibraryTests.test_revoke_then_enable_does_not_resurrect_activation"
+        ]
+      }
+    },
+    "R11": {
+      "evidence": [
+        "T08",
+        "T12",
+        "T13"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "R12": {
+      "evidence": [
+        "T06",
+        "T10",
+        "T11"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "R13": {
+      "evidence": [
+        "T04",
+        "T14"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "R14": {
+      "evidence": [
+        "T08",
+        "T12"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "R15": {
+      "evidence": [
+        "T13",
+        "T14"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "T01": {
+      "evidence": [
+        "combined",
+        "astrofairy.tests.test_process_graph.ProcessGraphTests.test_new_identity_and_schema_have_one_fact_authority"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "T02": {
+      "evidence": [
+        "astrofairy.tests.test_process_plan.ProcessPlanTests.test_empty_library_requires_an_explicit_plan_and_confirmation"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "T03": {
+      "evidence": [
+        "astrofairy.tests.test_process_interaction.ProcessInteractionTests.test_idempotency_precedes_stale_guards_but_rejects_changed_input",
+        "astrofairy.tests.test_process_graph.ProcessGraphTests.test_simultaneous_connections_have_exactly_one_cas_winner",
+        "astrofairy.tests.test_process_interaction.ProcessInteractionTests.test_mixed_context_control_compares_one_prestate_then_changes_agreement"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "T04": {
+      "evidence": [
+        "combined",
+        "astrofairy.tests.test_process_work.ProcessWorkTests.test_model_call_requires_exact_context_and_report_keeps_original_plan"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "T05": {
+      "evidence": [
+        "astrofairy.tests.test_process_graph.ProcessGraphTests.test_cross_batch_endpoint_kind_owner_and_old_anchor_fail_atomically",
+        "astrofairy.tests.test_process_diagnosis.ProcessDiagnosisTests.test_text_and_graph_share_exact_fixed_cut_problem_basis_without_writes"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "T06": {
+      "evidence": [
+        "combined",
+        "astrofairy.tests.test_process_interaction.ProcessInteractionTests.test_historical_answer_does_not_clear_a_replacement_question"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "T07": {
+      "evidence": [
+        "astrofairy.tests.test_process_diagnosis.ProcessDiagnosisTests.test_text_and_graph_share_exact_fixed_cut_problem_basis_without_writes",
+        "browser"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "T08": {
+      "evidence": [
+        "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_pages_stay_on_the_same_cut_after_new_commits_and_bind_query_and_context",
+        "astrofairy.tests.test_process_viewer_lifecycle.ProcessViewerLifecycleTests.test_explicit_stop_and_restart_change_all_credentials_without_changing_task"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "T09": {
+      "evidence": [
+        "combined",
+        "astrofairy.tests.test_process_library.ProcessLibraryTests.test_adoption_does_not_activate_and_birth_pins_exact_user_source"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "T10": {
+      "evidence": [
+        "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_source_mutation_after_cursor_is_still_rechecked",
+        "astrofairy.tests.test_process_identity.ProcessIdentityTests.test_management_identity_document_never_enters_task_only_read_scope",
+        "browser"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "T11": {
+      "evidence": [
+        "combined",
+        "astrofairy.tests.test_process_disclosure.DisclosureMechanismTests.test_public_control_preflight_and_commit_share_one_cumulative_budget"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "T12": {
+      "evidence": [
+        "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_work_budget_covers_history_and_footprints_and_is_shared_through_projection",
+        "browser"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "T13": {
+      "evidence": [
+        "artifacts",
+        "browser"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "T14": {
+      "evidence": [
+        "combined",
+        "astrofairy.tests.test_process_codecs.ProcessCodecTests.test_local_history_and_full_root_verification_use_the_same_input_codec",
+        "retained_recovery"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "X01": {
+      "evidence": [
+        "description_extension"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "X02": {
+      "evidence": [
+        "combined"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "X03": {
+      "evidence": [
+        "combined"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "X04": {
+      "evidence": [
+        "astrofairy.tests.test_process_interaction.ProcessInteractionTests.test_mixed_context_control_compares_one_prestate_then_changes_agreement",
+        "astrofairy.tests.test_process_library.ProcessLibraryTests.test_adoption_does_not_activate_and_birth_pins_exact_user_source"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "X05": {
+      "evidence": [
+        "combined",
+        "astrofairy.tests.test_process_codecs.ProcessCodecTests.test_local_history_and_full_root_verification_use_the_same_input_codec"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope",
+      "additional_canonical_evidence": {
+        "execution_channel": "Current source-bound complete runtime owner suite; separate from the selected TT2 native subset. Caller must bind the actual canonical receipt.",
+        "cases": [
+          "astrofairy.tests.test_process_identity.ProcessIdentityTests.test_identity_distinguishes_current_experience_and_task_pins_without_writes",
+          "astrofairy.tests.test_process_library.ProcessLibraryTests.test_new_version_and_family_disable_do_not_inherit_permission",
+          "astrofairy.tests.test_process_library.ProcessLibraryTests.test_revoke_then_enable_does_not_resurrect_activation"
+        ]
+      }
+    },
+    "X06": {
+      "evidence": [
+        "combined"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "K1": {
+      "evidence": [
+        "astrofairy.tests.test_process_graph.ProcessGraphTests.test_new_identity_and_schema_have_one_fact_authority"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "K2": {
+      "evidence": [
+        "astrofairy.tests.test_process_graph.ProcessGraphTests.test_cross_batch_endpoint_kind_owner_and_old_anchor_fail_atomically",
+        "astrofairy.tests.test_process_identity.ProcessIdentityTests.test_management_identity_document_never_enters_task_only_read_scope"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "K3": {
+      "evidence": [
+        "astrofairy.tests.test_process_work.ProcessWorkTests.test_model_call_requires_exact_context_and_report_keeps_original_plan"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "K4": {
+      "evidence": [
+        "combined"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "K5": {
+      "evidence": [
+        "astrofairy.tests.test_process_interaction.ProcessInteractionTests.test_mixed_context_control_compares_one_prestate_then_changes_agreement",
+        "astrofairy.tests.test_process_codecs.ProcessCodecTests.test_local_history_and_full_root_verification_use_the_same_input_codec"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "K6": {
+      "evidence": [
+        "astrofairy.tests.test_process_plan.ProcessPlanTests.test_empty_library_requires_an_explicit_plan_and_confirmation",
+        "astrofairy.tests.test_process_work.ProcessWorkTests.test_context_read_cannot_create_formal_outputs"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "K7": {
+      "evidence": [
+        "astrofairy.tests.test_process_diagnosis.ProcessDiagnosisTests.test_ordinary_model_diagnosis_does_not_resolve_a_failed_review"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "K8": {
+      "evidence": [
+        "astrofairy.tests.test_process_codecs.ProcessCodecTests.test_local_history_and_full_root_verification_use_the_same_input_codec",
+        "retained_recovery"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "F01": {
+      "evidence": [
+        "retained_recovery",
+        "astrofairy.tests.test_process_graph.ProcessGraphTests.test_cross_batch_endpoint_kind_owner_and_old_anchor_fail_atomically"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "F02": {
+      "evidence": [
+        "astrofairy.tests.test_process_interaction.ProcessInteractionTests.test_mixed_context_control_compares_one_prestate_then_changes_agreement"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "F03": {
+      "evidence": [
+        "astrofairy.tests.test_process_work.ProcessWorkTests.test_model_call_requires_exact_context_and_report_keeps_original_plan"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "F04": {
+      "evidence": [
+        "astrofairy.tests.test_process_interaction.ProcessInteractionTests.test_historical_answer_does_not_clear_a_replacement_question",
+        "combined"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "F05": {
+      "evidence": [
+        "astrofairy.tests.test_process_identity.ProcessIdentityTests.test_management_identity_document_never_enters_task_only_read_scope",
+        "combined"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "F06": {
+      "evidence": [
+        "astrofairy.tests.test_process_library.ProcessLibraryTests.test_adoption_does_not_activate_and_birth_pins_exact_user_source"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "F07": {
+      "evidence": [
+        "astrofairy.tests.test_process_viewer_lifecycle.ProcessViewerLifecycleTests.test_explicit_stop_and_restart_change_all_credentials_without_changing_task",
+        "browser"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope"
+    },
+    "G01": {
+      "evidence": [
+        "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_pages_stay_on_the_same_cut_after_new_commits_and_bind_query_and_context",
+        "astrofairy.tests.test_process_codecs.ProcessCodecTests.test_local_history_and_full_root_verification_use_the_same_input_codec"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope",
+      "additional_canonical_evidence": {
+        "execution_channel": "Current source-bound complete runtime owner suite; separate from the selected TT2 native subset. Caller must bind the actual canonical receipt.",
+        "cases": [
+          "astrofairy.tests.test_process_graph.ProcessGraphTests.test_two_connections_conflict_and_read_only_footprint_does_not_advance",
+          "astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_impossible_cross_scope_read_prestates_cannot_authenticate_a_complete_history"
+        ]
+      }
+    },
+    "G02": {
+      "evidence": [
+        "astrofairy.tests.test_process_graph.ProcessGraphTests.test_simultaneous_connections_have_exactly_one_cas_winner",
+        "astrofairy.tests.test_process_graph.ProcessGraphTests.test_cross_batch_endpoint_kind_owner_and_old_anchor_fail_atomically"
+      ],
+      "semantic_sufficiency": "Requires independent review within declared finite scope",
+      "additional_canonical_evidence": {
+        "execution_channel": "Current source-bound complete runtime owner suite; separate from the selected TT2 native subset. Caller must bind the actual canonical receipt.",
+        "cases": [
+          "astrofairy.tests.test_process_contracts.ProcessContractTests.test_original_member_delivery_values_and_head_union_remain_representable"
+        ]
+      }
+    }
+  },
+  "scope": "Real source-bound native owner counterexamples plus separate SDK compound/description extension/recovery/browser/artifact observations; no human usability/model/other-platform inference"
+}

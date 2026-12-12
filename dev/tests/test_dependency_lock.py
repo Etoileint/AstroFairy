@@ -61,7 +61,7 @@ def _tree(temporary: str) -> Path:
 class DependencyLockTests(unittest.TestCase):
     def test_committed_locks_and_diagnostics_match_official_snapshots(self) -> None:
         summary = check(ROOT)
-        self.assertEqual(summary, {"profiles": {"core": 10, "search": 41}})
+        self.assertEqual(summary, {"profiles": {"core": 11, "search": 41}})
         search = (ROOT / "skills/fairy/scripts/requirements-search.lock").read_text(encoding="utf-8")
         self.assertIn("colorama==0.4.6 ; sys_platform == 'win32'", search)
         self.assertIn("win32-setctime==1.2.1 ; sys_platform == 'win32'", search)
@@ -229,7 +229,7 @@ class DependencyLockTests(unittest.TestCase):
             finally:
                 os.chdir(previous)
             self.assertFalse(marker.exists())
-            self.assertEqual(command[:2], [sys.executable, "-I"])
+            self.assertEqual(command[:3], [sys.executable, "-I", "-B"])
             self.assertIn("-m", command)
 
     def test_tool_digest_follows_upstream_resolution_in_an_isolated_venv(self) -> None:
@@ -244,7 +244,7 @@ class DependencyLockTests(unittest.TestCase):
             python = Path(builder.ensure_directories(prefix).env_exec_cmd)
             purelib = Path(
                 subprocess.check_output(
-                    [str(python), "-I", "-c", "import sysconfig; print(sysconfig.get_path('purelib'))"],
+                    [str(python), "-I", "-B", "-c", "import sysconfig; print(sysconfig.get_path('purelib'))"],
                     text=True,
                     encoding="utf-8",
                 ).strip()
@@ -258,7 +258,7 @@ class DependencyLockTests(unittest.TestCase):
                 executable = _uv_executable(command)
                 digest = _uv_executable_digest(command)
             actual = subprocess.run(
-                [str(python), "-I", "-c", "import uv; print(uv.find_uv_bin())"],
+                [str(python), "-I", "-B", "-c", "import uv; print(uv.find_uv_bin())"],
                 capture_output=True,
                 text=True,
                 check=True,

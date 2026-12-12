@@ -1,0 +1,653 @@
+{
+  "format": 1,
+  "captured_at_utc": "2026-12-08T23:21:00.248870+00:00",
+  "objects": [
+    "AFKG-MS-S0 v1",
+    "AFKG-MS-S1 v1",
+    "AFKG-MS-S2 v1",
+    "AFKG-MS-S3 v1",
+    "AFKG-MS-S4 v1",
+    "AFKG-MS-S5 v1",
+    "AFKG-MS-S6 v1"
+  ],
+  "criteria": "MS-C01-MS-C12 v1 each plus per-step checks",
+  "state": "frozen mechanical plan review input, no individual slice user gate or convergence/execution",
+  "allowed_read_files": [
+    "AGENTS.md",
+    "CONTRIBUTING.md",
+    "README.md",
+    "governance.toml",
+    "pyproject.toml",
+    "requirements-dev.lock",
+    "dev/check.py",
+    "MANIFEST.in",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical/README.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical/S0.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical/S1.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical/S2.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical/S3.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical/S4.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical/S5.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical/S6.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical/command-fields.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical/contracts.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical/domain-fields.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical/resources.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical/slice-index.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical/test-tools.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/slices-review-task.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/producer-slices-v1-receipt.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/role-appointment.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-gate-approval.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/total-plan-v2.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-outputs.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-traceability.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-review-response.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/technical-selection.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/selection-sources.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/selection-observation-handoff.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/executor-load.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/verifier-load.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-load.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-executor-load.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/slices-executor-load.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/slices-verifier-load.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-plan-gate-receipt.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-slices-intake-receipt.json",
+    "docs/plans/2026-12-kernel-process-upgrade/evidence/slices-loading-policy.json",
+    "docs/plans/2026-12-kernel-process-upgrade/evidence/slices-sources/browser-test-tool.json",
+    "docs/plans/2026-12-kernel-process-upgrade/evidence/plan-ready-input/manifest.json",
+    "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md",
+    "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/definitions.md",
+    "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/comparison.md",
+    "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/consumers-and-verification.md",
+    "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/limits.json",
+    "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/acceptance.md",
+    "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/evidence/acceptance.json",
+    "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/implementation-plan.md",
+    "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/closure.md",
+    "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/evidence/final-input/manifest.json",
+    "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+    "docs/optimization/2026-12-kernel-process-upgrade/research.md",
+    "docs/optimization/2026-12-kernel-process-upgrade/architecture.md",
+    "docs/optimization/2026-12-kernel-process-upgrade/consumers.md",
+    "docs/optimization/2026-12-kernel-process-upgrade/verification-plan.md",
+    "skills/fairy/scripts/astrofairy/__init__.py",
+    "skills/fairy/scripts/astrofairy/_version.py",
+    "skills/fairy/scripts/astrofairy/_contracts.py",
+    "skills/fairy/scripts/astrofairy/_store.py",
+    "skills/fairy/scripts/astrofairy/_kernel.py",
+    "skills/fairy/scripts/astrofairy/_runtime.py",
+    "skills/fairy/scripts/astrofairy/_cli.py",
+    "skills/fairy/scripts/astrofairy/_library.py",
+    "skills/fairy/scripts/astrofairy/_search.py",
+    "skills/fairy/scripts/astrofairy/_capabilities.py",
+    "skills/fairy/scripts/astrofairy/_maintenance.py",
+    "skills/fairy/scripts/astrofairy/_documents.py",
+    "skills/fairy/scripts/astrofairy/_presentation.py",
+    "skills/fairy/scripts/astrofairy/_limits.py",
+    "dev/run_tests.py",
+    "dev/sync_metadata.py",
+    "dev/lock_dependencies.py",
+    "dev/package_skill.py",
+    "dev/check_installation.py",
+    "dev/verify_recovery.py",
+    "dev/dependency-profiles.toml",
+    "docs/plans/2026-12-kernel-process-upgrade/records/items.md",
+    "docs/plans/2026-12-kernel-process-upgrade/records/assignments.md",
+    "docs/plans/2026-12-kernel-process-upgrade/records/gates.md",
+    "docs/plans/2026-12-kernel-process-upgrade/records/trace.md"
+  ],
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "snapshot": "001-AGENTS.md.source",
+      "bytes": 3438,
+      "sha256": "304331adf8d58b222040e8f5a601734fc4df684bf8e5346e446758d82526b2c5"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "snapshot": "002-CONTRIBUTING.md.source",
+      "bytes": 12736,
+      "sha256": "feb8b5aaf6e7310967022d3bf078fe03687802f69b56ae357ac0128b088a7d33"
+    },
+    {
+      "path": "README.md",
+      "snapshot": "003-README.md.source",
+      "bytes": 14485,
+      "sha256": "e6a084859b9f30ddafd68e5a673fcbd99c2c23b1050327977df5e05f6ac0d938"
+    },
+    {
+      "path": "governance.toml",
+      "snapshot": "004-governance.toml.source",
+      "bytes": 846,
+      "sha256": "7ce3886675f86d3141b106a767756ee620d71644e91155f8189eae9b81d29757"
+    },
+    {
+      "path": "pyproject.toml",
+      "snapshot": "005-pyproject.toml.source",
+      "bytes": 3016,
+      "sha256": "45e7817f409863fdfe7d69063fbbd3a8e6f5de50df938f3c9b16c0e1a65384be"
+    },
+    {
+      "path": "requirements-dev.lock",
+      "snapshot": "006-requirements-dev.lock.source",
+      "bytes": 468,
+      "sha256": "d2a1324257b3e6bc79d2cbcb9c0898eb44f5d3439a690f84c41d66a47a0350ed"
+    },
+    {
+      "path": "dev/check.py",
+      "snapshot": "007-check.py.source",
+      "bytes": 3969,
+      "sha256": "bc6065abe3f2554a6c5aa2aa13b7399004e4a8426abeacc920a1a61947515da6"
+    },
+    {
+      "path": "MANIFEST.in",
+      "snapshot": "008-MANIFEST.in.source",
+      "bytes": 437,
+      "sha256": "af9308ae5f468cf499d3a3b4a11a64454b7eb1412a95b359a7734f26c549de79"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical/README.md",
+      "snapshot": "009-README.md.source",
+      "bytes": 8978,
+      "sha256": "8160c9215a6f67b730a4bcfacff6b79f66c6ab4dbb06ed47bd93d3726e1215cd"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical/S0.md",
+      "snapshot": "010-S0.md.source",
+      "bytes": 6160,
+      "sha256": "77e9a8286e6a0a585b55669f0ad4f9b60f7cf9cb3764e48ed3c008417080eead"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical/S1.md",
+      "snapshot": "011-S1.md.source",
+      "bytes": 5577,
+      "sha256": "956bf8a409eb26f40f7b2ce59ed47006e092f946337ddc267bb4364937cd10cf"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical/S2.md",
+      "snapshot": "012-S2.md.source",
+      "bytes": 6050,
+      "sha256": "71626b0e4787355081f576daffb017fbaa16b7dbb667faec141a6abb439ae211"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical/S3.md",
+      "snapshot": "013-S3.md.source",
+      "bytes": 5227,
+      "sha256": "34fe2ce922d0948ccd2c634ed333b2dfd69200687a16bd1013e2bcc2f300f002"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical/S4.md",
+      "snapshot": "014-S4.md.source",
+      "bytes": 5397,
+      "sha256": "de544b1895ef54f00288cae235fd7da5b353db5c8b828e2eff064ba9c54f6850"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical/S5.md",
+      "snapshot": "015-S5.md.source",
+      "bytes": 5648,
+      "sha256": "a2a6806461a3c107ed551ee016c13a4e00fe8a39cd6f2bc61888d0a34a82e1d4"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical/S6.md",
+      "snapshot": "016-S6.md.source",
+      "bytes": 6132,
+      "sha256": "26b774c436799be4684f1d63d75164d9b401c7dc5e6538494c4990aade60c584"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical/command-fields.json",
+      "snapshot": "017-command-fields.json.source",
+      "bytes": 6932,
+      "sha256": "a5f479ab177a2f327fa2d5bdbc36686ebc2f8e82984d8ef0bd337dabaabc8c2e"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical/contracts.md",
+      "snapshot": "018-contracts.md.source",
+      "bytes": 20422,
+      "sha256": "2bb5e75843fd48e01997482760ab9a3178383d239ea439dab6559a85cfbd454b"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical/domain-fields.json",
+      "snapshot": "019-domain-fields.json.source",
+      "bytes": 18363,
+      "sha256": "f3efe6022f6ba0c80f32d4d0ce63f5d787a1a1c1589bbe920a06068bcfccb12b"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical/resources.json",
+      "snapshot": "020-resources.json.source",
+      "bytes": 2722,
+      "sha256": "1e0dd73380d517dde4e56ed0e79812468a8b63098768b0c23d8c2f6c6b2f8b06"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical/slice-index.json",
+      "snapshot": "021-slice-index.json.source",
+      "bytes": 5454,
+      "sha256": "aa7d3675244cfced5cf83717cc3e509777315ce1a39b9b44f1edda5f1ba93c48"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical/test-tools.md",
+      "snapshot": "022-test-tools.md.source",
+      "bytes": 3620,
+      "sha256": "27725ad9d4306dbb8f08716816f66845d9b41b48c86df77ea67a903b82899080"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/slices-review-task.md",
+      "snapshot": "023-slices-review-task.md.source",
+      "bytes": 5309,
+      "sha256": "dd6cd040094b278384a0347fac01aea1111ea161cd90cbff542e832337eefaa4"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/producer-slices-v1-receipt.json",
+      "snapshot": "024-producer-slices-v1-receipt.json.source",
+      "bytes": 4161,
+      "sha256": "01322b49d17f3acd92eafc9997c53b1e5a019032e2e11d78c43b2e948921a246"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/role-appointment.json",
+      "snapshot": "025-role-appointment.json.source",
+      "bytes": 1245,
+      "sha256": "4dff04afaccb3437f1e9df705eeacee1ec8bb7f5fa748b3f4cfa58ee62ee41dc"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-gate-approval.json",
+      "snapshot": "026-plan-gate-approval.json.source",
+      "bytes": 1449,
+      "sha256": "b0c841ca5472b55345e76fe99f318b8c98b3e2383ac94680a84ef2e323c1ba56"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/total-plan-v2.md",
+      "snapshot": "027-total-plan-v2.md.source",
+      "bytes": 22034,
+      "sha256": "b07655bd38bdb3c607028dd4172ad46fcc68bd9e6c98c828d450603b52c71216"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-outputs.json",
+      "snapshot": "028-plan-outputs.json.source",
+      "bytes": 15555,
+      "sha256": "63ff1faccba9ebc00895677094759d1168778aa265918840c080a6680ae846bb"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-traceability.json",
+      "snapshot": "029-plan-traceability.json.source",
+      "bytes": 19451,
+      "sha256": "da55ff78a88b32f3467208749c92a8b17232bba94ba9f761ecbc64a6a6386144"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-review-response.md",
+      "snapshot": "030-plan-review-response.md.source",
+      "bytes": 1104,
+      "sha256": "e89bc77d917667f2d49b4bef9844bea69d9a8221360ffb45e702a557b5019478"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/technical-selection.md",
+      "snapshot": "031-technical-selection.md.source",
+      "bytes": 19401,
+      "sha256": "6853399a6ebe795a92bd9658e567497b69c33a30eb308243c4fdda7040206497"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/selection-sources.md",
+      "snapshot": "032-selection-sources.md.source",
+      "bytes": 7161,
+      "sha256": "17bfecc2097ff02b01cd417c51c16f041752993ff10f501e0143c8cb48019dd8"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/selection-observation-handoff.md",
+      "snapshot": "033-selection-observation-handoff.md.source",
+      "bytes": 1928,
+      "sha256": "cd06e575ce43cdf6e64a6c6bedd0529bcf2f825b38008fc43fbb8cf10f2910ac"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/executor-load.json",
+      "snapshot": "034-executor-load.json.source",
+      "bytes": 2862,
+      "sha256": "2e5f2174624ab62d9196e7483c21fff6d432ee7f09615441ac2395f0b4eab986"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/verifier-load.json",
+      "snapshot": "035-verifier-load.json.source",
+      "bytes": 3272,
+      "sha256": "c15fa20d0a6d8dbabd77e947cd91b27a78df67985490e7a598398214ad52de6d"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-load.json",
+      "snapshot": "036-recorder-load.json.source",
+      "bytes": 2766,
+      "sha256": "07356b2b9ba5b43707b26daa294ca995b0e5c18294b88102b207216c800c5dcf"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-executor-load.json",
+      "snapshot": "037-plan-executor-load.json.source",
+      "bytes": 2371,
+      "sha256": "d418f44feb9f804c39a6ac8893cb405127ce4ae99e06f4da250bbfba50fe13f9"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/slices-executor-load.json",
+      "snapshot": "038-slices-executor-load.json.source",
+      "bytes": 2780,
+      "sha256": "e94cd019abef94e1f8bdbb183d10add6b4e8b2a50ae85639d967a9fd5530d62b"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/slices-verifier-load.json",
+      "snapshot": "039-slices-verifier-load.json.source",
+      "bytes": 6197,
+      "sha256": "4e1614cc3116ff712e6a0d58e2e8c1aaee93fd9192946b181d83dc303714e99d"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-plan-gate-receipt.json",
+      "snapshot": "040-recorder-plan-gate-receipt.json.source",
+      "bytes": 13790,
+      "sha256": "d758e22378681b66c71d383f885eba68c5cbce95a095952fd57590464efdb654"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-slices-intake-receipt.json",
+      "snapshot": "041-recorder-slices-intake-receipt.json.source",
+      "bytes": 13516,
+      "sha256": "f4944754e4779daae053622936d286489c0c89bab02f014a05a9118e8ec49707"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/slices-loading-policy.json",
+      "snapshot": "042-slices-loading-policy.json.source",
+      "bytes": 1726,
+      "sha256": "92bb23278526cb18c16e911fe76f97190e8d81092872410105b7b8379c0834a4"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/slices-sources/browser-test-tool.json",
+      "snapshot": "043-browser-test-tool.json.source",
+      "bytes": 5666,
+      "sha256": "0b81756eb37441481fa966127e7b89db08179d9fabe206b67f80d3da08f79aa0"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/plan-ready-input/manifest.json",
+      "snapshot": "044-manifest.json.source",
+      "bytes": 9821,
+      "sha256": "ed60d4ee214cf90fed29f3219ad9656d043c8a8b6f40cf4ae6402a6ea9de9d1a"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md",
+      "snapshot": "045-architecture.md.source",
+      "bytes": 22983,
+      "sha256": "aa10187d7f7260dfdb18d4481f7a64939f0673a39c3fddf3426f5d446a0efd4c"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/definitions.md",
+      "snapshot": "046-definitions.md.source",
+      "bytes": 9547,
+      "sha256": "38b7134fa73c6ff9e38bffab623d62f9bf78f7de73ff9d8abaec9af34aa89d26"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/comparison.md",
+      "snapshot": "047-comparison.md.source",
+      "bytes": 8337,
+      "sha256": "501d754d83b81414e0542b786045e19c0d39964ab8e1602024fe05f982d58f24"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/consumers-and-verification.md",
+      "snapshot": "048-consumers-and-verification.md.source",
+      "bytes": 10793,
+      "sha256": "5da19e6d1d4d6b6df838b9b158ceca78e3de253f15a90a4c8410c4bede3359b2"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/limits.json",
+      "snapshot": "049-limits.json.source",
+      "bytes": 1352,
+      "sha256": "063891ea638ac348f26a39b60aaf49e4cc74afbcb7b37f2a205db6ff27f7f099"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/acceptance.md",
+      "snapshot": "050-acceptance.md.source",
+      "bytes": 6303,
+      "sha256": "38672585c1dfe18305bdc3cb21a5fcbfcff3b5af72fb9c8314410ae76ecf4485"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/evidence/acceptance.json",
+      "snapshot": "051-acceptance.json.source",
+      "bytes": 7361,
+      "sha256": "ec53827c879b168cfc37c0ee152b6d255f80201ef397b6ff1bed6013bf1c022a"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/implementation-plan.md",
+      "snapshot": "052-implementation-plan.md.source",
+      "bytes": 9755,
+      "sha256": "12513f210bf59bdca80177d2031619f23941f0e66d7d46ed022ffa868006f319"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/closure.md",
+      "snapshot": "053-closure.md.source",
+      "bytes": 10630,
+      "sha256": "c7fa3f4a6c17614712a94d428d1d2d70ef3afa83583f69e8c805d9769086d23e"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/evidence/final-input/manifest.json",
+      "snapshot": "054-manifest.json.source",
+      "bytes": 6321,
+      "sha256": "f5375425739b3bc52fea34d235abb20514aceb8b988f92cc2139ba52f82eac73"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+      "snapshot": "055-design.md.source",
+      "bytes": 16404,
+      "sha256": "9e32f825fd272556e3e3e2e1ffaabb6a3e5cf33b198d15153a29eab07240ab07"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/research.md",
+      "snapshot": "056-research.md.source",
+      "bytes": 19470,
+      "sha256": "2caa3288ac6fcd3924976d124ee2e87e7c1d2c72dbc8bdb0d9b6faf53ad7c010"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/architecture.md",
+      "snapshot": "057-architecture.md.source",
+      "bytes": 25723,
+      "sha256": "685573adab9842ed3f62a33ac2a57b948a4c9b86533d92cbae4d6c6aca489dd9"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/consumers.md",
+      "snapshot": "058-consumers.md.source",
+      "bytes": 19625,
+      "sha256": "b303b12c2e4e588689ef02a91e43453aaea2a61e623cf3421313a6ce5392a0d3"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/verification-plan.md",
+      "snapshot": "059-verification-plan.md.source",
+      "bytes": 9986,
+      "sha256": "5f33b3dd14c598093c6d34573a901d38376382ec92f7ebb4951da0f8f2794fa6"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__init__.py",
+      "snapshot": "060-__init__.py.source",
+      "bytes": 365,
+      "sha256": "e5ac6d0f00da83522429a97d78e3c9dfbe075026763f65fe685ec7ace57a38c3"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_version.py",
+      "snapshot": "061-_version.py.source",
+      "bytes": 60,
+      "sha256": "fa8b6e27d39faefa4e561a8181ade431abdaa71c29c613ab26ee30e8e2f69715"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_contracts.py",
+      "snapshot": "062-_contracts.py.source",
+      "bytes": 29730,
+      "sha256": "0da5917a0cfe890c20905f42332de140afc1b49799ec8aa384544e4a96af15a7"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_store.py",
+      "snapshot": "063-_store.py.source",
+      "bytes": 17716,
+      "sha256": "522b2c821c454755f5b594f3c362ef993b76a357572425f0d1704d06dc6b0680"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_kernel.py",
+      "snapshot": "064-_kernel.py.source",
+      "bytes": 23773,
+      "sha256": "4c227f32b64226838078efe990b70d05769448cc9d41c386fa7d94b280d6ab42"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_runtime.py",
+      "snapshot": "065-_runtime.py.source",
+      "bytes": 67868,
+      "sha256": "48f57619552eba4bf79a9146a0af3784d6b49bf32d2e72e8dae0b5b2f32d587a"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_cli.py",
+      "snapshot": "066-_cli.py.source",
+      "bytes": 14839,
+      "sha256": "47a444856f9d8f129adecd0213c9a8cb4b382bcfcf9a1b220d998a614f5faf22"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_library.py",
+      "snapshot": "067-_library.py.source",
+      "bytes": 16124,
+      "sha256": "4d91d20d1f5f1e458b91f5e3d6edf7f37e91d940471320ee7942692c3a9b8deb"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_search.py",
+      "snapshot": "068-_search.py.source",
+      "bytes": 47284,
+      "sha256": "966f7a9ce20be3b91700ea0f7a704be8028622565b928580051a93815828f9f3"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_capabilities.py",
+      "snapshot": "069-_capabilities.py.source",
+      "bytes": 18738,
+      "sha256": "6887a0836e7ad422ab9856491846f56e4e932cf9426b5d5e8087d4aeab6deef6"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_maintenance.py",
+      "snapshot": "070-_maintenance.py.source",
+      "bytes": 16829,
+      "sha256": "e1d55ba8cb39c5cfd6b0b014c9a35a284a7301b819ecf45d80dad4c4f42819a3"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_documents.py",
+      "snapshot": "071-_documents.py.source",
+      "bytes": 26311,
+      "sha256": "21f27bc91ce86fb647a4a0fc20611b32251715abff54636a9dc4e6d9568d7ba9"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_presentation.py",
+      "snapshot": "072-_presentation.py.source",
+      "bytes": 5076,
+      "sha256": "4563bf3cb21066036cfdead49ae6d5160ff9bece73ff22df43089aec59b5ea7a"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_limits.py",
+      "snapshot": "073-_limits.py.source",
+      "bytes": 5644,
+      "sha256": "b85aa3230ea3017e315533d53bef7bd4d339e155de68290db30815023a263d21"
+    },
+    {
+      "path": "dev/run_tests.py",
+      "snapshot": "074-run_tests.py.source",
+      "bytes": 545,
+      "sha256": "e19a5521214e1da3809b614d4c0cae094c796a6e1a8c5f15ad6d307d6d869f8c"
+    },
+    {
+      "path": "dev/sync_metadata.py",
+      "snapshot": "075-sync_metadata.py.source",
+      "bytes": 3426,
+      "sha256": "6a5a8032990a31f8e28a5fe1f9e889af33005564c933b55cf97a7d6c863b81d7"
+    },
+    {
+      "path": "dev/lock_dependencies.py",
+      "snapshot": "076-lock_dependencies.py.source",
+      "bytes": 44132,
+      "sha256": "27346a4be9450eb45747875c7faab9360fb59dadc048add6ba2348c4579d55e1"
+    },
+    {
+      "path": "dev/package_skill.py",
+      "snapshot": "077-package_skill.py.source",
+      "bytes": 2146,
+      "sha256": "cdd72806ea62db5764e6b5ac4e8e6a61ee75d6e6b9c92a9b367d6b6e0989c7c4"
+    },
+    {
+      "path": "dev/check_installation.py",
+      "snapshot": "078-check_installation.py.source",
+      "bytes": 7092,
+      "sha256": "05a42259ec0145879bfdc4c73015fb6d665dfbae3adb6a9686cd921fb199cf91"
+    },
+    {
+      "path": "dev/verify_recovery.py",
+      "snapshot": "079-verify_recovery.py.source",
+      "bytes": 8085,
+      "sha256": "e46615a3642806f74419ac39b2b23d125de798eab99a2f517295809bb5dfad57"
+    },
+    {
+      "path": "dev/dependency-profiles.toml",
+      "snapshot": "080-dependency-profiles.toml.source",
+      "bytes": 1192,
+      "sha256": "2bc3bcf73db661f67a1da13b7cd7cb3006df949b7f0cff0f80fccbc224e92da7"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/items.md",
+      "snapshot": "081-items.md.source",
+      "bytes": 48456,
+      "sha256": "17f94cdf52dcb57bf6e12c81879721fa948c00ce1a56c8619244f8fed3e791ec"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/assignments.md",
+      "snapshot": "082-assignments.md.source",
+      "bytes": 30681,
+      "sha256": "ad861a0748b231331eee2b0c0f30ebf8eb70b46e6106d9e900ffc23bbd5a2a20"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/gates.md",
+      "snapshot": "083-gates.md.source",
+      "bytes": 32854,
+      "sha256": "bd8a4fe1b07a13402bd6f54e43879b60280e11acda3011c915bb60e061f882c5"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/trace.md",
+      "snapshot": "084-trace.md.source",
+      "bytes": 41779,
+      "sha256": "c5977d2d9f0d953a90b7984e6c6594a2bf47e974aca2badb7dac041aff17b4f1"
+    }
+  ],
+  "optional_official_annex": [
+    {
+      "path": ".reference/awm-slices-2026-12-08/playwright-pypi.raw",
+      "bytes": 10786,
+      "sha256": "b47de0cbb71ec39479ea12d04a01844049a3d47be358a5e50c29daeffb68c919",
+      "url": "https://pypi.org/pypi/playwright/1.61.0/json"
+    },
+    {
+      "path": ".reference/awm-slices-2026-12-08/playwright-license.raw",
+      "bytes": 11399,
+      "sha256": "7fab1461b41970ff376f1c9303a637076bfaaeb71cd12dd3a1c44aaf59a1a2b9",
+      "url": "https://raw.githubusercontent.com/microsoft/playwright-python/v1.61.0/LICENSE"
+    },
+    {
+      "path": ".reference/awm-slices-2026-12-08/playwright-browsers.raw",
+      "bytes": 1939,
+      "sha256": "ee39bc924bc3d1bd895626c2910f1292d109bbfeeb5abd113acb45e1951cc942",
+      "url": "https://raw.githubusercontent.com/microsoft/playwright/v1.61.0/packages/playwright-core/browsers.json"
+    },
+    {
+      "path": ".reference/awm-slices-2026-12-08/playwright-browser-api.raw",
+      "bytes": 168688,
+      "sha256": "7857ad654edcae59cbd2dee7604714bb6bafb47bfb485a00d78baf2614bb1c47",
+      "url": "https://playwright.dev/python/docs/api/class-browser"
+    },
+    {
+      "path": ".reference/awm-slices-2026-12-08/playwright-python-integration.raw",
+      "bytes": 70404,
+      "sha256": "28844262d76bfdf49f1e86e640d9c7a01beaef57648b1ec280d9cc63d919d653",
+      "url": "https://playwright.dev/python/docs/library"
+    },
+    {
+      "path": ".reference/awm-slices-2026-12-08/playwright-cli.raw",
+      "bytes": 14010,
+      "sha256": "999aba52e116b5117585c031cec687b00d94db8a0e75fff95c1e0e98aa51cee5",
+      "url": "https://raw.githubusercontent.com/microsoft/playwright/v1.61.0/packages/playwright-core/src/cli/program.ts"
+    }
+  ],
+  "original_architecture_adoption": "Use old architecture only the clauses explicitly retained by currentP3 adoption (especially control/admission); old Ref/Plan-scoped Intent/event projection replaced, not a compatible path.",
+  "forbidden": [
+    "current slices-loading/coverage/execution-check or other producer self-checks",
+    "other slice reviewers or prior FDP/P4 reports/models",
+    "notes/audit, STATUS/run or unlisted sources",
+    "prior own review bodies as new conformance proof; retained history disclosed"
+  ],
+  "limits": "Each gate needs own preliminary/user conclusion; this manifest and shared spec not an all-slices convergence or product proof. Official annex ignored; no installation/browser execution. New _graph and test tools are planned future outputs, not invented current files."
+}

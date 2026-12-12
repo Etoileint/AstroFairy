@@ -1,0 +1,92 @@
+{
+  "format": 1,
+  "kind": "executor-p3-structure-and-identity-check",
+  "recorded_at": "2026-12-08T15:46:58.349611+00:00",
+  "baseline_commit": "83e5806831068a8ad2e06ab599da65c134d3bb01",
+  "preferred_architecture": "G2",
+  "architecture_accepted": false,
+  "p2_exit": "Maintainer explicitly approved supplemental P2 exit and entry to P3; recorded in current P3 README.",
+  "p3_input_files": 6,
+  "p3_manifest_sha256": "c1be4418281dccd0e43a091e02d36884d2c3eb7b3986983a10147b3169234486",
+  "old_p5_files_unchanged": 14,
+  "supplement_p2_files_unchanged": 6,
+  "prior_source_files_match": 57,
+  "supplement_source_files_match": 18,
+  "illustration_receipt_sha256": "2ec98dde785bb0303537c9d6d8b5a958b93f4a9ff44c656c84cac3f0af0edceb",
+  "illustration_source_sha256": "644ff5102eb657b700e2bb76c5c8cec4b96b656615f822e3f3de9d3a4f5f5ef0",
+  "illustration_commits": 2,
+  "illustration_records": 9,
+  "illustration_relations": 19,
+  "requirement_ids": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15"
+  ],
+  "invariant_ids": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6",
+    "K7",
+    "K8"
+  ],
+  "extension_ids": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06"
+  ],
+  "product_and_existing_dev_status": "",
+  "checks": [
+    {
+      "name": "structure",
+      "command": ".venv/bin/python -B -c 'from dev.check import structural_checks; errors = structural_checks(); print(errors); raise SystemExit(bool(errors))'",
+      "exit_code": 0,
+      "output": "[]\n"
+    },
+    {
+      "name": "notes",
+      "command": ".venv/bin/python -B -m dev.notes check",
+      "exit_code": 0,
+      "output": "Developer notes and derived index agree\n"
+    },
+    {
+      "name": "diff",
+      "command": "git diff --check",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "name": "frozen_identity",
+      "command": ".venv/bin/python -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nroot=Path('docs/optimization/2026-12-kernel-process-upgrade');parent=root/'graph-reconsideration';p=parent/'p3';e=p/'evidence'\ndef digest(f):return hashlib.sha256(f.read_bytes()).hexdigest()\ndef load(f):return json.loads(f.read_text(encoding='utf-8'))\nfor folder in [root/'evidence/p5-final-input',parent/'evidence/p2-input',e/'p3-input']:\n for i in load(folder/'manifest.json')['files']:\n  assert digest(Path(i['path']))==i['sha256'] and digest(folder/i['snapshot'])==i['sha256']\nv=load(e/'verification.json')\nassert digest(e/'p3-input/manifest.json')==v['p3_manifest_sha256']\nassert digest(p/'worked-example.json')==v['illustration_source_sha256']\nassert digest(e/'illustration-check.json')==v['illustration_receipt_sha256']\nexample=load(p/'worked-example.json')\nfor batch in example['batches']:\n raw=json.dumps(batch['body'],sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode('utf-8')\n assert hashlib.sha256(raw).hexdigest()==batch['digest']\nassert not v['p3_gate_passed'] and not v['p4_entered'] and not v['architecture_accepted']\nprint('Old P5, supplemental P2 and new six-file P3 identities match; two illustration seals match; P3 pending.')\nPY",
+      "exit_code": 0,
+      "output": "Old P5, supplemental P2 and new six-file P3 identities match; two illustration seals match; P3 pending.\n"
+    },
+    {
+      "name": "scope",
+      "command": "git status --porcelain -- skills/fairy dev pyproject.toml requirements-dev.lock",
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "independent_ai_verification": false,
+  "p3_gate_passed": false,
+  "p4_entered": false,
+  "limits": "Executor P3 positive illustration/identifiers/source/document checks only; not complete registry/permission validation, adversarial P4, production implementation, concurrency/recovery, performance or independent acceptance. New costs and candidate resource limits await P4."
+}

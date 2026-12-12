@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "$PROJECT/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    ".evaluation/kernel-process/afkg-20261209/s1/verifier-r1/v6/probe_budget_units.py"
+  ],
+  "cwd": "$PROJECT",
+  "environment": {
+    "TMPDIR": "$PROJECT/.evaluation/kernel-process/afkg-20261209/s1/verifier-r1/v6/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "input_manifest_sha256": "10d4bda1437b6916ba07ab30aaa13f858223752a48d18c31bc091dd2c4936b85",
+  "started_at": "2026-12-09T12:36:56.727642+00:00",
+  "finished_at": "2026-12-09T12:37:04.356872+00:00",
+  "elapsed_seconds": 7.62923390197102,
+  "exit_code": 0,
+  "stdout": "{\"synthetic_only\": true, \"source_unchanged\": true, \"interpretation\": \"Observed budget bypasses; reduced process-only Budget, no default-limit performance claim\", \"results\": [{\"unit\": \"G05\", \"limit\": 1, \"occurrences\": 2, \"distinct\": 1, \"outcome\": \"accepted\"}, {\"unit\": \"G05\", \"limit\": 0, \"occurrences\": 2, \"distinct\": 1, \"outcome\": \"limit\"}, {\"unit\": \"G10\", \"limit\": 4225, \"sealed_bytes\": 4225, \"extra_hashed_blob_bytes\": 16384, \"record_relation_items\": 10, \"extra_footprints\": 3, \"outcome\": \"accepted\"}, {\"unit\": \"G11\", \"limit\": 10, \"sealed_bytes\": 4225, \"extra_hashed_blob_bytes\": 16384, \"record_relation_items\": 10, \"extra_footprints\": 3, \"outcome\": \"accepted\"}]}\n",
+  "stderr": ""
+}

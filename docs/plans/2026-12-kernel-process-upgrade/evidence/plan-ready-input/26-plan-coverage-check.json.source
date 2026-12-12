@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "kind": "execution-side planned coverage/reference check only, not semantic review or convergence",
+  "object": "AFKG-PL-001 v1",
+  "checked_at_utc": "2026-12-08T21:47:54.791834+00:00",
+  "input_hashes": {
+    "total-plan.md": "15fd92659a9c46da0266d80634a9747da1cf475f963bb5659a4bc588fa61b086",
+    "plan-outputs.json": "63ff1faccba9ebc00895677094759d1168778aa265918840c080a6680ae846bb",
+    "plan-traceability.json": "da55ff78a88b32f3467208749c92a8b17232bba94ba9f761ecbc64a6a6386144"
+  },
+  "outputs": 18,
+  "unique_owner_allocations": 18,
+  "slices": 7,
+  "execution_dependency_order": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6"
+  ],
+  "trace_group_counts": {
+    "requirements": 15,
+    "scenarios": 14,
+    "extensions": 6,
+    "invariants": 8,
+    "accepted_amendments": 9
+  },
+  "criteria": 12,
+  "pass": true,
+  "limits": [
+    "Counts/refs/acyclic planned dependencies do not prove semantic sufficiency, product behavior or final convergence.",
+    "O01-O18 are compiled outputs, not implemented artifacts; all mechanical plans/line references and five-face convergence are future gates."
+  ]
+}

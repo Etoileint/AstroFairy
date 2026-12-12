@@ -1,0 +1,43 @@
+from __future__ import annotations
+import copy, hashlib, json, os, shutil, sys
+from pathlib import Path
+os.environ['ORT_DISABLE_TELEMETRY']='1'
+root=Path.cwd();sys.path.insert(0,str(root/'skills/fairy/scripts'))
+from astrofairy._contracts import canonical,digest
+from astrofairy._package_codec import package_value,bundle_value
+from astrofairy._store import Store
+from astrofairy._library import Library
+from astrofairy._maintenance import backup_state,restore_state
+from astrofairy._errors import FairyError
+fixture=json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'));home=Path(sys.argv[2]);home.mkdir(mode=0o700,parents=True,exist_ok=False)
+pkg=package_value(fixture['package']);bundle=bundle_value({'format':2,'source_ref':digest(canonical(pkg)),'ref':digest(canonical(pkg)),'package':pkg})
+def leaves(value,prefix=()):
+    if isinstance(value,dict):
+        for k,v in value.items():yield from leaves(v,prefix+(k,))
+    elif isinstance(value,list):
+        for k,v in enumerate(value):yield from leaves(v,prefix+(k,))
+    else:yield prefix,value
+changed=[]
+for path,value in leaves(bundle):
+    other=copy.deepcopy(bundle);parent=other
+    for part in path[:-1]:parent=parent[part]
+    parent[path[-1]]='MUTATED_SYNTHETIC_LEAF' if value is None or not isinstance(value,str) else value+'-MUTATED'
+    assert digest(canonical(other))!=digest(canonical(bundle));changed.append('/'+'/'.join(map(str,path)))
+store=Store(home/'native');lib=Library(store);raw=canonical(bundle);ref=lib.import_bundle(raw)
+command={'target':{'scope':'personal','name':'p4-synthetic-family'},'decision':'disable','text':'Synthetic user disable','message_id':'s1-first','expected_control':None};first=lib.control('assets.choice',command)
+second=lib.control('assets.choice',{**command,'decision':'enable','text':'Synthetic user enable','message_id':'s1-second','expected_control':first['record']});count=len(store.graph().commits());replay=lib.control('assets.choice',command)
+assert replay['record']==first['record'] and replay['duplicate'] and replay['original_effective'] is False and len(store.graph().commits())==count
+try:lib.control('assets.choice',{**command,'target':{'scope':'personal','name':'changed-target'}})
+except FairyError as exc:conflict=exc.code
+else:raise AssertionError('Changed original with same id was accepted')
+assert conflict=='conflict'
+before=len(store.graph().commits())
+try:lib.import_bundle(raw[:len(raw)//2])
+except FairyError as exc:partial=exc.code
+else:raise AssertionError('Partial input accepted')
+assert before==len(store.graph().commits());store.close()
+backup_state(home/'native',home/'backup');shutil.copytree(home/'backup',home/'bad-model-backup');files=list((home/'bad-model-backup').glob('*.json'));assert len(files)==1,[p.name for p in files];manifest=json.loads(files[0].read_text());assert 'model' in manifest;manifest['model']='f'*64;files[0].write_text(json.dumps(manifest)+'\n')
+try:restore_state(home/'bad-model-backup',home/'bad-model-restored')
+except FairyError as exc:badmodel=exc.code
+else:raise AssertionError('Wrong model restore accepted')
+print(json.dumps({'kind':'TARGETED_EXISTING_MECHANISM_SUPPLEMENT','cases':[{'case':'every-transfer-leaf-affects-whole-hash','groups':['T02'],'leaf_count':len(changed),'paths':changed,'limits':'Byte identity only; not every mutation is a valid Package; schemas separately guard validity'},{'case':'actual-control-replay-after-override','groups':['T05','T13'],'first':first,'second':second,'replay':replay,'same_id_changed_target':conflict,'new_commits_from_replay':0,'limits':'Existing choice mechanism, not new disclosure implementation'},{'case':'actual-partial-import-no-fact','groups':['T11','T15'],'refusal':partial,'new_commits':0},{'case':'actual-wrong-model-restore-refusal','groups':['T16','T18'],'manifest_file':files[0].name,'refusal':badmodel,'limits':'Current native model, not future Offer root codec'}],'product_changes':False},ensure_ascii=False,indent=2))

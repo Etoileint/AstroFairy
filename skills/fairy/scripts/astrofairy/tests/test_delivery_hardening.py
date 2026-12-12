@@ -13,6 +13,8 @@ from unittest.mock import patch
 from astrofairy import FairyError, Workshop, _delivery
 from astrofairy._cli import main
 from astrofairy._paths import public_path
+from astrofairy._task_commands import TaskCommands
+from astrofairy._task_graph import ref_key
 from astrofairy.tests._support import LiteralSearch, WorkshopTest, mock_capability
 
 
@@ -65,10 +67,12 @@ class _StatementProxy:
 
     def execute(self, sql: str, *parameters: Any) -> sqlite3.Cursor:
         if (
-            sql.startswith("INSERT INTO events")
+            sql.startswith("INSERT INTO graph_commits")
             and parameters
-            and len(parameters[0]) >= 3
-            and parameters[0][2] == self.kind
+            and any(
+                item["kind"] == {"closed": "outcome", "observed": "observation"}.get(self.kind, self.kind)
+                for item in json.loads(parameters[0][1])["records"]
+            )
         ):
             self.failed = True
             if self.lose_insert_acknowledgment:
@@ -83,14 +87,18 @@ class _StatementProxy:
 class DeliveryHardeningTests(WorkshopTest):
     def ready(self) -> str:
         task = self.workshop.start("Harden delivery")
+        self.prepare_task(task)
         self.produce(task)
         self.refine(task)
-        self.workshop.submit(task, {"op": "check"})
+        self.workshop.submit(task, {"op": "check", "expected_context": self.workshop.state(task).context})
         self.semantic(task)
         return task
 
     def complete(self, task: str) -> dict[str, Any]:
-        response = self.workshop.submit(task, {"op": "close", "outcome": "complete"})
+        response = self.workshop.submit(
+            task,
+            {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+        )
         delivery = response["delivery"]
         self.assertEqual(delivery["state"], "validated")
         return delivery
@@ -119,7 +127,10 @@ class DeliveryHardeningTests(WorkshopTest):
             "copy_to_file",
             side_effect=sqlite3.OperationalError("controlled post-commit read failure"),
         ):
-            response = self.workshop.submit(task, {"op": "close", "outcome": "complete"})
+            response = self.workshop.submit(
+                task,
+                {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+            )
         with (
             patch("astrofairy._cli._run", return_value=response),
             patch("astrofairy._cli.sys.stdout", stdout),
@@ -146,17 +157,17 @@ class DeliveryHardeningTests(WorkshopTest):
             _home: Path, state: Any, store: Any, _inspection: dict[str, Any], **_kwargs: Any
         ) -> Any:
             selected["actual"] = state.seq
-            with store.transaction():
-                store.append(
-                    task,
-                    "feedback",
-                    {"text": "concurrent", "kind": "observation", "origin": "user_report"},
-                    state.seq,
-                )
+            TaskCommands(store).apply(
+                task,
+                {"op": "feedback", "text": "concurrent", "kind": "observation", "expected_seq": state.seq},
+            )
             raise FairyError("integrity", "controlled export failure")
 
         with patch("astrofairy._runtime.deliver_bag", side_effect=append_then_fail):
-            response = self.workshop.submit(task, {"op": "close", "outcome": "complete"})
+            response = self.workshop.submit(
+                task,
+                {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+            )
         delivery = response["delivery"]
         self.assertEqual(delivery["state"], "failed")
         self.assertEqual(delivery["selected_seq"], selected["actual"])
@@ -188,7 +199,7 @@ class DeliveryHardeningTests(WorkshopTest):
         self.assertTrue(details["published"])
         self.assertEqual(details["completed"], ["staging_validated", "quarantine", "publication"])
         self.assertTrue(details["quarantined"].startswith(".quarantine-"))
-        self.assertEqual(json.loads((bag / "receipt.json").read_text(encoding="utf-8"))["format"], 2)
+        self.assertEqual(json.loads((bag / "receipt.json").read_text(encoding="utf-8"))["format"], 3)
         quarantine = bag.parent / details["quarantined"]
         self.assertEqual((quarantine / "receipt.json").read_text(encoding="utf-8"), "{}")
 
@@ -207,8 +218,9 @@ class DeliveryHardeningTests(WorkshopTest):
                 ]
             },
         )
+        self.prepare_task(task)
         self.produce(task)
-        self.workshop.submit(task, {"op": "check"})
+        self.workshop.submit(task, {"op": "check", "expected_context": self.workshop.state(task).context})
         self.semantic(task)
         closed = self.complete(task)
         receipt = Path(closed["receipt_path"]).read_bytes()
@@ -228,8 +240,12 @@ class DeliveryHardeningTests(WorkshopTest):
             "Pre-commit",
             spec={"criteria": [{"id": "goal", "description": "Relevant", "checker": "semantic"}]},
         )
+        self.prepare_task(task)
         with self.assertRaises(FairyError) as caught:
-            self.workshop.submit(task, {"op": "close", "outcome": "complete"})
+            self.workshop.submit(
+                task,
+                {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+            )
         self.assertIn("committed", caught.exception.details)
         self.assertFalse(caught.exception.details["committed"])
         self.assertIsNone(self.workshop.state(task).outcome)
@@ -239,17 +255,22 @@ class DeliveryHardeningTests(WorkshopTest):
             raise RuntimeError("fixture write failure")
 
         task = self.workshop.start("Unknown write")
+        self.prepare_task(task)
         self.workshop.register("fixture.write", mock_capability("write", exploding))
-        observation = self.workshop.invoke(task, "fixture.write", {})
+        observation = self.workshop.invoke(
+            task, "fixture.write", {}, expected_context=self.workshop.state(task).context
+        )
         self.assertEqual(observation["status"], "unknown")
         self.assertEqual(observation["effect_state"], "unknown")
         self.assertNotIn("committed", observation)
         self.assertNotIn("recovery", observation)
-        call = self.workshop.state(task).calls[observation["call"]]
+        call = self.workshop.state(task).calls[ref_key(observation["call"])]
         self.assertEqual(call["status"], "unknown")
         self.assertEqual(call["effect"], "write")
         with self.assertRaises(FairyError):
-            self.workshop.invoke(task, "fixture.write", {})
+            self.workshop.invoke(
+                task, "fixture.write", {}, expected_context=self.workshop.state(task).context
+            )
 
     def test_real_commit_busy_after_rollback_reports_not_committed(self) -> None:
         task = self.ready()
@@ -258,17 +279,24 @@ class DeliveryHardeningTests(WorkshopTest):
         reader = sqlite3.connect(self.home / "workshop.sqlite3", isolation_level=None)
         self.addCleanup(reader.close)
         reader.execute("BEGIN")
-        reader.execute("SELECT count(*) FROM events").fetchone()
+        reader.execute("SELECT count(*) FROM graph_commits").fetchone()
         try:
             with self.assertRaises(FairyError) as caught:
-                self.workshop.submit(task, {"op": "close", "outcome": "complete"})
+                self.workshop.submit(
+                    task,
+                    {
+                        "op": "close",
+                        "outcome": "complete",
+                        "expected_context": self.workshop.state(task).context,
+                    },
+                )
         finally:
             reader.execute("ROLLBACK")
         error = caught.exception
         self.assertEqual(error.code, "storage_failed")
         self.assertIsInstance(error.details["committed"], bool)
         self.assertFalse(error.details["committed"])
-        self.assertNotIn("commit", error.details)
+        self.assertIn("commit", error.details)
         self.assertEqual(error.details["transaction"], "commit")
         self.assertEqual(error.details["stage"], "admission")
         self.assertEqual(error.details["task"], task)
@@ -286,13 +314,20 @@ class DeliveryHardeningTests(WorkshopTest):
         self.workshop.store.connection = proxy
         try:
             with self.assertRaises(FairyError) as caught:
-                self.workshop.submit(task, {"op": "close", "outcome": "complete"})
+                self.workshop.submit(
+                    task,
+                    {
+                        "op": "close",
+                        "outcome": "complete",
+                        "expected_context": self.workshop.state(task).context,
+                    },
+                )
         finally:
             self.workshop.store.connection = real
         error = caught.exception
         self.assertEqual(error.code, "storage_failed")
         self.assertEqual(error.details["committed"], "unknown")
-        self.assertNotIn("commit", error.details)
+        self.assertIn("commit", error.details)
         self.assertEqual(error.details["transaction"], "commit")
         self.assertEqual(error.details["task"], task)
         self.assertEqual(error.details["operation"], "close")
@@ -315,7 +350,14 @@ class DeliveryHardeningTests(WorkshopTest):
         self.workshop.store.connection = proxy
         try:
             with self.assertRaises(FairyError) as caught:
-                self.workshop.submit(task, {"op": "close", "outcome": "complete"})
+                self.workshop.submit(
+                    task,
+                    {
+                        "op": "close",
+                        "outcome": "complete",
+                        "expected_context": self.workshop.state(task).context,
+                    },
+                )
         finally:
             self.workshop.store.connection = real
             if real.in_transaction:
@@ -334,6 +376,7 @@ class DeliveryHardeningTests(WorkshopTest):
 
     def test_observed_append_failure_preserves_invoked_identity_and_effect(self) -> None:
         task = self.workshop.start("Observe boundary")
+        self.prepare_task(task)
         before = self.workshop.state(task).seq
         sentinel = Path(self.temporary.name) / "external-effect.txt"
 
@@ -342,36 +385,31 @@ class DeliveryHardeningTests(WorkshopTest):
             return {"outputs": []}
 
         self.workshop.register("fixture.write", mock_capability("write", write_effect))
-        original_append = self.workshop._append
 
-        def refuse_observation(state: Any, kind: str, payload: dict[str, Any]) -> None:
-            if kind == "observed":
-                raise FairyError("integrity", "controlled observation append refusal")
-            original_append(state, kind, payload)
+        def refuse_observation(*_args: Any, **_kwargs: Any) -> None:
+            raise FairyError("integrity", "controlled observation append refusal")
 
         with (
-            patch.object(self.workshop, "_append", side_effect=refuse_observation),
+            patch.object(self.workshop._work, "_observation", side_effect=refuse_observation),
             self.assertRaises(FairyError) as caught,
         ):
-            self.workshop.invoke(task, "fixture.write", {})
+            self.workshop.invoke(
+                task, "fixture.write", {}, expected_context=self.workshop.state(task).context
+            )
         error = caught.exception
         self.assertEqual(error.code, "integrity")
         self.assertEqual(error.details["task"], task)
         self.assertEqual(error.details["stage"], "observed")
         self.assertIsInstance(error.details["committed"], bool)
         self.assertTrue(error.details["committed"])
-        self.assertNotIn("commit", error.details)
+        self.assertEqual(error.details["observation_commit"], "unknown")
         self.assertEqual(error.details["committed_seq"], before + 1)
         self.assertTrue(error.details["invoked"])
         self.assertEqual(error.details["effect_state"], "ok")
-        self.assertIsInstance(error.details["observed"], bool)
-        self.assertFalse(error.details["observed"])
-        self.assertEqual(
-            error.details["recovery"]["action"],
-            "Inspect the recorded invocation and any external effect; do not repeat the write",
-        )
+        self.assertEqual(error.details["observed"], "unknown")
+        self.assertFalse(error.details["recovery"]["repeats_effect"])
         self.assertEqual(error.details["recovery"]["command"], f"inspect {task} --history")
-        call = self.workshop.state(task).calls[error.details["call"]]
+        call = self.workshop.state(task).calls[ref_key(error.details["call"])]
         self.assertEqual(call["status"], "pending")
         self.assertEqual(call["invoked_seq"], before + 1)
         self.assertEqual(sentinel.read_text(encoding="utf-8"), "completed")
@@ -453,7 +491,7 @@ class DeliveryHardeningTests(WorkshopTest):
         self.assertEqual(error.details["completed"], ["staging_validated", "quarantine", "publication"])
         self.assertTrue(error.details["quarantined"].startswith(".quarantine-"))
         self.assertEqual(error.details["recovery"], f"deliver {task}")
-        self.assertEqual(json.loads((bag / "receipt.json").read_text(encoding="utf-8"))["format"], 2)
+        self.assertEqual(json.loads((bag / "receipt.json").read_text(encoding="utf-8"))["format"], 3)
         quarantine = bag.parent / error.details["quarantined"]
         self.assertEqual((quarantine / "receipt.json").read_text(encoding="utf-8"), "{}")
 
@@ -516,7 +554,7 @@ class DeliveryHardeningTests(WorkshopTest):
         self.assertEqual(error.details["recovery"], f"deliver {task}")
         self.assertEqual(error.details["exception"], "OSError")
         self.assertIsInstance(error.__cause__, OSError)
-        self.assertEqual(json.loads((bag / "receipt.json").read_text(encoding="utf-8"))["format"], 2)
+        self.assertEqual(json.loads((bag / "receipt.json").read_text(encoding="utf-8"))["format"], 3)
         quarantine = bag.parent / error.details["quarantined"]
         self.assertEqual((quarantine / "receipt.json").read_text(encoding="utf-8"), "{}")
 
@@ -566,21 +604,28 @@ class DeliveryHardeningTests(WorkshopTest):
         connection = self.workshop.store.connection
 
         def deny_events(action: int, arg1: str | None, _arg2: Any, _db: Any, _source: Any) -> int:
-            if action == sqlite3.SQLITE_INSERT and arg1 == "events":
+            if action == sqlite3.SQLITE_INSERT and arg1 == "graph_commits":
                 return sqlite3.SQLITE_DENY
             return sqlite3.SQLITE_OK
 
         connection.set_authorizer(deny_events)
         try:
             with self.assertRaises(FairyError) as caught:
-                self.workshop.submit(task, {"op": "close", "outcome": "complete"})
+                self.workshop.submit(
+                    task,
+                    {
+                        "op": "close",
+                        "outcome": "complete",
+                        "expected_context": self.workshop.state(task).context,
+                    },
+                )
         finally:
             connection.set_authorizer(None)
         error = caught.exception
         self.assertEqual(error.code, "storage_failed")
         self.assertIsInstance(error.details["committed"], bool)
         self.assertFalse(error.details["committed"])
-        self.assertNotIn("commit", error.details)
+        self.assertIn("commit", error.details)
         self.assertEqual(error.details["stage"], "admission")
         self.assertEqual(error.details["transaction"], "body")
         self.assertEqual(error.details["rollback"], {"state": "rolled_back"})
@@ -590,8 +635,13 @@ class DeliveryHardeningTests(WorkshopTest):
         self.assertEqual(self.workshop.state(task).seq, before)
         self.assertIsNone(self.workshop.state(task).outcome)
         with closing(sqlite3.connect(self.home / "workshop.sqlite3")) as observer, observer:
-            kinds = [row[0] for row in observer.execute("SELECT kind FROM events WHERE task=?", (task,))]
-        self.assertNotIn("closed", kinds)
+            kinds = [
+                item["kind"]
+                for row in observer.execute("SELECT payload FROM graph_commits")
+                for item in json.loads(row[0])["records"]
+                if item["owner"] == {"type": "task", "id": task}
+            ]
+        self.assertNotIn("outcome", kinds)
 
     def test_body_error_with_failed_rollback_preserves_original_cause(self) -> None:
         task = self.ready()
@@ -601,14 +651,21 @@ class DeliveryHardeningTests(WorkshopTest):
         self.workshop.store.connection = proxy
         try:
             with self.assertRaises(FairyError) as caught:
-                self.workshop.submit(task, {"op": "close", "outcome": "complete"})
+                self.workshop.submit(
+                    task,
+                    {
+                        "op": "close",
+                        "outcome": "complete",
+                        "expected_context": self.workshop.state(task).context,
+                    },
+                )
         finally:
             self.workshop.store.connection = real
             if real.in_transaction:
                 real.execute("ROLLBACK")
         error = caught.exception
         self.assertEqual(error.code, "storage_failed")
-        self.assertNotIn("commit", error.details)
+        self.assertIn("commit", error.details)
         self.assertEqual(error.details["committed"], "unknown")
         self.assertEqual(error.details["transaction"], "body")
         self.assertIn("rollback", error.details)
@@ -621,6 +678,7 @@ class DeliveryHardeningTests(WorkshopTest):
 
     def test_observed_statement_acknowledgment_loss_is_unknown(self) -> None:
         task = self.workshop.start("Observed statement loss")
+        self.prepare_task(task)
         before = self.workshop.state(task).seq
         sentinel = Path(self.temporary.name) / "external-effect.txt"
 
@@ -634,7 +692,9 @@ class DeliveryHardeningTests(WorkshopTest):
         self.workshop.store.connection = proxy
         try:
             with self.assertRaises(FairyError) as caught:
-                self.workshop.invoke(task, "fixture.write", {})
+                self.workshop.invoke(
+                    task, "fixture.write", {}, expected_context=self.workshop.state(task).context
+                )
         finally:
             self.workshop.store.connection = real
         error = caught.exception
@@ -648,16 +708,26 @@ class DeliveryHardeningTests(WorkshopTest):
         self.assertTrue(real.in_transaction)
         with closing(sqlite3.connect(self.home / "workshop.sqlite3")) as observer, observer:
             self.assertEqual(
-                observer.execute("SELECT MAX(seq) FROM events WHERE task=?", (task,)).fetchone()[0],
+                observer.execute(
+                    "SELECT MAX(seq) FROM graph_owner_entries WHERE owner=?",
+                    (
+                        json.dumps(
+                            {"type": "task", "id": task}, sort_keys=True, separators=(",", ":")
+                        ).encode(),
+                    ),
+                ).fetchone()[0],
                 before + 1,
             )
-        self.assertEqual(self.workshop.state(task).seq, before + 2)
+        with self.assertRaises(FairyError):
+            self.workshop.store.graph()
+        self.assertEqual(self.workshop.state(task).seq, before + 1)
         real.execute("ROLLBACK")
         self.assertEqual(self.workshop.state(task).seq, before + 1)
         self.assertEqual(sentinel.read_text(encoding="utf-8"), "completed")
 
     def test_invocation_commit_unknown_keeps_call_and_investigation(self) -> None:
         task = self.workshop.start("Invocation commit unknown")
+        self.prepare_task(task)
         before = self.workshop.state(task).seq
         sentinel = Path(self.temporary.name) / "handler-ran"
 
@@ -671,26 +741,29 @@ class DeliveryHardeningTests(WorkshopTest):
         self.workshop.store.connection = proxy
         try:
             with self.assertRaises(FairyError) as caught:
-                self.workshop.invoke(task, "fixture.write", {})
+                self.workshop.invoke(
+                    task, "fixture.write", {}, expected_context=self.workshop.state(task).context
+                )
         finally:
             self.workshop.store.connection = real
         error = caught.exception
         self.assertEqual(error.details["committed"], "unknown")
-        self.assertEqual(error.details["stage"], "invoked")
+        self.assertEqual(error.details["stage"], "call")
         self.assertEqual(error.details["task"], task)
         self.assertEqual(error.details["known_seq"], before)
         self.assertEqual(error.details["attempted_seq"], before + 1)
         call_id = error.details["call"]
-        self.assertEqual(len(call_id), 32)
+        self.assertEqual(set(call_id), {"store", "commit", "key"})
         self.assertEqual(error.details["recovery"]["command"], f"inspect {task} --history")
         self.assertFalse(sentinel.exists())
         state = self.workshop.state(task)
         self.assertEqual(state.seq, before + 1)
-        self.assertEqual(list(state.calls), [call_id])
-        self.assertEqual(state.calls[call_id]["status"], "pending")
+        self.assertEqual(list(state.calls), [ref_key(call_id)])
+        self.assertEqual(state.calls[ref_key(call_id)]["status"], "pending")
 
     def test_invocation_rollback_reports_false_with_call_identity(self) -> None:
         task = self.workshop.start("Invocation rollback")
+        self.prepare_task(task)
         before = self.workshop.state(task).seq
         sentinel = Path(self.temporary.name) / "handler-ran"
         self.workshop.register(
@@ -704,23 +777,25 @@ class DeliveryHardeningTests(WorkshopTest):
         real.set_authorizer(
             lambda action, arg1, _arg2, _db, _source: (
                 sqlite3.SQLITE_DENY
-                if action == sqlite3.SQLITE_INSERT and arg1 == "events"
+                if action == sqlite3.SQLITE_INSERT and arg1 == "graph_commits"
                 else sqlite3.SQLITE_OK
             )
         )
         try:
             with self.assertRaises(FairyError) as caught:
-                self.workshop.invoke(task, "fixture.write", {})
+                self.workshop.invoke(
+                    task, "fixture.write", {}, expected_context=self.workshop.state(task).context
+                )
         finally:
             real.set_authorizer(None)
         error = caught.exception
         self.assertEqual(error.code, "storage_failed")
         self.assertFalse(error.details["committed"])
-        self.assertEqual(error.details["stage"], "invoked")
+        self.assertEqual(error.details["stage"], "call")
         self.assertEqual(error.details["task"], task)
         self.assertEqual(error.details["known_seq"], before)
         self.assertEqual(error.details["attempted_seq"], before + 1)
-        self.assertEqual(len(error.details["call"]), 32)
+        self.assertEqual(set(error.details["call"]), {"store", "commit", "key"})
         self.assertEqual(error.details["recovery"]["command"], f"inspect {task} --history")
         self.assertFalse(sentinel.exists())
         self.assertEqual(self.workshop.state(task).seq, before)

@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "scope": "Read-only Git remote refs and GitHub release/open-issue metadata; no publication, comment, label or issue mutation",
+  "observations": [
+    {
+      "argv": [
+        "git",
+        "ls-remote",
+        "--heads",
+        "origin"
+      ],
+      "started": "2026-12-12T02:11:25.411071+00:00",
+      "ended": "2026-12-12T02:11:26.200537+00:00",
+      "exit": 0,
+      "stdout": "2c2829d01dff487ea590dd54b3a7485d6ddad748\trefs/heads/handoff/postrelease-technical-20261201\nb31b1cc5266178f43785dc157538d72757863100\trefs/heads/handoff/windows-validation-20261108\n83e5806831068a8ad2e06ab599da65c134d3bb01\trefs/heads/main\n",
+      "stderr": "",
+      "stdout_sha256": "7dc86e36d620f2c77599243bb632e5a8576a0016922e4dda1f9a266db8a977fd"
+    },
+    {
+      "argv": [
+        "git",
+        "ls-remote",
+        "--tags",
+        "origin"
+      ],
+      "started": "2026-12-12T02:11:26.200598+00:00",
+      "ended": "2026-12-12T02:11:26.937001+00:00",
+      "exit": 0,
+      "stdout": "688f7edaadd420caf702742632ea0228964931cb\trefs/tags/v0.1.0a1\naaa9d3d930b94b7a46d9e47e0a226557c6340b43\trefs/tags/v0.1.0a1^{}\n6c4173a6dadbc97fb82e414de495d0495b21a26a\trefs/tags/v0.1.0a2\n1574ce89dd2e29e9a3b0be5997302b32b0bfe335\trefs/tags/v0.1.0a2^{}\n4a3f24547e5b11e5c94516a8de4ecd0e423462a9\trefs/tags/v0.1.0a3\nb31b1cc5266178f43785dc157538d72757863100\trefs/tags/v0.1.0a3^{}\n42b68343f715c6e047b0ed8c63f876355e541506\trefs/tags/v0.1.0a4\n2c2829d01dff487ea590dd54b3a7485d6ddad748\trefs/tags/v0.1.0a4^{}\n",
+      "stderr": "",
+      "stdout_sha256": "687f0be81b48444a5e7eded2f39a290edf88ed8bd99b81b55713f7df0d4ebe64"
+    },
+    {
+      "argv": [
+        "gh",
+        "release",
+        "list",
+        "--repo",
+        "Etoileint/AstroFairy",
+        "--limit",
+        "20",
+        "--json",
+        "tagName,isPrerelease,isDraft,publishedAt"
+      ],
+      "started": "2026-12-12T02:11:26.937048+00:00",
+      "ended": "2026-12-12T02:11:28.583862+00:00",
+      "exit": 0,
+      "stdout": "[{\"isDraft\":false,\"isPrerelease\":true,\"publishedAt\":\"2026-12-03T01:46:47Z\",\"tagName\":\"v0.1.0a4\"},{\"isDraft\":false,\"isPrerelease\":true,\"publishedAt\":\"2026-11-08T22:26:27Z\",\"tagName\":\"v0.1.0a3\"},{\"isDraft\":false,\"isPrerelease\":true,\"publishedAt\":\"2026-11-03T12:26:07Z\",\"tagName\":\"v0.1.0a2\"},{\"isDraft\":false,\"isPrerelease\":true,\"publishedAt\":\"2026-11-01T10:52:53Z\",\"tagName\":\"v0.1.0a1\"}]\n",
+      "stderr": "",
+      "stdout_sha256": "5c77f12a31b1c0256857d2a71e6867ce92c7dcd0539f656aff714b1d9f447762"
+    },
+    {
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "Etoileint/AstroFairy",
+        "--state",
+        "open",
+        "--limit",
+        "50",
+        "--json",
+        "number,title,labels,updatedAt"
+      ],
+      "started": "2026-12-12T02:11:28.583899+00:00",
+      "ended": "2026-12-12T02:11:29.400858+00:00",
+      "exit": 0,
+      "stdout": "[{\"labels\":[{\"id\":\"LA_kwDOVZy8OM8AAAAC_ptTmg\",\"name\":\"bug\",\"description\":\"Something isn't working\",\"color\":\"d73a4a\"}],\"number\":4,\"title\":\"next reports delivered after a failed BagIt export, leaving a complete task with no recoverable delivery\",\"updatedAt\":\"2026-11-03T22:30:38Z\"},{\"labels\":[{\"id\":\"LA_kwDOVZy8OM8AAAAC_ptTmg\",\"name\":\"bug\",\"description\":\"Something isn't working\",\"color\":\"d73a4a\"}],\"number\":3,\"title\":\"Windows: BagIt verification always fails because manifest paths use backslashes and the verifier expects forward slashes\",\"updatedAt\":\"2026-11-03T22:28:23Z\"},{\"labels\":[],\"number\":2,\"title\":\"assets search --refresh does not prepare the fixed model when the asset library is empty, contradicting the documented pre-warm path\",\"updatedAt\":\"2026-11-03T21:26:59Z\"},{\"labels\":[],\"number\":1,\"title\":\"requirements-search.lock omits Windows-only dependencies (loguru -> colorama, win32-setctime), so the documented install fails on Windows\",\"updatedAt\":\"2026-11-03T21:26:57Z\"}]\n",
+      "stderr": "",
+      "stdout_sha256": "7b42ad6dc94df77bef9edfda2bc673df3f79c8717c77d0a5aa7ce793472098d3"
+    }
+  ]
+}

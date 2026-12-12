@@ -1,0 +1,189 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any, cast
+
+from astrofairy._contracts import (
+    canonical,
+    criteria_value,
+    digest,
+    object_value,
+    parse_json,
+    text_value,
+)
+from astrofairy._errors import FairyError
+from astrofairy._graph import require_library_runtime
+from astrofairy._limits import LIMITS
+
+ASSET_STATES = frozenset({"candidate", "trial", "stable", "retired"})
+
+if TYPE_CHECKING:
+    from astrofairy._store import Store
+
+KINDS = {"workflow", "guide", "profile", "case", "constraint", "tool-spec"}
+MAX_SEARCH_RESULTS = LIMITS.search_max_results
+
+
+def validation_criteria(candidate_ref: str | None = None) -> list[dict[str, Any]]:
+    return criteria_value(
+        [
+            {
+                "id": "package-json",
+                "description": "Package parses as strict JSON",
+                "checker": "json",
+                "origin": "policy",
+                "basis": "Workshop asset adoption policy",
+                "scope": "content",
+                "target": candidate_ref,
+            },
+            {
+                "id": "asset-fitness",
+                "description": (
+                    "Evidence supports the claimed benefit and scope; instructions, inputs, "
+                    "dependencies and completion conditions are usable"
+                ),
+                "checker": "semantic",
+                "origin": "policy",
+                "basis": "Workshop asset adoption policy",
+                "scope": "member",
+                "target": "candidate.json",
+            },
+        ]
+    )
+
+
+class Library:
+    store: Store
+    search_index: Any
+
+    def __init__(self, store: Store, search: Any | None = None) -> None:
+        self.store = store
+        self.search_index = search
+
+    def status(self, ref: str) -> str:
+        _ = (ref,)
+        require_library_runtime()
+
+    def head(self, scope: str, name: str) -> str | None:
+        _ = (scope, name)
+        require_library_runtime()
+
+    def get(self, ref: str) -> dict[str, Any]:
+        _ = (ref,)
+        require_library_runtime()
+
+    def governance(self, scope: str | None = None, kind: str | None = "constraint") -> list[dict[str, Any]]:
+        if scope is not None and scope not in {"personal", "team"}:
+            raise FairyError("invalid", "Unknown Library scope")
+        if kind is not None and kind not in KINDS:
+            raise FairyError("invalid", "Unknown asset kind")
+        history = self.store.graph()
+        if any(
+            item["owner"]["type"] == "library" and (scope is None or item["owner"].get("scope") == scope)
+            for item in history.records()
+        ):
+            require_library_runtime()
+        return []
+
+    def propose(self, value: dict[str, Any]) -> str:
+        _ = (value,)
+        require_library_runtime()
+
+    def _event(self, ref: str, status: str, task: str | None) -> None:
+        _ = (ref, status, task)
+        require_library_runtime()
+
+    def adopt(self, ref: str, task: str, status: str = "trial") -> None:
+        _ = (ref, task, status)
+        require_library_runtime()
+
+    def retire(self, ref: str) -> None:
+        with self.store.transaction():
+            self.get(ref)
+            self._event(ref, "retired", None)
+
+    def prepare(self) -> dict[str, Any]:
+        prepare = getattr(self.search_index, "prepare", None)
+        if not callable(prepare):
+            raise FairyError(
+                "search_not_ready",
+                "The configured search backend does not implement explicit preparation",
+            )
+        return cast("dict[str, Any]", prepare())
+
+    def search_page(
+        self,
+        query: str,
+        limit: int = LIMITS.search_default_limit,
+        scope: str | None = None,
+        kind: str | None = None,
+        cursor: str | None = None,
+        *,
+        refresh: bool = False,
+    ) -> dict[str, Any]:
+        if not isinstance(query, str):
+            raise FairyError("invalid", "Asset search query must be text")
+        if type(limit) is not int or not 1 <= limit <= MAX_SEARCH_RESULTS:
+            raise FairyError("limit", f"Asset search limit must be between 1 and {MAX_SEARCH_RESULTS}")
+        if scope is not None and scope not in {"personal", "team"}:
+            raise FairyError("invalid", "Asset search scope must be personal or team")
+        if kind is not None and kind not in KINDS:
+            raise FairyError("invalid", "Unknown asset kind")
+        if cursor is not None and refresh:
+            raise FairyError("invalid", "A cursor cannot be combined with an explicit refresh")
+        return cast(
+            "dict[str, Any]",
+            self.search_index.page(
+                query,
+                limit=limit,
+                scope=scope,
+                kind=kind,
+                cursor=cursor,
+                refresh=refresh,
+            ),
+        )
+
+    def search(
+        self,
+        query: str,
+        limit: int = LIMITS.search_default_limit,
+        scope: str | None = None,
+        kind: str | None = None,
+        *,
+        refresh: bool = False,
+    ) -> list[dict[str, Any]]:
+        return cast(
+            "list[dict[str, Any]]",
+            self.search_page(query, limit, scope, kind, refresh=refresh)["matches"],
+        )
+
+    def export(self, ref: str) -> bytes:
+        return canonical({"format": 1, "ref": ref, "package": self.get(ref)})
+
+    def import_bundle(self, data: bytes) -> str:
+        bundle = object_value(parse_json(data.decode("utf-8")))
+        if set(bundle) != {"format", "ref", "package"} or bundle["format"] != 1:
+            raise FairyError("invalid", "Invalid asset bundle")
+        package = object_value(bundle["package"])
+        if digest(canonical(package)) != bundle["ref"]:
+            raise FairyError("integrity", "Bundle digest does not match")
+        if package.get("format") != 1:
+            raise FairyError("version", "Unsupported asset format")
+        proposal = {key: package[key] for key in ("name", "scope", "kind", "summary", "tags", "content")}
+        for key in ("applicability", "dependencies", "invalidation"):
+            if key in package:
+                proposal[key] = package[key]
+        proposal["evidence"] = [
+            {"source": "bundle:" + str(bundle["ref"]), "note": "Imported; validate locally before use"}
+        ]
+        evidence = package.get("evidence")
+        if not isinstance(evidence, list) or not evidence:
+            raise FairyError("invalid", "Imported package lacks provenance notes")
+        for index, item in enumerate(evidence):
+            declared = object_value(item)
+            proposal["evidence"].append(
+                {
+                    "source": "bundle:" + str(bundle["ref"]) + "#evidence/" + str(index),
+                    "note": text_value(declared.get("note"), "sender-declared evidence"),
+                }
+            )
+        return self.propose(proposal)

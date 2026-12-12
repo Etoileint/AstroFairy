@@ -1,0 +1,139 @@
+{
+  "kind": "independent_read_only_diagnostic_and_repair_scope_assessment",
+  "object": "AFKG-EX-DISCLOSURE-S6-001",
+  "unit_identity": "/root/awm_intake_verifier",
+  "recorded_at_utc": "2026-12-11T19:13:27.738029+00:00",
+  "phase": "Same R1 source admission; no product-effect permission or completion gate",
+  "input": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/review-projection-annex-r1.json",
+    "bytes": 20570,
+    "sha256": "365864ccd35713fcb5da170913cf818bd451b9bbd6c29d17cc5537fa589831d9"
+  },
+  "input_identity": "42 actual-original/snapshot pairs independently byte/SHA verified ab9314/exit0; source selection 9c8cd4/exit0. Nested source-image paths inside a receipt are metadata, not recursive read permission.",
+  "finding": {
+    "id": "F-EX-DISCLOSURE-S6-02",
+    "severity": "medium",
+    "status": "OPEN",
+    "category": "implementation resource-cost defect / incomplete required combined calibration",
+    "title": "Task history owner filtering repeatedly copies anchor records during source-learning admission",
+    "origin": "Executor supplied an actual joint failure and exact sources for independent read-only diagnosis. This verifier did not execute the joint sample or invent a fresh independent wave.",
+    "normative_anchors": [
+      "O16 acceptance / S6.03 actual combined calibration",
+      "graphP4 revisions section3 lines67-68: all limits apply together, maximum Plan with typical source+child/assets tested jointly",
+      "graphP5 implementation section4 lines68,72-74: actual worst allowed combination, complete required-history verification, no skipped work or second authority"
+    ],
+    "actual_failure": {
+      "receipt": ".evaluation/kernel-process/afkg-disclosure-s6-next/joint-20261211T185743213631Z.json",
+      "sha256": "62d9821e903d4e84ce7c787cd8748eefb4897a3ecee98975435e4d8b73e80017",
+      "supplier_utc_start": "2026-12-11T18:57:43.543985+00:00",
+      "supplier_utc_end": "2026-12-11T18:59:04.892301+00:00",
+      "exit": 1,
+      "stage6_kernel_sha256": "16c6d7863a59a45d31ef4664b1d98131845c67c27acc841e54e61d77567c3d7b",
+      "observed": "The supplied same-Store script produces/publishes/completes the maximum-plan source, adds feedback, then atomic-source-and-learning-child fails after about5.008s with deadline. Actual trace reaches capture_source -> source_payload -> TaskView.history -> TaskFacts.record -> GraphHistory.consume. Later asset/disclosure/reader/recovery steps did not execute in this sample.",
+      "state_observation": "Supplied postinspection reports source outcome complete, source projection counts learning.decision=0/source.captured=0 and task.created=1. This is bounded observed state, not syscall absence or independently established whole-store no-child proof; exact inspection script is not in42.",
+      "safety_distinction": "Explicit deadline refusal is the existing fail-closed behavior, not an unsafe bypass. The finding concerns avoidable projection copying at an unmet mandatory combination checkpoint, not a guarantee every workload must succeed within5s. The trace alone does not establish exclusive causal attribution or repaired whole-chain completion."
+    },
+    "old_mechanism": "TaskView.history copies each owned record once, then calls TaskFacts.record for every relation anchor merely to test owner; record charges and deep-copies the full sealed record. Many Plan relations repeatedly copy the same large Plan payload.",
+    "required_disposition": "Keep OPEN until exact final source and affected actual evidence establish the original combined calibration and preserved semantics. If remaining full-history costs do not satisfy the admitted contract, explicitly return to resource/structure disposition; do not alter limits or skip verification to close it."
+  },
+  "repair_scope_judgment": {
+    "classification": "Ordinary implementation repair within adopted semantics; no new design/user choice is required solely for this optimization.",
+    "actual_kernel_difference": "568023/exit0 independently verifies bytes outside TaskView.history are identical between the supplied old and candidate kernel. OldH16c6d786... -> newH7e8de0bb0df2f73ef3fbd027858c2245b43c20cb7e672af36e5b4818fe639092.",
+    "preconditions": [
+      "GraphHistory validates all endpoint references before TaskFacts derives its records.",
+      "TaskFacts._records derives only from that verified history; TaskFacts.records contains all records whose exact owner equals this Task, ordered by write sequence and key.",
+      "Use these actual verified-history constructors; this equivalence is not a promise for fabricated/mutated private _facts or unresolved corrupt history."
+    ],
+    "semantic_equivalence": [
+      "Old owner test on each verified anchor is equivalent to membership in the per-call exact canonical RecordRef set derived from all owned records. It does not filter by a lossy record id, display label, target owner or cross-operation cache.",
+      "Owned records retain TaskFacts.record deep copies and unchanged ordering; relations retain GraphHistory.relations deep copies and unchanged sorted ordering. Only membership checks change; returned captured-source bytes must remain exact.",
+      "No persistent cache or second graph authority, no new grant, no domain kind/field/H/value algorithm, no migration, no new thresholds, no changed transaction/CAS/certainty branch."
+    ],
+    "budget_and_deadline": "For N owned records and E history relations, records chargeN through TaskFacts.record; GraphHistory.relations chargesE; explicit history.consume for each relation chargesE and checks both history/context deadlines. Total remainsN+2E as before, including rejected foreign-owner relations. Removing expensive discarded deep copies does not remove the original accounting calls.",
+    "not_a_new_acceptance_rule": "The new lookup-count guard is a regression proxy for this implementation mechanism, not a new public resource threshold, performance SLO or entitlement to every independent maximum."
+  },
+  "supplied_repair_evidence": {
+    "current_owner_source": {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_learning.py",
+      "bytes": 14493,
+      "sha256": "dae9a79124df24d32023b35570c123dd623be7c210c3362332d975a1973a5b9d"
+    },
+    "actual_test_semantics": "Current owner computes independent expected records/relations from verified GraphHistory, includes a foreign task, compares full values, bounds TaskFacts.record calls by owned-record count, asserts exactN+2E work delta, mutates returned data then checks isolation, and refuses an exhausted shared Budget.",
+    "red_receipt": "projection-regression-before-r2-20261211T190532726378Z.json exit1; actual stderr24 not <=10. Bound red test H4012a301e11434dae807ce3bb85cdb071bdc15ad83c5cc7db50476ca30c0eb8e /14534B differs from current supplied testHdae9a791.../14493B; its body is not authorized here, so no byte-identical-oracle claim.",
+    "green_receipt": "projection-regression-after-20261211T190613405718Z.json exit0; raw single-test OK and current candidate kernel binding read. Verifier did not run it.",
+    "large_projection": "Supplied old/current isolated profiles each report277 records,4385 relations,2945762 canonical bytes and identical SHAca421c759f5bafd55e3e8d18924eae1301e8ce1604e06faba5bae5ba2f7678cd. Record lookups4662 ->277. Individual times0.9700s ->0.1963s are one-sample local observations, not whole-admission cost, supported latency or SLO.",
+    "preserved_harness_limits": [
+      "Producer states an earlier facts() diagnostic typo; that initial failed source/raw is not in42 and not independently decoded here.",
+      "Some broad returned metadata outputs were truncated; targeted source/stream fields were examined, not every envelope field or source body.",
+      "42 pair hashes do not validate every nested355-364 source-inventory body or independently prove actual import origin."
+    ],
+    "not_yet_established": [
+      "Successful repaired same-Store joint flow",
+      "All affected native/CLI/GraphRead/document/Library/share/maintenance consumers",
+      "Current browser/TT2 complete source envelope",
+      "Final artifacts/fresh install and all-S6 acceptance"
+    ]
+  },
+  "impact_and_reverification": [
+    {
+      "area": "Direct history and CLI projection",
+      "needed": "Final exact TaskView.history/TaskFacts/GraphHistory source, new owner actual tests; nonempty owned/foreign records, deterministic full projection, returned nested mutation isolation, current inspect--history/TaskView API, exhausted budget and unchanged deadlines. Verify missing/tampered refs still fail at the verified-history boundary rather than silently disappearing."
+    },
+    {
+      "area": "Source and learning authentication",
+      "needed": "Rerun original failed maximum legal Plan/source-child combination under unchanged actual limits with correct ready/context and atomic failure behavior. Verify source_payload/capture_source, verify_source/verify_learning reconstruction and historical document hashes; source future-history denial, forged source/cut/assessment rejection, stale learning, defer/no-change, child/source/decision atomic birth and rollback."
+    },
+    {
+      "area": "Library/disclosure and derived documents",
+      "needed": "Actual captured-source asset proposal/validation/adoption/application and disclosure complete review/export/import/revoke with original typed roots/shared Budget. Include existing private control isolation, no grant widening, exact source identity and document/archive revalidation. Do not use representative small source as substitute for the failed combined maximum-Plan source path."
+    },
+    {
+      "area": "Integrated resource/failure/recovery calibration",
+      "needed": "Complete the required joint Store/controlled sequence with full required history and actual reader condition plus fault/unknown/cleanup/audit/backup/restore invariance; preserve atomic rejection and no uncertain-effect replay. Use prior O16 clarification: not every independent maximum simultaneously saturated and no new numeric promise."
+    },
+    {
+      "area": "Common runtime/native/tool consumers",
+      "needed": "Changed _kernel is widely consumed; final native owner and static/type/lock/resource/doc checks need exact current identities and applicable effects authorization. Producer canonical evidence may be inspected as raw evidence; independent tool execution must still respect the forbidden-body read wall."
+    },
+    {
+      "area": "Browser and TT2",
+      "needed": "The old all-package byte-equality reuse envelope no longer holds after a kernel change. Obtain new actual affected browser/source/TT2 evidence for view/source/history/cut/document/cleanup consumers with current pre-use tool supply. Unchanged local mechanism evidence can only be inherited with explicit source/config/impact binding, not relabeled as a current whole-package run."
+    },
+    {
+      "area": "Final delivery",
+      "needed": "Rebuild/source-bind and verify final three artifacts/fresh offline fixture installs after final source freeze; old stage2/stage6 artifacts cannot prove new kernel delivery. No need to repeat unrelated procurement or execute real models/real-human/platform claims."
+    }
+  ],
+  "mechanicalization": {
+    "owner": "/root executor; independent recheck by this selected verifier; sole recorder transcribes originals; user arbiter",
+    "implemented_candidate": "Permanent owner lookup-count/semantic-equivalence/work-accounting/mutation/exhaustion regression is supplied as a candidate with actual supplier red/green streams; its complete source-sensitivity binding remains limited as stated.",
+    "followup": "Bind final actual combination and affected current checks to original O16/S6.03 and C02/C03/C04/C05. Preserve this OPEN, original joint failure and all harness errors; separate a later explicit closure, never rewrite original outcome.",
+    "stop_branch": "New value/permission/resource threshold, visibility or transaction guarantee choice returns to adopted design/user disposition; none is introduced by the inspected local rewrite."
+  },
+  "minimal_missing_for_final_argument": [
+    "Exact inspect_joint_v2.py H9b886e2773c069ac397e721c410a2560ba454d1eb8df1ecad6de3a64c47d53c8 body if asserting whole-store no-child poststate from that inspection.",
+    "Exact before-red test source H4012a301.../14534B if asserting the same independent current oracle was red before and green after. Nested receipt path is not authorization."
+  ],
+  "read_trace": {
+    "metadata": "9c8cd4",
+    "pair_guard_diff": "ab9314",
+    "verified-history equivalence": "3dbb4f",
+    "probe_and_owner_sources": "5c7d62",
+    "actual_failure_streams": "6e226c",
+    "source_reconstruction_and_receipt_binding": "96a788",
+    "kernel_difference_boundary": "568023"
+  },
+  "private_tools": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s6-next/verifier-r1/raw/projection-assessment-tools.private.json",
+    "bytes": 147317,
+    "sha256": "3b24ea10a261e603776bc879b719f40f5c9007351e3903bdb3a60843e41f9f1d"
+  },
+  "private_tool_ledger_note": "Ledger snapshot includes actual commands/clocks/exits and returned output through96a788, including truncation. Postledger568023 is a separate read-only AST/function-boundary byte comparison; its actual command/result remain in the tool interaction.",
+  "three_axes_and_limits": {
+    "structural": "Original nonproducer verifier seat, no new agent/role.",
+    "information": "Finite42 plus previously allowed norms only; producer prompt/repair description and actual supplier streams disclosed. No producer aggregate/old-quality/five/STATUS/notes/audit or linked unlisted body.",
+    "perspective": "Same general AI and full retained history/partial isolation. Same R1, no fresh/N2/new independent wave.",
+    "effects": "Read-only source/JSON/stream/AST plus own evidence writes. No runtime import, SDK/CLI/browser/test/SQL/build/install/network/model execution.",
+    "decision": "F02 OPEN; implementation-scope judgment only. F01 and earlier originals unchanged. User alone accepts S6; no final component, termination, posterior or publication claim."
+  }
+}

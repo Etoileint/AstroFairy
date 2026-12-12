@@ -1,0 +1,15 @@
+{
+  "number": 45,
+  "host_tool_receipt": {
+    "command": "python - <<'PY'\nfrom pathlib import Path\nimport importlib.util\np=Path('.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v3/run_tool_v3.py');s=importlib.util.spec_from_file_location('s2_v3_runner',p);r=importlib.util.module_from_spec(s);s.loader.exec_module(r);probe=Path.cwd()/'.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v3/probe_pinned_reconciler.py';r.run('probe-pinned-reconciler',[str(probe)],120)\nPY",
+    "workdir": "$PROJECT",
+    "started_at": "2026-12-09T18:57:30.549Z",
+    "ended_at": "2026-12-09T18:57:31.725Z",
+    "chunk_id": "04ba69",
+    "wall_time_seconds": 1.001592457,
+    "session_id": 51471,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "limits": "Actual host receipt; raw output truncation and uncaptured host UTC are not inferred. Product run dual-time/environment/output receipts are separate bound artifacts."
+}

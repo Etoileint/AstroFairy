@@ -1,0 +1,42 @@
+{
+  "object": "Release preparation workflow exact-diff supplement",
+  "recorded_at_utc": "2026-12-12T02:44:34.484709+00:00",
+  "unit": "/root/awm_intake_verifier",
+  "same_R1": true,
+  "prior_report": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/precommit-workflow-review-r1.json",
+    "sha256": "d937793590fbe48b2894fe80a7487b7ae1a99f48802a1ce2952971908a13b057",
+    "unchanged": true
+  },
+  "new_manifest": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/review-input-workflow-before-annex.json",
+    "bytes": 441,
+    "sha256": "9e26d30c7e302f97f027b824df5d4573f4400ea083c6c63dc88fd845b04da960"
+  },
+  "before": {
+    "path": ".evaluation/release-preparation-20261212/review-input-workflow-before-v1/check.yml",
+    "bytes": 1342,
+    "sha256": "a04a981125fc4c02ddb7347d06a7453d47f5f7a20a032f202e9101c1ddb2e548"
+  },
+  "current": {
+    "path": ".evaluation/release-preparation-20261212/review-input-workflow-v1/check.yml",
+    "bytes": 1473,
+    "sha256": "057ffb15e5e10c56c1060b8729a8dacf8f7f78484a462ccb3c7bb2a94bf83e34"
+  },
+  "git_blob": {
+    "algorithm": "Git blob SHA-1",
+    "computed_from_exact_old_bytes": "cccb4742216e4e95acbee4b087edfaddb3c971c0",
+    "declared_commit": "83e5806831068a8ad2e06ab599da65c134d3bb01",
+    "limit": "Blob identity independently recomputed; commit-to-blob mapping accepted only as supplied metadata, no extra Git object read."
+  },
+  "exact_diff": "--- before/check.yml\n+++ current/check.yml\n@@ -11,6 +11,9 @@\n       run:\n         shell: bash\n     steps:\n+      - name: Prepare Windows source paths\n+        if: runner.os == 'Windows'\n+        run: git config --global core.longpaths true\n       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, verified against official tag\n         with:\n           fetch-depth: 0 # Historical review tests verify the frozen baseline from Git objects.\n",
+  "mechanical_assertion": "Removing the single exact three-line Windows preparation block from current bytes yields all old bytes identically. No other byte delta.",
+  "conclusion": "Exact-diff limitation in original short review is now resolved for these two snapshots. Existing finite CI-preparation support remains; no new product semantic choice or extra execution authorization.",
+  "remaining_limits": [
+    "No verifier actionlint execution or independent original actionlint archive/binary hashing. Producer actual lint and source-authority metadata remain separately attributed.",
+    "No real Windows runner/checkout/CI execution; that remains conditional on separately authorized publication workflow.",
+    "Original 13-method results were not rerun. No live source, local Git configuration, root Git or prior report changed."
+  ],
+  "read_scope": "Only newly admitted before-manifest/old snapshot and previously admitted current snapshot; snapshot-only; no linked source expansion.",
+  "tools": "This host stdlib-only read/hash/diff/write operation; candidate/product effects=0; cwd AstroFairy; no network/install."
+}

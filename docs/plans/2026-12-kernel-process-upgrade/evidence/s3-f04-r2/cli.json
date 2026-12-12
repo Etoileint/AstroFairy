@@ -1,0 +1,23 @@
+{
+  "step_id": "S3.01-05 affected component",
+  "name": "cli",
+  "source_inventory": "sources.json",
+  "input_inventory": "commands.json; approved MC4/S3 in s3-preimplementation plus current task",
+  "argv": [
+    "<project>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "dev.run_tests",
+    "skills/fairy/scripts/astrofairy/tests",
+    "skills/fairy/scripts",
+    "test_cli.py"
+  ],
+  "environment": "environment.json",
+  "started_at": "2026-12-10T01:57:35.144783+00:00",
+  "ended_at": "2026-12-10T01:58:06.518196+00:00",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_callback_call_reference_is_isolated_from_core_observation (astrofairy.tests.test_cli.CliTests.test_callback_call_reference_is_isolated_from_core_observation) ... ok\ntest_callback_diagnostics_cannot_supply_candidate_recovery_controls (astrofairy.tests.test_cli.CliTests.test_callback_diagnostics_cannot_supply_candidate_recovery_controls) ... ok\ntest_compound_proposal_failure_retains_candidate_and_retries_only_validation (astrofairy.tests.test_cli.CliTests.test_compound_proposal_failure_retains_candidate_and_retries_only_validation) ... ok\ntest_compound_proposal_partial_identity_survives_response_export_failure (astrofairy.tests.test_cli.CliTests.test_compound_proposal_partial_identity_survives_response_export_failure) ... ok\ntest_compound_proposal_preserves_unknown_child_commit_and_identity (astrofairy.tests.test_cli.CliTests.test_compound_proposal_preserves_unknown_child_commit_and_identity) ... ok\ntest_compound_proposal_workspace_failure_reports_both_committed_phases (astrofairy.tests.test_cli.CliTests.test_compound_proposal_workspace_failure_reports_both_committed_phases) ... ok\ntest_core_child_and_start_controls_survive_response_export_failure (astrofairy.tests.test_cli.CliTests.test_core_child_and_start_controls_survive_response_export_failure) ... ok\ntest_doctor_checks_environment_without_creating_state (astrofairy.tests.test_cli.CliTests.test_doctor_checks_environment_without_creating_state) ... ok\ntest_doctor_rejects_a_file_in_the_data_directory_path (astrofairy.tests.test_cli.CliTests.test_doctor_rejects_a_file_in_the_data_directory_path) ... ok\ntest_failed_invocation_has_nonzero_status_and_keeps_receipt (astrofairy.tests.test_cli.CliTests.test_failed_invocation_has_nonzero_status_and_keeps_receipt) ... ok\ntest_json_submission_errors_have_nonzero_status (astrofairy.tests.test_cli.CliTests.test_json_submission_errors_have_nonzero_status) ... ok\ntest_missing_dependencies_are_diagnosed_by_both_entrypoints_without_home_creation (astrofairy.tests.test_cli.CliTests.test_missing_dependencies_are_diagnosed_by_both_entrypoints_without_home_creation) ... ok\ntest_next_and_inspect_do_not_construct_a_missing_home (astrofairy.tests.test_cli.CliTests.test_next_and_inspect_do_not_construct_a_missing_home) ... ok\ntest_observation_failure_preserves_committed_call_in_fallback (astrofairy.tests.test_cli.CliTests.test_observation_failure_preserves_committed_call_in_fallback) ... ok\ntest_proposal_unknown_first_commit_retains_known_value_identity (astrofairy.tests.test_cli.CliTests.test_proposal_unknown_first_commit_retains_known_value_identity) ... ok\ntest_request_with_shell_syntax_is_plain_data (astrofairy.tests.test_cli.CliTests.test_request_with_shell_syntax_is_plain_data) ... ok\ntest_schema_is_available_without_creating_home (astrofairy.tests.test_cli.CliTests.test_schema_is_available_without_creating_home) ... ok\ntest_start_unknown_commit_retains_computed_identity_in_fallback (astrofairy.tests.test_cli.CliTests.test_start_unknown_commit_retains_computed_identity_in_fallback) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 31.011s\n\nOK\n",
+  "source_unchanged": true,
+  "limits": "Executor observation at exact source; not independent acceptance or user gate. Old failed/unknown observations remain."
+}

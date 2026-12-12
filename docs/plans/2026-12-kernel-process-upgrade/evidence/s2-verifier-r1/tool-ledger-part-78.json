@@ -1,0 +1,14 @@
+{
+  "number": 78,
+  "host_tool_receipt": {
+    "purpose": "exact listed type/style input candidates; default project-wide traversal rejected",
+    "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json\nroot=Path('.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v4/source-image');m=json.loads((root/'docs/plans/2026-12-kernel-process-upgrade/evidence/s2-review-input-r1-v4/manifest.json').read_text());paths=[f['path'] for f in m['files']];print('DEV_PY',json.dumps([x for x in paths if x.startswith('dev/') and x.endswith('.py')]));print('RUNTIME_PY',len([x for x in paths if x.startswith('skills/fairy/scripts/astrofairy/') and '/tests/' not in x and x.endswith('.py')]));print('TEST_PY',len([x for x in paths if x.startswith('skills/fairy/scripts/astrofairy/tests/') and x.endswith('.py')]))\nPY",
+    "workdir": "<PROJECT>",
+    "chunk_id": "b57f85",
+    "wall_time_seconds": 2.8124e-05,
+    "exit_code": 0,
+    "original_token_count": 346,
+    "output": "DEV_PY [\"dev/__init__.py\", \"dev/_records.py\", \"dev/_release.py\", \"dev/_release_artifacts.py\", \"dev/_testing.py\", \"dev/build_vendor.py\", \"dev/check.py\", \"dev/check_installation.py\", \"dev/check_model_profile.py\", \"dev/check_process_assets.py\", \"dev/check_process_plan_evidence.py\", \"dev/check_review_preparation.py\", \"dev/check_validation_handoff.py\", \"dev/check_vendor.py\", \"dev/check_work_program.py\", \"dev/diagnose_postrelease.py\", \"dev/evaluate_learning.py\", \"dev/evaluate_retrieval.py\", \"dev/evidence.py\", \"dev/lock_dependencies.py\", \"dev/measure_resources.py\", \"dev/model_profiles/fastembed-0.9.1/fastembed/common/preprocessor_utils.py\", \"dev/model_profiles/fastembed-0.9.1/fastembed/text/pooled_embedding.py\", \"dev/notes.py\", \"dev/package_skill.py\", \"dev/release.py\", \"dev/run_tests.py\", \"dev/smoke_task.py\", \"dev/sync_metadata.py\", \"dev/tests/__init__.py\", \"dev/tests/test_continuity.py\", \"dev/tests/test_dependency_lock.py\", \"dev/tests/test_diagnostic_capture.py\", \"dev/tests/test_metadata.py\", \"dev/tests/test_model_profile.py\", \"dev/tests/test_package_skill.py\", \"dev/tests/test_process_workflow.py\", \"dev/tests/test_release_verification.py\", \"dev/tests/test_review_baseline.py\", \"dev/tests/test_test_execution.py\", \"dev/tests/test_validation_handoff.py\", \"dev/tests/test_work_program.py\", \"dev/verify_model_recovery.py\", \"dev/verify_recovery.py\"]\nRUNTIME_PY 27\nTEST_PY 42\n"
+  },
+  "limits": "Actual host receipt; raw output truncation and uncaptured host UTC are not inferred. Product run dual-time/environment/output receipts are separate bound artifacts."
+}

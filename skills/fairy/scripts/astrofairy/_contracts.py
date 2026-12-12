@@ -22,9 +22,9 @@ if TYPE_CHECKING:
     from jsonschema.protocols import Validator
     from referencing import Registry, Specification
 
-PROTOCOL_VERSION = 11
-STAGE_PACKET_VERSION = 2
-RECEIPT_PROJECTION_FORMAT = 2
+PROTOCOL_VERSION = 13
+STAGE_PACKET_VERSION = 3
+RECEIPT_PROJECTION_FORMAT = 3
 MODEL_CAPABILITY = "host.model"
 EFFECTS = frozenset({"reason", "read", "write"})
 MAX_BLOB_BYTES = LIMITS.blob_bytes
@@ -40,24 +40,7 @@ CONTENT_REF = re.compile(r"[a-f0-9]{64}\Z")
 CAPABILITY_NAME = re.compile(rf"[A-Za-z0-9_.-]{{1,{LIMITS.capability_name_chars}}}\Z")
 SCOPES = frozenset({"content", "member", "collection"})
 
-# This table is both the parser's field authority and the schema command's source.
-COMMANDS: dict[str, tuple[set[str], set[str]]] = {
-    "revise": (
-        {"goal", "criteria", "reason"},
-        {"assumptions", "user_basis", "required_roles", "governance", "governance_scope"},
-    ),
-    "request": ({"purpose"}, {"refs"}),
-    "report": ({"call", "text"}, {"path", "media_type"}),
-    "invoke": ({"capability", "parameters"}, set()),
-    "publish": ({"members"}, set()),
-    "review": ({"criterion", "verdict", "basis"}, {"target", "revision", "replaces", "evidence"}),
-    "check": (set(), {"criterion"}),
-    "ask": ({"question", "recommendation"}, {"options"}),
-    "answer": ({"text"}, set()),
-    "feedback": ({"text"}, {"kind"}),
-    "close": ({"outcome"}, {"note"}),
-    "learn": (set(), {"decision", "note", "basis"}),
-}
+COMMANDS: dict[str, tuple[set[str], set[str]]]
 
 
 def canonical(value: Any) -> bytes:
@@ -462,22 +445,24 @@ def task_spec_value(
 
 
 def command_value(value: Any) -> dict[str, Any]:
-    command = object_value(value)
-    operation = command.get("op")
-    if not isinstance(operation, str) or operation not in COMMANDS:
-        raise FairyError("invalid", "Unknown command")
-    required, optional = COMMANDS[operation]
-    fields = set(command) - {"op", "expected_seq"}
-    if not required <= fields or fields - required - optional:
-        raise FairyError("invalid", "Missing or unknown command fields")
-    if "expected_seq" in command:
-        integer(command["expected_seq"], "expected sequence")
-    canonical(command)
-    return command
+    from astrofairy._graph import validate_command  # noqa: PLC0415 - graph schemas consume these primitives.
+
+    return validate_command(value)
 
 
 def schema() -> dict[str, Any]:
+    from astrofairy._graph import model_identity, model_manifest  # noqa: PLC0415
+    from astrofairy._library_policy import CONTROL_FIELDS  # noqa: PLC0415 - fixed Library adapters have one closed field definition.
+    from astrofairy._package_codec import BUNDLE_FORMAT, PACKAGE_FORMAT, PROFILE_FORMAT  # noqa: PLC0415 - one codec format authority.
+
+    model = model_manifest()
     return {
+        "process_model": {
+            "format": model["format"],
+            "identity": model_identity(),
+            "kinds": sorted(model["kinds"]["records"]),
+            "implementation": "graph-backed",
+        },
         "protocol_version": PROTOCOL_VERSION,
         "stage_packet_version": STAGE_PACKET_VERSION,
         "receipt_projection_format": RECEIPT_PROJECTION_FORMAT,
@@ -490,6 +475,9 @@ def schema() -> dict[str, Any]:
             "configuration": "start --resources FILE; fixed at task creation",
         },
         "snapshot_format": 1,
+        "asset_package_format": PACKAGE_FORMAT,
+        "asset_bundle_format": BUNDLE_FORMAT,
+        "profile_content_format": PROFILE_FORMAT,
         "scopes": sorted(SCOPES),
         "member_path": {
             "max_bytes": MAX_PATH_BYTES,
@@ -501,6 +489,10 @@ def schema() -> dict[str, Any]:
         "commands": {
             name: {"required": sorted(required), "optional": sorted(optional | {"expected_seq"})}
             for name, (required, optional) in COMMANDS.items()
+        },
+        "library_adapters": {
+            name: {"required": sorted(required), "optional": sorted(optional)}
+            for name, (required, optional) in CONTROL_FIELDS.items()
         },
         "review_verdicts": ["pass", "fail", "unknown"],
         "outcomes": ["complete", "partial", "failed", "cancelled"],
@@ -693,3 +685,20 @@ class SchemaContract:
                 "Value does not satisfy the declared schema; inspect the tool definition",
                 details={"issues": problems},
             )
+
+
+@cache
+def _process_definition_bytes() -> bytes:
+    raw = files("astrofairy").joinpath("_process_model.json").read_bytes()
+    body = object_value(parse_json(raw.decode("utf-8")))
+    return canonical(body)
+
+
+def process_definitions() -> dict[str, Any]:
+    return object_value(parse_json(_process_definition_bytes().decode("utf-8")))
+
+
+COMMANDS = {
+    name: (set(spec["required"]), set(spec["optional"]))
+    for name, spec in process_definitions()["commands"].items()
+}

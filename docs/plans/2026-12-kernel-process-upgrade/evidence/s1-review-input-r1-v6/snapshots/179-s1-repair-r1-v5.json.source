@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2026-12-09T11:54:43.296330+00:00",
+  "object": "AFKG-EX-S1 v1",
+  "related_finding": "F-EX-S1-02 impact regression, test isolation only",
+  "changed_path": "skills/fairy/scripts/astrofairy/tests/test_maintenance.py",
+  "old_sha256": "cc84541126d1a0de7da86c940282a24d7905336427d277fba5f4353cc24f6b11",
+  "old_snapshot": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v4/snapshots/258-test_maintenance.py.source",
+  "new_sha256": "37666da8ccc7168f47f46e8c47bdf09c2c0b36461a431330ebe3bb5ce1eca1af",
+  "mechanism": "Backup progress-clock injection is scoped to the maintenance module object, not the shared process-wide time module used by readonly admission. Keep actual backup SQL/progress execution and storage_busy expectation, strengthen proof that a real partial target database exists.",
+  "production_sources_changed": false,
+  "budget_or_error_contract_changed": false,
+  "independent_status": "Awaiting independent test-scope/actual regression check; no acceptance claim"
+}

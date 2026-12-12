@@ -1,0 +1,14 @@
+{
+  "number": 139,
+  "host_tool_receipt": {
+    "purpose": "clarify own derived reverse-scan direct-command vs unknown native effect scope; avoid contradictory zero-HTTP assurance",
+    "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,hashlib\np=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/read-levels-and-reverse-scan.json');d=json.loads(p.read_text());d['prohibited_direct_actions_not_executed']=d.pop('prohibited_actions_not_executed');d['prohibited_direct_actions_not_executed'][-1]='Explicit installation/new-environment/HTTP/browser/real-model/business-home/new-agent commands were not run; this does not certify absence of historical native ambient effects (O-EX-S2-01).';d['reverse_scan_limit']='No denied body appears in explicit admitted/manual-read/source-module inventory; no whole-host syscall negative proof is claimed.';p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\\n');p.chmod(0o600);print(hashlib.sha256(p.read_bytes()).hexdigest())\nPY",
+    "workdir": "<PROJECT>",
+    "chunk_id": "dd0a4b",
+    "wall_time_seconds": 5.9893e-05,
+    "exit_code": 0,
+    "original_token_count": 17,
+    "output": "df4161603ad98bf60b310bc925f5656c17cad7426a889ce2928bbe1120396ede\n"
+  },
+  "limits": "Actual host receipt. Truncated output and uncaptured host UTC are not inferred; product dual-time/env/output originals are separately bound. Private method text is not copied."
+}

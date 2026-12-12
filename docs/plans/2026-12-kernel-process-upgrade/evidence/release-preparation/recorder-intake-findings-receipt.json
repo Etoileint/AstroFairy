@@ -1,0 +1,267 @@
+{
+  "artifact_type": "sole_RP1_original_intake_F01_OPEN_guard_and_publication_scope_transcription",
+  "unit_identity": "/root/awm_recorder",
+  "current_supply_available": true,
+  "recorded_at_utc": "2026-12-12T02:11:58.635457+00:00",
+  "user_occurrence_utc": null,
+  "object": "EX-AFKG-RELEASE-PREP-001",
+  "three_exact_original_identity_checks": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/verifier-intake-r1.json",
+      "bytes": 20022,
+      "sha256": "f328c3afc76d8a03f54bf2d5efeb16fcb499ce65afab324573b88876dd9ec34b",
+      "read_level": "complete exact named intake/publication scope/implementation receipt only; no linked source/raw expansion"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/publication-surface.md",
+      "bytes": 4070,
+      "sha256": "d26c8ee15d397bc290662694b204bcc8277d6148f69cbd68fd8737c822e3de49",
+      "read_level": "complete exact named intake/publication scope/implementation receipt only; no linked source/raw expansion"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/interface-guard-implementation.json",
+      "bytes": 1601,
+      "sha256": "b2ca374878aa3118b2f51c1ecee15409ee7f9a440a405ceb1337d870166e91ff",
+      "read_level": "complete exact named intake/publication scope/implementation receipt only; no linked source/raw expansion"
+    }
+  ],
+  "intake_recorded_at_utc": "2026-12-12T02:06:46.781318+00:00",
+  "original_intake_write_as_dispatched": {
+    "write": "d8a649/exit0",
+    "readback": "aa0260/exit0",
+    "attribution": "Original verifier per parent, not recorder execution"
+  },
+  "finding": {
+    "id": "RP-INTAKE-F01",
+    "severity": "medium_verification_contract",
+    "state": "CONFIRMED_AT_READ_SOURCE_REPAIR_ANNOUNCED_RECHECK_PENDING",
+    "source": "dev/_release.py::_check_installed_identity",
+    "source_variant_sha256": "6385162bfbb4d1f6a9326e71127ce4387a5f93064d55f4a3cee0f0801afc19b1",
+    "actual_static_evidence": "4e0bb4/0:function compares observed runtime_version/metadata_version raw strings with normalized Profile.version.",
+    "counterexample": {
+      "valid_frozen_literal": "01.02.03a04",
+      "normalized_profile_and_metadata": "1.2.3a4",
+      "actual_runtime_literal": "01.02.03a04",
+      "current_read_condition": "raw != normalized necessarily rejects;no product execution performed"
+    },
+    "norm_anchor": "ADR0007P1items1/4/5,P3:accepted equivalent spellings normalize;source literal is not rewritten.",
+    "impact": "Newgeneralreleaseguard would narrow acceptedversiondomain,althoughcanonical0.2.0a1 itself is not thiscounterexample. Not a kernel/architecture defect.",
+    "repair_rule": "Use existingpackaging.Version normalizedidentity withtype/unsupported/mismatchedversion rejection;do not normalize by ad-hoc regex orrewrite source. Portable metadata must not be invented.",
+    "producer_followup": "Rootannounced normalizedstr(Version)check,equivalent/invalidcontrols andcommon portable/runtime probe;newsource/effect notyetindependentlyread orclosed.",
+    "mechanicalization": "Permanentowner equivalent noncanonical positive andwrongversion/metadata/originnegatives;actualthreefresh artifacts separate frommockunitboundary."
+  },
+  "finding_state": "RP-INTAKE-F01 medium verification contract OPEN; source-confirmed/announced repair/recheck pending",
+  "producer_later_repair_message_only": "Root reports packaging.Version normalization, portable real import with metadata inapplicable, equivalent positive and wrong-value/foreign-origin owner negatives. New frozen source/effects not supplied in this limited recording packet; no closure certified.",
+  "Odoc": {
+    "producer_implementation": {
+      "format": 1,
+      "recorded_at": "2026-12-12T01:51:31.852045+00:00",
+      "observation": "O-S6-DOC01",
+      "backlog": "BL-AFKG-S6-C06-01",
+      "historical_backlog_sha256": "49305fced7d2861b7634a4b1886d083ce6d5072740b1094e3624c07e57b51b26",
+      "state": "implemented_owner_checks_passed_independent_review_pending",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "dev.tests.test_interface_docs",
+        "-v"
+      ],
+      "exit": 0,
+      "source": [
+        {
+          "path": "dev/check_interface_docs.py",
+          "sha256": "e67a0dae7971ddc249a6e6236e148bb8a2b0e9b9147c5907dd1d8f6d2ec11123",
+          "bytes": 2942
+        },
+        {
+          "path": "dev/tests/test_interface_docs.py",
+          "sha256": "afc42a96dd197d3162d807d847b7aa7116bba5115dd1b2281b7d94891f2f028d",
+          "bytes": 3519
+        },
+        {
+          "path": "docs/guides/operation.md",
+          "sha256": "bfae597d59616f8dc6016a690e1b9d2b14eba0ef55598b9ef9f233a6b9c971b0",
+          "bytes": 28119
+        }
+      ],
+      "cases": [
+        "correct declaration",
+        "each of four source-derived declaration values incremented separately",
+        "missing declaration",
+        "duplicate declaration",
+        "correct restoration"
+      ],
+      "raw": [
+        {
+          "path": ".evaluation/release-preparation-20261212/interface-tests.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": ".evaluation/release-preparation-20261212/interface-tests.stderr",
+          "sha256": "feaa08d7147025480e228795f73c0c8067cbad6cf3b4c20c7144639fc90c3a95",
+          "bytes": 450
+        }
+      ]
+    },
+    "independent_state": "Static new5-surface source observed only; no independent effects or formal closure in intake",
+    "producer2method_not_independent_grade": true
+  },
+  "reverse_comparison": {
+    "file": {
+      "path": ".evaluation/release-preparation-20261212/verifier-intake-r1/reverse-source-comparison.json",
+      "bytes": 46852,
+      "sha256": "b2f0afd9a93da2301a972f8af7f56f9eb3d6ab5933982cd97b38d605f5d173ef"
+    },
+    "baseline_source_inventory_sha256": "2a1fddda48a9500382916fb4650d8f5555b65ed66af98b7b570cb33eae26a4f1",
+    "UTC": "2026-12-12T01:55:49.067205+00:00",
+    "before_count": 252,
+    "after_count": 252,
+    "added": [],
+    "deleted": [],
+    "equal_count": 248,
+    "changes": [
+      {
+        "path": ".claude-plugin/plugin.json",
+        "before": "d91619962bf28b36e5e1e74f57860f132969137d7fbd4de3199095d9940cf70b",
+        "after": "4907cb3363c4fa529302da18f98c7b631e3bea885e69eb351165a4b7b3acfe6f"
+      },
+      {
+        "path": "dev/check_interface_docs.py",
+        "before": "3107220f9fd1d64cd13c5b7c46dd70dbe03daea02793420d673204c89c356461",
+        "after": "e67a0dae7971ddc249a6e6236e148bb8a2b0e9b9147c5907dd1d8f6d2ec11123"
+      },
+      {
+        "path": "dev/tests/test_interface_docs.py",
+        "before": "4a5b7eca2c4939b508db4892c5d1cc4d6e4cea30c16748bf9f6538b69d8c2956",
+        "after": "afc42a96dd197d3162d807d847b7aa7116bba5115dd1b2281b7d94891f2f028d"
+      },
+      {
+        "path": "skills/fairy/scripts/astrofairy/_version.py",
+        "before": "2fdafe745c6952f5959d22f82e59d95ef07512d5a84e497496cd30d8e4651f3a",
+        "after": "5e9d722f243207ff91d115caa5a7eb6270e677e5ad80aa5abba83c7dfb936ec6"
+      }
+    ],
+    "later_delta": "Two current dev release-helper/owner files changed afterthis observed bridge. Their new versions/fixes mustbe included in formalmanifest;earlier4diffnot claimed latest."
+  },
+  "reverse_scope_limit": "252 full comparison at earlier time has4diff/248same; later2 release-helper/owner dev changes require new exact formal delta, not reuse4diff as latest proof.",
+  "publication_scope": {
+    "source": "docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/publication-surface.md",
+    "ordinary_native_project_paths_in_intended_Git": true,
+    "classification": {
+      "published_upstream_examples": 93,
+      "native_project_execution_interpreter_cache": 117,
+      "relative_prose_false_matches": 18,
+      "detection_literals": 12,
+      "total_matches": 240
+    },
+    "matches_not_violations": true,
+    "external_org_rule_not_global_path_ban": true,
+    "verifier_written_correction": "My earlier message treating all actuallocalprojectmachinepaths as mandatoryprivate-storage/waiver was too broad. That extension was interpretation,not explicitnorm;not applied as a hardgate ornewapproval.",
+    "no_user_waiver_inferred": true,
+    "private_method_credentials_sensitive_business_unauthorized_external_info_still_excluded": true,
+    "current_C04_named_frozen_tree_blob_and_later_delta_review_pending": true,
+    "initial_pattern_checks_not_general_safety_certificate": true
+  },
+  "canonical_window": "Parent exclusive canonical-precommit effects currently running; only recorder admin writes authorized, no test/DB/build execution by recorder. No completed canonical result admitted.",
+  "version": "0.2.0a1 disclosed reversible preparation choice, not user specific approval or publication",
+  "no_commit_push_remote_tag_upload_publish_or_realmodel_claim": true,
+  "same_original_R1_not_N2": true,
+  "no_new_user_gate_or_technical_acceptance": true,
+  "original_S6_23_H6_limits_preserved": true,
+  "previous_five_baseline": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/recorder-version-choice-receipt.json",
+    "bytes": 5959,
+    "sha256": "f0d6480a33578605046a63eb15206e4ec1bdb499eab11680141b5d5c6993070c"
+  },
+  "actual_completed_recorder_tools": [
+    {
+      "chunk_id": "84d457",
+      "exit_code": 0,
+      "scope": "Exact3 originals complete read, identity and necessary scope/finding/guard fields"
+    }
+  ],
+  "write_tool": "This exact-source-guarded five append/exclusive own receipt action; actual returned chunk supplied separately, not invented before completion.",
+  "method_loading": "Original actual full/incremental/recovery and preparation method identity/targeted admissions from own intake lineage retained; no fresh blanket full read claimed in this narrow task.",
+  "read_scope_limit": "Only3 named originals/own last receipt/five baseline; no linked current product/new repair source/parent canonical grades/unlisted historical bodies or raw streams.",
+  "records": {
+    "items": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/items.md",
+      "before_bytes": 339496,
+      "before_sha256": "4dfc16136b4e134cd5d83a93c88e5c297c9a4c3e55921921a28a264d158afc63",
+      "after_bytes": 341315,
+      "after_sha256": "2da47d1bdf362b0e379cfd824aa8d4df71c6e9961a610b762ed14356476d3f29",
+      "old_prefix_preserved": true,
+      "added_lines": [
+        2187,
+        2196
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "assignments": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/assignments.md",
+      "before_bytes": 285446,
+      "before_sha256": "40f1e861c7188f5d6d89d112af91d04fc3c410562aa4a9182d83ec8aa0461240",
+      "after_bytes": 287274,
+      "after_sha256": "79d7fdf544e83ed87b117f37f4368eb8803770e6ae7ec377a110bebe0ae8bf9b",
+      "old_prefix_preserved": true,
+      "added_lines": [
+        1701,
+        1710
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "gates": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/gates.md",
+      "before_bytes": 281367,
+      "before_sha256": "7ddb42bd27599fe23f3b5eccb93591c5510995046b112179c45cb19603d4ef65",
+      "after_bytes": 282902,
+      "after_sha256": "7375c77c1985bb91ea4fd73286582c79ed9f73c459f469f1e304c7e9fc9ad308",
+      "old_prefix_preserved": true,
+      "added_lines": [
+        2025,
+        2033
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "reviews": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/reviews.md",
+      "before_bytes": 571241,
+      "before_sha256": "9b77f7fd3a4b1c8d425eabf3a0648bf0a36efca393e2ad2b350a12a3ee4640d5",
+      "after_bytes": 575996,
+      "after_sha256": "65a61fc5880c4c017d3b6adc49060f0824925598fa691a80464bbb7fabdb2e71",
+      "old_prefix_preserved": true,
+      "added_lines": [
+        3448,
+        3462
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "trace": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/trace.md",
+      "before_bytes": 464170,
+      "before_sha256": "b7bf4936579b9f28025fddde0801164fe122e5cf35089928062ab9d949edda71",
+      "after_bytes": 466086,
+      "after_sha256": "248e20e2be9188297c8732a0496831523858fc6e281c8b50681d71b02f182401",
+      "old_prefix_preserved": true,
+      "added_lines": [
+        2845,
+        2853
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    }
+  },
+  "all_old_prefixes_preserved": true,
+  "format_unique": true,
+  "new_marker_unique": true,
+  "new_relative_links_checked": true,
+  "new_relative_link_count": 12,
+  "stop_writing_after_finish": true
+}

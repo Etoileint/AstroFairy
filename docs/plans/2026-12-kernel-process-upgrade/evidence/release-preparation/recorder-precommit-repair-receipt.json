@@ -1,0 +1,353 @@
+{
+  "artifact_type": "sole_RP1_precommit_finite_repair_closures_workflow_exactdiff_and_producer_channel_trace",
+  "unit_identity": "/root/awm_recorder",
+  "current_supply_available": true,
+  "recorded_at_utc": "2026-12-12T02:47:26.456826+00:00",
+  "user_occurrence_utc": null,
+  "object": "EX-AFKG-RELEASE-PREP-001",
+  "four_exact_original_identity_checks": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/precommit-repair-review-r1.json",
+      "bytes": 23611,
+      "sha256": "607e6e4a9f16db9995f83e1ca9f438136c9b5053f821e119b4cc0c4695c051d2",
+      "read_level": "complete named formal repair/workflow/supplement and source-annex metadata only; no linked raw/product/snapshot bodies expanded"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/precommit-workflow-review-r1.json",
+      "bytes": 6210,
+      "sha256": "d937793590fbe48b2894fe80a7487b7ae1a99f48802a1ce2952971908a13b057",
+      "read_level": "complete named formal repair/workflow/supplement and source-annex metadata only; no linked raw/product/snapshot bodies expanded"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/review-input-workflow-annex.json",
+      "bytes": 3031,
+      "sha256": "293175467d37699654c5c679e70858e34b879e45caa91160d43cdd9ee6dd4530",
+      "read_level": "complete named formal repair/workflow/supplement and source-annex metadata only; no linked raw/product/snapshot bodies expanded"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/precommit-workflow-exact-diff-r1.json",
+      "bytes": 3082,
+      "sha256": "e32cb7ce6b12fb36181dd08587f191f46df9dc1b208d0aeaabc2d7aa75625d4d",
+      "read_level": "complete named formal repair/workflow/supplement and source-annex metadata only; no linked raw/product/snapshot bodies expanded"
+    }
+  ],
+  "repair_conclusion": {
+    "technical_recommendation": "PASS_LIMITED_REPAIR_COMPONENT",
+    "open_defects_in_this_repair_scope": 0,
+    "final_release_acceptance": "PENDING_SEPARATE_EVIDENCE_AND_USER_DECISION",
+    "user_decision": "NOT_SIGNED_BY_VERIFIER",
+    "line": "EX-AFKG-RELEASE-PREP-001 提交前两修复有限回核：7 owner + 6 独立方法支持；初判通过，仅限冻结修复组件。原4次缺LICENSE准备错误保留；最终Git、制品、安装及发布未裁定。"
+  },
+  "findings": [
+    {
+      "id": "O-S6-DOC01",
+      "original_classification": "Nonblocking mechanizable observation/backlog from accepted finite S6",
+      "current_state": "CLOSED_FOR_FROZEN_REPAIR_COMPONENT",
+      "source": "dev/check_interface_docs.py and dev/tests/test_interface_docs.py",
+      "original_counterexample": "The earlier four-file SURFACES did not include operation.md, so an incorrect operation protocol declaration could evade the permanent guard although current prose happened to be correct.",
+      "repair": "The frozen five-file guard registers operation.md and extracts four actual constants via AST. New owner cases exercise each value, missing/duplicate declarations and restoration.",
+      "independent_evidence": "Two owner methods passed. An own wrong-operation-value fixture fails the current guard; the same fixture returns no error when only the operation entry is removed in memory. Candidate source was not modified.",
+      "mechanicalization": "Existing permanent document guard and owner negative cases now cover this declared operation surface. No universal future-document coverage claim.",
+      "severity_now": "No remaining defect demonstrated within this finite component; original historical observation remains preserved."
+    },
+    {
+      "id": "RP-INTAKE-F01",
+      "severity": "medium verification-contract defect",
+      "current_state": "CLOSED_FOR_FROZEN_REPAIR_COMPONENT",
+      "source": "dev/_release.py:_check_runtime_identity / smoke; dev/tests/test_release_verification.py",
+      "original_counterexample": "Raw runtime version comparison rejected an ADR0007-supported equivalent literal such as 01.02.03a04 when the frozen Profile and installed metadata normalize to 1.2.3a4. Portable smoke also needed an actual import-origin/runtime check without inventing installed distribution metadata.",
+      "repair": "Require strings; compare str(packaging.Version(observed)) with the normalized Profile string, rather than Version object equality or raw literals. Check resolved origin within expected prefix. Both installed versions are required for wheel/sdist; portable requires runtime version and metadata None. The exact frozen import probe is at the common three-branch exit and its result is retained.",
+      "independent_evidence": "New owner method plus own normalized-equivalence, invalid/epoch/local/short/long release, wrong metadata and foreign-origin controls passed. Four real candidate subprocesses execute the exact frozen -c probe against genuine copied package bytes in controlled layouts.",
+      "mechanicalization": "Existing smoke identity guard plus positive normalization and negative origin/version owner regressions; no kernel, dependency, protocol, model or resource-limit change.",
+      "scope_limit": "Installed-like and portable fixtures are controlled probe evidence, not actual final archives, pip installation, fresh release environment or publication proof."
+    }
+  ],
+  "finite_actual_counts": {
+    "distinct_methods": 13,
+    "owner_methods": 7,
+    "independent_methods": 6,
+    "framework_invocations": 17,
+    "original_setup_errors_retained": 4,
+    "current_final_method_failures_or_errors": 0,
+    "subtests_not_counted_as_distinct_methods": true
+  },
+  "first_run_retained": {
+    "UTC": "2026-12-12T02:28:49.397121+00:00",
+    "UTC_end": "2026-12-12T02:28:53.067163+00:00",
+    "seconds": 3.6700662589864805,
+    "candidate_exit": 1,
+    "outer_capture_tool_exit": 0,
+    "tool_chunk": "926731",
+    "methods": 13,
+    "pass": 9,
+    "setup_errors": 4,
+    "test_failures": 0,
+    "skip": 0,
+    "classification": "Four MetadataTests stopped in setUp because root LICENSE was missing from the supplied closure. Supply omission and verifier preflight miss are separate from product/test-body failures. Original errors and partial fixtures retained."
+  },
+  "retake_only_metadata4": {
+    "UTC": "2026-12-12T02:31:50.987726+00:00",
+    "UTC_end": "2026-12-12T02:31:51.289049+00:00",
+    "seconds": 0.3013529520248994,
+    "exit": 0,
+    "tool_chunk": "195ca1",
+    "methods": 4,
+    "pass": 4,
+    "errors": 0,
+    "test_failures": 0,
+    "skip": 0,
+    "scope": "Only the four metadata methods rerun in a new six-real-input image after exact LICENSE supply. Original nine passing methods were not repeated."
+  },
+  "source_binding": [
+    {
+      "source": "dev/_release.py",
+      "bytes": 29339,
+      "sha256": "aef00f81f5ec72db6ae14c674dd8786bf6abec10bddb6dbea8374200e63344bd"
+    },
+    {
+      "source": "dev/tests/test_release_verification.py",
+      "bytes": 15322,
+      "sha256": "54e2be173df75e2dde77fce305efafd98c9755f28c37e969d86bc5a7db3f4928"
+    },
+    {
+      "source": "exact extracted smoke probe",
+      "bytes": 294,
+      "sha256": "368e42cae1ba28c33d3a819c992b5fa53b4eba2a99cd2af536cb15ff3d1be1c2"
+    }
+  ],
+  "input_accounting_as_original": {
+    "base_source_labels": 265,
+    "base_source_bytes": 6219956,
+    "license_addition_labels": 1,
+    "doc_replacement_labels": 2,
+    "current_unique_source_labels": 266,
+    "admitted_snapshot_variants": 268,
+    "semantics": "Two docs supersede corresponding labels for current prose only; original 265 snapshots are retained. Original LICENSE is separately bound, not synthesized."
+  },
+  "no_recorder_265_or_retake6_rehash_claim": true,
+  "window_end": {
+    "UTC": "2026-12-12T02:32:19.095988+00:00",
+    "original_tool": "baf44b/exit0 per formal source",
+    "processes_reaped": true,
+    "active_owned_product_session": false,
+    "candidate_effects_not_restarted_for_report": true
+  },
+  "workflow_short_review": {
+    "judgment": "SUPPORTED_AS_BOUNDED_CI_PREPARATION; exact old/new diff not independently established from this supplied annex",
+    "source": {
+      "source": ".github/workflows/check.yml",
+      "bytes": 1473,
+      "sha256": "057ffb15e5e10c56c1060b8729a8dacf8f7f78484a462ccb3c7bb2a94bf83e34"
+    },
+    "metadata_and_source_checks_only": true,
+    "independent_actionlint_or_WinCI_executed": false,
+    "initial_exact_delta_limit": {
+      "before_sha256_declared": "a04a981125fc4c02ddb7347d06a7453d47f5f7a20a032f202e9101c1ddb2e548",
+      "before_workflow_in_265_base": false,
+      "result": "The sole before hash is not old bytes. Exact diff remains unverified; a precise old snapshot was requested from executor. No assertion that all other workflow bytes are unchanged is made by this report."
+    }
+  },
+  "workflow_annex_binding": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/review-input-workflow-annex.json",
+    "bytes": 3031,
+    "sha256": "293175467d37699654c5c679e70858e34b879e45caa91160d43cdd9ee6dd4530",
+    "same_body_bound": true,
+    "producer_actionlint_validation": {
+      "argv": [
+        ".tools/actionlint-1.7.12/actionlint",
+        "-color=false",
+        ".github/workflows/check.yml"
+      ],
+      "exit": 0,
+      "binary_sha256": "ac0323433c2853ec3fb978c611430c5b3dc5d43c58d1a1ec031b00ab572beb60",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_windows_ci": "not_run_local_preparation_only"
+    },
+    "not_independent_binary_archive_reprocurement_or_actionlint_run": true
+  },
+  "workflow_exactdiff_later_supplement": {
+    "object": "Release preparation workflow exact-diff supplement",
+    "recorded_at_utc": "2026-12-12T02:44:34.484709+00:00",
+    "unit": "/root/awm_intake_verifier",
+    "same_R1": true,
+    "prior_report": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/precommit-workflow-review-r1.json",
+      "sha256": "d937793590fbe48b2894fe80a7487b7ae1a99f48802a1ce2952971908a13b057",
+      "unchanged": true
+    },
+    "new_manifest": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/review-input-workflow-before-annex.json",
+      "bytes": 441,
+      "sha256": "9e26d30c7e302f97f027b824df5d4573f4400ea083c6c63dc88fd845b04da960"
+    },
+    "before": {
+      "path": ".evaluation/release-preparation-20261212/review-input-workflow-before-v1/check.yml",
+      "bytes": 1342,
+      "sha256": "a04a981125fc4c02ddb7347d06a7453d47f5f7a20a032f202e9101c1ddb2e548"
+    },
+    "current": {
+      "path": ".evaluation/release-preparation-20261212/review-input-workflow-v1/check.yml",
+      "bytes": 1473,
+      "sha256": "057ffb15e5e10c56c1060b8729a8dacf8f7f78484a462ccb3c7bb2a94bf83e34"
+    },
+    "git_blob": {
+      "algorithm": "Git blob SHA-1",
+      "computed_from_exact_old_bytes": "cccb4742216e4e95acbee4b087edfaddb3c971c0",
+      "declared_commit": "83e5806831068a8ad2e06ab599da65c134d3bb01",
+      "limit": "Blob identity independently recomputed; commit-to-blob mapping accepted only as supplied metadata, no extra Git object read."
+    },
+    "exact_diff": "--- before/check.yml\n+++ current/check.yml\n@@ -11,6 +11,9 @@\n       run:\n         shell: bash\n     steps:\n+      - name: Prepare Windows source paths\n+        if: runner.os == 'Windows'\n+        run: git config --global core.longpaths true\n       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, verified against official tag\n         with:\n           fetch-depth: 0 # Historical review tests verify the frozen baseline from Git objects.\n",
+    "mechanical_assertion": "Removing the single exact three-line Windows preparation block from current bytes yields all old bytes identically. No other byte delta.",
+    "conclusion": "Exact-diff limitation in original short review is now resolved for these two snapshots. Existing finite CI-preparation support remains; no new product semantic choice or extra execution authorization.",
+    "remaining_limits": [
+      "No verifier actionlint execution or independent original actionlint archive/binary hashing. Producer actual lint and source-authority metadata remain separately attributed.",
+      "No real Windows runner/checkout/CI execution; that remains conditional on separately authorized publication workflow.",
+      "Original 13-method results were not rerun. No live source, local Git configuration, root Git or prior report changed."
+    ],
+    "read_scope": "Only newly admitted before-manifest/old snapshot and previously admitted current snapshot; snapshot-only; no linked source expansion.",
+    "tools": "This host stdlib-only read/hash/diff/write operation; candidate/product effects=0; cwd AstroFairy; no network/install."
+  },
+  "producer_status_as_current_parent_dispatch_only": {
+    "first_canonical": {
+      "exit": 1,
+      "runtime_methods": 512,
+      "runtime_pass": 510,
+      "runtime_conditional_skip": 2,
+      "dev_methods": 101,
+      "dev_pass": 100,
+      "dev_fail": 1,
+      "reason_as_reported": "Old a4 installed metadata; original failed raw remains"
+    },
+    "environment_preparation": "66 local wheels rehashed; prepared and hook venv current metadata/runtime0.2 reported; isolated bootstrap wheel is environment preparation only",
+    "later_r2": "4 affected owners plus complete nontest normative chain exit0;752format/58mypy reported, not whole new hooks or final archive/install completion",
+    "read_level": "No new named raw path supplied for recorder; not read or promoted to independent grade"
+  },
+  "doc_increment_as_original": [
+    {
+      "id": "RP-DOC-01",
+      "state": "CORRECTED_IN_DOC_ANNEX",
+      "source": "docs/releases/v0.2.0a1.md",
+      "current_evidence": "English/Chinese accounting explicitly separates 11 HTTP deadline refusals and one direct-read deadline refusal, with twelve recorded waits. This does not re-execute or strengthen the historical resource sample."
+    },
+    {
+      "id": "RP-DOC-02",
+      "state": "CORRECTED_IN_DOC_ANNEX",
+      "source": "docs/guides/understanding-astrofairy.md opening banner",
+      "current_evidence": "Banner refers neutrally to the 0.2 architecture series and actual public status in GitHub Releases. Alpha4 guide identity/date remains historical; no assertion that a new tag is already public."
+    }
+  ],
+  "previous_five_baseline": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/recorder-intake-findings-receipt.json",
+    "bytes": 12924,
+    "sha256": "69da352da28f461a868df7d95c1d6a4ba409ff34e8bd01be5e6160d42d1d888e"
+  },
+  "actual_completed_recorder_tools": [
+    {
+      "chunk_id": "22adfe",
+      "exit_code": 0,
+      "scope": "Exact2 formal repair/workflow originals plus metadata/source annex complete read and identity"
+    },
+    {
+      "chunk_id": "ec078a",
+      "exit_code": 0,
+      "scope": "Exact old-body/diff supplement complete read and identity"
+    }
+  ],
+  "original_author_write_tools_as_dispatched": [
+    "981241/exit0 repair",
+    "988d8a/exit0 workflow",
+    "c03ece/exit0 exactdiff"
+  ],
+  "write_tool": "This exact-source-guarded append/exclusive own receipt action; returned actual chunk supplied separately, not fabricated before completion.",
+  "same_original_R1_not_N2": true,
+  "no_user_acceptance_or_final_C06_C08_release_gate_signed": true,
+  "remaining_work": "Full hooks/exact local Git candidate/final3archive verify/fresh3+scripted5layouts/RP-C08 and actual remote-publication/platform effects remain later evidence/authority.",
+  "original_S6_23_H6_and_realworld_limits_preserved": true,
+  "read_and_effect_limits": [
+    "Only4 named reports/annex/supplement and own baseline; no linked265/copy/source/LICENSE/binary/archive/wholeGitobject/raw body expansion.",
+    "Recorder ran no product/test/DB/build/environment/network/Git/agent effects.",
+    "Limited13 distinct methods/17 invocations retain4 missingLICENSEsetupERROR; carrier/runtime probes and miniature synthetic build not formal candidate archives or fresh installation matrix.",
+    "Workflow exact3line delta supplied source proof does not create realWinCI/actionlint-independent execution or allWindows API guarantee.",
+    "OriginalsameAI/history/partial isolation and originalS6/native/source/daemon/tool failures and reality/platform/E5/rights/ambient/externalanchor limitations retained.",
+    "No new precise user occurrence UTC or commit/publication anchor; model version unknown."
+  ],
+  "records": {
+    "items": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/items.md",
+      "before_bytes": 341315,
+      "before_sha256": "2da47d1bdf362b0e379cfd824aa8d4df71c6e9961a610b762ed14356476d3f29",
+      "after_bytes": 343194,
+      "after_sha256": "6ec4f17b3b7b9b4946963d8d57be99acb1c44800c11a0d87bc421ac122c2c480",
+      "old_prefix_preserved": true,
+      "added_lines": [
+        2197,
+        2206
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "assignments": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/assignments.md",
+      "before_bytes": 287274,
+      "before_sha256": "79d7fdf544e83ed87b117f37f4368eb8803770e6ae7ec377a110bebe0ae8bf9b",
+      "after_bytes": 289258,
+      "after_sha256": "c1af7208464ee6e214eac74d4220812625b2b6d0bc26a138bb07e3257041d9dd",
+      "old_prefix_preserved": true,
+      "added_lines": [
+        1711,
+        1720
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "gates": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/gates.md",
+      "before_bytes": 282902,
+      "before_sha256": "7375c77c1985bb91ea4fd73286582c79ed9f73c459f469f1e304c7e9fc9ad308",
+      "after_bytes": 284448,
+      "after_sha256": "eeeaaea440c24ce5c051d390fb78b7dd51f976761f676030a704ebe20dcadf96",
+      "old_prefix_preserved": true,
+      "added_lines": [
+        2034,
+        2042
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "reviews": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/reviews.md",
+      "before_bytes": 575996,
+      "before_sha256": "65a61fc5880c4c017d3b6adc49060f0824925598fa691a80464bbb7fabdb2e71",
+      "after_bytes": 581697,
+      "after_sha256": "b47129eb76bd4bf73e57cac913472d5ca630444728f8098c9a7380199f750451",
+      "old_prefix_preserved": true,
+      "added_lines": [
+        3463,
+        3479
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "trace": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/trace.md",
+      "before_bytes": 466086,
+      "before_sha256": "248e20e2be9188297c8732a0496831523858fc6e281c8b50681d71b02f182401",
+      "after_bytes": 468530,
+      "after_sha256": "796c967acbc7f397d5453fe0caca4945f252d4273dcd09efdee1b8953dd3f91a",
+      "old_prefix_preserved": true,
+      "added_lines": [
+        2854,
+        2863
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    }
+  },
+  "all_old_prefixes_preserved": true,
+  "format_unique": true,
+  "new_marker_unique": true,
+  "new_relative_links_checked": true,
+  "new_relative_link_count": 14,
+  "stop_five_writes_after_finish": true
+}

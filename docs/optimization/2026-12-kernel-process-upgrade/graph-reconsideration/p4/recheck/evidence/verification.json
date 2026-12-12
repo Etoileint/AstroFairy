@@ -1,0 +1,96 @@
+{
+  "format": 1,
+  "kind": "executor-g2-approved-merge-recheck",
+  "checks": [
+    {
+      "name": "ruff",
+      "command": ".venv/bin/python -B -m ruff check docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/recheck/check.py",
+      "exit_code": 0,
+      "output": "All checks passed!\n"
+    },
+    {
+      "name": "format",
+      "command": ".venv/bin/python -B -m ruff format --check docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/recheck/check.py",
+      "exit_code": 0,
+      "output": "1 file already formatted\n"
+    },
+    {
+      "name": "mypy",
+      "command": ".venv/bin/python -B -m mypy docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/recheck/check.py",
+      "exit_code": 0,
+      "output": "Success: no issues found in 1 source file\n"
+    },
+    {
+      "name": "model",
+      "command": ".venv/bin/python -B docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/recheck/check.py",
+      "exit_code": 0,
+      "output": "{\"cases\": 26, \"full_cuts\": 36, \"partial_cuts\": 80}\n"
+    }
+  ],
+  "document_and_identity_checks": [
+    {
+      "name": "structure",
+      "command": ".venv/bin/python -B -c 'from dev.check import structural_checks; errors = structural_checks(); print(errors); raise SystemExit(bool(errors))'",
+      "exit_code": 0,
+      "output": "[]\n"
+    },
+    {
+      "name": "diff",
+      "command": "git diff --check",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "name": "notes",
+      "command": ".venv/bin/python -B -m dev.notes check",
+      "exit_code": 0,
+      "output": "Developer notes and derived index agree\n"
+    },
+    {
+      "name": "identity",
+      "command": ".venv/bin/python -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nroot=Path('docs/optimization/2026-12-kernel-process-upgrade');g=root/'graph-reconsideration';p=g/'p4';r=p/'recheck';e=r/'evidence'\ndef digest(f):return hashlib.sha256(f.read_bytes()).hexdigest()\ndef read(f):return json.loads(f.read_text(encoding='utf-8'))\nfor folder,current in [(e/'input',True),(e/'output',True),(p/'evidence/input',False),(p/'evidence/output',True),(g/'p3/evidence/p3-input',False),(g/'evidence/p2-input',True),(root/'evidence/p5-final-input',True)]:\n for row in read(folder/'manifest.json')['files']:\n  assert digest(folder/row['snapshot'])==row['sha256']\n  if current:assert digest(Path(row['path']))==row['sha256']\nfor file in [root/'evidence/observations.json',g/'evidence/source-observations.json']:\n for row in read(file)['source_inventory']:assert digest(Path(row['path']))==row['sha256']\nv=read(e/'verification.json');m=read(e/'model.json')\nfor key,file in [('model_source_sha256',r/'check.py'),('model_receipt_sha256',e/'model.json'),('input_manifest_sha256',e/'input/manifest.json'),('output_manifest_sha256',e/'output/manifest.json'),('report_sha256',r/'report.md'),('current_limits_sha256',g/'p3/limits.json'),('first_calibration_source_sha256',p/'calibration.py'),('first_calibration_receipt_sha256',p/'evidence/calibration.json')]:assert v[key]==digest(file)\nassert m['source_sha256']==digest(r/'check.py') and m['input_manifest_sha256']==digest(e/'input/manifest.json')\nassert read(g/'p3/limits.json')['values']==read(p/'limits.json')['values']\nassert all(i['pass'] for i in m['cases']+m['sqlite_readonly_cases'])\nassert all(i['accepted']==i['expected'] for i in m['full_cut_vectors']+m['partial_cut_selections'])\nassert not v['p4_gate_passed'] and not v['p5_entered'] and not v['independent_ai_verification']\nassert v['revisions_merged'] and v['new_conceptual_findings']==[]\nprint('Current and historical identities, finite results, unchanged limit values and pending P4/P5 gates match.')\nPY",
+      "exit_code": 0,
+      "output": "Current and historical identities, finite results, unchanged limit values and pending P4/P5 gates match.\n"
+    }
+  ],
+  "p4_gate_passed": false,
+  "p5_entered": false,
+  "independent_ai_verification": false,
+  "recorded_at": "2026-12-08T17:17:41.036109+00:00",
+  "baseline_commit": "83e5806831068a8ad2e06ab599da65c134d3bb01",
+  "approval": "Maintainer explicitly approved G01/G02 and resource starting bounds, merge into P3 then continue P4; P4 exit remains pending.",
+  "revisions_merged": true,
+  "design_dispositions": {
+    "G01": "closed within declared design/model scope",
+    "G02": "closed within declared design/model scope"
+  },
+  "new_conceptual_findings": [],
+  "new_p3_current_and_frozen_files": 7,
+  "historical_p3_snapshots_preserved": 6,
+  "first_p4_input_snapshots_preserved": 6,
+  "first_p4_current_output_and_snapshots_preserved": 7,
+  "old_p5_current_and_frozen_files_preserved": 14,
+  "supplement_p2_current_and_frozen_files_preserved": 6,
+  "prior_source_files_match": 57,
+  "supplement_source_files_match": 18,
+  "input_manifest_sha256": "eec477ec7f429d346c8f7392021edc47c10d1421ab65481e024f181b4b888e72",
+  "model_source_sha256": "12b20c19a5324bad488a472bcf2e6431afe21d130049dedba1fb4212695beb45",
+  "model_receipt_sha256": "74513dc02b55a15f39497fc533966d7ccdb96dfdfc69d9db1883dabdd51519bc",
+  "current_limits_sha256": "063891ea638ac348f26a39b60aaf49e4cc74afbcb7b37f2a205db6ff27f7f099",
+  "approved_limit_values_unchanged": true,
+  "first_calibration_source_sha256": "c1af5c459ffbc214579bdd9d49c91007dc0fa8bcb98ae8092d965c3c6a83804f",
+  "first_calibration_receipt_sha256": "181dabef5f42417e2c082f99be9d1a980077989109139c35192ca34e26c39e06",
+  "calibration_reexecuted": false,
+  "new_model_observations": 26,
+  "full_cut_vectors": 36,
+  "partial_cut_selections": 80,
+  "independent_oracle_states": 11,
+  "new_sqlite_fixture_runs": 6,
+  "original_model_reexecuted": true,
+  "original_model_observations": 30,
+  "retained_guard_observations": 25,
+  "output_manifest_sha256": "9c9f368eb36dbd23e75f7bc412440f9beb698bbfcd34aa6e709485185ebafb36",
+  "report_sha256": "86fa8132eaa166231af3413c77621be6a3298e9181144d184aff0867da01e77c",
+  "product_and_existing_dev_status": "",
+  "limits": "Executor bounded model and declared paper impact recheck only. No product/full domain or permission parser, general closure proof, OS/streaming budget enforcement, production concurrency/crash/recovery, HTTP/GUI or performance acceptance. P4 exit and new P5 await maintainer."
+}

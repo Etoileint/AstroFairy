@@ -93,8 +93,12 @@ class SqliteRuntimeTests(WorkshopTest):
         with Workshop(self.home) as reopened:
             for workshop in (self.workshop, reopened):
                 self.assertEqual(workshop.store.connection.execute("PRAGMA foreign_keys").fetchone()[0], 1)
+                workshop.store.connection.execute("CREATE TEMP TABLE temp_fk_parent(id TEXT PRIMARY KEY)")
+                workshop.store.connection.execute(
+                    "CREATE TEMP TABLE temp_fk_child(parent TEXT REFERENCES temp_fk_parent(id))"
+                )
                 with self.assertRaises(sqlite3.IntegrityError):
                     workshop.store.connection.execute(
-                        "INSERT INTO asset_events(ref,status,created) VALUES(?,?,?)",
-                        ("0" * 64, "trial", "fixture"),
+                        "INSERT INTO temp_fk_child(parent) VALUES (?)",
+                        ("missing",),
                     )

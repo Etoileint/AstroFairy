@@ -1,0 +1,14 @@
+{
+  "number": 84,
+  "host_tool_receipt": {
+    "purpose": "v5 full native runtime owner actual independent exclusive CPU; no test filtering/deletion or skip additions; bounded1800s",
+    "cmd": "python3 -B - <<'PY'\nimport runpy,json,stat\nfrom pathlib import Path\nbase=Path('.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v5');p=base/'source-image/.test-runs';assert not p.exists();p.mkdir(mode=0o700)\nprint(json.dumps({'fixed_native_test_runs':str(p),'created_for_this_run':True,'mode':oct(stat.S_IMODE(p.stat().st_mode)),'not_tmpdir_redirect':True}),flush=True)\nr=runpy.run_path(str(base/'run_tool_v5.py'))\nr['run']('native-runtime-owner',['-m','dev.run_tests','skills/fairy/scripts/astrofairy/tests','skills/fairy/scripts','test_*.py'],timeout=1800)\nPY",
+    "workdir": "<PROJECT>",
+    "chunk_id": "6d1d9e",
+    "wall_time_seconds": 1.001423749,
+    "session_id": 58050,
+    "original_token_count": 48,
+    "output": "{\"fixed_native_test_runs\": \".evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v5/source-image/.test-runs\", \"created_for_this_run\": true, \"mode\": \"0o700\", \"not_tmpdir_redirect\": true}\n"
+  },
+  "limits": "Actual host receipt. Truncated output and uncaptured host UTC are not inferred; product dual-time/env/output originals are separately bound. Private method text is not copied."
+}

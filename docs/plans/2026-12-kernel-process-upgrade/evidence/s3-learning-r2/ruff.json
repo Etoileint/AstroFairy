@@ -1,0 +1,23 @@
+{
+  "step_id": "S3.01-05 affected component",
+  "name": "ruff",
+  "source_inventory": "sources.json",
+  "input_inventory": "commands.json; approved MC4/S3 in s3-preimplementation plus current task",
+  "argv": [
+    "<project>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "ruff",
+    "check",
+    "--no-cache",
+    "."
+  ],
+  "environment": "environment.json",
+  "started_at": "2026-12-09T23:11:32.066069+00:00",
+  "ended_at": "2026-12-09T23:11:32.235173+00:00",
+  "exit_code": 1,
+  "stdout": "TRY201 Use `raise` without specifying exception name\n   --> skills/fairy/scripts/astrofairy/_presentation.py:141:19\n    |\n139 |         owners = {source[\"source\"] for source in view.captured_sources if source[\"document\"] == ref}\n140 |         if len(owners) != 1:\n141 |             raise denied\n    |                   ^^^^^^\n142 |         return _read_document_fragment(\n143 |             home, ref, task=owners.pop(), pointer=pointer, offset=offset, limit=limit\n    |\nhelp: Remove exception name\n    |\n140 |         if len(owners) != 1:\n    -             raise denied\n141 +             raise\n142 |         return _read_document_fragment(\n    |\nnote: This is an unsafe fix and may change runtime behavior\n\nE731 Do not assign a `lambda` expression, use a `def`\n   --> skills/fairy/scripts/astrofairy/_store.py:565:17\n    |\n563 |               if any(item[\"kind\"] in {\"source.captured\", \"learning.decision\"} for item in records):\n564 |                   sealed = verified_history.commits()\n565 | /                 history_at = lambda heads: select_history(\n566 | |                     verified_history.store_id, sealed, heads, budget, deadline=deadline\n567 | |                 )\n    | |_________________^\n568 |                   commit_at = lambda identity: sealed[identity]\n569 |           context = CodecContext(self.get, resolver, self.home, history_at, commit_at, budget, deadline)\n    |\nhelp: Rewrite `history_at` as a `def`\n    |\n564 |                 sealed = verified_history.commits()\n    -                 history_at = lambda heads: select_history(\n    -                     verified_history.store_id, sealed, heads, budget, deadline=deadline\n    -                 )\n565 +                 def history_at(heads):\n566 +                     return select_history(\n567 +                                     verified_history.store_id, sealed, heads, budget, deadline=deadline\n568 +                                 )\n569 |                 commit_at = lambda identity: sealed[identity]\n    |\nnote: This is an unsafe fix and may change runtime behavior\n\nE731 Do not assign a `lambda` expression, use a `def`\n   --> skills/fairy/scripts/astrofairy/_store.py:568:17\n    |\n566 |                     verified_history.store_id, sealed, heads, budget, deadline=deadline\n567 |                 )\n568 |                 commit_at = lambda identity: sealed[identity]\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n569 |         context = CodecContext(self.get, resolver, self.home, history_at, commit_at, budget, deadline)\n570 |         _work(budget, len(records))\n    |\nhelp: Rewrite `commit_at` as a `def`\n    |\n567 |                 )\n    -                 commit_at = lambda identity: sealed[identity]\n568 +                 def commit_at(identity):\n569 +                     return sealed[identity]\n570 |         context = CodecContext(self.get, resolver, self.home, history_at, commit_at, budget, deadline)\n    |\nnote: This is an unsafe fix and may change runtime behavior\n\nE501 Line too long (119 > 110)\n  --> skills/fairy/scripts/astrofairy/_task_learning.py:28:111\n   |\n26 |         \"Learn from actual task performance\",\n27 |         {\n28 |             \"goal\": \"Extract grounded successes, failures and corrections; revise reusable knowledge only when useful\",\n   |                                                                                                               ^^^^^^^^^\n29 |             \"criteria\": [\n30 |                 {\n   |\n\nE501 Line too long (153 > 110)\n  --> skills/fairy/scripts/astrofairy/_task_learning.py:32:111\n   |\n30 | …\n31 | …\n32 | …s observed evidence, applicability and a concrete destination; no change is acceptable\",\n   |                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n33 | …\n34 | …\n   |\n\nFound 5 errors.\n3 unsafe fixes available with `--fix --unsafe-fixes`.\n",
+  "stderr": "",
+  "source_unchanged": true,
+  "limits": "Executor observation at exact source; not independent acceptance or user gate. Old failed/unknown observations remain."
+}

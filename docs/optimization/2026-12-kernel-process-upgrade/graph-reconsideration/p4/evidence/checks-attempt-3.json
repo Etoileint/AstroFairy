@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "scope": "Model style/type now pass; calibration has two long disclaimer lines. Both executors ran successfully. Shorten calibration prose and rerun with final source binding.",
+  "checks": [
+    {
+      "name": "ruff",
+      "exit_code": 1,
+      "output": "E501 Line too long (117 > 110)\n  --> docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/calibration.py:87:111\n   |\n85 |         \"python\": sys.version,\n86 |         \"samples\": result,\n87 |         \"limits\": \"Single-process synthetic JSON encode/hash/parse and graphlib ordering, warm inputs, tracemalloc. \"\n   |                                                                                                               ^^^^^^^\n88 |         \"Input fixture construction is outside tracing. This is not G2 validation, storage/restore, permissions, \"\n89 |         \"HTTP/GUI/layout, worst-case isolation, runtime budget enforcement or a product SLO.\",\n   |\n\nE501 Line too long (114 > 110)\n  --> docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/calibration.py:88:111\n   |\n86 |         \"samples\": result,\n87 |         \"limits\": \"Single-process synthetic JSON encode/hash/parse and graphlib ordering, warm inputs, tracemalloc. \"\n88 |         \"Input fixture construction is outside tracing. This is not G2 validation, storage/restore, permissions, \"\n   |                                                                                                               ^^^^\n89 |         \"HTTP/GUI/layout, worst-case isolation, runtime budget enforcement or a product SLO.\",\n90 |     }\n   |\n\nFound 2 errors.\n"
+    },
+    {
+      "name": "mypy",
+      "exit_code": 0,
+      "output": "Success: no issues found in 2 source files\n"
+    },
+    {
+      "name": "model",
+      "exit_code": 0,
+      "output": "{\"cases\": 28, \"cuts\": 16, \"directed_graphs\": 4096, \"sqlite_runs\": 8}\n"
+    },
+    {
+      "name": "calibration",
+      "exit_code": 0,
+      "output": "{\"samples\": 3, \"repeats\": 3}\n"
+    }
+  ]
+}

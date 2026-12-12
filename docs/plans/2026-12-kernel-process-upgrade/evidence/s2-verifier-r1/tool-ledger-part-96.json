@@ -1,0 +1,14 @@
+{
+  "number": 96,
+  "host_tool_receipt": {
+    "purpose": "exact local ref budget consumer source; static tentative concern only until rule/impact confirmed",
+    "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\np=Path('.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v5/source-image/skills/fairy/scripts/astrofairy/_task_work.py');ls=p.read_text().splitlines()\nfor i,l in enumerate(ls,1):\n if '128' in l or 'def _call_links' in l:\n  print('\\n'.join(f'{j+1}: {ls[j]}' for j in range(max(0,i-5),min(len(ls),i+15))))\nPY",
+    "workdir": "<PROJECT>",
+    "chunk_id": "442d40",
+    "wall_time_seconds": 6.5623e-05,
+    "exit_code": 0,
+    "original_token_count": 491,
+    "output": "110:             **result,\n111:         }\n112: \n113:     @staticmethod\n114:     def _call_links(\n115:         batch: TaskBatch,\n116:         call: dict[str, Any],\n117:         view: TaskView,\n118:         command: dict[str, Any],\n119:         *,\n120:         original: dict[str, Any] | None = None,\n121:     ) -> None:\n122:         context = (\n123:             view.context\n124:             if original is None\n125:             else {\n126:                 \"agreement\": original[\"agreement\"],\n127:                 \"plan\": original[\"plan\"],\n128:                 \"confirmation_epoch\": original[\"confirmation_epoch\"],\n129:             }\n138:             if context[role] is not None:\n139:                 batch.link(call, role, context[role])\n140:         intents = command.get(\"intent_refs\", []) if original is None else original[\"intent_refs\"]\n141:         responses = command.get(\"responds_to\", []) if original is None else original[\"responds_to\"]\n142:         if len(intents) + len(responses) + len(command.get(\"refs\", [])) > 128:\n143:             raise FairyError(\"limit\", \"Combined call declaration references exceed their budget\")\n144:         plan = context[\"plan\"]\n145:         members = [] if plan is None else batch.facts.targets(plan, \"has_intent\")\n146:         for reference in intents:\n147:             if reference not in members:\n148:                 raise FairyError(\"invalid\", \"Declared intent does not belong to the exact call plan\")\n149:             batch.link(call, \"declares_intent\", reference)\n150:         for reference in responses:\n151:             batch.facts.own(reference)\n152:             batch.link(call, \"responds_to\", reference)\n153: \n154:     def request(self, task: str, command: dict[str, Any]) -> dict[str, Any]:\n155:         def build(batch: TaskBatch, view: TaskView) -> dict[str, Any]:\n156:             require_context(view, command[\"expected_context\"])\n157:             purpose = text_value(command[\"purpose\"], \"work purpose\")\n"
+  },
+  "limits": "Actual host receipt. Truncated output and uncaptured host UTC are not inferred; product dual-time/env/output originals are separately bound. Private method text is not copied."
+}

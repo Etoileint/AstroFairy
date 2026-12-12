@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "recorded_at": "2026-12-08T11:51:02.452470+00:00",
+  "state": "failed-before-final-typecheck",
+  "source_sha256": "eb9cb01476e3a7e9b489c27bbc719662bb2b5805fa50df5df59e519396f0d1c1",
+  "errors": [
+    "model_check.py:359 assignment bool to variable previously inferred as _State",
+    "model_check.py:361 assignment bool to variable previously inferred as _State"
+  ],
+  "repair": "Rename the boolean oracle result to expected_admission; no ignore and no product change."
+}

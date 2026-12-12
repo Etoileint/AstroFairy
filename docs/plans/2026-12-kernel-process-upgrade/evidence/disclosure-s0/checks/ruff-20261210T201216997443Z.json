@@ -1,0 +1,116 @@
+{
+  "name": "ruff",
+  "argv": [
+    ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "ruff",
+    "check",
+    "--no-cache",
+    "skills/fairy/scripts/astrofairy/_contracts.py",
+    "skills/fairy/scripts/astrofairy/_graph.py",
+    "skills/fairy/scripts/astrofairy/_record_codecs.py",
+    "skills/fairy/scripts/astrofairy/_library_codec.py",
+    "skills/fairy/scripts/astrofairy/_library_policy.py",
+    "skills/fairy/scripts/astrofairy/_library.py",
+    "skills/fairy/scripts/astrofairy/tests/test_process_contracts.py",
+    "skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py"
+  ],
+  "cwd": "AstroFairy project root",
+  "started_at_utc": "2026-12-10T20:12:16.998712+00:00",
+  "ended_at_utc": "2026-12-10T20:12:17.117712+00:00",
+  "exit_code": 1,
+  "env_overrides": {
+    "TMPDIR": ".evaluation/kernel-process/afkg-disclosure-20261210/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "source_files": [
+    {
+      "path": "skills/fairy/scripts/astrofairy/_contracts.py",
+      "bytes": 29939,
+      "sha256": "29eb8204776b5b7e76817a6e09c5ab34437ccb21ae409ea54d1c68f3db8bb661"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_graph.py",
+      "bytes": 88478,
+      "sha256": "665d53110489a38b0f10f5d96bbd1ae6ebc1d39d5fffe07ddd566d390ff43bff"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_record_codecs.py",
+      "bytes": 3657,
+      "sha256": "0fb678a2e16fc9319939e03d2882f55156339e9bab292fe37b8c437e7a3c0315"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_library_codec.py",
+      "bytes": 22406,
+      "sha256": "94bb287e2ce9ecb8d620c8909e07d947fd741b85639f37379f97298f6595c8bf"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_library_policy.py",
+      "bytes": 17830,
+      "sha256": "145411d347c5fa92956069127ee58a1ad4df5bca96574e3ff83cdba4bdeeb935"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_library.py",
+      "bytes": 16128,
+      "sha256": "42492ee13484c8cd8f597eed237edc8d3b57c2c5a594973bb334295857d268dd"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_contracts.py",
+      "bytes": 21425,
+      "sha256": "5f1461d87a9874ccb7e1a5e4bef154ce2fcbb55d0fbb69608e69281fe04470b1"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py",
+      "bytes": 9894,
+      "sha256": "7fa1ee2025059a3387a9d3a17a599fe130c0696821dd2c7af9f9a1221be78916"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_process_model.json",
+      "bytes": 135695,
+      "sha256": "e0351d52c7794e5d7c2814a99f013527af452407688a3eaacb9dfb1947b9a89d"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_limits.py",
+      "bytes": 12821,
+      "sha256": "626d07f01dbe4266e99964a176b5688e0a398decd8a4e3ee9d7a5deb4361b6c0"
+    },
+    {
+      "path": "dev/run_tests.py",
+      "bytes": 545,
+      "sha256": "e19a5521214e1da3809b614d4c0cae094c796a6e1a8c5f15ad6d307d6d869f8c"
+    },
+    {
+      "path": "dev/_testing.py",
+      "bytes": 1820,
+      "sha256": "5002d2e4cf1c2513b45354b3725fc4ad3382eb60ad4f2cb56585f86f975d19c6"
+    },
+    {
+      "path": "dev/tests/test_process_workflow.py",
+      "bytes": 11835,
+      "sha256": "0c8087385b286169e8b682d399c4594d941110548850a4eaa3dc03477efd4eef"
+    },
+    {
+      "path": "requirements-dev.lock",
+      "bytes": 468,
+      "sha256": "d2a1324257b3e6bc79d2cbcb9c0898eb44f5d3439a690f84c41d66a47a0350ed"
+    },
+    {
+      "path": "governance.toml",
+      "bytes": 1700,
+      "sha256": "01d2ba6b319e4c95273cbd8c0b5dcf6b5108d0366ce4186823e7e18e7500f467"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 3148,
+      "sha256": "7c468b05895852b06b693608ec0d3ee9ca77986d151aa13cb7cc5745e01da3a0"
+    }
+  ],
+  "raw_output": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-20261210/ruff-20261210T201216997443Z.log",
+    "bytes": 5541,
+    "sha256": "e03a2b60413eb9b6a42cfcff12c180d4c8b880106950d4073b105b1434a151ad"
+  },
+  "public_output": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s0/checks/ruff-20261210T201216997443Z.txt",
+  "effect_boundary": "targeted current owner tests/static/lock/metadata only; actual fixtures not proof of ambient absence"
+}

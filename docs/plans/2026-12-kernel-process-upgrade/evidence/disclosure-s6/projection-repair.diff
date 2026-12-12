@@ -1,0 +1,29 @@
+--- stage6/_kernel.py
++++ candidate/_kernel.py
+@@ -90,16 +90,16 @@
+     def history(self) -> dict[str, Any]:
+         if self._facts is None:
+             raise FairyError("integrity_failure", "Task view requires verified facts")
+-        return {
+-            "records": [
+-                self._facts.record(record["ref"]) | {"ref": record["ref"]} for record in self._facts.records
+-            ],
+-            "relations": [
+-                relation
+-                for relation in self._facts.history.relations()
+-                if self._facts.record(relation["anchor"])["owner"] == self._facts.owner.value()
+-            ],
+-        }
++        records = [
++            self._facts.record(record["ref"]) | {"ref": record["ref"]} for record in self._facts.records
++        ]
++        anchors = {ref_key(record["ref"]) for record in records}
++        relations = []
++        for relation in self._facts.history.relations():
++            self._facts.history.consume()
++            if ref_key(relation["anchor"]) in anchors:
++                relations.append(relation)
++        return {"records": records, "relations": relations}
+ 
+     @property
+     def user_updates(self) -> list[dict[str, Any]]:

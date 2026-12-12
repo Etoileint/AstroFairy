@@ -1,0 +1,356 @@
+{
+  "object": "Actual MC5 + original seven-v5 plan gates; not new seven stages",
+  "user_original": "批准",
+  "occurred_at_utc": null,
+  "recorded_at_utc": "2026-12-10T18:53:38.403383+00:00",
+  "context": "After user asked whether seven plans were new, clarified they are original S0–S6 affected revisions, main S4 continues; actual approval received for previously presented eight objects.",
+  "request": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-replan/gate-delivery.md",
+      "bytes": 2337,
+      "sha256": "f4a945872b7ffa9c666c1b97f526c751db883da5e16be0324f096a8bf89fbbba"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-replan/gate-request-v2.md",
+      "bytes": 3005,
+      "sha256": "7df02359be0069a819092f2803971bb4f29a9e12e373af921a3a97de990f61c3"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-replan/gate-objects-v2.json",
+      "bytes": 13145,
+      "sha256": "d3e62ccac5c14434b3515c032546bc6b9007f7ef8a7b1561b77f2a947cd17b90"
+    }
+  ],
+  "independent_basis": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/disclosure-replan-review-r1.md",
+      "bytes": 27747,
+      "sha256": "e4952416bf8c03373746ffed0524b5368f2328b1a350f1a6fa2df2b5f1d7a2cf"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/disclosure-replan-review-r1.json",
+      "bytes": 200890,
+      "sha256": "24d409393dc2135df3d48d56f607122d205fceff959f180b1f9b10aaecb7356e"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/disclosure-replan-review-r1-tools.json",
+      "bytes": 513950,
+      "sha256": "61089d02c23d4cc011d8a66f7a3990c420e70e6e26e51c7759dc2e35fa5cd13f"
+    }
+  ],
+  "prior_sole_records": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-replan/recorder-postreview-receipt.json",
+      "bytes": 56654,
+      "sha256": "2928e21204849772333e2c11f5b6aa96884252c2a1a2a6b226b199a0d12be15a"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-replan/recorder-projection-receipt.json",
+      "bytes": 24365,
+      "sha256": "bb3b9cbc45c69fcee41c0a1d3a46965bed78c2157fbbb6fb4688d355faa93544"
+    }
+  ],
+  "previous_final_custody": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-replan/finalization-check.json",
+    "bytes": 26665,
+    "sha256": "c5d01787c90e302d957e13a01ea7bc3ce7bb16090488aa9a52e4c340fbd296be"
+  },
+  "gates": [
+    {
+      "id": "G-AFKG-MC5",
+      "object": "shared MC5/domain/command/read/resources/TT2",
+      "sources": [
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/contracts.md",
+          "bytes": 32747,
+          "sha256": "1b50e7269270976f256cedbfeda1f5e16225a594ce22bef585bea73855dfa910"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/domain-fields.json",
+          "bytes": 27279,
+          "sha256": "4c24f47e179e59eef3022edca5fdd41acd9726a52903a71a53a714730a3b7005"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/command-fields.json",
+          "bytes": 9180,
+          "sha256": "bb9318b7bc0a3453a98157408c40c76cb69467ad816a7e2e69d3071f808cd4f3"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/read-contract.json",
+          "bytes": 18316,
+          "sha256": "5a115decc9bc7dfbdc5bb3906129e292645a439e401c895164163b9e634bd973"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/resources.json",
+          "bytes": 3733,
+          "sha256": "589f607ed6794c9c7b7a2a573749577efa38630a660841b84e1adf69309d6647"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/test-tools.md",
+          "bytes": 5089,
+          "sha256": "fc5f97d4b0f0276992d88cfcd8b2e5fa2d44b442001a69931030de7ecc9d1d0b"
+        }
+      ],
+      "criteria": "DR-C02–05/08–10 plus original MS common contract requirements",
+      "state": "user_approved_exact_frozen_bytes",
+      "verdict": "放行",
+      "occurred_at_utc": null,
+      "recorded_at_utc": "2026-12-10T18:53:38.403383+00:00"
+    },
+    {
+      "id": "G-AFKG-MS-S0-V5",
+      "object": "S0 v5 mechanical plan, original output/step identities retained",
+      "sources": [
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/S0.md",
+          "bytes": 6015,
+          "sha256": "273bf285f9124d7694453faa26de5d50becd1e1fe011925112608081ca14d020"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/README.md",
+          "bytes": 6159,
+          "sha256": "08a22c0592913e8a67fa8e60ea6293dd753377bd52dab02a5428c59b2a40879e"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/slice-index.json",
+          "bytes": 5721,
+          "sha256": "fcc8823db9fb8119a67e3c8574b457d60003b74822b3aa0af52f38c54c005358"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/step-dispositions.json",
+          "bytes": 59652,
+          "sha256": "ae938693040cc5848da1649626aa1064bb8ce992afb67295ee249ad9f7ddd67d"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/consumer-impact.json",
+          "bytes": 5408,
+          "sha256": "cb2f17ad677e07e525597de8d53020c7e2ad0ae85b2faedd0f1f6d62e0c2687a"
+        }
+      ],
+      "criteria": "MS-C01–12 v1 plus DR-C01–10 relevant and every exact step check",
+      "state": "user_approved_exact_frozen_bytes",
+      "verdict": "放行",
+      "occurred_at_utc": null,
+      "recorded_at_utc": "2026-12-10T18:53:38.403383+00:00"
+    },
+    {
+      "id": "G-AFKG-MS-S1-V5",
+      "object": "S1 v5 mechanical plan, original output/step identities retained",
+      "sources": [
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/S1.md",
+          "bytes": 5742,
+          "sha256": "86e52a64eed384597e7f6162d7c1795c2d6e41a39a34d91ecb4c64b8f13e13d8"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/README.md",
+          "bytes": 6159,
+          "sha256": "08a22c0592913e8a67fa8e60ea6293dd753377bd52dab02a5428c59b2a40879e"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/slice-index.json",
+          "bytes": 5721,
+          "sha256": "fcc8823db9fb8119a67e3c8574b457d60003b74822b3aa0af52f38c54c005358"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/step-dispositions.json",
+          "bytes": 59652,
+          "sha256": "ae938693040cc5848da1649626aa1064bb8ce992afb67295ee249ad9f7ddd67d"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/consumer-impact.json",
+          "bytes": 5408,
+          "sha256": "cb2f17ad677e07e525597de8d53020c7e2ad0ae85b2faedd0f1f6d62e0c2687a"
+        }
+      ],
+      "criteria": "MS-C01–12 v1 plus DR-C01–10 relevant and every exact step check",
+      "state": "user_approved_exact_frozen_bytes",
+      "verdict": "放行",
+      "occurred_at_utc": null,
+      "recorded_at_utc": "2026-12-10T18:53:38.403383+00:00"
+    },
+    {
+      "id": "G-AFKG-MS-S2-V5",
+      "object": "S2 v5 mechanical plan, original output/step identities retained",
+      "sources": [
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/S2.md",
+          "bytes": 8465,
+          "sha256": "f9dc55003915c7878ea83b2b402f2010a2c73cb4b23ca597ed26c0e43347ef6e"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/README.md",
+          "bytes": 6159,
+          "sha256": "08a22c0592913e8a67fa8e60ea6293dd753377bd52dab02a5428c59b2a40879e"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/slice-index.json",
+          "bytes": 5721,
+          "sha256": "fcc8823db9fb8119a67e3c8574b457d60003b74822b3aa0af52f38c54c005358"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/step-dispositions.json",
+          "bytes": 59652,
+          "sha256": "ae938693040cc5848da1649626aa1064bb8ce992afb67295ee249ad9f7ddd67d"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/consumer-impact.json",
+          "bytes": 5408,
+          "sha256": "cb2f17ad677e07e525597de8d53020c7e2ad0ae85b2faedd0f1f6d62e0c2687a"
+        }
+      ],
+      "criteria": "MS-C01–12 v1 plus DR-C01–10 relevant and every exact step check",
+      "state": "user_approved_exact_frozen_bytes",
+      "verdict": "放行",
+      "occurred_at_utc": null,
+      "recorded_at_utc": "2026-12-10T18:53:38.403383+00:00"
+    },
+    {
+      "id": "G-AFKG-MS-S3-V5",
+      "object": "S3 v5 mechanical plan, original output/step identities retained",
+      "sources": [
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/S3.md",
+          "bytes": 6232,
+          "sha256": "eec45454f9087ab3ad3a38cd6ac96e7eb14dd435ae13d1890845a364d185a790"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/README.md",
+          "bytes": 6159,
+          "sha256": "08a22c0592913e8a67fa8e60ea6293dd753377bd52dab02a5428c59b2a40879e"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/slice-index.json",
+          "bytes": 5721,
+          "sha256": "fcc8823db9fb8119a67e3c8574b457d60003b74822b3aa0af52f38c54c005358"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/step-dispositions.json",
+          "bytes": 59652,
+          "sha256": "ae938693040cc5848da1649626aa1064bb8ce992afb67295ee249ad9f7ddd67d"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/consumer-impact.json",
+          "bytes": 5408,
+          "sha256": "cb2f17ad677e07e525597de8d53020c7e2ad0ae85b2faedd0f1f6d62e0c2687a"
+        }
+      ],
+      "criteria": "MS-C01–12 v1 plus DR-C01–10 relevant and every exact step check",
+      "state": "user_approved_exact_frozen_bytes",
+      "verdict": "放行",
+      "occurred_at_utc": null,
+      "recorded_at_utc": "2026-12-10T18:53:38.403383+00:00"
+    },
+    {
+      "id": "G-AFKG-MS-S4-V5",
+      "object": "S4 v5 mechanical plan, original output/step identities retained",
+      "sources": [
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/S4.md",
+          "bytes": 7911,
+          "sha256": "ec38c6f6fb77aa490d84b44a3f9665b2a918e5bdaab24827ad90080d4e2f2629"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/README.md",
+          "bytes": 6159,
+          "sha256": "08a22c0592913e8a67fa8e60ea6293dd753377bd52dab02a5428c59b2a40879e"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/slice-index.json",
+          "bytes": 5721,
+          "sha256": "fcc8823db9fb8119a67e3c8574b457d60003b74822b3aa0af52f38c54c005358"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/step-dispositions.json",
+          "bytes": 59652,
+          "sha256": "ae938693040cc5848da1649626aa1064bb8ce992afb67295ee249ad9f7ddd67d"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/consumer-impact.json",
+          "bytes": 5408,
+          "sha256": "cb2f17ad677e07e525597de8d53020c7e2ad0ae85b2faedd0f1f6d62e0c2687a"
+        }
+      ],
+      "criteria": "MS-C01–12 v1 plus DR-C01–10 relevant and every exact step check",
+      "state": "user_approved_exact_frozen_bytes",
+      "verdict": "放行",
+      "occurred_at_utc": null,
+      "recorded_at_utc": "2026-12-10T18:53:38.403383+00:00"
+    },
+    {
+      "id": "G-AFKG-MS-S5-V5",
+      "object": "S5 v5 mechanical plan, original output/step identities retained",
+      "sources": [
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/S5.md",
+          "bytes": 6838,
+          "sha256": "63215d80079c9a7f00544b986bf50fd3182dca221cc54fbdf562bba487d21346"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/README.md",
+          "bytes": 6159,
+          "sha256": "08a22c0592913e8a67fa8e60ea6293dd753377bd52dab02a5428c59b2a40879e"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/slice-index.json",
+          "bytes": 5721,
+          "sha256": "fcc8823db9fb8119a67e3c8574b457d60003b74822b3aa0af52f38c54c005358"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/step-dispositions.json",
+          "bytes": 59652,
+          "sha256": "ae938693040cc5848da1649626aa1064bb8ce992afb67295ee249ad9f7ddd67d"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/consumer-impact.json",
+          "bytes": 5408,
+          "sha256": "cb2f17ad677e07e525597de8d53020c7e2ad0ae85b2faedd0f1f6d62e0c2687a"
+        }
+      ],
+      "criteria": "MS-C01–12 v1 plus DR-C01–10 relevant and every exact step check",
+      "state": "user_approved_exact_frozen_bytes",
+      "verdict": "放行",
+      "occurred_at_utc": null,
+      "recorded_at_utc": "2026-12-10T18:53:38.403383+00:00"
+    },
+    {
+      "id": "G-AFKG-MS-S6-V5",
+      "object": "S6 v5 mechanical plan, original output/step identities retained",
+      "sources": [
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/S6.md",
+          "bytes": 7096,
+          "sha256": "639298581c69a14513f701d735e8977c9262c72d3d641fdaa0f223de026058b4"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/README.md",
+          "bytes": 6159,
+          "sha256": "08a22c0592913e8a67fa8e60ea6293dd753377bd52dab02a5428c59b2a40879e"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/slice-index.json",
+          "bytes": 5721,
+          "sha256": "fcc8823db9fb8119a67e3c8574b457d60003b74822b3aa0af52f38c54c005358"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/step-dispositions.json",
+          "bytes": 59652,
+          "sha256": "ae938693040cc5848da1649626aa1064bb8ce992afb67295ee249ad9f7ddd67d"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/consumer-impact.json",
+          "bytes": 5408,
+          "sha256": "cb2f17ad677e07e525597de8d53020c7e2ad0ae85b2faedd0f1f6d62e0c2687a"
+        }
+      ],
+      "criteria": "MS-C01–12 v1 plus DR-C01–10 relevant and every exact step check",
+      "state": "user_approved_exact_frozen_bytes",
+      "verdict": "放行",
+      "occurred_at_utc": null,
+      "recorded_at_utc": "2026-12-10T18:53:38.403383+00:00"
+    }
+  ],
+  "effect": "Exact MC5/seven-v5 plan gates approved. Continue previously authorized formalCV4 independent review with actual approved/frozen sources. Prior component accepts/S4 progress/global U/23/localH retained.",
+  "excluded": "No present formalCV user release, no new model/product tests or implementation, S4 acceptance/S5S6 execution/install/network/HTTP/browser/model/businesshome/outbound/Git.",
+  "time_and_identity_limits": "Occurrence UTC unavailable; recording time not event time. Cooperative conversation relay, not cryptographic human/source proof."
+}

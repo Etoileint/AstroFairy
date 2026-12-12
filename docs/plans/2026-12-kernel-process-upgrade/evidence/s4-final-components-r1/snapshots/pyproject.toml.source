@@ -1,0 +1,86 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "astrofairy"
+dynamic = ["version"]
+description = "Structured AI task delivery with traceable checks and reusable workflows"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{name = "Etoileint"}]
+dependencies = [
+  "attrs==26.1.0",
+  "filelock==4.2.6",
+  "jsonpointer==3.6",
+  "jsonschema==4.26.0",
+  "jsonschema-specifications==2025.9.1",
+  "packaging==26.3",
+  "pathvalidate==3.3.1",
+  "referencing==0.37.0",
+  "rpds-py==2026.9.1",
+  "typing-extensions==4.16.0",
+  "waitress==3.0.2",
+]
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+
+[project.scripts]
+astrofairy = "astrofairy._cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Etoileint/AstroFairy"
+Issues = "https://github.com/Etoileint/AstroFairy/issues"
+Releases = "https://github.com/Etoileint/AstroFairy/releases"
+
+[tool.setuptools.dynamic]
+version = {attr = "astrofairy._version.__version__"}
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["skills/fairy/scripts"]
+include = ["astrofairy*"]
+exclude = ["astrofairy.tests*"]
+
+[tool.setuptools.package-data]
+astrofairy = ["_dependency_manifest.json", "_delivery_dependency.json", "_process_model.json", "viewer_static/*"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 110
+extend-exclude = ["dev/model_profiles/fastembed-0.9.1"]  # Verbatim upstream consumer sources; audited by hash, never edited.
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+  "D", # Short internal modules use names and contracts rather than boilerplate docstrings.
+  "ANN401", # The JSON protocol boundary contains heterogeneous values.
+  "TRY003", "EM101", "EM102", # Structured FairyError codes identify protocol failures.
+  "COM812", # Formatting owns trailing commas.
+  "CPY001", # Repository LICENSE carries attribution; no repeated file headers.
+  "TRY300", "TRY301", # Boundary validation and transaction results stay next to the protected operations.
+  "C901", "PLR0911", "PLR0912", "PLR0913", "PLR0915", # Protocol dispatch is explicit and table-validated.
+  "PLR2004", # Protocol constants and test examples are local and named by context.
+  "S603", # Development subprocesses use argument arrays, never a shell.
+]
+
+[tool.ruff.lint.isort]
+required-imports = ["from __future__ import annotations"]
+
+[tool.ruff.lint.per-file-ignores]
+"skills/fairy/scripts/astrofairy/tests/**" = ["S101", "SLF001", "PLR0914", "PT009", "PT027"] # Standard-library unittest assertions.
+"dev/**" = ["T201", "INP001"]
+"dev/tests/**" = ["PT009", "PT027"] # Standard-library unittest assertions.
+"skills/fairy/scripts/fairy.py" = ["INP001", "E402"]
+
+[tool.mypy]
+python_version = "3.12"
+check_untyped_defs = true
+disallow_untyped_defs = true
+warn_return_any = true
+warn_unused_ignores = true
+files = ["skills/fairy/scripts/astrofairy", "dev/_records.py", "dev/notes.py", "dev/evidence.py",
+         "dev/_release_artifacts.py", "dev/_release.py", "dev/release.py", "dev/sync_metadata.py", "dev/check_process_plan_evidence.py", "dev/check_process_assets.py"]
+exclude = ["skills/fairy/scripts/astrofairy/tests/"]

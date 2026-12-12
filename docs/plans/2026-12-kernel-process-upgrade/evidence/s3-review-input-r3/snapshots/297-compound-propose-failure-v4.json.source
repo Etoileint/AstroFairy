@@ -1,0 +1,43 @@
+{
+  "name": "compound-propose-failure-v4",
+  "argv": [
+    "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "<ASTROFAIRY_ROOT>/docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/compound-propose-failure-v4.py.source"
+  ],
+  "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image",
+  "environment": {
+    "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/python-cache",
+    "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/ruff-cache",
+    "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image",
+    "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image",
+    "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/origin-logs",
+    "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2",
+    "ORT_DISABLE_TELEMETRY": "1",
+    "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/no-real-model"
+  },
+  "real_model_opt_in_removed": false,
+  "started_at_utc": "2026-12-10T00:56:37.593373+00:00",
+  "ended_at_utc": "2026-12-10T00:56:41.579676+00:00",
+  "elapsed_seconds": 3.9863049369305372,
+  "timeout_seconds": 600,
+  "timed_out": false,
+  "exit_code": 0,
+  "stdout": "{\"status\": \"observed\", \"actual_command\": \"assets propose FILE\", \"real_package_commit\": \"39ec0db03cbe51c9790491bb35390e13534dad0060b8860d920f60197c349ced\", \"retained_package_ref\": \"2b6933c5560ae1416dc3bf65759eb5410fc4199084dbebee088cfef1a1539d6c\", \"retained_package_version\": 1, \"retained_package_count\": 1, \"validation_child_count\": 0, \"public_handler_error\": {\"error\": \"storage_failed\", \"message\": \"The recorded-state transaction failed and was rolled back\", \"details\": {\"transaction\": \"body\", \"commit\": \"not_committed\", \"committed\": false, \"sqlite_code\": 1811, \"sqlite_name\": \"SQLITE_CONSTRAINT_TRIGGER\", \"rollback\": {\"state\": \"rolled_back\"}}}, \"package_ref_present_in_error\": false, \"boundary\": \"Actual public command handler with real SQLite trigger failure; no real HTTP/model. Factory supplies actual Workshop only, no product method result mocked.\"}\n",
+  "stderr": "",
+  "input": {
+    "manifest_sha256": "aec2de5dcc98229bca95ac54f34deb04bcd85670bd5187278fb7716db2d4eda1",
+    "sources": 394,
+    "snapshots": 394,
+    "four_sided_preflight": true
+  },
+  "module_origin_logs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/origins-4-2c6951e4cd5f4827921a1ec9a465890e.json",
+      "sha256": "851fdab0cad59c938a7b42a570f55e65159fd7c4955cc05b49cb02dbf538a218"
+    }
+  ],
+  "limits": "Guarded Python origins, not absolute execution/native syscall identity. SDK flag prospective only; old ambient unknown. Fixed native .test-runs in own image is distinct from TMPDIR."
+}

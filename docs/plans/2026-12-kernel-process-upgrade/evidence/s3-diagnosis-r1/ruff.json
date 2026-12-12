@@ -1,0 +1,23 @@
+{
+  "step_id": "S3.01-05 affected component",
+  "name": "ruff",
+  "source_inventory": "sources.json",
+  "input_inventory": "commands.json; approved MC4/S3 in s3-preimplementation plus current task",
+  "argv": [
+    "<project>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "ruff",
+    "check",
+    "--no-cache",
+    "."
+  ],
+  "environment": "environment.json",
+  "started_at": "2026-12-09T23:27:06.599142+00:00",
+  "ended_at": "2026-12-09T23:27:06.759547+00:00",
+  "exit_code": 1,
+  "stdout": "I001 [*] Import block is un-sorted or un-formatted\n   --> skills/fairy/scripts/astrofairy/_contracts.py:454:5\n    |\n453 |   def schema() -> dict[str, Any]:\n454 | /     from astrofairy._graph import model_identity, model_manifest  # noqa: PLC0415\n455 | |\n456 | |     from astrofairy._package_codec import BUNDLE_FORMAT, PACKAGE_FORMAT, PROFILE_FORMAT  # noqa: PLC0415 - one codec format authori…\n    | |_______________________________________________________________________________________^\n457 |\n458 |       model = model_manifest()\n    |\nhelp: Organize imports\n    |\n454 |     from astrofairy._graph import model_identity, model_manifest  # noqa: PLC0415\n    -\n455 |     from astrofairy._package_codec import BUNDLE_FORMAT, PACKAGE_FORMAT, PROFILE_FORMAT  # noqa: PLC0415 - one codec format authority.\n    |\n\nSLF001 Private member accessed: `_facts`\n  --> skills/fairy/scripts/astrofairy/_diagnostics.py:20:13\n   |\n18 | def mechanical_issues(state: TaskView) -> list[dict[str, Any]]:\n19 |     state = replace(state, live_checkers=False, checker_contracts={})\n20 |     facts = state._facts\n   |             ^^^^^^^^^^^^\n21 |     if facts is None:\n22 |         raise FairyError(\"integrity_failure\", \"Mechanical diagnosis requires verified fixed-cut facts\")\n   |\n\nSLF001 Private member accessed: `_facts`\n    --> skills/fairy/scripts/astrofairy/_graph.py:1711:51\n     |\n1709 |             checks = view.mechanical_issues()\n1710 |             context = (\n1711 |                 [view.agreement, *[ref for ref in view._facts.heads.values() if ref is not None]]\n     |                                                   ^^^^^^^^^^^\n1712 |                 if view._facts is not None\n1713 |                 else [view.agreement]\n     |\n\nSLF001 Private member accessed: `_facts`\n    --> skills/fairy/scripts/astrofairy/_graph.py:1712:20\n     |\n1710 |             context = (\n1711 |                 [view.agreement, *[ref for ref in view._facts.heads.values() if ref is not None]]\n1712 |                 if view._facts is not None\n     |                    ^^^^^^^^^^^\n1713 |                 else [view.agreement]\n1714 |             )\n     |\n\nSIM117 [*] Use a single `with` statement with multiple contexts instead of nested `with` statements\n   --> skills/fairy/scripts/astrofairy/tests/test_process_learning.py:188:9\n    |\n186 |           )\n187 |           future = self.workshop.submit(source, {\"op\": \"feedback\", \"text\": \"A later correction\"})[\"record\"]\n188 | /         with GraphRead.open(self.home, task=task) as reader:\n189 | |             with self.assertRaises(FairyError) as denied:\n    | |_________________________________________________________^\n190 |                   reader.resolve(future)\n191 |           self.assertEqual(denied.exception.code, \"not_found\")\n    |\nhelp: Combine `with` statements\n    |\n187 |         future = self.workshop.submit(source, {\"op\": \"feedback\", \"text\": \"A later correction\"})[\"record\"]\n    -         with GraphRead.open(self.home, task=task) as reader:\n    -             with self.assertRaises(FairyError) as denied:\n    -                 reader.resolve(future)\n188 +         with GraphRead.open(self.home, task=task) as reader, self.assertRaises(FairyError) as denied:\n189 +             reader.resolve(future)\n190 |         self.assertEqual(denied.exception.code, \"not_found\")\n    |\n\nFound 5 errors.\n[*] 2 fixable with `--fix`.\n",
+  "stderr": "",
+  "source_unchanged": true,
+  "limits": "Executor observation at exact source; not independent acceptance or user gate. Old failed/unknown observations remain."
+}

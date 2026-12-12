@@ -1,0 +1,79 @@
+{
+  "UTC": "2026-12-11T10:49:18.455474+00:00",
+  "object": "Original S5 executor discoveries and independent F01 mechanicalization dispositions",
+  "rows": [
+    {
+      "origin": "executor actual normal CSP/style counterexample",
+      "class": "mechanical",
+      "owner": "dev/check_process_viewer.py + dev/_process_viewer_browser.py",
+      "implementation": "External identified stylesheet uses fixed vendor mechanism; normal strict CSP violations must be zero, separate exact Function fallback must be refused with visible text",
+      "evidence": "checks-20261211T104257531106Z.json browser-r6 actual DOM/CSP results",
+      "limits": "One prepared sandboxed Chromium build; no general compatibility/human usability claim"
+    },
+    {
+      "origin": "executor actual idle total-deadline counterexample",
+      "class": "mechanical",
+      "owner": "_viewer_runtime.py; tests/test_process_viewer_lifecycle.py",
+      "implementation": "Monitor starts close before original total deadline, forces self exit only at same deadline; test_idle_close_and_termination_share_the_same_total_deadline",
+      "evidence": "Original 100208 exit1, same counterexample 100231 exit0, native 100642466309 default sample and current lifecycle target",
+      "limits": "Real default sample plus deterministic logic, not OS hard real-time guarantee"
+    },
+    {
+      "origin": "executor source analysis read/cache wait deadline",
+      "class": "mechanical",
+      "owner": "_documents.py and test_process_viewer_http.py",
+      "implementation": "Shared Budget/deadline through archive admission/writer/build/fragment; test_cache_lock_uses_remaining_read_deadline_without_changing_graph",
+      "evidence": "Current native HTTP target; original source analysis not a claimed executed prepatch failure"
+    },
+    {
+      "origin": "executor unverified stop acknowledgement/startup fd ownership",
+      "class": "mechanical",
+      "owner": "_viewer_runtime.py/_viewer.py and owner HTTP/lifecycle; dev/tests/test_process_viewer_tools.py",
+      "implementation": "Generic safe unverified response, unknown ack without replay, actual child-exit observation separated; startup owns unreaped child before reaper, afterward no external signal on unknown shutdown",
+      "evidence": "Current lifecycle and viewer_tools targets; tool unit fakes remain distinct from native stop/busy/slow evidence"
+    },
+    {
+      "origin": "executor TT2 ports and exception privacy defects",
+      "class": "mechanical",
+      "owner": "dev/check_process_viewer.py, dev/_process_viewer_browser.py, dev/tests/test_process_viewer_tools.py",
+      "implementation": "Original TT2 --python/--home/--out, private bounded stdin helper, sanitized code/type/source output; existing out preserved",
+      "evidence": "Current tools5 and actual browser-r6; old ports/source variants and incomplete old stdin captures retained"
+    },
+    {
+      "origin": "independent F-EX-DISCLOSURE-S5-01",
+      "class": "mechanical",
+      "owner": "_viewer.py/_documents.py; tests/test_process_viewer_http.py",
+      "implementation": "Same original encoder on temporary in-memory SQLite computes cold conditional metadata; matching ETag returns before disk freeze/grant. Added cold eviction HEAD/GET304/auth/mismatch native test and source reauthentication-before-ETag native test",
+      "evidence": "f01-repair-supply.json and current native HTTP17; independent original OPEN/probe/raw and sameR1 recheck separately delivered",
+      "status": "Specifically closed by actual original verifier report and original counterexample+impact native reruns, not whole-product absence",
+      "independent_report": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/disclosure-s5-review-r1.json",
+        "bytes": 36279,
+        "sha256": "62144b9ebf94c8784c1094d05896df8a6a66810cd563c24bdbf2ac72ad2adc5f"
+      },
+      "closure": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s5-next/verifier-r1/f01-complete/raw/F01-closure.json",
+        "bytes": 4872,
+        "sha256": "abf618f4ee927cc30e2b3ef6cd4125c6c5fc4d6799238ed2f091fd5f2376d9b4"
+      }
+    },
+    {
+      "origin": "input v1 historical original path mismatch",
+      "class": "mechanical administrative guard",
+      "owner": "Selected review input writer and original independent pre-use identity guard",
+      "implementation": "Actual original+snapshot pair checked for every row; historical logical original_path distinguished. v1 retained, v2 exact63 mapping and F01 frozen successor preserve chain",
+      "evidence": "review-input-correction.json; v2/f01 manifests; ignored freezer driver pair assertions and independent checks",
+      "limits": "Current driver is ignored local administration, not a newly promised portable canonical project gate"
+    },
+    {
+      "origin": "actual human identity/native host/real E5/other platform/long-term and external-anchor rollback",
+      "class": "not mechanically closed by this component",
+      "owner": "Original23/U01-U08/H05-H06 and later finite acceptance owners",
+      "implementation": "Keep scope/unknowns explicit, no automatic acceptance, historical evidence not current proof",
+      "evidence": "Original obligations and next-execution-request.json future gate",
+      "limits": "No synthetic test or ORT flag establishes these real-world facts"
+    }
+  ],
+  "state": "Root records implementation and actual self-check only; selected verifier/sole recorder/user determine their own respective outcomes",
+  "finalized_UTC": "2026-12-11T11:16:01.460145+00:00"
+}

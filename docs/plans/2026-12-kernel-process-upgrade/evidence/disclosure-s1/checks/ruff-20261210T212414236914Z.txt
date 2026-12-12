@@ -1,0 +1,216 @@
+Public output projection: ${PROJECT}/${STDLIB} replace project/provider roots; literal argv and full raw bytes remain separately bound in receipts and task-owned ignored root.
+E501 Line too long (140 > 110)
+    --> skills/fairy/scripts/astrofairy/_graph.py:1775:111
+     |
+1773 | … PLC0415 - one pure task projection for text and graph.
+1774 | …
+1775 | …r.key, lambda ref: self._store.read_blob(ref, budget=budget, deadline=deadline))
+     |                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1776 | …
+1777 | ….facts.heads.values() if ref is not None]]
+     |
+
+F821 Undefined name `budget`
+    --> skills/fairy/scripts/astrofairy/_graph.py:1775:114
+     |
+1773 | …     from astrofairy._kernel import TaskView  # noqa: PLC0415 - one pure task projection for text and graph.
+1774 | …
+1775 | …     view = TaskView.from_history(history, self._owner.key, lambda ref: self._store.read_blob(ref, budget=budget, deadline=deadline…
+     |                                                                                                            ^^^^^^
+1776 | …     checks = view.mechanical_issues()
+1777 | …     context = [view.agreement, *[ref for ref in view.facts.heads.values() if ref is not None]]
+     |
+
+E501 Line too long (140 > 110)
+    --> skills/fairy/scripts/astrofairy/_graph.py:1932:111
+     |
+1930 | …
+1931 | …, cut, deadline)
+1932 | …r.key, lambda ref: self._store.read_blob(ref, budget=budget, deadline=deadline))
+     |                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1933 | …
+1934 | …
+     |
+
+E501 Line too long (164 > 110)
+    --> skills/fairy/scripts/astrofairy/_graph.py:1942:111
+     |
+1940 | …ine)
+1941 | …
+1942 | …udget, deadline=deadline), scope=self._owner.key if len(self._context_owners) == 1 else None
+     |                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1943 | …
+     |
+
+E501 Line too long (164 > 110)
+    --> skills/fairy/scripts/astrofairy/_graph.py:1953:111
+     |
+1951 | …)
+1952 | …
+1953 | …udget, deadline=deadline), scope=self._owner.key if len(self._context_owners) == 1 else None
+     |                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1954 | …
+1955 | …ry in cut["heads"])
+     |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> skills/fairy/scripts/astrofairy/_library_codec.py:1:1
+   |
+ 1 | / from __future__ import annotations
+ 2 | |
+ 3 | | from typing import TYPE_CHECKING, Any
+ 4 | |
+ 5 | | from astrofairy._contracts import canonical, digest, object_value, parse_json
+ 6 | | from astrofairy._errors import FairyError
+ 7 | | from astrofairy._graph import Owner, expand_reference, library_slot, model_identity, validate
+ 8 | | from astrofairy._library_policy import (
+ 9 | |     LibraryView,
+10 | |     control_command,
+11 | |     control_operation,
+12 | |     control_kinds,
+13 | |     validation_criteria,
+14 | |     validation_state,
+15 | | )
+16 | | from astrofairy._limits import LIMITS
+17 | | from astrofairy._package_codec import bundle_value, package_value, verify_package
+   | |_________________________________________________________________________________^
+18 |
+19 |   if TYPE_CHECKING:
+   |
+help: Organize imports
+   |
+10 |     control_command,
+11 +     control_kinds,
+12 |     control_operation,
+   -     control_kinds,
+13 |     validation_criteria,
+   |
+
+E501 Line too long (112 > 110)
+   --> skills/fairy/scripts/astrofairy/_library_codec.py:327:111
+    |
+325 |     if {key: value for key, value in bundle["package"].items() if key != "evidence"} != {
+326 |         key: value for key, value in package.items() if key != "evidence"
+327 |     } or [item["id"] for item in bundle["package"]["evidence"]] != [item["id"] for item in package["evidence"]]:
+    |                                                                                                               ^^
+328 |         raise FairyError("integrity_failure", "Disclosure transport changed its source package fields")
+329 |     command = _original_command(record, relations, context)
+    |
+
+E501 Line too long (121 > 110)
+   --> skills/fairy/scripts/astrofairy/_library_codec.py:331:111
+    |
+329 |     command = _original_command(record, relations, context)
+330 |     before = _before(record, context)
+331 |     expected = before.semantic_heads(record["owner"]).get(library_slot("d", {"offer_ref": record["value"]["offer_ref"]}))
+    |                                                                                                               ^^^^^^^^^^^
+332 |     if command["expected_control"] != expected:
+333 |         raise FairyError("integrity_failure", "Disclosure does not consume its exact current Offer head")
+    |
+
+E501 Line too long (111 > 110)
+   --> skills/fairy/scripts/astrofairy/_library_codec.py:341:111
+    |
+341 | def _original_identity(record: dict[str, Any], relations: list[dict[str, Any]], context: CodecContext) -> None:
+    |                                                                                                               ^
+342 |     command = _original_command(record, relations, context)
+343 |     if "message_id" not in command:
+    |
+
+E501 Line too long (111 > 110)
+   --> skills/fairy/scripts/astrofairy/_library_codec.py:352:111
+    |
+350 |         original = _original_command(prior, prior_relations, context)
+351 |         if original.get("message_id") == command["message_id"]:
+352 |             raise FairyError("integrity_failure", "Original message identity must reuse its sealed occurrence")
+    |                                                                                                               ^
+
+E501 Line too long (124 > 110)
+   --> skills/fairy/scripts/astrofairy/_store.py:510:111
+    |
+508 |                 if footprint["expected_head"] != history.head(footprint["owner"]):
+509 |                     raise FairyError("conflict", "An owner changed; inspect before retrying")
+510 |             updated = GraphHistory(self.store_id, {**sealed, candidate.digest: candidate}, budget=budget, deadline=deadline)
+    |                                                                                                               ^^^^^^^^^^^^^^
+511 |             self.verify_roots(updated, budget=budget, deadline=deadline)
+512 |             old_rows = self._locator_rows(catalog, budget=budget)
+    |
+
+E501 Line too long (115 > 110)
+   --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:316:111
+    |
+314 |             "name": "share-example", "scope": "personal", "kind": "guide",
+315 |             "summary": "An explicit synthetic example", "tags": [], "content": "Synthetic content",
+316 |             "evidence": [{"id": "external", "type": "external", "source": "Synthetic source", "note": "Declared"}],
+    |                                                                                                               ^^^^^
+317 |         })
+318 |         self.occurrence = self.workshop.library.view().record(self.package)["ref"]
+    |
+
+E501 Line too long (112 > 110)
+   --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:324:111
+    |
+322 |         self.offer = self.workshop.store.put(canonical({
+323 |             "format": 1, "store": self.workshop.store.store_id, "model": model_identity(),
+324 |             "nonce": "e" * 32, "package": self.occurrence, "bundle_ref": self.bundle, "purpose": "Test sharing",
+    |                                                                                                               ^^
+325 |         }))
+    |
+
+E501 Line too long (113 > 110)
+   --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:337:111
+    |
+335 |             batch = GraphBatch(history, writes=(self.owner,))
+336 |             raw = canonical(command)
+337 |             source = batch.add(self.owner, "input", "content", {"ref": target.store.put(raw), "bytes": len(raw)})
+    |                                                                                                               ^^^
+338 |             offer = batch.add(self.owner, "offer", "content", {
+339 |                 "ref": command["offer_ref"], "bytes": target.store.length(command["offer_ref"]),
+    |
+
+E501 Line too long (117 > 110)
+   --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:344:111
+    |
+342 |                 key: command[key] for key in ("offer_ref", "decision", "privacy", "text")
+343 |             })
+344 |             for role, reference in [("based_on", source), ("disclosure_offer", offer), ("package", self.occurrence)]:
+    |                                                                                                               ^^^^^^^
+345 |                 batch.link(record, role, reference)
+346 |             batch.select(self.owner, library_slot("d", {"offer_ref": self.offer}), record,
+    |
+
+E501 Line too long (116 > 110)
+   --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:368:111
+    |
+366 |         restore_state(restored, target)
+367 |         with Workshop(restored) as recovered:
+368 |             self.assertEqual(recovered.store.graph().semantic_heads(self.owner.value())["d." + self.offer], revoked)
+    |                                                                                                               ^^^^^^
+369 |             self.assertEqual(recovered.store.get(self.bundle), self.workshop.store.get(self.bundle))
+370 |             recovered.store.rebuild_indexes()
+    |
+
+E501 Line too long (116 > 110)
+   --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:389:111
+    |
+387 |         with self.assertRaises(FairyError):
+388 |             self.admit(self.command("first", expected=revoked))
+389 |         self.assertEqual(self.workshop.store.graph().semantic_heads(self.owner.value())["d." + self.offer], revoked)
+    |                                                                                                               ^^^^^^
+390 |
+391 |     def test_real_cross_kind_collision_and_exact_old_control_replay(self) -> None:
+    |
+
+E501 Line too long (114 > 110)
+   --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:426:111
+    |
+424 |             self.workshop.store.graph()
+425 |         self.workshop.store.rebuild_indexes()
+426 |         self.assertEqual(self.workshop.store.graph().semantic_heads(self.owner.value())["d." + self.offer], first)
+    |                                                                                                               ^^^^
+427 |         self.workshop.store.connection.execute("DELETE FROM blobs WHERE ref = ?", (self.bundle,))
+428 |         with self.assertRaises(FairyError):
+    |
+
+Found 18 errors.
+[*] 1 fixable with `--fix`.

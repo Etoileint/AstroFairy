@@ -1,0 +1,67 @@
+from __future__ import annotations
+import json
+import os
+from pathlib import Path
+from astrofairy import Workshop
+from astrofairy._contracts import canonical,parse_json
+from astrofairy._errors import FairyError
+from astrofairy._graph import Owner,GraphRead
+from astrofairy._presentation import read_document
+from astrofairy.tests._support import LiteralSearch,WorkshopTest
+from astrofairy.tests.test_process_package import proposal
+
+base=Path(os.environ['AFKG_VERIFIER_RUN_ROOT']);home=base/'decision-combinations-home';assert not home.exists()
+def ids(w):return sorted({r['owner']['id'] for r in w.store.graph().records() if r['kind']=='task.created'})
+def snapshot(w):
+    graph=w.store.graph()
+    return {'proof':graph.proof(),'tasks':ids(w),'blobs':w.store.connection.execute('SELECT count(*) FROM blobs').fetchone()[0],'source_heads':{task:graph.head(Owner('task',task).value()) for task in ids(w)},'library_heads':{scope:graph.head(Owner('library',scope).value()) for scope in ['personal','team']}}
+with Workshop(home,search=LiteralSearch(home)) as w:
+    source=w.start('Synthetic repeated closed-source decisions')
+    w.submit(source,{'op':'close','outcome':'cancelled'});oldseq=w.state(source).seq
+    first=w.submit(source,{'op':'learn','expected_seq':oldseq})
+    first_doc=w.state(first['learning_task']).captured_sources[0]['document']
+    second=w.submit(source,{'op':'learn','expected_seq':w.state(source).seq})
+    assert first['learning_task']!=second['learning_task']
+    assert first['record']['commit']==first['source']['commit']==w.state(first['learning_task']).created['commit']
+    assert second['record']['commit']==second['source']['commit']==w.state(second['learning_task']).created['commit']
+    before=ids(w)
+    deferred=w.submit(source,{'op':'learn','decision':'defer','expected_seq':w.state(source).seq})
+    assert 'learning_task' not in deferred and ids(w)==before and w.todos()[0]['task']==source
+    unchanged=w.submit(source,{'op':'learn','decision':'no_change','expected_seq':deferred['seq']})
+    assert 'learning_task' not in unchanged and ids(w)==before and w.todos()==[]
+    baseline=snapshot(w)
+    try:w.submit(source,{'op':'learn','expected_seq':oldseq})
+    except FairyError as exc:assert exc.code=='conflict'
+    else:raise AssertionError('Stale source admission accepted')
+    assert snapshot(w)==baseline
+    late=w.submit(source,{'op':'feedback','text':'Synthetic later evidence for next occurrence'})['record']
+    third=w.submit(source,{'op':'learn','expected_seq':w.state(source).seq})
+    third_child=w.state(third['learning_task']);third_doc=third_child.captured_sources[0]['document']
+    assert third_doc!=first_doc
+    assert parse_json(read_document(home,first_doc,task=first['learning_task'],pointer='/feedback')['text'])==[]
+    assert parse_json(read_document(home,third_doc,task=third_child.task,pointer='/feedback')['text'])[-1]['text']=='Synthetic later evidence for next occurrence'
+    with GraphRead.open(home,task=first['learning_task']) as reader:
+        try:reader.resolve(late)
+        except FairyError as exc:assert exc.code=='not_found'
+        else:raise AssertionError('Old child inherited future source')
+    value={**proposal(),'name':'r4-version-family','evidence':[{'id':'local','type':'local','records':[first['source'],first['source']],'note':'Duplicate exact citation normalizes, not duplicate occurrence'}]}
+    source_head=w.store.graph().head(Owner('task',source).value())
+    ref1=w.library.propose(value);ref2=w.library.propose(value)
+    p1,p2=w.library.get(ref1),w.library.get(ref2)
+    assert ref1!=ref2 and (p1['version'],p2['version'])==(1,2)
+    assert p1['base'] is None and p2['base'] is None
+    assert p1['evidence'][0]['records']==p2['evidence'][0]['records']==[first['source']]
+    lib_head=w.store.graph().head(Owner('library','personal').value())
+    val1=w.validation_task(ref1);val1again=w.validation_task(ref1);val2=w.validation_task(ref2)
+    assert len({val1,val1again,val2})==3
+    assert [w.state(t).assets for t in [val1,val1again,val2]]==[[ref1],[ref1],[ref2]]
+    assert all(w.state(t).captured_sources[0]['ref']==first['source'] for t in [val1,val1again,val2])
+    assert w.store.graph().head(Owner('task',source).value())==source_head
+    assert w.store.graph().head(Owner('library','personal').value())==lib_head
+    fixture=WorkshopTest();fixture.workshop=w;fixture.home=home
+    fixture.prepare_task(val1);fixture.finish(val1,'asset-fitness')
+    assert w.state(val1).outcome=='complete' and w.library.status(ref1)==w.library.status(ref2)=='candidate'
+    assert w.library.head('personal','r4-version-family') is None
+    assert w.state(val1again).plan is None and not w.state(val1again).confirmation_satisfied
+    assert w.store.graph().head(Owner('task',source).value())==source_head and w.store.graph().head(Owner('library','personal').value())==lib_head
+    print(json.dumps({'status':'verified','maintain_occurrences':3,'unique_children':len({first['learning_task'],second['learning_task'],third['learning_task']}),'defer_no_change_source_only':True,'stale_admission_error':'conflict','stale_proof_heads_taskset_blobs_unchanged':True,'old_capture_excludes_later_feedback':True,'new_capture_has_later_feedback':True,'candidate_versions':[p1['version'],p2['version']],'candidate_bases':[p1['base'],p2['base']],'duplicate_local_ref_normalized':True,'repeated_validation_unique_children':3,'exact_candidate_pins':[ref1,ref1,ref2],'completed_validation_still_candidate':True,'source_Library_heads_unchanged_by_validation_and_child_completion':True,'boundary':'Actual public closed-source decisions/Library proposal/validation/Plan-confirm-check-review-close and typed graph/doc reads; base remains None without selected adopted family head, not last proposed candidate. Synthetic user/semantic reports only, no S4 adoption/activation executed.'}))

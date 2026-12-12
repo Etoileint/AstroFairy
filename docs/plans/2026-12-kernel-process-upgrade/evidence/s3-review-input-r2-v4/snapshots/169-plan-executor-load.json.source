@@ -1,0 +1,57 @@
+{
+  "artifact_type": "plan-executor-method-load-and-supply",
+  "unit_identity": "/root",
+  "role": "executor and administrative scheduler",
+  "object": "AFKG-PL-001 v1",
+  "recorded_at_utc": "2026-12-08T21:46:34.454216+00:00",
+  "prior_full_load_receipt": "artifacts/executor-load.json",
+  "prior_same_identity_receipt": "artifacts/selection-executor-load.json",
+  "loaded_external_sources": [
+    {
+      "identity": "authorized external router",
+      "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+      "current_sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6"
+    },
+    {
+      "identity": "awm/SKILL.md",
+      "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+      "current_sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297"
+    },
+    {
+      "identity": "awm/PROTOCOL.md",
+      "version": "v1.2.0",
+      "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+      "current_sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06"
+    },
+    {
+      "identity": "awm/FORMATS.md",
+      "version": "v0.2",
+      "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+      "current_sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce"
+    },
+    {
+      "identity": "awm-executor/SKILL.md",
+      "sha256": "341515636c2c4937321d60396c8f4360702dca4a5f94c2159f95c317b3319f55",
+      "current_sha256": "341515636c2c4937321d60396c8f4360702dca4a5f94c2159f95c317b3319f55"
+    },
+    {
+      "identity": "awm/TASKBOOK-TEMPLATE.md",
+      "version": "v0.2",
+      "sha256": "f8a26bda4361b1a3c7bdc26d55c3606e2ef2c4e47726258523e04c84437bb540",
+      "current_sha256": "f8a26bda4361b1a3c7bdc26d55c3606e2ef2c4e47726258523e04c84437bb540"
+    }
+  ],
+  "current_supply_available": true,
+  "new_conditional_load": {
+    "identity": "awm/TASKBOOK-TEMPLATE.md",
+    "version": "v0.2",
+    "read": "full original text",
+    "tool_chunk": "3db71b",
+    "exit_code": 0
+  },
+  "limits": [
+    "Prior full method/role loads retained, current identities matched; new template read in full.",
+    "Source/load declarations not host identity/comprehension attestation.",
+    "No producer self-review verdict or future gate/execution/install/service/commit/push/release approval."
+  ]
+}

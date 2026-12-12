@@ -1,26 +1,34 @@
 from __future__ import annotations
 
+from copy import deepcopy
 from dataclasses import dataclass, field
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from astrofairy._contracts import (
     ResourcePolicy,
     canonical,
     criterion_fingerprint,
-    delivery_plan_value,
     digest,
     effect_value,
     integer,
-    member_value,
     object_value,
+    parse_json,
     snapshot_value,
     text_value,
 )
 from astrofairy._errors import FairyError
+from astrofairy._graph import model_identity
+from astrofairy._task_graph import TaskFacts, ref_key
+from astrofairy._task_input import verify_input
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from astrofairy._graph import GraphHistory
 
 
 @dataclass
-class State:
+class TaskView:
     task: str
     spec: dict[str, Any]
     seq: int = 0
@@ -32,6 +40,7 @@ class State:
     feedback: list[dict[str, Any]] = field(default_factory=list)
     assets: list[str] = field(default_factory=list)
     learning_decisions: list[dict[str, Any]] = field(default_factory=list)
+    captured_sources: list[dict[str, Any]] = field(default_factory=list)
     delivery_plan: dict[str, Any] | None = None
     delivery_progress: dict[str, dict[str, Any]] = field(default_factory=dict)
     question: dict[str, Any] | None = None
@@ -39,6 +48,93 @@ class State:
     outcome: str | None = None
     checker_contracts: dict[str, str] = field(default_factory=dict)
     live_checkers: bool = False
+
+    _facts: TaskFacts | None = field(default=None, repr=False)
+    created: dict[str, Any] = field(default_factory=dict)
+    agreement: dict[str, Any] = field(default_factory=dict)
+    plan: dict[str, Any] | None = None
+    confirmation_epoch: dict[str, Any] = field(default_factory=dict)
+    confirmation_policy: str = "require"
+    confirmation_satisfied: bool = False
+    canonical_inputs: dict[str, dict[str, Any]] = field(default_factory=dict, repr=False)
+
+    @classmethod
+    def from_history(cls, history: GraphHistory, task: str, content: Callable[[str], bytes]) -> TaskView:
+        return _project_task(history, task, content)
+
+    @property
+    def facts(self) -> TaskFacts:
+        if self._facts is None:
+            raise FairyError("integrity_failure", "Task view requires verified facts")
+        return self._facts
+
+    @property
+    def cut(self) -> dict[str, Any]:
+        if self._facts is None:
+            raise FairyError("integrity_failure", "Task view requires a verified graph cut")
+        return {
+            "format": 1,
+            "store": self._facts.history.store_id,
+            "model": model_identity(),
+            "heads": [{"owner": self._facts.owner.value(), "head": self._facts.head}],
+            "proof": self._facts.history.proof(),
+        }
+
+    @property
+    def plan_head(self) -> dict[str, Any] | None:
+        if self._facts is None:
+            raise FairyError("integrity_failure", "Task view requires verified facts")
+        reference = self._facts.heads.get("task.plan")
+        return None if reference is None else dict(reference)
+
+    def history(self) -> dict[str, Any]:
+        if self._facts is None:
+            raise FairyError("integrity_failure", "Task view requires verified facts")
+        records = [
+            self._facts.record(record["ref"]) | {"ref": record["ref"]} for record in self._facts.records
+        ]
+        anchors = {ref_key(record["ref"]) for record in records}
+        relations = []
+        for relation in self._facts.history.relations():
+            self._facts.history.consume()
+            if ref_key(relation["anchor"]) in anchors:
+                relations.append(relation)
+        return {"records": records, "relations": relations}
+
+    @property
+    def user_updates(self) -> list[dict[str, Any]]:
+        if self._facts is None:
+            raise FairyError("integrity_failure", "Task view requires verified facts")
+        return [
+            {
+                "ref": deepcopy(item["ref"]),
+                "seq": self._facts.sequences[item["ref"]["commit"]],
+                "payload": deepcopy(item["command"]),
+            }
+            for item in self.canonical_inputs.values()
+            if item["command"]["kind"] == "context"
+        ]
+
+    @property
+    def context(self) -> dict[str, Any] | None:
+        if self.plan is None:
+            return None
+        return {
+            "agreement": self.agreement,
+            "plan": self.plan["ref"],
+            "confirmation_epoch": self.confirmation_epoch,
+        }
+
+    def brief_ready(self) -> bool:
+        return (
+            not self.spec.get("provisional", False)
+            and self.plan is not None
+            and self.confirmation_satisfied
+            and self.question is None
+        )
+
+    def work_ready(self) -> bool:
+        return self.outcome is None and self.brief_ready()
 
     @property
     def snapshot(self) -> dict[str, Any] | None:
@@ -90,6 +186,7 @@ class State:
             review["criterion"] != criterion["id"]
             or review["criterion_fingerprint"] != criterion_fingerprint(criterion)
             or review["revision"] != self.revision
+            or review.get("agreement") != self.agreement
             or canonical(review["target"]) != canonical(target)
         ):
             return False
@@ -114,8 +211,13 @@ class State:
             targets = self.current_targets(criterion)
             if any(self._review_applies(review, criterion, target) for target in targets):
                 eligible.append(review)
-        replaced = {identity for review in eligible for identity in review["replaces"]}
-        return [review for review in eligible if review["id"] not in replaced]
+        replaced = {ref_key(identity) for review in eligible for identity in review["replaces"]}
+        return [review for review in eligible if ref_key(review["id"]) not in replaced]
+
+    def mechanical_issues(self) -> list[dict[str, Any]]:
+        from astrofairy._diagnostics import mechanical_issues  # noqa: PLC0415 - fixed historical diagnostic policy.
+
+        return mechanical_issues(self)
 
     def issues(self) -> list[dict[str, Any]]:
         reviews = self.active_reviews()
@@ -151,7 +253,7 @@ class State:
 
     def unresolved_failures(self) -> list[dict[str, Any]]:
         criteria = {criterion["id"]: criterion for criterion in self.spec["criteria"]}
-        replaced = {identity for review in self.reviews for identity in review["replaces"]}
+        replaced = {ref_key(identity) for review in self.reviews for identity in review["replaces"]}
         return [
             {
                 **review,
@@ -162,8 +264,9 @@ class State:
             for review in self.reviews
             if review["verdict"] != "pass"
             and review["revision"] == self.revision
+            and review.get("agreement") == self.agreement
             and review["criterion"] in criteria
-            and review["id"] not in replaced
+            and ref_key(review["id"]) not in replaced
         ]
 
     def role_coverage(self) -> dict[str, int]:
@@ -198,7 +301,8 @@ class State:
 
     def complete(self) -> bool:
         return (
-            bool(self.snapshot)
+            self.brief_ready()
+            and bool(self.snapshot)
             and not self.spec.get("provisional", False)
             and self.question is None
             and not self.missing_roles()
@@ -222,6 +326,10 @@ class State:
             return "resolve_pending"
         if self.spec.get("provisional", False):
             return "refine"
+        if self.plan is None:
+            return "plan"
+        if not self.confirmation_satisfied:
+            return "confirm_plan"
         if self.delivery_plan is not None and self.missing_delivery_members():
             return "prepare_delivery"
         if self.snapshot is None:
@@ -278,90 +386,216 @@ class State:
         }
 
 
-def replay(task: str, events: list[dict[str, Any]]) -> State:
-    if not events or events[0]["kind"] != "created":
-        raise FairyError("missing", "Unknown task")
-    state = State(task, events[0]["payload"]["spec"])
-    ResourcePolicy.restore(state.spec.get("resources"))
-    for event in events:
-        payload = event["payload"]
-        kind = event["kind"]
-        state.seq = event["seq"]
-        if kind == "created":
-            state.inputs = payload["inputs"]
-        elif kind == "revised":
-            if canonical(payload["spec"].get("resources")) != canonical(state.spec["resources"]):
-                raise FairyError("integrity", "A task revision cannot replace its fixed resource policy")
-            previous = {key: value for key, value in state.spec.items() if key != "provisional"}
-            current = {key: value for key, value in payload["spec"].items() if key != "provisional"}
-            if canonical(previous) != canonical(current):
-                state.revision += 1
-            state.spec = payload["spec"]
-        elif kind == "invoked":
-            state.calls[payload["id"]] = {
-                **payload,
-                "status": "pending",
-                "outputs": [],
-                "invoked_seq": event["seq"],
+def _project_task(history: GraphHistory, task: str, content: Callable[[str], bytes]) -> TaskView:
+    facts = TaskFacts(history, task)
+    created = facts.of_kind("task.created")
+    if len(created) != 1 or facts.head is None:
+        raise FairyError("missing", "Task requires exactly one authenticated creation")
+    creation = created[0]
+    initial = facts.one(creation["ref"], "initial_agreement")
+    agreement = facts.heads.get("task.agreement")
+    if agreement is None:
+        raise FairyError("integrity_failure", "Task has no selected agreement")
+    revisions: dict[str, int] = {}
+
+    def ordinal(reference: dict[str, Any]) -> int:
+        chain = []
+        current = reference
+        while ref_key(current) not in revisions:
+            if current in chain:
+                raise FairyError("integrity_failure", "Agreement revision history contains a cycle")
+            chain.append(current)
+            record = facts.own(current, "agreement")
+            previous = facts.one(record["ref"], "revises", optional=True)
+            if previous is None:
+                if current != initial:
+                    raise FairyError("integrity_failure", "Agreement is detached from task creation")
+                revisions[ref_key(current)] = 1
+                break
+            current = previous
+        for ancestor in reversed(chain):
+            if ref_key(ancestor) not in revisions:
+                previous = facts.one(ancestor, "revises")
+                revisions[ref_key(ancestor)] = revisions[ref_key(previous)] + 1
+        return revisions[ref_key(reference)]
+
+    spec = facts.value(agreement, "agreement")
+    spec["request"] = creation["value"]["request"]
+    spec["criteria"] = [facts.value(ref, "criterion") for ref in facts.targets(agreement, "criterion")]
+    spec["governance"] = [
+        facts.value(ref, "asset.package")["package_ref"] for ref in facts.targets(agreement, "governance")
+    ]
+    ResourcePolicy.restore(spec["resources"])
+    if spec["resources"] != creation["value"]["resources"] or spec["effects"] != creation["value"]["effects"]:
+        raise FairyError("integrity_failure", "Agreement changed the fixed task policy")
+    view = TaskView(task, spec, seq=facts.head["seq"], revision=ordinal(agreement), _facts=facts)
+    view.created, view.agreement = creation["ref"], agreement
+    view.inputs = [
+        {
+            **facts.value(ref, "content"),
+            "name": "input-" + str(index),
+            "path": "input-" + str(index),
+            "media_type": "application/octet-stream",
+        }
+        for index, ref in enumerate(facts.targets(creation["ref"], "input"), 1)
+    ]
+    view.captured_sources = [
+        {**facts.value(ref, "source.captured"), "ref": ref}
+        for ref in facts.targets(creation["ref"], "captured_source")
+    ]
+    asset_sources = facts.targets(creation["ref"], "applied_asset")
+    asset_sources.extend(facts.targets(agreement, "governance"))
+    for call in facts.of_kind("call"):
+        asset_sources.extend(
+            ref for ref in facts.targets(call["ref"], "input") if facts.record(ref)["kind"] == "asset.package"
+        )
+    view.assets = sorted({facts.value(ref, "asset.package")["package_ref"] for ref in asset_sources})
+    plan = facts.heads.get("task.plan")
+    if plan is not None and facts.one(plan, "agreement") == agreement:
+        intents = [{**facts.value(ref, "intent"), "ref": ref} for ref in facts.targets(plan, "has_intent")]
+        by_ref = {ref_key(item["ref"]): item["key"] for item in intents}
+        view.plan = {
+            **facts.value(plan, "plan"),
+            "ref": plan,
+            "agreement": agreement,
+            "intents": intents,
+            "dependencies": [
+                {"after": by_ref[ref_key(edge["source"])], "before": by_ref[ref_key(edge["target"])]}
+                for edge in facts.relations(plan, "depends_on")
+            ],
+        }
+    policy = facts.heads.get("task.confirmation_policy")
+    if policy is None:
+        raise FairyError("integrity_failure", "Task has no confirmation policy")
+    view.confirmation_epoch = policy
+    view.confirmation_policy = (
+        creation["value"]["initial_policy"]
+        if policy == creation["ref"]
+        else facts.value(policy, "input")["action"]
+    )
+    for item in facts.of_kind("input"):
+        value, reference = item["value"], item["ref"]
+        command = object_value(parse_json(content(value["canonical_input_ref"]).decode("utf-8")))
+        roles = {
+            role: facts.one(reference, role)
+            for role in ("reply_to", "about_task", "about_agreement", "about_plan", "confirmation_epoch")
+            if facts.targets(reference, role)
+        }
+        verify_input(command, value, roles)
+        if value["message_id"] in view.canonical_inputs:
+            raise FairyError("integrity_failure", "Task contains duplicate message identities")
+        view.canonical_inputs[value["message_id"]] = {"ref": reference, "command": command}
+    decision = facts.heads.get("task.confirmation_decision")
+    view.confirmation_satisfied = view.confirmation_policy == "skip"
+    if decision is not None:
+        value = facts.value(decision, "input")
+        view.confirmation_satisfied |= (
+            value["scope"] == "brief"
+            and value["action"] in {"accept", "skip"}
+            and facts.one(decision, "about_agreement") == agreement
+            and view.plan is not None
+            and facts.one(decision, "about_plan") == view.plan["ref"]
+            and facts.one(decision, "confirmation_epoch") == policy
+        )
+    question = facts.heads.get("task.pending_question")
+    view.question = None if question is None else {**facts.value(question, "question"), "ref": question}
+    view.question_count = len(facts.of_kind("question"))
+    for item in facts.of_kind("call"):
+        reference, value = item["ref"], item["value"]
+        linked_agreement = facts.one(reference, "agreement", optional=True)
+        view.calls[ref_key(reference)] = {
+            **value,
+            "id": reference,
+            "status": "pending",
+            "outputs": [],
+            "agreement": linked_agreement,
+            "plan": facts.one(reference, "plan", optional=True),
+            "confirmation_epoch": facts.one(reference, "confirmation_epoch"),
+            "intent_refs": facts.targets(reference, "declares_intent"),
+            "responds_to": facts.targets(reference, "responds_to"),
+            "reconciles": facts.one(reference, "reconciles", optional=True),
+            "revision": ordinal(linked_agreement) if linked_agreement else 1,
+            "invoked_seq": facts.sequences[reference["commit"]],
+        }
+    for item in facts.of_kind("observation"):
+        reference = item["ref"]
+        call_ref = facts.one(reference, "observes")
+        call = view.calls[ref_key(call_ref)]
+        value = item["value"]
+        outputs = [facts.value(ref, "output") for ref in facts.targets(reference, "has_output")]
+        observation = {**value, "outputs": outputs, "call": call_ref, "ref": reference}
+        call.setdefault("observations", []).append(observation)
+        call.update(value, outputs=outputs)
+        if call["effect"] == "write" and value["origin"] == "tool" and value["status"] == "ok":
+            _positive(call, value["result"], call_ref, facts.sequences[reference["commit"]])
+        proof = reconciliation_for(view, ref_key(call_ref), observation)
+        if proof is not None:
+            target = view.calls[ref_key(call["reconciles"])]
+            fact = _positive(target, proof["result"], call_ref, facts.sequences[reference["commit"]])
+            target.setdefault("confirmation", {**fact, "basis": proof["basis"]})
+    for item in facts.of_kind("snapshot"):
+        members = [facts.value(ref, "member") for ref in facts.targets(item["ref"], "has_member")]
+        view.snapshots.append(
+            {
+                **item["value"],
+                "record": item["ref"],
+                "members": snapshot_value(members)["members"],
+                "seq": facts.sequences[item["ref"]["commit"]],
             }
-        elif kind == "observed":
-            call = state.calls[payload["call"]]
-            call.update(payload)
-            if call.get("reconciler") and payload["origin"] == "tool" and payload["status"] == "ok":
-                _positive(call, payload["result"], payload["call"], event["seq"])
-            proof = reconciliation_for(state, payload["call"], payload)
-            if proof is not None:
-                target = state.calls[call["reconciles"]]
-                fact = _positive(target, proof["result"], payload["call"], event["seq"])
-                target.setdefault("confirmation", {**fact, "basis": proof["basis"]})
-        elif kind == "published":
-            normalized = snapshot_value(payload["members"])
-            if payload.get("format") != 1 or normalized["ref"] != payload.get("ref"):
-                raise FairyError("integrity", "Published snapshot identity does not match its members")
-            state.snapshots.append({**payload, "members": normalized["members"], "seq": event["seq"]})
-        elif kind == "reviewed":
-            state.reviews.append({**payload, "id": event["seq"]})
-        elif kind == "asked":
-            state.question = payload
-            state.question_count += 1
-        elif kind == "answered":
-            state.question = None
-            state.revision += 1
-        elif kind == "feedback":
-            state.feedback.append({**payload, "seq": event["seq"]})
-        elif kind == "asset_used":
-            state.assets.append(payload["ref"])
-        elif kind == "learning_decision":
-            decision = payload.get("decision")
-            expected = {"decision", "note", "basis"}
-            if decision == "maintain":
-                expected.add("learning_task")
-            if (
-                state.outcome is None
-                or decision not in {"maintain", "defer", "no_change"}
-                or set(payload) != expected
-                or not isinstance(payload.get("note"), str)
-                or not isinstance(payload.get("basis"), str)
-                or not payload["basis"]
-                or (decision == "maintain" and not isinstance(payload["learning_task"], str))
-            ):
-                raise FairyError("integrity", "Invalid learning decision event")
-            state.learning_decisions.append({**payload, "seq": event["seq"]})
-        elif kind == "delivery_planned":
-            state.delivery_plan = delivery_plan_value(payload)
-        elif kind == "delivery_progress":
-            if set(payload) != {"member"}:
-                raise FairyError("integrity", "Invalid delivery progress event")
-            member = member_value(payload["member"])
-            state.delivery_progress[member["path"]] = member
-        elif kind == "closed":
-            state.outcome = payload["outcome"]
-        else:
-            raise FairyError("integrity", "Unknown task event kind")
-    return state
+        )
+    for item in facts.of_kind("review"):
+        reference, value = item["ref"], item["value"]
+        checker = value["checker"]
+        linked_agreement = facts.one(reference, "agreement")
+        if value["revision"] != ordinal(linked_agreement):
+            raise FairyError("integrity_failure", "Review revision differs from its exact agreement")
+        view.reviews.append(
+            {
+                **value,
+                "id": reference,
+                "agreement": linked_agreement,
+                "criterion": facts.value(facts.one(reference, "assesses"), "criterion")["id"],
+                "target": value["target_value"],
+                "producer": checker["producer"],
+                "checker_capability": checker["capability"],
+                "checker_contract": checker["contract_ref"],
+                "call": facts.one(reference, "producer", optional=True),
+                "snapshot_record": facts.one(reference, "snapshot"),
+                "replaces": facts.targets(reference, "replaces"),
+                "evidence": facts.targets(reference, "evidence"),
+            }
+        )
+    view.feedback = [{**item["value"], "ref": item["ref"]} for item in facts.of_kind("feedback")]
+    delivery = facts.heads.get("task.delivery_plan")
+    view.delivery_plan = (
+        None
+        if delivery is None
+        else {**facts.value(delivery, "delivery.plan")["members"], "record": delivery}
+    )
+    view.delivery_progress = {
+        item["value"]["member"]["path"]: item["value"]["member"]
+        for item in facts.of_kind("delivery.progress")
+        if item["value"]["status"] == "done"
+    }
+    for item in facts.of_kind("learning.decision"):
+        child = facts.one(item["ref"], "creates", optional=True)
+        capture = facts.one(item["ref"], "captured_from", optional=True)
+        learning: dict[str, Any] = {
+            **item["value"],
+            "ref": item["ref"],
+            "seq": facts.sequences[item["ref"]["commit"]],
+        }
+        if child is not None:
+            learning["learning_task"] = facts.record(child, "task.created")["owner"]["id"]
+        if capture is not None:
+            learning["source"] = capture
+        view.learning_decisions.append(learning)
+    outcome = facts.heads.get("task.outcome")
+    view.outcome = None if outcome is None else facts.value(outcome, "outcome")["outcome"]
+    return view
 
 
-def _positive(call: dict[str, Any], result: Any, source: str, seq: int) -> dict[str, Any]:
+def _positive(call: dict[str, Any], result: Any, source: dict[str, Any], seq: int) -> dict[str, Any]:
     fact = {"source_call": source, "seq": seq, "result_digest": digest(canonical(result))}
     first = call.setdefault("positive", fact)
     if first["result_digest"] != fact["result_digest"]:
@@ -369,12 +603,12 @@ def _positive(call: dict[str, Any], result: Any, source: str, seq: int) -> dict[
     return fact
 
 
-def reconciliation_for(state: State, identity: str, observation: dict[str, Any]) -> dict[str, Any] | None:
+def reconciliation_for(state: TaskView, identity: str, observation: dict[str, Any]) -> dict[str, Any] | None:
     source = state.calls[identity]
     target_id = source.get("reconciles")
     if target_id is None or observation["origin"] != "tool" or observation["status"] != "ok":
         return None
-    target = state.calls[target_id]
+    target = state.calls[ref_key(target_id)]
     if (
         target["effect"] != "write"
         or source["effect"] != "read"
@@ -401,7 +635,7 @@ def reconciliation_for(state: State, identity: str, observation: dict[str, Any])
     return proof
 
 
-def admit_call(state: State, effect: str, operation: str, *, counted: bool = True) -> None:
+def admit_call(state: TaskView, effect: str, operation: str, *, counted: bool = True) -> None:
     require_open(state)
     effect_value(effect)
     if effect not in state.spec["effects"]:
@@ -416,18 +650,18 @@ def admit_call(state: State, effect: str, operation: str, *, counted: bool = Tru
         raise FairyError("unknown", "Previous execution is unresolved or confirmed; do not repeat it")
 
 
-def require_open(state: State) -> None:
+def require_open(state: TaskView) -> None:
     if state.outcome is not None:
         raise FairyError("closed", "Task is closed; late observations and feedback remain recordable")
 
 
-def require_sequence(state: State, expected_seq: int | None) -> None:
+def require_sequence(state: TaskView, expected_seq: int | None) -> None:
     if expected_seq is not None and state.seq != integer(expected_seq, "expected sequence"):
         raise FairyError("conflict", "Task changed; inspect before submitting")
 
 
 def review_is_grounded(
-    state: State, review: dict[str, Any], checker_contracts: dict[str, str] | None = None
+    state: TaskView, review: dict[str, Any], checker_contracts: dict[str, str] | None = None
 ) -> bool:
     criterion = next((item for item in state.spec["criteria"] if item["id"] == review.get("criterion")), None)
     if criterion is None or review.get("verdict") not in {"pass", "fail", "unknown"}:
@@ -444,13 +678,14 @@ def review_is_grounded(
     if review.get("producer") != "tool:" + criterion["checker"]:
         return False
     call_id = review.get("call")
-    call = state.calls.get(call_id) if isinstance(call_id, str) else None
+    call = state.calls.get(ref_key(call_id)) if isinstance(call_id, dict) else None
     if (
         call is None
         or call["capability"] != capability
         or call["status"] != "ok"
         or call["origin"] != "tool"
         or call["revision"] != review.get("revision")
+        or call.get("agreement") != review.get("agreement")
         or review.get("checker_capability") != capability
         or review.get("checker_contract") != call["contract_ref"]
     ):
@@ -496,11 +731,11 @@ def review_is_grounded(
     )
 
 
-def admit_review(state: State, review: dict[str, Any]) -> None:
+def admit_review(state: TaskView, review: dict[str, Any]) -> None:
     require_open(state)
     if state.snapshot is None:
         raise FairyError("not_ready", "Publish a snapshot before reviewing it")
-    if review["revision"] != state.revision:
+    if review["revision"] != state.revision or review.get("agreement") != state.agreement:
         raise FairyError("stale", "Review must bind the current task revision")
     criterion = next((item for item in state.spec["criteria"] if item["id"] == review.get("criterion")), None)
     if criterion is None or review.get("verdict") not in {"pass", "fail", "unknown"}:
@@ -517,25 +752,25 @@ def admit_review(state: State, review: dict[str, Any]) -> None:
         raise FairyError("stale", "Semantic review must bind the current snapshot")
     if not review_is_grounded(state, review, state.checker_contracts):
         raise FairyError("invalid", "Review must match its recorded check invocation and observation")
-    replaced = {identity for item in state.reviews for identity in item["replaces"]}
+    replaced = {ref_key(identity) for item in state.reviews for identity in item["replaces"]}
     for identity in review["replaces"]:
         previous = next((item for item in state.reviews if item["id"] == identity), None)
         if (
             previous is None
             or previous["criterion"] != review["criterion"]
             or previous["verdict"] == "pass"
-            or identity in replaced
+            or ref_key(identity) in replaced
         ):
             raise FairyError("conflict", "Review replacement has no matching unresolved failure")
 
 
-def admit_question(state: State) -> None:
+def admit_question(state: TaskView) -> None:
     require_open(state)
     if state.question is not None:
         raise FairyError("limit", "A question is already pending; forward its answer before asking another")
 
 
-def admit_close(state: State, outcome: str) -> None:
+def admit_close(state: TaskView, outcome: str) -> None:
     require_open(state)
     if outcome not in {"complete", "partial", "failed", "cancelled"}:
         raise FairyError("invalid", "Unknown outcome")

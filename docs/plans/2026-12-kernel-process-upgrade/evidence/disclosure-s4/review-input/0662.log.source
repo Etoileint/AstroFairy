@@ -1,0 +1,714 @@
+E501 Line too long (140 > 110)
+  --> skills/fairy/scripts/astrofairy/__init__.py:11:111
+   |
+ 9 | …
+10 | …
+11 | …d", "ResourcePolicy", "SharingContext", "SharingHost", "Workshop", "__version__"]
+   |                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> skills/fairy/scripts/astrofairy/_cli.py:1:1
+   |
+ 1 | / from __future__ import annotations
+ 2 | |
+ 3 | | import argparse
+ 4 | | import os
+ 5 | | import re
+ 6 | | import sqlite3
+ 7 | | import sys
+ 8 | | from pathlib import Path
+ 9 | | from typing import TYPE_CHECKING, Any
+10 | |
+11 | | from astrofairy._contracts import (
+12 | |     ResourcePolicy,
+13 | |     canonical,
+14 | |     digest,
+15 | |     object_value,
+16 | |     parse_json,
+17 | |     runtime_status,
+18 | |     schema,
+19 | |     task_spec_value,
+20 | | )
+21 | | from astrofairy._delivery import status as delivery_status
+22 | | from astrofairy._documents import audit_document
+23 | | from astrofairy._errors import FairyError, _CoreError
+24 | | from astrofairy._limits import LIMITS
+25 | | from astrofairy._maintenance import audit_state, backup_state, restore_state, verify_backup
+26 | | from astrofairy._package_codec import KINDS
+27 | | from astrofairy._presentation import controls, encode_response, read_document
+28 | | from astrofairy._runtime import Workshop
+29 | | from astrofairy._search import model_cache_path
+30 | | from astrofairy._search import observations as search_observations
+31 | | from astrofairy._store import sqlite_runtime
+32 | | from astrofairy._share_files import write_bundle
+   | |________________________________________________^
+33 |
+34 |   if TYPE_CHECKING:
+   |
+help: Organize imports
+   |
+30 | from astrofairy._search import observations as search_observations
+31 + from astrofairy._share_files import write_bundle
+32 | from astrofairy._store import sqlite_runtime
+   - from astrofairy._share_files import write_bundle
+33 |
+   |
+
+E501 Line too long (116 > 110)
+   --> skills/fairy/scripts/astrofairy/_cli.py:405:111
+    |
+403 |             context = sharing_host.read_context({"decision": decision})
+404 |             data = library.export(decision, context)
+405 |             binding = {"decision": decision, "bundle_ref": digest(data), "bundle": parse_json(data.decode("utf-8"))}
+    |                                                                                                               ^^^^^^
+406 |             with sharing_host.output_permission(arguments.out, binding):
+407 |                 return write_bundle(arguments.out, data)
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> skills/fairy/scripts/astrofairy/_library.py:1:1
+   |
+ 1 | / from __future__ import annotations
+ 2 | |
+ 3 | | import time
+ 4 | | import uuid
+ 5 | | from contextlib import ExitStack
+ 6 | | from typing import TYPE_CHECKING, Any, cast
+ 7 | |
+ 8 | | from astrofairy._contracts import canonical, digest, parse_json, text_value
+ 9 | | from astrofairy._documents import freeze
+10 | | from astrofairy._errors import FairyError, _CoreError
+11 | | from astrofairy._graph import (
+12 | |     CommitAuthority, Owner, RecordRef, _read_operation, library_slot, model_identity, validate,
+13 | | )
+14 | | from astrofairy._graph_batch import GraphBatch
+15 | | from astrofairy._library_policy import LibraryView, control_command, control_kinds, validation_state
+16 | | from astrofairy._limits import LIMITS
+17 | | from astrofairy._package_codec import (
+18 | |     PACKAGE_FORMAT,
+19 | |     bundle_value,
+20 | |     local_references,
+21 | |     package_value,
+22 | |     proposal_value,
+23 | |     share_bundle,
+24 | | )
+25 | | from astrofairy._sharing import SharingContext
+   | |______________________________________________^
+26 |
+27 |   if TYPE_CHECKING:
+   |
+help: Organize imports
+   |
+11 | from astrofairy._graph import (
+   -     CommitAuthority, Owner, RecordRef, _read_operation, library_slot, model_identity, validate,
+12 +     CommitAuthority,
+13 +     Owner,
+14 +     RecordRef,
+15 +     _read_operation,
+16 +     library_slot,
+17 +     model_identity,
+18 +     validate,
+19 | )
+   |
+
+E501 Line too long (116 > 110)
+  --> skills/fairy/scripts/astrofairy/_library.py:39:111
+   |
+38 | class Library:
+39 |     def __init__(self, store: Store, search: Any | None = None, *, sharing_host: SharingHost | None = None) -> None:
+   |                                                                                                               ^^^^^^
+40 |         self.store = store
+41 |         self.search_index = search
+   |
+
+E501 Line too long (114 > 110)
+   --> skills/fairy/scripts/astrofairy/_library.py:382:111
+    |
+380 |         offer = parse_json(raw.decode("utf-8"))
+381 |         validate("DisclosureOffer", offer)
+382 |         if canonical(offer) != raw or offer["store"] != self.store.store_id or offer["model"] != model_identity():
+    |                                                                                                               ^^^^
+383 |             raise FairyError("integrity_failure", "Sharing Offer differs from its canonical store/model binding")
+384 |         return cast("dict[str, Any]", offer)
+    |
+
+E501 Line too long (113 > 110)
+   --> skills/fairy/scripts/astrofairy/_library.py:383:111
+    |
+381 |         validate("DisclosureOffer", offer)
+382 |         if canonical(offer) != raw or offer["store"] != self.store.store_id or offer["model"] != model_identity():
+383 |             raise FairyError("integrity_failure", "Sharing Offer differs from its canonical store/model binding")
+    |                                                                                                               ^^^
+384 |         return cast("dict[str, Any]", offer)
+    |
+
+E501 Line too long (117 > 110)
+   --> skills/fairy/scripts/astrofairy/_library.py:398:111
+    |
+396 |     @staticmethod
+397 |     def _binding(action: str, offer: dict[str, Any], bundle: dict[str, Any]) -> dict[str, Any]:
+398 |         return {"action": action, "store": offer["store"], "model": offer["model"], "offer": offer, "bundle": bundle}
+    |                                                                                                               ^^^^^^^
+399 |
+400 |     @_read_operation()
+    |
+
+E501 Line too long (156 > 110)
+   --> skills/fairy/scripts/astrofairy/_library.py:421:111
+    |
+419 | …
+420 | …undle,
+421 | …ose; fresh read/privacy and current allow required. No human-read or file-success fact.",
+    |                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+422 | …
+423 | …_control": None}
+    |
+
+E501 Line too long (111 > 110)
+   --> skills/fairy/scripts/astrofairy/_library.py:431:111
+    |
+429 |         raw = canonical(bundle)
+430 |         if digest(raw) != offer["bundle_ref"] or self.store.get(offer["bundle_ref"]) != raw:
+431 |             raise FairyError("integrity_failure", "Current complete conversion differs from the frozen Bundle")
+    |                                                                                                               ^
+432 |         return bundle
+    |
+
+E501 Line too long (116 > 110)
+   --> skills/fairy/scripts/astrofairy/_library.py:458:111
+    |
+456 |                 if source.get("message_id") == command["message_id"]:
+457 |                     if source != command:
+458 |                         raise FairyError("conflict", "Message identity already binds a different original decision")
+    |                                                                                                               ^^^^^^
+459 |                     result.update(record=prior["ref"], duplicate=True, current_effective=current == prior["ref"])
+460 |                     return history.commits()[prior["ref"]["commit"]]
+    |
+
+E501 Line too long (113 > 110)
+   --> skills/fairy/scripts/astrofairy/_library.py:459:111
+    |
+457 |                     if source != command:
+458 |                         raise FairyError("conflict", "Message identity already binds a different original decision")
+459 |                     result.update(record=prior["ref"], duplicate=True, current_effective=current == prior["ref"])
+    |                                                                                                               ^^^
+460 |                     return history.commits()[prior["ref"]["commit"]]
+461 |             if current != command["expected_control"]:
+    |
+
+E501 Line too long (112 > 110)
+   --> skills/fairy/scripts/astrofairy/_library.py:465:111
+    |
+463 |             if command["decision"] == "allow":
+464 |                 if context is None or command["privacy"] != "clear":
+465 |                     raise FairyError("permission", "Allow requires a separate fresh clear read/privacy context")
+    |                                                                                                               ^^
+466 |                 supplied = context if isinstance(context, SharingContext) else context(offer)
+467 |                 bundle = self._reproduce(history, offer, supplied)
+    |
+
+E501 Line too long (115 > 110)
+   --> skills/fairy/scripts/astrofairy/_library.py:471:111
+    |
+469 |             batch = GraphBatch(history, writes=(owner,))
+470 |             raw = canonical(command)
+471 |             source = batch.add(owner, "original-input", "content", {"ref": self.store.put(raw), "bytes": len(raw)})
+    |                                                                                                               ^^^^^
+472 |             encoded = canonical(offer)
+473 |             content = batch.add(owner, "offer", "content", {"ref": self.store.put(encoded), "bytes": len(encoded)})
+    |
+
+E501 Line too long (115 > 110)
+   --> skills/fairy/scripts/astrofairy/_library.py:473:111
+    |
+471 |             source = batch.add(owner, "original-input", "content", {"ref": self.store.put(raw), "bytes": len(raw)})
+472 |             encoded = canonical(offer)
+473 |             content = batch.add(owner, "offer", "content", {"ref": self.store.put(encoded), "bytes": len(encoded)})
+    |                                                                                                               ^^^^^
+474 |             decision = batch.add(owner, "decision", "asset.disclosure", {
+475 |                 key: command[key] for key in ("offer_ref", "decision", "privacy", "text")
+    |
+
+E501 Line too long (111 > 110)
+   --> skills/fairy/scripts/astrofairy/_library.py:482:111
+    |
+480 |             batch.select(owner, slot, decision, basis=[source, content, offer["package"]])
+481 |             commit = batch.seal()
+482 |             result.update(record=commit.reference("decision").value(), duplicate=False, current_effective=True)
+    |                                                                                                               ^
+483 |             return commit
+    |
+
+E501 Line too long (132 > 110)
+   --> skills/fairy/scripts/astrofairy/_library.py:486:111
+    |
+485 |         with ExitStack() as permissions:
+486 |             self.store.commit(build, authority=CommitAuthority(frozenset({"capture", "disclose"}), frozenset(), frozenset({owner})))
+    |                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^
+487 |         return result
+    |
+
+E501 Line too long (112 > 110)
+   --> skills/fairy/scripts/astrofairy/_library.py:503:111
+    |
+501 |             if original.get("message_id") == command["message_id"]:
+502 |                 if original != command:
+503 |                     raise FairyError("conflict", "Message identity already binds a different original decision")
+    |                                                                                                               ^^
+504 |                 return {"record": record["ref"], "duplicate": True, "current_effective": current == record["ref"]}
+505 |         raise FairyError("not_found", "No sealed occurrence matches this original input; no effect was retried")
+    |
+
+E501 Line too long (114 > 110)
+   --> skills/fairy/scripts/astrofairy/_library.py:504:111
+    |
+502 |                 if original != command:
+503 |                     raise FairyError("conflict", "Message identity already binds a different original decision")
+504 |                 return {"record": record["ref"], "duplicate": True, "current_effective": current == record["ref"]}
+    |                                                                                                               ^^^^
+505 |         raise FairyError("not_found", "No sealed occurrence matches this original input; no effect was retried")
+    |
+
+E501 Line too long (112 > 110)
+   --> skills/fairy/scripts/astrofairy/_library.py:505:111
+    |
+503 |                     raise FairyError("conflict", "Message identity already binds a different original decision")
+504 |                 return {"record": record["ref"], "duplicate": True, "current_effective": current == record["ref"]}
+505 |         raise FairyError("not_found", "No sealed occurrence matches this original input; no effect was retried")
+    |                                                                                                               ^^
+506 |
+507 |     @_read_operation()
+    |
+
+E501 Line too long (131 > 110)
+   --> skills/fairy/scripts/astrofairy/_library.py:517:111
+    |
+515 |         history = self.store.graph()
+516 |         record = history.record(reference)
+517 |         if record["kind"] != "asset.disclosure" or record["value"]["decision"] != "allow" or record["value"]["privacy"] != "clear":
+    |                                                                                                               ^^^^^^^^^^^^^^^^^^^^^
+518 |             raise FairyError("permission", "Export requires an exact clear allow occurrence")
+519 |         offer = self._offer(record["value"]["offer_ref"])
+    |
+
+E501 Line too long (125 > 110)
+   --> skills/fairy/scripts/astrofairy/_library.py:520:111
+    |
+518 |             raise FairyError("permission", "Export requires an exact clear allow occurrence")
+519 |         offer = self._offer(record["value"]["offer_ref"])
+520 |         current = history.semantic_heads(record["owner"]).get(library_slot("d", {"offer_ref": record["value"]["offer_ref"]}))
+    |                                                                                                               ^^^^^^^^^^^^^^^
+521 |         if current != reference:
+522 |             raise FairyError("permission", "The supplied sharing decision is no longer current")
+    |
+
+E501 Line too long (121 > 110)
+   --> skills/fairy/scripts/astrofairy/_library.py:528:111
+    |
+526 |         # These are SQLite observations, not another persisted permission/epoch.
+527 |         with context.admit(self._binding("export", offer, bundle)), self.store.transaction():
+528 |             if connection.execute("PRAGMA data_version").fetchone()[0] != version or connection.total_changes != changes:
+    |                                                                                                               ^^^^^^^^^^^
+529 |                 raise FairyError("stale", "Sharing source changed before final admission; inspect current control")
+530 |             with _read_operation() as (budget, deadline):
+    |
+
+E501 Line too long (115 > 110)
+   --> skills/fairy/scripts/astrofairy/_library.py:529:111
+    |
+527 |         with context.admit(self._binding("export", offer, bundle)), self.store.transaction():
+528 |             if connection.execute("PRAGMA data_version").fetchone()[0] != version or connection.total_changes != changes:
+529 |                 raise FairyError("stale", "Sharing source changed before final admission; inspect current control")
+    |                                                                                                               ^^^^^
+530 |             with _read_operation() as (budget, deadline):
+531 |                 budget.charge("read_records_and_relations", 0)
+    |
+
+E501 Line too long (122 > 110)
+   --> skills/fairy/scripts/astrofairy/_package_codec.py:230:111
+    |
+228 |         ).decode("utf-8")
+229 |     result = bundle_value(
+230 |         {"format": BUNDLE_FORMAT, "source_ref": source_ref, "ref": digest(canonical(transported)), "package": transported}
+    |                                                                                                               ^^^^^^^^^^^^
+231 |     )
+232 |     if len(canonical(result)) > min(LIMITS.command_json_bytes, LIMITS.blob_bytes):
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> skills/fairy/scripts/astrofairy/_runtime.py:38:5
+   |
+37 |   if TYPE_CHECKING:
+38 | /     from collections.abc import Mapping
+39 | |
+40 | |     from astrofairy._sharing import SharingHost
+41 | |     from pathlib import Path
+   | |____________________________^
+help: Organize imports
+   |
+38 |     from collections.abc import Mapping
+39 +     from pathlib import Path
+40 |
+41 |     from astrofairy._sharing import SharingHost
+   -     from pathlib import Path
+42 |
+   |
+
+TC003 Move standard library import `pathlib.Path` into a type-checking block
+ --> skills/fairy/scripts/astrofairy/_share_files.py:7:21
+  |
+5 | import time
+6 | from contextlib import contextmanager
+7 | from pathlib import Path
+  |                     ^^^^
+8 | from typing import TYPE_CHECKING, Any
+  |
+help: Move into type-checking block
+   |
+6  | from contextlib import contextmanager
+   - from pathlib import Path
+7  | from typing import TYPE_CHECKING, Any
+--------------------------------------------------------------------------------
+13 | if TYPE_CHECKING:
+14 +     from pathlib import Path
+15 |     from collections.abc import Iterator
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+E501 Line too long (142 > 110)
+  --> skills/fairy/scripts/astrofairy/_share_files.py:23:111
+   |
+22 | …
+23 | …value.st_gid, value.st_nlink, value.st_size, value.st_mtime_ns, value.st_ctime_ns)
+   |                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+E501 Line too long (112 > 110)
+  --> skills/fairy/scripts/astrofairy/_share_files.py:38:111
+   |
+36 | @contextmanager
+37 | def _parent(path: Path) -> Iterator[int]:
+38 |     if os.name != "posix" or not all(hasattr(os, name) for name in ("O_NOFOLLOW", "O_NONBLOCK", "O_DIRECTORY")):
+   |                                                                                                               ^^
+39 |         raise FairyError("permission", "This platform cannot establish sharing output protection")
+40 |     if ".." in path.parts or len(os.fsencode(path)) > LIMITS.path_bytes:
+   |
+
+E501 Line too long (113 > 110)
+  --> skills/fairy/scripts/astrofairy/_share_files.py:51:111
+   |
+49 |         status = os.fstat(descriptor)
+50 |         if status.st_uid != os.geteuid() or stat.S_IMODE(status.st_mode) & 0o022:
+51 |             raise FairyError("permission", "Sharing output requires an owned parent without shared write access")
+   |                                                                                                               ^^^
+52 |         yield descriptor
+53 |     finally:
+   |
+
+E501 Line too long (137 > 110)
+   --> skills/fairy/scripts/astrofairy/_share_files.py:102:111
+    |
+100 | …output changed before opening")
+101 | …
+102 | …| os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600, dir_fd=parent)
+    |                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+103 | …
+104 | …
+    |
+
+E501 Line too long (188 > 110)
+   --> skills/fairy/scripts/astrofairy/_share_files.py:128:111
+    |
+126 | …
+127 | …
+128 | …t the existing file read-only against the exact admitted Bundle; do not overwrite, remove or resume it."}
+    |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+129 | …
+130 | …
+    |
+
+E501 Line too long (114 > 110)
+  --> skills/fairy/scripts/astrofairy/_sharing.py:52:111
+   |
+50 |                 raw = self.read_blob(root, budget, deadline)
+51 |                 if digest(raw) != root:
+52 |                     raise FairyError("integrity_failure", "Authorized evidence content differs from its identity")
+   |                                                                                                               ^^^^
+53 |                 if time.monotonic() >= deadline:
+54 |                     raise FairyError("deadline", "Sharing source read exceeded its deadline")
+   |
+
+E501 Line too long (118 > 110)
+  --> skills/fairy/scripts/astrofairy/tests/_share_support.py:58:111
+   |
+57 |     def context(self, _request: dict[str, Any] | None = None) -> SharingContext:
+58 |         return SharingContext(self.workshop.store.store_id, model_identity(), self.resolve, self.read, self.admission)
+   |                                                                                                               ^^^^^^^^
+59 |
+60 |     @contextmanager
+   |
+
+E501 Line too long (115 > 110)
+  --> skills/fairy/scripts/astrofairy/tests/_share_support.py:62:111
+   |
+60 |     @contextmanager
+61 |     def output(self, path: Path, _binding: dict[str, Any]) -> Iterator[None]:
+62 |         if not self.path_allowed or not path.absolute().is_relative_to(self.workshop.store.home.parent.absolute()):
+   |                                                                                                               ^^^^^
+63 |             raise FairyError("permission", "Controlled host does not authorize this output path")
+64 |         yield
+   |
+
+E501 Line too long (137 > 110)
+  --> skills/fairy/scripts/astrofairy/tests/_share_support.py:66:111
+   |
+64 | …
+65 | …
+66 | …lled-user", *, decision: str = "allow", expected: Any = None) -> dict[str, Any]:
+   |                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+67 | …
+68 | …, "decision": decision,
+   |
+
+E501 Line too long (120 > 110)
+  --> skills/fairy/scripts/astrofairy/tests/_share_support.py:70:111
+   |
+68 |             "op": "assets.disclosure", "offer_ref": offer, "decision": decision,
+69 |             "privacy": "clear" if decision == "allow" else "unknown",
+70 |             "text": "Share these exact bytes for the reviewed purpose." if decision == "allow" else "Withdraw sharing.",
+   |                                                                                                               ^^^^^^^^^^
+71 |             "message_id": identity, "expected_control": expected,
+72 |         }
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:1:1
+   |
+ 1 | / from __future__ import annotations
+ 2 | |
+ 3 | | import copy
+ 4 | | import json
+ 5 | | import os
+ 6 | | import sqlite3
+ 7 | | import subprocess
+ 8 | | import sys
+ 9 | | import tempfile
+10 | | import unittest
+11 | | from contextlib import contextmanager
+12 | | from concurrent.futures import ThreadPoolExecutor
+13 | | from dataclasses import replace
+14 | | from pathlib import Path
+15 | | from threading import Barrier
+16 | | from typing import Any, cast
+17 | | from unittest.mock import Mock, patch
+18 | |
+19 | | from astrofairy._contracts import canonical, digest
+20 | | from astrofairy._documents import audit_archive, freeze
+21 | | from astrofairy._errors import FairyError
+22 | | from astrofairy._graph import (
+23 | |     Commit,
+24 | |     CommitAuthority,
+25 | |     GraphRead,
+26 | |     Owner,
+27 | |     _read_operation,
+28 | |     expand_reference,
+29 | |     library_slot,
+30 | |     model_identity,
+31 | |     model_manifest,
+32 | |     parse_commit,
+33 | |     validate,
+34 | | )
+35 | | from astrofairy._graph_batch import GraphBatch
+36 | | from astrofairy._library import Library
+37 | | from astrofairy._library_codec import disclosure_roots
+38 | | from astrofairy._library_policy import LibraryView, control_command, control_kinds, control_operation
+39 | | from astrofairy._limits import LIMITS, Budget
+40 | | from astrofairy._maintenance import audit_state, backup_state, restore_state, verify_backup
+41 | | from astrofairy._record_codecs import CodecContext, codec_kinds
+42 | | from astrofairy._presentation import read_document
+43 | | from astrofairy._runtime import Workshop
+44 | | from astrofairy._store import Store
+45 | | from astrofairy._share_files import write_bundle
+46 | | from astrofairy.tests._share_support import ControlledSharing
+47 | | from astrofairy.tests._support import WorkshopTest
+   | |__________________________________________________^
+48 |
+49 |   STORE = "b" * 32
+   |
+help: Organize imports
+   |
+10 | import unittest
+11 + from concurrent.futures import ThreadPoolExecutor
+12 | from contextlib import contextmanager
+   - from concurrent.futures import ThreadPoolExecutor
+13 | from dataclasses import replace
+--------------------------------------------------------------------------------
+40 | from astrofairy._maintenance import audit_state, backup_state, restore_state, verify_backup
+41 + from astrofairy._presentation import read_document
+42 | from astrofairy._record_codecs import CodecContext, codec_kinds
+   - from astrofairy._presentation import read_document
+43 | from astrofairy._runtime import Workshop
+   - from astrofairy._store import Store
+44 | from astrofairy._share_files import write_bundle
+45 + from astrofairy._store import Store
+46 | from astrofairy.tests._share_support import ControlledSharing
+   |
+
+E501 Line too long (144 > 110)
+  --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:86:111
+   |
+84 | …t stays local")
+85 | …
+86 | … if record["kind"] == "content" and record["owner"] == Owner("task", task).value())
+   |                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+87 | …
+88 | …l", "records": [content["ref"]], "note": "Keep this note"}]
+   |
+
+E501 Line too long (120 > 110)
+  --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:88:111
+   |
+86 | …     content = next(record for record in history.records() if record["kind"] == "content" and record["owner"] == Owner("task", task).…
+87 | …     proposal = self.proposal()
+88 | …     proposal["evidence"] = [{"id": "local", "type": "local", "records": [content["ref"]], "note": "Keep this note"}]
+   |                                                                                                             ^^^^^^^^^^
+89 | …     proposal.update(applicability={"use_when": ["Explicit condition"]}, dependencies=["Declared dependency"], invalidation=["Declare…
+90 | …     ref = self.library.propose(proposal)
+   |
+
+E501 Line too long (153 > 110)
+  --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:89:111
+   |
+87 | …
+88 | …"records": [content["ref"]], "note": "Keep this note"}]
+89 | …dition"]}, dependencies=["Declared dependency"], invalidation=["Declared invalidation"])
+   |                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+90 | …
+91 | …
+   |
+
+E501 Line too long (115 > 110)
+   --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:101:111
+    |
+ 99 |         original = self.library.get(ref)
+100 |         expected = copy.deepcopy(original)
+101 |         expected["evidence"] = [{"id": "local", "type": "external", "note": "Keep this note", "source": canonical({
+    |                                                                                                               ^^^^^
+102 |             "format": 1, "claim": "sender-declared", "package_ref": ref, "evidence_id": "local",
+103 |             "record_refs": [content["ref"]], "content_refs": [content["value"]["ref"]], "locally_verifiable": False,
+    |
+
+E501 Line too long (116 > 110)
+   --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:103:111
+    |
+101 |         expected["evidence"] = [{"id": "local", "type": "external", "note": "Keep this note", "source": canonical({
+102 |             "format": 1, "claim": "sender-declared", "package_ref": ref, "evidence_id": "local",
+103 |             "record_refs": [content["ref"]], "content_refs": [content["value"]["ref"]], "locally_verifiable": False,
+    |                                                                                                               ^^^^^^
+104 |         }).decode("utf-8")}]
+105 |         self.assertEqual(actual, {"format": 2, "source_ref": ref, "ref": digest(canonical(expected)), "package": expected})
+    |
+
+E501 Line too long (123 > 110)
+   --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:105:111
+    |
+103 |             "record_refs": [content["ref"]], "content_refs": [content["value"]["ref"]], "locally_verifiable": False,
+104 |         }).decode("utf-8")}]
+105 |         self.assertEqual(actual, {"format": 2, "source_ref": ref, "ref": digest(canonical(expected)), "package": expected})
+    |                                                                                                               ^^^^^^^^^^^^^
+106 |         self.assertEqual(self.library.get(ref), original)
+107 |         self.assertNotIn("Private original task text", canonical(actual).decode("utf-8"))
+    |
+
+E501 Line too long (116 > 110)
+   --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:111:111
+    |
+109 |         with self.assertRaises(FairyError):
+110 |             self.library.export(decision, self.host.context())
+111 |         revoke = self.host.command(prepared["offer_ref"], "revoke-unreadable", decision="revoke", expected=decision)
+    |                                                                                                               ^^^^^^
+112 |         self.assertTrue(self.library.disclosure(revoke, self.host.original)["current_effective"])
+    |
+
+E501 Line too long (127 > 110)
+   --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:126:111
+    |
+124 |         self.host.privacy = "clear"
+125 |         with self.assertRaises(FairyError):
+126 |             self.library.disclosure({**command, "text": "A model paraphrase"}, self.host.original, context=self.host.context())
+    |                                                                                                               ^^^^^^^^^^^^^^^^^
+127 |         self.assertEqual(self.workshop.store.graph().proof(), before)
+    |
+
+E501 Line too long (114 > 110)
+   --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:144:111
+    |
+142 |             self.library.disclosure(changed, self.host.original)
+143 |         self.assertEqual(caught.exception.code, "conflict")
+144 |         self.assertEqual(self.workshop.store.graph().semantic_heads(OWNER)["d." + prepared["offer_ref"]], current)
+    |                                                                                                               ^^^^
+145 |
+146 |     def test_export_independent_oracle_detects_bad_strategy_that_still_outputs(self) -> None:
+    |
+
+E501 Line too long (157 > 110)
+   --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:154:111
+    |
+152 | …red["offer_ref"])
+153 | …
+154 | …host.privacy == "clear" and raw == expected and package == self.library.get(self.package)
+    |                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+155 | …
+156 | …
+    |
+
+E501 Line too long (112 > 110)
+   --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:163:111
+    |
+161 |         with patch.object(Library, "export", return_value=expected):
+162 |             wrong = self.library.export(decision, self.host.context())
+163 |             self.assertEqual(wrong, expected)  # The mutant really emits bytes; refusing submit is insufficient.
+    |                                                                                                               ^^
+164 |             self.assertFalse(oracle(wrong))
+    |
+
+E501 Line too long (117 > 110)
+   --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:198:111
+    |
+196 |         def before(binding: dict[str, Any]) -> Any:
+197 |             with Workshop(self.home) as other:
+198 |                 command = self.host.command(prepared["offer_ref"], "before-lp", decision="revoke", expected=decision)
+    |                                                                                                               ^^^^^^^
+199 |                 other.library.disclosure(command, self.host.original)
+200 |             with context.admission(binding) as privacy:
+    |
+
+E501 Line too long (116 > 110)
+   --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:214:111
+    |
+212 |                 yield privacy
+213 |             with Workshop(self.home) as other:
+214 |                 command = self.host.command(prepared["offer_ref"], "after-lp", decision="revoke", expected=decision)
+    |                                                                                                               ^^^^^^
+215 |                 other.library.disclosure(command, self.host.original)
+    |
+
+E501 Line too long (253 > 110)
+   --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:319:111
+    |
+318 | …
+319 | …ssets", *arguments], capture_output=True, check=False, timeout=30, env={**os.environ, "ORT_DISABLE_TELEMETRY": "1", "PYTHONDONTWRITEBYTECODE": "1"})
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+320 | …
+321 | …
+    |
+
+E501 Line too long (118 > 110)
+   --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:347:111
+    |
+345 |             imported = receiver.library.import_bundle(target.read_bytes())
+346 |             self.assertEqual(receiver.library.status(imported), "candidate")
+347 |             self.assertFalse(any(record["kind"] == "asset.disclosure" for record in receiver.store.graph().records()))
+    |                                                                                                               ^^^^^^^^
+
+Found 53 errors.
+[*] 4 fixable with `--fix` (1 unsafe fix available with `--fix --unsafe-fixes`).

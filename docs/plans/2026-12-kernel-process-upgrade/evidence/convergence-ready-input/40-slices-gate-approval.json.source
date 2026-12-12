@@ -1,0 +1,83 @@
+{
+  "artifact_type": "user mechanical-slice gates release",
+  "recorded_at_utc": "2026-12-09T00:18:57.559561+00:00",
+  "user_text": "批准",
+  "decision_source": "User reply to immediately preceding concrete seven-gate request; approval recorded without AI substitution",
+  "objects": [
+    "AFKG-MS-S0 v4",
+    "AFKG-MS-S1 v4",
+    "AFKG-MS-S2 v4",
+    "AFKG-MS-S3 v4",
+    "AFKG-MS-S4 v4",
+    "AFKG-MS-S5 v4",
+    "AFKG-MS-S6 v4"
+  ],
+  "gates": [
+    {
+      "gate": "G-AFKG-MS-S0",
+      "decision": "放行",
+      "criteria": "MS-C01-MS-C12 v1 plus same step checkpoints"
+    },
+    {
+      "gate": "G-AFKG-MS-S1",
+      "decision": "放行",
+      "criteria": "MS-C01-MS-C12 v1 plus same step checkpoints"
+    },
+    {
+      "gate": "G-AFKG-MS-S2",
+      "decision": "放行",
+      "criteria": "MS-C01-MS-C12 v1 plus same step checkpoints"
+    },
+    {
+      "gate": "G-AFKG-MS-S3",
+      "decision": "放行",
+      "criteria": "MS-C01-MS-C12 v1 plus same step checkpoints"
+    },
+    {
+      "gate": "G-AFKG-MS-S4",
+      "decision": "放行",
+      "criteria": "MS-C01-MS-C12 v1 plus same step checkpoints"
+    },
+    {
+      "gate": "G-AFKG-MS-S5",
+      "decision": "放行",
+      "criteria": "MS-C01-MS-C12 v1 plus same step checkpoints"
+    },
+    {
+      "gate": "G-AFKG-MS-S6",
+      "decision": "放行",
+      "criteria": "MS-C01-MS-C12 v1 plus same step checkpoints"
+    }
+  ],
+  "accepted_shared_spec": "MC4/RC2/TT1",
+  "presented_manifest": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/slices-ready-input/manifest.json",
+    "sha256": "6bbada6e5c843c557314860e920b7d0572d2dd8e7ec63904e18ff417dcd16fd1",
+    "files": 47,
+    "current_sources_and_snapshots_matched_before_record_append": true
+  },
+  "basis": {
+    "report_md": "artifacts/slices-review-r1.md",
+    "report_sha256": "fa450ed5ad22a9b626fb80f80ce10751dfbb03ca8ebb335c43d3ee3f31097948",
+    "criteria_passed": 84,
+    "steps_passed": 45,
+    "medium_closed_plan_only": 4,
+    "minor_closed_plan_only": 1,
+    "current_open": 0
+  },
+  "risk": "high",
+  "depth": "full",
+  "profile": "full process",
+  "next_phase": "pre-execution all-slices convergence compilation and independent review",
+  "limits": {
+    "convergence_gate_released": false,
+    "product_execution_authorized": false,
+    "installation_authorized": false,
+    "browser_http_service_model_authorized": false,
+    "commit_push_release_authorized": false,
+    "old_obligations_cancelled": false
+  },
+  "arbiter": "maintainer user",
+  "producer_role": "administrative capture of actual user source only; normative five records exclusive independent recorder",
+  "landing": "not landed; new artifacts untracked/no Git anchor"
+}

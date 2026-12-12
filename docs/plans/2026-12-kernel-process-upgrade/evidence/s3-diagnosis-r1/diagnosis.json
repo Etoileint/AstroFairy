@@ -1,0 +1,23 @@
+{
+  "step_id": "S3.01-05 affected component",
+  "name": "diagnosis",
+  "source_inventory": "sources.json",
+  "input_inventory": "commands.json; approved MC4/S3 in s3-preimplementation plus current task",
+  "argv": [
+    "<project>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "dev.run_tests",
+    "skills/fairy/scripts/astrofairy/tests",
+    "skills/fairy/scripts",
+    "test_process_diagnosis.py"
+  ],
+  "environment": "environment.json",
+  "started_at": "2026-12-09T23:26:09.298253+00:00",
+  "ended_at": "2026-12-09T23:26:29.437575+00:00",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_issue_cursor_keeps_its_original_cut_after_source_append (astrofairy.tests.test_process_diagnosis.ProcessDiagnosisTests.test_issue_cursor_keeps_its_original_cut_after_source_append) ... ok\ntest_live_checker_change_does_not_rewrite_historical_issue_frame (astrofairy.tests.test_process_diagnosis.ProcessDiagnosisTests.test_live_checker_change_does_not_rewrite_historical_issue_frame) ... ok\ntest_ordinary_model_diagnosis_does_not_resolve_a_failed_review (astrofairy.tests.test_process_diagnosis.ProcessDiagnosisTests.test_ordinary_model_diagnosis_does_not_resolve_a_failed_review) ... ok\ntest_text_and_graph_share_exact_fixed_cut_problem_basis_without_writes (astrofairy.tests.test_process_diagnosis.ProcessDiagnosisTests.test_text_and_graph_share_exact_fixed_cut_problem_basis_without_writes) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 18.670s\n\nOK\n",
+  "source_unchanged": true,
+  "limits": "Executor observation at exact source; not independent acceptance or user gate. Old failed/unknown observations remain."
+}

@@ -1,0 +1,14 @@
+{
+  "number": 63,
+  "host_tool_receipt": {
+    "purpose": "exact admitted normative path index for criterion mapping",
+    "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json\nroot=Path('.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v4/source-image');m=json.loads((root/'docs/plans/2026-12-kernel-process-upgrade/evidence/s2-review-input-r1-v4/manifest.json').read_text())\nfor f in m['files']:\n p=f['path']\n if any(k in p for k in ['criteria','architecture','consumers','acceptance','implementation-plan','process-contract']):print(p)\nPY",
+    "workdir": "<PROJECT>",
+    "chunk_id": "18f06d",
+    "wall_time_seconds": 9.8955e-05,
+    "exit_code": 0,
+    "original_token_count": 102,
+    "output": "docs/guides/architecture.md\ndocs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md\ndocs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/consumers-and-verification.md\ndocs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/acceptance.md\ndocs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/implementation-plan.md\n"
+  },
+  "limits": "Actual host receipt; raw output truncation and uncaptured host UTC are not inferred. Product run dual-time/environment/output receipts are separate bound artifacts."
+}

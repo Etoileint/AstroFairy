@@ -8,7 +8,7 @@ import sys
 import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -57,7 +57,7 @@ def _run(
         raise RuntimeError(f"{arguments[0]} returned invalid JSON: {completed.stdout!r}") from exc
     if completed.returncode != 0:
         raise RuntimeError(f"{arguments[0]} failed: {result}")
-    return result
+    return cast("dict[str, Any]", result)
 
 
 def smoke(
@@ -95,10 +95,31 @@ def smoke(
         data=spec,
     )
     task = started["task"]
+    run(
+        "submit",
+        task,
+        data={
+            "op": "plan",
+            "expected_agreement": started["agreement"],
+            "base_plan": None,
+            "reason": "Produce and mechanically check one synthetic member",
+            "intents": [{"key": "produce", "intention": "Produce the specified checked member"}],
+            "order": ["produce"],
+            "dependencies": [],
+        },
+    )
+    packet = run("next", task)
+    decision = {
+        **packet["payload"],
+        "message_id": "smoke-user-confirm-1",
+        "text": "Synthetic user approves this exact agreement and plan",
+    }
+    run("submit", task, data=decision)
+    context = run("next", task)["expected_context"]
     request = run(
         "submit",
         task,
-        data={"op": "request", "purpose": "Produce the member"},
+        data={"op": "request", "purpose": "Produce the member", "expected_context": context},
     )
     report = run(
         "submit",
@@ -111,11 +132,13 @@ def smoke(
             "media_type": "text/plain",
         },
     )
+    report = report["outputs"][0]
     run(
         "submit",
         task,
         data={
             "op": "publish",
+            "expected_context": context,
             "members": [
                 {
                     "ref": report["ref"],
@@ -127,11 +150,11 @@ def smoke(
             ],
         },
     )
-    checked = run("submit", task, data={"op": "check"})
+    checked = run("submit", task, data={"op": "check", "expected_context": context})
     verdicts = [item["result"].get("verdict") for item in checked["checks"]]
     if verdicts != ["pass"]:
         raise RuntimeError(f"mechanical check did not pass: {checked}")
-    closed = run("submit", task, data={"op": "close", "outcome": "complete"})
+    closed = run("submit", task, data={"op": "close", "outcome": "complete", "expected_context": context})
     delivery = closed.get("delivery", {})
     if delivery.get("state") != "validated":
         raise RuntimeError(f"close did not validate the export: {closed}")

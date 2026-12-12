@@ -1,0 +1,444 @@
+PLC0415 `import` should be at the top-level of a file
+  --> dev/_process_viewer_browser.py:52:17
+   |
+50 |             page.on("pageerror", lambda error: result["page_error_types"].append(error.name))
+51 |             def request_observation(request: object) -> None:
+52 |                 from urllib.parse import parse_qs
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+53 |                 secret = parse_qs(parsed.fragment)["token"][0]
+54 |                 if secret in request.url:
+   |
+
+E501 Line too long (113 > 110)
+  --> dev/_process_viewer_browser.py:67:111
+   |
+65 | …         raise AssertionError("Source label was interpreted as HTML")
+66 | …     wait(page, "document.getElementById('graph')._cyreg?.cy?.nodes().length>0")
+67 | …     result["rendered_nodes"] = page.evaluate("document.getElementById('graph')._cyreg.cy.nodes().length")
+   |                                                                                                         ^^^
+68 | …     result["rendered_edges"] = page.evaluate("document.getElementById('graph')._cyreg.cy.edges().length")
+69 | …     position = page.evaluate("""() => {const n=document.getElementById('graph')._cyreg.cy.nodes().filter(n=>n.data('kind')==='plan')…
+   |
+
+E501 Line too long (113 > 110)
+  --> dev/_process_viewer_browser.py:68:111
+   |
+66 | …     wait(page, "document.getElementById('graph')._cyreg?.cy?.nodes().length>0")
+67 | …     result["rendered_nodes"] = page.evaluate("document.getElementById('graph')._cyreg.cy.nodes().length")
+68 | …     result["rendered_edges"] = page.evaluate("document.getElementById('graph')._cyreg.cy.edges().length")
+   |                                                                                                         ^^^
+69 | …     position = page.evaluate("""() => {const n=document.getElementById('graph')._cyreg.cy.nodes().filter(n=>n.data('kind')==='plan')…
+70 | …     page.mouse.click(position["x"], position["y"])
+   |
+
+E501 Line too long (267 > 110)
+  --> dev/_process_viewer_browser.py:69:111
+   |
+67 | …length")
+68 | …length")
+69 | ….filter(n=>n.data('kind')==='plan')[0]; const p=n.renderedPosition(),r=document.getElementById('graph').getBoundingClientRect();return {x:r.x+p.x,y:r.y+p.y};}""")
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+70 | …
+71 | …or('#detail').textContent.length>0")
+   |
+
+E501 Line too long (141 > 110)
+  --> dev/_process_viewer_browser.py:71:111
+   |
+69 | …ment.getElementById('graph')._cyreg.cy.nodes().filter(n=>n.data('kind')==='plan')[0]; const p=n.renderedPosition(),r=document.getElem…
+70 | …
+71 | …).textContent==='plan' && document.querySelector('#detail').textContent.length>0")
+   |                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+72 | …r("#selection").text_content()
+73 | …l").inner_text().startswith("{")
+   |
+
+E501 Line too long (253 > 110)
+  --> dev/_process_viewer_browser.py:75:111
+   |
+73 | …
+74 | …
+75 | …mentById('graph')._cyreg.cy.edges().length===2 && document.getElementById('graph')._cyreg.cy.edges().every(e=>e.data('label')==='plan.depends_on')")
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+76 | …
+77 | ….map(e=>e.data('label'))")
+   |
+
+E501 Line too long (131 > 110)
+  --> dev/_process_viewer_browser.py:77:111
+   |
+75 | …     wait(page, "document.querySelector('#plan').classList.contains('selected') && document.getElementById('graph')._cyreg.cy.edges()…
+76 | …     page.wait_for_timeout(500)
+77 | …     result["plan_edge_kinds"] = page.evaluate("document.getElementById('graph')._cyreg.cy.edges().map(e=>e.data('label'))")
+   |                                                                                                         ^^^^^^^^^^^^^^^^^^^^^
+78 | …     if any(kind != "plan.depends_on" for kind in result["plan_edge_kinds"]):
+79 | …         raise AssertionError("Plan mode included unrelated relationship kinds")
+   |
+
+E501 Line too long (168 > 110)
+  --> dev/_process_viewer_browser.py:91:111
+   |
+89 | …
+90 | …the verbatim vendor bytes.
+91 | …his.cytoscape({headless:true,elements:[{data:{id:'probe'}}]});})({Object:null},{Object:null});"
+   |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+92 | …(forced).hexdigest(),
+93 | …es": len(forced),
+   |
+
+E501 Line too long (124 > 110)
+   --> dev/_process_viewer_browser.py:108:111
+    |
+106 |         finally:
+107 |             result.setdefault("status", "failed")
+108 |             Path(parameters["result"]).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    |                                                                                                               ^^^^^^^^^^^^^^
+109 |             browser.close()
+110 |     Path(parameters["result"]).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    |
+
+E501 Line too long (116 > 110)
+   --> dev/_process_viewer_browser.py:110:111
+    |
+108 |             Path(parameters["result"]).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+109 |             browser.close()
+110 |     Path(parameters["result"]).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    |                                                                                                               ^^^^^^
+111 |     print("Controlled browser checks passed; results contain no bootstrap credentials")
+    |
+
+E501 Line too long (112 > 110)
+   --> dev/check_process_viewer.py:107:111
+    |
+105 |                                    registrations))
+106 |         end_usage = resource.getrusage(resource.RUSAGE_SELF)
+107 |         result["readers"] = {"registered_clients": 32, "concurrent_requests": 4, "actual_requests": len(frames),
+    |                                                                                                               ^^
+108 |             "seconds": time.monotonic() - start,
+109 |             "parent_cpu_seconds": end_usage.ru_utime + end_usage.ru_stime - usage.ru_utime - usage.ru_stime,
+    |
+
+E501 Line too long (118 > 110)
+   --> dev/check_process_viewer.py:122:111
+    |
+120 |         environment = dict(os.environ)
+121 |         environment.update(ORT_DISABLE_TELEMETRY="1", PYTHONDONTWRITEBYTECODE="1",
+122 |                            TMPDIR=str(root / "tmp"), PLAYWRIGHT_BROWSERS_PATH=str(arguments.browser_cache.absolute()))
+    |                                                                                                               ^^^^^^^^
+123 |         argv = [str(arguments.browser_python), "-B", "dev/_process_viewer_browser.py", "--parameters", str(private)]
+124 |         child = subprocess.run(argv, env=environment, capture_output=True, timeout=120, check=False)
+    |
+
+E501 Line too long (116 > 110)
+   --> dev/check_process_viewer.py:123:111
+    |
+121 |         environment.update(ORT_DISABLE_TELEMETRY="1", PYTHONDONTWRITEBYTECODE="1",
+122 |                            TMPDIR=str(root / "tmp"), PLAYWRIGHT_BROWSERS_PATH=str(arguments.browser_cache.absolute()))
+123 |         argv = [str(arguments.browser_python), "-B", "dev/_process_viewer_browser.py", "--parameters", str(private)]
+    |                                                                                                               ^^^^^^
+124 |         child = subprocess.run(argv, env=environment, capture_output=True, timeout=120, check=False)
+125 |         (root / "browser.stdout").write_bytes(child.stdout)
+    |
+
+E501 Line too long (112 > 110)
+   --> skills/fairy/scripts/astrofairy/_cli.py:294:111
+    |
+292 |         try:
+293 |             return present(
+294 |                 arguments.home, arguments.task, host=viewer_host, no_open=arguments.no_open, stop=arguments.stop
+    |                                                                                                               ^^
+295 |             )
+296 |         except (FairyError, OSError, sqlite3.Error) as exc:
+    |
+
+E501 Line too long (111 > 110)
+   --> skills/fairy/scripts/astrofairy/_viewer.py:367:111
+    |
+365 |             if environment.get("CONTENT_LENGTH", "0") not in {"", "0"}:
+366 |                 raise FairyError("invalid_query", "Read requests have no body")
+367 |             value = self.worker.call(lambda: self.worker.sessions[client].read(self.home, path, query, method))
+    |                                                                                                               ^
+368 |             data = canonical(value)
+369 |             if len(data) > LIMITS.http_max_data_response_bytes:
+    |
+
+E501 Line too long (117 > 110)
+   --> skills/fairy/scripts/astrofairy/_viewer_runtime.py:323:111
+    |
+321 |                 if not no_open and host.opener is not None:
+322 |                     url = (
+323 |                         "http://" + LIMITS.http_host + ":" + str(descriptor["port"]) + "/#" + urlencode(registration)
+    |                                                                                                               ^^^^^^^
+324 |                     )
+325 |                     host.opener(url)
+    |
+
+PYI034 `__enter__` methods in classes like `LiveViewer` usually return `self` at runtime
+  --> skills/fairy/scripts/astrofairy/tests/_viewer_support.py:28:9
+   |
+26 |         self.client: dict[str, str] = {}
+27 |
+28 |     def __enter__(self) -> LiveViewer:
+   |         ^^^^^^^^^
+29 |         def observed(*args: Any, **kwargs: Any) -> subprocess.Popen[bytes]:
+30 |             process = _spawn(*args, **kwargs)
+   |
+help: Use `Self` as return type
+   |
+6  | from contextlib import nullcontext
+   - from typing import TYPE_CHECKING, Any
+7  + from typing import TYPE_CHECKING, Any, Self
+8  | from unittest.mock import patch
+--------------------------------------------------------------------------------
+27 |
+   -     def __enter__(self) -> LiveViewer:
+28 +     def __enter__(self) -> Self:
+29 |         def observed(*args: Any, **kwargs: Any) -> subprocess.Popen[bytes]:
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+E501 Line too long (113 > 110)
+  --> skills/fairy/scripts/astrofairy/tests/_viewer_support.py:70:111
+   |
+68 |             connection.request(method, path + ("?" + query if query else ""), body=body, headers=merged)
+69 |             response = connection.getresponse()
+70 |             return response.status, {key.lower(): value for key, value in response.getheaders()}, response.read()
+   |                                                                                                               ^^^
+71 |         finally:
+72 |             connection.close()
+   |
+
+S106 Possible hardcoded password assigned to argument: "token"
+  --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py:55:65
+   |
+53 |         self.assertEqual((status, raw, warm["etag"]), (200, b"", headers["etag"]))
+54 |         self.assertEqual(warm["content-length"], headers["content-length"])
+55 |         status, _h, raw = self.live.request("/v1/record", args, token="wrong",
+   |                                                                 ^^^^^^^^^^^^^
+56 |                                            headers={"If-None-Match": headers["etag"]})
+57 |         self.assertEqual(status, 401)
+   |
+
+E501 Line too long (111 > 110)
+   --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py:129:111
+    |
+127 |                         {"Origin": "http://evil.invalid"}, {"Sec-Fetch-Site": "cross-site"},
+128 |                         {"Host": "localhost:" + str(self.live.descriptor["port"])}]:
+129 |             status, response, _raw = self.live.request("/v1/frame", {"q": {"kind": "issues"}}, headers=headers)
+    |                                                                                                               ^
+130 |             self.assertEqual(status, 403)
+131 |             self.assertNotIn("access-control-allow-origin", response)
+    |
+
+S106 Possible hardcoded password assigned to argument: "token"
+   --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py:154:61
+    |
+152 |     def test_static_whitelist_csp_and_data_bounds_do_not_expose_runtime(self) -> None:
+153 |         for path in ("/", "/static/app.js", "/static/settings.js", "/static/cytoscape.min.js"):
+154 |             status, headers, _raw = self.live.request(path, token="irrelevant")
+    |                                                             ^^^^^^^^^^^^^^^^^^
+155 |             self.assertEqual(status, 200)
+156 |             self.assertIn("script-src 'self'", headers["content-security-policy"])
+    |
+
+PERF401 Use `list.extend` to create a transformed list
+   --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py:179:13
+    |
+177 |           registrations = [self.live.client]
+178 |           for _ in range(31):
+179 | /             registrations.append(_control(self.live.descriptor, "/control/register",
+180 | |                 {"instance": self.live.descriptor["instance"], "task": self.task}))
+    | |___________________________________________________________________________________^
+181 |           with ThreadPoolExecutor(max_workers=4) as pool:
+182 |               results = list(pool.map(lambda c: self.live.request("/v1/frame", {"q": {"kind": "issues"}},
+    |
+help: Replace for loop with list.extend
+
+B017 Do not assert blind exception: `Exception`
+   --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py:185:14
+    |
+183 |                                                                  token=c["token"])[0], registrations))
+184 |         self.assertEqual(results, [200] * 32)
+185 |         with self.assertRaises(Exception):
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+186 |             _control(self.live.descriptor, "/control/register",
+187 |                      {"instance": self.live.descriptor["instance"], "task": self.task})
+    |
+
+E501 Line too long (115 > 110)
+   --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py:205:111
+    |
+203 |             self.assertNotIn(b'"nodes"', raw)
+204 |         value = {"instance": self.live.descriptor["instance"], "task": self.task, "scope": "team"}
+205 |         status, _, _ = self.live.request("/control/register", method="POST", token=self.live.descriptor["control"],
+    |                                                                                                               ^^^^^
+206 |             body=canonical(value), headers={"Content-Type": "application/json"})
+207 |         self.assertEqual(status, 401)
+    |
+
+TC003 Move standard library import `pathlib.Path` into a type-checking block
+  --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_lifecycle.py:11:21
+   |
+ 9 | import time
+10 | from contextlib import contextmanager, nullcontext
+11 | from pathlib import Path
+   |                     ^^^^
+12 | from typing import Any
+13 | from unittest.mock import patch
+   |
+help: Move into type-checking block
+   |
+10 | from contextlib import contextmanager, nullcontext
+   - from pathlib import Path
+   - from typing import Any
+11 + from typing import Any, TYPE_CHECKING
+12 | from unittest.mock import patch
+--------------------------------------------------------------------------------
+23 |
+24 + if TYPE_CHECKING:
+25 +     from pathlib import Path
+26 +
+27 |
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+E501 Line too long (112 > 110)
+  --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_lifecycle.py:39:111
+   |
+37 |         with LiveViewer(self.home, self.task) as live:
+38 |             previous = live.client
+39 |             with patch("astrofairy._viewer_runtime._spawn", side_effect=AssertionError("No duplicate process")):
+   |                                                                                                               ^^
+40 |                 result = present(self.home, self.task, host=live.host)
+41 |             self.assertEqual(result["instance"], live.result["instance"])
+   |
+
+E501 Line too long (114 > 110)
+   --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_lifecycle.py:109:111
+    |
+107 |         try:
+108 |             with patch("astrofairy._viewer_runtime.os._exit", side_effect=exit_codes.append):
+109 |                 monitor = threading.Thread(target=_watch, args=(app, lambda: release.wait(15), threading.Event()))
+    |                                                                                                               ^^^^
+110 |                 start = time.monotonic()
+111 |                 monitor.start()
+    |
+
+Q001 [*] Single quote multiline found but double quotes preferred
+   --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_lifecycle.py:122:18
+    |
+121 |       def test_bound_native_cli_has_no_token_in_output_and_no_host_falls_back_to_text(self) -> None:
+122 |           source = '''import contextlib,sys
+    |  __________________^
+123 | | from astrofairy import ViewerHost
+124 | | from astrofairy._cli import main
+125 | | host=ViewerHost(lambda home,action:contextlib.nullcontext())
+126 | | raise SystemExit(main(["--home",sys.argv[1],"view",sys.argv[2],"--no-open"],viewer_host=host))
+127 | | '''
+    | |___^
+128 |           result = subprocess.run([sys.executable, "-B", "-c", source, str(self.home), self.task],
+129 |                                   capture_output=True, timeout=30, check=False, env=dict(os.environ))
+    |
+help: Replace single multiline quotes with double quotes
+    |
+121 |     def test_bound_native_cli_has_no_token_in_output_and_no_host_falls_back_to_text(self) -> None:
+    -         source = '''import contextlib,sys
+122 +         source = """import contextlib,sys
+123 | from astrofairy import ViewerHost
+124 | from astrofairy._cli import main
+125 | host=ViewerHost(lambda home,action:contextlib.nullcontext())
+126 | raise SystemExit(main(["--home",sys.argv[1],"view",sys.argv[2],"--no-open"],viewer_host=host))
+    - '''
+127 + """
+128 |         result = subprocess.run([sys.executable, "-B", "-c", source, str(self.home), self.task],
+    |
+
+SIM117 Use a single `with` statement with multiple contexts instead of nested `with` statements
+   --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_lifecycle.py:163:9
+    |
+161 |               except FairyError:
+162 |                   return
+163 | /         with patch("astrofairy._viewer_runtime._start", side_effect=FairyError("permission", "Refused")):
+164 | |             with self.assertRaises(FairyError):
+    | |_______________________________________________^
+165 |                   present(self.home, self.task, host=ViewerHost(suppressing), no_open=True)
+    |
+help: Combine `with` statements
+
+E501 Line too long (117 > 110)
+   --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_lifecycle.py:171:111
+    |
+169 |         query.write_bytes(canonical({"kind": "issues"}))
+170 |         output = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
+171 |         with patch("sys.stdout", output), patch("astrofairy._cli.Workshop", side_effect=AssertionError("No writer")):
+    |                                                                                                               ^^^^^^^
+172 |             code = main(["--home", str(self.home), "graph", self.task, "--query", str(query)])
+173 |         self.assertEqual(code, 0)
+    |
+
+Q001 [*] Single quote multiline found but double quotes preferred
+   --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_lifecycle.py:195:18
+    |
+193 |               cut = reader.query({"kind": "issues"})["cut"]
+194 |           before = (self.home / "workshop.sqlite3").read_bytes()
+195 |           source = r'''import time
+    |  __________________^
+196 | | from astrofairy._viewer import _Session
+197 | | from astrofairy._viewer_runtime import main
+198 | | def blocked(self,*args,**kwargs):
+199 | |  p=self.reader._store.home/"viewer_runtime"/"fixture-reader-entered"
+200 | |  p.write_bytes(b"entered");p.chmod(0o600)
+201 | |  time.sleep(600)
+202 | | _Session.read=blocked
+203 | | time.time=lambda:-1000000
+204 | | main()
+205 | | '''
+    | |___^
+206 |           process = subprocess.Popen([sys.executable,"-B","-c",source], stdin=subprocess.PIPE,
+207 |               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=dict(os.environ))
+    |
+help: Replace single multiline quotes with double quotes
+    |
+194 |         before = (self.home / "workshop.sqlite3").read_bytes()
+    -         source = r'''import time
+195 +         source = r"""import time
+196 | from astrofairy._viewer import _Session
+--------------------------------------------------------------------------------
+204 | main()
+    - '''
+205 + """
+206 |         process = subprocess.Popen([sys.executable,"-B","-c",source], stdin=subprocess.PIPE,
+    |
+
+SIM105 Use `contextlib.suppress(OSError, FairyError)` instead of `try`-`except`-`pass`
+   --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_lifecycle.py:235:13
+    |
+233 |               self.assertTrue(marker.exists())
+234 |               start=time.monotonic()
+235 | /             try:
+236 | |                 _control(descriptor,"/control/stop")
+237 | |             except (OSError,FairyError):
+238 | |                 pass
+    | |____________________^
+239 |               self.assertEqual(process.wait(timeout=5),0)
+240 |               self.assertLess(time.monotonic()-start,4)
+    |
+help: Replace `try`-`except`-`pass` with `with contextlib.suppress(OSError, FairyError): ...`
+    |
+9   | import time
+    - from contextlib import contextmanager, nullcontext
+10  + from contextlib import contextmanager, nullcontext, suppress
+11  | from pathlib import Path
+--------------------------------------------------------------------------------
+234 |             start=time.monotonic()
+    -             try:
+235 +             with suppress(OSError, FairyError):
+236 |                 _control(descriptor,"/control/stop")
+    -             except (OSError,FairyError):
+    -                 pass
+237 |             self.assertEqual(process.wait(timeout=5),0)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+Found 32 errors.
+[*] 2 fixable with `--fix` (3 unsafe fixes available with `--fix --unsafe-fixes`).

@@ -604,34 +604,10 @@ class _EmbeddingCache:
 
 
 def _read_snapshot(store: Store) -> dict[str, Any]:
-    path = store.home / "workshop.sqlite3"
-    connection = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, isolation_level=None)
-    connection.row_factory = sqlite3.Row
-    try:
-        connection.execute("PRAGMA query_only=ON")
-        connection.execute("BEGIN")
-        generation = int(connection.execute("SELECT COALESCE(MAX(seq), 0) FROM asset_events").fetchone()[0])
-        pointer_row = connection.execute("SELECT * FROM search_projection WHERE id = 1").fetchone()
-        pointer = None if pointer_row is None else dict(pointer_row)
-        heads = [
-            dict(row)
-            for row in connection.execute(
-                "WITH active AS ("
-                " SELECT a.ref, a.scope, a.name, a.version, a.kind, a.summary, a.tags,"
-                " e.seq AS adoption, e.status"
-                " FROM assets a JOIN asset_events e ON e.ref = a.ref"
-                " WHERE e.status IN ('trial', 'stable')"
-                " AND e.seq = (SELECT MAX(x.seq) FROM asset_events x WHERE x.ref = a.ref)),"
-                " ranked AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY scope, name"
-                " ORDER BY adoption DESC) AS rank FROM active)"
-                " SELECT ref, scope, name, version, kind, summary, tags, adoption, status"
-                " FROM ranked WHERE rank = 1 ORDER BY scope, name"
-            ).fetchall()
-        ]
-        connection.execute("ROLLBACK")
-        return {"generation": generation, "pointer": pointer, "heads": heads}
-    finally:
-        connection.close()
+    from astrofairy._graph import GraphRead  # noqa: PLC0415 - retrieval consumes the verified read boundary.
+
+    with GraphRead.open_library(store.home) as reader:
+        return reader.library_snapshot()
 
 
 class SearchIndex:

@@ -1,0 +1,68 @@
+{
+  "unit_identity": "/root/awm_intake_verifier",
+  "object": "AFKG-EX-DISCLOSURE-S4-001",
+  "wave": "same R1; two targeted producer hints independently reproduced, not fresh/N2",
+  "recorded_at_utc": "2026-12-11T07:04:42.411439+00:00",
+  "input_manifest": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/review-manifest.json",
+    "bytes": 379990,
+    "sha256": "2a87ebe5d2cb996692f65d0f3971a77f188aac525ae8a0ef98a6728db41c2ddb"
+  },
+  "source_image": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/source-image.json",
+    "bytes": 39235,
+    "sha256": "e93cbca7622d098cbac189944173c66c37d29726baaab875b34440346ab15676"
+  },
+  "metadata_supplement": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/metadata-supply.json",
+    "bytes": 1128,
+    "sha256": "7f334aaa9c2a84dce995ac0a3732abc68c3bcb92680a941530e11b1735907e43"
+  },
+  "status": "OPEN",
+  "severity": "中等",
+  "current_run_boundary": "Only two bounded independent synthetic probes; no18-target owner run started, no live product source changed, no active tools.",
+  "id": "F-EX-DISCLOSURE-S4-01",
+  "criterion": "C05/C07; S4.05e",
+  "location": "_share_files.py:67,123,168–182; _cli.py:411–424",
+  "proposition": "A file effect completed before native close uncertainty must remain explicit unknown/read-only recovery, not a bare ordinary failure.",
+  "attack_origin": "Parent isolated close hypothesis supplied; independent probe further restricts injection to only the held outer-parent fd final close, after actual fd close and exact complete file write.",
+  "observed": "Positive created control. Injected outer-parent final close fires once; actual file complete SHA matches and mode0600, but write_bundle raises bare OSError and supplies no unknown/recovery. Without fault, same-value retake verified-existing. CLI observed remainsNone if backend raises, so common exception gives ordinary failure instead of file uncertainty.",
+  "scope": "File effect result/control boundary; no evidence of overwritten data, permission bypass, corruption or host authenticity. Parent-wide _parent initialization failures are not required for this precise reproduction.",
+  "source": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/file_close_probe.py",
+    "bytes": 2262,
+    "sha256": "66fdac983d99ae0147f9e4f1251b730b3b19da731cbb10659cb85b66b3d0dfff"
+  },
+  "receipt": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/raw/outer-parent-close-run.json",
+    "bytes": 1397,
+    "sha256": "7a6e0fa98b060585ffb95927e8f741bcc850b27f4bbfd28299d7d4af4f5d4391"
+  },
+  "facts": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/raw/parent-close-facts.json",
+    "bytes": 630,
+    "sha256": "ba691737fc76cf1f0631dff387ab06b7a82f27d1562e71faaa8906a008971696"
+  },
+  "stdout": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/raw/outer-parent-close.stdout",
+    "bytes": 594,
+    "sha256": "0ee9a1365d6347f2e458c2480a7f32938e8756c82ba33e3f1837c2007a4cd332"
+  },
+  "stderr": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/raw/outer-parent-close.stderr",
+    "bytes": 2239,
+    "sha256": "cbd99f6b7d66f2d91752ddfcaa55a958eb5d5ff1f99b3362c4ec811406bf5581"
+  },
+  "origins": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/raw/file-probe-origins.json",
+    "bytes": 5116,
+    "sha256": "8a06dd23471f2f41ec4b5b48c4f50e31b85a3ad5a746be4610f051a5e3cb6d76"
+  },
+  "recommended_disposition": "Cover full native resource lifetime including outer-parent exit in effect-status boundary; preserve ordinary refusals before effects, return unknown with read-only exact-value recovery after effects; do not retry close/overwrite/resume/delete uncertain files.",
+  "mechanicalization": {
+    "judgement": "可机械化",
+    "destination": "Actual file backend and SDK/native CLI owner regression: onlyouterparent final-close loss for creation and existing verification; retain pre-effect refusal/FIFO/symlink/partial/lostack and recovery negatives.",
+    "status": "Independent failing probe exists; product regression/repair pending."
+  },
+  "affected_recheck": "_share_files and actual CLI positive/unknown/control projection, same-source native disclosure/file tests and affected original18-target/static matrix after repair; unchanged model/codec/library authorization must remain unchanged."
+}

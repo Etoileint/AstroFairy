@@ -1,0 +1,158 @@
+{
+  "object": "AFKG-EX-S2 v1 R1 current-v6",
+  "manifest_sha256": "b22996c73dd6fc8e9f9396735f23470b52ab339b0338ecdc1f0c0544750afb37",
+  "checked_at_utc": "2026-12-09T19:58:22.035550+00:00",
+  "rows": [
+    {
+      "finding_id": "F-EX-S2-01",
+      "status": "closed",
+      "original_status": "OPEN original preserved",
+      "original_sha256": "e625b1a06d4a6cc448ed4b5fbfecd90a0b15b6ef8120afccbc0a0415f2c1c2ef",
+      "current_version": "v6",
+      "independent_probe": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/probe-pinned-reconciler-recheck.json",
+        "sha256": "31f1abc5f61f3b04cf222ac955db8baa6986f154d8131109c7d797c0519b789a",
+        "actual": {
+          "source_role": "independent fresh synthetic fixture; no real external write/model/HTTP",
+          "pre_pin_ordinary_context_positive": "ok",
+          "writer_observation": "unknown",
+          "pinned_reference": {
+            "store": "51ee3f215fe54a1ab6069e07f7a38e4e",
+            "commit": "5d740333ade4bbe6c542cd172cd92e9e2c554916a66842f0bb75c92f8e5ce5bf",
+            "key": "call"
+          },
+          "cases": [
+            {
+              "case": "missing-call",
+              "parameters": {},
+              "contract_expected": "reject_before_Call_or_handler",
+              "observed": "permission",
+              "seq_before": 7,
+              "seq_after": 7,
+              "handler_calls": 0,
+              "new_call_reconciles": null
+            },
+            {
+              "case": "extra-field",
+              "parameters": {
+                "call": {
+                  "store": "51ee3f215fe54a1ab6069e07f7a38e4e",
+                  "commit": "5d740333ade4bbe6c542cd172cd92e9e2c554916a66842f0bb75c92f8e5ce5bf",
+                  "key": "call"
+                },
+                "extra": true
+              },
+              "contract_expected": "reject_before_Call_or_handler",
+              "observed": "permission",
+              "seq_before": 7,
+              "seq_after": 7,
+              "handler_calls": 0,
+              "new_call_reconciles": null
+            },
+            {
+              "case": "wrong-kind-call",
+              "parameters": {
+                "call": {
+                  "store": "51ee3f215fe54a1ab6069e07f7a38e4e",
+                  "commit": "8fa78f0cfdf43caaf0481580e2d3e5fd87180c26fb6debd799c4ac417864eae8",
+                  "key": "created"
+                }
+              },
+              "contract_expected": "reject_before_Call_or_handler",
+              "observed": "permission",
+              "seq_before": 7,
+              "seq_after": 7,
+              "handler_calls": 0,
+              "new_call_reconciles": null
+            }
+          ],
+          "valid_exact_recovery_positive": "ok",
+          "writer_unknown_remains_unsettled": true,
+          "violations": []
+        }
+      },
+      "native_regression": {
+        "identity": "astrofairy.tests.test_reconciliation.ReconciliationTests.test_pinned_name_requires_exact_writer_even_with_a_broad_read_contract",
+        "source": "skills/fairy/scripts/astrofairy/tests/test_reconciliation.py",
+        "source_sha256": "9753b4c8f98a5954a313c987e752f176517c042504d000f5323346ca7e2287ce",
+        "lines": [
+          29,
+          100
+        ],
+        "producer_scope_index": "S2_or_retained_mechanism",
+        "actual_status": "PASS",
+        "original_status_line": "ok",
+        "error_failure_events": [],
+        "independent_boundary_anchors": [
+          "S2.01",
+          "S2.02",
+          "S2.03",
+          "S2.04",
+          "S2.05",
+          "S2.06",
+          "S2.07"
+        ],
+        "independent_disposition": "S2 or retained graph/value/tool/document/maintenance mechanism actual outcome."
+      },
+      "native_raw_sha256": "0c4640e4e9c87c138e6f211636b27c13bc1d69b5c50301e5a8ff761c2e971288",
+      "mechanization": {
+        "classification": "mechanizable",
+        "disposition": "implemented existing runtime owner regression and actually executed PASS on current source; original independent adversarial probe retained"
+      },
+      "limits": "Single finding closed; full native package remains FAILED and later domains remain unimplemented."
+    },
+    {
+      "finding_id": "F-EX-S2-02",
+      "status": "closed",
+      "original_status": "OPEN original preserved",
+      "original_sha256": "d1611c542df160f06e6e68b113625e5af34d107b9791181f5744a98ea7b8783b",
+      "current_version": "v6",
+      "independent_probe": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v6/probe-named-ref-budget-recheck.json",
+        "sha256": "dad2bba7e8af0c70a0ac56204bdd4d6ae2fe1f95273cb39843e55dd327b18d0b",
+        "actual": {
+          "case": "named-field-consumer-isolation",
+          "temporary_local_field": 1,
+          "unchanged_canonical_default": 128,
+          "declared_refs": 2,
+          "expected": "limit_before_persistent_Call",
+          "observed": "limit",
+          "seq_before": 7,
+          "seq_after": 7,
+          "limits": "Only this helper module field was lowered in-process; default production128 not changed. This tests field consumption, not current default128 acceptance correctness."
+        }
+      },
+      "native_regression": {
+        "identity": "astrofairy.tests.test_process_work.ProcessWorkTests.test_call_reference_admission_consumes_named_limit_before_commit",
+        "source": "skills/fairy/scripts/astrofairy/tests/test_process_work.py",
+        "source_sha256": "a02ab2de3919e01ffb961636246e05c927b1098d6c9433377b6864262f0032db",
+        "lines": [
+          55,
+          74
+        ],
+        "producer_scope_index": "S2_or_retained_mechanism",
+        "actual_status": "PASS",
+        "original_status_line": "ok",
+        "error_failure_events": [],
+        "independent_boundary_anchors": [
+          "S2.01",
+          "S2.02",
+          "S2.03",
+          "S2.04",
+          "S2.05",
+          "S2.06",
+          "S2.07"
+        ],
+        "independent_disposition": "S2 or retained graph/value/tool/document/maintenance mechanism actual outcome."
+      },
+      "native_raw_sha256": "0c4640e4e9c87c138e6f211636b27c13bc1d69b5c50301e5a8ff761c2e971288",
+      "mechanization": {
+        "classification": "mechanizable",
+        "disposition": "implemented existing runtime owner regression and actually executed PASS on current source; original independent adversarial probe retained"
+      },
+      "limits": "Single finding closed; full native package remains FAILED and later domains remain unimplemented."
+    }
+  ],
+  "observation": "O-EX-S2-01 historical ambient attempts retained unknown; prospective configuration/observation separately evidenced; not erased by defect closure",
+  "user_gate": "pending"
+}

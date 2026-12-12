@@ -1,0 +1,715 @@
+{
+  "format": 1,
+  "object": "AFKG-EX-S0 v1",
+  "gate": "G-AFKG-EX-S0",
+  "captured_at_utc": "2026-12-09T03:43:50.256354+00:00",
+  "purpose": "Concrete S0 component decision and only approved S1.01–07 implementation authorization request",
+  "files": [
+    {
+      "path": ".gitignore",
+      "snapshot": "001-.gitignore.source",
+      "bytes": 326,
+      "sha256": "54818bb9d8639e72e36d778920296abc63f6e613ba5fa3adce5347ee0b9b166f"
+    },
+    {
+      "path": "MANIFEST.in",
+      "snapshot": "002-MANIFEST.in.source",
+      "bytes": 454,
+      "sha256": "ea7cab38c8603a0d04fd979650f63f395bd5793ed4bcf7462f6d1f1bc4170a13"
+    },
+    {
+      "path": "STATUS.md",
+      "snapshot": "003-STATUS.md.source",
+      "bytes": 11074,
+      "sha256": "bfebc66074574b194a89d4d1740074fec015bb1274baa99412d72d4b07131734"
+    },
+    {
+      "path": "dev/check_process_assets.py",
+      "snapshot": "004-check_process_assets.py.source",
+      "bytes": 6147,
+      "sha256": "b051f7d9757bee203b461d6fcc5ee14440792fa2d1eec073e132756898217c92"
+    },
+    {
+      "path": "dev/check_process_plan_evidence.py",
+      "snapshot": "005-check_process_plan_evidence.py.source",
+      "bytes": 11137,
+      "sha256": "ae7bf04cf079e1bae5c2d6d3b9a1e2af30b1e78b792cc7ad1b48219c4c1d70b5"
+    },
+    {
+      "path": "dev/lock-provenance.json",
+      "snapshot": "006-lock-provenance.json.source",
+      "bytes": 1061,
+      "sha256": "36b78510e538139c260e4ff53dd1031c61249371d24d28613a27a2e62bd752fe"
+    },
+    {
+      "path": "dev/runtime_snapshots/manifest.json",
+      "snapshot": "007-manifest.json.source",
+      "bytes": 2662,
+      "sha256": "4c4ed159bdedfb6f9a7cc6382cf299151fee4fdf9159f84123c8d49145c9cefe"
+    },
+    {
+      "path": "dev/runtime_snapshots/waitress-3.0.2.source",
+      "snapshot": "008-waitress-3.0.2.source.source",
+      "bytes": 7876,
+      "sha256": "4d3aa52e4db9f141305b2336b4e58d8d1626e9a530c0237a8a71a02da184b89c"
+    },
+    {
+      "path": "dev/tests/test_process_workflow.py",
+      "snapshot": "009-test_process_workflow.py.source",
+      "bytes": 11835,
+      "sha256": "0c8087385b286169e8b682d399c4594d941110548850a4eaa3dc03477efd4eef"
+    },
+    {
+      "path": "dev/viewer_sources/cytoscape-3.35.0.source",
+      "snapshot": "010-cytoscape-3.35.0.source.source",
+      "bytes": 5932,
+      "sha256": "4cc6298c7f26ff633f31e48d7013c82f67f21cc89e6d9bd28b652724da4a3a54"
+    },
+    {
+      "path": "dev/viewer_sources/cytoscape-3.35.0.tgz",
+      "snapshot": "011-cytoscape-3.35.0.tgz.source",
+      "bytes": 1406928,
+      "sha256": "058a81a7534777ea68dc737e9b77bd5b701e00acd9bee246245a576eeeac32e6"
+    },
+    {
+      "path": "dev/viewer_sources/manifest.json",
+      "snapshot": "012-manifest.json.source",
+      "bytes": 2435,
+      "sha256": "4e970d501e54a594700ffa86ddcd428590475d61480fa23be72a1effe6dbf0d3"
+    },
+    {
+      "path": "dev/viewer_sources/waitress-3.0.2-py3-none-any.whl",
+      "snapshot": "013-waitress-3.0.2-py3-none-any.whl.source",
+      "bytes": 56232,
+      "sha256": "c56d67fd6e87c2ee598b76abdd4e96cfad1f24cacdea5078d382b1f9d7b5ed2e"
+    },
+    {
+      "path": "dev/viewer_sources/waitress-3.0.2.source",
+      "snapshot": "014-waitress-3.0.2.source.source",
+      "bytes": 7876,
+      "sha256": "4d3aa52e4db9f141305b2336b4e58d8d1626e9a530c0237a8a71a02da184b89c"
+    },
+    {
+      "path": "docs/audit/changes/2026-12-09_kernel-graph-s0.md",
+      "snapshot": "015-2026-12-09_kernel-graph-s0.md.source",
+      "bytes": 7826,
+      "sha256": "3c0cb29ee14fb647be23f8597eafb0e410a6614c98324a0445802893d6b748a3"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/README.md",
+      "snapshot": "016-README.md.source",
+      "bytes": 9021,
+      "sha256": "36cd21cbfc4c0bda350e3a7b0e304c6a7595f51a04133e830db19c5d62a107b4"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+      "snapshot": "017-S0.md.source",
+      "bytes": 6436,
+      "sha256": "1385aa3fa59bf4e2cb36563cb1d771641f5f78e8c3a732b26ca76792acc6b652"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+      "snapshot": "018-S1.md.source",
+      "bytes": 5969,
+      "sha256": "d5984b28bbfde2a94b3064a7b5b13ca04c09892eec4a5879be6f586cef8a70af"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+      "snapshot": "019-S2.md.source",
+      "bytes": 6568,
+      "sha256": "24247d8e6af683a9fde42d0dca6e56ebb63dd10aba080a6a7c6ccf3b229c5a33"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+      "snapshot": "020-S3.md.source",
+      "bytes": 5443,
+      "sha256": "9170d9467946fd0ce0a7cc93ebaacb3d9001871aafe6eeed345101763c89f8da"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+      "snapshot": "021-S4.md.source",
+      "bytes": 5703,
+      "sha256": "fb428ef44bade1d2a0d62766fffd748dfd12798ad02b1d90f6b47082571911ea"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+      "snapshot": "022-S5.md.source",
+      "bytes": 5913,
+      "sha256": "ce6e6c24784bbc1aad001295720d4aebaefafb846dbf56837914eb7131a969c6"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+      "snapshot": "023-S6.md.source",
+      "bytes": 6348,
+      "sha256": "e2e84ecfe6b1425ab9d57bea25f0dce763cdb1299c26e24dc46dd2f4fb9f0ea9"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/command-fields.json",
+      "snapshot": "024-command-fields.json.source",
+      "bytes": 7543,
+      "sha256": "a178825466b1d9c2f6e2aa179f3da6aac4c0eb63ec1a446f716d94af82952a63"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md",
+      "snapshot": "025-contracts.md.source",
+      "bytes": 27254,
+      "sha256": "7794cb0f5c093236c4c9f336c9766b833f86e3037901510d6d0bfab214fedb31"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/domain-fields.json",
+      "snapshot": "026-domain-fields.json.source",
+      "bytes": 23092,
+      "sha256": "b3ee5de42b5afe88bcd81762c783d1938a6376515f078276f37c5f73e01fb394"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/read-contract.json",
+      "snapshot": "027-read-contract.json.source",
+      "bytes": 16772,
+      "sha256": "caafc7e8363fb4b988a7ece506c1fb14f94baf7196ab2862730b7d03f4bb0ae9"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/resources.json",
+      "snapshot": "028-resources.json.source",
+      "bytes": 2777,
+      "sha256": "6a111eee9e5efc22bf1ebca10341687d7c4d9c33142a7f7316dc8ff6903df9ee"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/slice-index.json",
+      "snapshot": "029-slice-index.json.source",
+      "bytes": 5475,
+      "sha256": "04da3c7ea64bb9bfa34dc41195839a30fa95eb51e3782960ba9cd542687fe019"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/test-tools.md",
+      "snapshot": "030-test-tools.md.source",
+      "bytes": 3620,
+      "sha256": "27725ad9d4306dbb8f08716816f66845d9b41b48c86df77ea67a903b82899080"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-s0-postreview-receipt.json",
+      "snapshot": "031-recorder-s0-postreview-receipt.json.source",
+      "bytes": 204188,
+      "sha256": "3c57355592375e5d4ccd4cd6caeab192041474aa533df79083d684b6e5dbe258"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-executor-recovery-load.json",
+      "snapshot": "032-s0-executor-recovery-load.json.source",
+      "bytes": 2407,
+      "sha256": "8dd807b077063684829478f28e825d2b2a05e7ee3ded4a170fd37cf2ba58f4b1"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-gate-request.md",
+      "snapshot": "033-s0-gate-request.md.source",
+      "bytes": 4999,
+      "sha256": "dd13a2f76dbd3faafb08af32ac394a2ec299f65dce9f49b257784df5371d02e2"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-recorder-recovery-load.json",
+      "snapshot": "034-s0-recorder-recovery-load.json.source",
+      "bytes": 8453,
+      "sha256": "01da4989ebf88a09460de2c9e41ee20dd90efff2f43e74b22314c095ade16f67"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-review-r1-tools.json",
+      "snapshot": "035-s0-review-r1-tools.json.source",
+      "bytes": 26757,
+      "sha256": "f7c70d629e42bbc85903f8bc068669ca3ed3e1c6cc78c67c60b9aa0c182d2c90"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-review-r1.json",
+      "snapshot": "036-s0-review-r1.json.source",
+      "bytes": 34341,
+      "sha256": "6292a19e21ffb668e579cca075c9eca65df6e837f82a472be72b0fde4f90a1b3"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-review-r1.md",
+      "snapshot": "037-s0-review-r1.md.source",
+      "bytes": 25011,
+      "sha256": "9b96514c99ae731d0436377985f9bab4d618ed008c5adbeac330b408d77740ab"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-verifier-recovery-load.json",
+      "snapshot": "038-s0-verifier-recovery-load.json.source",
+      "bytes": 24050,
+      "sha256": "d8fe05b82666cbc3395b59dd2cfdc2032db9272d039a92cc1244a9baf9a8370c"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0/executor-receipt-r2.json",
+      "snapshot": "039-executor-receipt-r2.json.source",
+      "bytes": 3988,
+      "sha256": "006752245fc72ec7e0ce7ebdc9ffb62b97154b0f33ca17e11416583fafefba79"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0/loading-bindings.json",
+      "snapshot": "040-loading-bindings.json.source",
+      "bytes": 20739,
+      "sha256": "0f568501afaad3a3564eaad7a8251e5989b66ba303b65cbf32e4012f0331f31b"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0/reference-bindings.json",
+      "snapshot": "041-reference-bindings.json.source",
+      "bytes": 687,
+      "sha256": "c8a399f229befbf3d27bb654815c03c9313791488f32e2eca801c3a3afbe01eb"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0/repair-r1-v2.json",
+      "snapshot": "042-repair-r1-v2.json.source",
+      "bytes": 3079,
+      "sha256": "95b5b85d6f85bdf202307bfc9fc57e879cce93c61969044767c2668916c98202"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0/repair-r1-v3.json",
+      "snapshot": "043-repair-r1-v3.json.source",
+      "bytes": 1504,
+      "sha256": "5291a560cc68429af4e92481dce830d72e40d7bf390ae593757eb2063115dc2c"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0/repair-r1-v4.json",
+      "snapshot": "044-repair-r1-v4.json.source",
+      "bytes": 1072,
+      "sha256": "4b673a043471636d648a5a8fc221a131cf3654568cda0210a97ff3feab43d2a4"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0/task.md",
+      "snapshot": "045-task.md.source",
+      "bytes": 4963,
+      "sha256": "fbb64806fd076ce9df28391c7a5982125f62b7fb4b45414c0f3c35012dffd4b2"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-executor-checks-r6/receipt.json",
+      "snapshot": "046-receipt.json.source",
+      "bytes": 36375,
+      "sha256": "5c20847247cb5133e808ea193c62d88444bf9e5aef2a5129655a5ea59996f2a1"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-review-input-r1-v4/manifest.json",
+      "snapshot": "047-manifest.json.source",
+      "bytes": 212090,
+      "sha256": "1fb2cc366e49137cad2c822331068e089e4987006887a28eebf066c2691271e5"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-send-check-r1-v4.json",
+      "snapshot": "048-s0-send-check-r1-v4.json.source",
+      "bytes": 350,
+      "sha256": "8ccda90b56d83161fefae9c913d326fc925da9234afe8ac4d0121e1a1d9628cd"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/assignments.md",
+      "snapshot": "049-assignments.md.source",
+      "bytes": 63586,
+      "sha256": "419587be05c62afb9988b5bc54201a62d8f4b001b139de1ee1e451c359431c5c"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/gates.md",
+      "snapshot": "050-gates.md.source",
+      "bytes": 84680,
+      "sha256": "5da202bfee61b0ff3c303328c723a66e6695d0907371c1efef61722a9e3dcc34"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/items.md",
+      "snapshot": "051-items.md.source",
+      "bytes": 104328,
+      "sha256": "ab867c3487feaeb40fa1177815d73805e49eaeda26875db0f660e5e7096309b3"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/reviews.md",
+      "snapshot": "052-reviews.md.source",
+      "bytes": 124812,
+      "sha256": "9a4dd2f6af34bdede04c7d541fd78ab7c34ffa88167ebac0ffc324f3f5269f03"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/trace.md",
+      "snapshot": "053-trace.md.source",
+      "bytes": 107245,
+      "sha256": "e4adb0eaf0b5199d2966b3e1e84a40dc31729dd0d0c515a33bd4f589e04eae53"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/run.md",
+      "snapshot": "054-run.md.source",
+      "bytes": 3086,
+      "sha256": "bbc8998b5f37b77c7306e35a05a0e7a4819e57fcc22bbc6e9beadc159288880a"
+    },
+    {
+      "path": "governance.toml",
+      "snapshot": "055-governance.toml.source",
+      "bytes": 926,
+      "sha256": "0f631aa41497437b2a2b67413ad11e1188ed01e386fc4a2f94221947d13f4e03"
+    },
+    {
+      "path": "pyproject.toml",
+      "snapshot": "056-pyproject.toml.source",
+      "bytes": 3148,
+      "sha256": "7c468b05895852b06b693608ec0d3ee9ca77986d151aa13cb7cc5745e01da3a0"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__init__.py",
+      "snapshot": "057-__init__.py.source",
+      "bytes": 365,
+      "sha256": "e5ac6d0f00da83522429a97d78e3c9dfbe075026763f65fe685ec7ace57a38c3"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__main__.py",
+      "snapshot": "058-__main__.py.source",
+      "bytes": 95,
+      "sha256": "db51a12d73fb365cc546905883ebbae3607a0a4aa31c5a31840e487dc8892b57"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_capabilities.py",
+      "snapshot": "059-_capabilities.py.source",
+      "bytes": 18738,
+      "sha256": "6887a0836e7ad422ab9856491846f56e4e932cf9426b5d5e8087d4aeab6deef6"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_cli.py",
+      "snapshot": "060-_cli.py.source",
+      "bytes": 15128,
+      "sha256": "052bbb35818a7e7b5edcded9973ebfa0039d9d042b4b7247c49ba6211d06dc68"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_contracts.py",
+      "snapshot": "061-_contracts.py.source",
+      "bytes": 29339,
+      "sha256": "6ed1145b99ab78f9e552f194aab49c1d97d83bf1b8cc6c0fbc4184314d623b6f"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_delivery.py",
+      "snapshot": "062-_delivery.py.source",
+      "bytes": 25968,
+      "sha256": "1c105a344ebc0fbd5caf3e04f1a1a90a5f04553f41450798c79b69b9c4f1da53"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_delivery_dependency.json",
+      "snapshot": "063-_delivery_dependency.json.source",
+      "bytes": 161,
+      "sha256": "9baef1eb93f1e3509b9356cc2a52839c4a13aa159a83e69c3792993434f8342e"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_dependency_manifest.json",
+      "snapshot": "064-_dependency_manifest.json.source",
+      "bytes": 5991,
+      "sha256": "5c49d4e79c5aa7c130681345586ed803ea918d31f8d56883aacbc0d6a8be6043"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_documents.py",
+      "snapshot": "065-_documents.py.source",
+      "bytes": 26311,
+      "sha256": "21f27bc91ce86fb647a4a0fc20611b32251715abff54636a9dc4e6d9568d7ba9"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_errors.py",
+      "snapshot": "066-_errors.py.source",
+      "bytes": 2374,
+      "sha256": "c394a10c081969338c0b2d07d861b9b9170f9600a6ecfe7b06b24fc8cc5bf486"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_graph.py",
+      "snapshot": "067-_graph.py.source",
+      "bytes": 17979,
+      "sha256": "7641323da0d6c940ed78abb8e27837f6b2deca0dfdf1c0b16db9d4365a77a5c2"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_kernel.py",
+      "snapshot": "068-_kernel.py.source",
+      "bytes": 23773,
+      "sha256": "4c227f32b64226838078efe990b70d05769448cc9d41c386fa7d94b280d6ab42"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_library.py",
+      "snapshot": "069-_library.py.source",
+      "bytes": 16124,
+      "sha256": "4d91d20d1f5f1e458b91f5e3d6edf7f37e91d940471320ee7942692c3a9b8deb"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_limits.py",
+      "snapshot": "070-_limits.py.source",
+      "bytes": 12387,
+      "sha256": "9bf0f785a06a8da2ff1d9b972e1f766de21691f5a5f8cb7240d7561c4098887d"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_maintenance.py",
+      "snapshot": "071-_maintenance.py.source",
+      "bytes": 16829,
+      "sha256": "e1d55ba8cb39c5cfd6b0b014c9a35a284a7301b819ecf45d80dad4c4f42819a3"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_pagination.py",
+      "snapshot": "072-_pagination.py.source",
+      "bytes": 1810,
+      "sha256": "d5e8abe14971390a856f6e82e73c66174b16168680bba45f3ed7e0a352d1d332"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_paths.py",
+      "snapshot": "073-_paths.py.source",
+      "bytes": 3103,
+      "sha256": "2b44ab9bd032d5c3a30998c352e62848fd306005daf42f2ffe3e7a18edfc2f49"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_presentation.py",
+      "snapshot": "074-_presentation.py.source",
+      "bytes": 5076,
+      "sha256": "4563bf3cb21066036cfdead49ae6d5160ff9bece73ff22df43089aec59b5ea7a"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_process_model.json",
+      "snapshot": "075-_process_model.json.source",
+      "bytes": 129091,
+      "sha256": "60f1c3cbcf99dec28109131745c862575b135c451a910df2c4657c7473ffd00f"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_runtime.py",
+      "snapshot": "076-_runtime.py.source",
+      "bytes": 68021,
+      "sha256": "70fc48cab881578095e9ac8a7fdbbab22cbaaf3435ccb4eaa0d9498943c5e72d"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_search.py",
+      "snapshot": "077-_search.py.source",
+      "bytes": 47284,
+      "sha256": "966f7a9ce20be3b91700ea0f7a704be8028622565b928580051a93815828f9f3"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_store.py",
+      "snapshot": "078-_store.py.source",
+      "bytes": 17716,
+      "sha256": "522b2c821c454755f5b594f3c362ef993b76a357572425f0d1704d06dc6b0680"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_version.py",
+      "snapshot": "079-_version.py.source",
+      "bytes": 60,
+      "sha256": "fa8b6e27d39faefa4e561a8181ade431abdaa71c29c613ab26ee30e8e2f69715"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__init__.py",
+      "snapshot": "080-__init__.py.source",
+      "bytes": 35,
+      "sha256": "5384bfdb2df380b6557cc7a71d16891415bccaa87699406e236f752c6415389f"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/_support.py",
+      "snapshot": "081-_support.py.source",
+      "bytes": 9264,
+      "sha256": "78c9619882bb5aa58b191b860ce58505180ff08b736b8adbb3e5e8e2bb3054e8"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/fixtures/receipt-projection-2.json",
+      "snapshot": "082-receipt-projection-2.json.source",
+      "bytes": 14869,
+      "sha256": "b5331ce876e140d37c0033eea29ac4cd1bace3d1816c38bb6d1df73bfe7d4e47"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_admission.py",
+      "snapshot": "083-test_admission.py.source",
+      "bytes": 11082,
+      "sha256": "01c670616d588746ae0a5a42481c5e66d0fedf457edbc99fccd629c383d56347"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_available_actions.py",
+      "snapshot": "084-test_available_actions.py.source",
+      "bytes": 6399,
+      "sha256": "504bcc2754795edb0e3f38fc39b05d3b77293a8bfbbffb60408820ef6a1e2bfa"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_bag_delivery.py",
+      "snapshot": "085-test_bag_delivery.py.source",
+      "bytes": 11937,
+      "sha256": "bde44eda592226d6fccf1b70215d0427671c5383404ea4d5395cb8bdbb947f77"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_cli.py",
+      "snapshot": "086-test_cli.py.source",
+      "bytes": 5201,
+      "sha256": "3af2be77ae6abfa2087c66e4da5db56fb63c9c7964611abe4971530d042a8297"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_delivery_boundaries.py",
+      "snapshot": "087-test_delivery_boundaries.py.source",
+      "bytes": 7703,
+      "sha256": "54f9de6dd2d89a58745fd09b8ce84cc4b0e471d50eea814160b47789462623b7"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_delivery_hardening.py",
+      "snapshot": "088-test_delivery_hardening.py.source",
+      "bytes": 34924,
+      "sha256": "86fcbb92bdbe8d4b8ffa14b5445694c7d937678b76924335128731be771e3945"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_delivery_native_io.py",
+      "snapshot": "089-test_delivery_native_io.py.source",
+      "bytes": 5732,
+      "sha256": "2fb2ca7a828a0a743fb429eebb932614a648cb21df618158a73acacbeec97f6a"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_delivery_recovery.py",
+      "snapshot": "090-test_delivery_recovery.py.source",
+      "bytes": 20304,
+      "sha256": "d9a1db9a907b787d6f7608854cdd46b6916c9b3ae86b2f5770e9e9d60c6e87c6"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_documents.py",
+      "snapshot": "091-test_documents.py.source",
+      "bytes": 12666,
+      "sha256": "fced51d38427e5ca5ba1dba00d80e5cd3e546a3ca2b1b503975495511a45b423"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_fairy_stage_packets.py",
+      "snapshot": "092-test_fairy_stage_packets.py.source",
+      "bytes": 9197,
+      "sha256": "413a00aa6f523a36548739555a14b352422f58baf8a6696885b2f0c16c07f4b6"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_initial_agreement.py",
+      "snapshot": "093-test_initial_agreement.py.source",
+      "bytes": 4600,
+      "sha256": "a2bffa71d7c8ab78394795c36ac9a9bfdf13ed8fa23c887188c9b8e7e30d7526"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_library.py",
+      "snapshot": "094-test_library.py.source",
+      "bytes": 7299,
+      "sha256": "ab98a95ea831b1aaaabeacc19405f876be3e049560c99761a49cfd1774e68af7"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_maintenance.py",
+      "snapshot": "095-test_maintenance.py.source",
+      "bytes": 14203,
+      "sha256": "e81af56d9d23c46094685adba98bdefa8fecb6d5e85d91c550693bf79b8af758"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_member_snapshot_contracts.py",
+      "snapshot": "096-test_member_snapshot_contracts.py.source",
+      "bytes": 17000,
+      "sha256": "853f09c4fbd00d2e3aa7833f69bd03994e9d8e6e616ebd58fb94b2f54d6d50f9"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_model_recovery.py",
+      "snapshot": "097-test_model_recovery.py.source",
+      "bytes": 7526,
+      "sha256": "0bee463c727df7d5f50fb56cd03637d7dab466ce67011cee0c40fb6b4bdf2028"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_presentation.py",
+      "snapshot": "098-test_presentation.py.source",
+      "bytes": 13344,
+      "sha256": "2a009ce74b187d806986a220e9b90de08fd5b8f93885e8ab8084c53e5912b471"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_contracts.py",
+      "snapshot": "099-test_process_contracts.py.source",
+      "bytes": 19978,
+      "sha256": "7bf90286a504bdfa7e5ac2f68d3e9e13ff06eac75c4eaee40c2cfcabe7d2fe1d"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_receipt_golden.py",
+      "snapshot": "100-test_receipt_golden.py.source",
+      "bytes": 2219,
+      "sha256": "9f30f7034a72bd385beaa1694a8535891ca34fb8110969901ac377e7b283102a"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_reconciliation.py",
+      "snapshot": "101-test_reconciliation.py.source",
+      "bytes": 12874,
+      "sha256": "052beed93d4cb77e34af61edf78a12ff1d559717bd2ac58462de33f0ad023f10"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_resource_limits.py",
+      "snapshot": "102-test_resource_limits.py.source",
+      "bytes": 3307,
+      "sha256": "da635677d346c4dec17c510f9fd7950ddca1c562c84d33dd1283b3a277806dd1"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_resource_policy.py",
+      "snapshot": "103-test_resource_policy.py.source",
+      "bytes": 7959,
+      "sha256": "84078193767136fc72fe0e27a528cdbed7d7391f9af7e1378c609a661d78d148"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_review_contracts.py",
+      "snapshot": "104-test_review_contracts.py.source",
+      "bytes": 9172,
+      "sha256": "958d5928099159c4345a25b44b8754cfb6864486ee18981b84e6ac520ffc7ad9"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_rework_contracts.py",
+      "snapshot": "105-test_rework_contracts.py.source",
+      "bytes": 15305,
+      "sha256": "4b016e76805867134a01c95dd561d869cfed6005d6499984268ba49669568270"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_search_contracts.py",
+      "snapshot": "106-test_search_contracts.py.source",
+      "bytes": 11736,
+      "sha256": "7da8508707444b1928a23eca5eabede80a1fadb8d0c7f4041919db238a1b49db"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_search_preparation.py",
+      "snapshot": "107-test_search_preparation.py.source",
+      "bytes": 11232,
+      "sha256": "b980aa165a92edd5eec6cafe0625b357ec5b07ec2e8511b5705add2124975de6"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_sqlite_runtime.py",
+      "snapshot": "108-test_sqlite_runtime.py.source",
+      "bytes": 4931,
+      "sha256": "13758916142a7864b56b9dbddfb5df5bf6e5b31c0a127bd57aebbc21b396d2a1"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_storage_errors.py",
+      "snapshot": "109-test_storage_errors.py.source",
+      "bytes": 3866,
+      "sha256": "9986f3f0a89557ab8e95cc035c7ad5c50da9f31a0baa96ecee591e663649c5ee"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_store_admission.py",
+      "snapshot": "110-test_store_admission.py.source",
+      "bytes": 4195,
+      "sha256": "570b7b7ae72762e86b0b8da27aef6c534b46a3ff1c41a05a7b0d88f8149f1ce1"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_tool_contracts.py",
+      "snapshot": "111-test_tool_contracts.py.source",
+      "bytes": 18483,
+      "sha256": "d64e2b8fa17bcfb03e931f0e65618e38459acea423c47d7102b3375aaffeefd0"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_workshop.py",
+      "snapshot": "112-test_workshop.py.source",
+      "bytes": 16261,
+      "sha256": "04cb952932c9afd7593ab3b38c84aa5a5682e7b5c5f5274463878c0aa6c35cc5"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/viewer_static/THIRD_PARTY_NOTICES.txt",
+      "snapshot": "113-THIRD_PARTY_NOTICES.txt.source",
+      "bytes": 6327,
+      "sha256": "1a1c3c1d3e54cf195f2d2eb0572d1a2be94c06d2cf675b9f1c17570501bead87"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/viewer_static/cytoscape.min.js",
+      "snapshot": "114-cytoscape.min.js.source",
+      "bytes": 442752,
+      "sha256": "71fa9ebec21a7ca2c40cff6aacc30d1f6464e363662ad4b2c197e1adc770cd94"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/viewer_static/manifest.json",
+      "snapshot": "115-manifest.json.source",
+      "bytes": 1141,
+      "sha256": "387bf3530d3122b5e3e5ba164a7670818324bf34b6af360f7fcdbbaabcd57ec4"
+    },
+    {
+      "path": "skills/fairy/scripts/requirements-runtime.lock",
+      "snapshot": "116-requirements-runtime.lock.source",
+      "bytes": 12251,
+      "sha256": "5c526e4488cc62bee721a71cf6c401e03eeb9186e19709446c56edd8f2dc97bd"
+    }
+  ],
+  "independent_input": {
+    "manifest": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-review-input-r1-v4/manifest.json",
+    "sha256": "1fb2cc366e49137cad2c822331068e089e4987006887a28eebf066c2691271e5",
+    "sources": 496,
+    "raw_attachments": 60,
+    "source_and_snapshot_and_attachment_guard": "all matched current at this capture"
+  },
+  "independent_result": "S0-E01–09 9/9; seven steps7/7; six findings closed (3medium3minor), two observations and READ-TIMING-01 kept",
+  "recording": "Sole recorder postreview receipt and five current snapshots included; user gate remains pending, no S1 action started",
+  "limits": "Uncommitted working-source copies and SHA pointers, not Git blob freeze or user authorization. Notes excluded to avoid capture cycles. Full source/byte inventory and raw availability limits remain in independent input/report."
+}

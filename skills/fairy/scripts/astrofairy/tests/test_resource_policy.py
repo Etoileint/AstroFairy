@@ -13,17 +13,26 @@ from astrofairy.tests._support import ROOT, WorkshopTest
 class ResourcePolicyTests(WorkshopTest):
     def test_default_task_can_complete_after_more_than_sixteen_work_calls(self) -> None:
         task = self.workshop.start("Prepare a sourced brief through several bounded steps")
+        self.prepare_task(task)
         for index in range(18):
-            request = self.workshop.submit(task, {"op": "request", "purpose": f"Analyze section {index}"})
+            request = self.workshop.submit(
+                task,
+                {
+                    "op": "request",
+                    "purpose": f"Analyze section {index}",
+                    "expected_context": self.workshop.state(task).context,
+                },
+            )
             output = self.workshop.submit(
                 task, {"op": "report", "call": request["call"], "text": f"Section {index}: observed facts"}
-            )
+            )["outputs"][0]
         self.publish(task, [output])
         self.assertEqual(self.finish(task)["outcome"], "complete")
 
     def test_task_freezes_policy_and_reports_warning_without_stopping_work(self) -> None:
         policy = ResourcePolicy(work_calls=4, warning_calls=2)
         task = self.workshop.start("Use an explicitly bounded resource policy", resources=policy)
+        self.prepare_task(task)
         for _ in range(2):
             self.produce(task, publish=False)
         with Workshop(self.home) as reopened:
@@ -41,9 +50,19 @@ class ResourcePolicyTests(WorkshopTest):
             "Read context without spending work calls",
             resources=ResourcePolicy(work_calls=1, warning_calls=1),
         )
-        self.workshop.invoke(task, "content.read", {"ref": "0" * 64})
-        self.workshop.invoke(task, "content.read", {"ref": "1" * 64})
-        result = self.workshop.invoke(task, "text.write", {"path": "result.md", "text": "usable"})
+        self.prepare_task(task)
+        self.workshop.invoke(
+            task, "content.read", {"ref": "0" * 64}, expected_context=self.workshop.state(task).context
+        )
+        self.workshop.invoke(
+            task, "content.read", {"ref": "1" * 64}, expected_context=self.workshop.state(task).context
+        )
+        result = self.workshop.invoke(
+            task,
+            "text.write",
+            {"path": "result.md", "text": "usable"},
+            expected_context=self.workshop.state(task).context,
+        )
         self.assertEqual(result["status"], "ok")
         resource = self.workshop.next(task)["resources"]
         self.assertEqual((resource["used_calls"], resource["free_calls"]), (1, 2))
@@ -51,25 +70,62 @@ class ResourcePolicyTests(WorkshopTest):
 
     def test_content_read_ceiling_is_24576_characters(self) -> None:
         task = self.workshop.start("Read a long source in one request")
+        self.prepare_task(task)
         output = self.produce(task)
-        accepted = self.workshop.invoke(task, "content.read", {"ref": output["ref"], "limit": 24576})
+        accepted = self.workshop.invoke(
+            task,
+            "content.read",
+            {"ref": output["ref"], "limit": 24576},
+            expected_context=self.workshop.state(task).context,
+        )
         self.assertEqual(accepted["status"], "ok")
         with self.assertRaises(FairyError):
-            self.workshop.invoke(task, "content.read", {"ref": output["ref"], "limit": 24577})
+            self.workshop.invoke(
+                task,
+                "content.read",
+                {"ref": output["ref"], "limit": 24577},
+                expected_context=self.workshop.state(task).context,
+            )
         resource = self.workshop.next(task)["resources"]
         self.assertEqual((resource["used_calls"], resource["free_calls"]), (1, 1))
 
     def test_questions_remain_sequential_without_a_lifetime_quota(self) -> None:
         task = self.workshop.start("Clarify a changing brief")
+        self.prepare_task(task)
         for index in range(6):
             self.workshop.submit(
-                task, {"op": "ask", "question": f"Choose direction {index}", "recommendation": "Use A"}
+                task,
+                {
+                    "op": "ask",
+                    "question": f"Choose direction {index}",
+                    "recommendation": "Use A",
+                    "action": "open",
+                },
             )
             with self.assertRaises(FairyError):
                 self.workshop.submit(
-                    task, {"op": "ask", "question": "An overlapping question", "recommendation": "Use A"}
+                    task,
+                    {
+                        "op": "ask",
+                        "question": "An overlapping question",
+                        "recommendation": "Use A",
+                        "action": "open",
+                    },
                 )
-            self.workshop.submit(task, {"op": "answer", "text": "Use A"})
+            self.workshop.submit(
+                task,
+                {
+                    "op": "answer",
+                    "text": "Use A",
+                    "kind": "context",
+                    "message_id": "fixture-input-" + str(self.workshop.state(task).seq),
+                    **(
+                        {"reply_to": self.workshop.state(task).question["ref"]}
+                        if self.workshop.state(task).question is not None
+                        else {}
+                    ),
+                },
+            )
         self.produce(task)
         self.assertEqual(self.finish(task)["outcome"], "complete")
 
@@ -111,9 +167,24 @@ class ResourcePolicyTests(WorkshopTest):
 
     def test_final_limit_preserves_reporting_and_honest_partial_delivery(self) -> None:
         task = self.workshop.start("Bounded work", resources=ResourcePolicy(work_calls=1, warning_calls=1))
-        request = self.workshop.submit(task, {"op": "request", "purpose": "One useful result"})
+        self.prepare_task(task)
+        request = self.workshop.submit(
+            task,
+            {
+                "op": "request",
+                "purpose": "One useful result",
+                "expected_context": self.workshop.state(task).context,
+            },
+        )
         with self.assertRaises(FairyError) as caught:
-            self.workshop.submit(task, {"op": "request", "purpose": "Exceed the limit"})
+            self.workshop.submit(
+                task,
+                {
+                    "op": "request",
+                    "purpose": "Exceed the limit",
+                    "expected_context": self.workshop.state(task).context,
+                },
+            )
         self.assertEqual(caught.exception.code, "budget")
         self.workshop.submit(task, {"op": "report", "call": request["call"], "text": "Captured result"})
         state = self.workshop.state(task)
@@ -163,6 +234,7 @@ class ResourcePolicyTests(WorkshopTest):
                         "criteria": packet["criteria"],
                         "reason": "Attempt to enlarge the fixed resource policy",
                         "resources": ResourcePolicy(work_calls=10000).snapshot(),
+                        "expected_agreement": reopened.state(task).agreement,
                     },
                 )
             self.assertEqual(reopened.next(task)["seq"], packet["seq"])

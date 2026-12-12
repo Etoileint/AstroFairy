@@ -20,6 +20,11 @@ from astrofairy._contracts import SchemaContract, canonical
 from astrofairy._limits import LIMITS
 from astrofairy._maintenance import backup_state
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from dev._process_fixtures import ready  # noqa: E402 - standalone development entry resolves its own package.
+
 MiB = 1024 * 1024
 
 
@@ -53,16 +58,21 @@ def _result(elapsed_seconds: float, home: Path, **extra: Any) -> dict[str, Any]:
     }
 
 
+def _invoke(workshop: Workshop, task: str, capability: str, parameters: dict[str, Any]) -> dict[str, Any]:
+    return workshop.invoke(task, capability, parameters, expected_context=workshop.state(task).context)
+
+
 def _capture(root: Path) -> dict[str, Any]:
     with tempfile.TemporaryDirectory(dir=root) as temporary:
         home = Path(temporary) / "state"
         size = int(os.environ["FAIRY_MEASURE_BYTES"])
         with Workshop(home) as workshop:
             task = workshop.start("Measure one streamed capture")
+            ready(workshop, task)
             workspace = Path(workshop.next(task)["workspace"])
             _file(workspace / "payload.bin", size)
             started = time.perf_counter()
-            observed = workshop.invoke(task, "file.capture", {"path": "payload.bin"})
+            observed = _invoke(workshop, task, "file.capture", {"path": "payload.bin"})
             elapsed = time.perf_counter() - started
             if observed["status"] != "ok":
                 raise RuntimeError(observed)
@@ -80,6 +90,7 @@ def _aggregate(root: Path) -> dict[str, Any]:
         home = Path(temporary) / "state"
         with Workshop(home) as workshop:
             task = workshop.start("Measure aggregate streamed capture")
+            ready(workshop, task)
             workspace = Path(workshop.next(task)["workspace"])
             timings = []
             total = 0
@@ -87,7 +98,7 @@ def _aggregate(root: Path) -> dict[str, Any]:
                 source = workspace / f"payload-{index}.bin"
                 _file(source, size)
                 started = time.perf_counter()
-                observed = workshop.invoke(task, "file.capture", {"path": source.name})
+                observed = _invoke(workshop, task, "file.capture", {"path": source.name})
                 elapsed = time.perf_counter() - started
                 if observed["status"] != "ok":
                     raise RuntimeError(observed)
@@ -109,6 +120,7 @@ def _full_aggregate(root: Path) -> dict[str, Any]:
         home = Path(temporary) / "state"
         with Workshop(home) as workshop:
             task = workshop.start("Measure the full task aggregate boundary")
+            ready(workshop, task)
             workspace = Path(workshop.next(task)["workspace"])
             timings = []
             total = 0
@@ -116,7 +128,7 @@ def _full_aggregate(root: Path) -> dict[str, Any]:
                 source = workspace / f"payload-{index}.bin"
                 _file(source, 256 * MiB, index + 1)
                 started = time.perf_counter()
-                observed = workshop.invoke(task, "file.capture", {"path": source.name})
+                observed = _invoke(workshop, task, "file.capture", {"path": source.name})
                 elapsed = time.perf_counter() - started
                 if observed["status"] != "ok":
                     raise RuntimeError(observed)
@@ -124,7 +136,7 @@ def _full_aggregate(root: Path) -> dict[str, Any]:
                 timings.append({"bytes": 256 * MiB, "capture_seconds": round(elapsed, 3)})
             over = workspace / "one-byte-over.bin"
             over.write_bytes(b"z")
-            rejected = workshop.invoke(task, "file.capture", {"path": over.name})
+            rejected = _invoke(workshop, task, "file.capture", {"path": over.name})
             return _result(
                 sum(item["capture_seconds"] for item in timings),
                 home,
@@ -140,14 +152,16 @@ def _normal_calls(root: Path) -> dict[str, Any]:
         home = Path(temporary) / "state"
         with Workshop(home) as workshop:
             task = workshop.start("Measure ordinary repeated work and free reads")
+            ready(workshop, task)
             started = time.perf_counter()
-            first = workshop.invoke(task, "text.write", {"path": "note-0.md", "text": "note"})
+            first = _invoke(workshop, task, "text.write", {"path": "note-0.md", "text": "note"})
             for index in range(1, 24):
-                observed = workshop.invoke(task, "text.write", {"path": f"note-{index}.md", "text": "note"})
+                observed = _invoke(workshop, task, "text.write", {"path": f"note-{index}.md", "text": "note"})
                 if observed["status"] != "ok":
                     raise RuntimeError(observed)
             for index in range(40):
-                observed = workshop.invoke(
+                observed = _invoke(
+                    workshop,
                     task,
                     "content.read",
                     {"ref": first["outputs"][0]["ref"], "offset": index, "limit": 1},
@@ -181,7 +195,7 @@ def _schema(root: Path) -> dict[str, Any]:
         try:
             SchemaContract({**base, "description": "x" * LIMITS.schema_bytes})
         except FairyError as exc:
-            rejected = {"code": exc.code}
+            rejected: dict[str, str | None] = {"code": exc.code}
         else:
             rejected = {"code": None}
         return {
@@ -216,10 +230,10 @@ def _lock(root: Path) -> dict[str, Any]:
             worker.start()
             time.sleep(0.05)
             started = time.perf_counter()
-            second.execute("CREATE TABLE IF NOT EXISTS lock_probe(value INTEGER)")
+            second.execute("BEGIN IMMEDIATE")
             waited = time.perf_counter() - started
             worker.join()
-            second.execute("DROP TABLE IF EXISTS lock_probe")
+            second.execute("ROLLBACK")
             return {
                 "wait_seconds": round(waited, 3),
                 "busy_timeout_seconds": LIMITS.sqlite_busy_seconds,
@@ -237,7 +251,8 @@ def _backup(root: Path) -> dict[str, Any]:
         with Workshop(home) as workshop:
             for index in range(3):
                 task = workshop.start(f"Measure backup growth {index}")
-                observed = workshop.invoke(task, "text.write", {"path": "body.md", "text": payload})
+                ready(workshop, task)
+                observed = _invoke(workshop, task, "text.write", {"path": "body.md", "text": payload})
                 if observed["status"] != "ok":
                     raise RuntimeError(observed)
         target = Path(temporary) / "backup"

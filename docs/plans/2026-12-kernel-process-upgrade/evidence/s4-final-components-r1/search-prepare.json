@@ -1,0 +1,23 @@
+{
+  "step_id": "S4.01-06 affected component",
+  "name": "search-prepare",
+  "source_inventory": "sources.json",
+  "input_inventory": "commands.json; approved MC4/S4 in s3-preimplementation plus current task",
+  "argv": [
+    "<project>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "dev.run_tests",
+    "skills/fairy/scripts/astrofairy/tests",
+    "skills/fairy/scripts",
+    "test_search_preparation.py"
+  ],
+  "environment": "environment.json",
+  "started_at": "2026-12-10T09:55:55.902898+00:00",
+  "ended_at": "2026-12-10T09:56:14.881314+00:00",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_competing_preparations_serialize_on_one_cache (astrofairy.tests.test_search_preparation.SearchPreparationTests.test_competing_preparations_serialize_on_one_cache) ... ok\ntest_doctor_observations_are_layered_and_read_only (astrofairy.tests.test_search_preparation.SearchPreparationTests.test_doctor_observations_are_layered_and_read_only) ... ok\ntest_each_consumed_file_is_required (astrofairy.tests.test_search_preparation.SearchPreparationTests.test_each_consumed_file_is_required) ... ok\ntest_empty_prepare_and_refresh_share_one_service (astrofairy.tests.test_search_preparation.SearchPreparationTests.test_empty_prepare_and_refresh_share_one_service) ... ok\ntest_explicit_refresh_result_survives_filters_without_matches (astrofairy.tests.test_search_preparation.SearchPreparationTests.test_explicit_refresh_result_survives_filters_without_matches) ... ok\ntest_missing_or_mismatched_dependency_metadata_is_reported_separately (astrofairy.tests.test_search_preparation.SearchPreparationTests.test_missing_or_mismatched_dependency_metadata_is_reported_separately) ... ok\ntest_missing_path_dependency_keeps_model_observation_unchecked (astrofairy.tests.test_search_preparation.SearchPreparationTests.test_missing_path_dependency_keeps_model_observation_unchecked) ... ok\ntest_six_consumed_files_are_verified_on_every_explicit_check (astrofairy.tests.test_search_preparation.SearchPreparationTests.test_six_consumed_files_are_verified_on_every_explicit_check) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 18.204s\n\nOK\n",
+  "source_unchanged": true,
+  "limits": "Executor observation at exact source; not independent acceptance or user gate. Old failed/unknown observations remain."
+}

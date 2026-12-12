@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "recorded_at": "2026-12-12T02:41:35.191745+00:00",
+  "scope": "One pre-checkout Windows runner Git core.longpaths preparation step; no product, tool pin, support promise or local/global machine setting change",
+  "before_workflow_sha256": "a04a981125fc4c02ddb7347d06a7453d47f5f7a20a032f202e9101c1ddb2e548",
+  "longest_initial_relative_path_chars": 256,
+  "initial_relative_paths_over_230": 66,
+  "rationale": "Current source filenames plus normal Windows workspace prefix exceed traditional path length. Pinned checkout sources do not set longpaths and its auth helper copies existing global git config before temporary HOME. Configure only the ephemeral Windows runner before checkout.",
+  "validation": {
+    "argv": [
+      ".tools/actionlint-1.7.12/actionlint",
+      "-color=false",
+      ".github/workflows/check.yml"
+    ],
+    "exit": 0,
+    "binary_sha256": "ac0323433c2853ec3fb978c611430c5b3dc5d43c58d1a1ec031b00ab572beb60",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native_windows_ci": "not_run_local_preparation_only"
+  },
+  "files": [
+    {
+      "source": ".github/workflows/check.yml",
+      "snapshot": ".evaluation/release-preparation-20261212/review-input-workflow-v1/check.yml",
+      "bytes": 1473,
+      "sha256": "057ffb15e5e10c56c1060b8729a8dacf8f7f78484a462ccb3c7bb2a94bf83e34"
+    },
+    {
+      "source": "prepared primary authority metadata: checkout-authority/manifest.json",
+      "snapshot": ".evaluation/release-preparation-20261212/checkout-authority/manifest.json",
+      "bytes": 808,
+      "sha256": "e11aae8d9bb4b2ed320462c97469f7dee9cf1ddac01f1e88719406b54535a474"
+    },
+    {
+      "source": "prepared primary authority metadata: checkout-authority/git-auth-helper.ts",
+      "snapshot": ".evaluation/release-preparation-20261212/checkout-authority/git-auth-helper.ts",
+      "bytes": 21925,
+      "sha256": "5cd92240cd3e51b4e2be5b14d1df84ac314c427c5d0980b13b45d622998db430"
+    },
+    {
+      "source": "prepared primary authority metadata: checkout-authority/git-source-provider.ts",
+      "snapshot": ".evaluation/release-preparation-20261212/checkout-authority/git-source-provider.ts",
+      "bytes": 12701,
+      "sha256": "aaad769029fde263ba2c9fd26287ada2eed4d7d0c89676a04b78c0bfd52dc7a2"
+    },
+    {
+      "source": "prepared primary authority metadata: checkout-authority/git-command-manager.ts",
+      "snapshot": ".evaluation/release-preparation-20261212/checkout-authority/git-command-manager.ts",
+      "bytes": 21381,
+      "sha256": "39ba33fed160031cca20f6481fc25e65803cbf4c0a711ce9604ac0d139e3e7e0"
+    },
+    {
+      "source": "prepared primary authority metadata: actionlint-authority/manifest.json",
+      "snapshot": ".evaluation/release-preparation-20261212/actionlint-authority/manifest.json",
+      "bytes": 1034,
+      "sha256": "27ba46546f1c5ea7d2ab55a659d7696369cbc5e5d2fa4d9fe1461079ed54540d"
+    }
+  ]
+}

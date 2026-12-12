@@ -2,212 +2,120 @@ from __future__ import annotations
 
 import argparse
 import json
-import shutil
+import sys
 from pathlib import Path
 from typing import Any
 
-from astrofairy import Workshop
+from astrofairy import GraphRead, Workshop
 from astrofairy._maintenance import audit_state, backup_state, restore_state
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
-def _produce(workshop: Workshop, task: str, text: str, path: str) -> dict[str, Any]:
-    call = workshop.submit(task, {"op": "request", "purpose": f"Produce {path}"})
-    return workshop.submit(task, {"op": "report", "call": call["call"], "text": text, "path": path})
-
-
-def _member(output: dict[str, Any], role: str) -> dict[str, Any]:
-    return {
-        "ref": output["ref"],
-        "path": output["path"],
-        "bytes": output["bytes"],
-        "media_type": output["media_type"],
-        "role": role,
-    }
-
-
-def _complete(workshop: Workshop, task: str) -> dict[str, Any]:
-    workshop.submit(task, {"op": "check"})
-    workshop.submit(
-        task,
-        {
-            "op": "review",
-            "criterion": "goal",
-            "verdict": "pass",
-            "basis": "Recovery fixture content satisfies the stated task",
-        },
-    )
-    return workshop.submit(task, {"op": "close", "outcome": "complete"})
+from dev._process_fixtures import finish, produce, publish, ready  # noqa: E402 - standalone development entry resolves its own package.
 
 
 def _build(source: Path) -> dict[str, Any]:
-    workshop = Workshop(source)
-    first = workshop.start(
-        "Keep two historical snapshots",
-        spec={
-            "criteria": [
-                {"id": "goal", "description": "Relevant", "checker": "semantic"},
-                {"id": "usable", "description": "Nonempty", "checker": "nonempty", "scope": "collection"},
-            ],
-            "required_roles": ["report"],
-        },
-    )
-    one = _produce(workshop, first, "First version", "report.md")
-    workshop.submit(first, {"op": "publish", "members": [_member(one, "report")]})
-    two = _produce(workshop, first, "Second version", "report.md")
-    data = _produce(workshop, first, "a,1\nb,2\n", "data/table.csv")
-    workshop.submit(first, {"op": "publish", "members": [_member(two, "report"), _member(data, "data")]})
-    first_delivery = _complete(workshop, first)
-
-    second = workshop.start(
-        "Keep a nested delivery",
-        spec={
-            "criteria": [
-                {"id": "goal", "description": "Relevant", "checker": "semantic"},
-                {"id": "usable", "description": "Nonempty", "checker": "nonempty", "scope": "collection"},
-            ],
-            "required_roles": ["report"],
-        },
-    )
-    nested = _produce(workshop, second, "Nested notes", "notes/summary.md")
-    workshop.submit(second, {"op": "publish", "members": [_member(nested, "report")]})
-    second_delivery = _complete(workshop, second)
-
-    asset_package = {
-        "name": "recovery-guide",
-        "scope": "personal",
-        "kind": "guide",
-        "summary": "Recovery fixture guide",
-        "tags": ["recovery"],
-        "content": "Keep captured bytes and historical snapshots.",
-        "evidence": [{"source": f"task:{first}", "note": "Recovery fixture"}],
-    }
-    asset = workshop.library.propose(asset_package)
-    validation = workshop.validation_task(asset)
-    workshop.submit(validation, {"op": "check"})
-    workshop.submit(
-        validation,
-        {
-            "op": "review",
-            "criterion": "asset-fitness",
-            "verdict": "pass",
-            "basis": "Recovery fixture validated through the real adoption policy",
-        },
-    )
-    workshop.submit(validation, {"op": "close", "outcome": "complete"})
-    workshop.library.adopt(asset, validation, "stable")
-    validation_delivery = workshop.deliver(validation)
-    expected = {
-        first: {
-            "snapshots": [item["ref"] for item in workshop.state(first).snapshots],
-            "files": {name: Path(path).read_bytes() for name, path in first_delivery["files"].items()},
-        },
-        second: {
-            "snapshots": [item["ref"] for item in workshop.state(second).snapshots],
-            "files": {name: Path(path).read_bytes() for name, path in second_delivery["files"].items()},
-        },
-        validation: {
-            "snapshots": [item["ref"] for item in workshop.state(validation).snapshots],
-            "files": {name: Path(path).read_bytes() for name, path in validation_delivery["files"].items()},
-        },
-    }
-    result = {
-        "tasks": [first, second, validation],
-        "snapshots": [
-            workshop.state(first).snapshots,
-            workshop.state(second).snapshots,
-            workshop.state(validation).snapshots,
-        ],
-        "deliveries": [first_delivery, second_delivery, validation_delivery],
-        "asset": asset,
-        "asset_status": workshop.library.status(asset),
-        "expected": expected,
-    }
-    workshop.store.close()
-    return result
+    expected = {}
+    with Workshop(source) as workshop:
+        for index in range(2):
+            task = workshop.start("Preserve exact retained delivery snapshots")
+            ready(workshop, task)
+            first = produce(workshop, task, "First version", "report.md")
+            publish(workshop, task, [first])
+            second = produce(workshop, task, "Second version", "report.md")
+            nested = produce(workshop, task, "Nested data", "data/nested.txt")
+            publish(workshop, task, [second, nested])
+            delivery = finish(workshop, task)
+            expected[task] = {
+                "snapshots": [item["ref"] for item in workshop.state(task).snapshots],
+                "files": {name: Path(path).read_bytes() for name, path in delivery["files"].items()},
+                "index": index,
+            }
+        ref = workshop.library.propose(
+            {
+                "name": "recovery-guide",
+                "scope": "personal",
+                "kind": "guide",
+                "summary": "Preserve exact recorded source bytes",
+                "tags": ["recovery"],
+                "content": "Use original snapshot identities during recovery.",
+                "evidence": [
+                    {
+                        "id": "fixture",
+                        "type": "external",
+                        "source": "Controlled recovery fixture",
+                        "note": "Not a human validation claim",
+                    }
+                ],
+            }
+        )
+        validation = workshop.validation_task(ref)
+        ready(workshop, validation)
+        finish(workshop, validation, "asset-fitness")
+        workshop.library.adopt(ref, validation, "stable")
+        return {
+            "expected": expected,
+            "asset": ref,
+            "validation": validation,
+            "store": workshop.store.store_id,
+        }
 
 
-def _verify(
-    source: Path, backup: Path, restored: Path, expected: dict[str, dict[str, Any]]
-) -> dict[str, Any]:
+def verify(root: Path) -> dict[str, Any]:
+    root.mkdir(parents=True, exist_ok=False)
+    source, backup, restored = (root / name for name in ("source", "backup", "restored"))
+    built = _build(source)
     before = audit_state(source)
     backup_result = backup_state(source, backup)
     restored_result = restore_state(backup, restored)
     after = audit_state(restored)
-    workshop = Workshop(restored)
     checked = []
-    try:
-        for task in _task_ids(workshop):
+    with Workshop(restored) as workshop:
+        if workshop.store.store_id != built["store"]:
+            raise RuntimeError("Recovery changed the declared store identity")
+        for task, expected in built["expected"].items():
             state = workshop.state(task)
             delivery = workshop.deliver(task)
             files = {name: Path(path).read_bytes() for name, path in delivery["files"].items()}
-            target = expected[task]
-            if [snapshot["ref"] for snapshot in state.snapshots] != target["snapshots"]:
-                raise RuntimeError(f"Snapshot identity changed after restore: {task}")
-            if files != target["files"]:
-                raise RuntimeError(f"Delivered bytes changed after restore: {task}")
-            checked.append(
-                {
-                    "task": task,
-                    "snapshots": target["snapshots"],
-                    "delivery_seq": delivery["seq"],
-                    "files": sorted(files),
-                    "bytes": {name: len(data) for name, data in sorted(files.items())},
-                }
-            )
-        return {
-            "before": before,
-            "backup": backup_result,
-            "restored": restored_result,
-            "after": after,
-            "tasks": checked,
-            "asset_status": workshop.library.status(_asset_ref(workshop)),
-        }
-    finally:
-        workshop.store.close()
-
-
-def _task_ids(workshop: Workshop) -> list[str]:
-    rows = workshop.store.connection.execute("SELECT DISTINCT task FROM events ORDER BY task").fetchall()
-    return [str(row[0]) for row in rows]
-
-
-def _asset_ref(workshop: Workshop) -> str:
-    row = workshop.store.connection.execute(
-        "SELECT ref FROM assets WHERE name = 'recovery-guide' ORDER BY rowid DESC LIMIT 1"
-    ).fetchone()
-    if row is None:
-        raise RuntimeError("Recovery asset is absent")
-    return str(row[0])
+            if [item["ref"] for item in state.snapshots] != expected["snapshots"] or files != expected[
+                "files"
+            ]:
+                raise RuntimeError("Recovery changed original retained snapshots or delivered bytes")
+            with GraphRead.open(restored, task=task) as reader:
+                if reader.task_view().context != state.context:
+                    raise RuntimeError("Recovered graph and task projection disagree")
+            checked.append({"task": task, "snapshots": len(state.snapshots), "files": sorted(files)})
+        if workshop.library.status(built["asset"]) != "stable":
+            raise RuntimeError("Recovery changed the validated asset quality")
+    return {
+        "format": 1,
+        "status": "passed",
+        "before": before,
+        "backup": backup_result,
+        "restored": restored_result,
+        "after": after,
+        "tasks": checked,
+        "asset": built["asset"],
+        "validation": built["validation"],
+        "limits": "New synthetic homes; actual typed recovery, no model or native-agent session.",
+    }
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Back up and restore all retained snapshots and an asset")
-    parser.add_argument(
-        "--root",
-        type=Path,
-        default=Path(".evaluation/optimization-implementation/recovery-w07"),
+    parser = argparse.ArgumentParser(
+        description="Verify current typed backup and exact retained delivery recovery"
     )
+    parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     arguments = parser.parse_args(argv)
-    root = arguments.root
-    root.mkdir(parents=True, exist_ok=True)
-    source = root / "source"
-    backup = root / "backup"
-    restored = root / "restored"
-    for path in (source, backup, restored):
-        if path.exists():
-            shutil.rmtree(path)
-    built = _build(source)
-    result = {
-        "format": 1,
-        "source": str(source),
-        "original": {key: built[key] for key in ("tasks", "asset", "asset_status")},
-        "snapshot_counts": [len(item) for item in built["snapshots"]],
-        "verified": _verify(source, backup, restored, built["expected"]),
-    }
+    if arguments.out.exists() or arguments.root.exists():
+        raise FileExistsError("Recovery requires new fixture and result paths")
+    result = verify(arguments.root)
     arguments.out.parent.mkdir(parents=True, exist_ok=True)
-    arguments.out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+    with arguments.out.open("x", encoding="utf-8") as stream:
+        stream.write(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+    print("Typed recovery completed; inspect the bound result artifact")
     return 0
 
 

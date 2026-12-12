@@ -1,0 +1,49 @@
+{
+  "name": "native-workflow-owner",
+  "argv": [
+    "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "dev.run_tests",
+    "dev/tests",
+    ".",
+    "test_process_workflow.py"
+  ],
+  "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+  "environment": {
+    "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/python-cache",
+    "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/ruff-cache",
+    "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+    "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+    "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-logs",
+    "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2",
+    "ORT_DISABLE_TELEMETRY": "1",
+    "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/model-cache-no-real-model"
+  },
+  "real_model_opt_in_removed": false,
+  "inherited_model_cache_overridden_without_opening_external_path": false,
+  "source_inventory": {
+    "manifest_sha256": "7ea9a6d956de80cdd333a72931775eac53aa2bacd02be134bb7f63397bb3abdd",
+    "source_count": 393,
+    "snapshot_count": 393,
+    "live_snapshot_image_preflight": true,
+    "source_image_identity": "source-image-identity.json"
+  },
+  "started_at_utc": "2026-12-10T00:32:50.254179+00:00",
+  "ended_at_utc": "2026-12-10T00:32:51.378252+00:00",
+  "elapsed_seconds": 1.1241120179183781,
+  "timeout_seconds": 600,
+  "timed_out": false,
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_b_cv01_o02_missing_s003_cannot_pass_on_output_name_alone (dev.tests.test_process_workflow.ProcessWorkflowTests.test_b_cv01_o02_missing_s003_cannot_pass_on_output_name_alone) ... ok\ntest_complete_loading_and_step_bindings_pass (dev.tests.test_process_workflow.ProcessWorkflowTests.test_complete_loading_and_step_bindings_pass) ... ok\ntest_declared_requirements_cannot_shrink_the_frozen_policy (dev.tests.test_process_workflow.ProcessWorkflowTests.test_declared_requirements_cannot_shrink_the_frozen_policy) ... ok\ntest_installed_project_metadata_matches_source_version (dev.tests.test_process_workflow.ProcessWorkflowTests.test_installed_project_metadata_matches_source_version) ... ok\ntest_missing_role_or_template_or_original_receipt_fails_closed (dev.tests.test_process_workflow.ProcessWorkflowTests.test_missing_role_or_template_or_original_receipt_fails_closed) ... ok\ntest_nonexistent_section_or_range_endpoint_fails (dev.tests.test_process_workflow.ProcessWorkflowTests.test_nonexistent_section_or_range_endpoint_fails) ... ok\ntest_offline_viewer_guard_detects_js_or_embedded_notice_loss (dev.tests.test_process_workflow.ProcessWorkflowTests.test_offline_viewer_guard_detects_js_or_embedded_notice_loss) ... ok\ntest_original_method_drift_fails (dev.tests.test_process_workflow.ProcessWorkflowTests.test_original_method_drift_fails) ... ok\ntest_public_offline_check_does_not_claim_original_verification (dev.tests.test_process_workflow.ProcessWorkflowTests.test_public_offline_check_does_not_claim_original_verification) ... ok\ntest_receipt_outside_frozen_input_or_modified_source_fails (dev.tests.test_process_workflow.ProcessWorkflowTests.test_receipt_outside_frozen_input_or_modified_source_fails) ... ok\ntest_source_path_cannot_escape_or_redirect (dev.tests.test_process_workflow.ProcessWorkflowTests.test_source_path_cannot_escape_or_redirect) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.404s\n\nOK\n",
+  "module_origin_logs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-4-b7407e68ccac459cba25725a886f0588.json",
+      "sha256": "80e7125cb40baa510644a65440cf6a23aa09cb05ce429539bfc7afae9cfa244d"
+    }
+  ],
+  "limits": "Bounded own image/module sources and owned test/cache paths, not whole-host/native syscall or absolute subject/source identity proof. Historical ambient effects unknown; ORT flag is prospective only."
+}

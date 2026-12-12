@@ -1,0 +1,907 @@
+{
+  "artifact_type": "Actual bounded S2 R1 independent tool/evidence index",
+  "unit_identity": "/root/awm_intake_verifier",
+  "recorded_at_utc": "2026-12-10T23:50:52.897811+00:00",
+  "input_manifests": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/review-input-r1/manifest.json",
+      "bytes": 75045,
+      "sha256": "5ba282451db12b5a56bda025ae8f64af7651b677ebb4614fb0459bde779a3f81"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/review-task-supplement-r1/manifest.json",
+      "bytes": 508,
+      "sha256": "2a5f71b9c31181a6510e62f3af5baa7dfb2746c63bdfcbd85dafaca5965ee21e"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/review-cli-entry-supplement-r1/manifest.json",
+      "bytes": 767,
+      "sha256": "1ba8729292e0eb71c56219a9da7e5d2c228bd4950cecfcc4b8ba80c390abd4ca"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/review-environment-supplement-r1/manifest.json",
+      "bytes": 13764,
+      "sha256": "54e88649de43c66b473a424b2a139497e97e4952707548d01394f8920ce69ceb"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/next-scope-review-input-r1-v2/manifest.json",
+      "bytes": 3231,
+      "sha256": "cd5ffb7cd3fd4ec2489f737ad1d7e64caba5c2abb39dfb3a80147be120cf6d46"
+    }
+  ],
+  "complete_observed_host_receipts": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/substantive-tools.private.json",
+    "bytes": 252202,
+    "sha256": "342afc20e9a159755fbb1868d5a77742a977d1c018606d54dd1d228b02fa2a90"
+  },
+  "tools": [
+    {
+      "index": 0,
+      "chunk": "4026c0",
+      "exit": 0,
+      "session_id": null,
+      "action": "exec",
+      "host_started_at_utc": "2026-12-10T23:07:45.966Z",
+      "host_returned_at_utc": "2026-12-10T23:07:46.126Z",
+      "host_collected_at_utc": null,
+      "stored_command_sha256": "647065fd76f3797cd0769b5a1654234e2522b4f0a77049698b568e2759425d0a",
+      "command_public_projection": "python3 -B - <<'PY'\nfrom pathlib import Path,PurePosixPath\nimport hashlib,json,datetime\nE=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2');f=E/'review-input-r1/manifest.json';b=f.read_bytes();assert len(b)==75045 and hashlib.sha256(b).hexdigest()=='5ba282451db12b5a56bda025ae8f64af7651b677ebb4614fb0459bde779a3f81';m=json.loads(b);bad=[]\nfor x in m['files']:\n for key in ['path','snapshot']:q=PurePosixPath(x[key]);assert not q.is_absolute()and'..'not in q.parts\n for label,p in [('current',Path(x['path'])),('snapshot',f.parent/x['snapshot'])]:\n  z=p.read_bytes()\n  if len(z)!=x['bytes']or hashlib.sha256(z).hexdigest()!=x['sha256']:bad.append([label,x['path']])\nassert not bad,bad\nprint('ACTUAL_CURRENT_DUAL_IDENTITY',len(m['files']),datetime.datetime.now(datetime.UTC).isoformat());print('MANIFEST_FIELDS',{k:v for k,v in m.items()if k!='files'})\nfor x in m['files']:\n if Path(x['path']).name in ['review-task-r1.md','task.md']:\n  print('FULL_CURRENT_TASK',x['path']);print((f.parent/x['snapshot']).read_text())\nprint('EXACT_ALLOWED_PATHS',[x['path']for x in m['files']])\nPY",
+      "observed_output_sha256": "0505bba342e752c578b5296084a96dd77e3831286fc5b31263e0ac50ace73b6e",
+      "output_public_projection": "ACTUAL_CURRENT_DUAL_IDENTITY 253 2026-12-10T23:07:46.090879+00:00\nMANIFEST_FIELDS {'recorded_at_utc': '2026-12-10T23:07:10.431399+00:00', 'object': 'Actual affected S2 component R1, S2-C01-08; source/code/tool receipts, no parent verdict/old quality bodies'}\nFULL_CURRENT_TASK docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/task.md\n# Actual affected S2 Task-consumer revalidation\n\nAFKG-EX-DISCLOSURE-S2-001; exact approved [request](../disclosure-s1/next-execution-request-v2.json) and [original S2v5](../../artifacts/mechanical-v5/S2.md). Current phase execution; predecessor actual S1 accepted and bounded S2 action released by [user](user-approval.json). Original implementation retained; affected revalidation is part of completing S4.\n\n- **S2-C01**: Entry/source/provider/model/layout/numeric/old-home refusal preserved; exact v2 scope and one graph authority.\n- **S2-C02**: Actual TaskView agreement/plan AND DAG and local patch semantics on current model; no duplicate scheduler.\n- **S2-C03**: Current user-input/message/target/confirmation-epoch/idempotency and late corrections; Library controls never Task instructions or approval.\n- **S2-C04**: All actual listed work admission/context/original Call/recovery consumers; b\n[complete observed output at exact private receipt index]",
+      "complete_receipt": {
+        "ledger": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/substantive-tools.private.json",
+        "pointer": "/tools/0"
+      },
+      "limit": "Host truncation markers remain. Private authorized method body withheld, actualf044b9/identity locates it. Original root path aliases are labelled, not replayable absolute paths."
+    },
+    {
+      "index": 1,
+      "chunk": "3c3cb2",
+      "exit": 0,
+      "session_id": null,
+      "action": "exec",
+      "host_started_at_utc": "2026-12-10T23:08:09.113Z",
+      "host_returned_at_utc": "2026-12-10T23:08:09.272Z",
+      "host_collected_at_utc": null,
+      "stored_command_sha256": "8739f2e241cb690c66a1a357419103af9157db765d699b1b1694e26668b59a2f",
+      "command_public_projection": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport hashlib\np=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/review-task-r1.md');b=p.read_bytes();print('EXPLICIT_DISPATCH_TASK_IDENTITY',len(b),hashlib.sha256(b).hexdigest());print(b.decode())\nPY",
+      "observed_output_sha256": "6e5db8eeab4b9c1873fe2dfa43e3eac2fa53b623fc928bcf191d6e2a609c850d",
+      "output_public_projection": "EXPLICIT_DISPATCH_TASK_IDENTITY 3643 598f870a17393a2d7a2c076085db13fa490a1cd37b1a7e3d0a3a073b2727a37d\n# Actual affected S2 R1 independent review\n\nReview AFKG-EX-DISCLOSURE-S2-001 against task S2-C01–08 and original S2v5 seven steps/O07–09. User accepted actual finite S1 and explicitly released exact nextS2-v2 action. Original user-selected role unit/history retained: executor/root, verifier/root/awm_intake_verifier, sole recorder/root/awm_recorder, user arbiter; no fresh or statistical independence claim.\n\nUse finite manifest source/snapshot pairs plus own original method packages. Distinguish byte identity/AST effects/related-body/full-semantic reads and actual consumption. Do not follow unlisted references or read parent aggregate verdict/executor-receipt, canonical five, STATUS/run/notes/audit or previous whole quality report bodies. Previous S1 own metadata clarification is supplied explicitly: materialized runtime model identity is67458967984d1ebda7e2cbc84878d2716a7ff91f229d329b2585c5338cd1a8bf, raw canonical definition digest ac587... is different. Old frozen report not rewritten; current verification must judge actual accessor/current source. Parent hint/diagnostic provenance retained.\n\nAllowed actual targets (serial): test\n[complete observed output at exact private receipt index]",
+      "complete_receipt": {
+        "ledger": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/substantive-tools.private.json",
+        "pointer": "/tools/1"
+      },
+      "limit": "Host truncation markers remain. Private authorized method body withheld, actualf044b9/identity locates it. Original root path aliases are labelled, not replayable absolute paths."
+    },
+    {
+      "index": 2,
+      "chunk": "f044b9",
+      "exit": 0,
+      "session_id": null,
+      "action": "exec",
+      "host_started_at_utc": "2026-12-10T23:08:09.113Z",
+      "host_returned_at_utc": "2026-12-10T23:08:09.285Z",
+      "host_collected_at_utc": null,
+      "stored_command_sha256": "cf233da8bd049d3821c87111c7aa76ad2b72de46f2023a6010ac62e4c46f0d1a",
+      "command_public_projection": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport hashlib\nr=Path('<METHOD_ROOT_READ_ONLY>')\nfor q,a,b in [('.claude/skills/awm-verifier/SKILL.md',1,160),('.claude/skills/awm/FORMATS.md',250,279)]:\n p=r/q;v=p.read_bytes();print('ORIGINAL_METHOD_IDENTITY',q,len(v),hashlib.sha256(v).hexdigest());ls=v.decode().splitlines()\n for n in range(a,min(b,len(ls))+1):print(n,ls[n-1])\nPY",
+      "observed_output_sha256": "1893e19c1e23ad08956c28c5b6da64c60532a31357a577bba0e81eeab65b16b9",
+      "output_public_projection": "Authorized original verifier full and FORMATS250–279 actual semantic increment read. Private method body withheld; exact source identities and host chunk locate original.",
+      "complete_receipt": {
+        "ledger": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/substantive-tools.private.json",
+        "pointer": "/tools/2"
+      },
+      "limit": "Host truncation markers remain. Private authorized method body withheld, actualf044b9/identity locates it. Original root path aliases are labelled, not replayable absolute paths."
+    },
+    {
+      "index": 3,
+      "chunk": "6f811d",
+      "exit": 0,
+      "session_id": null,
+      "action": "exec",
+      "host_started_at_utc": "2026-12-10T23:09:09.944Z",
+      "host_returned_at_utc": "2026-12-10T23:09:10.146Z",
+      "host_collected_at_utc": null,
+      "stored_command_sha256": "ac8b5a8c5d42d550a90e3ed1e954438b33fa9afbeabb8ac2ad9052bea9b3a05b",
+      "command_public_projection": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,ast\nE=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2');f=E/'review-input-r1/manifest.json';m=json.l ... [complete stored command at exact private receipt index]",
+      "observed_output_sha256": "8e4bdb701be12d13651eb1f6e57ec970746f259dfbeb2f28212e086ef2d08eb1",
+      "output_public_projection": "CURRENT_SOURCE docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/before-sources.json\n{\n  \"recorded_at_utc\": \"2026-12-10T22:53:29.151869+00:00\",\n  \"head\": \"83e5806831068a8ad2e06ab599da65c134d3bb01\",\n  \"branch\": \"dev/kernel-process-graph-20261209\",\n  \"files\": [\n    {\n      \"path\": \"skills/fairy/scripts/astrofairy/_delivery.py\",\n      \"bytes\": 26193,\n      \"sha256\": \"16030bbaecc36da6a007d358f36f2a268fbc8d279aab7388e5dd94c4737d01bc\"\n    },\n    {\n      \"path\": \"skills/fairy/scripts/astrofairy/_task_learning.py\",\n      \"bytes\": 13758,\n      \"sha256\": \"e5b15e467870813c060b54bce4b03186d6a4830302e81ed87e3e4a13ddac2a43\"\n    },\n    {\n      \"path\": \"skills/fairy/scripts/astrofairy/_task_presentation.py\",\n      \"bytes\": 19595,\n      \"sha256\": \"e37b26c3a1de639a05df8ea15541644d2389ae0de37bc1a749b36b301699a21c\"\n    },\n    {\n      \"path\": \"skills/fairy/scripts/astrofairy/_pagination.py\",\n      \"bytes\": 1810,\n      \"sha256\": \"d5e8abe14971390a856f6e82e73c66174b16168680bba45f3ed7e0a352d1d332\"\n    },\n    {\n      \"path\": \"skills/fairy/scripts/astrofairy/_task_work.py\",\n      \"bytes\": 32222,\n      \"sha256\": \"b52f3cc85be55cb632dcfe0680e80fdf4bf14e5517963a314bcd4fa09c366e9b\"\n    },\n    {\n      \"path\": \"skills/fairy/scripts/astrofairy/_docum\n[complete observed output at exact private receipt index]",
+      "complete_receipt": {
+        "ledger": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/substantive-tools.private.json",
+        "pointer": "/tools/3"
+      },
+      "limit": "Host truncation markers remain. Private authorized method body withheld, actualf044b9/identity locates it. Original root path aliases are labelled, not replayable absolute paths."
+    },
+    {
+      "index": 4,
+      "chunk": "a7635d",
+      "exit": 0,
+      "session_id": null,
+      "action": "exec",
+      "host_started_at_utc": "2026-12-10T23:10:45.521Z",
+      "host_returned_at_utc": "2026-12-10T23:10:46.175Z",
+      "host_collected_at_utc": null,
+      "stored_command_sha256": "5447374b6ab1b81c3b47a0fa2edc92cb7ba4f2f6a6b4d60952b3a7a36ecd418a",
+      "command_public_projection": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport ast,json,hashlib\nE=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2');f=E/'review-input-r1/manifest.json'; ... [complete stored command at exact private receipt index]",
+      "observed_output_sha256": "6db7fc88c981fd991e1af09fae13968298c1cccb9cd5b282bfef6eb795292422",
+      "output_public_projection": "EXPLICIT_TASK_SUPPLEMENT_BOUND 1\nACTUAL_STATIC_IMPORT_CLOSURE 50 modules missing []\nCLOSURE_PATHS ['skills/fairy/scripts/astrofairy/__init__.py', 'skills/fairy/scripts/astrofairy/_capabilities.py', 'skills/fairy/scripts/astrofairy/_cli.py', 'skills/fairy/scripts/astrofairy/_contracts.py', 'skills/fairy/scripts/astrofairy/_delivery.py', 'skills/fairy/scripts/astrofairy/_diagnostics.py', 'skills/fairy/scripts/astrofairy/_documents.py', 'skills/fairy/scripts/astrofairy/_errors.py', 'skills/fairy/scripts/astrofairy/_graph.py', 'skills/fairy/scripts/astrofairy/_graph_batch.py', 'skills/fairy/scripts/astrofairy/_kernel.py', 'skills/fairy/scripts/astrofairy/_library.py', 'skills/fairy/scripts/astrofairy/_library_codec.py', 'skills/fairy/scripts/astrofairy/_library_policy.py', 'skills/fairy/scripts/astrofairy/_limits.py', 'skills/fairy/scripts/astrofairy/_maintenance.py', 'skills/fairy/scripts/astrofairy/_package_codec.py', 'skills/fairy/scripts/astrofairy/_pagination.py', 'skills/fairy/scripts/astrofairy/_paths.py', 'skills/fairy/scripts/astrofairy/_presentation.py', 'skills/fairy/scripts/astrofairy/_record_codecs.py', 'skills/fairy/scripts/astrofairy/_runtime.py', 'skills/fairy/scripts/astrofairy/_search.py', 'skills/fairy/scripts/astro\n[complete observed output at exact private receipt index]",
+      "complete_receipt": {
+        "ledger": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/substantive-tools.private.json",
+        "pointer": "/tools/4"
+      },
+      "limit": "Host truncation markers remain. Private authorized method body withheld, actualf044b9/identity locates it. Original root path aliases are labelled, not replayable absolute paths."
+    },
+    {
+      "index": 5,
+      "chunk": "eb19db",
+      "exit": 0,
+      "session_id": null,
+      "action": "exec",
+      "host_started_at_utc": "2026-12-10T23:14:01.114Z",
+      "host_returned_at_utc": "2026-12-10T23:14:01.272Z",
+      "host_collected_at_utc": null,
+      "stored_command_sha256": "6a162b269a75c7f409116646e1eb66cb1227c1cad89374f28e76b652507e014a",
+      "command_public_projection": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,hashlib,datetime\nP=Path('docs/plans/2026-12-kernel-process-upgrade');B=P/'evidence/disclosure-s2';primary=B/'review-input-r ... [complete stored command at exact private receipt index]",
+      "observed_output_sha256": "b8d82c94f2e2e403d6603c841404bb98b3387813a24a877fca7bc548b60213d3",
+      "output_public_projection": "EXACT_CLI_WRAPPER_FULL from __future__ import annotations\n\nimport sys\nfrom pathlib import Path\n\nsys.path.insert(0, str(Path(__file__).resolve().parent))\n\nfrom astrofairy._cli import main\n\nraise SystemExit(main())\n\nFRESH_S2_OWN_IMAGE 180 files 59699 9a7c46cd275c9d0637af9e221aa32731382709d5acf092e1d384be95f60037ee exact provider argv retained; host cwd AstroFairy, native CLI cwd will be original helper ROOT within owned same-byte image\n",
+      "complete_receipt": {
+        "ledger": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/substantive-tools.private.json",
+        "pointer": "/tools/5"
+      },
+      "limit": "Host truncation markers remain. Private authorized method body withheld, actualf044b9/identity locates it. Original root path aliases are labelled, not replayable absolute paths."
+    },
+    {
+      "index": 6,
+      "chunk": "bda374",
+      "exit": 0,
+      "session_id": null,
+      "action": "exec",
+      "host_started_at_utc": "2026-12-10T23:15:16.001Z",
+      "host_returned_at_utc": "2026-12-10T23:15:16.105Z",
+      "host_collected_at_utc": null,
+      "stored_command_sha256": "798bf773cfdcc3d7c03ba1e9d0732c37f05cdf7eb8119c24e0ad6a3939e54a15",
+      "command_public_projection": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport hashlib\nE=Path(\"docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1\")\nowner=r'''from __future__ import  ... [complete stored command at exact private receipt index]",
+      "observed_output_sha256": "f2be0efd0eae76c6decee036fbe01e72da5bfc34a121f20946fd004b198cd4d0",
+      "output_public_projection": "OWN_BOUND_SOURCE run_owner.py 2815 898557ed44471e54919ecba7a9913a450636b99192f9edcf445c55fa4cfccb71\nOWN_BOUND_SOURCE run_bounded.py 3171 56ab8f146ba763b942b71f6fcf5140e799fcb9d61e1a2261c1e0c672ca8be1ed\n",
+      "complete_receipt": {
+        "ledger": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/substantive-tools.private.json",
+        "pointer": "/tools/6"
+      },
+      "limit": "Host truncation markers remain. Private authorized method body withheld, actualf044b9/identity locates it. Original root path aliases are labelled, not replayable absolute paths."
+    },
+    {
+      "index": 7,
+      "chunk": "45c5a1",
+      "exit": null,
+      "session_id": 70280,
+      "action": "exec",
+      "host_started_at_utc": "2026-12-10T23:16:05.702Z",
+      "host_returned_at_utc": "2026-12-10T23:16:06.863Z",
+      "host_collected_at_utc": null,
+      "stored_command_sha256": "68a80fb1171c2477ab89adf8a515cccc5780c70a0651fa98c2496750dd7e5f3a",
+      "command_public_projection": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport subprocess,json,time\nE=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1');w=Path('.evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1');py='.evaluation/kernel-process/afkg-20261209/env/bin/python';targets=['process_plan','process_interaction','process_work','admission','reconciliation','receipt_golden','cli','process_library','process_contracts','process_disclosure','workflow'];start=time.monotonic()\nfor name in targets:\n argv=['python3','-B',str(E/'run_bounded.py'),name,py,'-B',str(E/'run_owner.py'),name];r=subprocess.run(argv,capture_output=True,timeout=600,check=False)\n for stream,b in [('stdout',r.stdout),('stderr',r.stderr)]:\n  with(w/(name+'-collector.'+stream)).open('xb')as f:f.write(b)\n record=json.loads((E/(name+'-run.json')).read_text());print('INDEPENDENT_OWNER_ACTUAL',name,'exit',record['exit'],'UTC',record['started_at_utc'],record['ended_at_utc'],flush=True);s=(E/(name+'.stderr.txt')).read_text();print('NATIVE_SUMMARY','\\n'.join(s.splitlines()[-5:]),flush=True)\n if r.returncode:print('PRESERVED_NONZERO',r.stdout.decode(errors='replace')[-3500:],flush=True);raise SystemExit(r.returncode)\nprint('ALL_CURRENT_TARGETS_COMPLETED',len(targets),'elapsed',time.monotonic()-start,flush=True)\nPY",
+      "observed_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_public_projection": "",
+      "complete_receipt": {
+        "ledger": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/substantive-tools.private.json",
+        "pointer": "/tools/7"
+      },
+      "limit": "Host truncation markers remain. Private authorized method body withheld, actualf044b9/identity locates it. Original root path aliases are labelled, not replayable absolute paths."
+    },
+    {
+      "index": 8,
+      "chunk": "cf3f29",
+      "exit": 0,
+      "session_id": null,
+      "action": "exec",
+      "host_started_at_utc": "2026-12-10T23:17:01.234Z",
+      "host_returned_at_utc": "2026-12-10T23:17:01.422Z",
+      "host_collected_at_utc": null,
+      "stored_command_sha256": "6d704817137321296e439b46e880bbcb72dddb32e589bb673f6f6aff3dd45f97",
+      "command_public_projection": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport ast,json\nE=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2');f=E/'review-input-r1/manifest.json';ps={x['path']:f.parent/x['snapshot']for x in json.loads(f.read_text())['files']}\nfor p,names in [('skills/fairy/scripts/astrofairy/_runtime.py',{'state','request','invoke','start','submit'}),('skills/fairy/scripts/astrofairy/_task_commands.py',{'view','apply','start'}),('skills/fairy/scripts/astrofairy/_task_work.py',{'view','_begin','request','invoke','_admit','_state'})]:\n s=ps[p].read_text();t=ast.parse(s);ls=s.splitlines();print('CURRENT_TASK_METHODS',p,[(n.name,n.lineno,n.end_lineno)for n in ast.walk(t)if isinstance(n,ast.FunctionDef)])\n for n in ast.walk(t):\n  if isinstance(n,ast.FunctionDef)and n.name in names:print('RELEVANT_CURRENT_BODY','\\n'.join(f'{i+1} {ls[i]}'for i in range(n.lineno-1,n.end_lineno)))\nPY",
+      "observed_output_sha256": "c850faf279eb0d6ebf32e1452040065a98ce7c237e047b39c626284a141a4294",
+      "output_public_projection": "Warning: truncated output (original token count: 6560)\nTotal output lines: 466\n\nCURRENT_TASK_METHODS skills/fairy/scripts/astrofairy/_runtime.py [('identity', 293, 338), ('__init__', 43, 55), ('state', 57, 58), ('_historical_state', 60, 62), ('start', 64, 96), ('invoke', 98, 124), ('check', 126, 139), ('prepare_delivery', 141, 146), ('submit', 148, 169), ('todos', 171, 172), ('validation_task', 174, 175), ('capabilities', 178, 179), ('register', 181, 192), ('__exit__', 194, 195), ('_checker_contracts', 197, 202), ('_export_after_commit', 204, 241), ('identity', 243, 244), ('governance', 246, 247), ('inspect_contract', 249, 258), ('deliver', 260, 261), ('_delivery', 263, 270), ('learning_task', 272, 276), ('catalog', 278, 281), ('describe', 283, 284), ('next', 286, 287), ('inspect', 289, 290), ('capture', 75, 84)]\nRELEVANT_CURRENT_BODY 57     def state(self, task: str) -> TaskView:\n58         return self._work.read(task)\nRELEVANT_CURRENT_BODY 64     def start(\n65         self,\n66         request: str,\n67         *,\n68         spec: dict[str, Any] | None = None,\n69         resources: ResourcePolicy | None = None,\n70         effects: list[str] | None = None,\n71         inputs: list[Path] | None = None,\n72     ) -> str:\n73         nor\n[complete observed output at exact private receipt index]",
+      "complete_receipt": {
+        "ledger": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/substantive-tools.private.json",
+        "pointer": "/tools/8"
+      },
+      "limit": "Host truncation markers remain. Private authorized method body withheld, actualf044b9/identity locates it. Original root path aliases are labelled, not replayable absolute paths."
+    },
+    {
+      "index": 9,
+      "chunk": "8b1583",
+      "exit": null,
+      "session_id": 70280,
+      "action": "collect",
+      "host_started_at_utc": null,
+      "host_returned_at_utc": null,
+      "host_collected_at_utc": "2026-12-10T23:17:48.004Z",
+      "stored_command_sha256": null,
+      "command_public_projection": null,
+      "observed_output_sha256": "c431676f1e8eba20e23e9b02f414f5948415b5b11b34ace8719be7541f36b769",
+      "output_public_projection": "INDEPENDENT_OWNER_ACTUAL process_plan exit 0 UTC 2026-12-10T23:16:05.863750+00:00 2026-12-10T23:16:54.509876+00:00\nNATIVE_SUMMARY \n----------------------------------------------------------------------\nRan 8 tests in 48.275s\n\nOK\nINDEPENDENT_OWNER_ACTUAL process_interaction exit 0 UTC 2026-12-10T23:16:54.596927+00:00 2026-12-10T23:17:03.026114+00:00\nNATIVE_SUMMARY \n----------------------------------------------------------------------\nRan 7 tests in 8.128s\n\nOK\nINDEPENDENT_OWNER_ACTUAL process_work exit 0 UTC 2026-12-10T23:17:03.117146+00:00 2026-12-10T23:17:13.573444+00:00\nNATIVE_SUMMARY \n----------------------------------------------------------------------\nRan 9 tests in 10.111s\n\nOK\nINDEPENDENT_OWNER_ACTUAL admission exit 0 UTC 2026-12-10T23:17:13.680123+00:00 2026-12-10T23:17:35.234440+00:00\nNATIVE_SUMMARY \n----------------------------------------------------------------------\nRan 5 tests in 21.194s\n\nOK\n",
+      "complete_receipt": {
+        "ledger": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/substantive-tools.private.json",
+        "pointer": "/tools/9"
+      },
+      "limit": "Host truncation markers remain. Private authorized method body withheld, actualf044b9/identity locates it. Original root path aliases are labelled, not replayable absolute paths."
+    },
+    {
+      "index": 10,
+      "chunk": "275d74",
+      "exit": 0,
+      "session_id": null,
+      "action": "exec",
+      "host_started_at_utc": "2026-12-10T23:18:08.737Z",
+      "host_returned_at_utc": "2026-12-10T23:18:08.918Z",
+      "host_collected_at_utc": null,
+      "stored_command_sha256": "0e083671c2768796f53cdae81ce2c89d2d7b8c4f8f31aaa3005ff51494f531cd",
+      "command_public_projection": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport ast,json\nE=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2');f=E/'review-input-r1/manifest.json';ps={x['path']:f.parent/x['snapshot']for x in json.loads(f.read_text())['files']}\np='skills/fairy/scripts/astrofairy/_task_work.py';s=ps[p].read_text();t=ast.parse(s);ls=s.splitlines()\nfor n in ast.walk(t):\n if isinstance(n,ast.FunctionDef)and n.name in ['read','view','commit','request','_call_links']:\n  print('CONSUMPTION_BODY','\\n'.join(f'{i+1} {ls[i]}'for i in range(n.lineno-1,n.end_lineno)))\nfor p in ['skills/fairy/scripts/astrofairy/tests/test_admission.py','skills/fairy/scripts/astrofairy/tests/test_reconciliation.py']:\n s=ps[p].read_text();t=ast.parse(s);print('ACTUAL_REJECTION_RECOVERY_COVERAGE',p)\n for n in ast.walk(t):\n  if isinstance(n,ast.FunctionDef)and n.name.startswith('test_'):print(n.lineno,n.end_lineno,n.name)\n if p.endswith('test_admission.py'):print(s)\np='skills/fairy/scripts/astrofairy/tests/fixtures/receipt-projection-3-v4.json';d=json.loads(ps[p].read_text());print('NEW_GOLDEN_SUMMARY',d.keys(),'commits',len(d['commits']),'content',len(d['content']),'metadata',d['identity_rebase_s2']);print('GOLDEN_KIND_OCCURRENCES',[(k,[(r['kind'],r['key'])for r in json.loads(v)['records']])for k,v in d['commits'].items()]);print('RECEIPT_BODY_KEYS',list(d['receipt']['body']))\nPY",
+      "observed_output_sha256": "31472a8093912dc801b23404dacabc735e8bd2bef0879ac887072b9bb46748e6",
+      "output_public_projection": "CONSUMPTION_BODY 66     def view(self, history: GraphHistory, task: str) -> TaskView:\n67         view = TaskView.from_history(history, task, self.store.get)\n68         return self.assess(view)\nCONSUMPTION_BODY 70     def read(self, task: str) -> TaskView:\n71         with GraphRead.open(self.store.home, task=task) as reader:\n72             return self.assess(reader.task_view())\nCONSUMPTION_BODY 83     def commit(\n84         self,\n85         task: str,\n86         writer: str,\n87         command: dict[str, Any],\n88         build: Callable[[TaskBatch, TaskView], dict[str, Any]],\n89         *,\n90         reads: tuple[Owner, ...] = (),\n91     ) -> dict[str, Any]:\n92         result: dict[str, Any] = {}\n93         owner = Owner(\"task\", task)\n94 \n95         def admit(history: GraphHistory) -> Commit:\n96             view = self.view(history, task)\n97             require_sequence(view, command.get(\"expected_seq\"))\n98             batch = TaskBatch(history, task, reads=reads)\n99             result.update(build(batch, view))\n100             return batch.seal()\n101 \n102         commit = self.store.commit(\n103             admit,\n104             authority=CommitAuthority(frozenset({writer, \"capture\"}), frozenset(reads), frozenset({owner})),\n105   \n[complete observed output at exact private receipt index]",
+      "complete_receipt": {
+        "ledger": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/substantive-tools.private.json",
+        "pointer": "/tools/10"
+      },
+      "limit": "Host truncation markers remain. Private authorized method body withheld, actualf044b9/identity locates it. Original root path aliases are labelled, not replayable absolute paths."
+    },
+    {
+      "index": 11,
+      "chunk": "e19343",
+      "exit": null,
+      "session_id": 70280,
+      "action": "collect",
+      "host_started_at_utc": null,
+      "host_returned_at_utc": null,
+      "host_collected_at_utc": "2026-12-10T23:18:54.394Z",
+      "stored_command_sha256": null,
+      "command_public_projection": null,
+      "observed_output_sha256": "0571067e738fc450414e00542013730e854a85945d27e4aa26d85e37d6a7b82f",
+      "output_public_projection": "INDEPENDENT_OWNER_ACTUAL reconciliation exit 0 UTC 2026-12-10T23:17:35.330497+00:00 2026-12-10T23:18:10.303650+00:00\nNATIVE_SUMMARY \n----------------------------------------------------------------------\nRan 7 tests in 34.624s\n\nOK\nINDEPENDENT_OWNER_ACTUAL receipt_golden exit 0 UTC 2026-12-10T23:18:10.403568+00:00 2026-12-10T23:18:15.593027+00:00\nNATIVE_SUMMARY \n----------------------------------------------------------------------\nRan 3 tests in 4.875s\n\nOK\nINDEPENDENT_OWNER_ACTUAL cli exit 0 UTC 2026-12-10T23:18:15.679531+00:00 2026-12-10T23:18:50.401229+00:00\nNATIVE_SUMMARY \n----------------------------------------------------------------------\nRan 18 tests in 34.320s\n\nOK\n",
+      "complete_receipt": {
+        "ledger": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/substantive-tools.private.json",
+        "pointer": "/tools/11"
+      },
+      "limit": "Host truncation markers remain. Private authorized method body withheld, actualf044b9/identity locates it. Original root path aliases are labelled, not replayable absolute paths."
+    },
+    {
+      "index": 12,
+      "chunk": "2899fe",
+      "exit": 0,
+      "session_id": null,
+      "action": "exec",
+      "host_started_at_utc": "2026-12-10T23:20:26.995Z",
+      "host_returned_at_utc": "2026-12-10T23:20:27.138Z",
+      "host_collected_at_utc": null,
+      "stored_command_sha256": "007bbe4a786dcbaef7be08401b1668bee8b5553373f247ce30e0da19dfb5f924",
+      "command_public_projection": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport hashlib\nE=Path(\"docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1\")\ns=r'''from __future__ import anno ... [complete stored command at exact private receipt index]",
+      "observed_output_sha256": "a3b7e39d4fcd49585da23733aeaac27ead30f7daea7e85421e07636a2a67d0c2",
+      "output_public_projection": "OWN_ORACLE_SOURCE 5445 1f6d2e904d85b072874e79f6e7c5ab896178c5de84979d74cdadc7f4f8c60186\n",
+      "complete_receipt": {
+        "ledger": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/substantive-tools.private.json",
+        "pointer": "/tools/12"
+      },
+      "limit": "Host truncation markers remain. Private authorized method body withheld, actualf044b9/identity locates it. Original root path aliases are labelled, not replayable absolute paths."
+    },
+    {
+      "index": 13,
+      "chunk": "b00ef1",
+      "exit": 0,
+      "session_id": null,
+      "action": "exec",
+      "host_started_at_utc": "2026-12-10T23:21:57.517Z",
+      "host_returned_at_utc": "2026-12-10T23:21:57.662Z",
+      "host_collected_at_utc": null,
+      "stored_command_sha256": "79508e082ffe7aae02ee747bb7df02bf9c4914314e515c5458ad49e1c3fd945d",
+      "command_public_projection": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport hashlib\nE=Path(\"docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1\")\ns=r'''from __future__ import anno ... [complete stored command at exact private receipt index]",
+      "observed_output_sha256": "cbda7238387ae2cf8db0978254dbed06aecf0c7a7108955c62114c7d26853999",
+      "output_public_projection": "OWN_COMPOSITION_SOURCE 4392 7820f286a5a7356410eda085bbf6f0210d491d0eab3e29a5a87955c6d9c96daa\n",
+      "complete_receipt": {
+        "ledger": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/substantive-tools.private.json",
+        "pointer": "/tools/13"
+      },
+      "limit": "Host truncation markers remain. Private authorized method body withheld, actualf044b9/identity locates it. Original root path aliases are labelled, not replayable absolute paths."
+    },
+    {
+      "index": 14,
+      "chunk": "3731ec",
+      "exit": 0,
+      "session_id": 70280,
+      "action": "collect",
+      "host_started_at_utc": null,
+      "host_returned_at_utc": null,
+      "host_collected_at_utc": "2026-12-10T23:22:01.941Z",
+      "stored_command_sha256": null,
+      "command_public_projection": null,
+      "observed_output_sha256": "c6b39b94a7a18ff91baed30e5489b194e36ed1009ed826a68c1f3d61594993d9",
+      "output_public_projection": "INDEPENDENT_OWNER_ACTUAL process_library exit 0 UTC 2026-12-10T23:18:50.499641+00:00 2026-12-10T23:20:18.088170+00:00\nNATIVE_SUMMARY \n----------------------------------------------------------------------\nRan 11 tests in 87.237s\n\nOK\nINDEPENDENT_OWNER_ACTUAL process_contracts exit 0 UTC 2026-12-10T23:20:18.186879+00:00 2026-12-10T23:20:35.977864+00:00\nNATIVE_SUMMARY \n----------------------------------------------------------------------\nRan 18 tests in 17.473s\n\nOK\nINDEPENDENT_OWNER_ACTUAL process_disclosure exit 0 UTC 2026-12-10T23:20:36.075585+00:00 2026-12-10T23:20:48.545234+00:00\nNATIVE_SUMMARY \n----------------------------------------------------------------------\nRan 23 tests in 12.106s\n\nOK\nINDEPENDENT_OWNER_ACTUAL workflow exit 0 UTC 2026-12-10T23:20:48.636664+00:00 2026-12-10T23:20:49.312240+00:00\nNATIVE_SUMMARY \n----------------------------------------------------------------------\nRan 11 tests in 0.388s\n\nOK\nALL_CURRENT_TARGETS_COMPLETED 11 elapsed 283.5568003709195\n",
+      "complete_receipt": {
+        "ledger": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/substantive-tools.private.json",
+        "pointer": "/tools/14"
+      },
+      "limit": "Host truncation markers remain. Private authorized method body withheld, actualf044b9/identity locates it. Original root path aliases are labelled, not replayable absolute paths."
+    },
+    {
+      "index": 15,
+      "chunk": "1f77e7",
+      "exit": null,
+      "session_id": 62895,
+      "action": "exec",
+      "host_started_at_utc": "2026-12-10T23:22:22.273Z",
+      "host_returned_at_utc": "2026-12-10T23:22:23.449Z",
+      "host_collected_at_utc": null,
+      "stored_command_sha256": "234854fef1d1d222155bccd033d557aa6739653596f198daa2f8c2847237e4d2",
+      "command_public_projection": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport subprocess,json\nE=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1');w=Path('.evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1');py='.evaluation/kernel-process/afkg-20261209/env/bin/python'\nfor label,script in [('golden-independent','golden_independent_probe.py'),('nonempty-private-composition','nonempty_disclosure_probe.py')]:\n r=subprocess.run(['python3','-B',str(E/'run_bounded.py'),label,py,'-B',str(E/script)],capture_output=True,timeout=600,check=False)\n for stream,b in [('stdout',r.stdout),('stderr',r.stderr)]:\n  with(w/(label+'-collector.'+stream)).open('xb')as f:f.write(b)\n print(r.stdout.decode(errors='replace'),flush=True)\n if r.returncode:print(r.stderr.decode(errors='replace'),flush=True);raise SystemExit(r.returncode)\nPY",
+      "observed_output_sha256": "4e8cdcf317934d81b4b375eebdaac9c7ac0b3c2a2202bb84b76a321c1f2f8e00",
+      "output_public_projection": "ACTUAL_RUN {\"label\": \"golden-independent\", \"argv\": [\".evaluation/kernel-process/afkg-20261209/env/bin/python\", \"-B\", \"docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/golden_independent_probe.py\"], \"host_cwd\": \"AstroFairy\", \"input_manifest_sha256\": \"5ba282451db12b5a56bda025ae8f64af7651b677ebb4614fb0459bde779a3f81\", \"source_image\": \"docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/source-image.json\", \"source_image_sha256\": \"9a7c46cd275c9d0637af9e221aa32731382709d5acf092e1d384be95f60037ee\", \"started_at_utc\": \"2026-12-10T23:22:22.442935+00:00\", \"ended_at_utc\": \"2026-12-10T23:22:22.495552+00:00\", \"elapsed_seconds\": 0.05353798100259155, \"exit\": 0, \"timeout\": false, \"timeout_seconds\": 600, \"environment_overrides\": {\"TMPDIR\": \".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/tmp\", \"PYTHONDONTWRITEBYTECODE\": \"1\", \"ORT_DISABLE_TELEMETRY\": \"1\", \"ASTROFAIRY_MODEL_CACHE\": \".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/model-cache\", \"MYPYPATH\": \"<PROJECT_ROOT>/.evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/source-image/skills/fairy/scripts:<PROJECT_ROOT>/.evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/source-image\"}, \"removed_f\n[complete observed output at exact private receipt index]",
+      "complete_receipt": {
+        "ledger": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/substantive-tools.private.json",
+        "pointer": "/tools/15"
+      },
+      "limit": "Host truncation markers remain. Private authorized method body withheld, actualf044b9/identity locates it. Original root path aliases are labelled, not replayable absolute paths."
+    },
+    {
+      "index": 16,
+      "chunk": "6a9d12",
+      "exit": 0,
+      "session_id": 62895,
+      "action": "collect",
+      "host_started_at_utc": null,
+      "host_returned_at_utc": null,
+      "host_collected_at_utc": "2026-12-10T23:23:01.592Z",
+      "stored_command_sha256": null,
+      "command_public_projection": null,
+      "observed_output_sha256": "96a605ee7ef78097946adb9bd71adcd1101a7a190198becd27b833a338d01109",
+      "output_public_projection": "ACTUAL_RUN {\"label\": \"nonempty-private-composition\", \"argv\": [\".evaluation/kernel-process/afkg-20261209/env/bin/python\", \"-B\", \"docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/nonempty_disclosure_probe.py\"], \"host_cwd\": \"AstroFairy\", \"input_manifest_sha256\": \"5ba282451db12b5a56bda025ae8f64af7651b677ebb4614fb0459bde779a3f81\", \"source_image\": \"docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/source-image.json\", \"source_image_sha256\": \"9a7c46cd275c9d0637af9e221aa32731382709d5acf092e1d384be95f60037ee\", \"started_at_utc\": \"2026-12-10T23:22:22.563525+00:00\", \"ended_at_utc\": \"2026-12-10T23:22:49.902707+00:00\", \"elapsed_seconds\": 27.340057758963667, \"exit\": 0, \"timeout\": false, \"timeout_seconds\": 600, \"environment_overrides\": {\"TMPDIR\": \".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/tmp\", \"PYTHONDONTWRITEBYTECODE\": \"1\", \"ORT_DISABLE_TELEMETRY\": \"1\", \"ASTROFAIRY_MODEL_CACHE\": \".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/model-cache\", \"MYPYPATH\": \"<PROJECT_ROOT>/.evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/source-image/skills/fairy/scripts:<PROJECT_ROOT>/.evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/source-image\"}, \n[complete observed output at exact private receipt index]",
+      "complete_receipt": {
+        "ledger": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/substantive-tools.private.json",
+        "pointer": "/tools/16"
+      },
+      "limit": "Host truncation markers remain. Private authorized method body withheld, actualf044b9/identity locates it. Original root path aliases are labelled, not replayable absolute paths."
+    },
+    {
+      "index": 17,
+      "chunk": "a66cd7",
+      "exit": null,
+      "session_id": 64743,
+      "action": "exec",
+      "host_started_at_utc": "2026-12-10T23:25:29.048Z",
+      "host_returned_at_utc": "2026-12-10T23:25:30.224Z",
+      "host_collected_at_utc": null,
+      "stored_command_sha256": "775f81079d4dac67022d6ff7475d39740aedf3203765b0d0e47afcd3448d0f4c",
+      "command_public_projection": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport subprocess,json,tomllib\nE=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1');w=Path('.evaluati ... [complete stored command at exact private receipt index]",
+      "observed_output_sha256": "89c40bed18286eb6144815fa4e91565026575d3cff312d8d144f19a88f4fa4ac",
+      "output_public_projection": "INDEPENDENT_STATIC_ACTUAL ruff exit 0\nAll checks passed!\n \nINDEPENDENT_STATIC_ACTUAL format exit 0\n3 files already formatted\n \n",
+      "complete_receipt": {
+        "ledger": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/substantive-tools.private.json",
+        "pointer": "/tools/17"
+      },
+      "limit": "Host truncation markers remain. Private authorized method body withheld, actualf044b9/identity locates it. Original root path aliases are labelled, not replayable absolute paths."
+    },
+    {
+      "index": 18,
+      "chunk": "6e83be",
+      "exit": 0,
+      "session_id": null,
+      "action": "exec",
+      "host_started_at_utc": "2026-12-10T23:26:13.147Z",
+      "host_returned_at_utc": "2026-12-10T23:26:13.318Z",
+      "host_collected_at_utc": null,
+      "stored_command_sha256": "92c10cd38ee3a8303a827273d2346303a98419adfc1681cc97071fe54f7247b2",
+      "command_public_projection": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,hashlib,ast\nB=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2');f=B/'next-scope-review-input-r1/manifest.json';raw=f.read_bytes();assert len(raw)==2923 and hashlib.sha256(raw).hexdigest()=='f457d602bc1c797f41c8359fd1582a85e9d75fd7603ba6c88b5145ecf31bcb9d';m=json.loads(raw)\nfor x in m['files']:\n for p in [Path(x['path']),f.parent/x['snapshot']]:assert len(p.read_bytes())==x['bytes']and hashlib.sha256(p.read_bytes()).hexdigest()==x['sha256']\nprint('FUTURE_STATIC_DUAL_IDENTITY',len(m['files']))\nfor x in m['files']:\n p=x['path'];s=(f.parent/x['snapshot']).read_text();print('FUTURE_STATIC_SOURCE',p)\n if p.endswith(('.json','.md')):print(s)\n else:\n  t=ast.parse(s);ls=s.splitlines();print('IMPORTS',[ast.unparse(n)for n in ast.walk(t)if isinstance(n,(ast.Import,ast.ImportFrom))]);print('CLASS_TARGETS',[(n.name,[ast.unparse(b)for b in n.bases])for n in t.body if isinstance(n,ast.ClassDef)]);events=set()\n  for i,l in enumerate(ls):\n   if any(k in l for k in ['subprocess.','TemporaryDirectory','def setUp','.test-runs','http','ASTROFAIRY_','model-cache','PowerShell']):events.update(range(max(0,i-1),min(len(ls),i+5)))\n  for i in sorted(events):print(i+1,ls[i])\nPY",
+      "observed_output_sha256": "7cc242ee27700dc00ab47f0649071f2aed912b1b96c2ccf5edb99ef41e09b47d",
+      "output_public_projection": "FUTURE_STATIC_DUAL_IDENTITY 9\nFUTURE_STATIC_SOURCE docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/next-execution-request.json\n{\n  \"format\": 1,\n  \"object\": \"Proposed bounded affected S3 source/document/learning consumer revalidation; no execution authority yet\",\n  \"precondition\": \"Explicit user G-AFKG-EX-DISCLOSURE-S2-ACCEPT-001 actual component acceptance plus G-AFKG-EX-DISCLOSURE-S3-001 action release; S2 action gate does not accept component\",\n  \"plan\": {\n    \"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/S3.md\",\n    \"bytes\": 6232,\n    \"sha256\": \"eec45454f9087ab3ad3a38cd6ac96e7eb14dd435ae13d1890845a364d185a790\"\n  },\n  \"scope\": \"Retain original implemented S3. Revalidate PackageCodec/Library quality foundation, frozen source cut and authenticated documents, atomic learning decisions/child creation with unchanged read-only source heads, pure issue/diagnostic provenance and source-to-child/current model integration. Disclosure/Offer/raw command remain private controls, never normal Task-readable input or learning/quality/standing permission. No new S4 sharing/adoption/activation policy or S5/S6 implementation.\",\n  \"owners\": [\n    \"skills/fairy/scripts/astrofairy/_task_learning.py\",\n    \n[complete observed output at exact private receipt index]",
+      "complete_receipt": {
+        "ledger": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/substantive-tools.private.json",
+        "pointer": "/tools/18"
+      },
+      "limit": "Host truncation markers remain. Private authorized method body withheld, actualf044b9/identity locates it. Original root path aliases are labelled, not replayable absolute paths."
+    },
+    {
+      "index": 19,
+      "chunk": "c429ef",
+      "exit": 0,
+      "session_id": 64743,
+      "action": "collect",
+      "host_started_at_utc": null,
+      "host_returned_at_utc": null,
+      "host_collected_at_utc": "2026-12-10T23:27:00.633Z",
+      "stored_command_sha256": null,
+      "command_public_projection": null,
+      "observed_output_sha256": "7888e2c154af986cb1be868520e4f8c7eab463b429635de0f18e5ad3af05a4a9",
+      "output_public_projection": "INDEPENDENT_STATIC_ACTUAL mypy exit 0\nSuccess: no issues found in 43 source files\n \nINDEPENDENT_STATIC_ACTUAL lock exit 0\nDependency profiles agree with their official snapshots: {'profiles': {'core': 11, 'search': 41}}\n \nINDEPENDENT_STATIC_ACTUAL metadata exit 0\nGenerated metadata is current\n \nCURRENT_STATIC_COMPLETE 5\n",
+      "complete_receipt": {
+        "ledger": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/substantive-tools.private.json",
+        "pointer": "/tools/19"
+      },
+      "limit": "Host truncation markers remain. Private authorized method body withheld, actualf044b9/identity locates it. Original root path aliases are labelled, not replayable absolute paths."
+    },
+    {
+      "index": 20,
+      "chunk": "981ae4",
+      "exit": 0,
+      "session_id": null,
+      "action": "exec",
+      "host_started_at_utc": "2026-12-10T23:31:50.829Z",
+      "host_returned_at_utc": "2026-12-10T23:31:51.008Z",
+      "host_collected_at_utc": null,
+      "stored_command_sha256": "4b19c233cdd9bda8506233da51f73c380d599ea188e8c18ab2a5d1068ac61936",
+      "command_public_projection": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,hashlib,difflib\nB=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2');old=B/'next-scope-review-input-r ... [complete stored command at exact private receipt index]",
+      "observed_output_sha256": "265aa696281a45b46b1240ceac91078850c19becc2eb8f0f3ad38a5157d63350",
+      "output_public_projection": "OLD_FUTURE9_UNCHANGED_AND_NEW9_DUAL_MATCH\nCURRENT_FUTURE_PATHS ['docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/next-execution-request-v2.json', 'docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/next-execution-request-v2.md', 'docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/S3.md', 'skills/fairy/scripts/astrofairy/tests/test_process_learning.py', 'skills/fairy/scripts/astrofairy/tests/test_process_diagnosis.py', 'skills/fairy/scripts/astrofairy/tests/test_process_package.py', 'skills/fairy/scripts/astrofairy/tests/test_documents.py', 'skills/fairy/scripts/astrofairy/tests/_support.py', 'skills/fairy/scripts/astrofairy/tests/_process_task_support.py']\nACTUAL_FUTURE_DIFF .json --- future-v1\n+++ future-v2\n@@ -36,7 +36,7 @@\n     \"python\": \".evaluation/kernel-process/afkg-20261209/env/bin/python\",\n     \"new_root\": \".evaluation/kernel-process/afkg-disclosure-s3-next\",\n     \"newness\": \"Require absent/nonredirected root, then own marker/tmp/fixtures/results, never reset/reuse unknown target; verify existing provider/locks, no install\",\n-    \"flags\": \"Use exact project-relative venv argv -B, PYTHONDONTWRITEBYTECODE=1, TMPDIR=new_root/tmp; real-model flags absent. Native source/image origi\n[complete observed output at exact private receipt index]",
+      "complete_receipt": {
+        "ledger": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/substantive-tools.private.json",
+        "pointer": "/tools/20"
+      },
+      "limit": "Host truncation markers remain. Private authorized method body withheld, actualf044b9/identity locates it. Original root path aliases are labelled, not replayable absolute paths."
+    },
+    {
+      "index": 21,
+      "chunk": "afb65b",
+      "exit": 0,
+      "session_id": null,
+      "action": "exec",
+      "host_started_at_utc": "2026-12-10T23:34:31.557Z",
+      "host_returned_at_utc": "2026-12-10T23:34:31.684Z",
+      "host_collected_at_utc": null,
+      "stored_command_sha256": "acaa54586f0e2ab2337d4f19e5da2fc61346d53dc3d559221959cf84cc9ab721",
+      "command_public_projection": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,hashlib,re\nP=Path('docs/plans/2026-12-kernel-process-upgrade');B=P/'evidence/disclosure-s2';E=B/'verifier-r1';f=B/'review-i ... [complete stored command at exact private receipt index]",
+      "observed_output_sha256": "69afcb69adefc400f55e48d5abd6cc141462942f635a6509dd5bd9da1daf2cd5",
+      "output_public_projection": "BEFORE_CURRENT_CARRIER_COMPARISON changed ['skills/fairy/scripts/astrofairy/tests/_support.py', 'skills/fairy/scripts/astrofairy/tests/test_receipt_golden.py', 'skills/fairy/scripts/astrofairy/tests/test_cli.py'] runtime_entries 37 all_same True before metadata observation not independent authentication of its collection time\nACTUAL_OWN_CURRENT_SUMMARIES_VALIDATED 120 methods/11targets all model accessor values materialized674589… all coordinator project imports within exact image\nNO_ACTIVE_PRODUCT_TOOL; NO_NEW_PRODUCT_TEST_IN_THIS_AUDIT\n",
+      "complete_receipt": {
+        "ledger": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/substantive-tools.private.json",
+        "pointer": "/tools/21"
+      },
+      "limit": "Host truncation markers remain. Private authorized method body withheld, actualf044b9/identity locates it. Original root path aliases are labelled, not replayable absolute paths."
+    },
+    {
+      "index": 22,
+      "chunk": "5612d1",
+      "exit": 0,
+      "session_id": null,
+      "action": "exec",
+      "host_started_at_utc": "2026-12-10T23:36:12.218Z",
+      "host_returned_at_utc": "2026-12-10T23:36:12.354Z",
+      "host_collected_at_utc": null,
+      "stored_command_sha256": "efe6012e87379044290557ce8d76acb79014aacd6efe933ca32e67523924bf63",
+      "command_public_projection": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,hashlib,ast\nB=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2');f=B/'review-environment-supplement-r ... [complete stored command at exact private receipt index]",
+      "observed_output_sha256": "e491684f84c937273168db0a5c88fda42da6f327032ee3b499d31ff2d88643e1",
+      "output_public_projection": "Warning: truncated output (original token count: 5656)\nTotal output lines: 248\n\nEXACT_ENVIRONMENT_SUPPLEMENT_PATHS ['docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/parent-environment-correction.json', 'docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/checks/lock-20261210T233412185143Z.txt', 'docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/checks/metadata-20261210T233412962993Z.txt', 'docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/checks/format-20261210T233411690596Z.txt', 'docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/checks/ruff-20261210T233411581918Z.txt', 'docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/checks/admission-20261210T233027548347Z.txt', 'docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/checks/receipt_golden-20261210T233125045379Z.json', 'docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/checks/reconciliation-20261210T233049724990Z.json', 'docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/checks/mypy-20261210T233411802473Z.txt', 'docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/checks/workflow-20261210T233410838175Z.txt', 'docs/plans/2026-12-kernel-proc\n[complete observed output at exact private receipt index]",
+      "complete_receipt": {
+        "ledger": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/substantive-tools.private.json",
+        "pointer": "/tools/22"
+      },
+      "limit": "Host truncation markers remain. Private authorized method body withheld, actualf044b9/identity locates it. Original root path aliases are labelled, not replayable absolute paths."
+    },
+    {
+      "index": 23,
+      "chunk": "4cb8fb",
+      "exit": 0,
+      "session_id": null,
+      "action": "exec",
+      "host_started_at_utc": "2026-12-10T23:40:18.917Z",
+      "host_returned_at_utc": "2026-12-10T23:40:19.069Z",
+      "host_collected_at_utc": null,
+      "stored_command_sha256": "eb9ff979fc24e6857a70dc7fa164f9426c1fc0a881d3c4dc26f76553060cedc7",
+      "command_public_projection": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,hashlib,re,ast\nP=Path('docs/plans/2026-12-kernel-process-upgrade');B=P/'evidence/disclosure-s2';f=B/'review-environment-sup ... [complete stored command at exact private receipt index]",
+      "observed_output_sha256": "c64a8e90dee43794c480875e4bc036d84f5b1f74f88976ab11088c8b812075dc",
+      "output_public_projection": "SUPPLIED_PUBLIC_NATIVE_STREAMS [('admission-20261210T233027548347Z.txt', 5, True), ('workflow-20261210T233410838175Z.txt', 11, True), ('cli-20261210T233129556858Z.txt', 18, True), ('receipt_golden-20261210T233125045379Z.txt', 3, True), ('process_interaction-20261210T233008439839Z.txt', 7, True), ('reconciliation-20261210T233049724990Z.txt', 7, True), ('process_library-20261210T233206460652Z.txt', 11, True), ('process_contracts-20261210T233337300765Z.txt', 18, True), ('process_disclosure-20261210T233357638983Z.txt', 23, True), ('process_plan-20261210T232928503957Z.txt', 8, True), ('process_work-20261210T233017059359Z.txt', 9, True)] total 120\nPARENT_WRAPPER_RECEIPT_BINDINGS 0 [] no absolute or unlisted linked raw read\nCURRENT_USER_AUTH_KEYS ['recorded_at_utc', 'user_message', 'user_occurrence_UTC', 'binding', 'gates', 'roles', 'limits']\nEXPLICIT_CURRENT_AUTH_FIELDS {'user_message': '批准', 'gates': [{'id': 'G-AFKG-EX-DISCLOSURE-S1-ACCEPT-001', 'user_decision': 'PASS', 'scope': 'Actual bounded S1 component; one finite R1 and3observations/identity/ambient/raw-loss limits retained; no N2 or full S4 acceptance.'}, {'id': 'G-AFKG-EX-DISCLOSURE-S2-001', 'user_decision': 'PASS', 'scope': 'Only concrete next-execution-request-v2 affected S2 revalidation and authorized fixture preparation.'}]}\n",
+      "complete_receipt": {
+        "ledger": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/substantive-tools.private.json",
+        "pointer": "/tools/23"
+      },
+      "limit": "Host truncation markers remain. Private authorized method body withheld, actualf044b9/identity locates it. Original root path aliases are labelled, not replayable absolute paths."
+    },
+    {
+      "index": 24,
+      "chunk": "aa2af7",
+      "exit": 0,
+      "session_id": null,
+      "action": "exec",
+      "host_started_at_utc": "2026-12-10T23:42:50.603Z",
+      "host_returned_at_utc": "2026-12-10T23:42:50.698Z",
+      "host_collected_at_utc": null,
+      "stored_command_sha256": "ba506231efea573144347fd3271d383c9b3c1336390342a65d9d4f52ba36df79",
+      "command_public_projection": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json\nB=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2');f=B/'review-input-r1/manifest.json';rows={x['path']:x for x in json.loads(f.read_text())['files']}\nfor leaf in ['execution-attempts.json','execution-attempts-addendum.json']:\n p=str(B/leaf);d=json.loads((f.parent/rows[p]['snapshot']).read_text());print('SUPPLIED_ATTEMPT_FACTS',leaf,json.dumps(d,ensure_ascii=False))\nfor leaf in ['receipt_golden-20261210T225746404813Z.txt','receipt_golden-20261210T225839094327Z.txt','ruff-20261210T230503118911Z.txt']:\n p=str(B/'checks'/leaf);s=(f.parent/rows[p]['snapshot']).read_text();ls=s.splitlines();print('ACTUAL_SUPPLIED_FAILURE_EVENTS',leaf,[(i+1,l)for i,l in enumerate(ls)if any(t in l for t in ['ERROR:','FAIL:','Error:','AssertionError','FAILED','E501','too long','Found','Ran '])])\nPY",
+      "observed_output_sha256": "fa39a07e0bacb2f41905558c49b881f9ab415f92a78ae3c8fb41e23a961a6106",
+      "output_public_projection": "SUPPLIED_ATTEMPT_FACTS execution-attempts.json {\"recorded_at_utc\": \"2026-12-10T22:53:29.151869+00:00\", \"attempts\": [{\"tool_chunk\": \"b95d9d\", \"operation\": \"git branch --show-current (read-only)\", \"exit_code\": 129, \"observation\": \"Installed Git lacks option; same command process had already created owned scratch/evidence and verified S1 source pairs. No product mutation.\", \"recovery\": \"git rev-parse --abbrev-ref HEAD and rev-parse HEAD succeeded at162fdd; existing root preserved.\", \"availability\": \"Conversation tool receipt only; standalone full raw not saved.\"}], \"reading\": \"Initial combined output truncated; no claim current full read of omitted method/fixture lines. Retained previous full load and separately bounded current reads declared in executor-load.\"}\nSUPPLIED_ATTEMPT_FACTS execution-attempts-addendum.json {\"recorded_at_utc\": \"2026-12-10T23:02:56.224828+00:00\", \"attempts\": [{\"chunk\": \"242244\", \"exit_code\": 1, \"observation\": \"First inverse recovery of old generator had one extra newline; its source-hash guard refused before any receipt/status write. Correct exact inversion atd680a5 matched36d67d75e8c0479213f925d544be873e0f74c778cceee4ad67f6769fc185187c and saved old bytes.\", \"availability\": \"Conversation tool receipt; no st\n[complete observed output at exact private receipt index]",
+      "complete_receipt": {
+        "ledger": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/substantive-tools.private.json",
+        "pointer": "/tools/24"
+      },
+      "limit": "Host truncation markers remain. Private authorized method body withheld, actualf044b9/identity locates it. Original root path aliases are labelled, not replayable absolute paths."
+    },
+    {
+      "index": 25,
+      "chunk": "9892b2",
+      "exit": 0,
+      "session_id": null,
+      "action": "exec",
+      "host_started_at_utc": "2026-12-10T23:45:00.466Z",
+      "host_returned_at_utc": "2026-12-10T23:45:00.615Z",
+      "host_collected_at_utc": null,
+      "stored_command_sha256": "2b0bec99045fd8ad2bad71d917347a722ae895d563b88c224aa52a78f8f3f108",
+      "command_public_projection": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,hashlib,re,datetime\nP=Path('docs/plans/2026-12-kernel-process-upgrade');B=P/'evidence/disclosure-s2';E=B/'verifier-r1';spec ... [complete stored command at exact private receipt index]",
+      "observed_output_sha256": "79042cc58621ff7a145655c54049fa784f930f01893fa4c67c9a3c0dffaf2872",
+      "output_public_projection": "FINAL_CURRENT_INPUT_AND_IMAGE_IDENTITY 299 source-snapshot bindings 293 unique sources source-image180 unchanged public own evidence no literal home-provider path match UTC 2026-12-10T23:45:00.596428+00:00\nFORMAL_REMAINING_ONLY_ASSEMBLY; no new product test\n",
+      "complete_receipt": {
+        "ledger": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/substantive-tools.private.json",
+        "pointer": "/tools/25"
+      },
+      "limit": "Host truncation markers remain. Private authorized method body withheld, actualf044b9/identity locates it. Original root path aliases are labelled, not replayable absolute paths."
+    }
+  ],
+  "own_evidence": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/admission-origins.json",
+      "bytes": 10242,
+      "sha256": "380092f43dcdf6ccc5b7a0008ae658839bbaa5120d1ee3cb6327b53702b9d930"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/admission-run.json",
+      "bytes": 1768,
+      "sha256": "40125a971ff96c9aba4efc614ddda964433e22528513e3d2504959800853d5d2"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/admission.stderr.txt",
+      "bytes": 977,
+      "sha256": "1bd530bfaa65f778f7ce377137ad1003c2e170decb2741e03f090f3d8c2c4ce5"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/admission.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/cli-origins.json",
+      "bytes": 11628,
+      "sha256": "c8eddfb372cd7e874e70f093d0bf5359d8e0e19ad157b6c8eed503ed854ee3a5"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/cli-run.json",
+      "bytes": 1749,
+      "sha256": "b412a8bd6caa4c9c8a1413967267078507c73081c5638c1360405ff3af16f98e"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/cli.stderr.txt",
+      "bytes": 3132,
+      "sha256": "fffd3b8bf207cbe1950a716fe41936e9e140b933a4222f6fc9d7f75ff24a51eb"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/cli.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/format-run.json",
+      "bytes": 1938,
+      "sha256": "95a6d395415d66d37ba12a96e242160900c339e029deed9a69d1e8e833bba998"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/format.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/format.stdout.txt",
+      "bytes": 26,
+      "sha256": "eee76f865de5a9f2456950f710ae5d5f9b5bd0ea02aa54f614c5eed6642a0bfd"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/golden-independent-run.json",
+      "bytes": 1785,
+      "sha256": "58daba4f9bcd619d12fb7d612ab2e772ddb52acb0c78237cc3b6975c7a8f30fe"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/golden-independent.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/golden-independent.stdout.txt",
+      "bytes": 961,
+      "sha256": "6e1ad106992f99928f7f7c8599528812d5cda4399507a0502b14aa77ba7d11a6"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/golden_independent_probe.py",
+      "bytes": 5445,
+      "sha256": "1f6d2e904d85b072874e79f6e7c5ab896178c5de84979d74cdadc7f4f8c60186"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/lock-run.json",
+      "bytes": 1864,
+      "sha256": "586d2e94fecf051f41ab93de297bb093166727e10f91f91a94b284ec447e7f4e"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/lock.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/lock.stdout.txt",
+      "bytes": 98,
+      "sha256": "56e2ee59020dd970e658538bab5f1ac98208a2921667ed3e1beaee3559538841"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/metadata-run.json",
+      "bytes": 1772,
+      "sha256": "bb0e6387a4a7ab6cfc46f708373a25a7f13a331dc1b8918674d5f66e3099dae6"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/metadata.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/metadata.stdout.txt",
+      "bytes": 30,
+      "sha256": "d456aae7db7c297e5507c3c5220ac40d8aab28e6b106fe2494737888b515b0da"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/mypy-run.json",
+      "bytes": 2956,
+      "sha256": "70fcfd98da7203957d8732e0a173ebbff6121413d5adb0980f39445ed7f56afb"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/mypy.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/mypy.stdout.txt",
+      "bytes": 44,
+      "sha256": "355a435c33a29b8f3f0db0815b88731b7ae35c080fe47fdbc27e9330572711aa"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/nonempty-private-composition-run.json",
+      "bytes": 1805,
+      "sha256": "8f8634d73688e2bd42d86f40f3a5e7c759b314db6855b12b73628e4d290c0d98"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/nonempty-private-composition.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/nonempty-private-composition.stdout.txt",
+      "bytes": 3122,
+      "sha256": "923c1b2501ba161b63fe1aab4286e4b931870569873a403ec26eccd4a18f9a35"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/nonempty_disclosure_probe.py",
+      "bytes": 4392,
+      "sha256": "7820f286a5a7356410eda085bbf6f0210d491d0eab3e29a5a87955c6d9c96daa"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/process_contracts-origins.json",
+      "bytes": 9710,
+      "sha256": "10976acfecae1007016097c7113d9778efc7e3fff6670611f6c3a886efdbfe85"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/process_contracts-run.json",
+      "bytes": 1792,
+      "sha256": "8a1338ace081b13c8b179cd73389a31a914edc962f216d5c0ec7fa73a8516467"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/process_contracts.stderr.txt",
+      "bytes": 3612,
+      "sha256": "01eb769252f1d48d7a9fc2c13cc6ea0c4de5673bb89a01969b514b9644622b52"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/process_contracts.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/process_disclosure-origins.json",
+      "bytes": 9994,
+      "sha256": "6eb5140bc683a23ec5549c0e0924f152bb50584b428ebd8cbc4c72129dabe15f"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/process_disclosure-run.json",
+      "bytes": 1795,
+      "sha256": "5804ac26f90826a7847138c1cd2337599893d786c32eab6ae01125473c031148"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/process_disclosure.stderr.txt",
+      "bytes": 4673,
+      "sha256": "b5ea1473e2c490b203283bc6acba4e3d4a9fd858d032184adf3fa54c9b2b51e3"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/process_disclosure.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/process_interaction-origins.json",
+      "bytes": 10028,
+      "sha256": "592cb88e022c24ebf67c046b600fd6bd3ce74b88634e6b5d97c79e2e11f49a7a"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/process_interaction-run.json",
+      "bytes": 1797,
+      "sha256": "fac061f2241a323a0f231aba8d4d9aa44c273a52a112c6aa60091205d498283e"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/process_interaction.stderr.txt",
+      "bytes": 1539,
+      "sha256": "026c95dc6331793d9136a4330cf18d1ac43e1fc4dbd5be4ef58b28eadb54988d"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/process_interaction.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/process_library-origins.json",
+      "bytes": 10574,
+      "sha256": "2f5596241c1150533f374d774fe5b9f71b45e4146841b86a37909adcdf9a9269"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/process_library-run.json",
+      "bytes": 1785,
+      "sha256": "35cf608c894ad69127c1eda6b099b820cc43ebc8bb03625dc9ee7aa5fe8aec9a"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/process_library.stderr.txt",
+      "bytes": 2235,
+      "sha256": "0c81b96f08bbdc8b50882015566caea43aa3a5bee14d14057a7ecf4760804aa2"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/process_library.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/process_plan-origins.json",
+      "bytes": 10000,
+      "sha256": "9884ecc98f4cc130355d1d72bdc26d02773ef2b1208a55b0e6715eac27c20238"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/process_plan-run.json",
+      "bytes": 1776,
+      "sha256": "f397a3ee4a115d11cf8e994a15a1502809a935d51c8a623a788dd3cc848c7d93"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/process_plan.stderr.txt",
+      "bytes": 1567,
+      "sha256": "47884bd79c69c7dc5e56ea60a9f1ec24a909aecbd7562c2964142d8ae44618e5"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/process_plan.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/process_work-origins.json",
+      "bytes": 10000,
+      "sha256": "547f4e8e60aee59a3935969c086aca4facbea47c2afc838e367b5069d1a47f9b"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/process_work-run.json",
+      "bytes": 1777,
+      "sha256": "8fb5f7eab241a183143819271f319949b0c531aab888a525f90b0275b8c348d7"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/process_work.stderr.txt",
+      "bytes": 1680,
+      "sha256": "a6e7bd8653adc41dc0b701e1f246d5664ad159fadc13df5d5022d389b51736f1"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/process_work.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/receipt_golden-origins.json",
+      "bytes": 9410,
+      "sha256": "7ddde031a64b54bda734c96de45fd558e3ae5ae722dcb2f4c8412a9183245d2a"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/receipt_golden-run.json",
+      "bytes": 1781,
+      "sha256": "a08a3b944463dfdb308cf39c5a26576cedb05d401edf293aed82534f7af06401"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/receipt_golden.stderr.txt",
+      "bytes": 661,
+      "sha256": "b3e05b590cf458ec81d7eb6498ac4b1b821cf538a5f6ea1b67c9b33480f1d381"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/receipt_golden.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/reconciliation-origins.json",
+      "bytes": 10262,
+      "sha256": "41bacffa0a7d826c305ec0cb1604fc882a157be44d57853c9fc743fabb475fbc"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/reconciliation-run.json",
+      "bytes": 1781,
+      "sha256": "1cb3314d0a7f8a13a54450276702d57fba7bb505438c850e10deb95bbb8edac9"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/reconciliation.stderr.txt",
+      "bytes": 1537,
+      "sha256": "76ccae440047bb127cae83f3233bfafbc9d361a9f3a658734d4dc6d0139271de"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/reconciliation.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/ruff-run.json",
+      "bytes": 1918,
+      "sha256": "c2152ff25f71922c15d9a2ba53779a5ecb7bb70c8954b53619624a0e83205579"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/ruff.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/ruff.stdout.txt",
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/run_bounded.py",
+      "bytes": 3171,
+      "sha256": "56ab8f146ba763b942b71f6fcf5140e799fcb9d61e1a2261c1e0c672ca8be1ed"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/run_owner.py",
+      "bytes": 2815,
+      "sha256": "898557ed44471e54919ecba7a9913a450636b99192f9edcf445c55fa4cfccb71"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/source-image.json",
+      "bytes": 59699,
+      "sha256": "9a7c46cd275c9d0637af9e221aa32731382709d5acf092e1d384be95f60037ee"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/workflow-origins.json",
+      "bytes": 9547,
+      "sha256": "3b6071226e9ff4b83531e5339f38cabe83008912143dc665d5ecbecc6c44b06b"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/workflow-run.json",
+      "bytes": 1765,
+      "sha256": "8e11f5493db94ff6c843525ab9c9f5342691632afaaeef1f1207ff0fa03a9063"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/workflow.stderr.txt",
+      "bytes": 1965,
+      "sha256": "213e5f4fea5e748c509068fd10cdfc690becc2b02edb8ba32151e5d64c7f174a"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/workflow.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "execution": {
+    "host_workdir": "AstroFairy on every exec",
+    "candidate": ".evaluation/kernel-process/afkg-20261209/env/bin/python, exact argv-B, not resolved",
+    "native_child_workdir": "Source-image repository root when original helper ROOT is used; inside authorized own root, not literally live repository cwd",
+    "environment": "Every own candidate child pre-start ORT_DISABLE_TELEMETRY=1, PYTHONDONTWRITEBYTECODE=1, TMPDIR own/tmp; real-model test flag absent; fixed native CLI children-B/timeout30",
+    "bounds": "Each child bounded600s; actual eleven-target coordinator completed283.56s. Existing per-operation5s policy not enlarged.",
+    "cache": "Ruff--no-cache; mypy--no-incremental and fresh own/mypy-cache",
+    "origin": "180 exact-source/resource image, real initializers, no image pycache before each owner; coordinator imports inside image; per-child/native/syscall and third-party absolute absence not certified"
+  },
+  "packaging": {
+    "source": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/assemble_final.py",
+      "bytes": 31082,
+      "sha256": "70ea34eece2eddb83f0a9fc2d3ab3ab008b43bb9fe7e79a8c800544d8b1de20e"
+    },
+    "argv": [
+      "python3",
+      "-B",
+      "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/assemble_final.py"
+    ],
+    "receipt": "Actual packaging/readback chunk delivered separately; no self-SHA assertion."
+  }
+}

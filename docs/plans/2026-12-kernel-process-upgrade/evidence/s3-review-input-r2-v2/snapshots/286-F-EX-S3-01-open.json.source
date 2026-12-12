@@ -1,0 +1,103 @@
+{
+  "id": "F-EX-S3-01",
+  "object": "AFKG-EX-S3 v1 R2",
+  "recorded_at_utc": "2026-12-10T00:57:28.946550+00:00",
+  "reviewer": "/root/awm_intake_verifier",
+  "severity": "中等",
+  "status": "OPEN",
+  "single_claim_cluster": "Public compound proposal partial-commit notification loses already retained candidate identity",
+  "locations": [
+    {
+      "path": "skills/fairy/scripts/astrofairy/_cli.py",
+      "lines": "275-277;305-306"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_task_learning.py",
+      "lines": "214-224"
+    }
+  ],
+  "criteria": [
+    "MS-C06",
+    "MS-C08",
+    "MS-C10",
+    "S3.03",
+    "S3.05",
+    "O10",
+    "O11"
+  ],
+  "normative_anchors": [
+    "mechanical-v4/S3.md:39 committed main facts followed by presentation/export/record failure: retain facts/uncertainty and no blind effects retry",
+    "R2 task section2 record consumption/failed-after-facts notification and recovery",
+    "MC4 contracts:56-60 atomic fact/rollback boundaries; do not conflate a later transaction rollback with prior completed Commit"
+  ],
+  "description": "assets propose first library.propose Commit succeeds, then validation_task separate transaction fails. The escaped public handler error only says recorded-state transaction rolled back, details committed=false/not_committed, without retained package ref or partial-phase notification. This is a consumer response problem, not a demand to make the two operations one atomic transaction.",
+  "actual_counterexample": {
+    "status": "observed",
+    "actual_command": "assets propose FILE",
+    "real_package_commit": "39ec0db03cbe51c9790491bb35390e13534dad0060b8860d920f60197c349ced",
+    "retained_package_ref": "2b6933c5560ae1416dc3bf65759eb5410fc4199084dbebee088cfef1a1539d6c",
+    "retained_package_version": 1,
+    "retained_package_count": 1,
+    "validation_child_count": 0,
+    "public_handler_error": {
+      "error": "storage_failed",
+      "message": "The recorded-state transaction failed and was rolled back",
+      "details": {
+        "transaction": "body",
+        "commit": "not_committed",
+        "committed": false,
+        "sqlite_code": 1811,
+        "sqlite_name": "SQLITE_CONSTRAINT_TRIGGER",
+        "rollback": {
+          "state": "rolled_back"
+        }
+      }
+    },
+    "package_ref_present_in_error": false,
+    "boundary": "Actual public command handler with real SQLite trigger failure; no real HTTP/model. Factory supplies actual Workshop only, no product method result mocked."
+  },
+  "raw_receipt": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/compound-propose-failure-v4.json",
+    "sha256": "b87aa28b2d96151406ba8cf603bce2284e35ee3a92aae8f2c9504face15373f5",
+    "tool_chunks": "bc98da launch / ef7e27 completion",
+    "exit_code": 0,
+    "argv": [
+      "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+      "-B",
+      "<ASTROFAIRY_ROOT>/docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/compound-propose-failure-v4.py.source"
+    ],
+    "started_at_utc": "2026-12-10T00:56:37.593373+00:00",
+    "ended_at_utc": "2026-12-10T00:56:41.579676+00:00"
+  },
+  "probe_source": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/compound-propose-failure-v4.py.source",
+    "sha256": "f9fcaf08653e4ca7f7aaa0961295a4efccf968cd19309edfbd6a22a6549522ab"
+  },
+  "input": {
+    "manifest_sha256": "aec2de5dcc98229bca95ac54f34deb04bcd85670bd5187278fb7716db2d4eda1",
+    "sources": 394,
+    "all_original393_same": true
+  },
+  "attack_origin": "Controlled actual SQLite INSERT trigger only introduced from delegated real validation task_record after verified catalog; Package commit/validation build/rollback genuinely execute through original public CLI command handler. Factory supplies actual Workshop only. Trigger rollback cleanup IF EXISTS; no production source/limits changed.",
+  "impact": "Caller cannot identify the retained candidate from the failure and may treat operation as rolled back/retry propose, producing another version. Existing candidate facts remain intact; no current loss/corruption or external side-effect duplication proven.",
+  "closure_path": "Executor repair current compound CLI response to preserve known retained candidate ref and distinguish prior completed Package commit from failed/unknown child phase, including child identity if available. No forced new atomicity, new lifecycle semantics or new permission. Re-freeze exact changed sources and owner tests, then independent same failure/follow-up recovery recheck.",
+  "mechanization": {
+    "classification": "可机械化",
+    "destination": "Owner regression for public compound propose: real later child failure after prior Package Commit must report partial state/existing candidate identity and child phase accurately; validate/ref recovery must not re-propose. Preserve raw failure."
+  },
+  "harness_errors_retained": [
+    {
+      "raw": "compound-propose-failure.json",
+      "error": "Synthetic trigger installed before schema guard; post-read refused unexpected executable schema."
+    },
+    {
+      "raw": "compound-propose-failure-v2.json",
+      "error": "Preinstalled trigger blocked proposal at catalog guard; wrong retained-package assertion failed."
+    },
+    {
+      "raw": "compound-propose-failure-v3.json",
+      "error": "Trigger installed at correct post-catalog point but fixture DROP TRIGGER assumed rollback-persisted trigger; cleanup failed."
+    }
+  ],
+  "independence_limits": "Same AI/own R1 history retained; new R2 angle and actual counterexample, not distinct model. Not an overall or user gate conclusion."
+}

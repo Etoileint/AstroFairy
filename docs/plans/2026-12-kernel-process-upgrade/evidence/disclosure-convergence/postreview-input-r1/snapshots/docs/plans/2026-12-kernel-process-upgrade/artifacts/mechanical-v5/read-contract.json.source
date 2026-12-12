@@ -1,0 +1,233 @@
+{
+  "format": 1,
+  "spec": "MC5/RC2 with adopted disclosure management projection",
+  "notation": {
+    "objects": "Exact listed keys; ? optional only where written; no additionalProperties; bool never int; canonical JSON UTF-8, duplicate keys/nonfinite values reject. H/U/RecordRef/Owner/Head from contracts §2. Null distinct from missing.",
+    "defaults": "Defaults listed here only; empty query {} invalid. All resource counters apply together, not merely per-page. Roles qualified <anchor-kind>.<registered-role>."
+  },
+  "python": {
+    "open": "GraphRead.open(home,task=TaskKey) readonly context manager; fixed trusted grant; no store/archive creation, capability registration, search preparation or source mutation",
+    "query": "query(query:Query,*,cut:CutRequest|null=None,cursor:str|null=None)->ProcessFrame",
+    "resolve": "resolve(ref:RecordRef,*,cut:CutRequest|null=None)->SafeRecord; complete granted record value as Python data, local birth authentication only unless caller selects full history cut",
+    "neighborhood": "neighborhood(ref:RecordRef,roles:list[str]|null=None,cursor:str|null=None)->ProcessFrame; exactly Query neighborhood roots=[ref],direction=both,depth=1; cursor binding includes defaults",
+    "heads": "heads(owner:Owner)->{owner,head:StreamHead|null}; authorized owner only, exposes no private proof owners",
+    "task_view/library_view": "Pure full-required-history domain queries in same read context, cannot infer missing state from partial frame. No mutable second State."
+  },
+  "query_union": [
+    {
+      "kind": "record",
+      "required": {
+        "kind": "literal record",
+        "ref": "RecordRef"
+      },
+      "optional": {},
+      "semantics": "One granted record node plus its granted sealed birth relations only; endpoints may be reference-only. Not full Task state."
+    },
+    {
+      "kind": "neighborhood",
+      "required": {
+        "kind": "literal neighborhood",
+        "roots": "unique RecordRef[1..query_roots_max]"
+      },
+      "optional": {
+        "roles": "unique qualified registered role[]; missing all permitted roles, [] no relations",
+        "direction": "in|out|both default both",
+        "depth": "integer 0..query_depth_max default 1",
+        "node_limit": "1..viewer.node_page_max default node_page_default",
+        "relation_limit": "1..viewer.relation_page_max default relation_page_default"
+      },
+      "semantics": "BFS by relation incidence then canonical identity sort. depth is graph hops, distinct from read_ref_depth proof expansion. roots fixed; no expansion of grant. Direction uses source/target, anchor remains birth provenance. At boundary emit source-granted reference-only relation, no target body/labels/owner inventory. Full required owner history verified before claiming absence."
+    },
+    {
+      "kind": "issues",
+      "required": {
+        "kind": "literal issues"
+      },
+      "optional": {
+        "node_limit": "as neighborhood",
+        "relation_limit": "as neighborhood"
+      },
+      "semantics": "Pure fixed-cut TaskView issues and their direct registered basis plus current Agreement/Plan/pending Question/Snapshot/Outcome as overview context. Missing Plan/confirmation/check have indication on Agreement/criterion/snapshot basis. All indication codes belong to frozen model policy. Current checker/file observations only assessment, never this historical projection. Query cannot select another Task or implicit whole-home graph."
+    }
+  ],
+  "cut_request": {
+    "shape": "{format:1,store:U,model:H,heads:[{owner:Owner,head:StreamHead|null}],proof:H|null}",
+    "semantics": "heads sorted/unique, must be within trusted grant. Null explicitly asserts empty owner prefix. Nonnull head exact immutable commit/seq; match history, no advancing explicit head. proof null requests verifier to close requested heads internally; returned proof binds complete minimal dependency closure. Nonnull proof must match reconstructed closure of those exact heads. Unspecified owners may be added internally only by dependency closure. Missing cut captures authorized heads once in one source read transaction. Wrong store/model/duplicate/conflicting heads reject."
+  },
+  "public_cut": {
+    "shape": "{format:1,store:U,model:H,heads:[{owner:Owner,head:StreamHead|null}],proof:H}",
+    "semantics": "Only explicitly authorized heads; proof opaque canonical digest of internally verified closure, not authority/grant. No hidden owner names or batch payload. Passing returned cut selects same cut subject to source/grant/identity checks. Runtime pins descriptor to query/grant; descriptor eviction yields cursor_stale, never substitutes current head."
+  },
+  "frame": {
+    "shape": "{format:1,cut:PublicCut,nodes:[FrameNode],relations:[FrameRelation],coverage:Coverage,integrity:Integrity}",
+    "node": "{ref:RecordRef,owner:Owner,kind:RegisteredKind,format:1,label:text,indications:[Indication]}",
+    "relation": "{ref:{store:U,commit:H,key:NAME},kind:QualifiedRole,anchor:RecordRef,source:RecordRef,target:RecordRef,value:RegisteredRelationValue,target_visibility:visible|reference-only}",
+    "indication": "{code:IssueCode,basis:[RecordRef]}",
+    "issue_codes": [
+      "missing_check",
+      "failed_check",
+      "missing_role",
+      "waiting_answer",
+      "unknown_call",
+      "context_conflict",
+      "stale_plan",
+      "plan_missing",
+      "confirmation_required",
+      "source_unavailable",
+      "integrity_unavailable"
+    ],
+    "sort": "Nodes by canonical RecordRef, relations by canonical relation ref; indications by code/canonical basis. Stable within cut/model/query. No inferred percentage/step status/AI judgment promoted to facts.",
+    "label": "Trusted per-kind field map below; Unicode first viewer.label_characters of string or canonical scalar, no markup. Labels are source data, not safe HTML. Full record details use resolve/record route."
+  },
+  "safe_record": {
+    "shape": "{ref:RecordRef,owner:Owner,kind:RegisteredKind,format:1,value:KindValue,relations:[FrameRelation]}",
+    "value_policy": "Only exact registered per-kind value_fields. Root refs retain identities but are not read grants. CapturedCut includes only source-authorized heads+opaque proof. Call parameters/input text are authorized record data, never used to interpret graph refs; full enclosing Commit or other owners never emitted. Source.captured.document accessible only as fixed captured root. Import sender text never resolves as local records. Unknown/malformed kind/fields fail integrity, not echo.",
+    "relations": "Only sealed birth relations whose anchor record is granted; endpoint reference-only safe marker as above; hidden target body not queried/disclosed.",
+    "management_only_kinds": [
+      "asset.disclosure"
+    ],
+    "disclosure_rule": "Only independently authorized management context can read full control input/Offer review. Ordinary Task/viewer grants and graph reachability do not acquire Library control history; no endpoint or JSON selecting a management grant."
+  },
+  "coverage": {
+    "shape": "{status:complete|partial|unavailable,scope:authorized-projection,history:full-required|birth-only|unverified,node_set_complete:bool,relation_set_complete:bool,external_references:bool,boundaries:[Boundary],returned_nodes:int,returned_relations:int,next_cursor:str|null}",
+    "boundaries": [
+      "query-depth",
+      "node-page",
+      "relation-page",
+      "grant",
+      "read-budget",
+      "deadline",
+      "source-missing",
+      "integrity-failure"
+    ],
+    "rules": "complete requires full required history for requested query and no page/budget/deadline/missing/integrity truncation. It means requested authorized projection, never full home/global graph. record query history=birth-only can report locally verified selected record but status partial, no Task completeness. query-depth/grant describe intentionally bounded projection; flags state omissions. Pagination offsets separate nodes/relations inside one authenticated cursor, deterministic frozen result sequence; nonnull cursor iff page remains. Missing/corrupt history or exhausted proof cannot yield semantic absence or valid full TaskView. Partial output only for already authenticated items, otherwise unavailable error."
+  },
+  "integrity": {
+    "shape": "{status:verified|unavailable,model:H,cut_proof:H,verification:full-required-history|record-birth,reasons:[Boundary]}",
+    "rules": "verified requires all checks for declared verification level. Missing/fork/unknown model/corruption cannot be verified; no time-of-previous-cache substitute. Public projection does not let client reconstruct private proof batches; limit explicit."
+  },
+  "cursor": {
+    "shape": "Opaque URL-safe authenticated token; caller never sets fields",
+    "binding": "format,process instance or GraphRead context identity,public/internal cut digests,normalized query including defaults,grant digest,node offset,relation offset. HMAC-SHA256 for HTTP. Auth valid token plus current same grant/context required, not authorization by token alone. Mismatch/eviction/restart -> cursor_stale; source corruption still rechecked. No new heads mixed."
+  },
+  "assessment": {
+    "shape": "{format:1,cut:PublicCut,identity:H,observed_at:UTC,inputs:AssessmentInputs,coverage:Coverage,checks:[AssessmentCheck],export_observations:[ExportObservation]}",
+    "inputs": "{model:H,checker_registry:H|null,library_cut:PublicCut|null,external_observation:H|null}",
+    "check": "{code:IssueCode,targets:[RecordRef],basis:[RecordRef],applicable:bool|null,reason:text}",
+    "export_observation": "{identity:H,occurred_at:UTC,depth:metadata|content|full,state:ok|failed|unknown,document:DocumentHandle|null}",
+    "identity": "H(canonical(all assessment fields except identity)); includes actual observation time, checker registry digest of full canonical definitions, any current Library cut and actual external observation identity. No current registry/file observation fabricated from seq. Registry absent -> applicable null/partial with explicit reason. External observation absent -> [] and null, no external validity claim. No change to historical Frame/Review.",
+    "coverage": "Same explicit Coverage shape with counts=0/cursor=null; partial if required current inputs missing. Only granted targets/basis; private registry/Library inputs represented by digest, no private inventory."
+  },
+  "document_handle": "{document:H,task:TaskKey|null,bytes:int}; existing _documents.freeze metadata, seq optional only if embedded doc actually has seq. For viewer task must be exact session Task or an explicitly captured source document root; null management roots never permitted.",
+  "derived_cache": "GraphRead itself remains pure. Trusted presentation/HTTP adapter may freeze the already verified SafeRecord/Frame using existing _documents.freeze after source transaction closes. This writes only derived authenticated document archive, never main graph/store or second state; may create derivative archive only after existing main source verified and within approved viewer scope/resource. No archive for nonexistent source. Cache failure -> view_unavailable, original facts unchanged; no skip checking source on cache hit. Pure API does not require this writer. HEAD/unauthorized calls do not write cache. Cache excluded from semantic state; existing document node format/identity unchanged.",
+  "http": {
+    "encoding": "Single strict percent-decoded query args; duplicate/unknown keys reject, + handled as form query encoding. Structured q/ref/cut values are percent-encoded canonical JSON UTF-8, not paths or SQL. Authentication/Host/Origin validated before source lookup. No GET/HEAD body. Data Content-Type application/json; charset=utf-8, Cache-Control no-store; exact body digest strong ETag bound entire representation incl cut/query/assessment/document selection. HEAD has the corresponding GET status and all representation headers available without generating content, with no body and no cache write. Per route /v1/record, a cold-cache HEAD may omit ETag and content-generation-dependent headers; warm-cache HEAD returns the corresponding GET representation ETag. Header omission never skips authorization, source/cut/integrity checks. HEAD/304 body always absent. Auth checked even for 304.",
+    "routes": {
+      "/v1/frame": {
+        "required": {
+          "q": "Query canonical JSON"
+        },
+        "optional": {
+          "cut": "CutRequest canonical JSON",
+          "cursor": "opaque token"
+        },
+        "result": "ProcessFrame"
+      },
+      "/v1/record": {
+        "required": {
+          "ref": "RecordRef canonical JSON",
+          "cut": "CutRequest canonical JSON"
+        },
+        "optional": {},
+        "result": "{format:1,cut:PublicCut,ref:RecordRef,document:DocumentHandle,coverage:Coverage,integrity:Integrity}; document is frozen SafeRecord for that exact cut/Ref. HEAD computes/verifies deterministic metadata without writing, can omit ETag if representation not available without cache."
+      },
+      "/v1/document": {
+        "required": {
+          "document": "H",
+          "cut": "CutRequest canonical JSON"
+        },
+        "optional": {
+          "pointer": "RFC6901 string default empty",
+          "offset": "nonnegative decimal integer default 0",
+          "limit": "positive integer default existing LIMITS.document_read_characters; <= same bound"
+        },
+        "result": "{format:1,cut:PublicCut,result:ExistingDocumentFragment}; exact old _presentation.read_document result keys document,task,bytes,selection,characters,integrity=selected,offset,text,next_offset (+seq iff metadata has seq). Offsets/limit Unicode characters in canonical JSON fragment, next_offset null at end; not byte offset or parsed partial JSON. Existing response_bytes still binds. Root must be granted session cached derivative or source.captured fixed root and original owner gate respected; cut binding held in descriptor, not mere hash knowledge."
+      },
+      "/v1/assessment": {
+        "required": {
+          "cut": "CutRequest canonical JSON"
+        },
+        "optional": {},
+        "result": "Assessment; new current observations explicitly separate from fixed historical frame."
+      }
+    },
+    "error": "{format:1,error:{code:ReadError,message:SafeBoundedEnglish,retryable:bool},coverage:null|Coverage}; no exception dump/path/SQL/token/headers/private owner list. error response no ETag, no details proving an unauthorized target exists.",
+    "errors": {
+      "invalid_query": 400,
+      "invalid_ref": 400,
+      "invalid_cut": 400,
+      "unauthorized": 401,
+      "forbidden": 403,
+      "not_found": 404,
+      "method_not_allowed": 405,
+      "cursor_stale": 409,
+      "cut_conflict": 409,
+      "source_unavailable": 503,
+      "view_unavailable": 503,
+      "integrity_failure": 503,
+      "read_budget": 413,
+      "deadline": 503
+    },
+    "fail_closed": "Unknown route 404; data target unauthorized returns uniform not_found after authenticated grant check (no existence oracle). Bad/missing bearer 401 generic. Over request bound 413, method 405; other exact ReadError as table. No fallback to current cut/full-home read. False retryable for invalid/auth/integrity, true only transient source unavailable/deadline/view unavailable; client backoff does not rerun side effects."
+  },
+  "required_tests": [
+    "empty query and unknown/duplicate/wrong fields rejected",
+    "same cut pages no new heads; cursor query/grant/restart mismatch rejected",
+    "birth-only record cannot claim full Task absence",
+    "partial budget/grant/depth distinction and no private owner leak",
+    "safe labels/record projection and fixed source document owner gate",
+    "current checker/Library/observation changes affect assessment identity only",
+    "four HTTP GET parameter/result/error/ETag/HEAD/304 exact contract",
+    "pure GraphRead no filesystem or SQL writes, adapter only derived document cache after valid source",
+    "HEAD cold-cache may omit ETag, warm-cache must match corresponding GET ETag, authorized conditional GET/HEAD 304 body absent; all HEAD/304 paths preserve no-cache-write and verify source"
+  ],
+  "label_fields": {
+    "task.created": "request",
+    "agreement": "goal",
+    "criterion": "description",
+    "intent": "intention",
+    "plan": "reason",
+    "call": "capability",
+    "observation": "status",
+    "output": "path",
+    "content": "ref",
+    "member": "path",
+    "snapshot": "ref",
+    "review": null,
+    "question": "question",
+    "question.control": "reason",
+    "input": "text",
+    "feedback": "text",
+    "learning.decision": "decision",
+    "source.captured": null,
+    "delivery.plan": null,
+    "delivery.progress": "status",
+    "outcome": "outcome",
+    "asset.package": "package_ref",
+    "asset.validation": null,
+    "asset.quality": "status",
+    "asset.choice": "text",
+    "asset.activation": "text",
+    "asset.disclosure": null
+  },
+  "label_fallback": "If null/no scalar label field use literal registered kind name. Never serialize whole record into label.",
+  "disclosure_context": {
+    "issuer": "trusted adapter, separately authorized management home access or existing fixed Task GraphRead; never a JSON-selected principal/grant",
+    "read": "resolve exact granted local Ref, supply only trusted declared direct blob identities under one shared operation Budget/deadline",
+    "privacy": "supply current clear/restricted/unknown from trusted contextual assessment, not by reusing old allow as proof",
+    "withholding": "no issuer or unknown/current restriction -> refuse",
+    "cli": "management command itself must be authorized by host; arbitrary shell/file access is host authority, not an inner Task grant",
+    "consistency": "issuer supplies a context valid for this admission; snapshot judgment is as-of that admission, not atomic proof of external reality; if stability/authority cannot be established refuse",
+    "decision_port": "allow must receive this context explicitly, valid for admission, and use its independently authorized source reader/current B01 judgment/shared Budget-deadline; actual-user relay supplies only provenance/original input, never implicit read or privacy authority. deny/revoke may use None; no source reread requirement."
+  }
+}

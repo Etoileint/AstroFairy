@@ -1,0 +1,664 @@
+{
+  "artifact_type": "sole recorder S1 final technical initial opinion transcription; user gate pending",
+  "unit_identity": "/root/awm_recorder",
+  "recorded_at_utc": "2026-12-09T13:30:24.314497+00:00",
+  "object": "AFKG-EX-S1 v1",
+  "round": "R1 current v7",
+  "gate": "G-AFKG-EX-S1",
+  "record_family": "v0.2",
+  "source_binding": {
+    "artifacts/s1-review-r1.md": {
+      "sha256": "709b17f65a89c82819bc36c234e70c3069de961edf1cda4afee12a245352d51d",
+      "bytes": 16571
+    },
+    "artifacts/s1-review-r1.json": {
+      "sha256": "4ef28fed286b25ff447510724e332b12fd02f1d3016e344a2a6ffc860ddfc2b7",
+      "bytes": 35327
+    },
+    "artifacts/s1-review-r1-tools.json": {
+      "sha256": "5a54625863fc2055e7ba090c92dc5ddea6825738f8d0a74bc2ee6f5740a9e018",
+      "bytes": 34845
+    },
+    "artifacts/s1-review-r1-metadata-clarification.json": {
+      "sha256": "ceed5a40f486759641dae12ae85623e025411e2a6ea2d6c0e7721b9045b65e9b",
+      "bytes": 16345
+    },
+    "artifacts/recorder-s1-budget-unit-repair-receipt.json": {
+      "sha256": "fa4bdb4f94a67cf857306e2b959f83ed8a473762420c22d8bea93ab3f1e43d99",
+      "bytes": 30971
+    },
+    "artifacts/s1-recorder-component-supply.json": {
+      "sha256": "bb3dc8d54c9eaee294734ede4ab6197855131998c214c31d9e812e4680bdde40",
+      "bytes": 7553
+    },
+    "artifacts/s1-verifier-component-supply.json": {
+      "sha256": "7b7e9aa2ee9eab89fe486e1b70d5481a81ad4d621490df6b272f4c79c5ba3a7c",
+      "bytes": 14506
+    },
+    "artifacts/s1-executor-component-load.json": {
+      "sha256": "bca307f13b4b67cca60b697010cdc797f5cde839d6074049326614f6a5e22ddb",
+      "bytes": 2614
+    },
+    "evidence/s1-review-input-r1-v7/manifest.json": {
+      "sha256": "66312f4b343b021eda2741e65fdbf879b276ce62cb2f940b0cf74f88baf9d8d9",
+      "bytes": 78803
+    },
+    "evidence/s1-verifier-r1/evidence-bindings-final.json": {
+      "sha256": "241474fa647d4605b86e631d7daa5c2fe11ec109b79751d66245999a2ec1c950",
+      "bytes": 36684
+    },
+    "evidence/s1-verifier-r1/read-inventory-final.json": {
+      "sha256": "f736ed3700e237774b9a57da32e7e5acb94e0e02d8f19f4009ebbb9919ed99b4",
+      "bytes": 142507
+    },
+    "evidence/s1-verifier-r1/v3-source-description-clarification.json": {
+      "sha256": "ff6928e46b7a6cd826c11cfdf8ab02d50db6d2e7b34c0b1bf648c3de6e424f86",
+      "bytes": 3593
+    },
+    "evidence/s1-verifier-r1/v7/owner-process.json": {
+      "sha256": "524f22326931814d4d633503c73595a728a7a20dda932878ffd9c6089ef7a082",
+      "bytes": 12651
+    }
+  },
+  "current_recording_supply": {
+    "available_now": true,
+    "four_methods": [
+      {
+        "identity": "router",
+        "document": "CLAUDE.md",
+        "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+        "current_identity_matches_original": true,
+        "current_reading_level": "SHA256 identity recheck; original full-text loading trajectory retained; no new full-read claim this supply turn",
+        "original_full_read_receipt": "artifacts/recorder-load.json",
+        "recovery_lineage": "artifacts/s0-recorder-recovery-load.json"
+      },
+      {
+        "identity": "main",
+        "document": ".claude/skills/awm/SKILL.md",
+        "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+        "current_identity_matches_original": true,
+        "current_reading_level": "SHA256 identity recheck; original full-text loading trajectory retained; no new full-read claim this supply turn",
+        "original_full_read_receipt": "artifacts/recorder-load.json",
+        "recovery_lineage": "artifacts/s0-recorder-recovery-load.json"
+      },
+      {
+        "identity": "protocol",
+        "document": ".claude/skills/awm/PROTOCOL.md",
+        "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+        "current_identity_matches_original": true,
+        "current_reading_level": "SHA256 identity recheck; original full-text loading trajectory retained; no new full-read claim this supply turn",
+        "original_full_read_receipt": "artifacts/recorder-load.json",
+        "recovery_lineage": "artifacts/s0-recorder-recovery-load.json"
+      },
+      {
+        "identity": "formats",
+        "document": ".claude/skills/awm/FORMATS.md",
+        "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+        "current_identity_matches_original": true,
+        "current_reading_level": "SHA256 identity recheck; original full-text loading trajectory retained; no new full-read claim this supply turn",
+        "original_full_read_receipt": "artifacts/recorder-load.json",
+        "recovery_lineage": "artifacts/s0-recorder-recovery-load.json",
+        "later_full_reread_chunks": [
+          "f8b6ab",
+          "684268"
+        ]
+      }
+    ],
+    "identity_chunk": "5c60ae",
+    "exit_code": 0,
+    "all_unchanged": true,
+    "read_level": "identity check, retained complete original load/recovery plus later FORMATS full read",
+    "role": "sole factual recorder, not product/technical re-review/user arbitration"
+  },
+  "actual_read_scope": {
+    "full_text": [
+      "s1-review-r1.md viaa8c552/ea90a8",
+      "s1-review-r1-metadata-clarification.json via60a212",
+      "v3-source-description-clarification.json via51c502"
+    ],
+    "structured_projection": [
+      "formal JSON criteria/steps/outputs/findings/observations/supply/current-tools/limits/pressure/conclusion",
+      "formal tools index/parts/raw binding metadata",
+      "original owner-process JSON summary/exit/identity",
+      "own receipts and original role lineage"
+    ],
+    "identity_only": [
+      "82 host parts",
+      "74 bound raw evidence files/scripts",
+      "read-inventory/final binder/four final originals/active manifest"
+    ],
+    "product_source_or_snapshot_read": false,
+    "execution_selfchecks_or_opinions_sent_to_verifier": false
+  },
+  "formal_reports": {
+    "artifacts/s1-review-r1.md": {
+      "sha256": "709b17f65a89c82819bc36c234e70c3069de961edf1cda4afee12a245352d51d",
+      "bytes": 16571
+    },
+    "artifacts/s1-review-r1.json": {
+      "sha256": "4ef28fed286b25ff447510724e332b12fd02f1d3016e344a2a6ffc860ddfc2b7",
+      "bytes": 35327
+    },
+    "artifacts/s1-review-r1-tools.json": {
+      "sha256": "5a54625863fc2055e7ba090c92dc5ddea6825738f8d0a74bc2ee6f5740a9e018",
+      "bytes": 34845
+    },
+    "artifacts/s1-review-r1-metadata-clarification.json": {
+      "sha256": "ceed5a40f486759641dae12ae85623e025411e2a6ea2d6c0e7721b9045b65e9b",
+      "bytes": 16345
+    }
+  },
+  "independent_conclusion": {
+    "criteria_passed": 12,
+    "criteria_total": 12,
+    "steps_passed": 7,
+    "steps_total": 7,
+    "outputs_verified": 3,
+    "findings_medium": 3,
+    "findings_closed": 3,
+    "findings_open": 0,
+    "technical_initial_judgment": "PASS_WITH_EXPLICIT_LIMITS_ON_CURRENT_V7",
+    "normative_review_conclusion_line": "AFKG-EX-S1 v1 | R1 | /root/awm_intake_verifier | MS-C01–12:12/12;S1.01–07:7/7;O04–06:3/3 | 独立技术初判通过（本片限界）；3中等发现已回核闭合；G-AFKG-EX-S1待用户裁定",
+    "user_gate": "PENDING_USER_ARBITER; no signature or release by verifier",
+    "downstream": "S2 not authorized or executed by this report"
+  },
+  "findings": [
+    {
+      "id": "F-EX-S1-01",
+      "severity": "medium",
+      "classification": "ordinary S1 implementation deviation",
+      "status": "closed",
+      "origin": "independent local/full budget counterexample on dispatched v2",
+      "location": "_graph.py v2 resolve L1255–1257/_local_record L1278–1344; local path dropped source Budget",
+      "criterion": [
+        "MS-C07",
+        "MS-C08"
+      ],
+      "norm": "MC4 contracts L86–88; RC2 local birth authentication does not exempt scope/ref accounting",
+      "attack": "Healthy real Store, local exact agreement resolve. Process-only read_scopes=0 or read_ref_total=0 still returned SafeRecord; same ref full query refused read_budget; read_commit_bytes=0 refused both.",
+      "evidence": [
+        {
+          "path": "evidence/s1-verifier-r1/probe-local-budget.json",
+          "tool": "673f6a/exit0",
+          "meaning": "successful probe observed product failure, not product pass"
+        },
+        {
+          "path": "evidence/s1-verifier-r1/v3/probe-local-budget-v3.json",
+          "tool": "1ace71/exit0",
+          "meaning": "new v3 home replays local/cut/full zero-budget negatives plus exact single owner/ref and cross-birth 2scope/3ref/1depth boundaries; index missing local-only distinction retained"
+        },
+        {
+          "path": "evidence/s1-verifier-r1/v4/probe-local-budget-v4.json",
+          "tool": "5edbed/exit0",
+          "meaning": "new v4 home replay, source same as final v5"
+        },
+        {
+          "path": "evidence/s1-verifier-r1/v7/probe-local-budget-v7.json",
+          "tool": "b3ef5a/exit0",
+          "meaning": "fresh current v7 full replay after shared accounting repair"
+        }
+      ],
+      "repair": "v3 passes same Budget into local authentication, counts unique context/endpoint owners and referenced targets/direct birth depth, retains grant and local-only claim. No semantic limit/permission change.",
+      "mechanization": {
+        "class": "mechanizable",
+        "disposition": "implemented owner regression, local/full and cross-owner exact-boundary tests; final source-bound process suite passes",
+        "remaining": "finite fixtures do not prove all possible source graphs"
+      },
+      "impact": "O05/S1.04 plus independent source-budget evidence; no re-cut or new user gate."
+    },
+    {
+      "id": "F-EX-S1-02",
+      "severity": "medium",
+      "classification": "ordinary S1 implementation deviation",
+      "status": "closed",
+      "origin": "independent real SQLite exclusive-lock counterexample on v3",
+      "location": "_graph._source initialized full busy_timeout once; _store._require_version converted transient DatabaseError to version corruption; readonly archive uses same mechanism",
+      "criterion": [
+        "MS-C06",
+        "MS-C08"
+      ],
+      "norm": "MC4 remaining-deadline consumption and RC2 deadline/source_unavailable vs integrity classification",
+      "attack": "Warm process-only1s read budget after0.7s controlled source work:0.299792s remaining but busy_timeout1000ms; elapsed1.705149s and integrity_failure for healthy temporarily locked source.",
+      "evidence": [
+        {
+          "path": "evidence/s1-verifier-r1/v3/probe-read-deadline.json",
+          "tool": "1a29f8/exit0",
+          "meaning": "warm sample demonstrates bug; cold2.201s includes first Query schema initialization outside source interval, not used as sourceSLO proof"
+        },
+        {
+          "path": "evidence/s1-verifier-r1/v4/probe-read-deadline-v4.json",
+          "tool": "5edbed/exit0",
+          "meaning": "new real homes:299ms busy at0.299730s remaining, deadline at1.002327s; early metadata/main lock source_unavailable; archive parent deadline1.004891s and early source_unavailable; after release reuse, all file bytes/set unchanged"
+        },
+        {
+          "path": "evidence/s1-verifier-r1/v7/probe-read-deadline-v7.json",
+          "tool": "b3ef5a/exit0",
+          "meaning": "current warm1s/0.7s:299ms at0.299711 remaining, deadline1.004244s; shared archive1.003681s; transient classes/reuse/purity preserved"
+        }
+      ],
+      "repair": "v4 shared readonly SQLite connection clamps remaining wait per execute, transient main/archive metadata SQL error preserved, deadline cleared before rollback; writer path and value algorithm unchanged.",
+      "mechanization": {
+        "class": "mechanizable",
+        "disposition": "implemented owner real lock tests for remaining deadline and transient classification; final process suite passes",
+        "remaining": "controlled local platform, not OS hard realtime/default productionSLO"
+      },
+      "impact": "O05/S1.04 plus O06 authenticated archive consumption; F01 rechecked on v4; no budget-number/format/permission change."
+    },
+    {
+      "id": "F-EX-S1-03",
+      "severity": "medium",
+      "classification": "ordinary S1 resource accounting implementation deviation",
+      "status": "closed independently on v7",
+      "origin": "independent normative unit query and fresh real synthetic fixture; G05 producer hint independently tested without opening selfcheck results",
+      "location": "_graph.parse_commit L572–574 distinct existing refs; _store.catalog L335/355 only sealed payload/record+relation counts; verify_roots/hash_ref L510+/633+ no shared byte Budget; select_history L603/675 uncharged footprint traversal",
+      "criterion": [
+        "MS-C08"
+      ],
+      "norm": "Accepted P3 consumers§3 L55–58 adopts exact original p4/revisions§3 L59 occurrence-count G05, L63 total verification byte G10, L64 traversed/verified work G11; P3 L57 explicitly includes historical/footprint work",
+      "attack": "Fresh v6 healthy start+oneIntent plan: two separate feedback.based_on relation keys to same existingIntentRef accepted at commit_existing_refs=1 (zero control rejects). Public GraphRead record succeeds at read_commit_bytes=4225 equal sealed bytes while verifying16384 extra blob bytes; succeeds at work=10 records+relations while traversing3 footprints.",
+      "evidence": [
+        {
+          "path": "evidence/s1-verifier-r1/v6/probe-budget-units.json",
+          "sha256": "2fbb720709c29f1f698e4fede22246a3b4f90f2e3420a6630775de42d5227533",
+          "tool": "31f2d4/exit0",
+          "input_manifest_sha256": "10d4bda1437b6916ba07ab30aaa13f858223752a48d18c31bc091dd2c4936b85",
+          "meaning": "three real counterexamples observed; host exit0 is probe completion, product budget contract fails"
+        },
+        {
+          "path": "evidence/s1-verifier-r1/v7/probe-budget-units-v7.json",
+          "tool": "25a174/exit0",
+          "meaning": "fresh original replay, G05 1reject/2accept/0reject; original G10/G11 now read_budget; returned content mutation detached"
+        },
+        {
+          "path": "evidence/s1-verifier-r1/v7/probe-document-budget-v7b.json",
+          "tool": "74c410/exit0",
+          "meaning": "fresh selected-archive actual1564B, sealed7082B:local/full cap7082/8645 reject,8646 accept; detached values, missing index refuses despite warm cache, rebuild same frame, reopen faithful, monotone exhaustion"
+        }
+      ],
+      "repair": "v7 G05 occurrence sum; one Budget through catalog/index/closure/history/projection/blob/selected authenticated archive and management audit; G10 sealed identity charge_once, G11 actual graph traversal/verification charges; Commit cache derives only payload bytes, deep copies outward. All102 Limits values AST-equal; no field/value/grant/format change. _limits source SHA626d07f01dbe4266e99964a176b5688e0a398decd8a4e3ee9d7a5deb4361b6c0 changed and disclosed.",
+      "mechanization": {
+        "class": "mechanizable",
+        "disposition": "implemented one occurrence owner test, byte/root/work/cache owner tests and monotone charge_once contract test; actual current owner58 pass. Independent original replay and exact selected archive boundary/cache probes pass; all original failures retained.",
+        "remaining": "No giant default-cap input or all-maxima/SLO assertion; G09 visited-set semantics not conflated with G05 explicit occurrence rule"
+      },
+      "impact": "O04/S1.02 G05 and O05/S1.04 G10/G11, dependent backup/read paths require impact check; no new design choice, limit value, cut or extra user gate."
+    }
+  ],
+  "mechanization": {
+    "findings": 3,
+    "mechanizable": 3,
+    "implemented_and_currently_verified": 3,
+    "unresolved_current_product_defects": 0,
+    "unknown_remaining": "Finite cases, platform/performance, independent perspective, cache-history provenance, later domain/end-to-end/whole-product obligations remain expressly limited; no S1-blocking missing required input remains."
+  },
+  "observations": [
+    {
+      "id": "O-EX-S1-PROV-01",
+      "class": "provenance limitation",
+      "status": "original retained; separate correction complete",
+      "description": "v3 source_inventory said Exact272; actual manifest/source admission278 and SHA4637... bound before imports. Original raw not rewritten; v3-source-description-clarification separately binds original bytes. No version-count claim based on stale text.",
+      "mechanization": "Derive new count/identity from active manifest; later wrappers updated. No false retroactive syscall/bytecode proof."
+    },
+    {
+      "id": "O-EX-S1-PROV-02",
+      "class": "tool cache boundary limitation",
+      "status": "historical unknown retained; final style evidence replaced",
+      "description": "Earlier Ruff default cache I/O not traced; current metadata159 entries cannot establish historical attribution or zero writes. Later precise permission only env/path/type/mtime/size/hash; no cache body decoding. Final v7 --no-cache pair passes. All actual mypy rounds used explicit new own cache-dir/no-incremental.",
+      "mechanization": "Explicit --no-cache for final Ruff; actual mypy argv-bound own caches. No shared-cache cleanup or retroactive identity assertion."
+    }
+  ],
+  "evidence_identity": {
+    "host_parts": 82,
+    "host_record_count": 82,
+    "raw_files": 74,
+    "all_part_and_raw_sha_bytes_match": true,
+    "identity_tools": [
+      "12d9c3",
+      "51c502"
+    ],
+    "read_inventory_sha256": "f736ed3700e237774b9a57da32e7e5acb94e0e02d8f19f4009ebbb9919ed99b4",
+    "active_input": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v7/manifest.json",
+      "sha256": "66312f4b343b021eda2741e65fdbf879b276ce62cb2f940b0cf74f88baf9d8d9",
+      "sources": 305,
+      "snapshot_sides": 305,
+      "admission_chunk": "7ab27e",
+      "final_identity_chunk": "b8b08a",
+      "current_snapshot_mismatches": 0
+    },
+    "recorder_current_305_source_snapshot_check": false,
+    "current_610_face_match_basis": "formal original7ab27e/b8b08a and root12aa2f relay, not recorder product-byte read"
+  },
+  "metadata_clarification": {
+    "identity": {
+      "sha256": "ceed5a40f486759641dae12ae85623e025411e2a6ea2d6c0e7721b9045b65e9b",
+      "bytes": 16345
+    },
+    "json_pointer": "/limits/6",
+    "old_description_count": 53,
+    "current_process_count": 58,
+    "current_structured_pointer": "/actual_current_tools/native/process_tests",
+    "raw_process_receipt": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-verifier-r1/v7/owner-process.json",
+      "bytes": 12651,
+      "sha256": "524f22326931814d4d633503c73595a728a7a20dda932878ffd9c6089ef7a082",
+      "input_manifest_sha256": "66312f4b343b021eda2741e65fdbf879b276ce62cb2f940b0cf74f88baf9d8d9",
+      "argv": "[\"<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python\", \"-B\", \"-m\", \"dev.run_tests\", \"skills/fairy/scripts/astrofairy/tests\", \"skills/fairy/scripts\", \"test_process_*.py\"]",
+      "environment": {
+        "TMPDIR": ".evaluation/kernel-process/afkg-20261209/s1/verifier-r1/v7/tmp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "interpreter": ".evaluation/kernel-process/afkg-20261209/env/bin/python"
+      },
+      "started_at_utc": "2026-12-09T13:09:53.214217+00:00",
+      "ended_at_utc": "2026-12-09T13:10:31.475627+00:00",
+      "exit_code": 0,
+      "native_summary_lines": [
+        "Ran 58 tests in 37.861s"
+      ],
+      "case_summary_count": 58,
+      "case_summaries": [
+        "test_assessment_and_export_observation_require_real_utc_times (astrofairy.tests.test_process_contracts.ProcessContractTests.test_assessment_and_export_observation_require_real_utc_times) ... ok",
+        "test_commands_reject_obsolete_fields_bool_counters_and_untyped_refs (astrofairy.tests.test_process_contracts.ProcessContractTests.test_commands_reject_obsolete_fields_bool_counters_and_untyped_refs) ... ok",
+        "test_commit_rejects_wrong_formats_model_unknown_fields_and_duplicate_keys (astrofairy.tests.test_process_contracts.ProcessContractTests.test_commit_rejects_wrong_formats_model_unknown_fields_and_duplicate_keys) ... ok",
+        "test_current_assessment_cannot_be_injected_into_historical_frame (astrofairy.tests.test_process_contracts.ProcessContractTests.test_current_assessment_cannot_be_injected_into_historical_frame) ... ok",
+        "test_every_numeric_budget_has_unit_consumer_and_independent_excess_rejection (astrofairy.tests.test_process_contracts.ProcessContractTests.test_every_numeric_budget_has_unit_consumer_and_independent_excess_rejection) ... ok",
+        "test_head_slots_are_registered_unique_and_typed (astrofairy.tests.test_process_contracts.ProcessContractTests.test_head_slots_are_registered_unique_and_typed) ... ok",
+        "test_identity_reserved_bytes_are_shared_and_exhaustion_cannot_be_revived (astrofairy.tests.test_process_contracts.ProcessContractTests.test_identity_reserved_bytes_are_shared_and_exhaustion_cannot_be_revived) ... ok",
+        "test_local_birth_or_truncated_projection_cannot_claim_complete_history (astrofairy.tests.test_process_contracts.ProcessContractTests.test_local_birth_or_truncated_projection_cannot_claim_complete_history) ... ok",
+        "test_local_relation_requires_new_anchor_correct_endpoints_and_registered_role (astrofairy.tests.test_process_contracts.ProcessContractTests.test_local_relation_requires_new_anchor_correct_endpoints_and_registered_role) ... ok",
+        "test_new_protocol_has_one_closed_definition_source (astrofairy.tests.test_process_contracts.ProcessContractTests.test_new_protocol_has_one_closed_definition_source) ... ok",
+        "test_original_member_delivery_values_and_head_union_remain_representable (astrofairy.tests.test_process_contracts.ProcessContractTests.test_original_member_delivery_values_and_head_union_remain_representable) ... ok",
+        "test_public_cli_schema_and_diagnostic_never_create_an_old_store (astrofairy.tests.test_process_contracts.ProcessContractTests.test_public_cli_schema_and_diagnostic_never_create_an_old_store) ... ok",
+        "test_query_is_closed_bounded_and_uses_only_typed_refs (astrofairy.tests.test_process_contracts.ProcessContractTests.test_query_is_closed_bounded_and_uses_only_typed_refs) ... ok",
+        "test_review_revision_starts_at_one (astrofairy.tests.test_process_contracts.ProcessContractTests.test_review_revision_starts_at_one) ... ok",
+        "test_sealing_is_canonical_and_returns_independent_values (astrofairy.tests.test_process_contracts.ProcessContractTests.test_sealing_is_canonical_and_returns_independent_values) ... ok",
+        "test_typed_references_and_owners_are_immutable_and_validated (astrofairy.tests.test_process_contracts.ProcessContractTests.test_typed_references_and_owners_are_immutable_and_validated) ... ok",
+        "test_workshop_is_not_ready_before_creating_any_store (astrofairy.tests.test_process_contracts.ProcessContractTests.test_workshop_is_not_ready_before_creating_any_store) ... ok",
+        "test_write_footprint_and_closed_record_value_are_required (astrofairy.tests.test_process_contracts.ProcessContractTests.test_write_footprint_and_closed_record_value_are_required) ... ok",
+        "test_content_root_is_verified_before_commit_and_rolls_back (astrofairy.tests.test_process_graph.ProcessGraphTests.test_content_root_is_verified_before_commit_and_rolls_back) ... ok",
+        "test_cross_batch_endpoint_kind_owner_and_old_anchor_fail_atomically (astrofairy.tests.test_process_graph.ProcessGraphTests.test_cross_batch_endpoint_kind_owner_and_old_anchor_fail_atomically) ... ok",
+        "test_deleted_nonempty_relation_and_semantic_head_rows_cannot_claim_completeness (astrofairy.tests.test_process_graph.ProcessGraphTests.test_deleted_nonempty_relation_and_semantic_head_rows_cannot_claim_completeness) ... ok",
+        "test_direct_commit_must_already_have_canonical_identity (astrofairy.tests.test_process_graph.ProcessGraphTests.test_direct_commit_must_already_have_canonical_identity) ... ok",
+        "test_every_insert_failure_rolls_back_fact_and_all_derived_rows (astrofairy.tests.test_process_graph.ProcessGraphTests.test_every_insert_failure_rolls_back_fact_and_all_derived_rows) ... ok",
+        "test_existing_reference_budget_counts_role_occurrences_before_sealing (astrofairy.tests.test_process_graph.ProcessGraphTests.test_existing_reference_budget_counts_role_occurrences_before_sealing) ... ok",
+        "test_failed_commit_and_rollback_remain_unknown (astrofairy.tests.test_process_graph.ProcessGraphTests.test_failed_commit_and_rollback_remain_unknown) ... ok",
+        "test_historical_ref_grant_cannot_override_same_task_rule (astrofairy.tests.test_process_graph.ProcessGraphTests.test_historical_ref_grant_cannot_override_same_task_rule) ... ok",
+        "test_index_omissions_refuse_then_explicit_rebuild_restores_same_graph (astrofairy.tests.test_process_graph.ProcessGraphTests.test_index_omissions_refuse_then_explicit_rebuild_restores_same_graph) ... ok",
+        "test_library_head_and_package_content_bind_the_exact_package_value (astrofairy.tests.test_process_graph.ProcessGraphTests.test_library_head_and_package_content_bind_the_exact_package_value) ... ok",
+        "test_lost_commit_acknowledgment_preserves_fact_and_unknown (astrofairy.tests.test_process_graph.ProcessGraphTests.test_lost_commit_acknowledgment_preserves_fact_and_unknown) ... ok",
+        "test_new_identity_and_schema_have_one_fact_authority (astrofairy.tests.test_process_graph.ProcessGraphTests.test_new_identity_and_schema_have_one_fact_authority) ... ok",
+        "test_occurrences_canonical_replay_and_same_body_have_distinct_identity (astrofairy.tests.test_process_graph.ProcessGraphTests.test_occurrences_canonical_replay_and_same_body_have_distinct_identity) ... ok",
+        "test_reject_old_or_fake_metadata_without_changing_existing_file_bytes (astrofairy.tests.test_process_graph.ProcessGraphTests.test_reject_old_or_fake_metadata_without_changing_existing_file_bytes) ... ok",
+        "test_simultaneous_connections_have_exactly_one_cas_winner (astrofairy.tests.test_process_graph.ProcessGraphTests.test_simultaneous_connections_have_exactly_one_cas_winner) ... ok",
+        "test_two_connections_conflict_and_read_only_footprint_does_not_advance (astrofairy.tests.test_process_graph.ProcessGraphTests.test_two_connections_conflict_and_read_only_footprint_does_not_advance) ... ok",
+        "test_unknown_or_wrong_writer_and_owner_grant_are_rejected (astrofairy.tests.test_process_graph.ProcessGraphTests.test_unknown_or_wrong_writer_and_owner_grant_are_rejected) ... ok",
+        "test_a_frame_decodes_each_sealed_batch_once_and_returns_detached_values (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_a_frame_decodes_each_sealed_batch_once_and_returns_detached_values) ... ok",
+        "test_authenticated_document_lock_keeps_the_same_read_deadline (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_authenticated_document_lock_keeps_the_same_read_deadline) ... ok",
+        "test_current_domain_views_are_explicitly_unintegrated_not_empty_success (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_current_domain_views_are_explicitly_unintegrated_not_empty_success) ... ok",
+        "test_descriptor_eviction_never_resurrects_an_old_cursor (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_descriptor_eviction_never_resurrects_an_old_cursor) ... ok",
+        "test_impossible_cross_scope_read_prestates_cannot_authenticate_a_complete_history (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_impossible_cross_scope_read_prestates_cannot_authenticate_a_complete_history) ... ok",
+        "test_initial_input_grants_only_its_exact_historical_record (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_initial_input_grants_only_its_exact_historical_record) ... ok",
+        "test_linear_history_is_not_cross_scope_depth_and_proof_budgets_fail_closed (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_linear_history_is_not_cross_scope_depth_and_proof_budgets_fail_closed) ... ok",
+        "test_local_authentication_obeys_scope_and_reference_budgets_without_claiming_history (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_local_authentication_obeys_scope_and_reference_budgets_without_claiming_history) ... ok",
+        "test_malicious_labels_remain_plain_source_text (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_malicious_labels_remain_plain_source_text) ... ok",
+        "test_missing_home_pending_restore_and_closed_context_do_not_create_a_store (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_missing_home_pending_restore_and_closed_context_do_not_create_a_store) ... ok",
+        "test_pages_stay_on_the_same_cut_after_new_commits_and_bind_query_and_context (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_pages_stay_on_the_same_cut_after_new_commits_and_bind_query_and_context) ... ok",
+        "test_partial_depth_roles_and_caller_output_mutation_are_explicit (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_partial_depth_roles_and_caller_output_mutation_are_explicit) ... ok",
+        "test_proof_closure_keeps_only_required_prefixes_and_never_grants_the_private_owner (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_proof_closure_keeps_only_required_prefixes_and_never_grants_the_private_owner) ... ok",
+        "test_public_reader_is_pure_and_returns_exact_closed_shapes (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_public_reader_is_pure_and_returns_exact_closed_shapes) ... ok",
+        "test_read_budget_and_deadline_never_yield_a_complete_frame (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_read_budget_and_deadline_never_yield_a_complete_frame) ... ok",
+        "test_record_birth_authentication_does_not_claim_complete_task_history (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_record_birth_authentication_does_not_claim_complete_task_history) ... ok",
+        "test_shared_commit_closure_authenticates_document_without_granting_source_history (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_shared_commit_closure_authenticates_document_without_granting_source_history) ... ok",
+        "test_source_mutation_after_cursor_is_still_rechecked (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_source_mutation_after_cursor_is_still_rechecked) ... ok",
+        "test_sql_wait_uses_remaining_deadline_and_transient_lock_is_not_corruption (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_sql_wait_uses_remaining_deadline_and_transient_lock_is_not_corruption) ... ok",
+        "test_unknown_query_fields_refs_roles_and_conflicting_heads_fail_closed (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_unknown_query_fields_refs_roles_and_conflicting_heads_fail_closed) ... ok",
+        "test_verified_byte_budget_includes_content_and_authenticated_document_roots (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_verified_byte_budget_includes_content_and_authenticated_document_roots) ... ok",
+        "test_wal_source_is_refused_without_creating_read_sidecars (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_wal_source_is_refused_without_creating_read_sidecars) ... ok",
+        "test_work_budget_covers_history_and_footprints_and_is_shared_through_projection (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_work_budget_covers_history_and_footprints_and_is_shared_through_projection) ... ok"
+      ]
+    },
+    "original_three_unchanged": true,
+    "new_test_or_run": false,
+    "new_technical_conclusion": false,
+    "not_fourth_product_finding": true
+  },
+  "current_tools": {
+    "input_manifest_sha256": "66312f4b343b021eda2741e65fdbf879b276ce62cb2f940b0cf74f88baf9d8d9",
+    "environment": "Python3.12.13 conda-forge;SQLite3.53.0;linux-aarch64; read-only candidate env reuse, no installation",
+    "native": {
+      "process_tests": 58,
+      "maintenance_tests": 15,
+      "workflow_tests": 11,
+      "all_exit_code": 0,
+      "host_chunks": [
+        "686d67",
+        "a46ef6"
+      ]
+    },
+    "formal_loading": {
+      "status": "verified",
+      "sources": 305,
+      "require_original": true,
+      "roles_method_items": 16,
+      "templates": 2,
+      "current_supply_claims_checked": true,
+      "output_mappings": 6,
+      "exit_code": 0
+    },
+    "ruff": {
+      "check": "pass --no-cache",
+      "format": "98 formatted --no-cache",
+      "scope": "same admitted Python source set and original vendor force-exclude; no config/scope downgrade",
+      "exit_code": 0
+    },
+    "mypy": {
+      "sources": 29,
+      "flags": [
+        "--no-incremental",
+        "--cache-dir new own v7/mypy-cache"
+      ],
+      "exit_code": 0
+    },
+    "offline": {
+      "metadata": "current",
+      "assets": "original upstream archives/exact bytes/full notices verified offline",
+      "lock": "core11/search41 agree with official snapshots",
+      "exit_code": 0
+    },
+    "directed": {
+      "original_units": "25a174/exit0",
+      "local_deadline_backup": "b3ef5a/exit0 for three non-doc probes",
+      "selected_archive_cache": "74c410/exit0",
+      "limits102_values_equal": "9e8e20/exit0"
+    },
+    "failed_own_probes": {
+      "source_AST_helper": "9b9eb8/exit1; corrected field AST selection9e8e20; no product defect",
+      "document_boundary": "v7/probe-document-budget-v7.json innerexit1; whole archive assumed as actual selected bytes. New-home v7b measures actual fetched1564B vs archive7397B, exact local/full boundary8646=7082+1564 accepted,8645 refused. Original failure retained."
+    }
+  },
+  "necessary_boundary_cleanup": "formal MS-C05/S1.07/architecture assessment includes actual old event/asset call-body cleanup and fail-closed unintegrated adapters; recorder transcribes, not own quality determination",
+  "outputs": {
+    "items": {
+      "path": "records/items.md",
+      "sha256": "cc5f0cd99363db2940f0764f70e8891e9a1096786c6781b608c1898bc82ba26a",
+      "bytes": 135661,
+      "previous_sha256": "dbe0f1cf393f1d93e2279c77b7f501ce65b0ccaabcdb12201456be07b61c735c",
+      "previous_bytes": 130671,
+      "old_prefix_unchanged": true,
+      "added_bytes": 4990,
+      "format_marker_count": 1
+    },
+    "assignments": {
+      "path": "records/assignments.md",
+      "sha256": "ef67d4967645fb14b8c6127aeb34a3c7bed3e07edf4ea1b982f238d32213f32f",
+      "bytes": 85866,
+      "previous_sha256": "dbde01c0b1a0a51d4ce73dd715068a1cca15176cb129d94beba009acee14bbf1",
+      "previous_bytes": 82968,
+      "old_prefix_unchanged": true,
+      "added_bytes": 2898,
+      "format_marker_count": 1
+    },
+    "gates": {
+      "path": "records/gates.md",
+      "sha256": "f877db4ceb0ccd156bdb7cd2d4aed592a4c4cddcdbdc6e5f31fe52e7efe2b5fd",
+      "bytes": 104872,
+      "previous_sha256": "13244b767a27508a0f4b802b1b0d33822f9fd60740b7253ec6d27373be004482",
+      "previous_bytes": 101560,
+      "old_prefix_unchanged": true,
+      "added_bytes": 3312,
+      "format_marker_count": 1
+    },
+    "reviews": {
+      "path": "records/reviews.md",
+      "sha256": "953d8c5d91dc0c1183bcb3465a5d9da53ac5623bbe940d89b98bf8b70fcfe3ac",
+      "bytes": 177609,
+      "previous_sha256": "1087db72a93d28f77c2719a7e0335bfbd5a1a202b36945d39ab2d3795c5d9e5a",
+      "previous_bytes": 157250,
+      "old_prefix_unchanged": true,
+      "added_bytes": 20359,
+      "format_marker_count": 1
+    },
+    "trace": {
+      "path": "records/trace.md",
+      "sha256": "28bcfa516c4f18e3651ee733250837201a35b5a8b4da4d86ddd27eeb7479dcba",
+      "bytes": 156242,
+      "previous_sha256": "8208b3b28ffccff77787daf46bc1f2ac1978b93ef0177cb00c1d5efb85789916",
+      "previous_bytes": 149838,
+      "old_prefix_unchanged": true,
+      "added_bytes": 6404,
+      "format_marker_count": 1
+    }
+  },
+  "all_five_old_prefixes_unchanged": true,
+  "all_five_single_format_marker": true,
+  "transcription_line_index": {
+    "items": {
+      "append_start_line": 1036,
+      "append_end_line": 1064,
+      "sections": [
+        {
+          "line": 1038,
+          "heading": "## S1正式R1／当前v7技术初判后追加 · 2026-12-09T13:30:24.314497+00:00"
+        }
+      ]
+    },
+    "assignments": {
+      "append_start_line": 642,
+      "append_end_line": 660,
+      "sections": [
+        {
+          "line": 644,
+          "heading": "## S1正式R1／当前v7技术初判后追加 · 2026-12-09T13:30:24.314497+00:00"
+        }
+      ]
+    },
+    "gates": {
+      "append_start_line": 977,
+      "append_end_line": 999,
+      "sections": [
+        {
+          "line": 979,
+          "heading": "## S1正式R1／当前v7技术初判后追加 · 2026-12-09T13:30:24.314497+00:00"
+        }
+      ]
+    },
+    "reviews": {
+      "append_start_line": 1342,
+      "append_end_line": 1452,
+      "sections": [
+        {
+          "line": 1344,
+          "heading": "## S1正式R1／当前v7技术初判后追加 · 2026-12-09T13:30:24.314497+00:00"
+        },
+        {
+          "line": 1358,
+          "heading": "### 逐判据原初判"
+        },
+        {
+          "line": 1375,
+          "heading": "### 七步与三输出"
+        },
+        {
+          "line": 1393,
+          "heading": "### F-EX-S1-01 · 中等／正式独立闭合"
+        },
+        {
+          "line": 1406,
+          "heading": "### F-EX-S1-02 · 中等／正式独立闭合"
+        },
+        {
+          "line": 1419,
+          "heading": "### F-EX-S1-03 · 中等／正式独立闭合"
+        },
+        {
+          "line": 1432,
+          "heading": "### 来源观察与单独元数据澄清"
+        }
+      ]
+    },
+    "trace": {
+      "append_start_line": 1129,
+      "append_end_line": 1164,
+      "sections": [
+        {
+          "line": 1131,
+          "heading": "## S1正式R1／当前v7技术初判后追加 · 2026-12-09T13:30:24.314497+00:00"
+        },
+        {
+          "line": 1135,
+          "heading": "### T-AFKG-EX-S1-FINAL-R1-POSTREVIEW"
+        },
+        {
+          "line": 1149,
+          "heading": "### 本次正式原源身份"
+        }
+      ]
+    }
+  },
+  "current_state": {
+    "criteria": "12/12",
+    "steps": "7/7",
+    "outputs": "3/3",
+    "medium_findings_closed": 3,
+    "open_product_findings": 0,
+    "technical_initial_opinion": "pass with explicit S1 mechanism limits",
+    "user_gate": "PENDING_USER/default suspended, not user denial",
+    "S2_authorized": false,
+    "S2_executed": false,
+    "next_request": "specific scope based on mechanical-v4/S2.md to be separately presented; no S2 intake/gate precreated",
+    "whole_product_accepted_or_landed": false
+  },
+  "limits": {
+    "formal_original": [
+      "Technical recommendation only; user G-AFKG-EX-S1 remains pending; no S2–S6 implementation, overall convergence or release authorization.",
+      "Same AI/own prior-stage history retained; no claim of fresh context/different model/human perspective, full host isolation, identity proof or complete understanding from hashes.",
+      "Actual human read levels differ from byte hashing and tool consumption. Initial full source plus exact subsequent diffs is a full composition, not a new full-text reread of every revision. Some initial host stdout bounded/truncated; bounded reprises cover critical text; native raw JSON preserves full subprocess stdout.",
+      "Earlier v3 source_inventory static text said Exact272 while actual v3 manifest binding/identity was278. Original left unchanged; separate clarification binds exact old raw SHA, admission d305a4 and correct v3 source identity. No per-file-open/bytecode attestation.",
+      "Earlier Ruff invocations lacked explicit no-cache; TMPDIR does not redirect Ruff, historical shared-cache access/update was not traced. Only later expressly permitted current env/path/type/mtime/size/hash metadata read, never cache body decoding or attribution. Final same-scope no-cache two runs supply final style evidence.",
+      "mypy always used --no-incremental and an explicit new own --cache-dir in both actual rounds; do not copy Ruff uncertainty to mypy or pretend a requested optional rerun occurred.",
+      "Selected 53 process/15 maintenance/11 workflow mechanism owners plus29-source type/style/lock/assets/metadata are not the whole dev/check.py or legacy business suite; full entry scans prohibited/unlisted documentation and unintegrated domain suites and was not run or waived.",
+      "All fixtures synthetic, SQLite/document/backup operations actual. Controlled faults and reduced process-only limits are not real power-loss, all-maxima acceptance, hard realtime/default5s production SLO, OS-platform/browser/model/HTTP/business-run proof.",
+      "Backup cannot detect a whole coherent rollback without an external anchor; explicit management-cut/value verification does not erase that limitation. Later S6 full chain and S2/S3/S4 domain negatives remain due.",
+      "Explicit source/opinion read reverse intersection empty under formal allowlist; tool implementation/stdlib/stubs are installed supply. No whole-host syscall file-open audit; implicit earlier Ruff cache I/O history unknown.",
+      "Historical S0 READ-TIMING-01 disclosed in prior supply; S1 live-source pauses were observed and no live product tool survived pause. Current S1 work did not open forbidden old opinion bodies or executor selfcheck results.",
+      "Host ledger part numbers are capture/index order, not a guaranteed UTC execution order: late v6 permission-read5a75d2 was indexed after its identity/probe entries. Actual tool chunk references, manifest admission-before-import sequence and raw subprocess UTC fields are authoritative; no timestamps or original records reordered/reconstructed.",
+      "Authenticated-document byte boundaries refer to bytes actually fetched/verified by the existing selected-authentication algorithm (1564B here), not whole archive7397B or a new claim to read every document descendant. Management full archive audit/backup remains separately tested. Data value/hash algorithm unchanged."
+    ],
+    "limits6_stale53_interpreted_as58_only": true,
+    "supplementary_retention_from_assignment": "manifest16KiB-related bounded limit/evidence retained, no capacity/SLO conclusion",
+    "historical_full_suite": "r2 canonical319/249errors/1skip and development83/2business-startfail only old sources, not relabelled current full pass",
+    "browser": "preparation identity/licence/OSfallback/internal driver and later real runtime/platform/DOM/CSP/lease obligations retained",
+    "own_scope": "no product/test/spec/report/original receipt/audit/notes/navigation modification; no tests/install/SQL/browser/HTTP/model/service/new agent by recorder",
+    "identity_anchor": "worktree SHA only, not Git blob freeze/commit/push/release"
+  },
+  "write_scope": [
+    "records/items.md",
+    "records/assignments.md",
+    "records/gates.md",
+    "records/reviews.md",
+    "records/trace.md",
+    "artifacts/recorder-s1-postreview-receipt.json"
+  ],
+  "model_version": "unknown",
+  "python": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:39:32) [GCC 14.3.0]"
+}

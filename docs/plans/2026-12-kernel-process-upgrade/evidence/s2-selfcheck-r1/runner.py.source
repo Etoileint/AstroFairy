@@ -1,0 +1,70 @@
+from __future__ import annotations
+
+import hashlib
+import importlib.metadata
+import json
+import os
+import platform
+import subprocess
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+
+root = Path.cwd()
+out = root / 'docs/plans/2026-12-kernel-process-upgrade/evidence/s2-selfcheck-r1'
+out.mkdir()
+temporary = root / '.evaluation/kernel-process/afkg-20261209/s2/formal-r1'
+temporary.mkdir(mode=0o700)
+sources = sorted({*root.glob('skills/fairy/scripts/**/*.py'), *root.glob('skills/fairy/scripts/astrofairy/**/*.json'), *root.glob('dev/**/*.py'), *(root / name for name in ('pyproject.toml','governance.toml','requirements-dev.lock','skills/fairy/scripts/requirements-runtime.lock','skills/fairy/SKILL.md','skills/fairy/references/host.md','skills/fairy/references/review.md','skills/fairy/references/tools.md','skills/fairy/references/learning.md','docs/guides/architecture.md','docs/guides/operation.md'))})
+
+def inventory():
+    return [{'path':str(p.relative_to(root)),'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sources]
+
+def write(name, value):
+    with (out / name).open('x',encoding='utf-8') as stream:
+        json.dump(value,stream,ensure_ascii=False,indent=2)
+        stream.write('\n')
+
+baseline = inventory()
+write('sources.json',baseline)
+for item in baseline:
+    snapshot = out / 'snapshots' / (item['path'] + '.source')
+    snapshot.parent.mkdir(parents=True,exist_ok=True)
+    snapshot.write_bytes((root/item['path']).read_bytes())
+(out/'runner.py.source').write_bytes(Path(__file__).read_bytes())
+write('environment.json',{'python':sys.version,'executable':str(Path(sys.executable).relative_to(root)),'platform':platform.platform(),'packages':sorted((d.metadata['Name'],d.version) for d in importlib.metadata.distributions()),'TMPDIR':str(temporary.relative_to(root)),'write_surface':'fresh formal-r1 synthetic domain; native owner .test-runs and explicit mypy cache; Ruff no-cache. No installation/real model/browser/HTTP/old home.'})
+commands = [
+ ('full-runtime-owner',['-m','dev.run_tests','skills/fairy/scripts/astrofairy/tests','skills/fairy/scripts','test*.py']),
+ ('development-owner',['-m','dev.run_tests','dev/tests','.','test*.py']),
+ ('native-smoke',['dev/smoke_task.py','--home',str(temporary/'smoke/home'),'--trace',str(temporary/'smoke/trace.json')]),
+ ('ruff',['-m','ruff','check','--no-cache','.']),
+ ('format',['-m','ruff','format','--check','.']),
+ ('mypy',['-m','mypy','--no-incremental','--cache-dir',str(temporary/'mypy')]),
+ ('lock',['dev/lock_dependencies.py','--check']),
+ ('metadata',['dev/sync_metadata.py','--check']),
+ ('static-assets',['dev/check_process_assets.py']),
+ ('dependency-consistency',['-m','pip','check']),
+ ('structure',['-c','from dev.check import structural_checks; import sys; errors=structural_checks(); print("\\n".join(errors)); sys.exit(bool(errors))']),
+ ('notes',['-m','dev.notes','check']),
+]
+write('commands.json',commands)
+results=[]
+for name,arguments in commands:
+    started=datetime.now(UTC).isoformat()
+    print(json.dumps({'started':name,'at':started}),flush=True)
+    try:
+        result=subprocess.run([sys.executable,'-B',*arguments],cwd=root,env={**os.environ,'TMPDIR':str(temporary),'PYTHONDONTWRITEBYTECODE':'1'},capture_output=True,text=True,timeout=1800,check=False)
+        code,stdout,stderr=result.returncode,result.stdout,result.stderr
+    except subprocess.TimeoutExpired as exc:
+        code=None
+        stdout=exc.stdout.decode('utf-8',errors='replace') if isinstance(exc.stdout,bytes) else exc.stdout or ''
+        stderr=exc.stderr.decode('utf-8',errors='replace') if isinstance(exc.stderr,bytes) else exc.stderr or ''
+    ended=datetime.now(UTC).isoformat()
+    stable=inventory()==baseline
+    receipt={'step_id':'S2.01-07','name':name,'source_inventory':'sources.json','input_inventory':'artifacts/s2-regression-scope.json and approved mechanical-v4; original input/spec source identities separately frozen','argv':[str(Path(sys.executable).relative_to(root)),'-B',*arguments],'environment':'environment.json','started_at':started,'ended_at':ended,'exit_code':code,'stdout':stdout.replace(str(root),'<project>'),'stderr':stderr.replace(str(root),'<project>'),'source_unchanged':stable,'limits':'Executor observation only. Full runtime includes all pending S3/S4 domain rows and any actual S2 failures; not overall product acceptance or independent judgment.'}
+    write(name+'.json',receipt)
+    results.append({'name':name,'exit_code':code,'source_unchanged':stable})
+    print(json.dumps(results[-1]),flush=True)
+    if not stable:
+        break
+write('summary.json',{'results':results,'source_unchanged':inventory()==baseline,'limits':'No independent/user gate claim. Original failed runs remain immutable.'})

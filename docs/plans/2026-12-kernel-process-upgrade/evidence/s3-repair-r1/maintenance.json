@@ -1,0 +1,23 @@
+{
+  "step_id": "S3.01-05 affected component",
+  "name": "maintenance",
+  "source_inventory": "sources.json",
+  "input_inventory": "commands.json; approved MC4/S3 in s3-preimplementation plus current task",
+  "argv": [
+    "<project>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "dev.run_tests",
+    "skills/fairy/scripts/astrofairy/tests",
+    "skills/fairy/scripts",
+    "test_maintenance.py"
+  ],
+  "environment": "environment.json",
+  "started_at": "2026-12-09T23:48:01.762209+00:00",
+  "ended_at": "2026-12-09T23:48:29.160198+00:00",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_absent_archive_is_allowed (astrofairy.tests.test_maintenance.MaintenanceTests.test_absent_archive_is_allowed) ... ok\ntest_backup_deadline_preserves_partial_without_manifest_and_source_bytes (astrofairy.tests.test_maintenance.MaintenanceTests.test_backup_deadline_preserves_partial_without_manifest_and_source_bytes) ... ok\ntest_backup_restore_retains_documents_pins_pending_calls_and_delivery (astrofairy.tests.test_maintenance.MaintenanceTests.test_backup_restore_retains_documents_pins_pending_calls_and_delivery) ... ok\ntest_dangling_archive_is_not_omitted (astrofairy.tests.test_maintenance.MaintenanceTests.test_dangling_archive_is_not_omitted) ... ok\ntest_failed_restore_keeps_marker_and_blocks_normal_store_before_ddl (astrofairy.tests.test_maintenance.MaintenanceTests.test_failed_restore_keeps_marker_and_blocks_normal_store_before_ddl) ... ok\ntest_learning_decisions_and_partial_delivery_restore_with_typed_links (astrofairy.tests.test_maintenance.MaintenanceTests.test_learning_decisions_and_partial_delivery_restore_with_typed_links) ... ok\ntest_linked_backup_file_is_refused (astrofairy.tests.test_maintenance.MaintenanceTests.test_linked_backup_file_is_refused) ... ok\ntest_main_first_backup_keeps_later_archive_superset (astrofairy.tests.test_maintenance.MaintenanceTests.test_main_first_backup_keeps_later_archive_superset) ... ok\ntest_manifest_byte_budget_refuses_without_publishing_or_modifying_source (astrofairy.tests.test_maintenance.MaintenanceTests.test_manifest_byte_budget_refuses_without_publishing_or_modifying_source) ... ok\ntest_manifest_mutations_existing_destination_and_missing_ref_refuse (astrofairy.tests.test_maintenance.MaintenanceTests.test_manifest_mutations_existing_destination_and_missing_ref_refuse) ... ok\ntest_missing_participant_history_and_forked_restore_are_rejected (astrofairy.tests.test_maintenance.MaintenanceTests.test_missing_participant_history_and_forked_restore_are_rejected) ... ok\ntest_read_only_management_does_not_repair_or_create_sources (astrofairy.tests.test_maintenance.MaintenanceTests.test_read_only_management_does_not_repair_or_create_sources) ... ok\ntest_single_event_reply_uses_one_verified_prestate_and_exact_commit_sequence (astrofairy.tests.test_maintenance.MaintenanceTests.test_single_event_reply_uses_one_verified_prestate_and_exact_commit_sequence) ... ok\ntest_typed_locator_archive_and_asset_metadata_corruption_refuse (astrofairy.tests.test_maintenance.MaintenanceTests.test_typed_locator_archive_and_asset_metadata_corruption_refuse) ... ok\ntest_unknown_event_kind_and_uncaptured_progress_ref_are_rejected (astrofairy.tests.test_maintenance.MaintenanceTests.test_unknown_event_kind_and_uncaptured_progress_ref_are_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 27.000s\n\nOK\n",
+  "source_unchanged": true,
+  "limits": "Executor observation at exact source; not independent acceptance or user gate. Old failed/unknown observations remain."
+}

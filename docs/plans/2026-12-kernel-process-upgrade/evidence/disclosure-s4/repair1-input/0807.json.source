@@ -1,0 +1,67 @@
+{
+  "unit_identity": "/root/awm_intake_verifier",
+  "object": "AFKG-EX-DISCLOSURE-S4-001",
+  "wave": "same R1; two targeted producer hints independently reproduced, not fresh/N2",
+  "recorded_at_utc": "2026-12-11T07:04:42.411439+00:00",
+  "input_manifest": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/review-manifest.json",
+    "bytes": 379990,
+    "sha256": "2a87ebe5d2cb996692f65d0f3971a77f188aac525ae8a0ef98a6728db41c2ddb"
+  },
+  "source_image": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/source-image.json",
+    "bytes": 39235,
+    "sha256": "e93cbca7622d098cbac189944173c66c37d29726baaab875b34440346ab15676"
+  },
+  "metadata_supplement": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/metadata-supply.json",
+    "bytes": 1128,
+    "sha256": "7f334aaa9c2a84dce995ac0a3732abc68c3bcb92680a941530e11b1735907e43"
+  },
+  "status": "OPEN",
+  "severity": "中等",
+  "current_run_boundary": "Only two bounded independent synthetic probes; no18-target owner run started, no live product source changed, no active tools.",
+  "id": "F-EX-DISCLOSURE-S4-02",
+  "criterion": "C02/C08; S4.05b/e admission order",
+  "location": "_cli.py:313,344–347",
+  "proposition": "Missing bound sharing host refuses before creating a product home/database for the sharing command.",
+  "attack_origin": "Parent missing-host initialization hypothesis; independent fresh synthetic home, closed prepare-share request, no supplied SharingHost.",
+  "observed": "Actual _cli.main returns permission/error exit1 but nonexistent home becomes present with workshop.sqlite3. Missing-host check is inside with Workshop, so Store initialization precedes trust admission. This is initial side effect only; no sharing decision/export/grant or business data was created/read in the probe.",
+  "source": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/no_host_probe.py",
+    "bytes": 1689,
+    "sha256": "d1a0320b04f05b584c18af17a656e550e6124e1615eec793342df7731dea89f2"
+  },
+  "receipt": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/raw/no-sharing-host-run.json",
+    "bytes": 1379,
+    "sha256": "a9811699c19652be0a11e61d5a257da62ee4fa384f26c3355ad4c9d32b6b8ef7"
+  },
+  "facts": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/raw/no-host-facts.json",
+    "bytes": 388,
+    "sha256": "8a794b6c0dd8dfe0ad459e79f3f9ede432a5225bd157aa2abe5d1fac55cef3a7"
+  },
+  "stdout": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/raw/no-sharing-host.stdout",
+    "bytes": 354,
+    "sha256": "2d797514f43ff6c59ae9237aaa13125f9b6471f6b66bedce4b5a081020624b0c"
+  },
+  "stderr": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/raw/no-sharing-host.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "origins": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s4-next/verifier-r1/raw/no-host-origins.json",
+    "bytes": 5812,
+    "sha256": "de08f03f3cf76c90375acd82607910e0fedd3fd0a7e7f5dbf28ac6217b26b495"
+  },
+  "recommended_disposition": "Reject sharing prepare-share/disclosure/export missing-host at pre-composition admission before Workshop/home initialization or input consumption. Preserve unrelated CLI composition and controlled host actual positive paths; no new user/host semantics needed.",
+  "mechanicalization": {
+    "judgement": "可机械化",
+    "destination": "Native/API CLI no-host regression for allthree sharing commands with newhome absent, existinghome facts unchanged and no permission-dependent input/file effects; keep trusted host positive cases.",
+    "status": "Independent failing probe exists; product regression/repair pending."
+  },
+  "affected_recheck": "CLI sharing preflight/parser and controlled SDK host routes, no-host cases, native CLI consumer regression plus affected original18/static after repair."
+}

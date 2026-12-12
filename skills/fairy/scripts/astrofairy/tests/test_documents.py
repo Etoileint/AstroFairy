@@ -4,6 +4,7 @@ import hashlib
 import os
 import sqlite3
 import sys
+import time
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing, contextmanager
@@ -16,6 +17,7 @@ from astrofairy import FairyError
 from astrofairy import _documents as documents
 from astrofairy._contracts import canonical, parse_json
 from astrofairy._documents import audit_document, freeze
+from astrofairy._limits import Budget
 from astrofairy._presentation import read_document
 from astrofairy.tests._support import WorkshopTest
 
@@ -25,6 +27,68 @@ if TYPE_CHECKING:
 
 
 class DocumentTests(WorkshopTest):
+    def test_writer_reuses_verified_blocks_within_the_bounded_transaction_cache(self) -> None:
+        budget = Budget()
+        body = {"kind": "text", "text": "shared"}
+        with documents._Archive(self.home, write=True, budget=budget) as archive:
+            first = archive.put(body)
+            with patch.object(archive, "fetch", wraps=archive.fetch) as fetched:
+                self.assertIs(archive.put(dict(body)), first)
+            self.assertEqual(fetched.call_count, 0)
+            self.assertEqual(budget.snapshot()["read_commit_bytes"], len(canonical(body)))
+            for number in range(documents.CACHE_NODES + 1):
+                archive.build(number)
+            self.assertLessEqual(len(archive.cache), documents.CACHE_NODES)
+            self.assertNotIn(first.ref, archive.cache)
+            with patch.object(archive, "fetch", wraps=archive.fetch) as fetched:
+                self.assertEqual(archive.put(body).ref, first.ref)
+            self.assertEqual(fetched.call_count, 1)
+            budget.exhausted = True
+            with self.assertRaises(FairyError) as limited:
+                archive.put(body)
+            self.assertEqual(limited.exception.code, "limit")
+
+    def test_stream_reuses_small_values_but_checks_every_incoming_edge(self) -> None:
+        value = [{"a": [1, True, None, "x"], "b": "é"} for _ in range(100)]
+        with documents._Archive(self.home, write=True) as archive:
+            node = archive.build(value)
+            with patch.object(archive, "expect", wraps=archive.expect) as expected:
+                self.assertEqual("".join(archive.fragments(node, 17)), canonical(value).decode("utf-8"))
+            self.assertLess(expected.call_count, 5 * len(value))
+            self.assertLessEqual(len(archive.cache), documents.CACHE_NODES)
+            child = archive.build("é")
+            self.assertEqual("".join(archive.fragments(child, 1)), '"é"')
+            invalid = archive.put(
+                {"kind": "document", "format": 1, "owner": None, "value": [child.ref, 4, 5]}
+            )
+            with self.assertRaises(FairyError) as malformed:
+                list(archive.fragments(invalid, 17))
+            self.assertEqual(malformed.exception.code, "integrity")
+        frozen = freeze(self.home, value)
+        audited = audit_document(self.home, frozen["document"])
+        self.assertEqual(audited["canonical_sha256"], hashlib.sha256(canonical(value)).hexdigest())
+
+    def test_cached_document_reads_still_enforce_the_current_deadline(self) -> None:
+        with documents._Archive(self.home, write=True) as archive:
+            node = archive.build("cached")
+            archive.deadline = time.monotonic() - 1
+            with self.assertRaises(FairyError) as expired:
+                archive.get(node.ref)
+            self.assertEqual(expired.exception.code, "deadline")
+
+    def test_source_audit_keeps_shared_budget_and_deadline_enforcement(self) -> None:
+        ref = freeze(self.home, {"source": "immutable facts", "values": list(range(20))})["document"]
+        budget = Budget()
+        self.assertEqual(audit_document(self.home, ref, budget=budget)["integrity"], "full")
+        self.assertTrue(budget.snapshot())
+        budget.exhausted = True
+        with self.assertRaises(FairyError) as limited:
+            audit_document(self.home, ref, budget=budget)
+        self.assertEqual(limited.exception.code, "limit")
+        with self.assertRaises(FairyError) as expired:
+            audit_document(self.home, ref, deadline=time.monotonic() - 1)
+        self.assertEqual(expired.exception.code, "deadline")
+
     def test_bulk_audit_checks_shared_scalars_once_and_incoming_edges_before_seen(self) -> None:
         for number in range(24):
             freeze(self.home, {"items": list(range(number + 1)), "seq": number})

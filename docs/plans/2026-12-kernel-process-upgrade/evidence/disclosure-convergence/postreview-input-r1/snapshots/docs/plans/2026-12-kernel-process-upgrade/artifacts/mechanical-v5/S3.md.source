@@ -1,0 +1,38 @@
+# AFKG-MS-S3 v5：问题、来源、学习与必要Library底座
+
+2026-12-10。门G-AFKG-MS-S3-V5待本轮独立复核/用户；高风险/完整深度/全流程。只编制新计划，无产品执行许可；七面与共享规范继承[共同面](README.md)。
+
+## 1. 入口、产物与意图锚
+
+前驱：[用户局部采用及AWM回接许可](../../evidence/disclosure-replan/user-approval.json)。原v4片门/旧实际S0–S3接受保持历史，S4未完成，S5/S6未获实施授权。当前是受影响上游回接，不把所有旧步骤重置为未做，也不称新source已过旧门。
+
+主责输出：O10, O11, O12，原[18条清单](../plan-outputs.json)不变；共享MC5见[contracts](contracts.md)、[字段/根](domain-fields.json)、[输入适配](command-fields.json)、[读](read-contract.json)、[预算](resources.json)。
+
+意图锚值：P5实施§2 S3及原消费者§3/4.1：普通诊断、固定source与child原子；追加[披露SH-R01–14](../../../../optimization/2026-12-kernel-process-upgrade/share-disclosure/p1-scope.md)及[已采用交接](../../../../optimization/2026-12-kernel-process-upgrade/share-disclosure/p5/handoff.md)§2–4。检验状态：未检验，当前片独立报告及用户门另附，不借旧批准补新源通过。
+
+角色executor/root、verifier/root/awm_intake_verifier、arbiter及选派权/user、唯一recorder/root/awm_recorder；能力/装载/实际三轴/current supply继承共同面。实际依赖仍为S2，这是组件消费/回验依赖，不是恢复整套采购；新的影响域由独立岗判断，不自免回验。
+
+## 2. 机械步骤、复核点与证据
+
+以下为未来实际动作/验证，45主步骤总身份保持；每原步骤的旧状态/当前处置逐条见[step-dispositions](step-dispositions.json)。当前没有执行这些产品动作。
+
+|步骤|确定动作/产物|复核点及原证据|
+|---|---|---|
+| S3.01 先接共享PackageCodec/Library质量底座 | 复用唯一PackageCodec/LibraryView底座并接disclosure content decoder/三控制kind注册。Package2/Bundle2/Profile1值函数不改，导入映射/本地base-version与四身份继续独立，传输不携许可。 | 全合法知识字段/note/profile/id保真；新根漏核/错转换/跨控制同id冲突/同值import不重置质量或激活均真测。 |
+| S3.02 冻结来源文档和验证上下文 | _documents/_runtime从单一已核源cut形成历史和单列当前assessment，生成固定source文档和声明关系；内部证明不披露未授权域/源未来史。 新model下回验固定source/captured文档/child原子与原输入去重；新增披露和Offer不能变成普通Task可读来源或学习/质量/standing指示，唯一codec不得漏嵌套根。 | 缺史/错scope/认证块损坏/跨范围内部正文、捕获后源再变、局部认证vs全审分别验。 新model/控制隔离相关反例按实际源复验。 |
+| S3.03 原子学习决定与child | learn/learning_task/validation_task只在合适原生命周期入口构造跨范围Commit，固定实际read前提，不推进read-only源流；文档先存孤儿可容忍但主源决定/child不半提交。 新model下回验固定source/captured文档/child原子与原输入去重；新增披露和Offer不能变成普通Task可读来源或学习/质量/standing指示，唯一codec不得漏嵌套根。 | 各主库写点/COMMIT失败、源并发变化、参与范围缺失；maintain/defer/no_change、child仍同Plan/确认/新work准入。 新model/控制隔离相关反例按实际源复验。 |
+| S3.04 统一机械问题与普通诊断 | _presentation/TaskView仅派生确定问题/依据，诊断仍普通Call/模型报告；查看/解释不产生根因或解决事实，responds_to不解除失败。 新model下回验固定source/captured文档/child原子与原输入去重；新增披露和Offer不能变成普通Task可读来源或学习/质量/standing指示，唯一codec不得漏嵌套根。 | 无关联/错误目标/模型猜测/老失败/拒绝权限调查；同cut文本/图问题来源一致，不新建issue状态表。 新model/控制隔离相关反例按实际源复验。 |
+| S3.05 接来源供学习真实入口 | 用已有runtime公开命令从任务纠正/结果到source+child/candidate，Package验证任务可创建；S4补完选择/激活与完整采用后再回测，不包装成现已全链可用。 新model下回验固定source/captured文档/child原子与原输入去重；新增披露和Offer不能变成普通Task可读来源或学习/质量/standing指示，唯一codec不得漏嵌套根。 | test_process_learning.py/test_process_diagnosis.py/test_process_package.py及既有library/文档/恢复组件，固定证据独立核/用户门。 新model/控制隔离相关反例按实际源复验。 |
+
+## 3. 验证入口、复用与接线
+
+未来验证目标：`test_process_learning.py`, `test_process_diagnosis.py`, `test_process_package.py`, `test_documents.py`。
+沿共同面dev.run_tests入口逐文件/pattern运行，所有实际argv/source/输入/环境/UTC/exit/完整输出另存；不存在/未执行不称通过。原值算法、唯一Store/GraphBatch/PackageCodec/纯视图/认证文档继续复用，原失败/未知保留；新model全部消费点与原测试关联须实际回验。测试清单及F01/F02/根/host义务见[TT2](test-tools.md)。
+
+## 4. 失败、恢复与责任
+
+源漂移、失供/缺权限、unknown或真正反例停相应件并保留原回执。实现偏差按冻结规格修，字段/端口/权限/保证新选择回局部设计并重验影响域；新技术采购回技术门，不临场增加依赖。主事实/文件/发送独立，未知只读核对不盲重做效果。维护者保留U01–U08全局保管裁定，root接受本局部H执行/证据，五表仅recorder写。逐发现机械化分类/具体归属不丢。
+
+## 5. 计划门与实际执行分位
+
+独立逐MS-C01–12/DR-C与本片每步骤/意图锚判断，用户G-AFKG-MS-S3-V5单独裁定。七片可合装呈批但保留明细。计划通过后正式全片汇合复核/用户门，再呈具体实际执行范围；本片计划门不授产品动作，不声明实际组件/S4/整版接受。全部新source回验门由后续实际证据支持。

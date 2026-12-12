@@ -1,0 +1,17 @@
+{
+  "argv": [
+    ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-I",
+    "-S",
+    "-B",
+    "-c",
+    "import sys,sqlite3,platform,json;print(json.dumps({\"python\":sys.version,\"sqlite\":sqlite3.sqlite_version,\"platform\":sys.platform,\"machine\":platform.machine(),\"isolated\":sys.flags.isolated,\"no_site\":sys.flags.no_site}))"
+  ],
+  "environment": "isolated stdlib interpreter metadata only; no product import",
+  "started_at_utc": "2026-12-09T12:04:05.378330+00:00",
+  "ended_at_utc": "2026-12-09T12:04:05.411890+00:00",
+  "exit_code": 0,
+  "stdout": "{\"python\": \"3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:39:32) [GCC 14.3.0]\", \"sqlite\": \"3.53.0\", \"platform\": \"linux\", \"machine\": \"aarch64\", \"isolated\": 1, \"no_site\": 1}\n",
+  "stderr": "",
+  "input_manifest_sha256": "5d5840ea19975f69ec5cfbb580e5aa9c8d44a4752ca0e01278a24b4a977dab94"
+}

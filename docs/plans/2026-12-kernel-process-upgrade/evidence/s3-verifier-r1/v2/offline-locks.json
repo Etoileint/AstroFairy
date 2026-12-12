@@ -1,0 +1,46 @@
+{
+  "name": "offline-locks",
+  "argv": [
+    "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "dev/lock_dependencies.py",
+    "--check"
+  ],
+  "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+  "environment": {
+    "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/python-cache",
+    "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/ruff-cache",
+    "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+    "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+    "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-logs",
+    "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2",
+    "ORT_DISABLE_TELEMETRY": "1",
+    "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/model-cache-no-real-model"
+  },
+  "real_model_opt_in_removed": false,
+  "inherited_model_cache_overridden_without_opening_external_path": false,
+  "source_inventory": {
+    "manifest_sha256": "7ea9a6d956de80cdd333a72931775eac53aa2bacd02be134bb7f63397bb3abdd",
+    "source_count": 393,
+    "snapshot_count": 393,
+    "live_snapshot_image_preflight": true,
+    "source_image_identity": "source-image-identity.json"
+  },
+  "started_at_utc": "2026-12-10T00:32:51.953884+00:00",
+  "ended_at_utc": "2026-12-10T00:32:53.111828+00:00",
+  "elapsed_seconds": 1.1579436738975346,
+  "timeout_seconds": 600,
+  "timed_out": false,
+  "exit_code": 0,
+  "stdout": "Dependency profiles agree with their official snapshots: {'profiles': {'core': 11, 'search': 41}}\n",
+  "stderr": "",
+  "module_origin_logs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-6-9456aa86459641cea10edeb03bbf08fd.json",
+      "sha256": "d9aed6f69fa5256ff9dadd381dd2de44affab1a8765a9ed6919431678b28d035"
+    }
+  ],
+  "limits": "Bounded own image/module sources and owned test/cache paths, not whole-host/native syscall or absolute subject/source identity proof. Historical ambient effects unknown; ORT flag is prospective only."
+}

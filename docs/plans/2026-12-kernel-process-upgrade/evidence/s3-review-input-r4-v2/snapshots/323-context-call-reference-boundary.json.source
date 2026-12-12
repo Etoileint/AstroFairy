@@ -1,0 +1,43 @@
+{
+  "name": "context-call-reference-boundary",
+  "argv": [
+    "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "<ASTROFAIRY_ROOT>/docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v5/context-call-reference-boundary.py.source"
+  ],
+  "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v5",
+  "environment": {
+    "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v5/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v5/python-cache",
+    "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v5/ruff-cache",
+    "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v5/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v5/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v5",
+    "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v5",
+    "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v5/origin-logs",
+    "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v5",
+    "ORT_DISABLE_TELEMETRY": "1",
+    "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v5/no-real-model"
+  },
+  "real_model_opt_in_removed": false,
+  "started_at_utc": "2026-12-10T01:53:07.742899+00:00",
+  "ended_at_utc": "2026-12-10T01:53:12.753734+00:00",
+  "elapsed_seconds": 5.010834750952199,
+  "timeout_seconds": 600,
+  "timed_out": false,
+  "exit_code": 0,
+  "stdout": "{\"status\": \"observed\", \"rows\": [{\"mutate_callback_context\": false, \"code\": 0, \"actual_sealed_call\": {\"store\": \"ba89b7e345c04ef4ab0651519d2dcc7e\", \"commit\": \"13d8f8a511ebd938c7d5a93e5eca8ddd69e2ba9e34dd22303065238d757be37a\", \"key\": \"call\"}, \"reply_call_is_actual_sealed_ref\": true, \"reply_call_exists_as_record\": true, \"observation_count\": 1, \"public_main_result\": {\"call\": {\"commit\": \"13d8f8a511ebd938c7d5a93e5eca8ddd69e2ba9e34dd22303065238d757be37a\", \"key\": \"call\", \"store\": \"ba89b7e345c04ef4ab0651519d2dcc7e\"}, \"delivery\": {\"seq\": null, \"state\": \"not_applicable\", \"task\": \"30d49053ccad4fdb9c5ae6ebba0ca027\"}, \"effect_state\": \"ok\", \"origin\": \"tool\", \"outputs\": [], \"record\": {\"commit\": \"aec63a06059ba12d09b7d37fe936f791091ac8b4498fd6802b419a0a522a4b00\", \"key\": \"observation\", \"store\": \"ba89b7e345c04ef4ab0651519d2dcc7e\"}, \"result\": {\"outputs\": [], \"text\": \"Synthetic actual read completed\"}, \"seq\": 3, \"status\": \"ok\", \"task\": \"30d49053ccad4fdb9c5ae6ebba0ca027\"}}, {\"mutate_callback_context\": true, \"code\": 1, \"actual_sealed_call\": {\"store\": \"e83f2cffa2834b37bae3a5d157e6e488\", \"commit\": \"3dc84620bf55da8a2a2ad6519bfc144bd0ebcc7eca30caba736f5f3efdae8bc3\", \"key\": \"call\"}, \"reply_call_is_actual_sealed_ref\": false, \"reply_call_exists_as_record\": false, \"observation_count\": 0, \"public_main_result\": {\"call\": {\"commit\": \"3dc84620bf55da8a2a2ad6519bfc144bd0ebcc7eca30caba736f5f3efdae8bc3\", \"key\": \"mutated-by-callback\", \"store\": \"e83f2cffa2834b37bae3a5d157e6e488\"}, \"committed\": true, \"committed_seq\": 2, \"details\": {\"call\": {\"commit\": \"3dc84620bf55da8a2a2ad6519bfc144bd0ebcc7eca30caba736f5f3efdae8bc3\", \"key\": \"mutated-by-callback\", \"store\": \"e83f2cffa2834b37bae3a5d157e6e488\"}, \"committed\": true, \"committed_seq\": 2, \"effect_state\": \"error\", \"invoked\": true, \"observation_commit\": \"not_committed\", \"observed\": false, \"operation\": \"verifier.read:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\", \"recovery\": {\"command\": \"inspect 95a5a914650a458987cc2636126fe48e --history\", \"repeats_effect\": false}, \"rollback\": {\"state\": \"rolled_back\"}, \"stage\": \"observed\", \"task\": \"95a5a914650a458987cc2636126fe48e\"}, \"error\": \"permission\", \"message\": \"The call is committed but its observation could not be recorded; inspect before retrying\", \"recovery\": {\"command\": \"inspect 95a5a914650a458987cc2636126fe48e --history\"}, \"task\": \"95a5a914650a458987cc2636126fe48e\"}}], \"boundary\": \"Actual public Context.call_id dictionary mutation only; no private kernel/global/DB writes from callback, actual registered synthetic read, actual CLI main. No product return mocked.\"}\n",
+  "stderr": "",
+  "input": {
+    "manifest_sha256": "abb63368198ae0ac89ab39b63a2bde7d15e47ba4ac47d357c37b8e7b29cf335d",
+    "sources": 414,
+    "snapshots": 414,
+    "four_sided_preflight": true
+  },
+  "module_origin_logs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v5/origins-8-3319e619cfef424b95be1847e4209ed1.json",
+      "sha256": "cfd8abfb009913f517bf6d6a25acb022d4d1c8736c5c04d0c2001a0d80b00a65"
+    }
+  ],
+  "limits": "Guarded Python origins, not absolute execution/native syscall identity. SDK flag prospective only; old ambient unknown. Fixed native .test-runs in own image is distinct from TMPDIR."
+}

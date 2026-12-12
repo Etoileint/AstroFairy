@@ -1,0 +1,274 @@
+{
+  "artifact_type": "independent_verifier_current_supply",
+  "object": "AFKG-EX-S4",
+  "gate": "G-AFKG-EX-S4",
+  "formal_task_version": "pending precise dispatch; not inferred from a product artifact",
+  "unit_identity": "/root/awm_intake_verifier",
+  "role": "verifier",
+  "current_supply_available": true,
+  "status": "ready_to_receive_exact_S4_task_not_product_review",
+  "recorded_at_utc": "2026-12-10T08:51:18.178733+00:00",
+  "roles": {
+    "executor": "/root",
+    "verifier": "/root/awm_intake_verifier",
+    "sole_recorder": "/root/awm_recorder",
+    "arbiter": "用户",
+    "selection": "original user-selected seats, no newunit selected or spawned"
+  },
+  "authorization_context": {
+    "source": "Current parent dispatch reports latest maintainer utterance 批准进入S4 within presented S3exit/S4sixsteps O13 range.",
+    "local_request_status": "s3-next-s4-request is a preapproval scope carrier; its own 尚未授权 wording remains historical and is not the authorization source.",
+    "predecessor_original_approval_read": false,
+    "predecessor_limits": "Parent currently mechanically receiving/fixing S3freeze/approval record; formal source dispatch must bind actual S3approval metadata. No five-record bodies or S3oldquality bodies read to infer gate."
+  },
+  "actual_reads": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+      "bytes": 5703,
+      "sha256": "fb428ef44bade1d2a0d62766fffd748dfd12798ad02b1d90f6b47082571911ea",
+      "read_level": "full current scope read"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-next-s4-request.md",
+      "bytes": 2503,
+      "sha256": "4a267aa8d2ce0d45d08c761c0e95d967fd22c95c21afc949019b7714c9bd5d95",
+      "read_level": "full current task-scope read; draft text not treated as independent approval"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/README.md",
+      "bytes": 9021,
+      "sha256": "36cd21cbfc4c0bda350e3a7b0e304c6a7595f51a04133e830db19c5d62a107b4",
+      "read_level": "identity only this round, retained original shared normative reading"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md",
+      "bytes": 27254,
+      "sha256": "7794cb0f5c093236c4c9f336c9766b833f86e3037901510d6d0bfab214fedb31",
+      "read_level": "identity only this round; prior actual shared/section5 reading retained"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/read-contract.json",
+      "bytes": 16772,
+      "sha256": "caafc7e8363fb4b988a7ece506c1fb14f94baf7196ab2862730b7d03f4bb0ae9",
+      "read_level": "identity only this round; prior actual RC2 reading retained"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/resources.json",
+      "bytes": 2777,
+      "sha256": "6a111eee9e5efc22bf1ebca10341687d7c4d9c33142a7f7316dc8ff6903df9ee",
+      "read_level": "identity only this round; prior actual shared reading retained"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/test-tools.md",
+      "bytes": 3620,
+      "sha256": "27725ad9d4306dbb8f08716816f66845d9b41b48c86df77ea67a903b82899080",
+      "read_level": "identity only this round; prior actual TT1 reading retained"
+    }
+  ],
+  "method_loading": {
+    "current_original_identities": [
+      {
+        "identity": "router",
+        "source": "<AUTHORIZED_EXTERNAL_METHOD_ROOT>/CLAUDE.md",
+        "bytes": 45685,
+        "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+        "current_read": "identity only; original full read retained",
+        "full_read_retained": true,
+        "current_identity_matches_retained": true,
+        "full_read_this_supply_round": false
+      },
+      {
+        "identity": "main",
+        "source": "<AUTHORIZED_EXTERNAL_METHOD_ROOT>/.claude/skills/awm/SKILL.md",
+        "bytes": 7866,
+        "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+        "current_read": "identity only; original full read retained",
+        "full_read_retained": true,
+        "current_identity_matches_retained": true,
+        "full_read_this_supply_round": false
+      },
+      {
+        "identity": "protocol",
+        "source": "<AUTHORIZED_EXTERNAL_METHOD_ROOT>/.claude/skills/awm/PROTOCOL.md",
+        "bytes": 14511,
+        "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+        "current_read": "identity only; original full read retained",
+        "full_read_retained": true,
+        "current_identity_matches_retained": true,
+        "full_read_this_supply_round": false
+      },
+      {
+        "identity": "formats",
+        "source": "<AUTHORIZED_EXTERNAL_METHOD_ROOT>/.claude/skills/awm/FORMATS.md",
+        "bytes": 25477,
+        "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+        "current_read": "identity only; original full read retained",
+        "full_read_retained": true,
+        "current_identity_matches_retained": true,
+        "full_read_this_supply_round": false
+      },
+      {
+        "identity": "verifier",
+        "source": "<AUTHORIZED_EXTERNAL_METHOD_ROOT>/.claude/skills/awm-verifier/SKILL.md",
+        "bytes": 4852,
+        "sha256": "8294ced8222c27691d5975e248181ea7625cc4143a9c7e0e5c7c89cca428939f",
+        "current_read": "identity only; original full read retained",
+        "full_read_retained": true,
+        "current_identity_matches_retained": true,
+        "full_read_this_supply_round": false
+      },
+      {
+        "identity": "template",
+        "source": "<AUTHORIZED_EXTERNAL_METHOD_ROOT>/.claude/skills/awm/TASKBOOK-TEMPLATE.md",
+        "bytes": 5434,
+        "sha256": "f8a26bda4361b1a3c7bdc26d55c3606e2ef2c4e47726258523e04c84437bb540",
+        "current_read": "identity only; original full read retained",
+        "full_read_retained": true,
+        "current_identity_matches_retained": true,
+        "full_read_this_supply_round": false
+      },
+      {
+        "identity": "convergence",
+        "source": "<AUTHORIZED_EXTERNAL_METHOD_ROOT>/.claude/skills/awm/CONVERGENCE.md",
+        "bytes": 16458,
+        "sha256": "99bfda52aa40d72269d595c7ac44f2193fbe26190a3cc6f93ef30a28c4e7c997",
+        "current_read": "identity only; original full read retained",
+        "full_read_retained": true,
+        "current_identity_matches_retained": true,
+        "full_read_this_supply_round": false
+      }
+    ],
+    "original_full_read_lineage": {
+      "recovery_load": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-verifier-recovery-load.json",
+        "sha256": "d8fe05b82666cbc3395b59dd2cfdc2032db9272d039a92cc1244a9baf9a8370c"
+      },
+      "s3_supply": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-verifier-supply.json",
+        "sha256": "5c6a37d11cd1b596c41f34250e7f674fc5cd40c6898c26e9d05ad33a8601adcb",
+        "read_this_round": "keys/byte identity metadata only"
+      },
+      "router_full": [
+        "f8e15e",
+        "0fa66d",
+        "b109da",
+        "eef1bc",
+        "00ba1f",
+        "61b335",
+        "7ba976"
+      ],
+      "main_full": [
+        "b6d500",
+        "8a6c2e",
+        "30d8fc"
+      ],
+      "protocol_full": [
+        "4d4097",
+        "5b465c",
+        "388d61"
+      ],
+      "formats_full": [
+        "b8fa20",
+        "b54512",
+        "b878e3",
+        "c6b4a7",
+        "8b3a90"
+      ],
+      "formats_section5": [
+        "fcafb9",
+        "517d3b"
+      ],
+      "verifier_full": [
+        "e96d05",
+        "30d8fc",
+        "2439eb",
+        "db1217"
+      ],
+      "template_full": [
+        "497395"
+      ],
+      "conditional_convergence_full": [
+        "063c26",
+        "0be4cb",
+        "0a3f5e"
+      ]
+    },
+    "conditional_loading": "CONVERGENCE already fully loaded and same identity; apply only upon actual wave-closing trigger. Other new conditional method references would be incrementally loaded when triggered/permitted, no unconditional completeness claim.",
+    "limits": "Current hashes not understanding/author certification or new fullreading. Original actual lineage retained, not reread old quality reports or copied private method bodies/machine absolute paths."
+  },
+  "approved_shared_norms": "MC4/RC2/TT1/common shared invariants current identities listed above; exact formal S4allowlist/version/SHA must still be verified before any new product source/imports.",
+  "conditional_product_references": {
+    "required_for_formal_S4": "mechanicalS4 refers P3 sections6/7 and original consumers4.2–4.4. Shared retained norms available; original consumers4.2/4.3 must be explicitly supplied/bound in formal allowed face before reading.",
+    "current_limits": "Prior S3conditional permission for original consumers was only4.1/4.4. This supply round did not expand to4.2/4.3 or follow links. Do not claim they were newly loaded.",
+    "disposition": "If formalface lacks required originalclauses/source/acceptance bindings, stop corresponding check and request precise supplement; no speculative design interpretation."
+  },
+  "three_axes": {
+    "structural_distance": "Same original distinct verifier unit, nonproducer/nonrecorder/nonarbiter; no new agent, no product/records writes.",
+    "information_isolation": "Supply scope only: exact authorized original methods/sharednorm identities/mechanicalS4/nextrequest, own loading metadata. No newS4source, parent checks/results/quality opinions, oldwholequality bodies or five records/navigation/audit/notes.",
+    "perspective": "Same generalAI with original continuing own intake/technology/plan/slices/convergence/S0/S1/S2/boundary and S3R1-R4 history. Not cleared/newmodel/statistically independent/permanently supplied/absolutely authenticated.",
+    "retained_limit": "Old S0timing/source/origin/caches/nativeambient and R2 administrative statusmetadata contact limits persist; previous4wave evidence/results not proof S4passes."
+  },
+  "capability_floor": {
+    "can_commit_now": "Receive exact S4task, load retained sameidentity method package, independently audit admitted source/tests/specs and actual tool evidence; construct new synthetic SQLite/document/Library/selection/activation/import/rollback/backup fixtures and run admitted existing candidate/owner/style/type/offline tools within exact effects scope.",
+    "current_tools": "exec/file/hash/AST/existing candidate interpreter path supplied and exists (pathmetadata only; not invoked this round), own evidence/artifact writing, no newagent.",
+    "current_basic_supply_gap": false,
+    "not_yet_supplied": "Precise formal S4task/version/allowlist/source snapshots/current approval bindings and actual product/tool source inventory; intentionally pending, not default accepted.",
+    "real_effect_limits": "No new install/env change/HTTP/browser/actual model/externalAI/business data/Gitpublishing/S5S6. Actual E5/host/platform capability is not certified by synthetic retrieval fixtures; if a required S4exit needs it and permission/evidence unavailable, identify exact unavailable claim and stop that item."
+  },
+  "task_understanding": {
+    "steps": [
+      "S4.01 sameLibraryView quality lifecycle/trial-stable-retire/base/validationcut",
+      "S4.02 exactversion/family choice and localuser adoptedprofile-entry activation/revoke",
+      "S4.03 reverify S2nonempty taskcreation with fixedchoice/activation/birthreadfootprints",
+      "S4.04 same-selectable graph/search/identity/assets; disposableprojection not quality truth",
+      "S4.05 codec/private provenance/export/import identities/local candidate/version/base/transport mapping atomicity",
+      "S4.06 fullasset-loop owner regressions/S2S3consumers/O13 before usergate"
+    ],
+    "output": "O13",
+    "criteria": "MS-C01–12 and allS4sixsteps/currentapprovedMC4/RC2/TT1/P3/P5 and exact task when dispatched; no count-only review",
+    "state": "not independently reviewed/current product inputs not admitted"
+  },
+  "environment_and_execution_boundaries": {
+    "phase": "supply only; no product import or actual product tool",
+    "future_python": "Explicit -B; prospective owned temporary/cache/source-image roots in new S4subdomain only after exact task permits; no existing env mutation.",
+    "future_SDK": "Set ORT_DISABLE_TELEMETRY=1 before every actual SDKchild initialization, not after import; not a claim current globalambient=1 or all historical no network/native effects.",
+    "fixed_test_parent": "Native owner .test-runs physical write parent must be inspected from admitted code and recorded; TMPDIR does not imply relocation.",
+    "shared_resource": "Coordinate costly native/fixed-deadline owner runs to avoid parent competition, preserve all actual failures/skip/partial/raw and source binding.",
+    "prohibited": "No product/spec/owner/records edits, install, livebuild/source-regeneration, newenv, services/actualHTTP/browser/model/AI/businesshome/Gitpublish or S5S6 effects."
+  },
+  "read_boundary": {
+    "formal_input_frozen_received": false,
+    "product_review_started": false,
+    "new_product_sources_read": false,
+    "old_quality_bodies_read": false,
+    "records_bodies_read": false,
+    "external_methods": "Read-only original source identity/full lineage; no private body copied.",
+    "write": "AstroFairy own new supply artifacts/evidence only this round; no external/production/environment write.",
+    "later_admission": "All live/snapshot/source identities and current methods/permissions/TT1 verified before import; missing/drift/unknown not默过."
+  },
+  "tool_evidence": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s4-verifier-supply-tools.json",
+    "bytes": 12863,
+    "sha256": "3980c4431d8203149fa93fe05a1ac66f1a69d4045b4759860e9ca1b20b070e7c",
+    "chunks": [
+      "b91061",
+      "882d4d"
+    ],
+    "exit_codes": [
+      0,
+      0
+    ],
+    "scope": "metadata/full authorized taskscope only, stdlib host inspection; no actual product tests/quality evidence"
+  },
+  "pressure_and_hints": {
+    "presence": true,
+    "source": "Parent current supply-only dispatch and latest maintainer approval context",
+    "handling": "Only declared supply/scope/method identity; no inferred S4technical pass or new source pre-read. No extra user approval requested."
+  },
+  "undecidable": [
+    "Actual S3approval original binding pending formal packet; this supplydoes not independentlysign predecessor gate.",
+    "NewS4product/test/quality completeness unknown until exact task/allowlist and actual review.",
+    "Future effects/currentother-role permanent supply not presumed; sameAI/hash/provenance limits remain."
+  ],
+  "anchor_status": "New independent supply original only; not canonical five-record entry or usergate."
+}

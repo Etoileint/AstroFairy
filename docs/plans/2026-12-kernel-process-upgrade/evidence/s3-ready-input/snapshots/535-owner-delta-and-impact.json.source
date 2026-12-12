@@ -1,0 +1,36 @@
+{
+  "recorded_at_utc": "2026-12-10T01:27:33.610672+00:00",
+  "current_input_sha256": "09a1c42b61e7a0e88c8ce4595ca65f1da32f3965a12435c24ad1eb154d925f5b",
+  "mechanical_old_methods": 380,
+  "mechanical_current_methods": 385,
+  "removed_methods": [],
+  "added_methods": [
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_cli.py",
+      "class": "CliTests",
+      "method": "test_compound_proposal_failure_retains_candidate_and_retries_only_validation"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_cli.py",
+      "class": "CliTests",
+      "method": "test_compound_proposal_partial_identity_survives_response_export_failure"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_cli.py",
+      "class": "CliTests",
+      "method": "test_compound_proposal_preserves_unknown_child_commit_and_identity"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_cli.py",
+      "class": "CliTests",
+      "method": "test_compound_proposal_workspace_failure_reports_both_committed_phases"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_cli.py",
+      "class": "CliTests",
+      "method": "test_proposal_unknown_first_commit_retains_known_value_identity"
+    }
+  ],
+  "substantive_impact": "Changes cover CLI ordinary failure conversion, partial candidate/validation path, Library proposal exception metadata, validation failure metadata and shared response control. Not confined to five new owner tests. Actual F01 five-scenario probe successful; callback boundary probe confirms distinct F02. Shared older presentation/tool/storage/delivery/learning consumers need current-source evidence after correction; full runtime or targeted actual impact regressions selected independently, not parent score.",
+  "remaining_phase_boundaries": "Import uses same helper but full import/adoption/search/activation remains S4, not now accepted. Model/Limits/MC4/RC2 unchanged; no new two-phase atomicity or grant."
+}

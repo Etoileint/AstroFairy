@@ -1,0 +1,64 @@
+from __future__ import annotations
+
+import json
+import os
+import sqlite3
+from pathlib import Path
+from unittest.mock import patch
+
+from astrofairy import Workshop
+from astrofairy import _cli, _task_learning
+from astrofairy._errors import FairyError
+from astrofairy._store import Store
+from astrofairy.tests._support import LiteralSearch
+
+base = Path(os.environ['AFKG_VERIFIER_RUN_ROOT'])
+home = base/'compound-propose-failure-home-v4'
+home.mkdir(mode=0o700, exist_ok=False)
+proposal_file = base/'compound-proposal-v4.json'
+proposal = {'name': 'r2-compound-partial', 'scope': 'personal', 'kind': 'guide',
+            'summary': 'Record partial Commit truthfully', 'tags': ['r2'], 'content': 'Passive test data',
+            'evidence': [{'id': 'external', 'type': 'external', 'source': 'Synthetic sender', 'note': 'No local proof'}]}
+with proposal_file.open('x', encoding='utf-8') as stream:
+    json.dump(proposal, stream)
+proposal_file.chmod(0o600)
+workshop = Workshop(home, search=LiteralSearch(home))
+original_task_record = _task_learning.task_record
+def inject_after_verified_catalog(*args, **kwargs):
+    workshop.store.connection.execute(
+        "CREATE TRIGGER r2_fail_validation BEFORE INSERT ON graph_commits "
+        "WHEN instr(CAST(NEW.payload AS TEXT), '\"kind\":\"task.created\"') > 0 "
+        "BEGIN SELECT RAISE(ABORT, 'controlled validation insert failure'); END"
+    )
+    return original_task_record(*args, **kwargs)
+args = _cli._parser().parse_args(['--home', str(home), 'assets', 'propose', str(proposal_file)])
+try:
+    # Only the object supplier is replaced: real command handler, actual Workshop,
+    # Package commit, validation builder, SQLite transaction/rollback and context exit run.
+    with patch.object(_cli, 'Workshop', return_value=workshop), patch.object(_task_learning, 'task_record', side_effect=inject_after_verified_catalog):
+        _cli._run(args)
+except FairyError as exc:
+    error = exc.as_dict()
+else:
+    raise AssertionError('Controlled real SQLite child insert failure not observed')
+# Remove only the synthetic trigger, preserving all committed graph bytes.
+with sqlite3.connect(home/'workshop.sqlite3') as cleanup:
+    cleanup.execute('DROP TRIGGER IF EXISTS r2_fail_validation')
+stored = Store.read_only(home)
+try:
+    history = stored.graph()
+    packages = [row for row in history.records() if row['kind'] == 'asset.package']
+    children = [row for row in history.records() if row['kind'] == 'task.created']
+    assert len(packages) == 1 and not children
+    ref = packages[0]['value']['package_ref']
+    actual_package = json.loads(stored.get(ref).decode('utf-8'))
+    assert actual_package['name'] == proposal['name']
+    print(json.dumps({'status': 'observed', 'actual_command': 'assets propose FILE',
+                      'real_package_commit': packages[0]['ref']['commit'], 'retained_package_ref': ref,
+                      'retained_package_version': actual_package['version'],
+                      'retained_package_count': len(packages), 'validation_child_count': len(children),
+                      'public_handler_error': error,
+                      'package_ref_present_in_error': ref in json.dumps(error),
+                      'boundary': 'Actual public command handler with real SQLite trigger failure; no real HTTP/model. Factory supplies actual Workshop only, no product method result mocked.'}, ensure_ascii=False))
+finally:
+    stored.close()

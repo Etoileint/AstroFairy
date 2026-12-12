@@ -1,0 +1,14 @@
+{
+  "number": 81,
+  "host_tool_receipt": {
+    "purpose": "v5 independent original-method TT1 and exact offline lock recheck after admitted missing root",
+    "cmd": "python3 -B - <<'PY'\nimport runpy\nfrom pathlib import Path\nr=runpy.run_path('.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v5/run_tool_v5.py')\na=r['run']('formal-loading-source-image',['dev/check_process_plan_evidence.py','--input','docs/plans/2026-12-kernel-process-upgrade/evidence/s2-review-input-r1-v5/manifest.json','--role-loads','docs/plans/2026-12-kernel-process-upgrade/artifacts/s2-loading-bindings.json','--references','docs/plans/2026-12-kernel-process-upgrade/artifacts/s2-reference-bindings.json','--method-source','<AUTHORIZED_EXTERNAL_METHOD_ROOT>','--require-original','--out',str(Path.cwd()/'docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v5/formal-loading-image-result.json')],timeout=60)\nassert a['exit_code']==0\nb=r['run']('offline-lock-check',['dev/lock_dependencies.py','--check'],timeout=180)\nassert b['exit_code']==0\nPY",
+    "workdir": "<PROJECT>",
+    "chunk_id": "d03770",
+    "wall_time_seconds": 1.8412932450000001,
+    "exit_code": 0,
+    "original_token_count": 213,
+    "output": "{\"name\": \"formal-loading-source-image\", \"exit_code\": 0, \"elapsed_seconds\": 0.4746707739541307, \"stdout_tail\": \"{\\\"status\\\": \\\"verified\\\", \\\"exit_code\\\": 0}\\n\", \"stderr_tail\": \"\", \"origin_logs\": [{\"path\": \"docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v5/origins-4-172f6961acad4aeda554649a059bd6b7.json\", \"sha256\": \"59da6638c4d0655f35133c899a5702e202989b0da96ee0e1f9bfd78b2982e914\"}]}\n{\"name\": \"offline-lock-check\", \"exit_code\": 0, \"elapsed_seconds\": 1.2684837590204552, \"stdout_tail\": \"Dependency profiles agree with their official snapshots: {'profiles': {'core': 11, 'search': 41}}\\n\", \"stderr_tail\": \"\", \"origin_logs\": [{\"path\": \"docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v5/origins-5-e224baa6870e4b2586b18397ef923d8b.json\", \"sha256\": \"d8a47f4c36e10ecb10b87caaaf566bc37f0a51db6d211c1606a0005f6c3231d3\"}]}\n"
+  },
+  "limits": "Actual host receipt. Truncated output and uncaptured host UTC are not inferred; product dual-time/env/output originals are separately bound. Private method text is not copied."
+}

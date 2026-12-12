@@ -1,0 +1,141 @@
+{
+  "artifact_type": "recorder-plan-intake-transcription-receipt",
+  "recorder": "/root/awm_recorder",
+  "recorded_at_utc": "2026-12-08T21:49:00.579292+00:00",
+  "object": "AFKG-PL-001 v1",
+  "criteria": "PL-C01-PL-C12 v1",
+  "record_family": "v0.2",
+  "sources": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/total-plan.md",
+      "sha256": "15fd92659a9c46da0266d80634a9747da1cf475f963bb5659a4bc588fa61b086",
+      "bytes": 22034
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-outputs.json",
+      "sha256": "63ff1faccba9ebc00895677094759d1168778aa265918840c080a6680ae846bb",
+      "bytes": 15555
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-traceability.json",
+      "sha256": "da55ff78a88b32f3467208749c92a8b17232bba94ba9f761ecbc64a6a6386144",
+      "bytes": 19451
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-review-task.md",
+      "sha256": "e0a33e2d55dfb044721f1354bad62450b2accd8f0983ea1008c70ea33fea987e",
+      "bytes": 4350
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-executor-load.json",
+      "sha256": "d418f44feb9f804c39a6ac8893cb405127ce4ae99e06f4da250bbfba50fe13f9",
+      "bytes": 2371
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-verifier-load.json",
+      "sha256": "460f2a6082218ba3db896de185bf6acaf403f182a0e4e1e956c8b4c9ef88f3af",
+      "bytes": 5494
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/producer-plan-v1-receipt.json",
+      "sha256": "5e90732d0a2463167a35bd0d650f73f716c6c536568675f331130b180cf759fd",
+      "bytes": 2409
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-selection-gate-receipt.json",
+      "sha256": "6e2d964793da22defe5f9af9c8b56fd4dceb61919fcb3cbe23fb032536fd63ea",
+      "bytes": 12660
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/selection-gate-approval.json",
+      "sha256": "7d26c6f5cf3b2b29280d8f7ed998e7cb944702deedf65c9c36a3ea9709c0b1ea",
+      "bytes": 1386
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/items.md",
+      "sha256": "7d658640e9800202ed0da57bcc896dce9994d9e85cac8c457a9ca114f9dca0e7",
+      "bytes": 21900,
+      "before_sha256": "458b5a77b2de2d1177f30805754cf1160915e08ccd4001372091495f9e4d14bb",
+      "before_bytes": 16443,
+      "prefix_unchanged": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/assignments.md",
+      "sha256": "f9a411f77ad3611b0971bdfe88eff937f35056f779304aa64b8bbc368bdf552b",
+      "bytes": 14433,
+      "before_sha256": "60bce221a8b17d769a5e988e2dd906451f72d1a5d330b02b164f958ff6263c0b",
+      "before_bytes": 12000,
+      "prefix_unchanged": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/gates.md",
+      "sha256": "de25c23c4ee8a3559ab24aca8929b92db91c8c288fabaa1078eb9f2ae863a56e",
+      "bytes": 16148,
+      "before_sha256": "76121858ed27b464771ff5ef902824ec26a4e064e36152b6610ad79330514487",
+      "before_bytes": 14035,
+      "prefix_unchanged": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/reviews.md",
+      "sha256": "cbcde54bcc8e32e3d3c0699c802864d36e0c0752b6be22e021b35a798fb0cde7",
+      "bytes": 16006,
+      "before_sha256": "3a05ff0429b63fe9440f55c78f13d19baccf5ed15e4e7acc2c80aedb744f59f6",
+      "before_bytes": 14390,
+      "prefix_unchanged": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/trace.md",
+      "sha256": "89eb806003846a03cb6f4904961bd27401059dea60a3f637b9853b2c55d8a433",
+      "bytes": 21860,
+      "before_sha256": "a3673926f8b87b92f3e874e24329f824d4207b7f775279b28f0949334f0068b7",
+      "before_bytes": 18487,
+      "prefix_unchanged": true
+    }
+  ],
+  "all_old_prefixes_unchanged": true,
+  "original_artifacts_unchanged": true,
+  "declared_plan_inventory": {
+    "outputs": 18,
+    "slices": 7,
+    "scope": "planned obligations only; not convergence/implementation or independent semantic coverage proof"
+  },
+  "phase": "total slice plan candidate; not mechanical slice plans/convergence or product execution",
+  "gate": "G-AFKG-PL-001 default non-release; independent review and user arbitration pending",
+  "pending": [
+    "formal evidence/plan-r1-input/manifest.json generation",
+    "actual independent review start and original report",
+    "user plan gate decision"
+  ],
+  "current_supply": {
+    "executor": {
+      "unit": "/root",
+      "recorded_at": "2026-12-08T21:46:34.454216+00:00",
+      "new_template_full_load_chunk": "3db71b"
+    },
+    "verifier": {
+      "unit": "/root/awm_intake_verifier",
+      "recorded_at": "2026-12-08T21:39:00.669160+00:00",
+      "review_started": false,
+      "new_template_full_load_chunk": "edb743"
+    },
+    "recorder": {
+      "unit": "/root/awm_recorder",
+      "available_now": true,
+      "original_load_retained": true,
+      "method_identity_check_source": "artifacts/recorder-selection-gate-receipt.json",
+      "last_check_chunk": "5cee00",
+      "all_match_original": true,
+      "no_taskbook_compilation_or_other_role_claim": true
+    }
+  },
+  "limits": [
+    "only recording/source and append-prefix checks, not technical review or user arbitration",
+    "producer receipt used as production provenance, not independent findings",
+    "no frozen-manifest completeness/B-IN-01 pass/review-start invented",
+    "no mechanical/convergence/product/installation/service/business-data/commit/push/publication authorization",
+    "new artifacts untracked; no Git anchor/push"
+  ],
+  "model_version": "unknown"
+}

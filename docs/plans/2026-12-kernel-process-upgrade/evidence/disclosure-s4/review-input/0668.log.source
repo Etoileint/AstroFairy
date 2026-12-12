@@ -1,0 +1,22 @@
+F402 Import `field` from line 3 shadowed by loop variable
+  --> skills/fairy/scripts/astrofairy/_record_codecs.py:94:9
+   |
+92 |         if value is not None:
+93 |             roots.add(content_ref(value))
+94 |     for field, schema in definition["value_schema"].get("properties", {}).items():
+   |         ^^^^^
+95 |         if schema.get("$ref") == "#/$defs/Member" and field in record["value"]:
+96 |             roots.add(member_value(record["value"][field])["ref"])
+   |
+
+E501 Line too long (118 > 110)
+   --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:173:111
+    |
+171 |         self.assertEqual(descriptor["content_refs"], [progress["value"]["member"]["ref"]])
+172 |         self.assertEqual(descriptor["record_refs"], [progress["ref"]])
+173 |         self.assertIn(descriptor["content_refs"][0], self.workshop.store.verify_roots(self.workshop.store.graph())[0])
+    |                                                                                                               ^^^^^^^^
+174 |         self.assertEqual(self.library.get(package), original)
+    |
+
+Found 2 errors.

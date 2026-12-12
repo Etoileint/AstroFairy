@@ -1,0 +1,63 @@
+from __future__ import annotations
+
+import hashlib
+import importlib.metadata
+import json
+import os
+import platform
+import subprocess
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+
+root = Path.cwd()
+out = root / "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-selfcheck-r5"
+out.mkdir()
+python = ".evaluation/kernel-process/afkg-20261209/env/bin/python"
+temporary = root / ".evaluation/kernel-process/afkg-20261209/s1/runtime-tests"
+temporary.mkdir(mode=0o700, exist_ok=True)
+sources = sorted({*root.glob("skills/fairy/scripts/**/*.py"), *root.glob("dev/**/*.py"), *root.glob("skills/fairy/scripts/astrofairy/*.json"), *(root / name for name in ("pyproject.toml", "governance.toml", "requirements-dev.lock", "skills/fairy/scripts/requirements-runtime.lock"))})
+
+def inventory():
+    return [{"path": str(path.relative_to(root)), "bytes": path.stat().st_size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()} for path in sources]
+
+def write(name, value):
+    path = out / name
+    with path.open("x", encoding="utf-8") as stream:
+        json.dump(value, stream, indent=2, ensure_ascii=False)
+        stream.write("\n")
+
+baseline = inventory()
+write("sources.json", baseline)
+write("environment.json", {"python": sys.version, "platform": platform.platform(), "interpreter": python, "packages": sorted((item.metadata["Name"], item.version) for item in importlib.metadata.distributions()), "TMPDIR": str(temporary.relative_to(root)), "network": "not requested; no real model/browser/HTTP operation authorized"})
+runner = Path(__file__)
+(out / "runner.py.source").write_bytes(runner.read_bytes())
+commands = [
+    ("process-components", ["-m", "dev.run_tests", "skills/fairy/scripts/astrofairy/tests", "skills/fairy/scripts", "test_process_*.py"]),
+    ("maintenance-components", ["-m", "dev.run_tests", "skills/fairy/scripts/astrofairy/tests", "skills/fairy/scripts", "test_maintenance.py"]),
+    ("development-owner", ["-m", "dev.run_tests", "dev/tests", ".", "test*.py"]),
+    ("ruff", ["-m", "ruff", "check", "."]),
+    ("format", ["-m", "ruff", "format", "--check", "."]),
+    ("mypy", ["-m", "mypy"]),
+    ("lock", ["dev/lock_dependencies.py", "--check"]),
+    ("metadata", ["dev/sync_metadata.py", "--check"]),
+    ("static-assets", ["dev/check_process_assets.py"]),
+    ("dependency-consistency", ["-m", "pip", "check"]),
+    ("canonical-intermediate-status", ["dev/check.py"]),
+]
+results = []
+commands = [item for item in commands if item[0] in {"maintenance-components", "ruff", "format", "mypy"}]
+for name, arguments in commands:
+    started = datetime.now(UTC).isoformat()
+    try:
+        result = subprocess.run([str(root / python), "-B", *arguments], cwd=root, env={**os.environ, "TMPDIR": str(temporary), "PYTHONDONTWRITEBYTECODE": "1"}, capture_output=True, text=True, timeout=300, check=False)
+        code, stdout, stderr = result.returncode, result.stdout, result.stderr
+    except subprocess.TimeoutExpired as exc:
+        code, stdout, stderr = None, str(exc.stdout or ""), str(exc.stderr or "")
+    ended = datetime.now(UTC).isoformat()
+    stable = inventory() == baseline
+    receipt = {"step_id": "S1.01-07", "name": name, "source_inventory": "sources.json", "input_inventory": "sources.json; approved mechanical-v4 contracts and convergence policy remain separately frozen", "argv": [python, "-B", *arguments], "environment": "environment.json", "started_at": started, "ended_at": ended, "exit_code": code, "stdout": stdout.replace(str(root), "<project>"), "stderr": stderr.replace(str(root), "<project>"), "observations": {"source_unchanged": stable}, "artifacts": [], "limits": "Executor self-check only. Canonical intermediate status may expose unintegrated S2-S6 business APIs; it is never reported as a complete product pass."}
+    write(name + ".json", receipt)
+    results.append({"name": name, "exit_code": code, "source_unchanged": stable})
+    print(json.dumps(results[-1]), flush=True)
+write("summary.json", {"results": results, "source_unchanged": inventory() == baseline, "limits": "Observed statuses, not independent review or user acceptance. Original failures preserved."})

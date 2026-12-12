@@ -1,0 +1,29 @@
+[
+  [
+    "rework",
+    [
+      "-m",
+      "dev.run_tests",
+      "skills/fairy/scripts/astrofairy/tests",
+      "skills/fairy/scripts",
+      "test_rework_contracts.py"
+    ]
+  ],
+  [
+    "controls",
+    [
+      "-m",
+      "dev.run_tests",
+      "skills/fairy/scripts/astrofairy/tests",
+      "skills/fairy/scripts",
+      "test_process_library.py"
+    ]
+  ],
+  [
+    "mypy",
+    [
+      "-m",
+      "mypy"
+    ]
+  ]
+]

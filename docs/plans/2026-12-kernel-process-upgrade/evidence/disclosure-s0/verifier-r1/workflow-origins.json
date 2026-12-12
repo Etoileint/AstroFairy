@@ -1,0 +1,21 @@
+{
+  "target": "workflow",
+  "native_entry": "dev.run_tests",
+  "native_args": [
+    ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/dev/tests",
+    ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image",
+    "test_process_workflow.py"
+  ],
+  "exit": 1,
+  "actual_imports": [
+    {
+      "module": "dev._testing",
+      "path": ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/dev/_testing.py",
+      "sha256": "5002d2e4cf1c2513b45354b3725fc4ad3382eb60ad4f2cb56585f86f975d19c6"
+    }
+  ],
+  "TMPDIR": ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/tmp",
+  "ORT_DISABLE_TELEMETRY": "1",
+  "source_image_has_pycache": false,
+  "limit": "Observer proves Python modules from the fresh exact source image for coordinator. CLI children use same image PYTHONPATH and -B as owner; not a native syscall/network/ambient audit."
+}

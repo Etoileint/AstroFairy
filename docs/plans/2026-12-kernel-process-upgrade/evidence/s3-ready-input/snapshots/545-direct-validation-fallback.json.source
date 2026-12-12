@@ -1,0 +1,43 @@
+{
+  "name": "direct-validation-fallback",
+  "argv": [
+    "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "<ASTROFAIRY_ROOT>/docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v4/direct-validation-fallback.py.source"
+  ],
+  "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v4",
+  "environment": {
+    "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v4/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v4/python-cache",
+    "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v4/ruff-cache",
+    "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v4/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v4/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v4",
+    "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v4",
+    "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v4/origin-logs",
+    "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v4",
+    "ORT_DISABLE_TELEMETRY": "1",
+    "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/v4/no-real-model"
+  },
+  "real_model_opt_in_removed": false,
+  "started_at_utc": "2026-12-10T01:38:45.133196+00:00",
+  "ended_at_utc": "2026-12-10T01:38:50.198111+00:00",
+  "elapsed_seconds": 5.064913879963569,
+  "timeout_seconds": 600,
+  "timed_out": false,
+  "exit_code": 0,
+  "stdout": "{\"status\": \"observed\", \"rows\": [{\"forced_response_fallback\": false, \"status\": 1, \"candidate_ref\": \"8001d1b772ef3394074d15843161b838eefd2edf40351bdeb72a294ad37e854d\", \"actual_committed_child\": \"ae21d6305a444886975411e69ab77844\", \"actual_child_commit\": \"db3b7971c1dcb43eb7ec897b790af4ae58d90a6c0425c69bface701541253e4a\", \"known_child_identity_retained_in_response\": true, \"public_main_result\": {\"details\": {\"commit\": \"db3b7971c1dcb43eb7ec897b790af4ae58d90a6c0425c69bface701541253e4a\", \"committed\": true, \"operation\": \"validation_task\", \"repeats_effect\": false, \"source\": null, \"stage\": \"post_commit\", \"task\": \"ae21d6305a444886975411e69ab77844\"}, \"error\": \"storage_failed\", \"message\": \"Child facts committed but its workspace could not be prepared\"}}, {\"forced_response_fallback\": true, \"status\": 1, \"candidate_ref\": \"8001d1b772ef3394074d15843161b838eefd2edf40351bdeb72a294ad37e854d\", \"actual_committed_child\": \"63860c9d3e0142ec879b9624a7f00402\", \"actual_child_commit\": \"b6578e5347de8db1f6fa91477a56eaa784d7b0f8082ce9a41908f519164f1170\", \"known_child_identity_retained_in_response\": false, \"public_main_result\": {\"error\": \"projection_failed\", \"message\": \"Response export failed; work may be recorded. Inspect before retrying.\"}}], \"boundary\": \"Real direct CLI assets validate, candidate and child Commit, actual workspace PermissionError; separate forced encode-response OSError tests implemented fallback. No short-response natural disk failure claim, no mocked product result.\"}\n",
+  "stderr": "",
+  "input": {
+    "manifest_sha256": "7050b34b175b84562cc75098d5c27dee55dca0bf667dcafc11a0c1da856eff5f",
+    "sources": 407,
+    "snapshots": 407,
+    "four_sided_preflight": true
+  },
+  "module_origin_logs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v4/origins-4-c70f1010d10a4613b76a778f6f5cfdfb.json",
+      "sha256": "b075c187c7df759ff5b49a10c8661ad290f07aa724d56c2da246403f8dd97a6d"
+    }
+  ],
+  "limits": "Guarded Python origins, not absolute execution/native syscall identity. SDK flag prospective only; old ambient unknown. Fixed native .test-runs in own image is distinct from TMPDIR."
+}

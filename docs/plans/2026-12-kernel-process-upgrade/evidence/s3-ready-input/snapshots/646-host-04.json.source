@@ -1,0 +1,60 @@
+{
+  "range": [
+    12,
+    16
+  ],
+  "receipts": [
+    {
+      "purpose": "New R3 actual six-task typed capture/plain birth/external/same locator document+graph+tool grants and future-content matrix",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport runpy\nr=runpy.run_path('.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/run_tool.py')\nr['run']('capability-matrix',[str(Path.cwd()/'docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/capability-matrix.py.source')])\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "chunk_id": "33fab8",
+      "wall_time_seconds": 1.001188972,
+      "session_id": 64295,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "purpose": "Actual success response/deferred/fallback branch before R3 successful malicious-result capability control assertions",
+      "cmd": "sed -n '370,435p' skills/fairy/scripts/astrofairy/_cli.py",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "chunk_id": "f3a01b",
+      "wall_time_seconds": 0.000269789,
+      "exit_code": 0,
+      "original_token_count": 346,
+      "output": "def main(argv: list[str] | None = None) -> int:\n    arguments = _parser().parse_args(argv)\n    try:\n        result = _run(arguments)\n    except (FairyError, sqlite3.Error, OSError, UnicodeError, ValueError, TypeError, KeyError) as exc:\n        result = _failure(exc)\n    try:\n        encoded = encode_response(arguments.home, result, task=getattr(arguments, \"task\", None))\n    except (FairyError, OSError, sqlite3.Error):\n        encoded = (\n            canonical(\n                {\n                    \"error\": \"projection_failed\",\n                    \"message\": \"Response export failed; work may be recorded. Inspect before retrying.\",\n                    **controls(result, getattr(arguments, \"task\", None)),\n                }\n            )\n            + b\"\\n\"\n        )\n        sys.stdout.buffer.write(encoded)\n        return 1\n    sys.stdout.buffer.write(encoded)\n    if \"error\" in result:\n        return 1\n    delivery = result.get(\"delivery\")\n    if isinstance(delivery, dict) and delivery.get(\"state\") == \"failed\":\n        return 1\n    if result.get(\"status\") in {\"error\", \"unknown\"}:\n        return 1\n    if arguments.command == \"doctor\" and result.get(\"ready\") is False:\n        return 1\n    if \"checks\" in result and any(\n        item[\"status\"] != \"ok\" or item.get(\"result\", {}).get(\"verdict\") != \"pass\" for item in result[\"checks\"]\n    ):\n        return 1\n    return 0\n"
+    },
+    {
+      "purpose": "Collect R3 actual capability matrix completion",
+      "tool": "write_stdin",
+      "arguments": {
+        "session_id": 64295,
+        "chars": "",
+        "yield_time_ms": 1000,
+        "max_output_tokens": 2500
+      },
+      "chunk_id": "92a840",
+      "wall_time_seconds": 5.001459494,
+      "session_id": 64295,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "purpose": "Collect complete six-task capability matrix raw result",
+      "tool": "write_stdin",
+      "arguments": {
+        "session_id": 64295,
+        "chars": "",
+        "yield_time_ms": 1000,
+        "max_output_tokens": 2800
+      },
+      "chunk_id": "d193b2",
+      "wall_time_seconds": 0.000090624,
+      "exit_code": 0,
+      "original_token_count": 903,
+      "output": "{\"name\": \"capability-matrix\", \"exit_code\": 0, \"elapsed_seconds\": 27.70053390506655, \"stdout_tail\": \"{\\\"status\\\": \\\"verified\\\", \\\"matrix\\\": [{\\\"task_kind\\\": \\\"source\\\", \\\"document_read\\\": true, \\\"typed_record_resolve\\\": false, \\\"has_captured_sources\\\": false}, {\\\"task_kind\\\": \\\"learning\\\", \\\"document_read\\\": true, \\\"typed_record_resolve\\\": true, \\\"has_captured_sources\\\": true}, {\\\"task_kind\\\": \\\"validation-typed\\\", \\\"document_read\\\": true, \\\"typed_record_resolve\\\": true, \\\"has_captured_sources\\\": true}, {\\\"task_kind\\\": \\\"ordinary-locator\\\", \\\"document_read\\\": false, \\\"typed_record_resolve\\\": false, \\\"has_captured_sources\\\": false}, {\\\"task_kind\\\": \\\"validation-birth\\\", \\\"document_read\\\": false, \\\"typed_record_resolve\\\": false, \\\"has_captured_sources\\\": false}, {\\\"task_kind\\\": \\\"validation-external\\\", \\\"document_read\\\": false, \\\"typed_record_resolve\\\": false, \\\"has_captured_sources\\\": false}], \\\"public_tool_calls\\\": [{\\\"task_kind\\\": \\\"learning\\\", \\\"locator_blob_allowed\\\": true, \\\"root_hash_not_a_blob_grant\\\": true, \\\"actual_call\\\": {\\\"store\\\": \\\"ba4fbe2b220243f1bda449e80f2f35ac\\\", \\\"commit\\\": \\\"5ef14f2f529a3b1f641827aa01b686a40c2512b2fab86d076aae4b26e35a3d1c\\\", \\\"key\\\": \\\"call\\\"}, \\\"actual_observation\\\": {\\\"store\\\": \\\"ba4fbe2b220243f1bda449e80f2f35ac\\\", \\\"commit\\\": \\\"a5851c8bf02383fbeb193e73a586b44b706bde11cadda86f44abaaef32d1bfca\\\", \\\"key\\\": \\\"observation\\\"}}, {\\\"task_kind\\\": \\\"ordinary-locator\\\", \\\"locator_blob_allowed\\\": true, \\\"root_hash_not_a_blob_grant\\\": true, \\\"actual_call\\\": {\\\"store\\\": \\\"ba4fbe2b220243f1bda449e80f2f35ac\\\", \\\"commit\\\": \\\"4816a803bc52b175300158e11a153b6c9cfd9fc17fd5836a9ca9d993556c723e\\\", \\\"key\\\": \\\"call\\\"}, \\\"actual_observation\\\": {\\\"store\\\": \\\"ba4fbe2b220243f1bda449e80f2f35ac\\\", \\\"commit\\\": \\\"271b305ac9d04ee81beb03eb48ccf4384f3fd262d3e18cc69c2b60603c85a225\\\", \\\"key\\\": \\\"observation\\\"}}, {\\\"task_kind\\\": \\\"validation-typed\\\", \\\"locator_blob_allowed\\\": false, \\\"root_hash_not_a_blob_grant\\\": true, \\\"actual_call\\\": {\\\"store\\\": \\\"ba4fbe2b220243f1bda449e80f2f35ac\\\", \\\"commit\\\": \\\"87a282218581bd91a6e676750a53675bc7057eb2d25f4b8fe66597ca16b4e22c\\\", \\\"key\\\": \\\"call\\\"}, \\\"actual_observation\\\": {\\\"store\\\": \\\"ba4fbe2b220243f1bda449e80f2f35ac\\\", \\\"commit\\\": \\\"6abf85b58e3c931234c5a0b47ba130c1a28926d378d32990dc0082fa1188641a\\\", \\\"key\\\": \\\"observation\\\"}}], \\\"future_boundaries\\\": [{\\\"task_kind\\\": \\\"learning\\\", \\\"local_and_full_future_ref_denied\\\": true, \\\"uncaptured_documents_denied\\\": true}, {\\\"task_kind\\\": \\\"validation-typed\\\", \\\"local_and_full_future_ref_denied\\\": true, \\\"uncaptured_documents_denied\\\": true}, {\\\"task_kind\\\": \\\"ordinary-locator\\\", \\\"local_and_full_future_ref_denied\\\": true, \\\"uncaptured_documents_denied\\\": true}, {\\\"task_kind\\\": \\\"validation-birth\\\", \\\"local_and_full_future_ref_denied\\\": true, \\\"uncaptured_documents_denied\\\": true}, {\\\"task_kind\\\": \\\"validation-external\\\", \\\"local_and_full_future_ref_denied\\\": true, \\\"uncaptured_documents_denied\\\": true}], \\\"byte_identical_locator_not_document_grant\\\": true, \\\"equal_body_owner_roots_differ\\\": true, \\\"queries_no_fact_writes\\\": true, \\\"source_head_unchanged_by_child_tools\\\": true, \\\"boundary\\\": \\\"Actual public Workshop/GraphRead/read_document/content.read; no product return mocked. content.read legitimately grants captured blob bytes, distinct from typed source/document authority; calls produce their own real Call/Observation.\\\"}\\n\", \"stderr_tail\": \"\", \"origin_logs\": [{\"path\": \"docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/origins-31-fb920a71d83d4daf8b17c3e96786aff3.json\", \"sha256\": \"5d6a0a1e0869a006474dc71377daae718e6c3b94984dd10c3a59ea120f110644\"}]}\n"
+    }
+  ],
+  "limits": "Literal host commands, chunks and results; candidate inner dual UTC/argv/env/exit/full output in raw tools. Initial broad source output truncated, later targeted intervals separately reread. Machine roots alias-normalized; no old whole quality report body."
+}
+

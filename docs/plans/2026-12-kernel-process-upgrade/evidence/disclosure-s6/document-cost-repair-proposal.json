@@ -1,0 +1,14 @@
+{
+  "object": "AFKG-EX-DISCLOSURE-S6-001 / F-EX-DISCLOSURE-S6-02",
+  "status": "implementation repair candidate; joint and acceptance remain open",
+  "changes": [
+    "Within a single BEGIN IMMEDIATE writer, reuse an already checked same-content node from the existing 128-node LRU; compare canonical body bytes and preserve existing-hit byte charges and deadline checks.",
+    "Within full canonical streaming, reuse at most one small serialized value per currently cached node, bounded by the existing 2048-character chunk ceiling; always expect and charge each incoming value/key edge before use. Raw selected fragment reads and whole unique-node audit remain unchanged.",
+    "Cached get now checks the current deadline before returning, retaining work accounting. No persisted state, model, format, public permission or Limits changes."
+  ],
+  "actual_counterexamples": "Three exact new native tests all failed before the code repair, then all 14 document tests passed. The unchanged test bytes and each actual source/stream are supplied, not an independent conclusion.",
+  "current_joint_failure": "stage8 cold joint-r3 and stage9 cold joint-r4 still reject the attempt to capture the maximum Plan task itself as a learning source. In stage9 isolated source diagnostic: graph 3.2705s, cold encoding 7.1272s, full audit 8.7465s; not a successful 5-second Store.commit and not a performance guarantee.",
+  "normative_question": "Original P4 says maximum Plan counts and typical source+child/asset application must be jointly measured. Is a common Store containing the maximum Plan branch plus an actual typical task->source->child->asset application, with full required history and multi-readers, an appropriate direct joint sample while retaining the failed maximum-source capture as an explicit unavailable boundary? No threshold reduction, different Store substitution, hidden prior cache, or success claim is proposed.",
+  "new_observation_to_assess": "capture_source currently calls freeze without forwarding the already shared historical graph Budget/deadline. Outer graph checks ultimately reject, but a long encoding overran the 5-second deadline before the next graph check. Proposed repair is to pass those existing objects into freeze, not allocate a new budget or exempt encoding; this is not implemented in the supplied source yet.",
+  "requests": "Read-only assess semantic/authority/budget/memory safety, required regressions/affected consumers, exact joint criterion and need for any resource/structure decision. No new product execution authorization or verdict inferred."
+}

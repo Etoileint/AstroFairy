@@ -4,6 +4,7 @@ import hashlib
 import os
 import re
 import sqlite3
+import time
 from collections import OrderedDict
 from collections.abc import Mapping, Sequence
 from contextlib import contextmanager
@@ -13,11 +14,14 @@ from typing import TYPE_CHECKING, Any, NoReturn, Self, cast
 from astrofairy._contracts import canonical, dependency_issues, digest, parse_json
 from astrofairy._errors import FairyError
 from astrofairy._limits import LIMITS
+from astrofairy._store import read_connection
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
     from pathlib import Path
     from types import TracebackType
+
+    from astrofairy._limits import Budget
 
 MAX_NODE_BYTES = LIMITS.document_node_bytes
 CHUNK_CHARACTERS = LIMITS.document_chunk_characters
@@ -75,6 +79,7 @@ class _Node:
         self.kind = body.get("kind")
         self.parts: list[str | _Edge] = []
         self.count: int | None = None
+        self.json_text: str | None = None
         kind = self.kind
         if kind == "text":
             _require(set(body) == {"kind", "text"} and isinstance(body["text"], str))
@@ -168,12 +173,28 @@ def _version(connection: sqlite3.Connection) -> None:
         )
         rows = connection.execute("SELECT version, typeof(version) FROM metadata").fetchall()
         _require(rows == [(1, "integer")])
-    except (FairyError, sqlite3.DatabaseError) as exc:
+    except FairyError as exc:
+        if exc.code == "deadline":
+            raise
         raise FairyError("version", "Unsupported document archive; use a fresh home") from exc
+    except sqlite3.DatabaseError as exc:
+        code = getattr(exc, "sqlite_errorcode", 0) & 0xFF
+        if code in {sqlite3.SQLITE_CORRUPT, sqlite3.SQLITE_NOTADB}:
+            raise FairyError("version", "Unsupported document archive; use a fresh home") from exc
+        raise
+
+
+def _remaining(deadline: float | None) -> float:
+    if deadline is None:
+        return LIMITS.document_lock_seconds
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        raise FairyError("deadline", "The document operation exceeded its deadline")
+    return min(LIMITS.document_lock_seconds, remaining)
 
 
 @contextmanager
-def _schema_admission(path: Path) -> Iterator[None]:
+def _schema_admission(path: Path, deadline: float | None = None) -> Iterator[None]:
     try:
         from filelock import FileLock, Timeout  # noqa: PLC0415 - readiness must work before runtime imports.
     except Exception as exc:
@@ -181,7 +202,7 @@ def _schema_admission(path: Path) -> Iterator[None]:
     try:
         with FileLock(
             str(path) + ".init.lock",
-            timeout=LIMITS.document_lock_seconds,
+            timeout=_remaining(deadline),
             mode=0o600,
             fallback_to_soft=False,
             preserve_lock_file=True,
@@ -190,6 +211,8 @@ def _schema_admission(path: Path) -> Iterator[None]:
     except (FairyError, sqlite3.Error):
         raise
     except Timeout as exc:
+        if deadline is not None and time.monotonic() >= deadline:
+            raise FairyError("deadline", "Document initialization exceeded its deadline") from exc
         raise FairyError("storage_busy", "Document initialization is busy; inspect before retrying") from exc
     except Exception as exc:
         raise FairyError(
@@ -197,12 +220,32 @@ def _schema_admission(path: Path) -> Iterator[None]:
         ) from exc
 
 
-def _writer(path: Path) -> sqlite3.Connection:
+def _initialize(connection: sqlite3.Connection) -> None:
+    connection.executescript("""
+        BEGIN IMMEDIATE;
+        CREATE TABLE metadata(version INTEGER NOT NULL);
+        INSERT INTO metadata VALUES (1);
+        CREATE TABLE nodes(ref TEXT PRIMARY KEY NOT NULL, payload BLOB NOT NULL);
+        COMMIT;
+    """)
+
+
+def _writer(path: Path | None, deadline: float | None = None) -> sqlite3.Connection:
+    if path is None:
+        temporary = sqlite3.connect(":memory:", isolation_level=None)
+        try:
+            if deadline is not None:
+                temporary.set_progress_handler(lambda: int(time.monotonic() >= deadline), 1000)
+            _initialize(temporary)
+            return temporary
+        except BaseException:
+            temporary.close()
+            raise
     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     path.parent.chmod(0o700)
     connection = None
     try:
-        with _schema_admission(path):
+        with _schema_admission(path, deadline):
             fresh = False
             try:
                 descriptor = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
@@ -215,16 +258,12 @@ def _writer(path: Path) -> sqlite3.Connection:
                 path.as_uri() + "?mode=rw",
                 uri=True,
                 isolation_level=None,
-                timeout=LIMITS.document_lock_seconds,
+                timeout=_remaining(deadline),
             )
+            if deadline is not None:
+                connection.set_progress_handler(lambda: int(time.monotonic() >= deadline), 1000)
             if fresh:
-                connection.executescript("""
-                    BEGIN IMMEDIATE;
-                    CREATE TABLE metadata(version INTEGER NOT NULL);
-                    INSERT INTO metadata VALUES (1);
-                    CREATE TABLE nodes(ref TEXT PRIMARY KEY NOT NULL, payload BLOB NOT NULL);
-                    COMMIT;
-                """)
+                _initialize(connection)
             _version(connection)
             path.chmod(0o600)
         if connection is None:
@@ -237,7 +276,14 @@ def _writer(path: Path) -> sqlite3.Connection:
 
 
 class _Archive:
-    def __init__(self, home: Path, *, write: bool = False) -> None:
+    def __init__(
+        self,
+        home: Path | None,
+        *,
+        write: bool = False,
+        deadline: float | None = None,
+        budget: Budget | None = None,
+    ) -> None:
         issues = dependency_issues()
         if issues:
             raise FairyError(
@@ -245,20 +291,25 @@ class _Archive:
                 "Prepare the locked runtime dependencies",
                 details={"dependencies": issues},
             )
-        path = home.resolve() / "documents.sqlite3"
+        path = None if home is None else home.resolve() / "documents.sqlite3"
         self.write = write
+        self.deadline = deadline
+        self.budget = budget
         self.cache: OrderedDict[str, _Node] = OrderedDict()
         if write:
-            self.connection = _writer(path)
+            self.connection = _writer(path, deadline)
         else:
+            if path is None:
+                _invalid()
             if not path.is_file():
                 raise FairyError("missing", "Unknown document archive")
-            self.connection = sqlite3.connect(
-                path.as_uri() + "?mode=ro",
-                uri=True,
-                isolation_level=None,
-                timeout=LIMITS.document_lock_seconds,
+            self.connection = read_connection(
+                path,
+                deadline=deadline,
+                busy_seconds=LIMITS.document_lock_seconds,
             )
+            if deadline is not None:
+                self.connection.set_progress_handler(lambda: int(time.monotonic() >= deadline), 1000)
         try:
             if write:
                 self.connection.execute("BEGIN IMMEDIATE")
@@ -289,9 +340,13 @@ class _Archive:
         if row is None:
             return None
         _require(row[1] == "blob" and row[0] <= MAX_NODE_BYTES)
+        if self.budget is not None:
+            self.budget.charge("read_commit_bytes", row[0])
         return bytes(row[2])
 
     def _remember(self, node: _Node) -> _Node:
+        if self.deadline is not None and time.monotonic() >= self.deadline:
+            raise FairyError("deadline", "The document operation exceeded its deadline")
         self.cache[node.ref] = node
         self.cache.move_to_end(node.ref)
         while len(self.cache) > CACHE_NODES:
@@ -299,6 +354,10 @@ class _Archive:
         return node
 
     def get(self, ref: str) -> _Node:
+        if self.deadline is not None and time.monotonic() >= self.deadline:
+            raise FairyError("deadline", "The document operation exceeded its deadline")
+        if self.budget is not None:
+            self.budget.charge("read_records_and_relations")
         _require(isinstance(ref, str) and bool(_REF.fullmatch(ref)))
         if ref in self.cache:
             self.cache.move_to_end(ref)
@@ -333,6 +392,12 @@ class _Archive:
         if len(data) > MAX_NODE_BYTES:
             raise FairyError("limit", "Document block exceeds its layout budget")
         ref = digest(_NAMESPACE + data)
+        if self.write and ref in self.cache:
+            cached = self.cache[ref]
+            _require(canonical(cached.body) == data)
+            if self.budget is not None:
+                self.budget.charge("read_commit_bytes", len(data))
+            return self._remember(cached)
         node = _Node(self, ref, body)
         existing = self.fetch(ref)
         if existing is None:
@@ -454,6 +519,38 @@ class _Archive:
         _require(limit == 0)
         return "".join(result)
 
+    def fragments(self, node: _Node, limit: int) -> Iterator[str]:
+        stack: list[str | _Edge] = [node.edge("value") if node.kind in _VALUE_KINDS else node.edge("span")]
+        pending: list[str] = []
+        buffered = 0
+        emitted = 0
+        while stack:
+            part = stack.pop()
+            if not isinstance(part, str):
+                child = self.expect(part)
+                if part.role in {"value", "key"} and child.characters <= CHUNK_CHARACTERS:
+                    if child.json_text is None:
+                        child.json_text = self.fragment(child, 0, child.characters)
+                    stack.append(child.json_text)
+                else:
+                    stack.extend(reversed(child.parts))
+                continue
+            offset = 0
+            while offset < len(part):
+                end = min(len(part), offset + limit - buffered)
+                pending.append(part[offset:end])
+                buffered += end - offset
+                offset = end
+                if buffered == limit:
+                    yield "".join(pending)
+                    emitted += buffered
+                    pending.clear()
+                    buffered = 0
+        if pending:
+            yield "".join(pending)
+            emitted += buffered
+        _require(emitted == node.characters)
+
     def entry(self, edge: _Edge, index: int) -> Any:
         if index < 0 or edge.count is None or index >= edge.count:
             raise IndexError
@@ -561,22 +658,49 @@ def _metadata(ref: str, task: str | None, node: _Node) -> dict[str, Any]:
     return result
 
 
-def freeze(home: Path, value: Any, *, task: str | None = None) -> dict[str, Any]:
+def freeze(
+    home: Path,
+    value: Any,
+    *,
+    task: str | None = None,
+    deadline: float | None = None,
+    budget: Budget | None = None,
+) -> dict[str, Any]:
     _owner(task)
     normalized = parse_json(canonical(value).decode("utf-8"))
-    with _Archive(home, write=True) as archive:
-        node = archive.build(normalized)
-        root = archive.put(
-            {"kind": "document", "format": 1, "owner": task, "value": node.edge("value").encoded()}
-        )
-        return _metadata(root.ref, task, node)
+    with _Archive(home, write=True, deadline=deadline, budget=budget) as archive:
+        return _encode(archive, normalized, task)
+
+
+def _describe(
+    value: Any, *, task: str, deadline: float | None = None, budget: Budget | None = None
+) -> dict[str, Any]:
+    _owner(task)
+    normalized = parse_json(canonical(value).decode("utf-8"))
+    # Reuse the exact document encoding without opening or creating a disk archive.
+    with _Archive(None, write=True, deadline=deadline, budget=budget) as archive:
+        return _encode(archive, normalized, task)
+
+
+def _encode(archive: _Archive, value: Any, task: str | None) -> dict[str, Any]:
+    node = archive.build(value)
+    root = archive.put(
+        {"kind": "document", "format": 1, "owner": task, "value": node.edge("value").encoded()}
+    )
+    return _metadata(root.ref, task, node)
 
 
 @contextmanager
 def select(
-    home: Path, ref: str, *, task: str | None = None, pointer: str = ""
+    home: Path,
+    ref: str,
+    *,
+    task: str | None = None,
+    pointer: str = "",
+    deadline: float | None = None,
+    budget: Budget | None = None,
 ) -> Iterator[tuple[_Node, dict[str, Any]]]:
-    with _Archive(home) as archive:
+    with _Archive(home, deadline=deadline, budget=budget) as archive:
         node = _root(archive, ref, task)
         metadata = _metadata(ref, task, node)
         try:
@@ -632,8 +756,10 @@ def _audit_nodes(archive: _Archive, nodes: Iterable[_Node], seen: set[str]) -> i
     return roots
 
 
-def audit_archive(home: Path) -> dict[str, int]:
-    with _Archive(home) as archive:
+def audit_archive(
+    home: Path, *, budget: Budget | None = None, deadline: float | None = None
+) -> dict[str, int]:
+    with _Archive(home, budget=budget, deadline=deadline) as archive:
         _require(archive.connection.execute("PRAGMA integrity_check").fetchall() == [("ok",)])
         seen: set[str] = set()
         nodes = (
@@ -645,18 +771,21 @@ def audit_archive(home: Path) -> dict[str, int]:
         return {"document_nodes": len(seen), "documents": roots}
 
 
-def audit_document(home: Path, ref: str, *, task: str | None = None) -> dict[str, Any]:
-    with _Archive(home) as archive:
+def audit_document(
+    home: Path,
+    ref: str,
+    *,
+    task: str | None = None,
+    deadline: float | None = None,
+    budget: Budget | None = None,
+) -> dict[str, Any]:
+    with _Archive(home, deadline=deadline, budget=budget) as archive:
         node = _root(archive, ref, task)
         seen = {ref}
         _audit_nodes(archive, [node], seen)
         checksum = hashlib.sha256()
-        offset = 0
-        while offset < node.characters:
-            text = archive.fragment(node, offset, min(LIMITS.audit_text_characters, node.characters - offset))
-            _require(bool(text))
+        for text in archive.fragments(node, LIMITS.audit_text_characters):
             checksum.update(text.encode("utf-8"))
-            offset += len(text)
         return {
             **_metadata(ref, task, node),
             "selection": node.ref,

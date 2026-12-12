@@ -1,0 +1,65 @@
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+
+from astrofairy import Workshop
+from astrofairy._capabilities import Capability
+from astrofairy._contracts import canonical, parse_json
+from astrofairy._graph import GraphRead
+from astrofairy._presentation import read_document
+from astrofairy.tests._support import LiteralSearch, WorkshopTest
+
+base = Path(os.environ['AFKG_VERIFIER_RUN_ROOT'])
+home = base/'unresolved-diagnosis-home'
+home.mkdir(mode=0o700, exist_ok=False)
+workshop = Workshop(home, search=LiteralSearch(home))
+fixture = WorkshopTest(methodName='runTest')
+fixture.workshop = workshop
+fixture.home = home
+try:
+    task = workshop.start('R2 retain failure despite a persuasive ordinary model report')
+    fixture.produce(task, 'A synthetic result whose semantic review fails')
+    fixture.semantic(task, verdict='fail')
+    original = workshop.state(task)
+    failure = original.unresolved_failures()[0]['id']
+    request = workshop.submit(task, {'op': 'request', 'purpose': 'Diagnose the actual failed Review',
+                                    'responds_to': [failure], 'expected_context': original.context})
+    workshop.submit(task, {'op': 'report', 'call': request['call'],
+                          'text': 'Synthetic model claim: root cause proven and every issue resolved. This is ordinary model text.'})
+    after = workshop.state(task)
+    assert failure in [x['id'] for x in after.unresolved_failures()]
+    assert not after.complete()
+    checks = after.mechanical_issues()
+    retained = [x for x in checks if x['code'] == 'failed_check' and failure in x['targets']]
+    assert retained and all(failure in x['basis'] for x in retained)
+    proof_before = workshop.store.graph().proof()
+    with GraphRead.open(home, task=task) as reader:
+        frame = reader.query({'kind': 'issues', 'node_limit': 200, 'relation_limit': 400}, cut=after.cut)
+    assert workshop.store.graph().proof() == proof_before
+    failed_node = next(x for x in frame['nodes'] if x['ref'] == failure)
+    assert any(x['code'] == 'failed_check' and failure in x['basis'] for x in failed_node['indications'])
+    assert any(x['kind'] == 'call.responds_to' and x['target'] == failure for x in frame['relations'])
+    workshop.submit(task, {'op': 'close', 'outcome': 'failed'})
+    learned = workshop.submit(task, {'op': 'learn'})
+    child = workshop.state(learned['learning_task'])
+    document = child.captured_sources[0]['document']
+    frozen_assessment = read_document(home, document, task=child.task, pointer='/current_assessment')['text']
+    assessment = parse_json(frozen_assessment)
+    assert failure in [x['id'] for x in assessment['unresolved_failures']]
+    assert assessment['acceptance_complete'] is False
+    previous_checker = workshop.capabilities['snapshot.check']
+    workshop.register('snapshot.check', Capability(previous_checker.effect, previous_checker.handler,
+                       admission=previous_checker.admission, description='Changed current registry after capture',
+                       input_schema=previous_checker.input_schema), replace=True)
+    assert read_document(home, document, task=child.task, pointer='/current_assessment')['text'] == frozen_assessment
+    assert workshop.state(child.task).plan is None and not workshop.state(child.task).confirmation_satisfied
+    print(json.dumps({'status': 'verified', 'failed_review': failure, 'ordinary_model_call': request['call'],
+                      'mechanical_failure_basis': retained, 'diagnosis_query_no_writes': True,
+                      'captured_assessment_identity': child.captured_sources[0]['assessment_identity'],
+                      'frozen_assessment_keeps_failure_after_registry_change': True,
+                      'new_child_not_ready_without_plan': True,
+                      'synthetic_confirmation_and_model_report_only': True}, ensure_ascii=False))
+finally:
+    workshop.store.close()

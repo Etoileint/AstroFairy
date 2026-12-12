@@ -1,0 +1,133 @@
+{
+  "UTC": "2026-12-11T10:49:18.327125+00:00",
+  "object": "S5 executor before-current preservation, structural evidence only",
+  "before": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/before-source-manifest.json",
+    "bytes": 70841,
+    "sha256": "22482ae221b3172a0bf4addb4d81990f77def1714ce11fce6d5a6caea524ecf8"
+  },
+  "head": "83e5806831068a8ad2e06ab599da65c134d3bb01",
+  "baseline_rows": 232,
+  "changed_existing": [
+    "MANIFEST.in",
+    "dev/check_process_assets.py",
+    "governance.toml",
+    "skills/fairy/scripts/astrofairy/__init__.py",
+    "skills/fairy/scripts/astrofairy/_cli.py",
+    "skills/fairy/scripts/astrofairy/_documents.py",
+    "skills/fairy/scripts/astrofairy/_graph.py",
+    "skills/fairy/scripts/astrofairy/_presentation.py",
+    "README.md",
+    "README.zh-CN.md",
+    "skills/fairy/SKILL.md",
+    "skills/fairy/references/host.md",
+    "docs/guides/architecture.md",
+    "docs/guides/operation.md"
+  ],
+  "unchanged_existing_count": 218,
+  "explicit_unchanged": [
+    {
+      "path": "skills/fairy/scripts/astrofairy/_contracts.py",
+      "bytes": 29939,
+      "sha256": "29eb8204776b5b7e76817a6e09c5ab34437ccb21ae409ea54d1c68f3db8bb661"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_limits.py",
+      "bytes": 12821,
+      "sha256": "626d07f01dbe4266e99964a176b5688e0a398decd8a4e3ee9d7a5deb4361b6c0"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_process_model.json",
+      "bytes": 135777,
+      "sha256": "dc657fbedcc00a9b41329fe06aa005eb56cd76419ea3de789a500982ed74affe"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/fixtures/receipt-projection-3-v3.json",
+      "bytes": 51275,
+      "sha256": "3c6fffab0eb234df681c4cc7c63cf389f63a61b8080b497d5d7d5d0de3d662ef"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/fixtures/receipt-projection-3-v4.json",
+      "bytes": 53838,
+      "sha256": "cf1df82f9218cf58a58d85f701e8629916c5d2709e84990159b340f6fdaabedc"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_member_snapshot_contracts.py",
+      "bytes": 19542,
+      "sha256": "eca075320bc33e9a091ee6f6e1c912c2b5d77475ff4abfc03773143e7e4bce81"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_contracts.py",
+      "bytes": 21425,
+      "sha256": "5f1461d87a9874ccb7e1a5e4bef154ce2fcbb55d0fbb69608e69281fe04470b1"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_resource_limits.py",
+      "bytes": 3307,
+      "sha256": "da635677d346c4dec17c510f9fd7950ddca1c562c84d33dd1283b3a277806dd1"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_review_contracts.py",
+      "bytes": 11198,
+      "sha256": "75c22d5034e804a7844a294ec15989694ac1555cdf603c37ca6ffe2639889de8"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_rework_contracts.py",
+      "bytes": 17946,
+      "sha256": "f48706779ba77e5fe90c82ddcd1df7eb413f72c6eeedc032ec1bbe81dc45982c"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_search_contracts.py",
+      "bytes": 11768,
+      "sha256": "8c54eae6b25ae8d3f386b917f82f4140db5cf7ce763121fb52eae315c1d97c5b"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_tool_contracts.py",
+      "bytes": 20287,
+      "sha256": "ee3870bf5e5cb5981c61a6a2471033f7eaa73125b32e3484b0d77c39ef5a1240"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/viewer_static/THIRD_PARTY_NOTICES.txt",
+      "bytes": 6327,
+      "sha256": "1a1c3c1d3e54cf195f2d2eb0572d1a2be94c06d2cf675b9f1c17570501bead87"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/viewer_static/cytoscape.min.js",
+      "bytes": 442752,
+      "sha256": "71fa9ebec21a7ca2c40cff6aacc30d1f6464e363662ad4b2c197e1adc770cd94"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy.egg-info/SOURCES.txt",
+      "bytes": 142953,
+      "sha256": "d78ad50d21641d98a8bbb9f1c426c6e319e0174c23f439f3038023e0e4f44c5a"
+    }
+  ],
+  "AST_comparisons": {
+    "skills/fairy/scripts/astrofairy/_graph.py": {
+      "existing_changed": [],
+      "existing_unchanged": 87,
+      "added": [
+        "GraphRead.document_owner",
+        "GraphRead.assessment"
+      ]
+    },
+    "skills/fairy/scripts/astrofairy/_documents.py": {
+      "existing_changed": [
+        "_schema_admission",
+        "_writer",
+        "_Archive.__init__",
+        "_Archive._remember",
+        "freeze"
+      ],
+      "existing_unchanged": 40,
+      "added": [
+        "_remaining",
+        "_initialize",
+        "_describe",
+        "_encode"
+      ]
+    }
+  },
+  "own_tool_observation": "Initial ad hoc assertion expected only F01 changed document methods against the S4 before baseline, incorrectly omitted earlier S5 shared deadline changes _schema_admission/_remember. Exit1 preserved in host tool transcript; source not changed by assertion, corrected comparison reports all actual five changed methods. No product failure/old passing run rewrite.",
+  "limits": "AST equality is mechanism/value-source preservation, not behavior/whole-product proof. No source version tags bumped, no build/SOURCES writer/Git mutations. model_identity H has its original runtime-derived meaning, not SHA of raw model JSON."
+}

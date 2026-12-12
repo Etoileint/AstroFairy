@@ -1,0 +1,23 @@
+{
+  "step_id": "S3.01-05 affected component",
+  "name": "ruff",
+  "source_inventory": "sources.json",
+  "input_inventory": "commands.json; approved MC4/S3 in s3-preimplementation plus current task",
+  "argv": [
+    "<project>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "ruff",
+    "check",
+    "--no-cache",
+    "."
+  ],
+  "environment": "environment.json",
+  "started_at": "2026-12-10T01:07:19.861937+00:00",
+  "ended_at": "2026-12-10T01:07:19.986986+00:00",
+  "exit_code": 1,
+  "stdout": "I001 [*] Import block is un-sorted or un-formatted\n  --> skills/fairy/scripts/astrofairy/tests/test_cli.py:1:1\n   |\n 1 | / from __future__ import annotations\n 2 | |\n 3 | | import json\n 4 | | import io\n 5 | | import sqlite3\n 6 | | import subprocess\n 7 | | import sys\n 8 | | from contextlib import nullcontext\n 9 | | from pathlib import Path\n10 | | from types import SimpleNamespace\n11 | | from typing import Any\n12 | | from unittest.mock import patch\n13 | |\n14 | | from astrofairy import FairyError\n15 | | from astrofairy._cli import main\n16 | | from astrofairy._contracts import canonical\n17 | | from astrofairy._task_commands import task_record\n18 | | from astrofairy.tests._support import ROOT, WorkshopTest\n19 | | from astrofairy.tests.test_delivery_hardening import _CommitProxy\n   | |_________________________________________________________________^\nhelp: Organize imports\n  |\n2 |\n3 + import io\n4 | import json\n  - import io\n5 | import sqlite3\n  |\n\nF401 [*] `sqlite3` imported but unused\n --> skills/fairy/scripts/astrofairy/tests/test_cli.py:5:8\n  |\n3 | import json\n4 | import io\n5 | import sqlite3\n  |        ^^^^^^^\n6 | import subprocess\n7 | import sys\n  |\nhelp: Remove unused import: `sqlite3`\n  |\n4 | import io\n  - import sqlite3\n5 | import subprocess\n  |\n\nFound 2 errors.\n[*] 2 fixable with `--fix`.\n",
+  "stderr": "",
+  "source_unchanged": true,
+  "limits": "Executor observation at exact source; not independent acceptance or user gate. Old failed/unknown observations remain."
+}

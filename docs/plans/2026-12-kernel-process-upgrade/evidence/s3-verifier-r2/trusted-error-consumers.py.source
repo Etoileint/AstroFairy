@@ -1,0 +1,143 @@
+from __future__ import annotations
+
+import io
+import json
+import os
+import sqlite3
+from contextlib import nullcontext
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from astrofairy import Capability, Workshop, _cli
+from astrofairy.tests._support import LiteralSearch
+
+BASE = Path(os.environ['AFKG_VERIFIER_RUN_ROOT'])
+observations = []
+
+def command(work, home, arguments, fallback):
+    output = io.BytesIO()
+    with patch.object(_cli, 'Workshop', return_value=nullcontext(work)), patch.object(_cli.sys, 'stdout', SimpleNamespace(buffer=output)):
+        if fallback:
+            with patch.object(_cli, 'encode_response', side_effect=OSError('Controlled response boundary failure')):
+                code = _cli.main(['--home', str(home), *arguments])
+        else:
+            code = _cli.main(['--home', str(home), *arguments])
+    return code, json.loads(output.getvalue())
+
+def new_home(name):
+    home = BASE/name
+    home.mkdir(mode=0o700, exist_ok=False)
+    return home, Workshop(home, search=LiteralSearch(home))
+
+def task_ids(work):
+    return {r['owner']['id'] for r in work.store.graph().records() if r['kind'] == 'task.created'}
+
+def front_controls(reply):
+    return reply.get('control', reply)
+
+def known_child_in_controls(reply, child):
+    c = front_controls(reply)
+    return any(c.get(k) == child for k in ['task', 'learning_task', 'validation_task'])
+
+for fallback in [False, True]:
+    home, work = new_home('trusted-start-error-'+str(fallback))
+    original = Path.mkdir
+    def refuse(path, *args, **kwargs):
+        if path.parent == home/'workspaces':
+            raise PermissionError('Actual new task workspace refusal after TaskCreated')
+        return original(path, *args, **kwargs)
+    try:
+        with patch.object(Path, 'mkdir', refuse):
+            code, reply = command(work, home, ['start', '--request', 'Synthetic committed start failure'], fallback)
+        ids = task_ids(work)
+        assert code == 1 and len(ids) == 1
+        task = next(iter(ids))
+        assert work.state(task).seq == 1 and not (home/'workspaces'/task).exists()
+        assert known_child_in_controls(reply, task)
+        assert front_controls(reply).get('committed') is True
+        observations.append({'case': 'start/workspace', 'forced_projection': fallback,
+                             'task': task, 'code': code, 'result': reply})
+    finally:
+        work.store.close()
+
+for fallback in [False, True]:
+    home, work = new_home('trusted-learning-error-'+str(fallback))
+    source = work.start('Synthetic closed source for committed learning error')
+    work.submit(source, {'op': 'close', 'outcome': 'cancelled'})
+    before = work.state(source)
+    before_ids = task_ids(work)
+    original = Path.mkdir
+    def refuse(path, *args, **kwargs):
+        if path.parent == home/'workspaces' and path.name not in before_ids:
+            raise PermissionError('Actual learning child workspace refusal after shared Commit')
+        return original(path, *args, **kwargs)
+    payload = home/'learn.json'
+    with payload.open('x', encoding='utf-8') as f:
+        json.dump({'op': 'learn', 'expected_seq': before.seq}, f)
+    payload.chmod(0o600)
+    try:
+        with patch.object(Path, 'mkdir', refuse):
+            code, reply = command(work, home, ['submit', source, '--file', str(payload)], fallback)
+        ids = task_ids(work)-before_ids
+        assert code == 1 and len(ids) == 1
+        child = next(iter(ids))
+        assert work.state(source).learning_decisions[-1]['learning_task'] == child
+        assert work.state(child).seq == 1 and not (home/'workspaces'/child).exists()
+        assert known_child_in_controls(reply, child)
+        assert front_controls(reply).get('committed') is True
+        observations.append({'case': 'learn/workspace', 'forced_projection': fallback,
+                             'source': source, 'child': child, 'code': code, 'result': reply})
+    finally:
+        work.store.close()
+
+class FailObservation:
+    def __init__(self, connection):
+        self.connection = connection
+    def __getattr__(self, name):
+        return getattr(self.connection, name)
+    def execute(self, sql, *parameters):
+        if sql.startswith('INSERT INTO graph_commits') and parameters:
+            body = json.loads(parameters[0][1])
+            if any(r['kind'] == 'observation' for r in body['records']):
+                raise sqlite3.OperationalError('Controlled actual Observation insert failure')
+        return self.connection.execute(sql, *parameters)
+
+for fallback in [False, True]:
+    home, work = new_home('trusted-call-error-'+str(fallback))
+    task = work.start('Synthetic read invocation whose observation cannot be recorded')
+    calls = []
+    def handler(*_args):
+        calls.append('actual-read-handler-ran')
+        return {'outputs': [], 'text': 'Synthetic actual callback result'}
+    work.register('verifier.read', Capability('read', handler, admission='context',
+        description='Synthetic read with no business data or model',
+        input_schema={'$schema': 'https://json-schema.org/draft/2020-12/schema', 'type': 'object', 'properties': {}, 'additionalProperties': False}))
+    payload = home/'invoke.json'
+    with payload.open('x', encoding='utf-8') as f:
+        json.dump({'op': 'invoke', 'capability': 'verifier.read', 'parameters': {}}, f)
+    payload.chmod(0o600)
+    real = work.store.connection
+    try:
+        work.store.connection = FailObservation(real)
+        try:
+            code, reply = command(work, home, ['submit', task, '--file', str(payload)], fallback)
+        finally:
+            work.store.connection = real
+        history = work.store.graph()
+        recorded = [r for r in history.records() if r['kind'] == 'call']
+        observations_recorded = [r for r in history.records() if r['kind'] == 'observation']
+        assert code == 1 and calls == ['actual-read-handler-ran']
+        assert len(recorded) == 1 and not observations_recorded
+        call = recorded[0]['ref']
+        assert front_controls(reply).get('call') == call
+        assert front_controls(reply).get('task') == task
+        assert front_controls(reply).get('committed') is True
+        observations.append({'case': 'invoke/Observation insertion', 'forced_projection': fallback,
+                             'task': task, 'call': call, 'actual_handler_executions': len(calls),
+                             'no_Observation_recorded': True, 'code': code, 'result': reply})
+    finally:
+        work.store.close()
+
+print(json.dumps({'status': 'verified', 'scenarios': len(observations), 'observations': observations,
+    'boundary': 'Real CLI main, Task/learning Commit, registered actual synthetic read callback and SQLite transaction failure. Only actual fault sites, factory supply and stdout instrumented; response fallback fault injected separately, no natural short-response disk-I/O or SLO claim.'}, ensure_ascii=False))

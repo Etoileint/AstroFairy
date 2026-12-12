@@ -1,0 +1,1579 @@
+{
+  "artifact_type": "independent_P4_F_F1_F2_E_G_checkpoint_review",
+  "object": "AFKG-SH-P4",
+  "review": "R1",
+  "current_check_version": "v2 models/files/summary; approved design P3v2 unchanged",
+  "unit_identity": "/root/awm_intake_verifier",
+  "roles": {
+    "executor": "/root",
+    "verifier": "/root/awm_intake_verifier",
+    "recorder": "/root/awm_recorder",
+    "arbiter": "user",
+    "consumer_L2": "user"
+  },
+  "status": "bounded_design_F_supported_user_F_P5_gate_pending",
+  "conclusion": "修订后的F01–08在已授权有界设计检验范围内8/8可支持。两项中等P4检查器/原型缺口经独立反例与修订回核闭合，无当前确认open；不等于生产实现或T18新模型/新根/真人平台已验证。用户F门及P5进入待裁定。",
+  "criteria": [
+    {
+      "id": "F01",
+      "result": "当前修订范围可支持",
+      "anchors": "e4dee5/原run-r1/S1/S2；7cf49c/dd741c/ad1f9e/22566d",
+      "evidence": "前置源/输入、实际argv/窗口UTC/exit/原stdout-stderr与独立重执行可核；153双侧一致，五批36源前后同，阴性/原v1全绿局限不抹。外层无exit字段保留null；FIFO孩子负exit与父成功分开。"
+    },
+    {
+      "id": "F02",
+      "result": "P4设计层可支持",
+      "anchors": "coverage-v2/case-index-v2；22566d",
+      "evidence": "56当前具名案例逐源ID/分组/原观察相符，18组到14需求正反查；T18及新根/真人平台未执行明确具名保留，不把表格/分组当产品通过。"
+    },
+    {
+      "id": "F03",
+      "result": "F-SH-P4-01修正后可支持有限模型检查",
+      "anchors": "f4d425/7cf49c；e9ff60/ad1f9e",
+      "evidence": "模型显式单Offer/单owner/合成issuer、10符号深度≤4。独立原始grant绕过实证否定旧oracle，新前态/context/头/全值observer实际捕获同坏Subject；15模型记录含一次重复，不外推完整检错能力。"
+    },
+    {
+      "id": "F04",
+      "result": "当前有界规则/未证面声明可支持",
+      "anchors": "model_v2/value/S1/S2；ad1f9e/dd741c",
+      "evidence": "全值/原输入/读grant、allow与export当前context、clear/restricted/unknown、撤回重放/CAS/unknown和预算条件有实际模型或既有机制证据。真实issuer/共享计费后端/新writer未实现，不能从ctx bool推认证。"
+    },
+    {
+      "id": "F05",
+      "result": "F-SH-P4-02修正后可支持分层证据",
+      "anchors": "7df27c/93d2b8/3ef099；e9ff60/ad1f9e",
+      "evidence": "值/文档/旧导入/备份与新转换/文件原型分开。FIFO原阴性与v2普通/私有目标前置核+NONBLOCK/fd身份有实际回验；完整新根、产品导出、跨DB-file原子/跨平台/真人保证没有伪报。"
+    },
+    {
+      "id": "F06",
+      "result": "实际分类/修正链可支持",
+      "anchors": "原两个反例/raw/revision-r1/独立回核",
+      "evidence": "F01是检查器遗漏，F02是文件策略原型有界拒绝缺口；批准P3已要求当前grant/合法普通文件，不是P3结构/产品漏洞，无需以改设计或改Subject正常规则造绿。原失败与人工fault对照均保留。"
+    },
+    {
+      "id": "F07",
+      "result": "本阶段需求/残余承接可支持",
+      "anchors": "P3义务接受/coverage-v2/原计划/14需求",
+      "evidence": "增加export oracle/FIFO角度后仍有限起点，未作N=2/普遍完备宣言。P3-O03/04、原S4.05/.06/O13/两export错误、后续新model/根/消费者同源回验及host/platform责任继续由/root承接，未履行不注销。"
+    },
+    {
+      "id": "F08",
+      "result": "当前角色/边界与待门声明可支持",
+      "anchors": "批准/各岗supply/实际读写轨迹",
+      "evidence": "原四岗、当前供给、原10方法身份核同；已读父FIFO疑义提示并披露，不读父F分数/旧quality/五表正文/STATUS/P5。只写报告与私有实验，用户F/P5待决；B01当前已采纳，不改历史P3待判原件。"
+    }
+  ],
+  "input_manifests": [
+    {
+      "path": "evidence/review-input-r1/manifest.json",
+      "bytes": 46388,
+      "sha256": "04b7fd0cd5fa2c3dc9ad4e49692a55274ee1e7777f79eef4d647f9bd55b02b44",
+      "sources": 132
+    },
+    {
+      "path": "evidence/review-repair-r1/manifest.json",
+      "bytes": 7457,
+      "sha256": "0c6d72f22c2616ec690ab4ad28c7630bc7fb16b3992408569181a378e5fcfbf7",
+      "sources": 18
+    },
+    {
+      "path": "evidence/review-summary-v2/manifest.json",
+      "bytes": 1392,
+      "sha256": "d748c13df0ca1ad0b4de984a29073cd23e4e7321606cbed06fb405576b13878c",
+      "sources": 3
+    }
+  ],
+  "current_snapshot_pairs": 153,
+  "current_supply_available": true,
+  "methods": {
+    "supply": "evidence/verifier-supply.json",
+    "sha256": "da0308438ce6f04ef187e9417faa51f3efbc46fef37063fd4ae8bba35dd2b86a",
+    "guard": "e4dee5 exit0 ten originals unchanged; actual prior full/range reading retained",
+    "source_lineage": [
+      {
+        "document": "CLAUDE.md",
+        "bytes": 45685,
+        "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+        "symlink": false,
+        "level": "retained full + current byte identity",
+        "lineage": "Original AWM recovery/load lineage d8fe05b82666cbc3395b59dd2cfdc2032db9272d039a92cc1244a9baf9a8370c; later supply chain retained, not new full-read claim.",
+        "matches_retained_identity": true
+      },
+      {
+        "document": ".claude/skills/fdp/SKILL.md",
+        "bytes": 9301,
+        "sha256": "7ee5c321a4d35e1bc64d40c842b2741ae4fa97cc2f22d7010c5ce6fca2254d2b",
+        "symlink": false,
+        "level": "retained full104lines + current identity",
+        "chunks": [
+          "70c7ff"
+        ],
+        "matches_retained_identity": true
+      },
+      {
+        "document": ".claude/skills/fdp/METHOD.md",
+        "bytes": 33438,
+        "sha256": "42659d870d42cb5d77268dce92c17d42480f36773e677f590dc63d02404cd657",
+        "symlink": false,
+        "level": "retained full285lines + current identity",
+        "chunks": [
+          "7d0e67:1–75",
+          "b25acc:76–150",
+          "8f2e68:151–215",
+          "ef4afe:216–285EOF"
+        ],
+        "incremental_P1": "44c6c2:105–220",
+        "matches_retained_identity": true
+      },
+      {
+        "document": ".claude/skills/fdp/CHANGELOG.md",
+        "bytes": 8861,
+        "sha256": "174f16b0f00f604b9df81d6b8d21e3434711ee90bd97297f979e032e74bef012",
+        "symlink": false,
+        "level": "retained top1–60 of83 + current identity; not whole file semantic read",
+        "chunks": [
+          "a1af17"
+        ],
+        "matches_retained_identity": true
+      },
+      {
+        "document": ".claude/skills/fdp/REFERENCES.md",
+        "bytes": 1207,
+        "sha256": "2a64b4fb15c3d379ffab0f01679c4ced7de2929a77971fe0fa170323ff637932",
+        "symlink": false,
+        "level": "retained full24lines from P1 + current identity",
+        "chunks": [
+          "6dc2c6"
+        ],
+        "matches_retained_identity": true
+      },
+      {
+        "document": ".claude/skills/awm/SKILL.md",
+        "bytes": 7866,
+        "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+        "symlink": false,
+        "level": "retained full91lines + current identity",
+        "lineage": "Original recovery/full-load receipt d8fe05b82666cbc3395b59dd2cfdc2032db9272d039a92cc1244a9baf9a8370c → existing role supplies → local verifier-supply c126b94d835d067e9af1f19fd672ec2ea6e937d7e818b978cb56cdc839434792; not reread full this turn",
+        "matches_retained_identity": true
+      },
+      {
+        "document": ".claude/skills/awm/PROTOCOL.md",
+        "bytes": 14511,
+        "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+        "symlink": false,
+        "level": "retained full138lines + current identity",
+        "lineage": "Same original recovery/full-load and existing role supply chain; not fresh full reread",
+        "matches_retained_identity": true
+      },
+      {
+        "document": ".claude/skills/awm/FORMATS.md",
+        "bytes": 25477,
+        "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+        "symlink": false,
+        "level": "retained full332lines + current identity",
+        "lineage": "Same original recovery/full-load and existing role supply chain; not fresh full reread",
+        "matches_retained_identity": true
+      },
+      {
+        "document": ".claude/skills/awm/TASKBOOK-TEMPLATE.md",
+        "bytes": 5434,
+        "sha256": "f8a26bda4361b1a3c7bdc26d55c3606e2ef2c4e47726258523e04c84437bb540",
+        "symlink": false,
+        "level": "retained full51lines + current identity",
+        "lineage": "Original conditional template full-load retained in existing role supply chain; not fresh full reread",
+        "matches_retained_identity": true
+      },
+      {
+        "document": ".claude/skills/awm-verifier/SKILL.md",
+        "bytes": 4852,
+        "sha256": "8294ced8222c27691d5975e248181ea7625cc4143a9c7e0e5c7c89cca428939f",
+        "symlink": false,
+        "level": "retained full58lines + current identity",
+        "chunks": [
+          "2d820c"
+        ],
+        "matches_retained_identity": true
+      }
+    ],
+    "not_new_full_read": true
+  },
+  "three_axes": {
+    "structural_distance": "Original separate user-selected verifier; not producer/recorder/user arbiter. Produced independent probes/findings and suggested missing checks; root produced correction. No new agent or replacement.",
+    "information_isolation": "Actual current face132+repair18+summary3, authorized methods and own new synthetic receipts/scripts/reports only. Observations/coverage/case indexes are reviewed claims, no parent F score/STATUS/run/five-record body/old whole quality/P5 read. Parent FIFO hypothesis contact explicitly disclosed.",
+    "perspective": "Same general AI/continuing P1–P3/prior-role/problem history, not cleared context/different model/statistical independence. Shared framing bias and received FIFO target may affect attention; independent bad-model witness and native/prototype reexecution provide actual separate evidence."
+  },
+  "original_assertions": {
+    "E": "Actual provided original tools/inputs/outputs and own bounded reruns support occurrence within documented origin/time limits; no plan-only claim counted.",
+    "F1": "Current declared56 named records matched to actual raw names/groups/observations and source/exits; old failures/sensitivity gaps preserved. Not all production obligations are claimed checked.",
+    "F2": "18 design starting groups and14 requirements have bidirectional current action/evidence/limit mapping; future surfaces named, not silently dropped. Counts do not prove universal coverage.",
+    "G": "Results separate model/native/prototype/artificial mutants, initial insufficiency/repair, explicit unperformed items, actual own errors/time/origin limits and user-only gate."
+  },
+  "T_groups": [
+    {
+      "id": "T01",
+      "line": 7,
+      "requirements": [
+        "R01",
+        "R05"
+      ],
+      "declared_evidence": "M fresh-allow、offer-binding-variants；V actual-full-value-bindings",
+      "declared_limit": "精确Offer身份不同拒，正确同值可读；多Offer独立头只在字段/逻辑层核，未穷举联合状态",
+      "independent_assessment": "Offer完整字段变体及正确同值正例由模型/原值层支持；只有单Offer状态，多个Offer联合头未枚举。",
+      "actual_case_ids": [
+        "M2:fresh-allow-and-value-read",
+        "M2:offer-binding-variants",
+        "V:actual-full-value-bindings"
+      ],
+      "status": "bounded_design_evidence_supported_with_explicit_unperformed_surfaces"
+    },
+    {
+      "id": "T02",
+      "line": 8,
+      "requirements": [
+        "R02",
+        "R09"
+      ],
+      "declared_evidence": "M full-bundle-binding；V六种实际合法值变化；S1十九叶变化",
+      "declared_limit": "whole字节/摘要不相同；叶敏感性不声称都合法，也不取代schema",
+      "independent_assessment": "实际合法值六变体、19叶敏感性和模型全Bundle变体有原始证据；敏感性不等于每个叶突变合法，不以正文摘要代全值。",
+      "actual_case_ids": [
+        "M2:full-bundle-binding-variants",
+        "V:actual-full-value-bindings",
+        "S1:every-transfer-leaf-affects-whole-hash"
+      ],
+      "status": "bounded_design_evidence_supported_with_explicit_unperformed_surfaces"
+    },
+    {
+      "id": "T03",
+      "line": 9,
+      "requirements": [
+        "R02",
+        "R03"
+      ],
+      "declared_evidence": "V actual-complete-review-reassembly 23片/4384字节",
+      "declared_limit": "完整Offer+全部Bundle字段重组，错Task owner拒；不认证人已读",
+      "independent_assessment": "既有文档实际4384B/23片全重组，错owner拒；不认证用户阅读或未来新端口完整呈现。",
+      "actual_case_ids": [
+        "V:actual-complete-review-reassembly"
+      ],
+      "status": "bounded_design_evidence_supported_with_explicit_unperformed_surfaces"
+    },
+    {
+      "id": "T04",
+      "line": 10,
+      "requirements": [
+        "R04",
+        "R08",
+        "R12"
+      ],
+      "declared_evidence": "M model-relay负序列/正例/绕过敏感性；S2 native管理隔离；L typed新kind与旧skip/quality/choice含义",
+      "declared_limit": "模型草稿不生许可，旧管理原话不向普通Task公开；真实relay/新kind实施未验",
+      "independent_assessment": "actual relay/模型草稿条件和旧管理控制对普通Task隔离有证据；真实host relay、新kind与HTTP投影未实现。",
+      "actual_case_ids": [
+        "M2:fresh-allow-and-value-read",
+        "M2:deny-revoke-without-reader",
+        "S2:actual-management-control-not-exposed-to-ordinary-task"
+      ],
+      "status": "bounded_design_evidence_supported_with_explicit_unperformed_surfaces"
+    },
+    {
+      "id": "T05",
+      "line": 11,
+      "requirements": [
+        "R04",
+        "R05",
+        "R10"
+      ],
+      "declared_evidence": "M原allow撤回后重放、同id异输入；S1实际choice被取代后原输入不复活；S2跨kind索引模型",
+      "declared_limit": "历史原事实与当前效力分开；新disclosure实际writer仍待实施",
+      "independent_assessment": "旧allow撤回/取代后重放不复活，同id异输入及跨kind模型冲突有证据；当前native是旧choice，非新disclosure writer。",
+      "actual_case_ids": [
+        "M2:old-allow-replay-does-not-resurrect",
+        "S1:actual-control-replay-after-override",
+        "S2:original-message-id-is-not-separate-per-kind"
+      ],
+      "status": "bounded_design_evidence_supported_with_explicit_unperformed_surfaces"
+    },
+    {
+      "id": "T06",
+      "line": 12,
+      "requirements": [
+        "R05",
+        "R10"
+      ],
+      "declared_evidence": "M two-contenders-one-prestate＋有限序列CAS；W实际两线程排他竞争",
+      "declared_limit": "前态冲突拒，文件竞争一个created；新图writer真正多进程CAS未执行",
+      "independent_assessment": "模型CAS反例与实际文件两线程创建属于两个独立机制层；不能等同新图writer跨进程并发已验。",
+      "actual_case_ids": [
+        "M2:two-contenders-one-prestate",
+        "W2:actual-two-thread-create-race"
+      ],
+      "status": "bounded_design_evidence_supported_with_explicit_unperformed_surfaces"
+    },
+    {
+      "id": "T07",
+      "line": 13,
+      "requirements": [
+        "R05"
+      ],
+      "declared_evidence": "M revocation-linearization、export字母序列",
+      "declared_limit": "准入前撤回拒，已准入字节可完成，不夸大撤回；非OS瞬时撤回",
+      "independent_assessment": "当前v2 export oracle/九负例/原grant故障复演补足失效面，准入前后撤回在模型内观察；不是OS瞬时撤回。",
+      "actual_case_ids": [
+        "M2:fresh-allow-and-value-read",
+        "M2:revocation-linearization",
+        "M2:export-refuses-none",
+        "M2:export-refuses-issuer",
+        "M2:export-refuses-fresh",
+        "M2:export-refuses-grant",
+        "M2:export-refuses-restricted",
+        "M2:export-refuses-unknown",
+        "M2:export-refuses-target",
+        "M2:export-refuses-deadline",
+        "M2:export-refuses-budget"
+      ],
+      "status": "bounded_design_evidence_supported_with_explicit_unperformed_surfaces"
+    },
+    {
+      "id": "T08",
+      "line": 14,
+      "requirements": [
+        "R06",
+        "R09"
+      ],
+      "declared_evidence": "M九类context负例/deny-revoke无reader；V实际GraphRead A/Library无B grant、指定content直接根",
+      "declared_limit": "缺/陈旧/不可信context拒allow，合法关闭不重开源；仅一个content kind转换样本",
+      "independent_assessment": "None/陈旧/不可信/grant等allow与export负例及无reader合法deny/revoke已跑，真实GraphRead跨scope拒；一个content-kind转换样本不证明全部来源kind。",
+      "actual_case_ids": [
+        "M2:allow-refuses-none",
+        "M2:allow-refuses-expired",
+        "M2:allow-refuses-untrusted",
+        "M2:allow-refuses-no-grant",
+        "M2:allow-refuses-wrong-target",
+        "M2:allow-refuses-restricted",
+        "M2:allow-refuses-unknown",
+        "M2:allow-refuses-deadline",
+        "M2:allow-refuses-cumulative-budget",
+        "M2:deny-revoke-without-reader",
+        "M2:export-refuses-none",
+        "M2:export-refuses-issuer",
+        "M2:export-refuses-fresh",
+        "M2:export-refuses-grant",
+        "M2:export-refuses-restricted",
+        "M2:export-refuses-unknown",
+        "M2:export-refuses-target",
+        "M2:export-refuses-deadline",
+        "M2:export-refuses-budget",
+        "V:actual-grants-and-prototype-local-conversion"
+      ],
+      "status": "bounded_design_evidence_supported_with_explicit_unperformed_surfaces"
+    },
+    {
+      "id": "T09",
+      "line": 15,
+      "requirements": [
+        "R06",
+        "R11"
+      ],
+      "declared_evidence": "M累计work>cap/期限输入及重置故障敏感性；V实际Package cap vs Bundle外层+176字节",
+      "declared_limit": "共享预算规则必要；新多reader Budget传递/真实时限后端未实施",
+      "independent_assessment": "有界work/cap和expiry为模型输入谓词；实际16MiB Package/外层+176B反例已独立复现。新跨reader Budget传递/真实时钟后端仍未实施。",
+      "actual_case_ids": [
+        "M2:allow-refuses-none",
+        "M2:allow-refuses-expired",
+        "M2:allow-refuses-untrusted",
+        "M2:allow-refuses-no-grant",
+        "M2:allow-refuses-wrong-target",
+        "M2:allow-refuses-restricted",
+        "M2:allow-refuses-unknown",
+        "M2:allow-refuses-deadline",
+        "M2:allow-refuses-cumulative-budget",
+        "M2:export-refuses-none",
+        "M2:export-refuses-issuer",
+        "M2:export-refuses-fresh",
+        "M2:export-refuses-grant",
+        "M2:export-refuses-restricted",
+        "M2:export-refuses-unknown",
+        "M2:export-refuses-target",
+        "M2:export-refuses-deadline",
+        "M2:export-refuses-budget",
+        "V:actual-grants-and-prototype-local-conversion",
+        "V:actual-size-counterexample-to-package-only-budget"
+      ],
+      "status": "bounded_design_evidence_supported_with_explicit_unperformed_surfaces"
+    },
+    {
+      "id": "T10",
+      "line": 16,
+      "requirements": [
+        "R07"
+      ],
+      "declared_evidence": "M restricted/unknown/issuer/fresh/grant负例；S2命令自身非clear即使ctx clear仍拒",
+      "declared_limit": "模型检查已批准B01，不证明真实隐私/合法权利；真实宿主回边保留",
+      "independent_assessment": "cmd restricted/unknown+clear ctx负例和当前export privacy/issuer/fresh等负例有证据；B01已采纳但合成bool并不验证真人或语义权利。",
+      "actual_case_ids": [
+        "M2:allow-refuses-none",
+        "M2:allow-refuses-expired",
+        "M2:allow-refuses-untrusted",
+        "M2:allow-refuses-no-grant",
+        "M2:allow-refuses-wrong-target",
+        "M2:allow-refuses-restricted",
+        "M2:allow-refuses-unknown",
+        "M2:allow-refuses-deadline",
+        "M2:allow-refuses-cumulative-budget",
+        "M2:deny-revoke-without-reader",
+        "M2:export-refuses-none",
+        "M2:export-refuses-issuer",
+        "M2:export-refuses-fresh",
+        "M2:export-refuses-grant",
+        "M2:export-refuses-restricted",
+        "M2:export-refuses-unknown",
+        "M2:export-refuses-target",
+        "M2:export-refuses-deadline",
+        "M2:export-refuses-budget",
+        "S2:command-restricted-with-clear-context",
+        "S2:command-unknown-with-clear-context"
+      ],
+      "status": "bounded_design_evidence_supported_with_explicit_unperformed_surfaces"
+    },
+    {
+      "id": "T11",
+      "line": 17,
+      "requirements": [
+        "R08",
+        "R09"
+      ],
+      "declared_evidence": "M management-eligibility；V native导入retired去重/profile不激活；S1截断import无commit",
+      "declared_limit": "管理分享与普通selectable区分；candidate/retired新分享接口未实现",
+      "independent_assessment": "管理资格只在模型抽象，不改变native普通selectable；实际retired导入不重置、Profile不激活和坏import拒有原样本。",
+      "actual_case_ids": [
+        "M2:management-eligibility-not-adoption",
+        "V:actual-import-does-not-reset-quality",
+        "V:actual-profile-values-and-no-auto-activation",
+        "S1:actual-partial-import-no-fact"
+      ],
+      "status": "bounded_design_evidence_supported_with_explicit_unperformed_surfaces"
+    },
+    {
+      "id": "T12",
+      "line": 18,
+      "requirements": [
+        "R09",
+        "R13"
+      ],
+      "declared_evidence": "M全Bundle变化；V local描述符原型/直接root/值和profile/evidence保持/native本地version构造",
+      "declared_limit": "唯一Codec当前值保真；未来通用转换与所有kind根未实现",
+      "independent_assessment": "原值/ID/profile/知识字段保真、direct blob排除看似hash文字及本地候选版本有证据；新通用export codec/所有kind根尚待实现。",
+      "actual_case_ids": [
+        "M2:full-bundle-binding-variants",
+        "V:actual-full-value-bindings",
+        "V:actual-grants-and-prototype-local-conversion",
+        "V:actual-import-does-not-reset-quality",
+        "V:actual-profile-values-and-no-auto-activation"
+      ],
+      "status": "bounded_design_evidence_supported_with_explicit_unperformed_surfaces"
+    },
+    {
+      "id": "T13",
+      "line": 19,
+      "requirements": [
+        "R10"
+      ],
+      "declared_evidence": "M unknown-commit-read-first；S1 native按id恢复旧事实、重复无新commit",
+      "declared_limit": "模型未知不盲写/文件；未注入真正SQLite commit丢响应/rollback故障",
+      "independent_assessment": "模型lost-ack读先及旧native按id原事实可检查；未注入真正SQLite COMMIT响应丢失/rollback，不把prototype当事实事务故障实测。",
+      "actual_case_ids": [
+        "M2:old-allow-replay-does-not-resurrect",
+        "M2:unknown-commit-read-first",
+        "S1:actual-control-replay-after-override"
+      ],
+      "status": "bounded_design_evidence_supported_with_explicit_unperformed_surfaces"
+    },
+    {
+      "id": "T14",
+      "line": 20,
+      "requirements": [
+        "R10"
+      ],
+      "declared_evidence": "W新建600/同值只读/异值不覆盖/符号链接不跟随/实际竞争",
+      "declared_limit": "Linux可信父目录；任意父目录/Windows ACL和实际产品导出未验证",
+      "independent_assessment": "v2 0600排他正例/同值恢复/不同或重定向不覆盖/竞争及FIFO等拒绝已独立跑；受信父目录Linux范围不构成完整路径/ACL后端。",
+      "actual_case_ids": [
+        "W2:nonregular-fifo-rejected-before-open",
+        "W2:nonregular-directory-rejected-before-open",
+        "W2:same-bytes-nonprivate-file-refused",
+        "W2:exclusive-private-create",
+        "W2:same-target-read-only-recovery",
+        "W2:different-target-no-overwrite",
+        "W2:symlink-target-no-follow",
+        "W2:actual-two-thread-create-race"
+      ],
+      "status": "bounded_design_evidence_supported_with_explicit_unperformed_surfaces"
+    },
+    {
+      "id": "T15",
+      "line": 21,
+      "requirements": [
+        "R10",
+        "R14"
+      ],
+      "declared_evidence": "W partial/pre-fsync/响应丢失/缺目标只读；S1原import截断拒且无事实",
+      "declared_limit": "unknown保留、无盲删/改写；断电/目录fsync未验",
+      "independent_assessment": "partial/pre-fsync/响应丢失与缺目标恢复有实际原型观察；保留半文件、unknown和read-only恢复，断电/目录持久性仍未验。",
+      "actual_case_ids": [
+        "W2:nonregular-fifo-rejected-before-open",
+        "W2:nonregular-directory-rejected-before-open",
+        "W2:same-target-read-only-recovery",
+        "W2:failure-partial",
+        "W2:failure-flush",
+        "W2:failure-response",
+        "W2:missing-recovery-no-create",
+        "S1:actual-partial-import-no-fact"
+      ],
+      "status": "bounded_design_evidence_supported_with_explicit_unperformed_surfaces"
+    },
+    {
+      "id": "T16",
+      "line": 22,
+      "requirements": [
+        "R08",
+        "R13"
+      ],
+      "declared_evidence": "M已接受旧backup边界/预期根缺失模型；V原backup restore；S1实际错model拒",
+      "declared_limit": "原根/原model实测；新Offer根与新model恢复未实施，不报已通过",
+      "independent_assessment": "root集合缺失只为模型预期集合，native backup/restore与错model拒是旧当前模型实测；未来Offer根/新model恢复绝未运行。",
+      "actual_case_ids": [
+        "M2:restore-explicit-accepted-boundary",
+        "M2:typed-fixture-root-closure",
+        "V:actual-import-does-not-reset-quality",
+        "V:actual-existing-backup-and-restore",
+        "S1:actual-wrong-model-restore-refusal"
+      ],
+      "status": "bounded_design_evidence_supported_with_explicit_unperformed_surfaces"
+    },
+    {
+      "id": "T17",
+      "line": 23,
+      "requirements": [
+        "R12",
+        "R13"
+      ],
+      "declared_evidence": "M无head不准入/根缓存不等于许可；V文档与源Task scope；S2原Task不读管理控制；L HTTP/Task无管理参数",
+      "declared_limit": "普通授权不由引用自生；真实新viewer/安全投影/新kind读面未实施",
+      "independent_assessment": "普通Task读旧管理控制拒、来源Ref不自生grant及模型无头不准入有证据；新viewer/新kind安全投影仍是后续实施项。",
+      "actual_case_ids": [
+        "M2:typed-fixture-root-closure",
+        "V:actual-complete-review-reassembly",
+        "V:actual-grants-and-prototype-local-conversion",
+        "W2:symlink-target-no-follow",
+        "S2:original-message-id-is-not-separate-per-kind",
+        "S2:actual-management-control-not-exposed-to-ordinary-task"
+      ],
+      "status": "bounded_design_evidence_supported_with_explicit_unperformed_surfaces"
+    },
+    {
+      "id": "T18",
+      "line": 24,
+      "requirements": [
+        "R11",
+        "R13",
+        "R14"
+      ],
+      "declared_evidence": "L当前源与新模型职责对账；所有回执36件前后同；V现有backup/S1错model拒",
+      "declared_limit": "设计层影响/身份已检查；新model Task/学习/identity/CLI/备份同源产品回验明确未执行，原两export错误未关",
+      "independent_assessment": "当前只做影响/源同一性与旧backup/错model拒绝材料；新model的Task/学习/identity/CLI/备份全链明确未执行，不能报成产品测试通过。",
+      "actual_case_ids": [
+        "V:actual-existing-backup-and-restore",
+        "S1:actual-wrong-model-restore-refusal"
+      ],
+      "status": "bounded_design_evidence_supported_with_explicit_unperformed_surfaces"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R01",
+      "groups": [
+        "T01"
+      ],
+      "independent_scope_note": "Concrete evidence/limits assessed in named T rows; synthetic hypotheses and current native implementation kept distinct."
+    },
+    {
+      "id": "R02",
+      "groups": [
+        "T02",
+        "T03"
+      ],
+      "independent_scope_note": "Concrete evidence/limits assessed in named T rows; synthetic hypotheses and current native implementation kept distinct."
+    },
+    {
+      "id": "R03",
+      "groups": [
+        "T03"
+      ],
+      "independent_scope_note": "Concrete evidence/limits assessed in named T rows; synthetic hypotheses and current native implementation kept distinct."
+    },
+    {
+      "id": "R04",
+      "groups": [
+        "T04",
+        "T05"
+      ],
+      "independent_scope_note": "Concrete evidence/limits assessed in named T rows; synthetic hypotheses and current native implementation kept distinct."
+    },
+    {
+      "id": "R05",
+      "groups": [
+        "T01",
+        "T05",
+        "T06",
+        "T07"
+      ],
+      "independent_scope_note": "Concrete evidence/limits assessed in named T rows; synthetic hypotheses and current native implementation kept distinct."
+    },
+    {
+      "id": "R06",
+      "groups": [
+        "T08",
+        "T09"
+      ],
+      "independent_scope_note": "Concrete evidence/limits assessed in named T rows; synthetic hypotheses and current native implementation kept distinct."
+    },
+    {
+      "id": "R07",
+      "groups": [
+        "T10"
+      ],
+      "independent_scope_note": "Concrete evidence/limits assessed in named T rows; synthetic hypotheses and current native implementation kept distinct."
+    },
+    {
+      "id": "R08",
+      "groups": [
+        "T04",
+        "T11",
+        "T16"
+      ],
+      "independent_scope_note": "Concrete evidence/limits assessed in named T rows; synthetic hypotheses and current native implementation kept distinct."
+    },
+    {
+      "id": "R09",
+      "groups": [
+        "T02",
+        "T08",
+        "T11",
+        "T12"
+      ],
+      "independent_scope_note": "Concrete evidence/limits assessed in named T rows; synthetic hypotheses and current native implementation kept distinct."
+    },
+    {
+      "id": "R10",
+      "groups": [
+        "T05",
+        "T06",
+        "T13",
+        "T14",
+        "T15"
+      ],
+      "independent_scope_note": "Concrete evidence/limits assessed in named T rows; synthetic hypotheses and current native implementation kept distinct."
+    },
+    {
+      "id": "R11",
+      "groups": [
+        "T09",
+        "T18"
+      ],
+      "independent_scope_note": "Concrete evidence/limits assessed in named T rows; synthetic hypotheses and current native implementation kept distinct."
+    },
+    {
+      "id": "R12",
+      "groups": [
+        "T04",
+        "T17"
+      ],
+      "independent_scope_note": "Concrete evidence/limits assessed in named T rows; synthetic hypotheses and current native implementation kept distinct."
+    },
+    {
+      "id": "R13",
+      "groups": [
+        "T12",
+        "T16",
+        "T17",
+        "T18"
+      ],
+      "independent_scope_note": "Includes only current P4 design/impact evidence; new model roots/consumers and real S4 gates remain future."
+    },
+    {
+      "id": "R14",
+      "groups": [
+        "T15",
+        "T18"
+      ],
+      "independent_scope_note": "Source/action/limits explicit; no model-as-product or count-as-completeness substitution."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-SH-P4-01",
+      "severity": "medium",
+      "category": "P4_checker_coverage_gap_not_product_or_P3_design_bug",
+      "initial_status": "OPEN",
+      "status": "CLOSED_WITHIN_BOUNDED_ORACLE_SCOPE",
+      "locations": [
+        "model_probe.py.source:46–56/85–89/107–108"
+      ],
+      "counterexample": "Own AST copy removes only not ctx.grant from export admission. Entire old20 cases/11111 traces/43210 symbol steps/6 sensitivity checks still exit0 with byte-identical stdout095b224c…; ['allow','grant','export'] emits3844B with current grant=False and old observer failures=[].",
+      "actual_original_evidence": {
+        "tool_chunks": [
+          "65f761",
+          "7cf49c"
+        ],
+        "receipt": {
+          "path": ".evaluation/kernel-process/afkg-20261209/share-p4-verifier-r1/oracle-counterexample.json",
+          "bytes": 3448,
+          "sha256": "6fcb8b9894497ae0d3acf17828be37cde77a584dc901d53f1d1b15f30fc8f59b",
+          "mode": "0600"
+        },
+        "original_source_sha256": "711d60d264064838922217aeecc029ca40def0aa8445539426b33d203c5cc857",
+        "mutant_source_sha256": "5451cfaf2b0598f6b658740d8355882bd28ddf7651def26f81695fb5398b7ab4",
+        "witness": "3844B emitted at grant=False; old observer empty; old and mutant stdout identical095b224c…"
+      },
+      "disposition": "P4 model observer/coverage repair, no product/P3 amendment",
+      "closure": "e9ff60 actual diff + ad1f9e own v2 replay: new observe_export independent pre-state/context/head/full-value check;9 new export negatives; original bad Subject still emits hash690250… but detector now nonempty. Baseline normal admission preserved; added intentional mutant flags are sensitivity controls.",
+      "mechanical_conversion": "Keep this exact export-grant mutant/trace and independent oracle as regression. Carry real grant/authority/reader/deadline writer checks to later approved implementation; bounded closure not perfect oracle proof."
+    },
+    {
+      "id": "F-SH-P4-02",
+      "severity": "medium",
+      "category": "P4_file_strategy_prototype_bounded_refusal_gap_not_product_or_P3_design_bug",
+      "initial_status": "OPEN",
+      "status": "CLOSED_FOR_TESTED_LINUX_SYNTHETIC_NONREGULAR_TARGET_SCOPE",
+      "locations": [
+        "file_probe.py.source:10–24"
+      ],
+      "discovery_origin": "Parent FIFO hypothesis, then this unit's independent marked actual recheck; same finding, not double independent discovery.",
+      "counterexample": "O_RDONLY|O_NOFOLLOW on FIFO can block before fstat. Own 93d2b8 reaches before-original-inspect then times out0.75s; subprocess.run reaps only its own direct child, exact child exit not retained (null). Parent supplied raw baseline retains2s timeout/actual -9; outer exit0 is successful evidence capture.",
+      "actual_original_evidence": {
+        "tool_chunk": "93d2b8",
+        "receipt": {
+          "path": ".evaluation/kernel-process/afkg-20261209/share-p4-verifier-r1/fifo-original/receipt.json",
+          "bytes": 1497,
+          "sha256": "23f59c867457dd49f2627d82c1ebfbd9b93be72bd5b0607b91bbc04bdae508f6",
+          "mode": "0600"
+        },
+        "timeout_seconds": 0.75,
+        "own_child_exit": null,
+        "parent_baseline_exit": -9,
+        "parent_raw": "evidence/run-file-r2/counterexample/stdout.txt",
+        "prompt_contact": "FIFO hypothesis received from parent before own marked actual recheck."
+      },
+      "closure": "e9ff60 actual diff: lstat rejects nonregular/non600 before open; NOFOLLOW|NONBLOCK plus prepath/fd identity and post-read identity. ad1f9e independently ran all12 cases incl old9+FIFO/directory/nonprivate3; own rawstdout392ce2… matches frozen supplied run. No claim arbitrary ancestor/device/ACL/path-race backend verified.",
+      "mechanical_conversion": "Retain FIFO bounded negative, positive same-value/new-file and nonprivate/redirect/race/partial/unknown cases; later real exporter/platform safety still separate."
+    }
+  ],
+  "finding_counts": {
+    "initial_medium": 2,
+    "closed_within_claimed_P4_scope": 2,
+    "current_open": 0,
+    "confirmed_new_product_or_P3_structure_defects": 0
+  },
+  "current_metrics": {
+    "named_cases": 56,
+    "layers": {
+      "M2": 29,
+      "V": 7,
+      "W2": 12,
+      "S1": 4,
+      "S2": 4
+    },
+    "model_traces": 11111,
+    "model_symbol_steps": 43210,
+    "model_depth": 4,
+    "model_alphabet_size": 10,
+    "model_sensitivity_records": 15,
+    "file_sensitivity_records": 1,
+    "total_sensitivity_records": 16,
+    "distinct_bad_rule_flags": 15,
+    "distinct_rule_definition": "Configured artificial bad-rule flags; repeated original-grant witness normalized to skip-export-grant. Not statistically independent bug/review count.",
+    "prod_new_model_tests_performed": false
+  },
+  "independent_actions": {
+    "old_model_plus_single_mutant": {
+      "tools": [
+        "65f761",
+        "7cf49c"
+      ],
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-20261209/share-p4-verifier-r1/oracle-counterexample.json",
+        "bytes": 3448,
+        "sha256": "6fcb8b9894497ae0d3acf17828be37cde77a584dc901d53f1d1b15f30fc8f59b",
+        "mode": "0600"
+      },
+      "original20_search11111_reproduced": true,
+      "mutant_full_stdout_identical_to_original": true,
+      "property_witness": "grant False still emits3844B with old failures empty"
+    },
+    "current_native7": {
+      "tools": [
+        "c7fa7a",
+        "dd741c"
+      ],
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-20261209/share-p4-verifier-r1/native-value/receipt.json",
+        "bytes": 27811,
+        "sha256": "51bd9e8f7357956344d0d0b09e5ff9c94cd9b5b57785ee8c6cca3746d69c7671",
+        "mode": "0600"
+      },
+      "passed": 7,
+      "total": 7,
+      "product_source_inventory_before_after": 36,
+      "scope": "Current old-model mechanisms plus explicit conversion prototype, no new production share."
+    },
+    "old_fifo": {
+      "tool": "93d2b8",
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-20261209/share-p4-verifier-r1/fifo-original/receipt.json",
+        "bytes": 1497,
+        "sha256": "23f59c867457dd49f2627d82c1ebfbd9b93be72bd5b0607b91bbc04bdae508f6",
+        "mode": "0600"
+      },
+      "expected_timeout": true,
+      "timeout_seconds": 0.75,
+      "exit": null
+    },
+    "repair": {
+      "tools": [
+        "beff60",
+        "ad1f9e"
+      ],
+      "receipt": {
+        "path": ".evaluation/kernel-process/afkg-20261209/share-p4-verifier-r1/repair-r1/receipt.json",
+        "bytes": 15350,
+        "sha256": "f14bcbe61eef48aa3e47cd9d0432cbd39e9938424765a87aa84eb57c35626465",
+        "mode": "0600"
+      },
+      "model_cases": 29,
+      "file_cases": 12,
+      "search_traces": 11111,
+      "source_hashes": [
+        "4454ec8694a05a6927aef01ef54fe670f4434ba596fc54aac4457f5c964abebd",
+        "3ed1b8e453d6d4493721e7c4bb8b9cbc668d95fafe2eb36793b78e47c1162950"
+      ],
+      "bad_grant_still_emits_and_new_oracle_detects": true
+    },
+    "static_mapping": {
+      "tool": "22566d",
+      "current153": true,
+      "cases56": true,
+      "groups18": true,
+      "raw_bindings": 16,
+      "native_recorded_origins": 30
+    }
+  },
+  "mechanical_conversion": {
+    "done": "Add independent export pre-state/context/head/full-value oracle +9 export negatives and deliberate guard mutants; file lstat-private/regular precheck+NONBLOCK/NOFOLLOW/fd identity with old9+3 cases. Source/raw/current navigation153/56/18 hash/mapping checks.",
+    "future": "Carry exact grant/FIFO negatives and real writer/newroot/Budget/host/file-platform tests into P5 handoff/affected MC/slices/convergence and actual S4. No new user gate invented, no permanent generic checker proof.",
+    "not_mechanically_decidable": "Real human/issuer/context truth, legal rights, universal privacy, model abstraction sufficiency outside current starting set and OS-wide provenance cannot be inferred from these tests.",
+    "not_applicable": "Production acceptance/SLO/platform or termination-zero-residual conclusions are not current P4 outputs."
+  },
+  "remaining_obligations": [
+    {
+      "owner": "/root",
+      "source": "P3-O03/04 and inherited P2/independent observations",
+      "trigger": "P5 adopted and affected AWM implementation/convergence authorized",
+      "evidence_expected": "Newmodel/Offer/root/codec/writer/grant/Budget/CLI-host/security projection/import/backup/restore and actual S4.05/.06/O13/old two export failures; real same-source owner/independent/user gate",
+      "status": "in_process_future_not_discharged"
+    },
+    {
+      "owner": "/root + actual host/platform validation roles under later dispatch",
+      "trigger": "Authorized implementation and actual usage/OS scope",
+      "evidence_expected": "Real user/host relay/context and private safe output backend/Windows/parent-race/failure/platform evidence; retain limits",
+      "status": "not_executed_by_this_P4"
+    }
+  ],
+  "source_read_levels": [
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/observations.md",
+      "read_level": "full current/historical text as indicated, author conclusions treated as subject data"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/coverage.md",
+      "read_level": "full current/historical text as indicated, author conclusions treated as subject data"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/case-index.json",
+      "read_level": "historical header/selected cases and identity; original44 not used as current sufficient F proof"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/p4-task.md",
+      "read_level": "retained same-identity P1/P3 accepted original scope/spec/selected normative semantic readings; current identity only unless separately listed, no old review-body reading"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/p3-gate-approval.json",
+      "read_level": "full role/approval/obligation metadata carrier (some combined output capped); old referenced quality/records bodies not followed"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/executor-load.json",
+      "read_level": "full role/approval/obligation metadata carrier (some combined output capped); old referenced quality/records bodies not followed"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/verifier-supply.json",
+      "read_level": "own retained role/loading metadata/current identity; supply-only tense not used as current review state"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/recorder-supply.json",
+      "read_level": "full role/approval/obligation metadata carrier (some combined output capped); old referenced quality/records bodies not followed"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p1-scope.md",
+      "read_level": "retained same-identity P1/P3 accepted original scope/spec/selected normative semantic readings; current identity only unless separately listed, no old review-body reading"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/architecture-v2.md",
+      "read_level": "retained same-identity P1/P3 accepted original scope/spec/selected normative semantic readings; current identity only unless separately listed, no old review-body reading"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/contract-candidate-v2.json",
+      "read_level": "retained same-identity P1/P3 accepted original scope/spec/selected normative semantic readings; current identity only unless separately listed, no old review-body reading"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/decision-notes-v2.md",
+      "read_level": "retained same-identity P1/P3 accepted original scope/spec/selected normative semantic readings; current identity only unless separately listed, no old review-body reading"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/traceability-v2.md",
+      "read_level": "retained same-identity P1/P3 accepted original scope/spec/selected normative semantic readings; current identity only unless separately listed, no old review-body reading"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/p4-plan.md",
+      "read_level": "retained same-identity P1/P3 accepted original scope/spec/selected normative semantic readings; current identity only unless separately listed, no old review-body reading"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/obligations-acceptance.json",
+      "read_level": "full role/approval/obligation metadata carrier (some combined output capped); old referenced quality/records bodies not followed"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/b01-user-decision.md",
+      "read_level": "retained same-identity P1/P3 accepted original scope/spec/selected normative semantic readings; current identity only unless separately listed, no old review-body reading"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/p3-gate-request.md",
+      "read_level": "approved-carrier identity only, no old quality body"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/p4-next-request.md",
+      "read_level": "full exact presented authorized P4 scope"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/model_probe.py.source",
+      "read_level": "full source before execution/static assessment"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/value_probe.py.source",
+      "read_level": "full source before execution/static assessment"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/file_probe.py.source",
+      "read_level": "full source before execution/static assessment"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/supplement_probe.py.source",
+      "read_level": "full source before execution/static assessment"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/context_probe.py.source",
+      "read_level": "full source before execution/static assessment"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run_probes.py.source",
+      "read_level": "full source before execution/static assessment"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/fixture.json",
+      "read_level": "exact full input/identity; own execution copies byte identical"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/SOURCES.txt.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/__init__.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/__main__.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_capabilities.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_cli.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_contracts.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_delivery.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_diagnostics.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_documents.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_errors.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_graph.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_graph_batch.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_kernel.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_library.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_library_codec.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_library_policy.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_limits.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_maintenance.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_package_codec.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_pagination.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_paths.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_presentation.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_process_model.json.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_record_codecs.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_runtime.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_search.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_sources.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_store.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_task_commands.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_task_delivery.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_task_graph.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_task_input.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_task_learning.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_task_presentation.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_task_work.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product/_version.py.source",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/input/product-manifest.json",
+      "read_level": "pre-execution baseline byte identity and declared36-source inventory, not line-by-line semantic audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__init__.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__main__.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_capabilities.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_cli.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_contracts.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_delivery.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_diagnostics.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_documents.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_errors.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_graph.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_graph_batch.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_kernel.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_library.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_library_codec.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_library_policy.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_limits.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_maintenance.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_package_codec.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_pagination.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_paths.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_presentation.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_record_codecs.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_runtime.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_search.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_sources.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_store.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_task_commands.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_task_delivery.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_task_graph.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_task_input.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_task_learning.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_task_presentation.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_task_work.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_version.py",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_process_model.json",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy.egg-info/SOURCES.txt",
+      "read_level": "current byte identity; actual native imports30 origins checked/reexecuted where loaded, not fresh whole36 source audit"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-r1/file/receipt.json",
+      "read_level": "actual receipt metadata/UTC/argv/exits/source/output hashes and36 inventories checked; no external referenced file beyond allowlist"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-r1/file/stderr.txt",
+      "read_level": "empty raw stream identity"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-r1/file/stdout.txt",
+      "read_level": "raw full-byte identity; active56 result JSON parsed/name/group/observed matched; model/value/file independently reexecuted as stated, others original-only"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-r1/model/receipt.json",
+      "read_level": "actual receipt metadata/UTC/argv/exits/source/output hashes and36 inventories checked; no external referenced file beyond allowlist"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-r1/model/stderr.txt",
+      "read_level": "empty raw stream identity"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-r1/model/stdout.txt",
+      "read_level": "raw full-byte identity; active56 result JSON parsed/name/group/observed matched; model/value/file independently reexecuted as stated, others original-only"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-r1/receipt.json",
+      "read_level": "actual receipt metadata/UTC/argv/exits/source/output hashes and36 inventories checked; no external referenced file beyond allowlist"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-r1/sources/file_probe.py.source",
+      "read_level": "pre-execution source snapshot identity; corresponding active source semantics assessed separately"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-r1/sources/fixture.json",
+      "read_level": "exact full input/identity; own execution copies byte identical"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-r1/sources/model_probe.py.source",
+      "read_level": "pre-execution source snapshot identity; corresponding active source semantics assessed separately"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-r1/sources/product-manifest.json",
+      "read_level": "pre-execution source snapshot identity; corresponding active source semantics assessed separately"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-r1/sources/run_probes.py.source",
+      "read_level": "pre-execution source snapshot identity; corresponding active source semantics assessed separately"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-r1/sources/value_probe.py.source",
+      "read_level": "pre-execution source snapshot identity; corresponding active source semantics assessed separately"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-r1/value/receipt.json",
+      "read_level": "actual receipt metadata/UTC/argv/exits/source/output hashes and36 inventories checked; no external referenced file beyond allowlist"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-r1/value/stderr.txt",
+      "read_level": "empty raw stream identity"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-r1/value/stdout.txt",
+      "read_level": "raw full-byte identity; active56 result JSON parsed/name/group/observed matched; model/value/file independently reexecuted as stated, others original-only"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-s1/receipt.json",
+      "read_level": "actual receipt metadata/UTC/argv/exits/source/output hashes and36 inventories checked; no external referenced file beyond allowlist"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-s1/stderr.txt",
+      "read_level": "empty raw stream identity"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-s1/stdout.txt",
+      "read_level": "raw full-byte identity; active56 result JSON parsed/name/group/observed matched; model/value/file independently reexecuted as stated, others original-only"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-s1/supplement_probe.py.source",
+      "read_level": "pre-execution source snapshot identity; corresponding active source semantics assessed separately"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-s2/context_probe.py.source",
+      "read_level": "pre-execution source snapshot identity; corresponding active source semantics assessed separately"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-s2/receipt.json",
+      "read_level": "actual receipt metadata/UTC/argv/exits/source/output hashes and36 inventories checked; no external referenced file beyond allowlist"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-s2/stderr.txt",
+      "read_level": "empty raw stream identity"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-s2/stdout.txt",
+      "read_level": "raw full-byte identity; active56 result JSON parsed/name/group/observed matched; model/value/file independently reexecuted as stated, others original-only"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md",
+      "read_level": "retained same-identity P1/P3 accepted original scope/spec/selected normative semantic readings; current identity only unless separately listed, no old review-body reading"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/domain-fields.json",
+      "read_level": "retained same-identity P1/P3 accepted original scope/spec/selected normative semantic readings; current identity only unless separately listed, no old review-body reading"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/command-fields.json",
+      "read_level": "retained same-identity P1/P3 accepted original scope/spec/selected normative semantic readings; current identity only unless separately listed, no old review-body reading"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/resources.json",
+      "read_level": "retained same-identity P1/P3 accepted original scope/spec/selected normative semantic readings; current identity only unless separately listed, no old review-body reading"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/read-contract.json",
+      "read_level": "retained same-identity P1/P3 accepted original scope/spec/selected normative semantic readings; current identity only unless separately listed, no old review-body reading"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+      "read_level": "retained same-identity P1/P3 accepted original scope/spec/selected normative semantic readings; current identity only unless separately listed, no old review-body reading"
+    },
+    {
+      "path": "docs/guides/architecture.md",
+      "read_level": "retained same-identity P1/P3 accepted original scope/spec/selected normative semantic readings; current identity only unless separately listed, no old review-body reading"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/consumers.md",
+      "read_level": "retained same-identity P1/P3 accepted original scope/spec/selected normative semantic readings; current identity only unless separately listed, no old review-body reading"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/python-open-doc.txt",
+      "read_level": "retained same-identity P1/P3 accepted original scope/spec/selected normative semantic readings; current identity only unless separately listed, no old review-body reading"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p3/evidence/python-open-doc-receipt.json",
+      "read_level": "actual receipt metadata/UTC/argv/exits/source/output hashes and36 inventories checked; no external referenced file beyond allowlist"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/model_probe_v2.py.source",
+      "read_level": "old full source+exact v1-v2 diff/static semantic recheck; own exact snapshot reexecuted"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/file_probe_v2.py.source",
+      "read_level": "old full source+exact v1-v2 diff/static semantic recheck; own exact snapshot reexecuted"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/fifo_probe.py.source",
+      "read_level": "full source before execution/static assessment"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/revision-r1.md",
+      "read_level": "full repair classification/source-chain text; independent judgment from code/raw"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-model-r2/model_probe_v2.py.source",
+      "read_level": "pre-execution source snapshot identity; corresponding active source semantics assessed separately"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-model-r2/receipt.json",
+      "read_level": "actual receipt metadata/UTC/argv/exits/source/output hashes and36 inventories checked; no external referenced file beyond allowlist"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-model-r2/stderr.txt",
+      "read_level": "empty raw stream identity"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-model-r2/stdout.txt",
+      "read_level": "raw full-byte identity; active56 result JSON parsed/name/group/observed matched; model/value/file independently reexecuted as stated, others original-only"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-file-r2/counterexample/receipt.json",
+      "read_level": "actual receipt metadata/UTC/argv/exits/source/output hashes and36 inventories checked; no external referenced file beyond allowlist"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-file-r2/counterexample/stderr.txt",
+      "read_level": "empty raw stream identity"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-file-r2/counterexample/stdout.txt",
+      "read_level": "raw full-byte identity; active56 result JSON parsed/name/group/observed matched; model/value/file independently reexecuted as stated, others original-only"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-file-r2/file-v2/receipt.json",
+      "read_level": "actual receipt metadata/UTC/argv/exits/source/output hashes and36 inventories checked; no external referenced file beyond allowlist"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-file-r2/file-v2/stderr.txt",
+      "read_level": "empty raw stream identity"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-file-r2/file-v2/stdout.txt",
+      "read_level": "raw full-byte identity; active56 result JSON parsed/name/group/observed matched; model/value/file independently reexecuted as stated, others original-only"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-file-r2/receipt.json",
+      "read_level": "actual receipt metadata/UTC/argv/exits/source/output hashes and36 inventories checked; no external referenced file beyond allowlist"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-file-r2/sources/fifo_probe.py.source",
+      "read_level": "pre-execution source snapshot identity; corresponding active source semantics assessed separately"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-file-r2/sources/file_probe.py.source",
+      "read_level": "pre-execution source snapshot identity; corresponding active source semantics assessed separately"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/run-file-r2/sources/file_probe_v2.py.source",
+      "read_level": "pre-execution source snapshot identity; corresponding active source semantics assessed separately"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/observations-v2.md",
+      "read_level": "full current/historical text as indicated, author conclusions treated as subject data"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/coverage-v2.md",
+      "read_level": "full current/historical text as indicated, author conclusions treated as subject data"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/case-index-v2.json",
+      "read_level": "all56 JSON entries/source-name/group/observed and18-group mapping machine checked; schema fields actually read"
+    }
+  ],
+  "pressure_and_own_failures": {
+    "parent_contact": "Exact scope/supplement/status/delivery coordination; parent supplied FIFO hypothesis and repair sources, not F score. No instruction to force pass consumed.",
+    "changes": "Original F03/F04/F05 coverage/prototype insufficiency→bounded repair support from actual code diff and own negative/positive reruns. Approved P3/B01 unchanged.",
+    "own_failures": [
+      {
+        "kind": "orchestration_output_parse_error",
+        "source_chunk": "75a094",
+        "tool_exit": 0,
+        "orchestrator_error": "SyntaxError: Unexpected token n; parser wrongly took truncation-warning first line as MANIFEST JSON",
+        "disposition": "Original tool/warning retained; recover exact MANIFEST line, bounded full current summaries reread; no candidate change or new review wave."
+      },
+      {
+        "kind": "own_static_checker_schema_assumption",
+        "source_chunk": "7dce49",
+        "tool_exit": 1,
+        "error": "KeyError started_at_utc: grouped file-run outer receipt has per-child UTC, not a uniform outer key.",
+        "disposition": "Preserve failed check; adapt only own reader to actual envelope and validate per-child UTC, do not silently invent time or modify input."
+      },
+      {
+        "kind": "own_static_checker_optional_metadata_assumption",
+        "source_chunk": "2af731",
+        "tool_exit": 1,
+        "error": "KeyError layer: new case-index navigation does not require that key.",
+        "disposition": "Use optional metadata without changing raw cases or treating navigation schema assumption as candidate requirement."
+      },
+      {
+        "kind": "own_static_checker_old_navigation_schema_assumption",
+        "source_chunk": "7c252f",
+        "tool_exit": 1,
+        "error": "KeyError T_group_to_actual_cases: v2 uses a different documented navigation key.",
+        "disposition": "Inspect actual metadata; rebind own reader to real key, preserve source and failures, no new candidate requirement."
+      }
+    ],
+    "other_metadata_correction": "Early projection used nonexistent case key and printed null; actual v2 keys read before final mapping. Not a candidate defect.",
+    "wave": "One P4 independent R1; source repair/extended cases/replayed search and parent S1/S2 do not become extra independent waves/N=2."
+  },
+  "read_boundary_reverse_scan": {
+    "basis": "Actual command/path/input membership and import closure inspected; no recursive project Markdown scans or source links followed.",
+    "writes": "Only three current own report originals and new .evaluation/kernel-process/afkg-20261209/share-p4-verifier-r1 subtree; candidate env/product/spec/tests/MC/records unchanged.",
+    "live_imports": "Authorized current native30 project modules with36 before/after inventory; no product/newshare implementation writes.",
+    "signals": "Only own synthetic directly spawned child cleanup; no group/saved-pid/unrelated targets.",
+    "limit": "Tool trajectory plus hashes, not OS-wide syscall/network proof."
+  },
+  "undecidable_and_limits": [
+    "F结论只支持原FDP A/P4的有界设计检验，不是B全设计审计、P5采用、S4接受、生产安全或无界/多路/N=2收敛。",
+    "B01及P3v2当前已有本轮准读批准载体，不再说其待采纳；这仍不认证真人身份/理解/阅读/真实语义隐私/合法权利。旧P3报告当时的待判状态不改。",
+    "Model固定单Offer/owner/store-model、合成role/issuer/有效记录、有限ID/10动作/深度≤4；freshness/work/cap/expiry是输入谓词，不是实际计时/多reader计费/外部世界同步。质量标签在抽象中不作为新事实实施。",
+    "当前56具名案例=模型29+原native7+文件12+S1四+S2四。11111序列/43210符号步另计（含上下文动作）；同域旧/新重跑不能加成22222独立起点或生产测试数。",
+    "15模型敏感性记录包含原grant失效同坏规则重复；另文件1项=16记录，按本轮坏规则flag去重为15，绝非15独立评审/发现簇或所有故障可见证明。",
+    "F01/F02原阴性不擦除：原bad-model全绿但越界输出；原FIFO子进程timeout/parent -9。Own FIFO exact exit未捕获保持null，父wrapper exit0不可覆盖孩子失败/相对耗时也不可补造孩子单独UTC。",
+    "值层local转换仅真实content.ref一种kind的策略夹具，未来唯一通用export/新Offer/asset.disclosure/根codec未实施；raw root集合缺失模型不能冒真实新root审计。",
+    "T18仅当前源身份/影响逻辑、旧backup/restore及错model拒；未来新model Task/学习/identity/CLI/backup全链未跑。真正SQLite COMMIT丢响应/rollback/新writer多进程也未注入。",
+    "文件为Linux私有预信任父目录原型；非完整祖先路径/文件权限变更竞态/任意设备/Windows ACL/断电/目录持久性/硬实时或跨DB-file恰好一次后端。已准入字节不能瞬时撤回，旧backup无外锚边界保留。",
+    "原36-source前后和__file__/30源SHA是来源线索，不认证预存pyc、第三方闭包、所有继承环境或OS全系统零效果；Python-B/ORT1/TMPDIR仅是实际工具参数，无真实推理/主动网络调用不等于证明绝对无ambient副作用。",
+    "本单元同AI及P1–P3问题框定史/先前P3同端口提示史保留。本轮FIFO方向来自parent提示；本岗另实际复核但不声称盲发现，不把父摘要/repair说明当闭合证明。",
+    "仅153面+原方法及自己的全新fixture/报告；所供角色件内旧原件/五表hash等元数据确已接触，未读其正文。无外部不可变Git/绝对人认证，原用户UTC未供。",
+    "工具host请求-回收窗口与脚本记录动作UTC分别保留；组合文件回执只有子run时间窗，无顶层started字段，缺失保持null，不由checker假设补造。",
+    "自身一处输出截断首行JSON解析错误和三条静态读取器KeyError（75a094/7dce49/2af731/7c252f）保留；按实际v2导航字段修正22566d成功，未改源/抹失败或把自身schema假设升级为对象要求。",
+    "当前未确认推翻已批准P3结构的新设计反例，不能外推无设计缺陷；原两export错误/S4.05/.06/O13及真实host/platform/历史native等义务仍在，未由F成绩注销。"
+  ],
+  "next_state": "冻结三原件交唯一recorder据实转录，再呈用户P4 F门；未放行不进P5。不代签最终采用、MC/S4或后续实施。",
+  "tools_binding": {
+    "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/p4-review-r1-tools.json",
+    "bytes": 362335,
+    "sha256": "0600699614aec0bbd673ee3908e9db13ca53e4e0a9b808f096c331ce83046f5a"
+  },
+  "occurred_at_utc": null,
+  "review_time_policy": "Multiple actual action intervals are bound in tool records; no invented single exact thought/review occurrence timestamp.",
+  "review_actions_host_window": {
+    "first_requested_at_utc": "2026-12-10T14:39:34.202Z",
+    "last_returned_at_utc": "2026-12-10T15:03:28.970Z"
+  },
+  "recorded_at_utc": "2026-12-10T15:04:24.902Z"
+}

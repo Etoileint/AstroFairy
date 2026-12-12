@@ -1,0 +1,5560 @@
+{
+  "commands": {
+    "answer": {
+      "optional": [
+        "decision",
+        "expected_seq",
+        "reply_to"
+      ],
+      "policy": "InputCodec full canonical input dedup first; decision branch requires exact target and expected_confirmation_epoch; context may carry task-only skip/require atomically",
+      "required": [
+        "kind",
+        "message_id",
+        "text"
+      ],
+      "schema": {
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "decision"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "decision"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "context"
+                }
+              },
+              "required": [
+                "decision"
+              ]
+            },
+            "then": {
+              "properties": {
+                "decision": {
+                  "properties": {
+                    "scope": {
+                      "const": "task"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "properties": {
+          "decision": {
+            "$ref": "#/$defs/Decision"
+          },
+          "expected_seq": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "kind": {
+            "enum": [
+              "context",
+              "decision"
+            ]
+          },
+          "message_id": {
+            "format": "machine-name",
+            "type": "string"
+          },
+          "op": {
+            "const": "answer"
+          },
+          "reply_to": {
+            "$ref": "#/$defs/RecordRef"
+          },
+          "text": {
+            "format": "utf8-text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "op",
+          "kind",
+          "message_id",
+          "text"
+        ],
+        "type": "object"
+      }
+    },
+    "ask": {
+      "optional": [
+        "basis",
+        "expected_seq",
+        "options",
+        "question",
+        "reason",
+        "recommendation",
+        "target"
+      ],
+      "policy": "open requires question/recommendation; replace requires exact current QuestionRef and new question/recommendation/reason; withdraw requires exact current QuestionRef/reason; no approval",
+      "required": [
+        "action"
+      ],
+      "schema": {
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "open"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "question",
+                "recommendation"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "replace"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "target",
+                "question",
+                "recommendation",
+                "reason"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "withdraw"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "target",
+                "reason"
+              ]
+            }
+          }
+        ],
+        "properties": {
+          "action": {
+            "enum": [
+              "open",
+              "replace",
+              "withdraw"
+            ]
+          },
+          "basis": {
+            "items": {
+              "$ref": "#/$defs/RecordRef"
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "expected_seq": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "op": {
+            "const": "ask"
+          },
+          "options": {
+            "items": {
+              "format": "utf8-text",
+              "type": "string"
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "question": {
+            "format": "utf8-text",
+            "type": "string"
+          },
+          "reason": {
+            "format": "utf8-text",
+            "type": "string"
+          },
+          "recommendation": {
+            "format": "utf8-text",
+            "type": "string"
+          },
+          "target": {
+            "$ref": "#/$defs/RecordRef"
+          }
+        },
+        "required": [
+          "op",
+          "action"
+        ],
+        "type": "object"
+      }
+    },
+    "check": {
+      "optional": [
+        "criterion",
+        "expected_seq"
+      ],
+      "policy": "existing domain rule, graph-backed; no old event replay",
+      "required": [
+        "expected_context"
+      ],
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "criterion": {
+            "format": "machine-name",
+            "type": "string"
+          },
+          "expected_context": {
+            "$ref": "#/$defs/WorkContext"
+          },
+          "expected_seq": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "op": {
+            "const": "check"
+          }
+        },
+        "required": [
+          "op",
+          "expected_context"
+        ],
+        "type": "object"
+      }
+    },
+    "close": {
+      "optional": [
+        "expected_context",
+        "expected_seq",
+        "note"
+      ],
+      "policy": "complete requires expected_context + all old and new completion checks; partial/failed/cancelled honest closure without fake plan approval",
+      "required": [
+        "outcome"
+      ],
+      "schema": {
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "outcome": {
+                  "const": "complete"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "expected_context"
+              ]
+            }
+          }
+        ],
+        "properties": {
+          "expected_context": {
+            "$ref": "#/$defs/WorkContext"
+          },
+          "expected_seq": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "note": {
+            "format": "utf8-string",
+            "type": "string"
+          },
+          "op": {
+            "const": "close"
+          },
+          "outcome": {
+            "enum": [
+              "complete",
+              "partial",
+              "failed",
+              "cancelled"
+            ]
+          }
+        },
+        "required": [
+          "op",
+          "outcome"
+        ],
+        "type": "object"
+      }
+    },
+    "feedback": {
+      "optional": [
+        "expected_seq",
+        "kind"
+      ],
+      "policy": "existing domain rule, graph-backed; no old event replay",
+      "required": [
+        "text"
+      ],
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_seq": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "kind": {
+            "format": "utf8-text",
+            "type": "string"
+          },
+          "op": {
+            "const": "feedback"
+          },
+          "text": {
+            "format": "utf8-text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "op",
+          "text"
+        ],
+        "type": "object"
+      }
+    },
+    "invoke": {
+      "optional": [
+        "expected_context",
+        "expected_seq",
+        "intent_refs",
+        "responds_to"
+      ],
+      "policy": "registered admission=work requires expected_context/work_ready; context requires open/read/no formal outputs",
+      "required": [
+        "capability",
+        "parameters"
+      ],
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "capability": {
+            "format": "capability-name",
+            "type": "string"
+          },
+          "expected_context": {
+            "$ref": "#/$defs/WorkContext"
+          },
+          "expected_seq": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "intent_refs": {
+            "items": {
+              "$ref": "#/$defs/RecordRef"
+            },
+            "minItems": 0,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "op": {
+            "const": "invoke"
+          },
+          "parameters": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "responds_to": {
+            "items": {
+              "$ref": "#/$defs/RecordRef"
+            },
+            "minItems": 0,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "op",
+          "capability",
+          "parameters"
+        ],
+        "type": "object"
+      }
+    },
+    "learn": {
+      "optional": [
+        "basis",
+        "decision",
+        "expected_seq",
+        "note"
+      ],
+      "policy": "existing domain rule, graph-backed; no old event replay",
+      "required": [],
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "basis": {
+            "format": "utf8-text",
+            "type": "string"
+          },
+          "decision": {
+            "enum": [
+              "maintain",
+              "defer",
+              "no_change"
+            ]
+          },
+          "expected_seq": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "note": {
+            "format": "utf8-string",
+            "type": "string"
+          },
+          "op": {
+            "const": "learn"
+          }
+        },
+        "required": [
+          "op"
+        ],
+        "type": "object"
+      }
+    },
+    "plan": {
+      "optional": [
+        "basis",
+        "expected_seq"
+      ],
+      "policy": "open/current agreement and base PlanRef or null; build complete validated Plan/Intent DAG",
+      "required": [
+        "base_plan",
+        "dependencies",
+        "expected_agreement",
+        "intents",
+        "order",
+        "reason"
+      ],
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "base_plan": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/RecordRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "basis": {
+            "items": {
+              "$ref": "#/$defs/RecordRef"
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "dependencies": {
+            "items": {
+              "$ref": "#/$defs/Dependency"
+            },
+            "minItems": 0,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "expected_agreement": {
+            "$ref": "#/$defs/RecordRef"
+          },
+          "expected_seq": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "intents": {
+            "items": {
+              "$ref": "#/$defs/IntentInput"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "op": {
+            "const": "plan"
+          },
+          "order": {
+            "items": {
+              "format": "machine-name",
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "reason": {
+            "format": "utf8-text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "op",
+          "base_plan",
+          "dependencies",
+          "expected_agreement",
+          "intents",
+          "order",
+          "reason"
+        ],
+        "type": "object"
+      }
+    },
+    "plan.patch": {
+      "optional": [
+        "basis",
+        "dependencies",
+        "expected_seq",
+        "order",
+        "remove",
+        "upsert"
+      ],
+      "policy": "base PlanRef current; explicit replacement mapping from revised Intent refs; materialize and validate complete new Plan before commit",
+      "required": [
+        "base_plan",
+        "expected_agreement",
+        "reason"
+      ],
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "base_plan": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/RecordRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "basis": {
+            "items": {
+              "$ref": "#/$defs/RecordRef"
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "dependencies": {
+            "items": {
+              "$ref": "#/$defs/Dependency"
+            },
+            "minItems": 0,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "expected_agreement": {
+            "$ref": "#/$defs/RecordRef"
+          },
+          "expected_seq": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "op": {
+            "const": "plan.patch"
+          },
+          "order": {
+            "items": {
+              "format": "machine-name",
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "reason": {
+            "format": "utf8-text",
+            "type": "string"
+          },
+          "remove": {
+            "items": {
+              "format": "machine-name",
+              "type": "string"
+            },
+            "minItems": 0,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "upsert": {
+            "items": {
+              "$ref": "#/$defs/IntentInput"
+            },
+            "minItems": 0,
+            "type": "array"
+          }
+        },
+        "required": [
+          "op",
+          "base_plan",
+          "expected_agreement",
+          "reason"
+        ],
+        "type": "object"
+      }
+    },
+    "publish": {
+      "optional": [
+        "expected_seq"
+      ],
+      "policy": "existing domain rule, graph-backed; no old event replay",
+      "required": [
+        "expected_context",
+        "members"
+      ],
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_context": {
+            "$ref": "#/$defs/WorkContext"
+          },
+          "expected_seq": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "members": {
+            "items": {
+              "$ref": "#/$defs/Member"
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "op": {
+            "const": "publish"
+          }
+        },
+        "required": [
+          "op",
+          "expected_context",
+          "members"
+        ],
+        "type": "object"
+      }
+    },
+    "report": {
+      "optional": [
+        "expected_seq",
+        "media_type",
+        "path"
+      ],
+      "policy": "exact pending model CallRef; late result keeps original context, not new work",
+      "required": [
+        "call",
+        "text"
+      ],
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "call": {
+            "$ref": "#/$defs/RecordRef"
+          },
+          "expected_seq": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "media_type": {
+            "format": "media-type",
+            "type": "string"
+          },
+          "op": {
+            "const": "report"
+          },
+          "path": {
+            "format": "member-path",
+            "type": "string"
+          },
+          "text": {
+            "format": "utf8-text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "op",
+          "call",
+          "text"
+        ],
+        "type": "object"
+      }
+    },
+    "request": {
+      "optional": [
+        "expected_seq",
+        "intent_refs",
+        "refs",
+        "responds_to"
+      ],
+      "policy": "existing domain rule, graph-backed; no old event replay",
+      "required": [
+        "expected_context",
+        "purpose"
+      ],
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_context": {
+            "$ref": "#/$defs/WorkContext"
+          },
+          "expected_seq": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "intent_refs": {
+            "items": {
+              "$ref": "#/$defs/RecordRef"
+            },
+            "minItems": 0,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "op": {
+            "const": "request"
+          },
+          "purpose": {
+            "format": "utf8-text",
+            "type": "string"
+          },
+          "refs": {
+            "items": {
+              "format": "sha256",
+              "type": "string"
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "responds_to": {
+            "items": {
+              "$ref": "#/$defs/RecordRef"
+            },
+            "minItems": 0,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "op",
+          "expected_context",
+          "purpose"
+        ],
+        "type": "object"
+      }
+    },
+    "review": {
+      "optional": [
+        "evidence",
+        "expected_seq",
+        "replaces",
+        "revision",
+        "target"
+      ],
+      "policy": "work_ready/current exact target/criterion/producer; original Review failure replacement rules",
+      "required": [
+        "basis",
+        "criterion",
+        "expected_context",
+        "verdict"
+      ],
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "basis": {
+            "format": "utf8-text",
+            "type": "string"
+          },
+          "criterion": {
+            "format": "machine-name",
+            "type": "string"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/$defs/RecordRef"
+            },
+            "minItems": 0,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "expected_context": {
+            "$ref": "#/$defs/WorkContext"
+          },
+          "expected_seq": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "op": {
+            "const": "review"
+          },
+          "replaces": {
+            "items": {
+              "$ref": "#/$defs/RecordRef"
+            },
+            "minItems": 0,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "revision": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "target": {
+            "$ref": "#/$defs/ExactTarget"
+          },
+          "verdict": {
+            "enum": [
+              "pass",
+              "fail",
+              "unknown"
+            ]
+          }
+        },
+        "required": [
+          "op",
+          "basis",
+          "criterion",
+          "expected_context",
+          "verdict"
+        ],
+        "type": "object"
+      }
+    },
+    "revise": {
+      "optional": [
+        "assumptions",
+        "expected_seq",
+        "governance",
+        "governance_scope",
+        "required_roles",
+        "user_basis"
+      ],
+      "policy": "current agreement and protected criteria/source user_basis Ref; new requirements not pure approval",
+      "required": [
+        "criteria",
+        "expected_agreement",
+        "goal",
+        "reason"
+      ],
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "assumptions": {
+            "items": {
+              "format": "utf8-text",
+              "type": "string"
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "criteria": {
+            "items": {
+              "$ref": "#/$defs/CriterionInput"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "expected_agreement": {
+            "$ref": "#/$defs/RecordRef"
+          },
+          "expected_seq": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "goal": {
+            "format": "utf8-text",
+            "type": "string"
+          },
+          "governance": {
+            "items": {
+              "format": "sha256",
+              "type": "string"
+            },
+            "minItems": 0,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "governance_scope": {
+            "items": {
+              "enum": [
+                "personal",
+                "team"
+              ]
+            },
+            "minItems": 0,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "op": {
+            "const": "revise"
+          },
+          "reason": {
+            "format": "utf8-text",
+            "type": "string"
+          },
+          "required_roles": {
+            "items": {
+              "format": "machine-name",
+              "type": "string"
+            },
+            "minItems": 0,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "user_basis": {
+            "$ref": "#/$defs/RecordRef"
+          }
+        },
+        "required": [
+          "op",
+          "criteria",
+          "expected_agreement",
+          "goal",
+          "reason"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  "format": 1,
+  "heads": {
+    "a.<H>": {
+      "nullable": false,
+      "owner_type": "library",
+      "target_kinds": [
+        "asset.activation"
+      ],
+      "writers": "asset.activation, H=digest(canonical(package_ref/entry_key))"
+    },
+    "c.f.<H>": {
+      "nullable": false,
+      "owner_type": "library",
+      "target_kinds": [
+        "asset.choice"
+      ],
+      "writers": "asset.choice, H=digest(canonical(scope/name))"
+    },
+    "c.v.<package-H>": {
+      "nullable": false,
+      "owner_type": "library",
+      "target_kinds": [
+        "asset.choice"
+      ],
+      "writers": "asset.choice, exact canonical package"
+    },
+    "d.<offer_ref>": {
+      "new_occurrence": true,
+      "nullable": false,
+      "owner_type": "library",
+      "target_kinds": [
+        "asset.disclosure"
+      ],
+      "writers": "asset.disclosure, exact canonical Offer"
+    },
+    "q.<package-H>": {
+      "nullable": false,
+      "owner_type": "library",
+      "target_kinds": [
+        "asset.quality"
+      ],
+      "writers": "asset.quality, exact canonical package"
+    },
+    "task.agreement": {
+      "nullable": false,
+      "owner_type": "task",
+      "target_kinds": [
+        "agreement"
+      ],
+      "writers": "start/revise/context"
+    },
+    "task.confirmation_decision": {
+      "nullable": false,
+      "owner_type": "task",
+      "target_kinds": [
+        "input"
+      ],
+      "writers": "brief accept/skip"
+    },
+    "task.confirmation_policy": {
+      "nullable": false,
+      "owner_type": "task",
+      "target_kinds": [
+        "task.created",
+        "input"
+      ],
+      "writers": "initial/task skip/require"
+    },
+    "task.delivery_plan": {
+      "nullable": false,
+      "owner_type": "task",
+      "target_kinds": [
+        "delivery.plan"
+      ],
+      "writers": "prepare-delivery"
+    },
+    "task.outcome": {
+      "nullable": false,
+      "owner_type": "task",
+      "target_kinds": [
+        "outcome"
+      ],
+      "writers": "close"
+    },
+    "task.pending_question": {
+      "nullable": true,
+      "owner_type": "task",
+      "target_kinds": [
+        "question"
+      ],
+      "writers": "ask/answer/control"
+    },
+    "task.plan": {
+      "nullable": false,
+      "owner_type": "task",
+      "target_kinds": [
+        "plan"
+      ],
+      "writers": "plan/patch"
+    },
+    "task.snapshot": {
+      "nullable": false,
+      "owner_type": "task",
+      "target_kinds": [
+        "snapshot"
+      ],
+      "writers": "publish"
+    }
+  },
+  "kinds": {
+    "definitions": {
+      "Assessment": {
+        "additionalProperties": false,
+        "properties": {
+          "checks": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "applicable": {
+                  "anyOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "basis": {
+                  "items": {
+                    "$ref": "#/$defs/RecordRef"
+                  },
+                  "minItems": 0,
+                  "type": "array"
+                },
+                "code": {
+                  "enum": [
+                    "missing_check",
+                    "failed_check",
+                    "missing_role",
+                    "waiting_answer",
+                    "unknown_call",
+                    "context_conflict",
+                    "stale_plan",
+                    "plan_missing",
+                    "confirmation_required",
+                    "source_unavailable",
+                    "integrity_unavailable"
+                  ]
+                },
+                "reason": {
+                  "format": "utf8-text",
+                  "type": "string"
+                },
+                "targets": {
+                  "items": {
+                    "$ref": "#/$defs/RecordRef"
+                  },
+                  "minItems": 0,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "code",
+                "targets",
+                "basis",
+                "applicable",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "coverage": {
+            "$ref": "#/$defs/Coverage"
+          },
+          "cut": {
+            "$ref": "#/$defs/PublicCut"
+          },
+          "export_observations": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "depth": {
+                  "enum": [
+                    "metadata",
+                    "content",
+                    "full"
+                  ]
+                },
+                "document": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/DocumentHandle"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "identity": {
+                  "format": "sha256",
+                  "type": "string"
+                },
+                "occurred_at": {
+                  "format": "utc-time",
+                  "type": "string"
+                },
+                "state": {
+                  "enum": [
+                    "ok",
+                    "failed",
+                    "unknown"
+                  ]
+                }
+              },
+              "required": [
+                "identity",
+                "occurred_at",
+                "depth",
+                "state",
+                "document"
+              ],
+              "type": "object"
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "format": {
+            "const": 1,
+            "type": "integer"
+          },
+          "identity": {
+            "format": "sha256",
+            "type": "string"
+          },
+          "inputs": {
+            "additionalProperties": false,
+            "properties": {
+              "checker_registry": {
+                "anyOf": [
+                  {
+                    "format": "sha256",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "external_observation": {
+                "anyOf": [
+                  {
+                    "format": "sha256",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "library_cut": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/PublicCut"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "model": {
+                "format": "sha256",
+                "type": "string"
+              }
+            },
+            "required": [
+              "model",
+              "checker_registry",
+              "library_cut",
+              "external_observation"
+            ],
+            "type": "object"
+          },
+          "observed_at": {
+            "format": "utc-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "format",
+          "cut",
+          "identity",
+          "observed_at",
+          "inputs",
+          "coverage",
+          "checks",
+          "export_observations"
+        ],
+        "type": "object"
+      },
+      "CapturedCut": {
+        "additionalProperties": false,
+        "properties": {
+          "heads": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "head": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/StreamHead"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "owner": {
+                  "$ref": "#/$defs/Owner"
+                }
+              },
+              "required": [
+                "owner",
+                "head"
+              ],
+              "type": "object"
+            },
+            "minItems": 0,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "proof": {
+            "format": "sha256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "heads",
+          "proof"
+        ],
+        "type": "object"
+      },
+      "Checker": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "capability": {
+                "type": "null"
+              },
+              "contract_ref": {
+                "type": "null"
+              },
+              "producer": {
+                "const": "model"
+              }
+            },
+            "required": [
+              "producer",
+              "capability",
+              "contract_ref"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "capability": {
+                "enum": [
+                  "content.check",
+                  "snapshot.check"
+                ]
+              },
+              "contract_ref": {
+                "format": "sha256",
+                "type": "string"
+              },
+              "producer": {
+                "pattern": "^tool:.+$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "producer",
+              "capability",
+              "contract_ref"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "Coverage": {
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "complete"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "boundaries": {
+                  "not": {
+                    "contains": {
+                      "enum": [
+                        "node-page",
+                        "relation-page",
+                        "read-budget",
+                        "deadline",
+                        "source-missing",
+                        "integrity-failure"
+                      ]
+                    }
+                  }
+                },
+                "history": {
+                  "const": "full-required"
+                },
+                "next_cursor": {
+                  "type": "null"
+                },
+                "node_set_complete": {
+                  "const": true
+                },
+                "relation_set_complete": {
+                  "const": true
+                }
+              }
+            }
+          }
+        ],
+        "properties": {
+          "boundaries": {
+            "items": {
+              "enum": [
+                "query-depth",
+                "node-page",
+                "relation-page",
+                "grant",
+                "read-budget",
+                "deadline",
+                "source-missing",
+                "integrity-failure"
+              ]
+            },
+            "minItems": 0,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "external_references": {
+            "type": "boolean"
+          },
+          "history": {
+            "enum": [
+              "full-required",
+              "birth-only",
+              "unverified"
+            ]
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "format": "utf8-text",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "node_set_complete": {
+            "type": "boolean"
+          },
+          "relation_set_complete": {
+            "type": "boolean"
+          },
+          "returned_nodes": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "returned_relations": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "scope": {
+            "const": "authorized-projection"
+          },
+          "status": {
+            "enum": [
+              "complete",
+              "partial",
+              "unavailable"
+            ]
+          }
+        },
+        "required": [
+          "status",
+          "scope",
+          "history",
+          "node_set_complete",
+          "relation_set_complete",
+          "external_references",
+          "boundaries",
+          "returned_nodes",
+          "returned_relations",
+          "next_cursor"
+        ],
+        "type": "object"
+      },
+      "CriterionInput": {
+        "additionalProperties": false,
+        "properties": {
+          "basis": {
+            "format": "utf8-text",
+            "type": "string"
+          },
+          "checker": {
+            "format": "utf8-text",
+            "type": "string"
+          },
+          "description": {
+            "format": "utf8-text",
+            "type": "string"
+          },
+          "id": {
+            "format": "machine-name",
+            "type": "string"
+          },
+          "origin": {
+            "enum": [
+              "user",
+              "policy",
+              "derived"
+            ]
+          },
+          "parameters": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "scope": {
+            "enum": [
+              "content",
+              "member",
+              "collection"
+            ]
+          },
+          "target": {
+            "anyOf": [
+              {
+                "format": "sha256",
+                "type": "string"
+              },
+              {
+                "items": {
+                  "format": "sha256",
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              {
+                "items": {
+                  "format": "member-path",
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              {
+                "format": "member-path",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "description",
+          "checker"
+        ],
+        "type": "object"
+      },
+      "CutRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "format": {
+            "const": 1,
+            "type": "integer"
+          },
+          "heads": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "head": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/StreamHead"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "owner": {
+                  "$ref": "#/$defs/Owner"
+                }
+              },
+              "required": [
+                "owner",
+                "head"
+              ],
+              "type": "object"
+            },
+            "minItems": 0,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "model": {
+            "format": "sha256",
+            "type": "string"
+          },
+          "proof": {
+            "anyOf": [
+              {
+                "format": "sha256",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "store": {
+            "format": "uuid-hex",
+            "type": "string"
+          }
+        },
+        "required": [
+          "format",
+          "store",
+          "model",
+          "heads",
+          "proof"
+        ],
+        "type": "object"
+      },
+      "Decision": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "accept",
+                  "skip"
+                ]
+              },
+              "expected_confirmation_epoch": {
+                "$ref": "#/$defs/RecordRef"
+              },
+              "scope": {
+                "const": "brief"
+              },
+              "target": {
+                "additionalProperties": false,
+                "properties": {
+                  "agreement": {
+                    "$ref": "#/$defs/RecordRef"
+                  },
+                  "plan": {
+                    "$ref": "#/$defs/RecordRef"
+                  }
+                },
+                "required": [
+                  "agreement",
+                  "plan"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "action",
+              "scope",
+              "target",
+              "expected_confirmation_epoch"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "skip",
+                  "require"
+                ]
+              },
+              "expected_confirmation_epoch": {
+                "$ref": "#/$defs/RecordRef"
+              },
+              "scope": {
+                "const": "task"
+              },
+              "target": {
+                "additionalProperties": false,
+                "properties": {
+                  "agreement": {
+                    "$ref": "#/$defs/RecordRef"
+                  },
+                  "plan": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/RecordRef"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "task": {
+                    "$ref": "#/$defs/RecordRef"
+                  }
+                },
+                "required": [
+                  "task",
+                  "agreement",
+                  "plan"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "action",
+              "scope",
+              "target",
+              "expected_confirmation_epoch"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "DeliveryPlan": {
+        "additionalProperties": false,
+        "properties": {
+          "format": {
+            "const": 1,
+            "type": "integer"
+          },
+          "members": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "media_type": {
+                  "format": "media-type",
+                  "type": "string"
+                },
+                "path": {
+                  "format": "member-path",
+                  "type": "string"
+                },
+                "role": {
+                  "format": "machine-name",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "role",
+                "media_type"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "format",
+          "members"
+        ],
+        "type": "object"
+      },
+      "Dependency": {
+        "additionalProperties": false,
+        "properties": {
+          "after": {
+            "format": "machine-name",
+            "type": "string"
+          },
+          "before": {
+            "format": "machine-name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "after",
+          "before"
+        ],
+        "type": "object"
+      },
+      "DisclosureCommand": {
+        "additionalProperties": false,
+        "properties": {
+          "decision": {
+            "enum": [
+              "allow",
+              "deny",
+              "revoke"
+            ]
+          },
+          "expected_control": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/RecordRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "message_id": {
+            "format": "machine-name",
+            "type": "string"
+          },
+          "offer_ref": {
+            "format": "sha256",
+            "type": "string"
+          },
+          "op": {
+            "const": "assets.disclosure"
+          },
+          "privacy": {
+            "enum": [
+              "clear",
+              "restricted",
+              "unknown"
+            ]
+          },
+          "text": {
+            "format": "utf8-text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "op",
+          "offer_ref",
+          "decision",
+          "privacy",
+          "text",
+          "message_id",
+          "expected_control"
+        ],
+        "type": "object"
+      },
+      "DisclosureOffer": {
+        "additionalProperties": false,
+        "properties": {
+          "bundle_ref": {
+            "format": "sha256",
+            "type": "string"
+          },
+          "format": {
+            "const": 1,
+            "type": "integer"
+          },
+          "model": {
+            "format": "sha256",
+            "type": "string"
+          },
+          "nonce": {
+            "format": "uuid-hex",
+            "type": "string"
+          },
+          "package": {
+            "$ref": "#/$defs/RecordRef"
+          },
+          "purpose": {
+            "format": "utf8-text",
+            "type": "string"
+          },
+          "store": {
+            "format": "uuid-hex",
+            "type": "string"
+          }
+        },
+        "required": [
+          "format",
+          "store",
+          "model",
+          "nonce",
+          "package",
+          "bundle_ref",
+          "purpose"
+        ],
+        "type": "object"
+      },
+      "DocumentHandle": {
+        "additionalProperties": false,
+        "properties": {
+          "bytes": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "document": {
+            "format": "sha256",
+            "type": "string"
+          },
+          "task": {
+            "anyOf": [
+              {
+                "format": "uuid-hex",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "document",
+          "task",
+          "bytes"
+        ],
+        "type": "object"
+      },
+      "ExactTarget": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "ref": {
+                "format": "sha256",
+                "type": "string"
+              },
+              "scope": {
+                "const": "content"
+              }
+            },
+            "required": [
+              "scope",
+              "ref"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "member": {
+                "$ref": "#/$defs/Member"
+              },
+              "scope": {
+                "const": "member"
+              }
+            },
+            "required": [
+              "scope",
+              "member"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "paths": {
+                "items": {
+                  "format": "member-path",
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "scope": {
+                "const": "collection"
+              },
+              "snapshot": {
+                "format": "sha256",
+                "type": "string"
+              }
+            },
+            "required": [
+              "scope",
+              "snapshot",
+              "paths"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "FamilyOrPackage": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "format": "machine-name",
+                "type": "string"
+              },
+              "scope": {
+                "enum": [
+                  "personal",
+                  "team"
+                ]
+              }
+            },
+            "required": [
+              "scope",
+              "name"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "package_ref": {
+                "format": "sha256",
+                "type": "string"
+              }
+            },
+            "required": [
+              "package_ref"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "Footprint": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "access": {
+                "const": "read"
+              },
+              "expected_head": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/StreamHead"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "owner": {
+                "$ref": "#/$defs/Owner"
+              }
+            },
+            "required": [
+              "owner",
+              "access",
+              "expected_head"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "access": {
+                "const": "write"
+              },
+              "expected_head": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/StreamHead"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "next_seq": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "owner": {
+                "$ref": "#/$defs/Owner"
+              }
+            },
+            "required": [
+              "owner",
+              "access",
+              "expected_head",
+              "next_seq"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "FrameNode": {
+        "additionalProperties": false,
+        "properties": {
+          "format": {
+            "const": 1,
+            "type": "integer"
+          },
+          "indications": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "basis": {
+                  "items": {
+                    "$ref": "#/$defs/RecordRef"
+                  },
+                  "minItems": 0,
+                  "type": "array"
+                },
+                "code": {
+                  "enum": [
+                    "missing_check",
+                    "failed_check",
+                    "missing_role",
+                    "waiting_answer",
+                    "unknown_call",
+                    "context_conflict",
+                    "stale_plan",
+                    "plan_missing",
+                    "confirmation_required",
+                    "source_unavailable",
+                    "integrity_unavailable"
+                  ]
+                }
+              },
+              "required": [
+                "code",
+                "basis"
+              ],
+              "type": "object"
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "kind": {
+            "format": "registered-kind",
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "owner": {
+            "$ref": "#/$defs/Owner"
+          },
+          "ref": {
+            "$ref": "#/$defs/RecordRef"
+          }
+        },
+        "required": [
+          "ref",
+          "owner",
+          "kind",
+          "format",
+          "label",
+          "indications"
+        ],
+        "type": "object"
+      },
+      "FrameRelation": {
+        "additionalProperties": false,
+        "properties": {
+          "anchor": {
+            "$ref": "#/$defs/RecordRef"
+          },
+          "kind": {
+            "format": "registered-role",
+            "type": "string"
+          },
+          "ref": {
+            "$ref": "#/$defs/RecordRef"
+          },
+          "source": {
+            "$ref": "#/$defs/RecordRef"
+          },
+          "target": {
+            "$ref": "#/$defs/RecordRef"
+          },
+          "target_visibility": {
+            "enum": [
+              "visible",
+              "reference-only"
+            ]
+          },
+          "value": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object"
+          }
+        },
+        "required": [
+          "ref",
+          "kind",
+          "anchor",
+          "source",
+          "target",
+          "value",
+          "target_visibility"
+        ],
+        "type": "object"
+      },
+      "HeadChange": {
+        "additionalProperties": false,
+        "properties": {
+          "basis": {
+            "items": {
+              "$ref": "#/$defs/Ref"
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "expected": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/RecordRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "next": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Ref"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "owner": {
+            "$ref": "#/$defs/Owner"
+          },
+          "slot": {
+            "format": "machine-name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "owner",
+          "slot",
+          "expected",
+          "next",
+          "basis"
+        ],
+        "type": "object"
+      },
+      "ImportSource": {
+        "additionalProperties": false,
+        "properties": {
+          "bundle_ref": {
+            "format": "sha256",
+            "type": "string"
+          },
+          "source_ref": {
+            "format": "sha256",
+            "type": "string"
+          },
+          "transport_ref": {
+            "format": "sha256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_ref",
+          "transport_ref",
+          "bundle_ref"
+        ],
+        "type": "object"
+      },
+      "Integrity": {
+        "additionalProperties": false,
+        "properties": {
+          "cut_proof": {
+            "format": "sha256",
+            "type": "string"
+          },
+          "model": {
+            "format": "sha256",
+            "type": "string"
+          },
+          "reasons": {
+            "items": {
+              "enum": [
+                "query-depth",
+                "node-page",
+                "relation-page",
+                "grant",
+                "read-budget",
+                "deadline",
+                "source-missing",
+                "integrity-failure"
+              ]
+            },
+            "minItems": 0,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "status": {
+            "enum": [
+              "verified",
+              "unavailable"
+            ]
+          },
+          "verification": {
+            "enum": [
+              "full-required-history",
+              "record-birth"
+            ]
+          }
+        },
+        "required": [
+          "status",
+          "model",
+          "cut_proof",
+          "verification",
+          "reasons"
+        ],
+        "type": "object"
+      },
+      "IntentInput": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/RecordRef"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "intention": {
+                "format": "utf8-text",
+                "type": "string"
+              },
+              "key": {
+                "format": "machine-name",
+                "type": "string"
+              },
+              "reason": {
+                "format": "utf8-text",
+                "type": "string"
+              },
+              "revises": {
+                "$ref": "#/$defs/RecordRef"
+              }
+            },
+            "required": [
+              "key",
+              "intention"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "LocalRef": {
+        "additionalProperties": false,
+        "properties": {
+          "local": {
+            "format": "machine-name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "local"
+        ],
+        "type": "object"
+      },
+      "Member": {
+        "additionalProperties": false,
+        "properties": {
+          "bytes": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "media_type": {
+            "format": "media-type",
+            "type": "string"
+          },
+          "path": {
+            "format": "member-path",
+            "type": "string"
+          },
+          "ref": {
+            "format": "sha256",
+            "type": "string"
+          },
+          "role": {
+            "format": "machine-name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref",
+          "path",
+          "bytes",
+          "media_type",
+          "role"
+        ],
+        "type": "object"
+      },
+      "Owner": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "format": "uuid-hex",
+                "type": "string"
+              },
+              "type": {
+                "const": "task"
+              }
+            },
+            "required": [
+              "type",
+              "id"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "scope": {
+                "enum": [
+                  "personal",
+                  "team"
+                ]
+              },
+              "type": {
+                "const": "library"
+              }
+            },
+            "required": [
+              "type",
+              "scope"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "ProcessFrame": {
+        "additionalProperties": false,
+        "properties": {
+          "coverage": {
+            "$ref": "#/$defs/Coverage"
+          },
+          "cut": {
+            "$ref": "#/$defs/PublicCut"
+          },
+          "format": {
+            "const": 1,
+            "type": "integer"
+          },
+          "integrity": {
+            "$ref": "#/$defs/Integrity"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/$defs/FrameNode"
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "relations": {
+            "items": {
+              "$ref": "#/$defs/FrameRelation"
+            },
+            "minItems": 0,
+            "type": "array"
+          }
+        },
+        "required": [
+          "format",
+          "cut",
+          "nodes",
+          "relations",
+          "coverage",
+          "integrity"
+        ],
+        "type": "object"
+      },
+      "PublicCut": {
+        "additionalProperties": false,
+        "properties": {
+          "format": {
+            "const": 1,
+            "type": "integer"
+          },
+          "heads": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "head": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/StreamHead"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "owner": {
+                  "$ref": "#/$defs/Owner"
+                }
+              },
+              "required": [
+                "owner",
+                "head"
+              ],
+              "type": "object"
+            },
+            "minItems": 0,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "model": {
+            "format": "sha256",
+            "type": "string"
+          },
+          "proof": {
+            "format": "sha256",
+            "type": "string"
+          },
+          "store": {
+            "format": "uuid-hex",
+            "type": "string"
+          }
+        },
+        "required": [
+          "format",
+          "store",
+          "model",
+          "heads",
+          "proof"
+        ],
+        "type": "object"
+      },
+      "Query": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "record"
+              },
+              "ref": {
+                "$ref": "#/$defs/RecordRef"
+              }
+            },
+            "required": [
+              "kind",
+              "ref"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "depth": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "direction": {
+                "enum": [
+                  "in",
+                  "out",
+                  "both"
+                ]
+              },
+              "kind": {
+                "const": "neighborhood"
+              },
+              "node_limit": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "relation_limit": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "roles": {
+                "items": {
+                  "format": "registered-role",
+                  "type": "string"
+                },
+                "minItems": 0,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "roots": {
+                "items": {
+                  "$ref": "#/$defs/RecordRef"
+                },
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "kind",
+              "roots"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "issues"
+              },
+              "node_limit": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "relation_limit": {
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "ReadError": {
+        "additionalProperties": false,
+        "properties": {
+          "coverage": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Coverage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "enum": [
+                  "invalid_query",
+                  "invalid_ref",
+                  "invalid_cut",
+                  "unauthorized",
+                  "forbidden",
+                  "not_found",
+                  "method_not_allowed",
+                  "cursor_stale",
+                  "cut_conflict",
+                  "source_unavailable",
+                  "view_unavailable",
+                  "integrity_failure",
+                  "read_budget",
+                  "deadline"
+                ]
+              },
+              "message": {
+                "format": "utf8-text",
+                "type": "string"
+              },
+              "retryable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "retryable"
+            ],
+            "type": "object"
+          },
+          "format": {
+            "const": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "format",
+          "error",
+          "coverage"
+        ],
+        "type": "object"
+      },
+      "Reconciler": {
+        "additionalProperties": false,
+        "properties": {
+          "contract_ref": {
+            "format": "sha256",
+            "type": "string"
+          },
+          "name": {
+            "format": "capability-name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "contract_ref"
+        ],
+        "type": "object"
+      },
+      "RecordRef": {
+        "additionalProperties": false,
+        "properties": {
+          "commit": {
+            "format": "sha256",
+            "type": "string"
+          },
+          "key": {
+            "format": "machine-name",
+            "type": "string"
+          },
+          "store": {
+            "format": "uuid-hex",
+            "type": "string"
+          }
+        },
+        "required": [
+          "store",
+          "commit",
+          "key"
+        ],
+        "type": "object"
+      },
+      "Ref": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/RecordRef"
+          },
+          {
+            "$ref": "#/$defs/LocalRef"
+          }
+        ]
+      },
+      "Relation": {
+        "additionalProperties": false,
+        "properties": {
+          "anchor": {
+            "$ref": "#/$defs/Ref"
+          },
+          "format": {
+            "const": 1,
+            "type": "integer"
+          },
+          "key": {
+            "format": "machine-name",
+            "type": "string"
+          },
+          "kind": {
+            "format": "machine-name",
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/$defs/Ref"
+          },
+          "target": {
+            "$ref": "#/$defs/Ref"
+          },
+          "value": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object"
+          }
+        },
+        "required": [
+          "key",
+          "kind",
+          "format",
+          "anchor",
+          "source",
+          "target",
+          "value"
+        ],
+        "type": "object"
+      },
+      "ResourcePolicy": {
+        "additionalProperties": false,
+        "properties": {
+          "fingerprint": {
+            "format": "sha256",
+            "type": "string"
+          },
+          "policy": {
+            "additionalProperties": false,
+            "properties": {
+              "format": {
+                "const": 1,
+                "type": "integer"
+              },
+              "warning_calls": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "work_calls": {
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "format",
+              "work_calls",
+              "warning_calls"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "policy",
+          "fingerprint"
+        ],
+        "type": "object"
+      },
+      "StreamHead": {
+        "additionalProperties": false,
+        "properties": {
+          "commit": {
+            "format": "sha256",
+            "type": "string"
+          },
+          "seq": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "commit",
+          "seq"
+        ],
+        "type": "object"
+      },
+      "WorkContext": {
+        "additionalProperties": false,
+        "properties": {
+          "agreement": {
+            "$ref": "#/$defs/RecordRef"
+          },
+          "confirmation_epoch": {
+            "$ref": "#/$defs/RecordRef"
+          },
+          "plan": {
+            "$ref": "#/$defs/RecordRef"
+          }
+        },
+        "required": [
+          "agreement",
+          "plan",
+          "confirmation_epoch"
+        ],
+        "type": "object"
+      }
+    },
+    "records": {
+      "agreement": {
+        "authenticated_document_fields": [],
+        "blob_fields": [],
+        "display": "trusted text preview; details require authorized immutable document",
+        "export": "trusted per-domain codec only",
+        "format": 1,
+        "owner_types": [
+          "task"
+        ],
+        "value_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "assumptions": {
+              "items": {
+                "format": "utf8-text",
+                "type": "string"
+              },
+              "minItems": 0,
+              "type": "array"
+            },
+            "effects": {
+              "items": {
+                "enum": [
+                  "reason",
+                  "read",
+                  "write"
+                ]
+              },
+              "minItems": 0,
+              "type": "array"
+            },
+            "goal": {
+              "format": "utf8-text",
+              "type": "string"
+            },
+            "governance_scope": {
+              "items": {
+                "enum": [
+                  "personal",
+                  "team"
+                ]
+              },
+              "minItems": 0,
+              "type": "array",
+              "uniqueItems": true
+            },
+            "provisional": {
+              "type": "boolean"
+            },
+            "required_roles": {
+              "items": {
+                "format": "machine-name",
+                "type": "string"
+              },
+              "minItems": 0,
+              "type": "array",
+              "uniqueItems": true
+            },
+            "resources": {
+              "$ref": "#/$defs/ResourcePolicy"
+            }
+          },
+          "required": [
+            "goal",
+            "assumptions",
+            "required_roles",
+            "resources",
+            "effects",
+            "provisional",
+            "governance_scope"
+          ],
+          "type": "object"
+        },
+        "writers": "start|revise|answer.context"
+      },
+      "asset.activation": {
+        "authenticated_document_fields": [],
+        "blob_fields": [],
+        "display": "trusted text preview; details require authorized immutable document",
+        "export": "trusted per-domain codec only",
+        "format": 1,
+        "owner_types": [
+          "library"
+        ],
+        "value_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "decision": {
+              "enum": [
+                "activate",
+                "revoke"
+              ]
+            },
+            "entry_key": {
+              "format": "machine-name",
+              "type": "string"
+            },
+            "scope": {
+              "enum": [
+                "future_tasks"
+              ]
+            },
+            "text": {
+              "format": "utf8-text",
+              "type": "string"
+            },
+            "value": {
+              "enum": [
+                "skip",
+                "require"
+              ]
+            }
+          },
+          "required": [
+            "entry_key",
+            "scope",
+            "decision",
+            "value",
+            "text"
+          ],
+          "type": "object"
+        },
+        "writers": "activate/revoke, local user source only"
+      },
+      "asset.choice": {
+        "authenticated_document_fields": [],
+        "blob_fields": [],
+        "display": "trusted text preview; details require authorized immutable document",
+        "export": "trusted per-domain codec only",
+        "format": 1,
+        "owner_types": [
+          "library"
+        ],
+        "value_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "decision": {
+              "enum": [
+                "enable",
+                "disable"
+              ]
+            },
+            "target": {
+              "$ref": "#/$defs/FamilyOrPackage"
+            },
+            "text": {
+              "format": "utf8-text",
+              "type": "string"
+            }
+          },
+          "required": [
+            "decision",
+            "target",
+            "text"
+          ],
+          "type": "object"
+        },
+        "writers": "choice, origin user_report"
+      },
+      "asset.disclosure": {
+        "authenticated_document_fields": [],
+        "blob_fields": [
+          "offer_ref"
+        ],
+        "display": "Management-only full original input. Ordinary Task/viewer never gains disclosure history.",
+        "export": "local control only; never part of portable Bundle2",
+        "format": 1,
+        "owner_types": [
+          "library"
+        ],
+        "value_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "decision": {
+              "enum": [
+                "allow",
+                "deny",
+                "revoke"
+              ]
+            },
+            "offer_ref": {
+              "format": "sha256",
+              "type": "string"
+            },
+            "privacy": {
+              "enum": [
+                "clear",
+                "restricted",
+                "unknown"
+              ]
+            },
+            "text": {
+              "format": "utf8-text",
+              "type": "string"
+            }
+          },
+          "required": [
+            "offer_ref",
+            "decision",
+            "privacy",
+            "text"
+          ],
+          "type": "object"
+        },
+        "writers": "disclose via assets.disclosure / Library.disclosure; actual user relay only"
+      },
+      "asset.package": {
+        "authenticated_document_fields": [],
+        "blob_fields": [
+          "package_ref",
+          "import_source.bundle_ref"
+        ],
+        "display": "trusted text preview; details require authorized immutable document",
+        "export": "trusted per-domain codec only",
+        "format": 1,
+        "owner_types": [
+          "library"
+        ],
+        "value_schema": {
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "else": {
+                "not": {
+                  "required": [
+                    "import_source"
+                  ]
+                }
+              },
+              "if": {
+                "properties": {
+                  "origin": {
+                    "const": "imported"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "import_source"
+                ]
+              }
+            }
+          ],
+          "properties": {
+            "import_source": {
+              "$ref": "#/$defs/ImportSource"
+            },
+            "origin": {
+              "enum": [
+                "proposed",
+                "imported"
+              ]
+            },
+            "package_ref": {
+              "format": "sha256",
+              "type": "string"
+            }
+          },
+          "required": [
+            "package_ref",
+            "origin"
+          ],
+          "type": "object"
+        },
+        "writers": "PackageCodec only"
+      },
+      "asset.quality": {
+        "authenticated_document_fields": [],
+        "blob_fields": [],
+        "display": "trusted text preview; details require authorized immutable document",
+        "export": "trusted per-domain codec only",
+        "format": 1,
+        "owner_types": [
+          "library"
+        ],
+        "value_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "format": "utf8-string",
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "candidate",
+                "trial",
+                "stable",
+                "retired"
+              ]
+            }
+          },
+          "required": [
+            "status"
+          ],
+          "type": "object"
+        },
+        "writers": "propose/import/adopt/retire domain commands"
+      },
+      "asset.validation": {
+        "authenticated_document_fields": [],
+        "blob_fields": [],
+        "display": "trusted text preview; details require authorized immutable document",
+        "export": "trusted per-domain codec only",
+        "format": 1,
+        "owner_types": [
+          "library"
+        ],
+        "value_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "validation_cut": {
+              "$ref": "#/$defs/CapturedCut"
+            }
+          },
+          "required": [
+            "validation_cut"
+          ],
+          "type": "object"
+        },
+        "writers": "validation/adopt builder"
+      },
+      "call": {
+        "authenticated_document_fields": [],
+        "blob_fields": [
+          "contract_ref",
+          "reconciler.contract_ref"
+        ],
+        "display": "trusted text preview; details require authorized immutable document",
+        "export": "trusted per-domain codec only",
+        "format": 1,
+        "owner_types": [
+          "task"
+        ],
+        "value_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "admission": {
+              "enum": [
+                "context",
+                "work"
+              ]
+            },
+            "capability": {
+              "format": "capability-name",
+              "type": "string"
+            },
+            "contract_ref": {
+              "format": "sha256",
+              "type": "string"
+            },
+            "counted": {
+              "type": "boolean"
+            },
+            "effect": {
+              "enum": [
+                "reason",
+                "read",
+                "write"
+              ]
+            },
+            "operation": {
+              "format": "utf8-text",
+              "type": "string"
+            },
+            "parameters": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "purpose": {
+              "format": "utf8-text",
+              "type": "string"
+            },
+            "reconciler": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Reconciler"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "refs": {
+              "items": {
+                "format": "sha256",
+                "type": "string"
+              },
+              "minItems": 0,
+              "type": "array",
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "capability",
+            "contract_ref",
+            "parameters",
+            "refs",
+            "admission",
+            "effect",
+            "counted",
+            "operation",
+            "reconciler"
+          ],
+          "type": "object"
+        },
+        "writers": "request|invoke|check or registered reconciler"
+      },
+      "content": {
+        "authenticated_document_fields": [],
+        "blob_fields": [
+          "ref"
+        ],
+        "display": "trusted text preview; details require authorized immutable document",
+        "export": "trusted per-domain codec only",
+        "format": 1,
+        "owner_types": [
+          "task",
+          "library"
+        ],
+        "value_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "ref": {
+              "format": "sha256",
+              "type": "string"
+            }
+          },
+          "required": [
+            "ref",
+            "bytes"
+          ],
+          "type": "object"
+        },
+        "writers": "capture or typed codec only"
+      },
+      "criterion": {
+        "authenticated_document_fields": [],
+        "blob_fields": [],
+        "display": "trusted text preview; details require authorized immutable document",
+        "export": "trusted per-domain codec only",
+        "format": 1,
+        "owner_types": [
+          "task"
+        ],
+        "value_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "basis": {
+              "format": "utf8-text",
+              "type": "string"
+            },
+            "checker": {
+              "format": "utf8-text",
+              "type": "string"
+            },
+            "description": {
+              "format": "utf8-text",
+              "type": "string"
+            },
+            "id": {
+              "format": "machine-name",
+              "type": "string"
+            },
+            "origin": {
+              "enum": [
+                "user",
+                "policy",
+                "derived"
+              ]
+            },
+            "parameters": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "scope": {
+              "enum": [
+                "content",
+                "member",
+                "collection"
+              ]
+            },
+            "target": {
+              "anyOf": [
+                {
+                  "format": "sha256",
+                  "type": "string"
+                },
+                {
+                  "format": "member-path",
+                  "type": "string"
+                },
+                {
+                  "items": {
+                    "format": "sha256",
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                {
+                  "items": {
+                    "format": "member-path",
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "description",
+            "checker",
+            "parameters",
+            "origin",
+            "required",
+            "basis",
+            "scope",
+            "target"
+          ],
+          "type": "object"
+        },
+        "writers": "agreement builder only"
+      },
+      "delivery.plan": {
+        "authenticated_document_fields": [],
+        "blob_fields": [],
+        "display": "trusted text preview; details require authorized immutable document",
+        "export": "trusted per-domain codec only",
+        "format": 1,
+        "owner_types": [
+          "task"
+        ],
+        "value_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "format": {
+              "const": 1,
+              "type": "integer"
+            },
+            "members": {
+              "$ref": "#/$defs/DeliveryPlan"
+            }
+          },
+          "required": [
+            "format",
+            "members"
+          ],
+          "type": "object"
+        },
+        "writers": "prepare-delivery"
+      },
+      "delivery.progress": {
+        "authenticated_document_fields": [],
+        "blob_fields": [],
+        "display": "trusted text preview; details require authorized immutable document",
+        "export": "trusted per-domain codec only",
+        "format": 1,
+        "owner_types": [
+          "task"
+        ],
+        "value_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "diagnostic": {
+              "additionalProperties": true,
+              "maxProperties": 4096,
+              "type": "object"
+            },
+            "member": {
+              "$ref": "#/$defs/Member"
+            },
+            "status": {
+              "enum": [
+                "started",
+                "done",
+                "failed",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "member",
+            "status"
+          ],
+          "type": "object"
+        },
+        "writers": "delivery adapter"
+      },
+      "feedback": {
+        "authenticated_document_fields": [],
+        "blob_fields": [],
+        "display": "trusted text preview; details require authorized immutable document",
+        "export": "trusted per-domain codec only",
+        "format": 1,
+        "owner_types": [
+          "task"
+        ],
+        "value_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "format": "utf8-text",
+              "type": "string"
+            },
+            "text": {
+              "format": "utf8-text",
+              "type": "string"
+            }
+          },
+          "required": [
+            "text",
+            "kind"
+          ],
+          "type": "object"
+        },
+        "writers": "feedback, origin user_report"
+      },
+      "input": {
+        "authenticated_document_fields": [],
+        "blob_fields": [
+          "canonical_input_ref"
+        ],
+        "display": "trusted text preview; details require authorized immutable document",
+        "export": "trusted per-domain codec only",
+        "format": 1,
+        "owner_types": [
+          "task"
+        ],
+        "value_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "enum": [
+                "accept",
+                "skip",
+                "require",
+                null
+              ]
+            },
+            "canonical_input_ref": {
+              "format": "sha256",
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "context",
+                "decision"
+              ]
+            },
+            "message_id": {
+              "format": "machine-name",
+              "type": "string"
+            },
+            "scope": {
+              "enum": [
+                "brief",
+                "task",
+                null
+              ]
+            },
+            "text": {
+              "format": "utf8-text",
+              "type": "string"
+            }
+          },
+          "required": [
+            "message_id",
+            "kind",
+            "text",
+            "action",
+            "scope",
+            "canonical_input_ref"
+          ],
+          "type": "object"
+        },
+        "writers": "answer only, origin user_report fixed by trusted adapter"
+      },
+      "intent": {
+        "authenticated_document_fields": [],
+        "blob_fields": [],
+        "display": "trusted text preview; details require authorized immutable document",
+        "export": "trusted per-domain codec only",
+        "format": 1,
+        "owner_types": [
+          "task"
+        ],
+        "value_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "intention": {
+              "format": "utf8-text",
+              "type": "string"
+            },
+            "key": {
+              "format": "machine-name",
+              "type": "string"
+            },
+            "reason": {
+              "format": "utf8-text",
+              "type": "string"
+            }
+          },
+          "required": [
+            "key",
+            "intention"
+          ],
+          "type": "object"
+        },
+        "writers": "plan|plan.patch"
+      },
+      "learning.decision": {
+        "authenticated_document_fields": [],
+        "blob_fields": [],
+        "display": "trusted text preview; details require authorized immutable document",
+        "export": "trusted per-domain codec only",
+        "format": 1,
+        "owner_types": [
+          "task"
+        ],
+        "value_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "basis": {
+              "format": "utf8-text",
+              "type": "string"
+            },
+            "decision": {
+              "enum": [
+                "maintain",
+                "defer",
+                "no_change"
+              ]
+            },
+            "note": {
+              "format": "utf8-string",
+              "type": "string"
+            }
+          },
+          "required": [
+            "decision",
+            "note",
+            "basis"
+          ],
+          "type": "object"
+        },
+        "writers": "learn"
+      },
+      "member": {
+        "authenticated_document_fields": [],
+        "blob_fields": [
+          "ref"
+        ],
+        "display": "trusted text preview; details require authorized immutable document",
+        "export": "trusted per-domain codec only",
+        "format": 1,
+        "owner_types": [
+          "task"
+        ],
+        "value_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "media_type": {
+              "format": "media-type",
+              "type": "string"
+            },
+            "path": {
+              "format": "member-path",
+              "type": "string"
+            },
+            "ref": {
+              "format": "sha256",
+              "type": "string"
+            },
+            "role": {
+              "format": "machine-name",
+              "type": "string"
+            }
+          },
+          "required": [
+            "ref",
+            "path",
+            "bytes",
+            "media_type",
+            "role"
+          ],
+          "type": "object"
+        },
+        "writers": "publish|prepare-delivery"
+      },
+      "observation": {
+        "authenticated_document_fields": [],
+        "blob_fields": [],
+        "display": "trusted text preview; details require authorized immutable document",
+        "export": "trusted per-domain codec only",
+        "format": 1,
+        "owner_types": [
+          "task"
+        ],
+        "value_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "diagnostic": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "origin": {
+              "enum": [
+                "tool",
+                "model",
+                "reconciler"
+              ]
+            },
+            "result": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "status": {
+              "enum": [
+                "ok",
+                "error",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "origin",
+            "result"
+          ],
+          "type": "object"
+        },
+        "writers": "runtime observation|report"
+      },
+      "outcome": {
+        "authenticated_document_fields": [],
+        "blob_fields": [],
+        "display": "trusted text preview; details require authorized immutable document",
+        "export": "trusted per-domain codec only",
+        "format": 1,
+        "owner_types": [
+          "task"
+        ],
+        "value_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "format": "utf8-string",
+              "type": "string"
+            },
+            "outcome": {
+              "enum": [
+                "complete",
+                "partial",
+                "failed",
+                "cancelled"
+              ]
+            }
+          },
+          "required": [
+            "outcome",
+            "note"
+          ],
+          "type": "object"
+        },
+        "writers": "close"
+      },
+      "output": {
+        "authenticated_document_fields": [],
+        "blob_fields": [
+          "ref"
+        ],
+        "display": "trusted text preview; details require authorized immutable document",
+        "export": "trusted per-domain codec only",
+        "format": 1,
+        "owner_types": [
+          "task"
+        ],
+        "value_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "media_type": {
+              "format": "media-type",
+              "type": "string"
+            },
+            "path": {
+              "format": "member-path",
+              "type": "string"
+            },
+            "ref": {
+              "format": "sha256",
+              "type": "string"
+            }
+          },
+          "required": [
+            "ref",
+            "path",
+            "bytes",
+            "media_type"
+          ],
+          "type": "object"
+        },
+        "writers": "observation builder only"
+      },
+      "plan": {
+        "authenticated_document_fields": [],
+        "blob_fields": [],
+        "display": "trusted text preview; details require authorized immutable document",
+        "export": "trusted per-domain codec only",
+        "format": 1,
+        "owner_types": [
+          "task"
+        ],
+        "value_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "order": {
+              "items": {
+                "format": "machine-name",
+                "type": "string"
+              },
+              "minItems": 0,
+              "type": "array",
+              "uniqueItems": true
+            },
+            "reason": {
+              "format": "utf8-text",
+              "type": "string"
+            }
+          },
+          "required": [
+            "order",
+            "reason"
+          ],
+          "type": "object"
+        },
+        "writers": "plan|plan.patch"
+      },
+      "question": {
+        "authenticated_document_fields": [],
+        "blob_fields": [],
+        "display": "trusted text preview; details require authorized immutable document",
+        "export": "trusted per-domain codec only",
+        "format": 1,
+        "owner_types": [
+          "task"
+        ],
+        "value_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "options": {
+              "items": {
+                "format": "utf8-text",
+                "type": "string"
+              },
+              "minItems": 0,
+              "type": "array"
+            },
+            "question": {
+              "format": "utf8-text",
+              "type": "string"
+            },
+            "recommendation": {
+              "format": "utf8-text",
+              "type": "string"
+            }
+          },
+          "required": [
+            "question",
+            "recommendation",
+            "options"
+          ],
+          "type": "object"
+        },
+        "writers": "ask.open|ask.replace"
+      },
+      "question.control": {
+        "authenticated_document_fields": [],
+        "blob_fields": [],
+        "display": "trusted text preview; details require authorized immutable document",
+        "export": "trusted per-domain codec only",
+        "format": 1,
+        "owner_types": [
+          "task"
+        ],
+        "value_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "enum": [
+                "replace",
+                "withdraw"
+              ]
+            },
+            "reason": {
+              "format": "utf8-text",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "reason"
+          ],
+          "type": "object"
+        },
+        "writers": "ask.replace|ask.withdraw"
+      },
+      "review": {
+        "authenticated_document_fields": [],
+        "blob_fields": [
+          "checker.contract_ref",
+          "snapshot"
+        ],
+        "display": "trusted text preview; details require authorized immutable document",
+        "export": "trusted per-domain codec only",
+        "format": 1,
+        "owner_types": [
+          "task"
+        ],
+        "value_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "basis": {
+              "format": "utf8-text",
+              "type": "string"
+            },
+            "checker": {
+              "$ref": "#/$defs/Checker"
+            },
+            "criterion_fingerprint": {
+              "format": "sha256",
+              "type": "string"
+            },
+            "revision": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "snapshot": {
+              "format": "sha256",
+              "type": "string"
+            },
+            "target_value": {
+              "$ref": "#/$defs/ExactTarget"
+            },
+            "verdict": {
+              "enum": [
+                "pass",
+                "fail",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "verdict",
+            "revision",
+            "basis",
+            "checker",
+            "target_value",
+            "criterion_fingerprint",
+            "snapshot"
+          ],
+          "type": "object"
+        },
+        "writers": "review|check"
+      },
+      "snapshot": {
+        "authenticated_document_fields": [],
+        "blob_fields": [
+          "ref"
+        ],
+        "display": "trusted text preview; details require authorized immutable document",
+        "export": "trusted per-domain codec only",
+        "format": 1,
+        "owner_types": [
+          "task"
+        ],
+        "value_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "format": {
+              "const": 1,
+              "type": "integer"
+            },
+            "ref": {
+              "format": "sha256",
+              "type": "string"
+            }
+          },
+          "required": [
+            "format",
+            "ref"
+          ],
+          "type": "object"
+        },
+        "writers": "publish"
+      },
+      "source.captured": {
+        "authenticated_document_fields": [
+          "document"
+        ],
+        "blob_fields": [],
+        "display": "trusted text preview; details require authorized immutable document",
+        "export": "trusted per-domain codec only",
+        "format": 1,
+        "owner_types": [
+          "task"
+        ],
+        "value_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "assessment_identity": {
+              "format": "sha256",
+              "type": "string"
+            },
+            "document": {
+              "format": "sha256",
+              "type": "string"
+            },
+            "history_cut": {
+              "$ref": "#/$defs/CapturedCut"
+            },
+            "source": {
+              "format": "uuid-hex",
+              "type": "string"
+            }
+          },
+          "required": [
+            "document",
+            "history_cut",
+            "assessment_identity",
+            "source"
+          ],
+          "type": "object"
+        },
+        "writers": "learning/validation capture builder"
+      },
+      "task.created": {
+        "authenticated_document_fields": [],
+        "blob_fields": [],
+        "display": "trusted text preview; details require authorized immutable document",
+        "export": "trusted per-domain codec only",
+        "format": 1,
+        "owner_types": [
+          "task"
+        ],
+        "value_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "effects": {
+              "items": {
+                "enum": [
+                  "reason",
+                  "read",
+                  "write"
+                ]
+              },
+              "minItems": 0,
+              "type": "array"
+            },
+            "initial_policy": {
+              "enum": [
+                "require",
+                "skip"
+              ]
+            },
+            "request": {
+              "format": "utf8-text",
+              "type": "string"
+            },
+            "resources": {
+              "$ref": "#/$defs/ResourcePolicy"
+            }
+          },
+          "required": [
+            "request",
+            "effects",
+            "resources",
+            "initial_policy"
+          ],
+          "type": "object"
+        },
+        "writers": "start"
+      }
+    }
+  },
+  "policies": {
+    "budget_bindings": [
+      {
+        "field": "call_link_refs",
+        "pointer": "/commands/invoke/schema/properties/intent_refs/maxItems"
+      },
+      {
+        "field": "call_link_refs",
+        "pointer": "/commands/invoke/schema/properties/responds_to/maxItems"
+      },
+      {
+        "field": "plan_dependencies",
+        "pointer": "/commands/plan/schema/properties/dependencies/maxItems"
+      },
+      {
+        "field": "plan_items",
+        "pointer": "/commands/plan/schema/properties/intents/maxItems"
+      },
+      {
+        "field": "plan_items",
+        "pointer": "/commands/plan/schema/properties/order/maxItems"
+      },
+      {
+        "field": "plan_dependencies",
+        "pointer": "/commands/plan.patch/schema/properties/dependencies/maxItems"
+      },
+      {
+        "field": "plan_items",
+        "pointer": "/commands/plan.patch/schema/properties/order/maxItems"
+      },
+      {
+        "field": "plan_items",
+        "pointer": "/commands/plan.patch/schema/properties/remove/maxItems"
+      },
+      {
+        "field": "plan_items",
+        "pointer": "/commands/plan.patch/schema/properties/upsert/maxItems"
+      },
+      {
+        "field": "call_link_refs",
+        "pointer": "/commands/request/schema/properties/intent_refs/maxItems"
+      },
+      {
+        "field": "call_link_refs",
+        "pointer": "/commands/request/schema/properties/responds_to/maxItems"
+      },
+      {
+        "field": "label_characters",
+        "pointer": "/kinds/definitions/FrameNode/properties/label/maxLength"
+      },
+      {
+        "field": "node_page_max",
+        "pointer": "/kinds/definitions/ProcessFrame/properties/nodes/maxItems"
+      },
+      {
+        "field": "relation_page_max",
+        "pointer": "/kinds/definitions/ProcessFrame/properties/relations/maxItems"
+      },
+      {
+        "field": "query_depth_max",
+        "pointer": "/kinds/definitions/Query/oneOf/1/properties/depth/maximum"
+      },
+      {
+        "field": "node_page_max",
+        "pointer": "/kinds/definitions/Query/oneOf/1/properties/node_limit/maximum"
+      },
+      {
+        "field": "relation_page_max",
+        "pointer": "/kinds/definitions/Query/oneOf/1/properties/relation_limit/maximum"
+      },
+      {
+        "field": "query_roots_max",
+        "pointer": "/kinds/definitions/Query/oneOf/1/properties/roots/maxItems"
+      },
+      {
+        "field": "node_page_max",
+        "pointer": "/kinds/definitions/Query/oneOf/2/properties/node_limit/maximum"
+      },
+      {
+        "field": "relation_page_max",
+        "pointer": "/kinds/definitions/Query/oneOf/2/properties/relation_limit/maximum"
+      },
+      {
+        "field": "call_link_refs",
+        "pointer": "/relations/call.declares_intent/maximum"
+      },
+      {
+        "field": "call_link_refs",
+        "pointer": "/relations/call.input/maximum"
+      },
+      {
+        "field": "call_link_refs",
+        "pointer": "/relations/call.responds_to/maximum"
+      },
+      {
+        "field": "plan_dependencies",
+        "pointer": "/relations/plan.depends_on/maximum"
+      },
+      {
+        "field": "plan_items",
+        "pointer": "/relations/plan.has_intent/maximum"
+      },
+      {
+        "field": "diagnostic_states",
+        "pointer": "/kinds/records/observation/value_schema/properties/diagnostic/maxProperties"
+      }
+    ],
+    "disclosure-control-v1": {
+      "budget_consumers": [
+        "command_json_bytes",
+        "blob_bytes",
+        "text_field_bytes",
+        "read_records_and_relations",
+        "read_commit_bytes",
+        "read_deadline_seconds"
+      ],
+      "budget_scope": "one operation Budget/deadline through registered codecs and direct blob reads",
+      "command_schema": "DisclosureCommand",
+      "display": "management-only; no Task/viewer control history",
+      "export": "local only; excluded from Bundle2",
+      "implementation": "closed birth, prestate, original-message identity and typed roots; public ports require S4 trusted disclosure admission",
+      "offer_schema": "DisclosureOffer",
+      "offer_typed_paths": {
+        "bundle_ref": "blob",
+        "package": "RecordRef"
+      },
+      "raw_command_typed_paths": {
+        "expected_control": "RecordRef|null",
+        "offer_ref": "blob"
+      },
+      "version": 1
+    },
+    "domain_admission": {
+      "implementation": "not_ready until S1/S2 integration; no arbitrary graph writer",
+      "version": 1
+    },
+    "library_user_controls": {
+      "asset.activation": {
+        "message_id_path": "message_id",
+        "message_id_required": false,
+        "operation": "assets.activate",
+        "original_input_role": "based_on"
+      },
+      "asset.choice": {
+        "message_id_path": "message_id",
+        "message_id_required": false,
+        "operation": "assets.choice",
+        "original_input_role": "based_on"
+      },
+      "asset.disclosure": {
+        "message_id_path": "message_id",
+        "message_id_required": true,
+        "operation": "assets.disclosure",
+        "original_input_role": "based_on"
+      }
+    },
+    "read": {
+      "implementation": "schemas only; complete history/grant/expiry execution belongs to S1/S5",
+      "version": 1
+    },
+    "structural": {
+      "implementation": "trusted closed schemas and sealed-batch validation in _graph",
+      "version": 1
+    },
+    "wire_counters": {
+      "implementation": "decimal text encoding at HTTP adapter; native Python counters remain integers",
+      "version": 1
+    }
+  },
+  "relations": {
+    "agreement.based_on": {
+      "anchor_kind": "agreement",
+      "maximum": null,
+      "minimum": 0,
+      "role": "based_on",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "agreement"
+      ],
+      "target_kinds": [
+        "*record"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "agreement.criterion": {
+      "anchor_kind": "agreement",
+      "maximum": null,
+      "minimum": 1,
+      "role": "criterion",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "agreement"
+      ],
+      "target_kinds": [
+        "criterion"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "agreement.governance": {
+      "anchor_kind": "agreement",
+      "maximum": null,
+      "minimum": 0,
+      "role": "governance",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "agreement"
+      ],
+      "target_kinds": [
+        "asset.package"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "agreement.revises": {
+      "anchor_kind": "agreement",
+      "maximum": 1,
+      "minimum": 0,
+      "role": "revises",
+      "same_task": true,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "agreement"
+      ],
+      "target_kinds": [
+        "agreement"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "asset.activation.based_on": {
+      "anchor_kind": "asset.activation",
+      "maximum": null,
+      "minimum": 0,
+      "role": "based_on",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "asset.activation"
+      ],
+      "target_kinds": [
+        "*record"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "asset.activation.package": {
+      "anchor_kind": "asset.activation",
+      "maximum": 1,
+      "minimum": 1,
+      "role": "package",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "asset.activation"
+      ],
+      "target_kinds": [
+        "asset.package"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "asset.choice.based_on": {
+      "anchor_kind": "asset.choice",
+      "maximum": null,
+      "minimum": 0,
+      "role": "based_on",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "asset.choice"
+      ],
+      "target_kinds": [
+        "*record"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "asset.choice.package": {
+      "anchor_kind": "asset.choice",
+      "maximum": 1,
+      "minimum": 0,
+      "role": "package",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "asset.choice"
+      ],
+      "target_kinds": [
+        "asset.package"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "asset.disclosure.based_on": {
+      "anchor_kind": "asset.disclosure",
+      "maximum": 1,
+      "minimum": 1,
+      "role": "based_on",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "asset.disclosure"
+      ],
+      "target_kinds": [
+        "content"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "asset.disclosure.disclosure_offer": {
+      "anchor_kind": "asset.disclosure",
+      "maximum": 1,
+      "minimum": 1,
+      "role": "disclosure_offer",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "asset.disclosure"
+      ],
+      "target_kinds": [
+        "content"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "asset.disclosure.package": {
+      "anchor_kind": "asset.disclosure",
+      "maximum": 1,
+      "minimum": 1,
+      "role": "package",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "asset.disclosure"
+      ],
+      "target_kinds": [
+        "asset.package"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "asset.package.base": {
+      "anchor_kind": "asset.package",
+      "maximum": 1,
+      "minimum": 0,
+      "role": "base",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "asset.package"
+      ],
+      "target_kinds": [
+        "asset.package"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "asset.package.cites": {
+      "anchor_kind": "asset.package",
+      "maximum": null,
+      "minimum": 0,
+      "role": "cites",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "asset.package"
+      ],
+      "target_kinds": [
+        "*record"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "asset.package.package_content": {
+      "anchor_kind": "asset.package",
+      "maximum": 1,
+      "minimum": 1,
+      "role": "package_content",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "asset.package"
+      ],
+      "target_kinds": [
+        "content"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "asset.quality.package": {
+      "anchor_kind": "asset.quality",
+      "maximum": 1,
+      "minimum": 1,
+      "role": "package",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "asset.quality"
+      ],
+      "target_kinds": [
+        "asset.package"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "asset.quality.validated_by": {
+      "anchor_kind": "asset.quality",
+      "maximum": 1,
+      "minimum": 0,
+      "role": "validated_by",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "asset.quality"
+      ],
+      "target_kinds": [
+        "asset.validation"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "asset.validation.evidence": {
+      "anchor_kind": "asset.validation",
+      "maximum": null,
+      "minimum": 0,
+      "role": "evidence",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "asset.validation"
+      ],
+      "target_kinds": [
+        "review"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "asset.validation.package": {
+      "anchor_kind": "asset.validation",
+      "maximum": 1,
+      "minimum": 1,
+      "role": "package",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "asset.validation"
+      ],
+      "target_kinds": [
+        "asset.package"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "asset.validation.task": {
+      "anchor_kind": "asset.validation",
+      "maximum": 1,
+      "minimum": 1,
+      "role": "task",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "asset.validation"
+      ],
+      "target_kinds": [
+        "task.created"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "call.agreement": {
+      "anchor_kind": "call",
+      "maximum": 1,
+      "minimum": 0,
+      "role": "agreement",
+      "same_task": true,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "call"
+      ],
+      "target_kinds": [
+        "agreement"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "call.confirmation_epoch": {
+      "anchor_kind": "call",
+      "maximum": 1,
+      "minimum": 1,
+      "role": "confirmation_epoch",
+      "same_task": true,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "call"
+      ],
+      "target_kinds": [
+        "task.created",
+        "input"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "call.declares_intent": {
+      "anchor_kind": "call",
+      "minimum": 0,
+      "role": "declares_intent",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "call"
+      ],
+      "target_kinds": [
+        "intent"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "call.input": {
+      "anchor_kind": "call",
+      "minimum": 0,
+      "role": "input",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "call"
+      ],
+      "target_kinds": [
+        "content",
+        "asset.package"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "call.plan": {
+      "anchor_kind": "call",
+      "maximum": 1,
+      "minimum": 0,
+      "role": "plan",
+      "same_task": true,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "call"
+      ],
+      "target_kinds": [
+        "plan"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "call.reconciles": {
+      "anchor_kind": "call",
+      "maximum": 1,
+      "minimum": 0,
+      "role": "reconciles",
+      "same_task": true,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "call"
+      ],
+      "target_kinds": [
+        "call"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "call.responds_to": {
+      "anchor_kind": "call",
+      "minimum": 0,
+      "role": "responds_to",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "call"
+      ],
+      "target_kinds": [
+        "*record"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "delivery.plan.snapshot": {
+      "anchor_kind": "delivery.plan",
+      "maximum": 1,
+      "minimum": 0,
+      "role": "snapshot",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "delivery.plan"
+      ],
+      "target_kinds": [
+        "snapshot"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "delivery.progress.call": {
+      "anchor_kind": "delivery.progress",
+      "maximum": 1,
+      "minimum": 0,
+      "role": "call",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "delivery.progress"
+      ],
+      "target_kinds": [
+        "call"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "delivery.progress.plan": {
+      "anchor_kind": "delivery.progress",
+      "maximum": 1,
+      "minimum": 1,
+      "role": "plan",
+      "same_task": true,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "delivery.progress"
+      ],
+      "target_kinds": [
+        "delivery.plan"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "feedback.based_on": {
+      "anchor_kind": "feedback",
+      "maximum": null,
+      "minimum": 0,
+      "role": "based_on",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "feedback"
+      ],
+      "target_kinds": [
+        "*record"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "input.about_agreement": {
+      "anchor_kind": "input",
+      "maximum": 1,
+      "minimum": 0,
+      "role": "about_agreement",
+      "same_task": true,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "input"
+      ],
+      "target_kinds": [
+        "agreement"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "input.about_plan": {
+      "anchor_kind": "input",
+      "maximum": 1,
+      "minimum": 0,
+      "role": "about_plan",
+      "same_task": true,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "input"
+      ],
+      "target_kinds": [
+        "plan"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "input.about_task": {
+      "anchor_kind": "input",
+      "maximum": 1,
+      "minimum": 0,
+      "role": "about_task",
+      "same_task": true,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "input"
+      ],
+      "target_kinds": [
+        "task.created"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "input.confirmation_epoch": {
+      "anchor_kind": "input",
+      "maximum": 1,
+      "minimum": 0,
+      "role": "confirmation_epoch",
+      "same_task": true,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "input"
+      ],
+      "target_kinds": [
+        "task.created",
+        "input"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "input.reply_to": {
+      "anchor_kind": "input",
+      "maximum": 1,
+      "minimum": 0,
+      "role": "reply_to",
+      "same_task": true,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "input"
+      ],
+      "target_kinds": [
+        "question"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "intent.revises": {
+      "anchor_kind": "intent",
+      "maximum": 1,
+      "minimum": 0,
+      "role": "revises",
+      "same_task": true,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "intent"
+      ],
+      "target_kinds": [
+        "intent"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "learning.decision.captured_from": {
+      "anchor_kind": "learning.decision",
+      "maximum": 1,
+      "minimum": 0,
+      "role": "captured_from",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "learning.decision"
+      ],
+      "target_kinds": [
+        "source.captured"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "learning.decision.creates": {
+      "anchor_kind": "learning.decision",
+      "maximum": 1,
+      "minimum": 0,
+      "role": "creates",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "learning.decision"
+      ],
+      "target_kinds": [
+        "task.created"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "member.content": {
+      "anchor_kind": "member",
+      "maximum": 1,
+      "minimum": 1,
+      "role": "content",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "member"
+      ],
+      "target_kinds": [
+        "content"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "member.produced_by": {
+      "anchor_kind": "member",
+      "maximum": null,
+      "minimum": 0,
+      "role": "produced_by",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "member"
+      ],
+      "target_kinds": [
+        "output"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "observation.has_output": {
+      "anchor_kind": "observation",
+      "maximum": null,
+      "minimum": 0,
+      "role": "has_output",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "observation"
+      ],
+      "target_kinds": [
+        "output"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "observation.observes": {
+      "anchor_kind": "observation",
+      "maximum": 1,
+      "minimum": 1,
+      "role": "observes",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "observation"
+      ],
+      "target_kinds": [
+        "call"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "outcome.based_on": {
+      "anchor_kind": "outcome",
+      "maximum": null,
+      "minimum": 0,
+      "role": "based_on",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "outcome"
+      ],
+      "target_kinds": [
+        "*record"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "outcome.snapshot": {
+      "anchor_kind": "outcome",
+      "maximum": 1,
+      "minimum": 0,
+      "role": "snapshot",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "outcome"
+      ],
+      "target_kinds": [
+        "snapshot"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "output.content": {
+      "anchor_kind": "output",
+      "maximum": 1,
+      "minimum": 1,
+      "role": "content",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "output"
+      ],
+      "target_kinds": [
+        "content"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "plan.agreement": {
+      "anchor_kind": "plan",
+      "maximum": 1,
+      "minimum": 1,
+      "role": "agreement",
+      "same_task": true,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "plan"
+      ],
+      "target_kinds": [
+        "agreement"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "plan.based_on": {
+      "anchor_kind": "plan",
+      "maximum": null,
+      "minimum": 0,
+      "role": "based_on",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "plan"
+      ],
+      "target_kinds": [
+        "*record"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "plan.depends_on": {
+      "anchor_kind": "plan",
+      "minimum": 0,
+      "role": "depends_on",
+      "same_task": true,
+      "source_is_anchor": false,
+      "source_kinds": [
+        "intent"
+      ],
+      "target_kinds": [
+        "intent"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "plan.has_intent": {
+      "anchor_kind": "plan",
+      "minimum": 1,
+      "role": "has_intent",
+      "same_task": true,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "plan"
+      ],
+      "target_kinds": [
+        "intent"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "plan.replaces": {
+      "anchor_kind": "plan",
+      "maximum": 1,
+      "minimum": 0,
+      "role": "replaces",
+      "same_task": true,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "plan"
+      ],
+      "target_kinds": [
+        "plan"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "question.based_on": {
+      "anchor_kind": "question",
+      "maximum": null,
+      "minimum": 0,
+      "role": "based_on",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "question"
+      ],
+      "target_kinds": [
+        "*record"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "question.control.based_on": {
+      "anchor_kind": "question.control",
+      "maximum": null,
+      "minimum": 0,
+      "role": "based_on",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "question.control"
+      ],
+      "target_kinds": [
+        "*record"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "question.control.replacement": {
+      "anchor_kind": "question.control",
+      "maximum": 1,
+      "minimum": 0,
+      "role": "replacement",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "question.control"
+      ],
+      "target_kinds": [
+        "question"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "question.control.target": {
+      "anchor_kind": "question.control",
+      "maximum": 1,
+      "minimum": 1,
+      "role": "target",
+      "same_task": true,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "question.control"
+      ],
+      "target_kinds": [
+        "question"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "review.agreement": {
+      "anchor_kind": "review",
+      "maximum": 1,
+      "minimum": 1,
+      "role": "agreement",
+      "same_task": true,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "review"
+      ],
+      "target_kinds": [
+        "agreement"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "review.assesses": {
+      "anchor_kind": "review",
+      "maximum": 1,
+      "minimum": 1,
+      "role": "assesses",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "review"
+      ],
+      "target_kinds": [
+        "criterion"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "review.evidence": {
+      "anchor_kind": "review",
+      "maximum": null,
+      "minimum": 0,
+      "role": "evidence",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "review"
+      ],
+      "target_kinds": [
+        "*record"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "review.producer": {
+      "anchor_kind": "review",
+      "maximum": 1,
+      "minimum": 0,
+      "role": "producer",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "review"
+      ],
+      "target_kinds": [
+        "call"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "review.replaces": {
+      "anchor_kind": "review",
+      "maximum": null,
+      "minimum": 0,
+      "role": "replaces",
+      "same_task": true,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "review"
+      ],
+      "target_kinds": [
+        "review"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "review.snapshot": {
+      "anchor_kind": "review",
+      "maximum": 1,
+      "minimum": 1,
+      "role": "snapshot",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "review"
+      ],
+      "target_kinds": [
+        "snapshot"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "review.target": {
+      "anchor_kind": "review",
+      "maximum": 1,
+      "minimum": 1,
+      "role": "target",
+      "same_task": true,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "review"
+      ],
+      "target_kinds": [
+        "content",
+        "member",
+        "snapshot"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "snapshot.from_observation": {
+      "anchor_kind": "snapshot",
+      "maximum": null,
+      "minimum": 0,
+      "role": "from_observation",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "snapshot"
+      ],
+      "target_kinds": [
+        "observation"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "snapshot.has_member": {
+      "anchor_kind": "snapshot",
+      "maximum": null,
+      "minimum": 0,
+      "role": "has_member",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "snapshot"
+      ],
+      "target_kinds": [
+        "member"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "source.captured.captured_from": {
+      "anchor_kind": "source.captured",
+      "maximum": 1,
+      "minimum": 1,
+      "role": "captured_from",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "source.captured"
+      ],
+      "target_kinds": [
+        "task.created"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "task.created.applied_activation": {
+      "anchor_kind": "task.created",
+      "maximum": null,
+      "minimum": 0,
+      "role": "applied_activation",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "task.created"
+      ],
+      "target_kinds": [
+        "asset.activation"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "task.created.applied_asset": {
+      "anchor_kind": "task.created",
+      "maximum": null,
+      "minimum": 0,
+      "role": "applied_asset",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "task.created"
+      ],
+      "target_kinds": [
+        "asset.package"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "task.created.captured_source": {
+      "anchor_kind": "task.created",
+      "maximum": null,
+      "minimum": 0,
+      "role": "captured_source",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "task.created"
+      ],
+      "target_kinds": [
+        "source.captured"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "task.created.initial_agreement": {
+      "anchor_kind": "task.created",
+      "maximum": 1,
+      "minimum": 1,
+      "role": "initial_agreement",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "task.created"
+      ],
+      "target_kinds": [
+        "agreement"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "task.created.input": {
+      "anchor_kind": "task.created",
+      "maximum": null,
+      "minimum": 0,
+      "role": "input",
+      "same_task": false,
+      "source_is_anchor": true,
+      "source_kinds": [
+        "task.created"
+      ],
+      "target_kinds": [
+        "content"
+      ],
+      "value_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "artifact_type": "Independent closure supplement; original OPEN unchanged",
+  "id": "F-EX-DISCLOSURE-S1-01",
+  "severity": "medium",
+  "status": "CLOSED within current bounded S1 influence",
+  "original_open": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/verifier-r1/finding-F-EX-DISCLOSURE-S1-01.json",
+    "sha256": "867a674a68e8dbacd51fcda14cf6549eb4f0f4fe0fe8ddcd1da045a1fc1893af"
+  },
+  "current_input": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/review-input-r1-v3/manifest.json",
+    "sha256": "c28f8c14df0a185b5a36fd28150c3f51c6a0194a63c41ff33cc18a8c950c5cb5"
+  },
+  "repair_semantics": "Public Library write boundaries now include preflight and transactional recheck in one operation; Store.get checks before allocation; management hash/archive and readonly connection borrow same deadline. Optional audit_archive deadline is a necessary transitive helper dependency of approved S1.04/S1.06, not named in original owner table; no new values/layout/grant/domain port/effect.",
+  "actual_original_counterexample_recheck": {
+    "tool": "fc132b/exit0",
+    "read_work_public_and_outer": [
+      430,
+      430
+    ],
+    "read_budgets_each": 1,
+    "tightened_G11": 336,
+    "negative": "both paths limit/rolled_back; graph proof unchanged",
+    "positive": "both actually contain returned new decision record"
+  },
+  "adjacent": {
+    "tool": "84701c/exit0",
+    "get": "one fresh factory Budget; cap1 rejects before allocation; exhausted scope remains rejected; fresh operation reusable",
+    "maintenance": "actual management archive positive7 nodes, injected operation expiration returns deadline with0 completed late hashes; archive deadline0 refuses; subsequent audit reusable",
+    "privacy": "v3 opposite-order probe rejects9 private Ref lookups and omits private nodes/markers in issues/neighborhood; parent hint disclosed"
+  },
+  "current_native_methods": [
+    {
+      "label": "v3-graph",
+      "methods": 17,
+      "exit": 0,
+      "receipt": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/verifier-r1/v3-graph-run.json",
+      "origins": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/verifier-r1/v3-graph-origins.json"
+    },
+    {
+      "label": "v3-graph_read",
+      "methods": 23,
+      "exit": 0,
+      "receipt": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/verifier-r1/v3-graph_read-run.json",
+      "origins": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/verifier-r1/v3-graph_read-origins.json"
+    },
+    {
+      "label": "v3-maintenance",
+      "methods": 15,
+      "exit": 0,
+      "receipt": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/verifier-r1/v3-maintenance-run.json",
+      "origins": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/verifier-r1/v3-maintenance-origins.json"
+    },
+    {
+      "label": "v3-disclosure",
+      "methods": 23,
+      "exit": 0,
+      "receipt": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/verifier-r1/v3-disclosure-run.json",
+      "origins": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/verifier-r1/v3-disclosure-origins.json"
+    },
+    {
+      "label": "v3-contracts",
+      "methods": 18,
+      "exit": 0,
+      "receipt": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/verifier-r1/v3-contracts-run.json",
+      "origins": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/verifier-r1/v3-contracts-origins.json"
+    },
+    {
+      "label": "v3-workflow",
+      "methods": 11,
+      "exit": 0,
+      "receipt": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/verifier-r1/v3-workflow-run.json",
+      "origins": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/verifier-r1/v3-workflow-origins.json"
+    }
+  ],
+  "current_native_total": 107,
+  "static": "Ruff check/format11, mypy43 no-incremental/newcache, offline core11/search41 lock and metadata actual all exit0",
+  "mechanical_transfer": {
+    "class": "mechanizable",
+    "destination": "Existing test_process_disclosure.py four added regressions: cumulative control bound/fresh one-budget/default get early allocation/management archive deadline; actual current23-method target executed",
+    "implemented": true,
+    "limit": "Finite fixture regressions, not a permanent exhaustive all-consumer or performance proof."
+  },
+  "limits": [
+    "Same original AI/context; one R1, not N2 convergence.",
+    "No S4 trusted host/user relay/privacy/final conversion/export/file proof, no new S2 execution.",
+    "Default production limits unchanged; tighter process-local counterexamples are not default-scale SLO.",
+    "Original open finding/raw, previous103 source-bound successes and all own/producer failures retained."
+  ],
+  "user_gate": "pending user adjudication",
+  "recorded_at_utc": "2026-12-10T22:33:38.811408+00:00"
+}

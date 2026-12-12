@@ -1,0 +1,54 @@
+{
+  "artifact_type": "Actual S0 tool supply observations and corrections",
+  "object": "AFKG-EX-S0 v1",
+  "observations": [
+    {
+      "tool_chunk": "8dedb0",
+      "exit_code": 2,
+      "observation": "Initial selector demanded installed WHEEL tags equal distribution filename tags; it could not select Playwright. This was an overly strict selection heuristic, not an established package-source defect."
+    },
+    {
+      "tool_chunk": "a3450e",
+      "exit_code": 0,
+      "observation": "Verified official platform wheel itself declares internal py3-none-any. Selected using compatible official filename/platform tags and compared every installed upstream member instead."
+    },
+    {
+      "tool_chunks": [
+        "0cf688",
+        "c674cc"
+      ],
+      "exit_code": 2,
+      "observation": "Initial inventory treated greenlet .data/headers as a site-packages path. Corrected to installed distribution header relocation from importlib.metadata; not a missing runtime header."
+    },
+    {
+      "tool_chunks": [
+        "690a58",
+        "132195"
+      ],
+      "exit_code": 0,
+      "observation": "All four Playwright/pyee/greenlet/typing_extensions official wheel payloads match installed files, with standard header relocation. Bundled node/driver and every shipped license/NOTICE copied with byte identities."
+    },
+    {
+      "tool_chunk": "9ea7c5",
+      "exit_code": 0,
+      "observation": "Official installer completed in new cache; 13 installed browser/FFmpeg files match separately fetched official ZIPs, no browser launch."
+    },
+    {
+      "tool_chunk": "dc27a1",
+      "exit_code": 0,
+      "observation": "ldd returned0, no not-found dependencies; this does not prove browser launch or DOM behavior."
+    }
+  ],
+  "scope": {
+    "existing_external_environment": "read only, unchanged",
+    "new_tool_environment": "<new-root>/browser-tool-env",
+    "browser_cache": "<new-root>/browser-cache",
+    "browser_metadata": "headless-shell1228 /149.0.7827.55; FFmpeg1011",
+    "permission": "S0 authorized isolated procurement/preparation only; no system package install, HTTP or browser launch"
+  },
+  "license_inventory": {
+    "tool_closure": "All upstream wheel files named LICENSE/NOTICE/COPYING, including bundled Node and driver license bundles, retained under browser-tool-official/licenses",
+    "browser": "Every license/notice carried by official ZIPs retained; Chromium main BSD license separately obtained from exact upstream tag149.0.7827.55. ZIP carries no standalone Chromium LICENSE. No claim to have reconstructed all third-party Chromium licensing from binary resources."
+  },
+  "limits": "Byte inventory/source and OS-library availability only; no vulnerability absence, native browser run or whole-product acceptance claim."
+}

@@ -16,6 +16,9 @@ from astrofairy.tests.test_search_preparation import SMALL, SMALL_HASHES, SMALL_
 
 
 class ModelRecoveryTests(TestCase):
+    def setUp(self) -> None:
+        (ROOT / ".test-runs").mkdir(exist_ok=True)
+
     def prepared_fixture(self, root: Path) -> FastEmbedder:
         embedder = FastEmbedder(root)
         directory = embedder._snapshot_path()

@@ -1,0 +1,479 @@
+{
+  "artifact_type": "S3 R2 407 specific F01-F02 closure and F03 medium OPEN additional-instance sole recorder receipt",
+  "unit_identity": "/root/awm_recorder",
+  "role": "same user-selected sole independent recorder",
+  "current_supply_available": true,
+  "object": "AFKG-EX-S3 v1 R2",
+  "gate": "G-AFKG-EX-S3",
+  "independent_originals_at_utc": "2026-12-10T01:40:29.300893+00:00",
+  "F03_probe_started_at_utc": "2026-12-10T01:38:45.133196+00:00",
+  "F03_probe_ended_at_utc": "2026-12-10T01:38:50.198111+00:00",
+  "executor_interruption_at_utc": "2026-12-10T01:43:24.630524+00:00",
+  "recorded_at_utc": "2026-12-10T01:48:36.359052+00:00",
+  "source_bindings": [
+    {
+      "path": "evidence/s3-verifier-r2/v4/F-EX-S3-01-closure.json",
+      "sha256": "89a147f3c918f71ad1f563b13639dca632b67e55dd7c25b9546743e7b9d41eac",
+      "bytes": 1349,
+      "actual_read_level": "independent specific closure/OPEN original fields"
+    },
+    {
+      "path": "evidence/s3-verifier-r2/v4/F-EX-S3-02-closure.json",
+      "sha256": "721d4b0a2a28dac4078219fe3d6bc499c7d026786ae852ba49258fcc01c140e4",
+      "bytes": 1374,
+      "actual_read_level": "independent specific closure/OPEN original fields"
+    },
+    {
+      "path": "evidence/s3-verifier-r2/v4/F-EX-S3-03-open.json",
+      "sha256": "ec880ac6d0531d2348ab3624d9e869d90d853d0f389d828735bd552ad8f36e46",
+      "bytes": 6733,
+      "actual_read_level": "independent specific closure/OPEN original fields"
+    },
+    {
+      "path": "evidence/s3-verifier-r2/v4/direct-validation-fallback.json",
+      "sha256": "42db9ee72ce80bbda4d551453b808810ae0785a9813128821a3cbb62c87dfaad",
+      "bytes": 4082,
+      "actual_read_level": "necessary independent counterexample fact/stdout metadata only"
+    },
+    {
+      "path": "evidence/s3-verifier-r2/v4/direct-validation-fallback.py.source",
+      "sha256": "b624921634642effdfa3394629ef47e7bfe4b663c5893ee490c75f2dbe01d2c9",
+      "bytes": 3024,
+      "actual_read_level": "byte identity only; source body not read"
+    },
+    {
+      "path": "evidence/s3-native-r3/interrupted.json",
+      "sha256": "14b6169a7eab37ea3eeb2612f08cf42ab447702eff17a6446dd25b7512fe3f24",
+      "bytes": 880,
+      "actual_read_level": "executor interruption metadata only; test_results/scores not read"
+    }
+  ],
+  "four_current_methods": [
+    {
+      "document": "CLAUDE.md",
+      "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+      "bytes": 45685,
+      "read_level": "current SHA only, retained original complete/recovery and later FORMATS full-read lineage; no fresh full reread"
+    },
+    {
+      "document": ".claude/skills/awm/SKILL.md",
+      "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+      "bytes": 7866,
+      "read_level": "current SHA only, retained original complete/recovery and later FORMATS full-read lineage; no fresh full reread"
+    },
+    {
+      "document": ".claude/skills/awm/PROTOCOL.md",
+      "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+      "bytes": 14511,
+      "read_level": "current SHA only, retained original complete/recovery and later FORMATS full-read lineage; no fresh full reread"
+    },
+    {
+      "document": ".claude/skills/awm/FORMATS.md",
+      "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+      "bytes": 25477,
+      "read_level": "current SHA only, retained original complete/recovery and later FORMATS full-read lineage; no fresh full reread"
+    }
+  ],
+  "retained_loading_pointer": {
+    "path": "artifacts/s3-recorder-supply.json",
+    "sha256": "ffc2cb4e1abb5316249932a5eb92fb9f6e981756a37ccdcda3bda8f0caaed879",
+    "level": "retained original complete/recovery and FORMATS actual-read lineage, current identity only"
+  },
+  "previous_receipt": {
+    "path": "artifacts/recorder-s3-f02-repair-dispatch-receipt.json",
+    "sha256": "ba689f93be1d8499e6ff8cb10013925b6e034bdcb4f7ae5cd64376414974e388"
+  },
+  "actual_tools": [
+    {
+      "chunk": "f2611b",
+      "exit_code": 0,
+      "scope": "five independent identities/necessary facts, script identity only, current four methods and five old records"
+    },
+    {
+      "chunk": "b4f167",
+      "exit_code": 0,
+      "scope": "interruption metadata projection only; test_results not read"
+    }
+  ],
+  "specific_closures": {
+    "F01": {
+      "id": "F-EX-S3-01",
+      "reviewer": "/root/awm_intake_verifier",
+      "recorded_at_utc": "2026-12-10T01:40:29.300893+00:00",
+      "status": "独立回核闭合（原具体主张；非全片/门）",
+      "current_manifest_sha256": "7050b34b175b84562cc75098d5c27dee55dca0bf667dcafc11a0c1da856eff5f",
+      "sources": 407,
+      "TT1": "8ba47a/exit0 verified407 require-original",
+      "claim": "Original compound Package→validation partial commit identity/phase and five neighbor paths remain correct on407",
+      "raw": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v4/F01-five-paths-recheck.json",
+        "sha256": "307bb2268d1decb7bd80f72499973799399c676d08325104704cf9e44b646355",
+        "argv": [
+          "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+          "-B",
+          "<ASTROFAIRY_ROOT>/docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v2/partial-commit-recheck.py.source"
+        ],
+        "started_at_utc": "2026-12-10T01:37:22.268639+00:00",
+        "ended_at_utc": "2026-12-10T01:37:27.929940+00:00",
+        "exit_code": 0
+      },
+      "same_wave": "R2; original OPEN and prior closure retained, no zero-new-cluster reclassification",
+      "scope_limit": "F03 separately reports additional F01-cluster direct validation recovery instance; this closure does not claim all notification consumers complete."
+    },
+    "F02": {
+      "id": "F-EX-S3-02",
+      "reviewer": "/root/awm_intake_verifier",
+      "recorded_at_utc": "2026-12-10T01:40:29.300893+00:00",
+      "status": "独立回核闭合（原具体主张；非全片/门）",
+      "current_manifest_sha256": "7050b34b175b84562cc75098d5c27dee55dca0bf667dcafc11a0c1da856eff5f",
+      "sources": 407,
+      "TT1": "8ba47a/exit0 verified407 require-original",
+      "claim": "Original real callback prepare/handler diagnostic data no longer promoted to top-level core controls; no fakechild/core facts",
+      "raw": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v4/F02-original-callback-recheck.json",
+        "sha256": "1a3bcd7716f355bc4b4153fafa8b3829d09a07b68db50eccb2d29a0e041f85be",
+        "argv": [
+          "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+          "-B",
+          "<ASTROFAIRY_ROOT>/docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v2/callback-control-boundary-v2.py.source"
+        ],
+        "started_at_utc": "2026-12-10T01:37:16.293409+00:00",
+        "ended_at_utc": "2026-12-10T01:37:22.152973+00:00",
+        "exit_code": 0
+      },
+      "same_wave": "R2; original OPEN and prior closure retained, no zero-new-cluster reclassification",
+      "scope_limit": "F03 separately reports additional F01-cluster direct validation recovery instance; this closure does not claim all notification consumers complete."
+    }
+  },
+  "F03": {
+    "status": "OPEN",
+    "severity": "中等",
+    "cluster": "F-EX-S3-01",
+    "counting": "F01 retained-fact/recovery-identity completeness cluster additional instance/sharpening; not new product cluster or third wave. R2 cumulative clusters stay2, total findings3. User has final classification authority.",
+    "description": "Direct assets validate REF creates child Commit, then actual workspace mkdir fails. Ordinary error retains authoritative child+committedtrue inside core-generated details. If the implemented response-export fallback is triggered, current generic conversion offers no trusted control carrier for this known child; CLI args has no task, controls(result,None) returns no identity/commit state. Actual fallback JSON only error/message, while newly committed child persists. F01 compound helper remains fixed; this direct consumer is not covered by its fields.",
+    "impact": "Fallback loses already available exact child recovery identity/commit status; caller cannot resume that child from returned envelope and may create another. Facts remain intact. No data loss/backend permission escalation or actual natural encoding-failure frequency proven.",
+    "closure_path": "Preserve trusted, concrete core-created recovery controls for direct validation and other affected known-fact error paths, while keeping F02 arbitrary callback diagnostics unpromoted. Do not restore generic any-details lift. Check source learning postcommit child and actual Call/observation failure consumers as adjacent impact paths (not yet independent confirmed defects), alongside compound positive cases. User/code owner chooses implementation; no new atomicity/lifecycle/authority required.",
+    "mechanization": {
+      "classification": "可机械化",
+      "destination": "Real direct assets validate postcommit workspace failure + forced response fallback must retain actual knownchild/commitcertainty; keep normal-error comparison, callback fakecontrols negative and F01 partial/unknown positives. Cover analogous concrete learn/Call failure consumers proportionately."
+    },
+    "resource_limits": "Parent full native386 announced start01:37:14UTC while these short probes may overlap; raw dual times preserved, no exclusivity/SLO claim, no probe failures attributed to CPU or hidden.",
+    "necessary_counterexample_facts": {
+      "status": "observed",
+      "rows": [
+        {
+          "forced_response_fallback": false,
+          "status": 1,
+          "candidate_ref": "8001d1b772ef3394074d15843161b838eefd2edf40351bdeb72a294ad37e854d",
+          "actual_committed_child": "ae21d6305a444886975411e69ab77844",
+          "actual_child_commit": "db3b7971c1dcb43eb7ec897b790af4ae58d90a6c0425c69bface701541253e4a",
+          "known_child_identity_retained_in_response": true,
+          "public_main_result": {
+            "details": {
+              "commit": "db3b7971c1dcb43eb7ec897b790af4ae58d90a6c0425c69bface701541253e4a",
+              "committed": true,
+              "operation": "validation_task",
+              "repeats_effect": false,
+              "source": null,
+              "stage": "post_commit",
+              "task": "ae21d6305a444886975411e69ab77844"
+            },
+            "error": "storage_failed",
+            "message": "Child facts committed but its workspace could not be prepared"
+          }
+        },
+        {
+          "forced_response_fallback": true,
+          "status": 1,
+          "candidate_ref": "8001d1b772ef3394074d15843161b838eefd2edf40351bdeb72a294ad37e854d",
+          "actual_committed_child": "63860c9d3e0142ec879b9624a7f00402",
+          "actual_child_commit": "b6578e5347de8db1f6fa91477a56eaa784d7b0f8082ce9a41908f519164f1170",
+          "known_child_identity_retained_in_response": false,
+          "public_main_result": {
+            "error": "projection_failed",
+            "message": "Response export failed; work may be recorded. Inspect before retrying."
+          }
+        }
+      ],
+      "boundary": "Real direct CLI assets validate, candidate and child Commit, actual workspace PermissionError; separate forced encode-response OSError tests implemented fallback. No short-response natural disk failure claim, no mocked product result."
+    }
+  },
+  "executor_interruption_metadata_only": {
+    "recorded_at_utc": "2026-12-10T01:43:24.630524+00:00",
+    "started_at_utc": "2026-12-10T01:37:14.656993+00:00",
+    "ended_receipt": "write_stdin Ctrl-C tool db1b5e, exit130, no final stdout",
+    "reason": "Independent F03 real direct-validation fallback lost committed child; stop source-bound full test before necessary shared mechanism repair. All verifier product tools also ended/paused.",
+    "completed": false,
+    "source_changes_before_stop": false,
+    "limits": "Original full380 and affected component checks remain own earlier-source receipts; interrupted native-r3 not a clean completion or new independent wave."
+  },
+  "current_coordination": {
+    "source": "current root dispatch message, not a fabricated artifact",
+    "verifier_all_product_tools_ended_paused": true,
+    "root_repair": "unified trusted core exception-control slot separated from public details, learn/validate/workspace, Call observation/start neighboring paths",
+    "exact_stop_repair_event_utc": "not supplied",
+    "new_frozen_input_dispatch_or_independent_recheck_received": false,
+    "root_child_output_in_memory_not_recovered": true,
+    "no_complete386_result": true
+  },
+  "wave_accounting": {
+    "wave": "R2",
+    "product_new_clusters_provisional": 2,
+    "total_findings": 3,
+    "specific_closed_findings": 2,
+    "open_findings": 1,
+    "F03_additional_instance_sharpening_of_F01": true,
+    "final_classification_authority": "user",
+    "R1_supply_new_cluster_retained": 1,
+    "not_new_wave_or_count_reset": true
+  },
+  "records": {
+    "items": {
+      "path": "records/items.md",
+      "before_sha256": "8b0597908ce05727062b2c94df60bfcb90028eb3f98a52a44d3d6e220fcd904a",
+      "before_bytes": 172531,
+      "after_sha256": "cbe7c4a27860f4991b9e42da40e41b44c293fcf2839d09ca879ef51dfcb6240b",
+      "after_bytes": 175252,
+      "old_prefix_preserved": true,
+      "prefix_sha256": "8b0597908ce05727062b2c94df60bfcb90028eb3f98a52a44d3d6e220fcd904a",
+      "added_lines": [
+        1337,
+        1353
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "assignments": {
+      "path": "records/assignments.md",
+      "before_sha256": "2dbc4bc8f31b93fbb2231abc87ab608242a7c554cf743163ecd4e89f3e9316d6",
+      "before_bytes": 118903,
+      "after_sha256": "56db1d80f57f14fb0c1e089b80a5236d43d644b943cd7f693f4829a6530769ad",
+      "after_bytes": 121975,
+      "old_prefix_preserved": true,
+      "prefix_sha256": "2dbc4bc8f31b93fbb2231abc87ab608242a7c554cf743163ecd4e89f3e9316d6",
+      "added_lines": [
+        896,
+        913
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "gates": {
+      "path": "records/gates.md",
+      "before_sha256": "5ae36d5e7242c7a5d5467820e7a2cd4dfe946f00433ea2f2199ed79e4477331e",
+      "before_bytes": 133538,
+      "after_sha256": "12b34df8f749f2b55c866c758093c0ff4f0944d2dadee42e850a6f86cb4c778c",
+      "after_bytes": 135435,
+      "old_prefix_preserved": true,
+      "prefix_sha256": "5ae36d5e7242c7a5d5467820e7a2cd4dfe946f00433ea2f2199ed79e4477331e",
+      "added_lines": [
+        1244,
+        1258
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "reviews": {
+      "path": "records/reviews.md",
+      "before_sha256": "ef58d033eb111cfa2cbb3c296fc5809f23d519b236119c349d714807a528765a",
+      "before_bytes": 257624,
+      "after_sha256": "e351d12caf6c48bd3d44a941235ee1d7eef01afcec8085db3407a46d9f7c651a",
+      "after_bytes": 266496,
+      "old_prefix_preserved": true,
+      "prefix_sha256": "ef58d033eb111cfa2cbb3c296fc5809f23d519b236119c349d714807a528765a",
+      "added_lines": [
+        1909,
+        1962
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "trace": {
+      "path": "records/trace.md",
+      "before_sha256": "510483cf82b0a0f8bc21dd46fc179ff085d65cf8e0c35847adf3976d67609978",
+      "before_bytes": 211407,
+      "after_sha256": "d22d643d16267c451a7d8619bc976a9f873731d07ae7dbfca6bffcb02a0b5975",
+      "after_bytes": 215341,
+      "old_prefix_preserved": true,
+      "prefix_sha256": "510483cf82b0a0f8bc21dd46fc179ff085d65cf8e0c35847adf3976d67609978",
+      "added_lines": [
+        1527,
+        1551
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    }
+  },
+  "new_relative_links_checked": [
+    {
+      "record": "items",
+      "target": "../evidence/s3-verifier-r2/v4/F-EX-S3-01-closure.json",
+      "exists": true
+    },
+    {
+      "record": "items",
+      "target": "../evidence/s3-verifier-r2/v4/F-EX-S3-02-closure.json",
+      "exists": true
+    },
+    {
+      "record": "items",
+      "target": "../evidence/s3-verifier-r2/v4/F-EX-S3-03-open.json",
+      "exists": true
+    },
+    {
+      "record": "items",
+      "target": "../evidence/s3-verifier-r2/v4/direct-validation-fallback.json",
+      "exists": true
+    },
+    {
+      "record": "items",
+      "target": "../evidence/s3-native-r3/interrupted.json",
+      "exists": true
+    },
+    {
+      "record": "assignments",
+      "target": "../evidence/s3-verifier-r2/v4/F-EX-S3-01-closure.json",
+      "exists": true
+    },
+    {
+      "record": "assignments",
+      "target": "../evidence/s3-verifier-r2/v4/F-EX-S3-02-closure.json",
+      "exists": true
+    },
+    {
+      "record": "assignments",
+      "target": "../evidence/s3-verifier-r2/v4/F-EX-S3-03-open.json",
+      "exists": true
+    },
+    {
+      "record": "assignments",
+      "target": "../evidence/s3-verifier-r2/v4/direct-validation-fallback.json",
+      "exists": true
+    },
+    {
+      "record": "assignments",
+      "target": "../evidence/s3-native-r3/interrupted.json",
+      "exists": true
+    },
+    {
+      "record": "gates",
+      "target": "../evidence/s3-verifier-r2/v4/F-EX-S3-01-closure.json",
+      "exists": true
+    },
+    {
+      "record": "gates",
+      "target": "../evidence/s3-verifier-r2/v4/F-EX-S3-02-closure.json",
+      "exists": true
+    },
+    {
+      "record": "gates",
+      "target": "../evidence/s3-verifier-r2/v4/F-EX-S3-03-open.json",
+      "exists": true
+    },
+    {
+      "record": "gates",
+      "target": "../evidence/s3-verifier-r2/v4/direct-validation-fallback.json",
+      "exists": true
+    },
+    {
+      "record": "gates",
+      "target": "../evidence/s3-native-r3/interrupted.json",
+      "exists": true
+    },
+    {
+      "record": "reviews",
+      "target": "../evidence/s3-verifier-r2/v4/F-EX-S3-01-closure.json",
+      "exists": true
+    },
+    {
+      "record": "reviews",
+      "target": "../evidence/s3-verifier-r2/v4/F-EX-S3-02-closure.json",
+      "exists": true
+    },
+    {
+      "record": "reviews",
+      "target": "../evidence/s3-verifier-r2/v4/F-EX-S3-03-open.json",
+      "exists": true
+    },
+    {
+      "record": "reviews",
+      "target": "../evidence/s3-verifier-r2/v4/direct-validation-fallback.json",
+      "exists": true
+    },
+    {
+      "record": "reviews",
+      "target": "../evidence/s3-native-r3/interrupted.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/s3-verifier-r2/v4/F-EX-S3-01-closure.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/s3-verifier-r2/v4/F-EX-S3-02-closure.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/s3-verifier-r2/v4/F-EX-S3-03-open.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/s3-verifier-r2/v4/direct-validation-fallback.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/s3-native-r3/interrupted.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/s3-verifier-r2/v4/F-EX-S3-01-closure.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/s3-verifier-r2/v4/F-EX-S3-02-closure.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/s3-verifier-r2/v4/F-EX-S3-03-open.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/s3-verifier-r2/v4/direct-validation-fallback.json",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/s3-verifier-r2/v4/direct-validation-fallback.py.source",
+      "exists": true
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/s3-native-r3/interrupted.json",
+      "exists": true
+    }
+  ],
+  "source_originals_unchanged_after_append": true,
+  "gate_state": "PENDING_USER",
+  "S4_authorized": false,
+  "limits": [
+    "Factual transcription only, no product/test/snapshot/executor score or original unlisted raw read and no product tool execution",
+    "Callback source identity only; independent raw necessary counterexample facts explicitly read, not technical re-review",
+    "F01/F02 closure only original concrete claims on407, not complete notification-consumer correctness; F03 medium OPEN",
+    "Injected encode_response OSError exercises implemented fallback; no claim short natural error performs disk IO or natural failure frequency",
+    "Parent native-r3 Ctrl-C exit130 incomplete, no new386 scores or independent wave; test_results not read",
+    "Root postpause shared mechanism implementation not yet frozen/dispatched/independently checked; no fabricated sourceSHA or closure",
+    "Historical same-AI/platform/resource/concurrent probes/no-SLO/native ambient/absolute identity/no external Git anchor and later obligations retained",
+    "No user S3 release/S4/new roles/agents/install/environment/SDK/HTTP/browser/model/Git or external writes"
+  ],
+  "python_version": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:39:32) [GCC 14.3.0]",
+  "model_version": "unknown"
+}

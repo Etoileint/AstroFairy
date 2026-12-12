@@ -1,0 +1,124 @@
+Public output projection: ${PROJECT} replaces project absolute path; raw output remains in task-owned ignored root.
+I001 [*] Import block is un-sorted or un-formatted
+  --> skills/fairy/scripts/astrofairy/_library_codec.py:1:1
+   |
+ 1 | / from __future__ import annotations
+ 2 | |
+ 3 | | from typing import TYPE_CHECKING, Any
+ 4 | |
+ 5 | | from astrofairy._contracts import canonical, digest, object_value, parse_json
+ 6 | | from astrofairy._errors import FairyError
+ 7 | | from astrofairy._graph import Owner, expand_reference, library_slot, model_identity, validate
+ 8 | | from astrofairy._library_policy import LibraryView, control_command, control_operation, validation_criteria, validation_state
+ 9 | | from astrofairy._limits import LIMITS
+10 | | from astrofairy._package_codec import package_value, verify_package
+   | |___________________________________________________________________^
+11 |
+12 |   if TYPE_CHECKING:
+   |
+help: Organize imports
+   |
+7  | from astrofairy._graph import Owner, expand_reference, library_slot, model_identity, validate
+   - from astrofairy._library_policy import LibraryView, control_command, control_operation, validation_criteria, validation_state
+8  + from astrofairy._library_policy import (
+9  +     LibraryView,
+10 +     control_command,
+11 +     control_operation,
+12 +     validation_criteria,
+13 +     validation_state,
+14 + )
+15 | from astrofairy._limits import LIMITS
+   |
+
+E501 Line too long (125 > 110)
+  --> skills/fairy/scripts/astrofairy/_library_codec.py:8:111
+   |
+ 6 | from astrofairy._errors import FairyError
+ 7 | from astrofairy._graph import Owner, expand_reference, library_slot, model_identity, validate
+ 8 | from astrofairy._library_policy import LibraryView, control_command, control_operation, validation_criteria, validation_state
+   |                                                                                                               ^^^^^^^^^^^^^^^
+ 9 | from astrofairy._limits import LIMITS
+10 | from astrofairy._package_codec import package_value, verify_package
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:1:1
+   |
+ 1 | / from __future__ import annotations
+ 2 | |
+ 3 | | import copy
+ 4 | | import json
+ 5 | | import unittest
+ 6 | | from dataclasses import replace
+ 7 | | from pathlib import Path
+ 8 | | from typing import Any
+ 9 | |
+10 | | from astrofairy._contracts import canonical, digest
+11 | | from astrofairy._errors import FairyError
+12 | | from astrofairy._graph import Commit, expand_reference, library_slot, model_identity, model_manifest, parse_commit, validate
+13 | | from astrofairy._library import Library
+14 | | from astrofairy._library_codec import disclosure_roots
+15 | | from astrofairy._library_policy import LibraryView, control_command, control_kinds, control_operation
+16 | | from astrofairy._limits import LIMITS
+17 | | from astrofairy._record_codecs import CodecContext, codec_kinds, verify_record
+   | |______________________________________________________________________________^
+18 |
+19 |   STORE = "b" * 32
+   |
+help: Organize imports
+   |
+11 | from astrofairy._errors import FairyError
+   - from astrofairy._graph import Commit, expand_reference, library_slot, model_identity, model_manifest, parse_commit, validate
+12 + from astrofairy._graph import (
+13 +     Commit,
+14 +     expand_reference,
+15 +     library_slot,
+16 +     model_identity,
+17 +     model_manifest,
+18 +     parse_commit,
+19 +     validate,
+20 + )
+21 | from astrofairy._library import Library
+   |
+
+E501 Line too long (124 > 110)
+  --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:12:111
+   |
+10 | from astrofairy._contracts import canonical, digest
+11 | from astrofairy._errors import FairyError
+12 | from astrofairy._graph import Commit, expand_reference, library_slot, model_identity, model_manifest, parse_commit, validate
+   |                                                                                                               ^^^^^^^^^^^^^^
+13 | from astrofairy._library import Library
+14 | from astrofairy._library_codec import disclosure_roots
+   |
+
+PTH201 [*] Do not pass the current directory explicitly to `Path`
+  --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:73:38
+   |
+71 |     ]
+72 |     context = CodecContext(read=blobs.__getitem__, resolve=lambda ref: expanded[ref["key"]],
+73 |                            home=Path("."), history_at=None, commit_at=lambda _identity: commit)
+   |                                      ^^^
+74 |     return expanded["decision"], edges, context, command
+   |
+help: Remove the current directory argument
+   |
+72 |     context = CodecContext(read=blobs.__getitem__, resolve=lambda ref: expanded[ref["key"]],
+   -                            home=Path("."), history_at=None, commit_at=lambda _identity: commit)
+73 +                            home=Path(), history_at=None, commit_at=lambda _identity: commit)
+74 |     return expanded["decision"], edges, context, command
+   |
+
+B023 Function definition does not bind loop variable `body`
+   --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:158:84
+    |
+156 |                 else:
+157 |                     head["expected"] = PACKAGE
+158 |                 context = replace(context, commit_at=lambda _ref: Commit(canonical(body)))
+    |                                                                                    ^^^^
+159 |             with self.subTest(defect=defect), self.assertRaises(FairyError):
+160 |                 disclosure_roots(record, edges, context)
+    |
+
+Found 6 errors.
+[*] 3 fixable with `--fix`.

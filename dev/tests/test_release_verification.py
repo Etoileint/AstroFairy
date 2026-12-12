@@ -17,6 +17,7 @@ from unittest.mock import patch
 
 from dev import _release
 from dev._records import ROOT, digest_file, git, json_bytes, read_object, tool_environment
+from dev._release import _check_runtime_identity
 from dev._release_artifacts import Profile, tar_members, verify_artifacts, zip_members
 
 
@@ -101,7 +102,7 @@ include = ["astrofairy*"]
         cls.profile = Profile(source, frozenset([*inputs, "requirements-dev.lock"]))
         cls.artifacts = cls.fixture / "artifacts"
         subprocess.run(
-            [sys.executable, "-m", "build", "--no-isolation", "--outdir", str(cls.artifacts)],
+            [sys.executable, "-B", "-m", "build", "--no-isolation", "--outdir", str(cls.artifacts)],
             cwd=source,
             env=tool_environment(),
             capture_output=True,
@@ -130,6 +131,44 @@ include = ["astrofairy*"]
     def test_real_standard_build_matches_frozen_source_and_profile(self) -> None:
         mappings = verify_artifacts(self.profile, self.directory)
         self.assertEqual({row["artifact"] for row in mappings}, {"wheel", "sdist", "skill"})
+
+    def test_installed_identity_rejects_stale_versions_and_foreign_import(self) -> None:
+        prefix = self.directory / "venv"
+        correct = {
+            "path": str(prefix / "lib/astrofairy/__init__.py"),
+            "runtime_version": self.profile.version,
+            "metadata_version": self.profile.version,
+        }
+        _check_runtime_identity(correct, prefix, self.profile.version, installed=True)
+        for key in ("runtime_version", "metadata_version"):
+            for equivalent in ("01.02.03a04", "0!1.2.3a4", "v1.2.3-alpha.4"):
+                with self.subTest(field=key, equivalent=equivalent):
+                    _check_runtime_identity(
+                        {**correct, key: equivalent}, prefix, self.profile.version, installed=True
+                    )
+        for key, value in (
+            ("runtime_version", "0.0.0"),
+            ("metadata_version", "0.0.0"),
+            ("runtime_version", "1.2"),
+            ("runtime_version", "1.2.3.0a4"),
+            ("runtime_version", "1.2.3a4+local"),
+            ("runtime_version", "1!1.2.3a4"),
+            ("runtime_version", "not-a-version"),
+            ("metadata_version", None),
+            ("path", str(self.directory / "source/astrofairy/__init__.py")),
+            ("path", str(prefix / "../source/astrofairy/__init__.py")),
+            ("path", None),
+        ):
+            with self.subTest(field=key, value=value), self.assertRaises(ValueError):
+                _check_runtime_identity({**correct, key: value}, prefix, self.profile.version, installed=True)
+        portable = {**correct, "metadata_version": None}
+        _check_runtime_identity(portable, prefix, self.profile.version, installed=False)
+        with self.assertRaises(ValueError):
+            _check_runtime_identity(correct, prefix, self.profile.version, installed=False)
+        with self.assertRaises(ValueError):
+            _check_runtime_identity(
+                {**portable, "runtime_version": "0.0.0"}, prefix, self.profile.version, installed=False
+            )
 
     def test_missing_extra_runtime_and_record_corruption_are_rejected(self) -> None:
         mutations = (
@@ -201,7 +240,7 @@ class ReleaseRecordTests(unittest.TestCase):
 
     def test_receipt_binds_raw_observations_and_exact_candidate(self) -> None:
         run = _release.Runs(self.workspace, "smoke", "1" * 40)
-        run.run([sys.executable, "-c", "print('observed')"], self.workspace)
+        run.run([sys.executable, "-B", "-c", "print('observed')"], self.workspace)
         record = run.finish({"scope": "fixture"})
         self.assertEqual(record["bindings"]["candidate"], digest_file(self.workspace / "candidate.json"))
         self.assertEqual(len(record["evidence"]), 2)
@@ -212,7 +251,10 @@ class ReleaseRecordTests(unittest.TestCase):
     def test_command_failure_preserves_exit_and_raw_output_without_pass(self) -> None:
         run = _release.Runs(self.workspace, "smoke", "1" * 40)
         with self.assertRaises(ValueError):
-            run.run([sys.executable, "-c", "print('failed observation');raise SystemExit(9)"], self.workspace)
+            run.run(
+                [sys.executable, "-B", "-c", "print('failed observation');raise SystemExit(9)"],
+                self.workspace,
+            )
         record = read_object(run.path / "receipt.json")
         self.assertEqual(record["commands"][0]["exit"], 9)
         self.assertNotEqual(record["state"], "passed")
@@ -245,7 +287,7 @@ class ReleaseRecordTests(unittest.TestCase):
 
     def test_report_marks_stale_bindings_and_missing_raw_evidence(self) -> None:
         run = _release.Runs(self.workspace, "smoke", "1" * 40)
-        run.run([sys.executable, "-c", "print('observation')"], self.workspace)
+        run.run([sys.executable, "-B", "-c", "print('observation')"], self.workspace)
         run.finish({"scope": "fixture"})
         with patch_report(self.workspace):
             self.assertEqual(_release.report(self.workspace)["observations"][0]["state"], "passed")
@@ -256,7 +298,7 @@ class ReleaseRecordTests(unittest.TestCase):
 
     def test_report_refuses_incomplete_evidence_inventory(self) -> None:
         run = _release.Runs(self.workspace, "smoke", "1" * 40)
-        run.run([sys.executable, "-c", "print('observation')"], self.workspace)
+        run.run([sys.executable, "-B", "-c", "print('observation')"], self.workspace)
         record = run.finish({"scope": "fixture"})
         record["evidence"] = record["evidence"][:1]
         (run.path / "receipt.json").write_bytes(json_bytes(record))

@@ -1,0 +1,121 @@
+{
+  "format": 1,
+  "archives": [
+    {
+      "identity": "chromium_headless_shell-1228",
+      "url": "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1228/chromium-headless-shell-linux-arm64.zip",
+      "final_url": "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1228/chromium-headless-shell-linux-arm64.zip",
+      "sha256": "1652929a70f4afb17aca36fce073fb7ed22262d16825be761b0801972f43ac4f",
+      "bytes": 115342043,
+      "local_archive": "chromium-headless-shell-linux-arm64.zip"
+    },
+    {
+      "identity": "ffmpeg-1011",
+      "url": "https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux-arm64.zip",
+      "final_url": "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux-arm64.zip",
+      "sha256": "2628c03f05318ff812c8c9baaf207dea2ddf53e818c0dc936714b0fbe3afb009",
+      "bytes": 1717234,
+      "local_archive": "ffmpeg-linux-arm64.zip"
+    }
+  ],
+  "installer": {
+    "argv": [
+      "<browser-test-python>",
+      "-B",
+      "-m",
+      "playwright",
+      "install",
+      "chromium",
+      "--only-shell"
+    ],
+    "exit_code": 0,
+    "seconds": 20.234,
+    "stop_reason": null,
+    "peak_observed_cache_and_temp_bytes": 462663432,
+    "host_receive_delta_bytes": 124680958,
+    "download_accounting": "Exact first-pass HTTPS archive payload plus second-pass whole-host non-loopback RX upper observation; includes unrelated traffic/protocol overhead; polling is not an OS hard real-time guarantee."
+  },
+  "downloaded_verification_bytes": 117059277,
+  "limits": {
+    "download_bytes": 536870912,
+    "cache_bytes": 2147483648,
+    "command_seconds": 600
+  },
+  "browser_launched": false,
+  "system_packages_installed": false,
+  "status": "verified-archive-identity",
+  "installed_mismatches": [],
+  "files": [
+    {
+      "path": "chromium_headless_shell-1228/chrome-linux/v8_context_snapshot.bin",
+      "sha256": "117380100dd28df2ba412454a069bff5f485a29d04b7dacfcb6795cfaa7daddf",
+      "bytes": 740912
+    },
+    {
+      "path": "chromium_headless_shell-1228/chrome-linux/libGLESv2.so",
+      "sha256": "0e58653b66ca3ad54fac22db1d6f5ea0ed9c1fae4c950f7108159160f8977c3a",
+      "bytes": 8962840
+    },
+    {
+      "path": "chromium_headless_shell-1228/chrome-linux/icudtl.dat",
+      "sha256": "c5da2fc389d1bb0ecb13fe22a8e069b7abc491f8aa5d16eb65d4ff32c85a46b6",
+      "bytes": 10876464
+    },
+    {
+      "path": "chromium_headless_shell-1228/chrome-linux/headless_command_resources.pak",
+      "sha256": "e5ad233191a0a9ea161601e8f28408bd6b0b8552b3237d3060ffd7da3831fd5a",
+      "bytes": 3033
+    },
+    {
+      "path": "chromium_headless_shell-1228/chrome-linux/libvk_swiftshader.so",
+      "sha256": "813a594255804a71a2796b816dd1dfb56a1c8c7a799bc5398436ca68b372cede",
+      "bytes": 24035640
+    },
+    {
+      "path": "chromium_headless_shell-1228/chrome-linux/libEGL.so",
+      "sha256": "dd328deb0cb322135b0f09183d8353b952f4c4b931318bce8d1a1de696226377",
+      "bytes": 409984
+    },
+    {
+      "path": "chromium_headless_shell-1228/chrome-linux/vk_swiftshader_icd.json",
+      "sha256": "c9eef28b6b984fec220ef0abfecc40b502d46946706e47bfe97707027cb818bd",
+      "bytes": 107
+    },
+    {
+      "path": "chromium_headless_shell-1228/chrome-linux/headless_lib_strings.pak",
+      "sha256": "d4d8f69cfb3e65f3b391b6959d19bd23b101d2dc2d219d0341f2bbbbe0965e86",
+      "bytes": 4581815
+    },
+    {
+      "path": "chromium_headless_shell-1228/chrome-linux/headless_lib_data.pak",
+      "sha256": "f1b95b7cd3764f76c35586214d9e571af416af8e2e5a326a2250f4c8b86af7d9",
+      "bytes": 757018
+    },
+    {
+      "path": "chromium_headless_shell-1228/chrome-linux/libvulkan.so.1",
+      "sha256": "882e38a4dd7f5c96f184858af916f9fc6ca8ea3b185371288636a63b6ba21ddb",
+      "bytes": 878168
+    },
+    {
+      "path": "chromium_headless_shell-1228/chrome-linux/headless_shell",
+      "sha256": "b6f53f7e40c3ad6727cb3a12536026dcd93281e5965923752c8130ed53e5e8c4",
+      "bytes": 298683784
+    },
+    {
+      "path": "ffmpeg-1011/ffmpeg-linux",
+      "sha256": "b662355fff37fa4a0c2a353b26b3255f16a5e7fd358d97231e5a5eedd511158c",
+      "bytes": 3367792
+    },
+    {
+      "path": "ffmpeg-1011/COPYING.LGPLv2.1",
+      "sha256": "b634ab5640e258563c536e658cad87080553df6f34f62269a21d554844e58bfe",
+      "bytes": 26526
+    }
+  ],
+  "licenses": [
+    "licenses/ffmpeg-1011/COPYING.LGPLv2.1"
+  ],
+  "final_cache_bytes": 353324227,
+  "total_seconds": 35.897,
+  "limitations": "Official HTTPS origins and exact ZIP-to-cache bytes; no upstream signature/checksum or browser execution/DOM/OS support claim."
+}

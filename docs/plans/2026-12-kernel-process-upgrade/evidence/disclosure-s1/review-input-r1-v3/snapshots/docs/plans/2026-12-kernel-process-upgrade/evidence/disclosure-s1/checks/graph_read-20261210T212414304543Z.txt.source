@@ -1,0 +1,76 @@
+Public output projection: ${PROJECT}/${STDLIB} replace project/provider roots; literal argv and full raw bytes remain separately bound in receipts and task-owned ignored root.
+test_a_frame_decodes_each_sealed_batch_once_and_returns_detached_values (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_a_frame_decodes_each_sealed_batch_once_and_returns_detached_values) ... ERROR
+test_authenticated_document_lock_keeps_the_same_read_deadline (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_authenticated_document_lock_keeps_the_same_read_deadline) ... ok
+test_descriptor_eviction_never_resurrects_an_old_cursor (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_descriptor_eviction_never_resurrects_an_old_cursor) ... ok
+test_impossible_cross_scope_read_prestates_cannot_authenticate_a_complete_history (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_impossible_cross_scope_read_prestates_cannot_authenticate_a_complete_history) ... ok
+test_initial_input_grants_only_its_exact_historical_record (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_initial_input_grants_only_its_exact_historical_record) ... ok
+test_linear_history_is_not_cross_scope_depth_and_proof_budgets_fail_closed (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_linear_history_is_not_cross_scope_depth_and_proof_budgets_fail_closed) ... ok
+test_local_authentication_obeys_scope_and_reference_budgets_without_claiming_history (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_local_authentication_obeys_scope_and_reference_budgets_without_claiming_history) ... ok
+test_malicious_labels_remain_plain_source_text (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_malicious_labels_remain_plain_source_text) ... ok
+test_missing_home_pending_restore_and_closed_context_do_not_create_a_store (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_missing_home_pending_restore_and_closed_context_do_not_create_a_store) ... ok
+test_pages_stay_on_the_same_cut_after_new_commits_and_bind_query_and_context (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_pages_stay_on_the_same_cut_after_new_commits_and_bind_query_and_context) ... ok
+test_partial_depth_roles_and_caller_output_mutation_are_explicit (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_partial_depth_roles_and_caller_output_mutation_are_explicit) ... ok
+test_proof_closure_keeps_only_required_prefixes_and_never_grants_the_private_owner (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_proof_closure_keeps_only_required_prefixes_and_never_grants_the_private_owner) ... ok
+test_public_reader_is_pure_and_returns_exact_closed_shapes (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_public_reader_is_pure_and_returns_exact_closed_shapes) ... ok
+test_read_budget_and_deadline_never_yield_a_complete_frame (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_read_budget_and_deadline_never_yield_a_complete_frame) ... ok
+test_record_birth_authentication_does_not_claim_complete_task_history (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_record_birth_authentication_does_not_claim_complete_task_history) ... ok
+test_shared_commit_closure_authenticates_document_without_granting_source_history (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_shared_commit_closure_authenticates_document_without_granting_source_history) ... ok
+test_source_mutation_after_cursor_is_still_rechecked (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_source_mutation_after_cursor_is_still_rechecked) ... ok
+test_sql_wait_uses_remaining_deadline_and_transient_lock_is_not_corruption (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_sql_wait_uses_remaining_deadline_and_transient_lock_is_not_corruption) ... ok
+test_task_view_is_real_and_cannot_expand_into_library_context (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_task_view_is_real_and_cannot_expand_into_library_context) ... ok
+test_unknown_query_fields_refs_roles_and_conflicting_heads_fail_closed (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_unknown_query_fields_refs_roles_and_conflicting_heads_fail_closed) ... ok
+test_verified_byte_budget_includes_content_and_authenticated_document_roots (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_verified_byte_budget_includes_content_and_authenticated_document_roots) ... ok
+test_wal_source_is_refused_without_creating_read_sidecars (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_wal_source_is_refused_without_creating_read_sidecars) ... ok
+test_work_budget_covers_history_and_footprints_and_is_shared_through_projection (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_work_budget_covers_history_and_footprints_and_is_shared_through_projection) ... ok
+
+======================================================================
+ERROR: test_a_frame_decodes_each_sealed_batch_once_and_returns_detached_values (astrofairy.tests.test_process_graph_read.ProcessGraphReadTests.test_a_frame_decodes_each_sealed_batch_once_and_returns_detached_values)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/_store.py", line 669, in transaction
+    yield
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/_store.py", line 511, in commit
+    self.verify_roots(updated, budget=budget, deadline=deadline)
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/_store.py", line 604, in verify_roots
+    roles[identity] = history.relations(anchor=reference)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/_graph.py", line 1130, in relations
+    reference = RecordRef.parse(anchor).value()
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/_graph.py", line 103, in parse
+    return cls(value["store"], value["commit"], value["key"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 6, in __init__
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/_graph.py", line 98, in __post_init__
+    validate("RecordRef", self.value())
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/_graph.py", line 534, in validate
+    _read_deadline(deadline)
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/_graph.py", line 864, in _read_deadline
+    raise FairyError("deadline", "History verification exceeded its read deadline")
+astrofairy._errors.FairyError: History verification exceeded its read deadline
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/tests/test_process_graph_read.py", line 41, in setUp
+    self.created = start(self.store, self.owner)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/tests/_process_support.py", line 144, in start
+    return save(store, change(store, (owner,), records, relations, heads), writers=("start",), write=(owner,))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/tests/_process_support.py", line 74, in save
+    return store.commit(lambda _history: parse_commit(body), authority=permit)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/_store.py", line 477, in commit
+    with _read_operation() as (budget, deadline), self.transaction():
+                                                  ^^^^^^^^^^^^^^^^^^
+  File "${STDLIB}/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/_store.py", line 688, in transaction
+    raise _CoreError(
+astrofairy._errors._CoreError: History verification exceeded its read deadline
+
+----------------------------------------------------------------------
+Ran 23 tests in 32.418s
+
+FAILED (errors=1)

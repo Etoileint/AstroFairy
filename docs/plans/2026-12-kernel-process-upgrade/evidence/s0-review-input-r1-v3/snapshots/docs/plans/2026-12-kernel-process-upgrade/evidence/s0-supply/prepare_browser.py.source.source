@@ -1,0 +1,77 @@
+import hashlib
+import json
+import os
+import pathlib
+import resource
+import subprocess
+import time
+import urllib.request
+import zipfile
+from astrofairy._limits import LIMITS
+
+root=pathlib.Path('.evaluation/kernel-process/afkg-20261209').resolve()
+out=pathlib.Path('docs/plans/2026-12-kernel-process-upgrade/evidence/s0-procurement/browser')
+out.mkdir(parents=True,exist_ok=True)
+cache=root/'browser-cache';temporary=root/'browser-tmp';temporary.mkdir(exist_ok=True)
+assert not cache.exists(), 'Browser preparation requires a fresh cache'
+archives=[('chromium_headless_shell-1228','https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1228/chromium-headless-shell-linux-arm64.zip'),('ffmpeg-1011','https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux-arm64.zip')]
+downloaded=0;rows=[];started=time.monotonic()
+for identity,url in archives:
+ destination=root/'browser-archives'/url.rsplit('/',1)[1];destination.parent.mkdir(exist_ok=True)
+ h=hashlib.sha256();size=0
+ with urllib.request.urlopen(url,timeout=60) as response,destination.open('xb') as stream:
+  advertised=int(response.headers['Content-Length']);final=response.geturl()
+  if 2*(downloaded+advertised)>LIMITS.browser_download_bytes:raise RuntimeError('Two-pass payload download budget exceeded')
+  while block:=response.read(LIMITS.stream_chunk_bytes):
+   downloaded+=len(block);size+=len(block)
+   if 2*downloaded>LIMITS.browser_download_bytes or time.monotonic()-started>LIMITS.install_timeout_seconds:raise RuntimeError('Browser preparation budget exceeded')
+   stream.write(block);h.update(block)
+ assert size==advertised
+ rows.append({'identity':identity,'url':url,'final_url':final,'sha256':h.hexdigest(),'bytes':size,'local_archive':destination.name})
+ print('Acquired official archive:',identity,size,flush=True)
+
+def cache_bytes():
+ return sum(p.stat().st_size for base in (cache,temporary) if base.exists() for p in base.rglob('*') if p.is_file())
+
+def host_rx():
+ total=0
+ for line in pathlib.Path('/proc/net/dev').read_text().splitlines()[2:]:
+  interface,data=line.split(':',1)
+  if interface.strip()!='lo':total+=int(data.split()[0])
+ return total
+
+env={k:v for k,v in os.environ.items() if not k.startswith(('PYTHON','PLAYWRIGHT','NODE_OPTIONS'))}
+env.update({'PLAYWRIGHT_BROWSERS_PATH':str(cache),'PYTHONDONTWRITEBYTECODE':'1','PYTHONNOUSERSITE':'1','TMPDIR':str(temporary)})
+argv=[str(root/'browser-tool-env/bin/python'),'-B','-m','playwright','install','chromium','--only-shell']
+def bounds():resource.setrlimit(resource.RLIMIT_FSIZE,(LIMITS.browser_cache_bytes,LIMITS.browser_cache_bytes))
+initial_rx=host_rx();peak=0;reason=None;launch=time.monotonic()
+with (root/'s0/browser-install.log').open('wb') as log:
+ process=subprocess.Popen(argv,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True,preexec_fn=bounds)
+ while process.poll() is None:
+  peak=max(peak,cache_bytes());received=host_rx()-initial_rx
+  if downloaded+received>LIMITS.browser_download_bytes:reason='conservative host receive counter exceeded payload ceiling'
+  elif peak>LIMITS.browser_cache_bytes:reason='cache and temporary files exceeded disk ceiling'
+  elif time.monotonic()-launch>LIMITS.install_timeout_seconds:reason='installer exceeded deadline'
+  if reason:
+   process.kill();process.wait();break
+  time.sleep(.1)
+ code=process.wait()
+installer={'argv':['<browser-test-python>','-B','-m','playwright','install','chromium','--only-shell'],'exit_code':code,'seconds':round(time.monotonic()-launch,3),'stop_reason':reason,'peak_observed_cache_and_temp_bytes':peak,'host_receive_delta_bytes':host_rx()-initial_rx,'download_accounting':'Exact first-pass HTTPS archive payload plus second-pass whole-host non-loopback RX upper observation; includes unrelated traffic/protocol overhead; polling is not an OS hard real-time guarantee.'}
+result={'format':1,'archives':rows,'installer':installer,'downloaded_verification_bytes':downloaded,'limits':{'download_bytes':LIMITS.browser_download_bytes,'cache_bytes':LIMITS.browser_cache_bytes,'command_seconds':LIMITS.install_timeout_seconds},'browser_launched':False,'system_packages_installed':False,'status':'installer-complete' if code==0 and not reason else 'incomplete'}
+(out/'installation.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+if code or reason:print('Browser installer failed:',code,reason);raise SystemExit(1)
+inventory=[];mismatches=[];licenses=[]
+for row in rows:
+ with zipfile.ZipFile(root/'browser-archives'/row['local_archive']) as archive:
+  for member in archive.infolist():
+   if member.is_dir():continue
+   path=cache/row['identity']/member.filename
+   body=archive.read(member)
+   if not path.is_file() or hashlib.sha256(path.read_bytes()).digest()!=hashlib.sha256(body).digest():mismatches.append(row['identity']+'/'+member.filename)
+   inventory.append({'path':row['identity']+'/'+member.filename,'sha256':hashlib.sha256(body).hexdigest(),'bytes':len(body)})
+   if any(token in pathlib.PurePosixPath(member.filename).name.lower() for token in ('license','notice','copying')):
+    dest=out/'licenses'/row['identity']/member.filename;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(body);licenses.append(str(dest.relative_to(out)))
+result.update({'status':'verified-archive-identity' if not mismatches else 'unverified','installed_mismatches':mismatches,'files':inventory,'licenses':licenses,'final_cache_bytes':cache_bytes(),'total_seconds':round(time.monotonic()-started,3),'limitations':'Official HTTPS origins and exact ZIP-to-cache bytes; no upstream signature/checksum or browser execution/DOM/OS support claim.'})
+(out/'installation.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+print('Browser preparation:',result['status'],'files',len(inventory),'licenses',len(licenses),'seconds',result['total_seconds'],flush=True)
+raise SystemExit(int(bool(mismatches)))

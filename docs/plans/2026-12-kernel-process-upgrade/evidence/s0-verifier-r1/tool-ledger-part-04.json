@@ -1,0 +1,35 @@
+[
+  {
+    "command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('.evaluation/kernel-process/afkg-20261209/s0-verifier-r1');p.mkdir(exist_ok=False);(p/'tmp').mkdir();print(str(p))\nPY",
+    "chunk_id": "8081d4",
+    "wall_time_seconds": 6.3015e-05,
+    "exit_code": 0,
+    "original_token_count": 14,
+    "output": ".evaluation/kernel-process/afkg-20261209/s0-verifier-r1\n",
+    "original_returned_command_text_sha256": "40035de3728dc2373d998cca8ee08e5e72753768ed41691fc59b6a8b10b492cc",
+    "original_returned_output_text_sha256": "7011ac176c9dffff2a7e35989da21911114294f48e5f75faaa92d0a336b1720d",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  },
+  {
+    "command": "timeout 600 env PYTHONDONTWRITEBYTECODE=1 TMPDIR=<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s0-verifier-r1/tmp .evaluation/kernel-process/afkg-20261209/env/bin/python -B -m dev.run_tests skills/fairy/scripts/astrofairy/tests skills/fairy/scripts test_process_contracts.py",
+    "chunk_id": "e04a7b",
+    "wall_time_seconds": 1.0010048,
+    "session_id": 68253,
+    "original_token_count": 51,
+    "output": "test_commands_reject_obsolete_fields_bool_counters_and_untyped_refs (astrofairy.tests.test_process_contracts.ProcessContractTests.test_commands_reject_obsolete_fields_bool_counters_and_untyped_refs) ... ",
+    "original_returned_command_text_sha256": "3e264e92f4b7c60b0d0d8f0c58380b72b358478a8c0481eb72744bc8e08f6127",
+    "original_returned_output_text_sha256": "51a5d169911c2db34b2065929c3d56cdc1645cf786c914f0231e7318ce57e83e",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  },
+  {
+    "command": "timeout 600 env PYTHONDONTWRITEBYTECODE=1 TMPDIR=<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s0-verifier-r1/tmp .evaluation/kernel-process/afkg-20261209/env/bin/python -B -m dev.run_tests dev/tests . test_process_workflow.py",
+    "chunk_id": "1c1765",
+    "wall_time_seconds": 0.472219105,
+    "exit_code": 0,
+    "original_token_count": 403,
+    "output": "test_b_cv01_o02_missing_s003_cannot_pass_on_output_name_alone (dev.tests.test_process_workflow.ProcessWorkflowTests.test_b_cv01_o02_missing_s003_cannot_pass_on_output_name_alone) ... ok\ntest_complete_loading_and_step_bindings_pass (dev.tests.test_process_workflow.ProcessWorkflowTests.test_complete_loading_and_step_bindings_pass) ... ok\ntest_missing_role_or_template_or_original_receipt_fails_closed (dev.tests.test_process_workflow.ProcessWorkflowTests.test_missing_role_or_template_or_original_receipt_fails_closed) ... ok\ntest_nonexistent_section_or_range_endpoint_fails (dev.tests.test_process_workflow.ProcessWorkflowTests.test_nonexistent_section_or_range_endpoint_fails) ... ok\ntest_offline_viewer_guard_detects_js_or_embedded_notice_loss (dev.tests.test_process_workflow.ProcessWorkflowTests.test_offline_viewer_guard_detects_js_or_embedded_notice_loss) ... ok\ntest_original_method_drift_fails (dev.tests.test_process_workflow.ProcessWorkflowTests.test_original_method_drift_fails) ... ok\ntest_public_offline_check_does_not_claim_original_verification (dev.tests.test_process_workflow.ProcessWorkflowTests.test_public_offline_check_does_not_claim_original_verification) ... ok\ntest_receipt_outside_frozen_input_or_modified_source_fails (dev.tests.test_process_workflow.ProcessWorkflowTests.test_receipt_outside_frozen_input_or_modified_source_fails) ... ok\ntest_source_path_cannot_escape_or_redirect (dev.tests.test_process_workflow.ProcessWorkflowTests.test_source_path_cannot_escape_or_redirect) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.438s\n\nOK\n",
+    "original_returned_command_text_sha256": "4a9a2a66523aea8507c50512c0963147e62258805d59d6137917385ae8519ad5",
+    "original_returned_output_text_sha256": "e762788f9339b3baabbbf6082fbea78918297336a959932ffbcf2335dbaf0ae5",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  }
+]

@@ -1,0 +1,56 @@
+[
+  [
+    "note-capture",
+    [
+      "-m",
+      "dev.notes",
+      "capture",
+      "2026-12-09-kernel-graph-s3"
+    ]
+  ],
+  [
+    "note-index",
+    [
+      "-m",
+      "dev.notes",
+      "index"
+    ]
+  ],
+  [
+    "notes",
+    [
+      "-m",
+      "dev.notes",
+      "check"
+    ]
+  ],
+  [
+    "structure",
+    [
+      "-c",
+      "from dev.check import structural_checks; import json; errors=structural_checks(); print(json.dumps(errors)); raise SystemExit(bool(errors))"
+    ]
+  ],
+  [
+    "evidence",
+    [
+      "-m",
+      "dev.evidence",
+      "check"
+    ]
+  ],
+  [
+    "diff",
+    [
+      "-c",
+      "import subprocess; raise SystemExit(subprocess.run([\"git\",\"diff\",\"--check\"],check=False).returncode)"
+    ]
+  ],
+  [
+    "git-state",
+    [
+      "-c",
+      "import subprocess; subprocess.run([\"git\",\"rev-parse\",\"HEAD\"],check=True); subprocess.run([\"git\",\"branch\",\"--show-current\"],check=True)"
+    ]
+  ]
+]

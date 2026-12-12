@@ -1,0 +1,762 @@
+{
+  "artifact_type": "independent_P1_raw_tool_ledger",
+  "unit_identity": "/root/awm_intake_verifier",
+  "input_manifest": {
+    "path": "evidence/p1-input/manifest.json",
+    "bytes": 7050,
+    "sha256": "e7fde5c2068aa376519143b859f9a6a12092c14ac792ce32b79ca1b66c1da87d",
+    "sources": 19,
+    "snapshots": 19
+  },
+  "commands": [
+    {
+      "purpose": "Formal P1 manifest exact identity/finite source index first read; no object semantic read yet",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,hashlib\nbase=Path('docs/optimization/2026-12-kernel-process-upgrade/share-disclosure');mf=base/'evidence/p1-input/manifest.json';b=mf.read_bytes();assert len(b)==7050 and hashlib.sha256(b).hexdigest()=='e7fde5c2068aa376519143b859f9a6a12092c14ac792ce32b79ca1b66c1da87d';d=json.loads(b);print('MANIFEST',len(b),hashlib.sha256(b).hexdigest());print(json.dumps(d,ensure_ascii=False,indent=2))\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "chunk_id": "4f55a9",
+      "wall_time_seconds": 0.0000776,
+      "exit_code": 0,
+      "original_token_count": 1783,
+      "output": "MANIFEST 7050 e7fde5c2068aa376519143b859f9a6a12092c14ac792ce32b79ca1b66c1da87d\n{\n  \"recorded_at_utc\": \"2026-12-10T10:27:22.133580+00:00\",\n  \"object\": \"AFKG-SH-P1 v1\",\n  \"read_purpose\": \"P1 domain/C/F2 entrance review of bounded sharing-disclosure conceptual repair, not product/whole prior design review\",\n  \"files\": [\n    {\n      \"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p1-scope.md\",\n      \"bytes\": 13615,\n      \"sha256\": \"c93d6c2d5013a881060e43ef97c9ae02bd712baa0d582a4c05047d4bf4380e2d\",\n      \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p1-scope.md.source\"\n    },\n    {\n      \"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/p1-task.md\",\n      \"bytes\": 2437,\n      \"sha256\": \"844cc2ba934534bfd6d261aed346508c90d8473f3a37042ebd30acfd620dac96\",\n      \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/p1-task.md.source\"\n    },\n    {\n      \"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/local-repair-approval.json\",\n      \"bytes\": 1542,\n      \"sha256\": \"bfce32319a24c468cdf994491823a7c32a4815d9175b876cd71d4839c7634b99\",\n      \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/local-repair-approval.json.source\"\n    },\n    {\n      \"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/executor-load.json\",\n      \"bytes\": 2035,\n      \"sha256\": \"151e51d156d3dd4c23abed74844d708bac733b32bd774af98ca6e2b79009e1cb\",\n      \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/executor-load.json.source\"\n    },\n    {\n      \"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/verifier-supply.json\",\n      \"bytes\": 26390,\n      \"sha256\": \"c126b94d835d067e9af1f19fd672ec2ea6e937d7e818b978cb56cdc839434792\",\n      \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/verifier-supply.json.source\"\n    },\n    {\n      \"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/recorder-supply.json\",\n      \"bytes\": 15040,\n      \"sha256\": \"81874dbbd080a0287fe6e67803d02b5a00e1fd3d49437fe4eb9ee526e1706082\",\n      \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/recorder-supply.json.source\"\n    },\n    {\n      \"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/s4-share-return-request.md\",\n      \"bytes\": 3725,\n      \"sha256\": \"394d90443807f27de655221179a93efc49a3ea41f844bdd0fbc83a4b8bdbef57\",\n      \"snapshot\": \"snapshots/docs/plans/2026-12-kernel-process-upgrade/artifacts/s4-share-return-request.md.source\"\n    },\n    {\n      \"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/s4-share-supply-assessment.json\",\n      \"bytes\": 32144,\n      \"sha256\": \"f8d493ef3e8cb8c435afacbb3140d52fcc1e80a4e51bf2e46ce0ad6902c4e7ef\",\n      \"snapshot\": \"snapshots/docs/plans/2026-12-kernel-process-upgrade/artifacts/s4-share-supply-assessment.json.source\"\n    },\n    {\n      \"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/README.md\",\n      \"bytes\": 9021,\n      \"sha256\": \"36cd21cbfc4c0bda350e3a7b0e304c6a7595f51a04133e830db19c5d62a107b4\",\n      \"snapshot\": \"snapshots/docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/README.md.source\"\n    },\n    {\n      \"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md\",\n      \"bytes\": 5703,\n      \"sha256\": \"fb428ef44bade1d2a0d62766fffd748dfd12798ad02b1d90f6b47082571911ea\",\n      \"snapshot\": \"snapshots/docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md.source\"\n    },\n    {\n      \"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md\",\n      \"bytes\": 27254,\n      \"sha256\": \"7794cb0f5c093236c4c9f336c9766b833f86e3037901510d6d0bfab214fedb31\",\n      \"snapshot\": \"snapshots/docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md.source\"\n    },\n    {\n      \"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/domain-fields.json\",\n      \"bytes\": 23092,\n      \"sha256\": \"b3ee5de42b5afe88bcd81762c783d1938a6376515f078276f37c5f73e01fb394\",\n      \"snapshot\": \"snapshots/docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/domain-fields.json.source\"\n    },\n    {\n      \"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/command-fields.json\",\n      \"bytes\": 7543,\n      \"sha256\": \"a178825466b1d9c2f6e2aa179f3da6aac4c0eb63ec1a446f716d94af82952a63\",\n      \"snapshot\": \"snapshots/docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/command-fields.json.source\"\n    },\n    {\n      \"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/read-contract.json\",\n      \"bytes\": 16772,\n      \"sha256\": \"caafc7e8363fb4b988a7ece506c1fb14f94baf7196ab2862730b7d03f4bb0ae9\",\n      \"snapshot\": \"snapshots/docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/read-contract.json.source\"\n    },\n    {\n      \"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/resources.json\",\n      \"bytes\": 2777,\n      \"sha256\": \"6a111eee9e5efc22bf1ebca10341687d7c4d9c33142a7f7316dc8ff6903df9ee\",\n      \"snapshot\": \"snapshots/docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/resources.json.source\"\n    },\n    {\n      \"path\": \"docs/optimization/2026-12-kernel-process-upgrade/consumers.md\",\n      \"bytes\": 19625,\n      \"sha256\": \"b303b12c2e4e588689ef02a91e43453aaea2a61e623cf3421313a6ce5392a0d3\",\n      \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/consumers.md.source\"\n    },\n    {\n      \"path\": \"docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md\",\n      \"bytes\": 22983,\n      \"sha256\": \"aa10187d7f7260dfdb18d4481f7a64939f0673a39c3fddf3426f5d446a0efd4c\",\n      \"snapshot\": \"snapshots/docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md.source\"\n    },\n    {\n      \"path\": \"docs/guides/architecture.md\",\n      \"bytes\": 12598,\n      \"sha256\": \"56a215aa61bcc54cefc91b9591290d1edd59fff2c70890bd59a362d6ff08bec7\",\n      \"snapshot\": \"snapshots/docs/guides/architecture.md.source\"\n    },\n    {\n      \"path\": \"skills/fairy/scripts/astrofairy/_package_codec.py\",\n      \"bytes\": 11114,\n      \"sha256\": \"1dcaf2beaf048a177658938986b7110361609705ccd8e57b07df882caf5dc5e6\",\n      \"snapshot\": \"snapshots/skills/fairy/scripts/astrofairy/_package_codec.py.source\"\n    }\n  ],\n  \"original_methods\": \"Original authorized external FDP SKILL/METHOD/CHANGELOGtop/REFERENCES and retained AWM role packages as declared in supply. Read originals only, do not import bodies.\",\n  \"forbidden\": \"STATUS/run/five records, executor selfcheck/results, old product quality-report bodies, other new design phases. Parent grades are not an input.\",\n  \"limits\": \"Finite allowed material identity, no claim of demand completeness or semantic pass; snapshots bind bytes, not authority or understanding.\"\n}\n",
+      "occurred_at_utc": null,
+      "occurred_time_limit": "host tool UTC start/end not independently captured; preserve actual chunk/duration and command output timestamps when present"
+    },
+    {
+      "purpose": "Autonomous all19 source/snapshot identities and current declared method/supply guard, then formal P1 task fullread before scope candidate",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,hashlib,datetime\nbase=Path('docs/optimization/2026-12-kernel-process-upgrade/share-disclosure');mf=base/'evidence/p1-input/manifest.json';d=json.loads(mf.read_text());rows=[]\nfor x in d['files']:\n for kind,f in [('source',Path(x['path'])),('snapshot',mf.parent/x['snapshot'])]:\n  b=f.read_bytes();assert not f.is_symlink() and len(b)==x['bytes'] and hashlib.sha256(b).hexdigest()==x['sha256'],(kind,x['path'])\n rows.append({'path':x['path'],'bytes':x['bytes'],'sha256':x['sha256'],'source_snapshot_match':True})\nmethods=[]\nfor name,rel in [('fdp_skill','.claude/skills/fdp/SKILL.md'),('fdp_method','.claude/skills/fdp/METHOD.md'),('fdp_changelog','.claude/skills/fdp/CHANGELOG.md'),('fdp_references','.claude/skills/fdp/REFERENCES.md'),('awm_main','.claude/skills/awm/SKILL.md'),('awm_protocol','.claude/skills/awm/PROTOCOL.md'),('awm_formats','.claude/skills/awm/FORMATS.md'),('awm_verifier','.claude/skills/awm-verifier/SKILL.md'),('taskbook','.claude/skills/awm/TASKBOOK-TEMPLATE.md')]:\n f=Path('<AUTHORIZED_EXTERNAL_METHOD_ROOT>')/rel;b=f.read_bytes();methods.append({'identity':name,'bytes':len(b),'lines':len(b.splitlines()),'sha256':hashlib.sha256(b).hexdigest()})\nsupply=json.loads((base/'evidence/verifier-supply.json').read_text());expected={x['identity']:x['sha256'] for x in supply['requested_original_loads']}\nfor x in methods:\n if x['identity'] in expected:assert x['sha256']==expected[x['identity']],x['identity']\nprint('ALL19_IDENTITY_MATCH',len(rows),'CURRENT_SUPPLY_AVAILABLE',True);print('METHOD_IDENTITIES',json.dumps(methods,ensure_ascii=False));print('FORMAL_TASK_FULL', (base/'evidence/p1-task.md').read_text())\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "chunk_id": "41aafc",
+      "wall_time_seconds": 0.000057289,
+      "exit_code": 0,
+      "original_token_count": 937,
+      "output": "ALL19_IDENTITY_MATCH 19 CURRENT_SUPPLY_AVAILABLE True\nMETHOD_IDENTITIES [{\"identity\": \"fdp_skill\", \"bytes\": 9301, \"lines\": 104, \"sha256\": \"7ee5c321a4d35e1bc64d40c842b2741ae4fa97cc2f22d7010c5ce6fca2254d2b\"}, {\"identity\": \"fdp_method\", \"bytes\": 33438, \"lines\": 285, \"sha256\": \"42659d870d42cb5d77268dce92c17d42480f36773e677f590dc63d02404cd657\"}, {\"identity\": \"fdp_changelog\", \"bytes\": 8861, \"lines\": 83, \"sha256\": \"174f16b0f00f604b9df81d6b8d21e3434711ee90bd97297f979e032e74bef012\"}, {\"identity\": \"fdp_references\", \"bytes\": 1207, \"lines\": 24, \"sha256\": \"2a64b4fb15c3d379ffab0f01679c4ced7de2929a77971fe0fa170323ff637932\"}, {\"identity\": \"awm_main\", \"bytes\": 7866, \"lines\": 91, \"sha256\": \"bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297\"}, {\"identity\": \"awm_protocol\", \"bytes\": 14511, \"lines\": 138, \"sha256\": \"811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06\"}, {\"identity\": \"awm_formats\", \"bytes\": 25477, \"lines\": 332, \"sha256\": \"f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce\"}, {\"identity\": \"awm_verifier\", \"bytes\": 4852, \"lines\": 58, \"sha256\": \"8294ced8222c27691d5975e248181ea7625cc4143a9c7e0e5c7c89cca428939f\"}, {\"identity\": \"taskbook\", \"bytes\": 5434, \"lines\": 51, \"sha256\": \"f8a26bda4361b1a3c7bdc26d55c3606e2ef2c4e47726258523e04c84437bb540\"}]\nFORMAL_TASK_FULL # AFKG-SH-P1：分享披露局部定形任务\n\n授权锚local-repair-approval.json（用户“好的，批准这个局部回补”）；executor=/root，verifier=/root/awm_intake_verifier，arbiter=user，唯一recorder=/root/awm_recorder。按FDP A支线P1，原FDP v1.1.0§4.1/4.2/4.5与当前岗位加载为方法；当前阶段仅对范围、C/F2入口作创作期关口核验，不启动既有设计全量B审查或产品验收。\n\n对象p1-scope.md v1及其需求SH-R01–14/起点六切面/C01–06，判据为C01对象/术语/边界可唯一理解；C02输入、U/N/D和来源可回链；C03需求正反追溯/起点/限界；C04方案未知项有P2/P3去向不偷渡；C05角色/独立性/写面/失败与回边；C06原分享/S4义务不被注销。以原METHOD判据为准；这里是操作映射，不新定义方法。\n\n输入以p1-input/manifest.json有限列表和快照为准。可按授权原方法路径读原FDP SKILL/METHOD全文/CHANGELOG顶部/REFERENCES及已供岗位包，方法原文不得复制回产品仓。实读与仅核身份须分别记录；未读面、同AI/自身前次规范核定历史、无绝对身份/外部Git锚需显式。不得读STATUS/run/五表、root自检/成绩或旧产品质量正文；前次供料报告可作为已声明自身历史/本次原规范问题输入，不算P1证成。\n\n执行侧只产出设计/原件/加载与机械核对，不自签P1。独立岗自行核原规范及P1范围/需求完备性，逐C结论、需求漏项/冲突/越界/未决、原反例和真实引用，实际工具/读写轨迹/限界；不要由任务清单替代自主发现。范围不足就给不满足，缺材料则报告准确缺口/受影响项，不自行扩读禁读区或改设计。产品代码/原模型/MC/既有冻结均不修改；当前not_ready不算完成分享。\n\n输出p1-review-r1.md、p1-review-r1.json、p1-review-r1-tools.json到本局部目录evidence/，先交初判供root修复可能的实现/成文偏差，再对实际版本回核；原件保留。不得代维护者裁定阶段出口。若另需方法/角色、概念越界或供给不齐，停受影响环节并报告；不把修复/重冻/检查次数计成新独立波或伪称全域完备。\n\nP1产出、独立结论和唯一记录到位后呈用户C门，未过门不进P2。P5采用后才更新实际受影响MC/片/汇合并回AWM执行；本次没有产品实现、安装、外发、提交或发布授权。\n\n",
+      "occurred_at_utc": null,
+      "occurred_time_limit": "host tool UTC start/end not independently captured; preserve actual chunk/duration and command output timestamps when present"
+    },
+    {
+      "purpose": "Original FDP REFERENCES complete24lines conditional load for consumer L2/audit mapping; privatebody intentionally omitted from project report/toolledger",
+      "cmd": "sed -n '1,80p' .claude/skills/fdp/REFERENCES.md",
+      "workdir": "<AUTHORIZED_EXTERNAL_METHOD_ROOT>",
+      "chunk_id": "6dc2c6",
+      "wall_time_seconds": 0.000076037,
+      "exit_code": 0,
+      "original_token_count": 302,
+      "output": "Original private REFERENCES full24lines/1207B/SHA2a64b4fb15c3d379ffab0f01679c4ced7de2929a77971fe0fa170323ff637932 read; no private method body copied. Exact task-specific AstroFairy report/record write boundaries govern; no linked audit/report/source followed.",
+      "occurred_at_utc": null,
+      "occurred_time_limit": "host tool UTC start/end not independently captured; preserve actual chunk/duration and command output timestamps when present"
+    },
+    {
+      "purpose": "P1 scope full original with exactlines, actual authorization/request/executor loading and current recorder commitment metadata; no selfchecks/oldquality body",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json\nbase=Path('docs/optimization/2026-12-kernel-process-upgrade/share-disclosure')\nf=base/'p1-scope.md';print('P1_SCOPE_FULL')\nfor i,l in enumerate(f.read_text().splitlines(),1):print(str(i)+': '+l)\nfor f in [base/'evidence/local-repair-approval.json',base/'evidence/executor-load.json',Path('docs/plans/2026-12-kernel-process-upgrade/artifacts/s4-share-return-request.md')]:\n print('ALLOWED_ORIGINAL',str(f));print(f.read_text())\nf=base/'evidence/recorder-supply.json';d=json.loads(f.read_text());print('RECORDER_SUPPLY_KEYS',list(d))\nfor k in ['unit_identity','role','current_supply_available','status','object','roles','method_loading','loading','method_sources','read_boundary','limits','capabilities','current_commitment','commitment']:\n if k in d:print('RECORDER_METADATA',k,json.dumps(d[k],ensure_ascii=False)[:6000])\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "chunk_id": "d0ac5d",
+      "wall_time_seconds": 0.000027082,
+      "exit_code": 0,
+      "original_token_count": 5927,
+      "output": "P1_SCOPE_FULL\n1: # 资产分享披露：P1定形 v1\n2: \n3: 2026-12-10。对象AFKG-SH-P1；局部概念回补，FDP支线A。维护者已批准启动本局部回补，尚未裁定本P1出口。本件定义需求和问题，预览/许可的具体接口、存储形式、字段、寿命及版本号留给后续比较。\n4: \n5: ## 1. 定义域与前提\n6: \n7: ### 1.1 单一目标与术语\n8: \n9: 让用户能够审阅本次资产实际将携出的完整表示，并明确允许这份精确内容形成可携出包；运行时按已定义边界核验后才产出。现有一张封存图、唯一事实写入和领域分层继续作为设计基础。\n10: \n11: 本轮“分享出口”指生成本次指明用途的可携出Bundle文件；真正发送给第三方、公开发布或远程同步分别需要宿主授权，生成文件不自动授予这些动作。后续应明确用途/披露范围如何表达及由谁执行其约束，不预设账户或受众权限系统。\n12: “允许读取”只允许在原grant中解析资料；“允许选用”控制未来任务选择；“质量采用”表述经过什么验证；“本次披露许可”针对本次实际携出内容。四者分别满足，不互相替代。\n13: \n14: 待审对象包含最终Bundle中的全部实际传输字段：正文、元数据、来源文字、发送者声明描述符以及来源/传输身份等。审批仅看摘要或省去附件，不能支持“完整内容已允许披露”的声明。现有外部声明不是本地已验证事实。\n15: \n16: ### 1.2 对象、环境、主体与邻接范围\n17: \n18: - 对象：显式请求的单个资产、其获准读取的typed证据及最终Bundle表示、实际用户决定的可信转交、预览/导出和失败恢复。候选/已采用/退役资产的管理性分享资格须按原契约核定；不把普通任务selectable直接当分享许可。\n19: - 环境：本地Python/CLI、已准备依赖、合作式宿主及既有图/内容/文档读取设施。预览可完整、有界、按需读完，不要求所有正文挤进一条消息。是否新增运行依赖须单独比较和审批，当前不采购或安装。\n20: - 主体：维护者+AI共同设计；executor=/root，独立verifier=/root/awm_intake_verifier，唯一recorder=/root/awm_recorder，arbiter/消费者L2=维护者。原席位继续，当前供给另有回执；未取得供给不默认通过。\n21: - 信任边界：宿主如实转交实际用户输入并执行其原权限约束。表示摘要只核内容身份，不证明用户身份、实际阅读、理解或合法披露权；恶意宿主、被攻陷OS与未记录外部行为属于域外，不承诺内核可约束。\n22: - 资料和动作：仓库材料、公开一手资料及后续获准的合成探针。本阶段仅设计/证据/笔记/审计和导航写入；产品代码、MC4原件、既有冻结及原错误不改。业务资料、实际外发、真实模型、HTTP/browser、安装和发布均不在本次P1动作中。\n23: - 邻接：底层图和质量/选择/激活沿用；披露设计若确需修改定义/约束/权限，则明确拉回受影响MC、消费者、切片与汇合，不预报零级联。需要范围扩大时交用户，不以便利静默扩大。\n24: \n25: ### 1.3 对抗者、模糊带与失效信号\n26: \n27: 起点包含：不可信资产/提示注入、来源或note中夹带私人文字/凭据、摘要遮蔽完整字段、把external或hash当许可、模型自填用户同意、决定与预览错配/篡改、并发/陈旧预览、授权重放或范围放大、导入发送者许可冒充本地许可、越权解引用/未来源流、输出部分失败或未知、派生缓存/批准副本漂移。\n28: \n29: 自由文字是否私人、第三方是否确有披露权、用户是否真实理解是弱信号边界。不能把关键词或模型自报升级为完备保证；需要增强明确用户决定/可信来源，仍不可判则拒绝受影响动作并给出缺什么。若原宿主信任前提、来源权限或可核表示失效，停止相关动作并回供料/定形，不静默降级导出。\n30: \n31: ## 2. 输入与需求轴\n32: \n33: ### 2.1 输入身份与授权\n34: \n35: - I1：[局部启动批准](evidence/local-repair-approval.json)，用户原话“好的，批准这个局部回补”。批准所指为已呈批方向，不是任何字段或完整流程已定稿。\n36: - I2：[原有界回补请求](../../../plans/2026-12-kernel-process-upgrade/artifacts/s4-share-return-request.md)及上一轮讲解：完整预览→明确允许这一份→核对一致后导出，保持局部规模与清晰架构。\n37: - I3：[独立供料核定](../../../plans/2026-12-kernel-process-upgrade/artifacts/s4-share-supply-assessment.json)：现有隐私义务缺少可信披露决定输入/可判依据。该件只核规范，没有产品结论。\n38: - I4：[MC4契约§5](../../../plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md)、[领域字段](../../../plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/domain-fields.json)、[命令字段](../../../plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/command-fields.json)、[资源](../../../plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/resources.json)、[S4§2/4](../../../plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md)。原隐私拒绝承诺在新设计明确处置前仍是待履行义务。\n39: - I5：[原消费者§4.2–4.4](../consumers.md)、[统一图结构§1/6/7](../graph-reconsideration/p3/architecture.md)、[当前架构的信任边界](../../../guides/architecture.md)。采用、选用、激活和本次披露来源分开；资产仅为被动数据。\n40: - I6：既有PackageCodec/Bundle2以及原S4的本地版本/base、导入原子去重契约，具体身份随本次送检清单冻结。当前出口拒绝不能被当成原分享义务已满足。\n41: - 方法原件及加载层级见[executor-load](evidence/executor-load.json)；只读外部组织方法，项目材料和记录留在AstroFairy。主设计的已采用状态由其原批准链维持，本次不覆盖旧结论。\n42: \n43: ### 2.2 需求、来源与检验问题\n44: \n45: U=本次用户方向；N=原规范要求；D=为兑现该方向/原要求推导的设计义务，不冒充用户原话。每项后续须映射机制、正反例和实际证据；P1不声称已执行这些产品检验。\n46: \n47: | ID/类 | 需求与来源 | 后续必须回答或验证 |\n48: |---|---|---|\n49: | SH-R01 U/N | 单个显式资产、此次用途/披露范围与产物清楚；I1/I2/I4 | 生成可携出文件与实际发送/发布的授权如何分开，入口是否会扩大对象/受众/外部动作 |\n50: | SH-R02 U/N | 所有实际传输字段可完整审阅；I2/I4/I5 | provenance/note/描述符/身份/可选知识字段均入预览；遗漏或私有来源不能因只看正文通过 |\n51: | SH-R03 U/D | 完整可审阅且交互有界，正确说明人类阅读的不可证明边界；I2/I5 | 大包如何读完，摘要/片段是否明确，能否在不伪造“已读”证明下给用户一次明确决定对象 |\n52: | SH-R04 U/N | 本次披露须有实际用户输入/明确可信宿主转交；I2/I4/I5 | 来源/否决/缺许可如何表示；模型候选、质量通过、选用开关、常设skip均不能替代 |\n53: | SH-R05 U/D | 许可绑定最终实际表示，变化后不得套用旧决定；I2/I4 | 包正文、来源声明、source_ref等任一实际传输字段变化、缓存/文件篡改、并发或重放是否被检出；寿命/重复导出如何明确 |\n54: | SH-R06 N | 先满足独立读取grant，再解析/转换local证据；I4/I5 | 越权/缺源先拒；只收集获准记录的直接blob身份，不以hash/cites遍历整个Task或未来流 |\n55: | SH-R07 N/D | 机械核验与用户/宿主的披露判断各有明确责任和限界；I3/I4/I5 | 必拒的结构、身份、权限、预算及可判敏感类别如何给出可执行规则；私人自由文字/真实披露权无法机械全判时怎样兑现或明确修订原承诺，不能暗降保证 |\n56: | SH-R08 N | 质量/选用/激活/读取/披露不串权，导入不继承本地许可；I4/I5 | 候选/退役管理分享规则、只读预览不推进质量、导入和重导入不重置采用/激活、发送者同意不充本地同意 |\n57: | SH-R09 N | 保留唯一Codec及值/来源身份；I4/I6 | Package/Profile内容与evidence id保持；local转external明确发送者声明；变化重算身份，不在旧hash下静默删改；source/transport/bundle/local分列 |\n58: | SH-R10 N/D | 拒绝、取消、并发、超限、部分输出或未知都有明确恢复；I4/S4§4 | 不产生误导成功/半个批准；效果与事实写入顺序如实，能定位原表示/许可/输出，只恢复相应步骤，不盲目重发/覆盖 |\n59: | SH-R11 U/D | 简明、局部、按需的交互与实现；I2及主架构要求 | 无分享时不增加常驻步骤；避免逐字段重复询问/假装全量隐私识别；比较成本和必要性，不以行数代架构证明 |\n60: | SH-R12 N/D | 授权权威与留痕归属自洽，维持统一图与领域分层；I4/I5 | 宿主前置、已有输入/事实复用、新类型/临时能力等如何比较；何者唯一负责、如何追溯、是否需要新增定义；不滥用choice/quality含义或建立平行批准库 |\n61: | SH-R13 N/D | 设计采用后对共享契约和受影响消费点回验；I4/S4§4 | 版本/字段/MC、CLI/host/学习、导入/备份/恢复、切片/汇合和资源的实际影响清单；S4.05/.06/O13原反例与错误须真实闭合，S4仍有正式复核/用户门 |\n62: | SH-R14 N/D | 验证来源、覆盖限界、残余及评估回边可追踪；I3/I4/I5 | 合成数据/用户转交/真实宿主和平台各证明什么；不把fixture当真实效果，不覆盖历史未知或以设计成绩替实施接受 |\n63: \n64: ### 2.3 F2需求完备性证成与反向追溯\n65: \n66: 起点取本域的六个相互补充切面，不称已穷尽现实：\n67: \n68: | 切面 | 覆盖需求 | 明确的反向核验/遗漏信号 |\n69: |---|---|---|\n70: | 对象与表示 | R01/02/03/09 | 可携出表示出现未预览字段/身份或内容类别，就回需求轴 |\n71: | 主体与权限 | R01/04/06/07/08/12 | 出现未说明的主体、决定来源或grant来源，就回定形 |\n72: | 时间与变更 | R05/08/10 | 同意后内容/来源/用途变化、重复/并发没有处置，就补需求再比较 |\n73: | 输出与副作用 | R01/06/08/09/10 | 引入文件外发/发布、事实写入或源流推进而未分权，就停受影响设计 |\n74: | 失败与恢复 | R03/05/06/07/10 | 拒绝/取消/超限/部分/未知中任一缺可判出口，不能进入实现 |\n75: | 消费与证据 | R11/12/13/14 | 有消费者无承接、机制无需求、反例无证据入口或限界失落，就回相应关口 |\n76: \n77: I1–I6各有需求承接；R01–R14各有来源和可判问题，后续材料/备选、机制、反例、证据反向引用这些ID。语义隐私、人类真实身份/阅读与实际外部传播的边界显式在册；不把域外承诺塞进当前清单后假装可实现。新角度出现真实需求漏项则更新范围并重过受影响门。\n78: \n79: ## 3. 后续供料与选择空间\n80: \n81: P2拟调查：精确表示绑定的用户批准/拒绝机制与可信转交边界；完整预览与规范序列化/摘要及TOCTOU；读取与披露分权；可机械拒绝的明确类别及判定局限；既有输入/图/文档读取/文件输出约束。权威格采购一手原文，经验格用获准合成观测，逻辑格给可反驳推导；材料存在不等于结论成立。\n82: \n83: P3比较至少覆盖：宿主前置协作协议、既有本地输入/事实复用、必要的新类型或能力载体；受限外部公开资产和自动隐私判断作为对照检查其覆盖/可证能力。用户批准的是推荐审阅方向，并未免除合理备选比较或预先选择字段/新节点。数量只是起点，发现更优方案继续纳入。\n84: \n85: P2/P3待明确项：披露范围表达、最终表示和变化判据、输入/批准证据载体、许可寿命/重复使用/撤回、机械拒绝类别、输出顺序/幂等与失败恢复、共享契约/资源和消费者影响。它们是本域内需被调查/构造的问题，不能当现已成立的产品规格。\n86: \n87: ## 4. 流程、出口与义务承接\n88: \n89: 当前P1的C出口请求须满足：C01对象/术语/边界可唯一理解；C02输入、U/N/D和来源可回链；C03需求正反追溯及上述起点/限界明确；C04未知方案项有明确P2/P3去向而未偷渡实现；C05三身份/独立性、写面、失败恢复和后续回边明确；C06原分享承诺/S4闭环义务未被泛拒绝或范围裁剪注销。P1独立核验及维护者裁定另列，不由本件自签通过。\n90: \n91: 通过P1后才进入P2供料，后续阶段按原FDP逐门推进。P5最终方案/残余由维护者采用后，再更新实际受影响MC/消费者/切片/汇合，按AWM恢复S4相关实现、独立产品复核和用户出口。源契约修改不得藏进实现；设计五阶段与S4接受分别结论。\n92: \n93: 本轮连续记录见[台账](design-ledger.md)。尚无终止宣言或义务零残余声明；供给中断保留过程内并升级。预定义务由/root维护需求/影响/验证映射，独立岗按实际供给核验，维护者逐门裁定，recorder唯一转录。当前不设用户未批准的强制期限/尝试预算；供给不可恢复或需替代席位时呈用户，不自行换人。\n94: \n95: 评估在设计采用及相应实施/真实使用后启动：/root承接SH-R14，触发为S4回归/后续整版接受/首次实际分享，证据来自真实运行、用户反馈及明确限界。隐私拒绝过宽/漏拦、确认错配、过度交互、身份漂移或层间权威冲突均触发回到相应需求/机制；不能仅凭内部自检成绩证明长期效果。\nALLOWED_ORIGINAL docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/local-repair-approval.json\n{\n  \"artifact_type\": \"maintainer_local_design_authorization\",\n  \"recorded_at_utc\": \"2026-12-10T10:22:51.413416+00:00\",\n  \"user_occurred_at\": \"not supplied; no fabricated timestamp\",\n  \"user_words\": \"好的，批准这个局部回补\",\n  \"object\": {\n    \"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/s4-share-return-request.md\",\n    \"bytes\": 3725,\n    \"sha256\": \"394d90443807f27de655221179a93efc49a3ea41f844bdd0fbc83a4b8bdbef57\"\n  },\n  \"discussion_context\": \"User asked whether supplement was complex; assistant described bounded preview -> explicit user permission for exact contents -> consistency check/export, mechanical checks distinct from human/host disclosure judgment. User approved that local repair.\",\n  \"authority\": \"Start bounded FDP creation branch A/P1; retain original user-selected seats. Not interface/fields final adoption, P1/P2/P3/P4/P5 exit, S4 exit, product-share implementation, S5/S6, install or publication.\",\n  \"source_boundary\": \"Visible user message is the authority; this JSON is a carrier, hashes do not prove human identity or understanding.\",\n  \"predecessor\": {\n    \"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-s4-progress-receipt.json\",\n    \"bytes\": 43740,\n    \"sha256\": \"4c7e9f22c595b584c4cd5f85c3d73b6203ad884acaf3be98832360eb4a3b64ea\"\n  },\n  \"product_baseline\": {\n    \"path\": \"docs/plans/2026-12-kernel-process-upgrade/evidence/s4-stage-input/manifest.json\",\n    \"bytes\": 46170,\n    \"sha256\": \"7b64dff0c4c8b547ac985964d9e4e2e23366b34c4e59f2e71f573a0a6d943335\"\n  }\n}\n\nALLOWED_ORIGINAL docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/executor-load.json\n{\n  \"artifact_type\": \"executor_method_loading\",\n  \"unit\": \"/root\",\n  \"recorded_at_utc\": \"2026-12-10T10:22:51.414239+00:00\",\n  \"branch\": \"A: conceptual local repair routed by original S4 section4 / FDP C->A\",\n  \"domain\": \"human+AI controlled design, user remains arbiter and consumer L2; no single-agent self-acceptance\",\n  \"method_version\": \"1.1.0\",\n  \"reads\": [\n    {\n      \"identity\": {\n        \"path\": \"<AUTHORIZED_EXTERNAL_METHOD_ROOT>/.claude/skills/fdp/SKILL.md\",\n        \"bytes\": 9301,\n        \"sha256\": \"7ee5c321a4d35e1bc64d40c842b2741ae4fa97cc2f22d7010c5ce6fca2254d2b\"\n      },\n      \"level\": \"full current text; split reread for output truncation\"\n    },\n    {\n      \"identity\": {\n        \"path\": \"<AUTHORIZED_EXTERNAL_METHOD_ROOT>/.claude/skills/fdp/METHOD.md\",\n        \"bytes\": 33438,\n        \"sha256\": \"42659d870d42cb5d77268dce92c17d42480f36773e677f590dc63d02404cd657\"\n      },\n      \"level\": \"full current text in 1-170 and 171-end reads; not the truncated first combined display\"\n    },\n    {\n      \"identity\": {\n        \"path\": \"<AUTHORIZED_EXTERNAL_METHOD_ROOT>/.claude/skills/fdp/CHANGELOG.md\",\n        \"bytes\": 8861,\n        \"sha256\": \"174f16b0f00f604b9df81d6b8d21e3434711ee90bd97297f979e032e74bef012\"\n      },\n      \"level\": \"top46 lines plus initial top80; current naming/version checked\"\n    },\n    {\n      \"identity\": {\n        \"path\": \"<AUTHORIZED_EXTERNAL_METHOD_ROOT>/.claude/skills/fdp/REFERENCES.md\",\n        \"bytes\": 1207,\n        \"sha256\": \"2a64b4fb15c3d379ffab0f01679c4ced7de2929a77971fe0fa170323ff637932\"\n      },\n      \"level\": \"full current consumer-interface text\"\n    }\n  ],\n  \"roles\": {\n    \"executor\": \"/root\",\n    \"verifier\": \"/root/awm_intake_verifier, current supply requested, formal P1 task not yet sent\",\n    \"sole_recorder\": \"/root/awm_recorder, current supply requested\",\n    \"arbiter\": \"user\"\n  },\n  \"limits\": \"Original external methods read only, no body copied into product repository. Same AI/history and no external immutable Git anchor retained. Method load is not P1 acceptance.\"\n}\n\nALLOWED_ORIGINAL docs/plans/2026-12-kernel-process-upgrade/artifacts/s4-share-return-request.md\n# S4.05 有界设计回补请求（待维护者决定）\n\n本件只补“资产出站分享时，允许披露哪些精确字节，由谁作出决定，执行入口如何核对”。不重做统一过程图或已接受质量/选择/激活机制，不删除原S4.05/O13义务。当前原计划仍未全部完成，S4出口未送批。\n\n依据：[独立规范供料核定](s4-share-supply-assessment.json)已核原MC4、domain transport、S4、原消费者四源，指出隐私义务明确而可信公开许可输入/判断依据缺失。该件没有读产品，也不是产品复核波。[具体问题](s4-share-supply-question.md)保留原文和两条供讨论方向。\n\n## 推荐回补的需求边界\n\n- 资产质量/被允许选用/本次允许披露是不同决定。采用或常设计划skip不能代替分享许可。\n- 完整预览最终实际传输的规范Bundle2字节及其全部字段、发送者声明和身份；不能只展示摘要/正文、排除provenance，或用“省附件”证明隐私。\n- 披露许可须来自实际用户输入/明确可信宿主来源，绑定这一份最终表示；最终Bundle全部字节变化后原决定失效。SHA只能绑定表示，不能证明用户阅读/拥有披露权或内容不敏感。\n- 现有读取grant独立满足，原local引用只能在已有明确权限下转换；允许读取不自动允许外发。不得根据一段hash/Package.cites遍历整个Task或未来流。\n- 仍需明确哪些内容必须机械拒绝、哪些判断由宿主/用户承担，以及检查失败/权限缺失/超限的有界拒绝与恢复。有限凭据扫描不得冒充私人语义的全量识别。\n- 默认不携带Task原文、附件、其他profile或viewer凭据；不会因为用户批准某个包而自动扩展附件/源流。分享文件/真正向他人发送/发布继续区分，不新增外发权限。\n- 原Package2/Profile/evidence id与唯一Codec、来源/传输/Bundle/本地身份、导入candidate/base/version和原子去重保持，除非设计比较明确证明必须修改。不能用额外数据库/可变隐私状态拼出新权威。\n\n## 供比较的实现方向（尚未选定）\n\n1. 推荐研究：一次明确的、精确表示绑定的分享审阅，经可信宿主转交用户决定；与既有合作式用户输入边界一致，并声明不能证明人类真实阅读。究竟采用宿主前置流程、命令载体或新的类型/事实，须比较后确定，不能先写字段。\n2. 只允许已有明确公开依据的外部资产：须定义可信公开依据和判定；只能作为显式裁剪/阶段限制，不能声称满足原本地证据便携分享完整义务。\n3. 完全自动的自由文字隐私判定：须有充分真实依据及可审计错误界限；简单关键词或模型自报不足以承担“全字段无私人内容”的保证。\n\n## 流程和受影响面\n\n请维护者确认推荐的回补边界/方向。按已采用FDP对这一局部概念问题完成定形、供料、结构、检验和收口；新语义未获采用前不进入该部分实现。\n后续精确方案若改变字段/授权/约束，按[S4 §4](mechanical-v4/S4.md)拉回MC4、command/domain、S4、host/learning/分享消费者及实际受影响的汇合和判据，分别复核/裁定后恢复该部分执行。当前不预报“零影响”。原任务其余定义明确步骤继续实施与自检。\n\nexecutor仍/root，独立产品岗仍/awm_intake_verifier，唯一recorder仍/awm_recorder，裁定=维护者。其选择不在此擅改；任何FDP阶段实际复核派任及加载按原方法落实，同AI/自身历史和有限样本局限继续。不以本提案/散列/单次供料核定代替设计采用、产品验收或用户门。\n\nRECORDER_SUPPLY_KEYS ['artifact_type', 'unit_identity', 'role', 'recorded_at_utc', 'current_supply_available', 'status', 'context', 'roles', 'FDP_loading', 'AWM_loading', 'recording_interface_binding', 'three_axes', 'actual_current_tools', 'capability_floor', 'write_domain', 'records_before_and_after', 'all_five_records_unchanged', 'prior_stage_identity_only_preserved', 'prior_stage_originals_unchanged', 'next_expected_sources', 'no_approval_or_stage_result_transcribed_here', 'limits', 'python_actual', 'model_version']\nRECORDER_METADATA unit_identity \"/root/awm_recorder\"\nRECORDER_METADATA role \"same original user-selected sole independent recorder, no new seat or agent\"\nRECORDER_METADATA current_supply_available true\nRECORDER_METADATA status \"available for bounded local-design source transcription after precise approval reception/P1 task/actual artifacts and frozen inputs are supplied; this action supplies metadata only\"\nRECORDER_METADATA roles {\"executor\": \"/root\", \"verifier\": \"/root/awm_intake_verifier\", \"sole_recorder\": \"/root/awm_recorder\", \"arbiter\": \"user\", \"appointment\": \"original user-selected seats retained, selection authority user\"}\nRECORDER_METADATA limits [\"User local backfill start is not final privacy rule/interface adoption, P1/P2 or other stage exit, S4 product completion/sharing permission or S4 user gate\", \"Product code and current outbound guard not read or changed by recorder; existing stage403 source-bound failures/deltas/norm shortage preserved, no new product review or score\", \"No new disclosure schema/algorithm/confirmation parameter, privacy classification or design choice proposed or adopted by recorder\", \"No five canonical record mutation or invented phase/termination/zero-defect/closure conclusion in this supply-only action\", \"No S5/S6/product implementation/install/environment/SDK/SQL/browser/HTTP/model/AI/businessdata/Gitcommitpushrelease/newagent or sibling/external writes\", \"No private method body or machine absolute source path copied into this artifact; references contain identity/loading provenance only\"]\n",
+      "occurred_at_utc": null,
+      "occurred_time_limit": "host tool UTC start/end not independently captured; preserve actual chunk/duration and command output timestamps when present"
+    },
+    {
+      "purpose": "Early own P1 three report skeletons with current admitted identity and explicit pending semantics/gate, not defaultpass",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,datetime\nb=Path('docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence');stamp=datetime.datetime.now(datetime.UTC).isoformat();d={'object':'AFKG-SH-P1 v1','review':'R1','unit_identity':'/root/awm_intake_verifier','status':'in_progress_no_initial_judgment','recorded_at_utc':stamp,'input_manifest_sha256':'e7fde5c2068aa376519143b859f9a6a12092c14ac792ce32b79ca1b66c1da87d','source_count':19,'source_snapshot_identity_matches':True,'object_sha256':'c93d6c2d5013a881060e43ef97c9ae02bd712baa0d582a4c05047d4bf4380e2d','user_P1_gate':'pending','P2_entered':False,'product_review':False,'next':'Independent originalnorm/requirement semantic and adversarial trace check still in progress; no inherited oldpass.'}\nfor name,value in [('p1-review-r1.json',d),('p1-review-r1-tools.json',{'status':'in_progress_tool_ledger_not_final','input_manifest_sha256':d['input_manifest_sha256'],'original_method_private_bodies_not_copied':True})]:\n f=b/name\n with f.open('x') as z:json.dump(value,z,ensure_ascii=False,indent=2);z.write('\\n')\n f.chmod(0o600)\nf=b/'p1-review-r1.md'\nwith f.open('x') as z:z.write('# AFKG-SH-P1 v1 · R1 独立核验（进行中）\\n\\n19件现源/快照身份已吻合；当前独立核原规范及C/F2，不预设通过。P1用户门待裁定，未进入P2或产品验收。\\n')\nf.chmod(0o600);print('OWN_REPORT_SKELETONS_CREATED_NO_JUDGMENT')\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "chunk_id": "fb4a31",
+      "wall_time_seconds": 0.00002604,
+      "exit_code": 0,
+      "original_token_count": 11,
+      "output": "OWN_REPORT_SKELETONS_CREATED_NO_JUDGMENT\n",
+      "occurred_at_utc": null,
+      "occurred_time_limit": "host tool UTC start/end not independently captured; preserve actual chunk/duration and command output timestamps when present"
+    },
+    {
+      "purpose": "Original normative C/F2 semantic countercheck: MC4sharing, S4failure, originalconsumer4.2-4.4 and acceptedP3scope/6/7 only",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport re\np=Path('docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4')\nfor f,sections in [(p/'contracts.md',{'5'}),(p/'S4.md',{'4'}),(Path('docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md'),{'1','6','7'})]:\n print('NORM',str(f));active=False\n for i,l in enumerate(f.read_text().splitlines(),1):\n  if re.match(r'^## ',l):\n   m=re.match(r'^## ([0-9]+)',l);active=bool(m and m.group(1) in sections)\n  if active:print(str(i)+': '+l)\nf=Path('docs/optimization/2026-12-kernel-process-upgrade/consumers.md');print('NORM',f);active=False\nfor i,l in enumerate(f.read_text().splitlines(),1):\n if re.match(r'^#{1,3} ',l):\n  if l.startswith('### '):active=bool(re.match(r'^### 4\\.[234](?:\\s|\\b)',l))\n  else:active=False\n if active:print(str(i)+': '+l)\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "chunk_id": "842965",
+      "wall_time_seconds": 0.000020832,
+      "exit_code": 0,
+      "original_token_count": 4470,
+      "output": "NORM docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md\n169: ## 5. 资产、来源及分享\n170: \n171: Package格式2保留name/scope/kind/summary/tags/content/evidence/version/base和原可选applicability/dependencies/invalidation字段；\n172: 类型/计数/名称等沿既有值校验，format固定2。scope仍personal/team，不是账号权限。\n173: evidence是带id的封闭联合：external=`{id,type:\"external\",source,note}`；local=`{id,type:\"local\",records:[RecordRef],note}`。\n174: 所有local引用由唯一PackageCodec正规化关系/核原字节；不可解析/越权引用不得以文本声明冒充本地可信关系。\n175: profile.content=`{format:1,entries:[...]}`，entry有key/guidance/applicability/evidence_ids/nature，\n176: nature为recommendation或standing_user_instruction；evidence_ids必须属于本包且local可解析，结构通过不等于语义有效/已获用户激活。\n177: \n178: Library质量candidate/验证/trial/stable/retired与选择enable/disable及条目activation/revoke是不同事实。\n179: family目标是scope/name，version目标是精确package ref；条目激活固定精确已采用Package和entry_key、真实用户来源/future_tasks/plan_confirmation值及原控制前提。\n180: created只在仍adopted/selectable、存在本地明确激活、适用无冲突时固定初始skip来源；否则默认确认，task require优先。\n181: 导入/新版本不继承激活，停用阻断未来选择/已固定历史不被删，重新enable不重建已撤销激活。\n182: 共享底座S3先于学习source/child，S4补其余质量/选择/身份并回验S2非空创建，不固定返回空库。\n183: \n184: 便携bundle格式2为`{format:2,source_ref:H,ref:H,package:<Package2>}`：source_ref是发送者原canonical包身份，\n185: ref是实际传输package的规范字节摘要，逐字核验；两者不能混称。source_ref只是一项发送者来源声明，不是接收者已证明的包或质量。\n186: 外部证据包无需改值时两摘要相同；有本地证据时，唯一PackageCodec按以下确定转换，不改变发送端原Package/质量/选择/激活：\n187: \n188: 1. 用发送者现有可信grant解析每个local条目的全部精确RecordRefs，并核原Package/证据id及其字节；没有该权限或来源缺损先拒绝。\n189: 2. 保留该条目的id与note，将type变为external、移去records；source取UTF-8规范JSON字符串，封闭描述符为\n190:    `{format:1,claim:\"sender-declared\",package_ref:source_ref,evidence_id:NAME,record_refs:[RecordRef],content_refs:[H],locally_verifiable:false}`。\n191:    record_refs按规范字节排序/去重，仅作发送者声明文本，不登记成本地图关系；content_refs仅为这些获准记录直接登记的blob值身份，\n192:    按规范顺序去重，不遍历原始Task/共享批/未来流，不将hash视为读权限。没有直接blob则空数组，不编造内容；原证据note也仍是发送者声明。\n193: 3. 其余包字段、profile.content及evidence id完全保持，原内容字节和身份不因转换漂移；转换后的包有新ref，\n194:    原version/base只作为该传输值的发送者谱系保留，不谎称新ref已继承原本地质量，也不无痕写回原包。\n195: 4. 导出前核所有实际传输字段（含name/summary/content/provenance/note/描述符/依赖/base等），仅分享用户明确请求的资产；\n196:    默认不夹带Task原文/附件/ProcessFrame/私人profile/viewer凭据，不因省附件就宣称隐私已证。\n197:    有私人文字/不允许公开的来源身份/超原字段或总量预算则拒绝，不静默删改后保留旧摘要；可另提出明确新候选供本地验证再分享。\n198: \n199: 接收端先完整核bundle字段/摘要/Package2结构及全部evidence/profile引用，传输包只允许external证据；\n200: 未转换的foreign local仍拒绝。sender-declared描述符只是不可本地核验的来源文字，不能自动解引用、扩大grant或升格成本地证据。\n201: 发送方身份/来源真实性并未由摘要证明；界面和候选说明保留来源/限界，不产空白“验证通过”。\n202: 导入仍走既有本地propose语义：保留实际传输的内容/条目/evidence及可选任务知识字段，\n203: 在同一Library前态用本地当前family质量头作为base、该family已发生最大version+1构造新的canonical Package2候选；\n204: 不将发送者base写成本地base关系，不拿外部version冒充本地顺序。仅format/version/base因本地构造确定变化，\n205: 发送者原source_ref、传输ref和完整bundle_ref存入新asset.package的import_source，三者与本地candidate ref分列；\n206: bundle_ref为本地不可变内容根，原外部声明可追溯，绝不声称四种身份相同。新候选仍须精确本地验证/采用，无激活继承。\n207: 若传输ref已是本地同值Package，返回该既有ref并保留原质量；否则以Library owner内的精确transport ref查询已封存import_source映射，\n208: 已有映射返回原本地候选ref，不重建版本/重置质量/激活。新导入映射随candidate在一次Commit封存，竞争只允许一个，\n209: 投影可由图重建；需要rebase时另走明确的新候选动作并重新验证，不能用重复import暗中刷新base。\n210: \nNORM docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md\n32: ## 4. 失败、恢复与责任\n33: \n34: 任一步缺资料/工具/授权、输入身份漂移、结果失败或unknown，保留原回执并停对应工作件；不继续下游、不默认通过。\n35: 实现偏差按原规格修复并独立重验；若需改字段/版本/约束，先修订MC及影响片并重过相关门/汇合；权限/一致性/语义新选择回FDP，技术候选变更回技术门。\n36: 无法取得实际平台/浏览器/模型证据只记未执行/范围，缺必需出口阻片门或相应接受，不靠mock/旧数据/自动降级抹平。\n37: 主库已提交而展示/导出/记录后续失败，保留事实/原Call/未知，禁止盲重做外部效果。恢复从原源/新home/已核cut，不重置业务旧库或原设计。\n38: 发现机械化按原AWM分类处置，B-IN/B-PL和两技术观察各依共同清单持续承接；未实现检查件不记完成。\n39: \nNORM docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md\n8: ## 1. 统一到哪一层\n9: \n10: 计划、意图步骤、约定、调用、观测、成果、检查、用户输入和资产事实，都以有类型记录和关系进入同一模型。\n11: 实际发生的事件也是记录；当前任务/计划/资产头是从已提交事实读取的头选择，不另存一套独立领域State作为第二权威。\n12: 领域视图负责解释不同类型的含义，不把所有节点套上统一的“未开始/完成”状态。\n13: \n14: ```mermaid\n15: flowchart TD\n16:     C[合法领域命令] --> D[领域规则：生成完整变更]\n17:     D --> K[共同机制：核前提／类型／关系／权限，原子提交]\n18:     K --> J[唯一持久事实：提交中的记录、关系及头变更]\n19:     J --> Q[获准切面上的统一读取与领域视图]\n20:     Q --> V[文本／过程图／回执／问题／学习]\n21:     Q --> C\n22: ```\n23: \n24: 图是内核对象语言，不只是界面翻译。历史日志中的负载本身就是这一语言的记录/关系，\n25: 没有“先重放另一套领域对象树，再分别把它翻成图”的持久化路径。\n26: 物理上继续用SQLite事务与不可变内容；节点/边/头索引是提交记录的可重建索引，不取得独立写入权。\n27: 不采购图数据库、通用规则引擎或工作流执行器。\n28: \n184: ## 6. 领域决定使用同一图，但含义分别定义\n185: \n186: | 领域 | 用同一模型表达 | 保持的判据 |\n187: |---|---|---|\n188: | 用户输入与问题 | 输入/问题/撤回/替换发生有精确节点；replies_to及头变更在同批 | context可无reply_to且保留pending；历史答复不清除新问题；撤回不等于用户回答 |\n189: | 计划确认 | 内容目标为Agreement/Plan精确引用，控制epoch为创建或最近task级skip/require发生引用 | accept/skip brief不推进控制锚；task skip/require推进；所有新决定核原epoch，不自动刷新旧指令 |\n190: | 消息幂等 | 用户message_id与完整规范输入在task范围绑定原提交事实 | 同id同输入先返回原事实并说明当前效力；不同输入拒绝，不把所有工具包装成恰好一次 |\n191: | WorkContext | Call的固定角色关系＝Agreement/Plan/Intent/回应依据；不另存一张上下文表 | 所有新work先核expected_context再固定；晚到Observation保留原Call，不能挂新头 |\n192: | 新work准入 | 同一TaskView/policy供next与所有命令消费 | 开放、refined、适用Plan、确认满足/有效skip、无pending；权限/预算/具体目标另核 |\n193: | context/work能力 | 冻结Capability定义给出admission，Call记录定义引用 | context仅read且不产生formal outputs，file.capture仍work；读名称不绕过终态 |\n194: | 接续/关闭 | Observation与outcome是不同事实，当前execution integrity单列 | 已开始结果仍可接收；开放任务中精确reconciler可恢复；关闭不新启调用；partial/failed/cancelled诚实结束 |\n195: | 检查/交付 | Review链接精确Agreement/准则/成员/快照/证据/producer，当前适用性为共同规则 | 保留未处置失败、checker identity及导出观察；complete核既有全部条件与声明/确认条件 |\n196: | 资产/经验 | Package/验证/采用/选择/用户激活等均为图中不同事实，头按各自规则变更 | 采用不产生future_tasks用户决定；精确本地激活＋可选择＋适用＋无冲突才能形成初始策略 |\n197: \n198: 常设策略应用在Task创建时固定源激活/精确资产条目，本任务require优先，Library后来的改变不倒写历史。\n199: 家族/版本停用阻断新选择，导入/新版本不继承激活，重新enable不重建已撤销决定。\n200: 任务与Library共用存储/引用/读取机制，知识质量和用户允许应用仍由各自领域policy解释；没有第二记忆库。\n201: \n202: ## 7. 消费、安全与历史\n203: \n204: 所有消费者读取同一精确Record/Relation与定义；TaskView/LibraryView是当前cut上的纯查询，不是第二份可修改进度。\n205: 过程帧仍含format/cut/nodes/relations/coverage/完整性结果；快照/历史与当前checker/外部导出观察分别表示。\n206: 跨范围cut在一次获准读取事务内固定，并满足依赖闭合；游标绑定cut/查询/grant/格式，范围不全时诚实声明coverage。\n207: 对纳入的历史检查前序/序号/锚唯一，并闭合共享写入Commit、已固定读取前提及外部Ref出生批依赖。\n208: 请求已明确给出的范围头必须包含所有所需前缀，矛盾即拒绝，不能默默推进用户选定的历史头。\n209: 内部补充范围仅扩至所需最小历史前缀，按已访问集合有界核验，不无端纳入它的后来当前头；缺失/分叉/耗尽预算即明确不可用或局部覆盖。\n210: 该闭合约束同一状态cut，不禁止引用旧事实；对比不同历史状态分别标明cut/frame，不伪装一个一致切面。\n211: 备份/恢复固定管理范围的完整Commit/范围头清单及闭包，核全部参与关系后才接受。\n212: 没有外部锚时本机hash仍不能检测整段历史回滚；不新增可信时钟/云见证或恶意宿主防护承诺。\n213: \n214: 引用可解析不授予披露权。GraphRead范围由可信入口及原输入/固定资产规则供应，不因basis/依赖或图可达而扩张。\n215: 捕获source_document只授权那个固定快照，不授权原Task后来的历史；裁剪不隐藏当前范围内已知问题。\n216: 诊断仍是普通Call/模型报告，不能新增根因裁判或靠responds_to解除失败。\n217: 学习来源与child创建保持原子，分享默认不携带任务、附件、私人profile或viewer凭据。\n218: \n219: 本地浏览器只读、文本降级、启动/鉴权/Host-Origin/安全文本sink/私有描述符/短期能力/单调租期及无客户端退出，\n220: 继续采用[原消费者设计 §2](../../consumers.md)的边界；本次改变其读取来源为统一图，不增加窗口写入口。\n221: HTTP/布局精确采购仍是实施前义务，没有安装新依赖或运行服务。\n222: \nNORM docs/optimization/2026-12-kernel-process-upgrade/consumers.md\n139: ### 4.2 身份卡作为经验视图\n140: \n141: 稳定称谓/职责/能力来自已安装 skill 的公开定义；个人偏好与可复用方法来自已采用的资产；\n142: 当前任务要求来自约定和用户新输入。分别展示来源与作用域，不生成一个隐藏的常驻人格档案。\n143: profile 内容采用独立格式版本的结构化条目，每项有 key、guidance、applicability、evidence_ids 和\n144: 性质标记 recommendation 或 standing_user_instruction；key只用于包内指称，不扩成核心业务分类表。\n145: 包内 evidence 采用带 id 的 local/external 联合类型：local 含 RecordRefs，external 含声明出处文字；\n146: evidence_ids 必须指向本包实际存在的来源条目，本地引用采用前可解析。\n147: 结构校验不验证自然语言偏好有效，asset-fitness 仍须判断适用性与证据。\n148: 具体任务方法仍放 workflow/guide，\n149: 强制要求仍走现有 governance/协议约束，profile不能成为权限或政策后门。\n150: 同一主题的个人/团队偏好冲突须显式给出选择依据，当前明确任务要求优先；\n151: 无法消解的 consequential 冲突向用户提问，不按检索分数擅自定优先级。\n152: \n153: 第一版身份卡展示“当前采用并允许选择的经验”与“本任务实际固定的资产”两个面。\n154: 它不宣称能读取宿主内部记忆、了解用户心理或在其他设备自动同步。\n155: 持久交互偏好由有来源的 profile 经验证后采用；本任务的方案跳过决定不自动升级为持久偏好。\n156: 推测得到的“用户喜欢少确认”只能是 recommendation，不能自动跳过方案等待。\n157: standing_user_instruction描述及asset-fitness通过也不能单独产生未来任务免确认效力。\n158: 在Library既有用户选择生命周期中，另明确记录对精确已采用条目的常设交互选择：\n159: 实际用户输入、future_tasks范围、plan_confirmation的值及控制前提；它不是模型候选/验证/采用动作。\n160: 仅当精确资产版本仍被采用且可选择、有该条目的当前明确本地用户激活、适用且无冲突，才继承skip；\n161: 缺项默认等待。一次task级skip或普通文字不能由候选内容升级成future_tasks激活。\n162: 导入/采用新版本不继承旧激活；停用家族/版本阻断未来应用；重新启用选择不重建已明确撤销的常设决定。\n163: 知识质量与用户允许应用在同一Library中各有来源，不另设配置/记忆库。\n164: 新任务created固定实际应用的用户选择锚和精确资产条目，不借answer伪造本次确认，也不随当前头改写。\n165: 界面说明本次按哪项用户选择跳过审阅，并可用require即时恢复；来源转述仍处于合作式信任边界。\n166: 这不批准任务的新目标、effect或外部动作；其他权限边界仍独立满足。\n167: \n168: ### 4.3 采用与允许选择分开，停用不另造记忆库\n169: \n170: 现有 retire 单个版本可能露出旧头，不能承诺“停用整个偏好”只靠退役最新版完成。\n171: 在 Library 原有生命周期中增加有来源的选择决定，目标为精确版本或 `{scope, name}` 家族，\n172: 决定为 enable/disable。默认未禁用；家族 disable 后即便产生新采用版本也不自行解除。\n173: 查询、检索、身份卡和新的普通资产选择共用一处有效选择函数；历史固定引用仍可读取。\n174: asset.read 对新任务的新选择同样检查该函数，不能通过已知 ref 绕过停用；\n175: 任务已固定/已纳入约定的来源可继续读取。管理性查看原包不等于重新选择它影响任务。\n176: \n177: 这是资产库的通用选择职责，不进入任务内核，也不另设用户配置文件。\n178: 选择决定记录实际用户指令及来源；直接停用是管理既有选择权，不是把新知识免验证地采用。\n179: 重新启用也需要明确决定。采用候选仍必须满足原有验证规则，不能用选择开关绕过。\n180: 库外的内核政策不可停用，已固定在任务约定中的治理要求不能因库选择变化静默解除。\n181: \n182: 对当前任务的即时纠正沿 answer/context 或 require 落账；停用影响后续选择，\n183: 不回写已创建任务的初始策略。用户要求当前也停止时，宿主明确转发该任务的覆盖决定，\n184: 不能只停用未来选择却声称当前决定已撤销。\n185: 历史输出和固定来源不被抹除。严格删除、外部副本和备份清除不属于退役/停用保证，界面不得混称。\n186: \n187: ### 4.4 便携分享\n188: \n189: 默认只导出用户请求分享的资产，不附带任务事件、原附件、ProcessFrame、viewer令牌或私人profile。\n190: 本地类型化证据跨库不能冒充对方可验证的本地事实：导出时明确转为发送者声明的来源描述，\n191: 保留内容身份与限界，导入仍是待本地验证候选。对方无法解析的来源必须标为不可本地核验，不能伪造空白通过。\n192: 分享前核对包内 provenance 文字也可能含私人资料，不能只检查结构化附件是否被省略。\n193: \n",
+      "occurred_at_utc": null,
+      "occurred_time_limit": "host tool UTC start/end not independently captured; preserve actual chunk/duration and command output timestamps when present"
+    },
+    {
+      "purpose": "Current finite input codec/value facts and command/domain/resource/read/trust source semantics without running product or reading producer results",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,re\np=Path('docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4')\nd=json.loads((p/'domain-fields.json').read_text());print('DOMAIN_TRANSPORT',json.dumps(d['package_transport_codec'],ensure_ascii=False,indent=2))\nd=json.loads((p/'command-fields.json').read_text());print('COMMAND_KEYS',list(d))\ndef scan(x,path):\n if isinstance(x,dict):\n  for k,v in x.items():\n   q=path+'/'+k\n   if any(z in k.lower() for z in ['export','import','activate','choice','share']):print('COMMAND_SELECTED',q,json.dumps(v,ensure_ascii=False))\n   else:scan(v,q)\n elif isinstance(x,list):\n  for i,v in enumerate(x):scan(v,path+'/'+str(i))\nscan(d,'')\nprint('RESOURCES_FULL',(p/'resources.json').read_text())\nr=json.loads((p/'read-contract.json').read_text());print('RC2_TOP_KEYS',list(r))\nf=Path('docs/guides/architecture.md');lines=f.read_text().splitlines();hits=set()\nfor i,l in enumerate(lines):\n if any(z in l.lower() for z in ['信任','宿主','sharing','分享','权限','passive','被动']):hits.update(range(max(1,i-2),min(len(lines),i+5)+1))\nprint('CURRENT_ARCH_TRUST_RANGES')\nfor i in sorted(hits):print(str(i)+': '+lines[i-1])\nf=Path('skills/fairy/scripts/astrofairy/_package_codec.py');print('ADMITTED_CODEC_FACTS')\nfor i,l in enumerate(f.read_text().splitlines(),1):\n if i<=248:print(str(i)+': '+l)\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "chunk_id": "e751d7",
+      "wall_time_seconds": 0.00002604,
+      "exit_code": 0,
+      "original_token_count": 4441,
+      "output": "DOMAIN_TRANSPORT {\n  \"bundle\": \"{format:2,source_ref:H,ref:H,package:Package2(external evidence only)}\",\n  \"sender_declaration\": \"external.source canonical JSON text {format:1,claim:sender-declared,package_ref:H,evidence_id:NAME,record_refs:[RecordRef],content_refs:[H],locally_verifiable:false}; explicit text, no graph roles or grants\",\n  \"identity\": \"contracts.md §5; content/entry/evidence ids preserved, transformed transport hash recalculated, local candidate version/base generated from local prestate; original/transport/bundle/local identities recorded separately\",\n  \"privacy\": \"all transferred fields reviewed under explicit sharing request; reject private/unapproved/over-budget output, never silently redact under old ref\",\n  \"dedup\": \"existing exact local package value first; otherwise existing immutable import_source.transport_ref mapping; no fresh candidate/quality/activation on replay\"\n}\nCOMMAND_KEYS ['format', 'spec', 'task_commands', 'additional_adapters', 'unknown_fields', 'reference_shapes', 'plan_patch', 'input_identity', 'decision_target_shapes']\nCOMMAND_SELECTED /additional_adapters/assets.choice {\"required\": [\"target\", \"decision\", \"text\", \"expected_control\"], \"optional\": [\"message_id\"], \"precondition\": \"exact family(scope/name) or version(package_ref) target, enable/disable with user source; adopted/quality not bypassed\"}\nCOMMAND_SELECTED /additional_adapters/assets.activate {\"required\": [\"package\", \"entry_key\", \"decision\", \"value\", \"text\", \"expected_control\"], \"optional\": [\"message_id\"], \"precondition\": \"exact adopted selectable profile entry, future_tasks scope, local user source; activation/revoke not candidate content\"}\nRESOURCES_FULL {\n  \"format\": 1,\n  \"status\": \"proposed implementation engineering bounds; no measured SLO\",\n  \"approved_graph_limits_source\": \"docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/limits.json\",\n  \"approved_graph_limits_policy\": \"Consume all11 existing named fields once in _limits; do not restate here. Inherited _limits values stay unless explicitly listed below.\",\n  \"viewer\": {\n    \"plan_items\": 256,\n    \"call_link_refs\": 128,\n    \"node_page_default\": 50,\n    \"node_page_max\": 200,\n    \"relation_page_default\": 100,\n    \"relation_page_max\": 400,\n    \"label_characters\": 160,\n    \"read_deadline_seconds\": 5,\n    \"frame_deadline_seconds\": 30,\n    \"poll_seconds\": 2,\n    \"poll_backoff_seconds\": 15,\n    \"idle_exit_seconds\": 300,\n    \"max_clients\": 32,\n    \"lease_seconds\": 30,\n    \"heartbeat_seconds\": 10,\n    \"watchdog_tick_seconds\": 0.25,\n    \"shutdown_grace_seconds\": 2,\n    \"cut_descriptor_cache_entries\": 64,\n    \"query_roots_max\": 128,\n    \"query_depth_max\": 64\n  },\n  \"http\": {\n    \"host\": \"127.0.0.1\",\n    \"port\": 0,\n    \"threads\": 4,\n    \"connection_limit\": 64,\n    \"backlog\": 64,\n    \"cleanup_interval\": 1,\n    \"channel_timeout\": 15,\n    \"max_request_header_size\": 16384,\n    \"max_request_body_size\": 16384,\n    \"channel_request_lookahead\": 0,\n    \"clear_untrusted_proxy_headers\": true,\n    \"expose_tracebacks\": false,\n    \"log_socket_errors\": false,\n    \"inbuf_overflow\": 16384,\n    \"outbuf_overflow\": 1048576,\n    \"outbuf_high_watermark\": 1048576,\n    \"max_query_bytes\": 4096,\n    \"max_path_bytes\": 256,\n    \"max_data_response_bytes\": 1048576\n  },\n  \"semantics\": \"Strict route layer rejects bodies except bounded control/register; data requests cannot allocate scopes/leases implicitly.32 clients with bounded connections and4 workers do not establish throughput/lock/latency guarantees. monotonic supervisor starts graceful close before idle deadline and permits only own read-only viewer to terminate at bound, irrespective of workers/wall clock. Record actual scheduling jitter; no OS hard real-time claim.\",\n  \"failures\": \"New oversized mutation rejected atomically. Read exhausted explicit unavailable/partial coverage, never skip integrity or disclose proof-closure scopes. Observation record failure preserves original Call unresolved/unknown and does not retry effect.\",\n  \"test_tool_supply\": {\n    \"command_timeout_source\": \"existing LIMITS.install_timeout_seconds (600s)\",\n    \"browser_download_bytes\": 536870912,\n    \"browser_cache_bytes\": 2147483648,\n    \"scope\": \"explicit future approved isolated project cache only; stop and retain partial evidence on resource excess; no system package install or global env mutation\",\n    \"limits\": \"Engineering preparation ceilings, not actual artifact size or throughput measurements\"\n  }\n}\n\nRC2_TOP_KEYS ['format', 'spec', 'notation', 'python', 'query_union', 'cut_request', 'public_cut', 'frame', 'safe_record', 'coverage', 'integrity', 'cursor', 'assessment', 'document_handle', 'derived_cache', 'http', 'required_tests', 'label_fields', 'label_fallback']\nCURRENT_ARCH_TRUST_RANGES\n155: asset reads pin their package on the Call before invoking a handler. Old pins remain readable after\n156: selection changes. LibraryView supplies one selectable rule; retrieval and identity consume verified\n157: GraphRead cuts. Imported bundles preserve external claims and atomically deduplicate transport identity;\n158: local candidate version/base and quality remain local. Outbound sharing is still refused because its\n159: field-level disclosure contract is incomplete. Whole integration acceptance remains pending.\n160: \n161: Current formats are store11/protocol12/packet3/receipt3/model1/backup2. Unsupported existing stores and\n162: old interfaces are refused; no migrations, aliases or dual authority paths are maintained during\nADMITTED_CODEC_FACTS\n1: from __future__ import annotations\n2: \n3: from copy import deepcopy\n4: from typing import TYPE_CHECKING, Any\n5: \n6: from astrofairy._contracts import (\n7:     NAME,\n8:     canonical,\n9:     content_ref,\n10:     digest,\n11:     integer,\n12:     object_value,\n13:     parse_json,\n14:     strings,\n15:     text_value,\n16: )\n17: from astrofairy._errors import FairyError\n18: from astrofairy._graph import RecordRef\n19: from astrofairy._limits import LIMITS\n20: \n21: if TYPE_CHECKING:\n22:     from collections.abc import Callable\n23: \n24: PACKAGE_FORMAT = 2\n25: BUNDLE_FORMAT = 2\n26: PROFILE_FORMAT = 1\n27: \n28: KINDS = frozenset({\"workflow\", \"guide\", \"profile\", \"case\", \"constraint\", \"tool-spec\"})\n29: _PROPOSAL_FIELDS = {\"name\", \"scope\", \"kind\", \"summary\", \"tags\", \"content\", \"evidence\"}\n30: _KNOWLEDGE_FIELDS = {\"applicability\", \"dependencies\", \"invalidation\"}\n31: \n32: \n33: def _fields(value: Any, required: set[str], optional: set[str] | None = None) -> dict[str, Any]:\n34:     body = object_value(value)\n35:     if required - body.keys() or body.keys() - required - (optional or set()):\n36:         raise FairyError(\"invalid\", \"Package fields do not match their closed contract\")\n37:     return body\n38: \n39: \n40: def _name(value: Any, label: str) -> str:\n41:     name = text_value(value, label)\n42:     if not NAME.fullmatch(name):\n43:         raise FairyError(\"invalid\", \"Package identifiers must be stable machine names\")\n44:     return name\n45: \n46: \n47: def _applicability(value: Any) -> dict[str, Any]:\n48:     body = _fields(value, set(), {\"use_when\", \"avoid_when\"})\n49:     return {key: strings(body[key], \"applicability condition\") for key in body}\n50: \n51: \n52: def _evidence(value: Any) -> list[dict[str, Any]]:\n53:     if not isinstance(value, list) or not value:\n54:         raise FairyError(\"invalid\", \"A package requires typed provenance evidence\")\n55:     result = []\n56:     seen: set[str] = set()\n57:     for raw in value:\n58:         item = object_value(raw)\n59:         kind = text_value(item.get(\"type\"), \"evidence type\")\n60:         if kind not in {\"external\", \"local\"}:\n61:             raise FairyError(\"invalid\", \"Evidence must be explicitly local or external\")\n62:         _fields(item, {\"id\", \"type\", \"note\", \"source\" if kind == \"external\" else \"records\"})\n63:         identity = _name(item[\"id\"], \"evidence id\")\n64:         if identity in seen:\n65:             raise FairyError(\"invalid\", \"Evidence ids must be unique within their package\")\n66:         seen.add(identity)\n67:         normalized: dict[str, Any] = {\n68:             \"id\": identity,\n69:             \"type\": kind,\n70:             \"note\": text_value(item[\"note\"], \"evidence note\"),\n71:         }\n72:         if kind == \"external\":\n73:             normalized[\"source\"] = text_value(item[\"source\"], \"external evidence source\")\n74:         else:\n75:             refs = item[\"records\"]\n76:             if not isinstance(refs, list) or not refs:\n77:                 raise FairyError(\"invalid\", \"Local evidence requires exact sealed record references\")\n78:             values = {canonical(RecordRef.parse(ref).value()): RecordRef.parse(ref).value() for ref in refs}\n79:             normalized[\"records\"] = [values[key] for key in sorted(values)]\n80:         result.append(normalized)\n81:     return result\n82: \n83: \n84: def _profile(value: Any, evidence: list[dict[str, Any]]) -> dict[str, Any]:\n85:     body = _fields(value, {\"format\", \"entries\"})\n86:     if (\n87:         type(body[\"format\"]) is not int\n88:         or body[\"format\"] != PROFILE_FORMAT\n89:         or not isinstance(body[\"entries\"], list)\n90:     ):\n91:         raise FairyError(\"invalid\", \"Profiles require structured format 1 entries\")\n92:     available = {item[\"id\"] for item in evidence}\n93:     keys: set[str] = set()\n94:     entries = []\n95:     for raw in body[\"entries\"]:\n96:         entry = _fields(raw, {\"key\", \"guidance\", \"applicability\", \"evidence_ids\", \"nature\"})\n97:         key = _name(entry[\"key\"], \"profile entry key\")\n98:         nature = text_value(entry[\"nature\"], \"profile instruction nature\")\n99:         if key in keys or nature not in {\"recommendation\", \"standing_user_instruction\"}:\n100:             raise FairyError(\"invalid\", \"Profile entry keys and instruction nature must be explicit\")\n101:         keys.add(key)\n102:         ids = strings(entry[\"evidence_ids\"], \"profile evidence id\")\n103:         if len(set(ids)) != len(ids) or not set(ids).issubset(available):\n104:             raise FairyError(\"invalid\", \"Profile evidence must name unique entries in the same package\")\n105:         entries.append(\n106:             {\n107:                 \"key\": key,\n108:                 \"guidance\": text_value(entry[\"guidance\"], \"profile guidance\", LIMITS.asset_content_bytes),\n109:                 \"applicability\": _applicability(entry[\"applicability\"]),\n110:                 \"evidence_ids\": ids,\n111:                 \"nature\": nature,\n112:             }\n113:         )\n114:     return {\"format\": PROFILE_FORMAT, \"entries\": entries}\n115: \n116: \n117: def proposal_value(value: Any) -> dict[str, Any]:\n118:     body = _fields(value, _PROPOSAL_FIELDS, _KNOWLEDGE_FIELDS)\n119:     if len(canonical(body)) > LIMITS.blob_bytes:\n120:         raise FairyError(\"limit\", \"Package proposal exceeds its canonical byte budget\")\n121:     scope = text_value(body[\"scope\"], \"package scope\")\n122:     kind = text_value(body[\"kind\"], \"package kind\")\n123:     if scope not in {\"personal\", \"team\"} or kind not in KINDS:\n124:         raise FairyError(\"invalid\", \"Invalid package scope or kind\")\n125:     evidence = _evidence(body[\"evidence\"])\n126:     content = body[\"content\"]\n127:     if kind == \"profile\":\n128:         content = _profile(content, evidence)\n129:     elif kind == \"workflow\":\n130:         workflow = object_value(content)\n131:         steps = workflow.get(\"steps\")\n132:         if not isinstance(steps, list) or not steps:\n133:             raise FairyError(\"invalid\", \"A workflow requires steps and completion conditions\")\n134:         for raw in steps:\n135:             step = object_value(raw)\n136:             text_value(step.get(\"instruction\"), \"workflow instruction\")\n137:             text_value(step.get(\"done\"), \"workflow completion condition\")\n138:     else:\n139:         content = text_value(content, \"package content\", LIMITS.asset_content_bytes)\n140:     result = {\n141:         \"name\": _name(body[\"name\"], \"package name\"),\n142:         \"scope\": scope,\n143:         \"kind\": kind,\n144:         \"summary\": text_value(body[\"summary\"], \"package summary\", LIMITS.asset_summary_bytes),\n145:         \"tags\": strings(body[\"tags\"], \"package tags\"),\n146:         \"content\": deepcopy(content),\n147:         \"evidence\": evidence,\n148:     }\n149:     if \"applicability\" in body:\n150:         applicability = _applicability(body[\"applicability\"])\n151:         if not any(applicability.values()):\n152:             raise FairyError(\"invalid\", \"Package applicability requires a condition\")\n153:         result[\"applicability\"] = applicability\n154:     for key in (\"dependencies\", \"invalidation\"):\n155:         if key in body:\n156:             result[key] = strings(body[key], \"package \" + key)\n157:     if len(canonical(result)) > LIMITS.blob_bytes:\n158:         raise FairyError(\"limit\", \"Package exceeds its canonical byte budget\")\n159:     return result\n160: \n161: \n162: def package_value(value: Any) -> dict[str, Any]:\n163:     body = _fields(value, _PROPOSAL_FIELDS | {\"format\", \"version\", \"base\"}, _KNOWLEDGE_FIELDS)\n164:     if type(body[\"format\"]) is not int or body[\"format\"] != PACKAGE_FORMAT:\n165:         raise FairyError(\"invalid\", \"Only canonical package format 2 is accepted\")\n166:     result = proposal_value({key: body[key] for key in body if key not in {\"format\", \"version\", \"base\"}})\n167:     result.update(\n168:         format=PACKAGE_FORMAT,\n169:         version=integer(body[\"version\"], \"package version\", 1),\n170:         base=None if body[\"base\"] is None else content_ref(body[\"base\"], \"package base\"),\n171:     )\n172:     if len(canonical(result)) > LIMITS.blob_bytes:\n173:         raise FairyError(\"limit\", \"Package exceeds its canonical byte budget\")\n174:     return result\n175: \n176: \n177: def local_references(package: dict[str, Any]) -> list[dict[str, str]]:\n178:     refs = {\n179:         canonical(reference): reference\n180:         for item in package[\"evidence\"]\n181:         if item[\"type\"] == \"local\"\n182:         for reference in item[\"records\"]\n183:     }\n184:     return [deepcopy(refs[key]) for key in sorted(refs)]\n185: \n186: \n187: def bundle_value(value: Any) -> dict[str, Any]:\n188:     body = _fields(value, {\"format\", \"source_ref\", \"ref\", \"package\"})\n189:     if type(body[\"format\"]) is not int or body[\"format\"] != BUNDLE_FORMAT:\n190:         raise FairyError(\"invalid\", \"Only portable bundle format 2 is accepted\")\n191:     package = package_value(body[\"package\"])\n192:     ref = content_ref(body[\"ref\"], \"transport package reference\")\n193:     if ref != digest(canonical(package)):\n194:         raise FairyError(\"integrity_failure\", \"Transported package differs from its canonical identity\")\n195:     if any(item[\"type\"] != \"external\" for item in package[\"evidence\"]):\n196:         raise FairyError(\"permission\", \"Portable packages cannot carry foreign local proof references\")\n197:     return {\n198:         \"format\": BUNDLE_FORMAT,\n199:         \"source_ref\": content_ref(body[\"source_ref\"]),\n200:         \"ref\": ref,\n201:         \"package\": package,\n202:     }\n203: \n204: \n205: def verify_package(\n206:     record: dict[str, Any],\n207:     relations: list[dict[str, Any]],\n208:     read: Callable[[str], bytes],\n209:     resolve: Callable[[dict[str, Any]], dict[str, Any]],\n210: ) -> None:\n211:     raw = read(record[\"value\"][\"package_ref\"])\n212:     package = package_value(parse_json(raw.decode(\"utf-8\")))\n213:     if raw != canonical(package) or package[\"scope\"] != record[\"owner\"].get(\"scope\"):\n214:         raise FairyError(\"integrity_failure\", \"Package bytes or scope disagree with their graph occurrence\")\n215:     declared = sorted(canonical(ref) for ref in local_references(package))\n216:     actual = sorted(canonical(item[\"target\"]) for item in relations if item[\"kind\"] == \"asset.package.cites\")\n217:     if actual != declared:\n218:         raise FairyError(\"integrity_failure\", \"Package local evidence disagrees with its typed relations\")\n219:     bases = [item[\"target\"] for item in relations if item[\"kind\"] == \"asset.package.base\"]\n220:     if package[\"base\"] is None:\n221:         if bases:\n222:             raise FairyError(\"integrity_failure\", \"A root package cannot declare a typed base\")\n223:     else:\n224:         if len(bases) != 1:\n225:             raise FairyError(\"integrity_failure\", \"A package base requires its exact typed occurrence\")\n226:         base = resolve(bases[0])\n227:         if base[\"value\"][\"package_ref\"] != package[\"base\"] or base[\"owner\"] != record[\"owner\"]:\n228:             raise FairyError(\"integrity_failure\", \"Package base value and occurrence disagree\")\n229:         prior = package_value(parse_json(read(package[\"base\"]).decode(\"utf-8\")))\n230:         if prior[\"name\"] != package[\"name\"] or prior[\"version\"] >= package[\"version\"]:\n231:             raise FairyError(\"integrity_failure\", \"Package lineage must advance within the same family\")\n232:     if record[\"value\"][\"origin\"] == \"imported\":\n233:         source = record[\"value\"][\"import_source\"]\n234:         encoded = read(source[\"bundle_ref\"])\n235:         bundle = bundle_value(parse_json(encoded.decode(\"utf-8\")))\n236:         if (\n237:             encoded != canonical(bundle)\n238:             or bundle[\"source_ref\"] != source[\"source_ref\"]\n239:             or bundle[\"ref\"] != source[\"transport_ref\"]\n240:         ):\n241:             raise FairyError(\n242:                 \"integrity_failure\", \"Imported package provenance disagrees with its preserved bundle\"\n243:             )\n244:         ignored = {\"format\", \"version\", \"base\"}\n245:         if {k: v for k, v in package.items() if k not in ignored} != {\n246:             k: v for k, v in bundle[\"package\"].items() if k not in ignored\n247:         }:\n248:             raise FairyError(\"integrity_failure\", \"Local candidate changed the transported task knowledge\")\n",
+      "occurred_at_utc": null,
+      "occurred_time_limit": "host tool UTC start/end not independently captured; preserve actual chunk/duration and command output timestamps when present"
+    },
+    {
+      "purpose": "Current recorder actual method/supply commitment metadata, full relevant English trust boundary source and RC2 read/cache/assessment constraints for independent reverse trace",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,re\nbase=Path('docs/optimization/2026-12-kernel-process-upgrade/share-disclosure');d=json.loads((base/'evidence/recorder-supply.json').read_text())\nfor k in ['FDP_loading','AWM_loading','capability_floor','recording_interface_binding','no_approval_or_stage_result_transcribed_here','actual_current_tools']:\n print('RECORDER_ALLOWED_LOADING_METADATA',k,json.dumps(d.get(k),ensure_ascii=False)[:10500])\nf=Path('docs/guides/architecture.md');ls=f.read_text().splitlines();selected=set()\nfor i,l in enumerate(ls):\n if any(x in l.lower() for x in ['trust','host','user','passive','privacy','disclos','sharing']):selected.update(range(max(1,i-2),min(len(ls),i+4)+1))\nprint('ARCH_TRUST_CURRENT')\nfor i in sorted(selected):print(str(i)+': '+ls[i-1])\np=Path('docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4');r=json.loads((p/'read-contract.json').read_text())\nfor k in ['document_handle','derived_cache','assessment','coverage']:\n print('RC2_RELEVANT',k,json.dumps(r.get(k),ensure_ascii=False))\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "chunk_id": "c8a197",
+      "wall_time_seconds": 0.000056767,
+      "exit_code": 0,
+      "original_token_count": 3997,
+      "output": "RECORDER_ALLOWED_LOADING_METADATA FDP_loading {\"version_checked\": \"v1.1.0 METHOD plus CHANGELOG top; carrier naming migration does not create a new method version\", \"fresh_complete_METHOD_read\": true, \"fresh_complete_SKILL_read\": true, \"sources\": [{\"document\": \".claude/skills/fdp/SKILL.md\", \"sha256\": \"7ee5c321a4d35e1bc64d40c842b2741ae4fa97cc2f22d7010c5ce6fca2254d2b\", \"bytes\": 9301, \"actual_current_read_level\": \"full104lines\", \"actual_read_chunks\": [\"3e6c9c:1-100\", \"87b22d:101-104\"], \"external_source_read_only\": true}, {\"document\": \".claude/skills/fdp/METHOD.md\", \"sha256\": \"42659d870d42cb5d77268dce92c17d42480f36773e677f590dc63d02404cd657\", \"bytes\": 33438, \"actual_current_read_level\": \"full285lines\", \"actual_read_chunks\": [\"87b22d:1-75\", \"f739bb:76-145\", \"9c2832:146-215\", \"8cc299:216-285\"], \"external_source_read_only\": true}, {\"document\": \".claude/skills/fdp/CHANGELOG.md\", \"sha256\": \"174f16b0f00f604b9df81d6b8d21e3434711ee90bd97297f979e032e74bef012\", \"bytes\": 8861, \"actual_current_read_level\": \"top1-55only, current version check\", \"actual_read_chunks\": [\"87b22d:1-55\"], \"external_source_read_only\": true}, {\"document\": \".claude/skills/fdp/REFERENCES.md\", \"sha256\": \"2a64b4fb15c3d379ffab0f01679c4ced7de2929a77971fe0fa170323ff637932\", \"bytes\": 1207, \"actual_current_read_level\": \"full24lines, consumer interface only\", \"actual_read_chunks\": [\"65756a:1-24\"], \"external_source_read_only\": true}], \"catalog_SKILL_and_original_SKILL_current_bytes_match\": true, \"not_loaded_or_not_performed\": [\"FDP independent REVIEW/FINDINGS branch not loaded or claimed by recorder; not acting as independent design reviewer\", \"No product or design solution validation, no stage criteria/outputs/frozen inputs accepted by supply alone\", \"No external authority procurement, new agent, product/tool/runtime test or implementation\"]}\nRECORDER_ALLOWED_LOADING_METADATA AWM_loading {\"record_format_family\": \"v0.2\", \"current_sources\": [{\"document\": \"CLAUDE.md\", \"sha256\": \"4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6\", \"bytes\": 45685, \"actual_current_read_level\": \"current SHA identity, plus selected AWM recorder/interface clauses65756a; retained original full/recovery/FORMATS actual-read trajectory, no new all-method full reread\", \"original_complete_read_trajectory_retained\": true}, {\"document\": \".claude/skills/awm/SKILL.md\", \"sha256\": \"bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297\", \"bytes\": 7866, \"actual_current_read_level\": \"current SHA identity, plus selected AWM recorder/interface clauses65756a; retained original full/recovery/FORMATS actual-read trajectory, no new all-method full reread\", \"original_complete_read_trajectory_retained\": true}, {\"document\": \".claude/skills/awm/PROTOCOL.md\", \"sha256\": \"811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06\", \"bytes\": 14511, \"actual_current_read_level\": \"current SHA identity, plus selected AWM recorder/interface clauses65756a; retained original full/recovery/FORMATS actual-read trajectory, no new all-method full reread\", \"original_complete_read_trajectory_retained\": true}, {\"document\": \".claude/skills/awm/FORMATS.md\", \"sha256\": \"f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce\", \"bytes\": 25477, \"actual_current_read_level\": \"current SHA identity, plus selected AWM recorder/interface clauses65756a; retained original full/recovery/FORMATS actual-read trajectory, no new all-method full reread\", \"original_complete_read_trajectory_retained\": true}], \"complete_original_read_lineage\": [{\"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-load.json\", \"sha256\": \"07356b2b9ba5b43707b26daa294ca995b0e5c18294b88102b207216c800c5dcf\", \"bytes\": 2766, \"current_read_level\": \"own metadata/identity, not old quality opinion rereview\"}, {\"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-recorder-recovery-load.json\", \"sha256\": \"01da4989ebf88a09460de2c9e41ee20dd90efff2f43e74b22314c095ade16f67\", \"bytes\": 8453, \"current_read_level\": \"own metadata/identity, not old quality opinion rereview\"}, {\"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/s4-recorder-supply.json\", \"sha256\": \"2a01876fc2c14c1bebecf63255032f0364c042d581e711a48f0741ed228f6a33\", \"bytes\": 9370, \"current_read_level\": \"own metadata/identity, not old quality opinion rereview\"}, {\"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-s4-progress-receipt.json\", \"sha256\": \"4c7e9f22c595b584c4cd5f85c3d73b6203ad884acaf3be98832360eb4a3b64ea\", \"bytes\": 43740, \"current_read_level\": \"own metadata/identity, not old quality opinion rereview\"}], \"original_later_FORMATS_full_read_chunks\": [\"f8b6ab:1-170\", \"684268:171-332\"], \"current_interface_selected_read_chunk\": \"65756a\", \"current_identity_check_chunk\": \"cba164/exit0\"}\nRECORDER_ALLOWED_LOADING_METADATA capability_floor {\"available_now\": \"Actual stdlib UTF8/JSON/SHA/time/read-level/version and append-only factual recorder capability, current-only commitment. Can receive precise bounded FDP stage source packets and record under existing AWM carrier.\", \"not_perpetual\": \"No guarantee of permanent online supply, intact active memory, authenticated identity/understanding, other-role availability or future resource permissions. Drift/missing scope triggers exact reload/request before dependent transcription.\", \"current_complete_read_limits\": \"FDP METHOD/SKILL/REFERENCES complete this turn; CHANGELOG top1-55 only, whole file hash for identity; AWM full originals retained plus current selected interface reread/identity, not all new full reads.\"}\nRECORDER_ALLOWED_LOADING_METADATA recording_interface_binding {\"FDP_authority\": \"External FDP METHOD remains local conceptual-design method authority; the recorder records actual authorized stage work/review/user decisions without inventing or replacing method criteria.\", \"AWM_carrier\": \"Existing project-bound five canonical files remain the sole AWM record channel and original format family; local design evidence originals are sources, not a second mutable authority for gates.\", \"references\": [\"FDP METHOD section4.7 and REFERENCES consumer integration boundary\", \"AWM SKILL records and role constraints; PROTOCOL sections4/10; FORMATS sections2-7\"], \"actual_future_transcription\": \"Only on precise task/source dispatch, bind versions/SHA/real read levels/dual times/roles/unknowns, preserve original bytes and append correction chains in designated existing records, with own immutable operation receipt.\", \"stage_separation\": \"Local design start authorization is separate from final interface adoption, P1/P2 and later stage exits, product implementation and S4 exit. No stage transition or gate signed by this supply artifact.\", \"write_failure\": \"Report affected recording interruption on missing source/identity/permission or failed write; no silent pass or inferred approval.\", \"exact_future_phase_carrier\": \"Approval reception/P1 object/criteria and actual immutable inputs pending root dispatch; no empty phase gate/ledger or guessed conclusion created here.\"}\nRECORDER_ALLOWED_LOADING_METADATA no_approval_or_stage_result_transcribed_here true\nRECORDER_ALLOWED_LOADING_METADATA actual_current_tools [{\"chunk\": \"3e6c9c\", \"exit_code\": 0, \"work_domain\": \"authorized external method source read-only\", \"scope\": \"FDP SKILL1-100, method/catalog byte identities\"}, {\"chunk\": \"87b22d\", \"exit_code\": 0, \"scope\": \"FDP SKILL101-104, CHANGELOG1-55, METHOD1-75\"}, {\"chunk\": \"f739bb\", \"exit_code\": 0, \"scope\": \"METHOD76-145\"}, {\"chunk\": \"9c2832\", \"exit_code\": 0, \"scope\": \"METHOD146-215\"}, {\"chunk\": \"8cc299\", \"exit_code\": 0, \"scope\": \"METHOD216-285\"}, {\"chunk\": \"65756a\", \"exit_code\": 0, \"scope\": \"REFERENCES1-24, selected current AWM recorder-interface clauses\"}, {\"chunk\": \"cba164\", \"exit_code\": 0, \"scope\": \"current FDP/AWM identities, prior stage/progress identities, five unchanged and local instruction presence checks\"}]\nARCH_TRUST_CURRENT\n1: # Architecture\n2: \n3: AstroFairy organizes delegated work into inspectable, checked delivery. The host owns semantic reasoning\n4: and its external permissions. The kernel owns typed facts, exact references and admission; it cannot\n5: prove that a user actually read a brief, that a model's prose is correct, or that a host has permission\n6: to perform an external action.\n7: \n8: ## One fact model\n9: \n10: Agreements, criteria, plans, intentions, Calls, Observations, outputs, publications, Reviews and user\n11: inputs are immutable records with typed relations. The relation anchor is a newly born record whose\n12: complete declaration is sealed with its edges. Cross-record references name store/commit/local-key,\n13: not a mutable current head, a display label or an event number.\n32: \n33: | Boundary | Responsibility |\n34: |---|---|\n35: | `_contracts`, `_process_model`, `_limits` | Closed command/value definitions, frozen trusted model and explicit budget units |\n36: | `_graph`, `_store` | Sealing, typed reference/role/owner checks, atomic admission, history closure and index/root verification |\n37: | `_task_graph` | Verified task-fact lookup and private batch construction used by domain commands |\n38: | `_kernel` | Pure TaskView and original exact-target, grounded-review, failure and completion predicates |\n39: | `_task_input`, `_task_commands` | Canonical user-input codec, agreements, plans, questions, confirmation and closure commands |\n40: | `_task_work` | Shared work admission, frozen Calls, actual callbacks, Observations and grounded checking |\n41: | `_task_delivery`, `_delivery` | Resumable member capture/publication, then separate reproducible BagIt export |\n42: | `_task_presentation`, `_presentation`, `_documents` | Same-cut packets/inspection and bounded, lossless authenticated presentation |\n43: | `_runtime`, `_cli` | Public composition and adapters; no alternative state inference |\n44: \n45: All control modules are counted in governance core_files; splitting physical files does not remove\n46: responsibility or review surface. Typed definitions are trusted project code/data, never a schema,\n47: policy expression or executable extension loaded from task/asset text. New descriptive records can reuse\n48: mechanism and definitions; genuinely new behavior still needs a local domain rule. There is no arbitrary\n49: public graph writer or promise that every future permission/consistency change requires zero code.\n71: its intention and earlier failure/feedback. Revising requirements creates a new agreement; it cannot be\n72: hidden as a method-only plan edit.\n73: \n74: ## User control and admission\n75: \n76: Default confirmation requires presenting the full agreement and applicable plan. The host forwards actual\n77: user words and copies exact target/epoch fields; users do not manage those references. Context input can\n78: be unsolicited, revises the agreement and makes the previous plan inapplicable. Only an exact reply clears\n79: the current pending question. Replacing/withdrawing a question is explicit and never counts as approval.\n80: \n130: \n131: Scopes, references, bytes, verification work and Python/SQLite deadlines are counted at consumption.\n132: Structural-validation caches bind immutable canonical bytes and current Limits within the operation;\n133: they do not skip current source/index/root/history checks or revive exhausted counters. Trusted disjoint\n134: schema branches can be selected without testing impossible alternatives, while the chosen complete\n135: upstream rules, strict integer typing and format checks remain enforced. Source corruption still fails.\n136: \n155: asset reads pin their package on the Call before invoking a handler. Old pins remain readable after\n156: selection changes. LibraryView supplies one selectable rule; retrieval and identity consume verified\n157: GraphRead cuts. Imported bundles preserve external claims and atomically deduplicate transport identity;\n158: local candidate version/base and quality remain local. Outbound sharing is still refused because its\n159: field-level disclosure contract is incomplete. Whole integration acceptance remains pending.\n160: \n161: Current formats are store11/protocol12/packet3/receipt3/model1/backup2. Unsupported existing stores and\n162: old interfaces are refused; no migrations, aliases or dual authority paths are maintained during\n163: this development phase. Frozen historical evidence keeps its own original source and format. Synthetic\n164: fixtures do not establish whole-product readiness, native host/model effectiveness, all-platform behavior\n165: or a hard performance guarantee; final integration and resource calibration remain separate obligations.\nRC2_RELEVANT document_handle \"{document:H,task:TaskKey|null,bytes:int}; existing _documents.freeze metadata, seq optional only if embedded doc actually has seq. For viewer task must be exact session Task or an explicitly captured source document root; null management roots never permitted.\"\nRC2_RELEVANT derived_cache \"GraphRead itself remains pure. Trusted presentation/HTTP adapter may freeze the already verified SafeRecord/Frame using existing _documents.freeze after source transaction closes. This writes only derived authenticated document archive, never main graph/store or second state; may create derivative archive only after existing main source verified and within approved viewer scope/resource. No archive for nonexistent source. Cache failure -> view_unavailable, original facts unchanged; no skip checking source on cache hit. Pure API does not require this writer. HEAD/unauthorized calls do not write cache. Cache excluded from semantic state; existing document node format/identity unchanged.\"\nRC2_RELEVANT assessment {\"shape\": \"{format:1,cut:PublicCut,identity:H,observed_at:UTC,inputs:AssessmentInputs,coverage:Coverage,checks:[AssessmentCheck],export_observations:[ExportObservation]}\", \"inputs\": \"{model:H,checker_registry:H|null,library_cut:PublicCut|null,external_observation:H|null}\", \"check\": \"{code:IssueCode,targets:[RecordRef],basis:[RecordRef],applicable:bool|null,reason:text}\", \"export_observation\": \"{identity:H,occurred_at:UTC,depth:metadata|content|full,state:ok|failed|unknown,document:DocumentHandle|null}\", \"identity\": \"H(canonical(all assessment fields except identity)); includes actual observation time, checker registry digest of full canonical definitions, any current Library cut and actual external observation identity. No current registry/file observation fabricated from seq. Registry absent -> applicable null/partial with explicit reason. External observation absent -> [] and null, no external validity claim. No change to historical Frame/Review.\", \"coverage\": \"Same explicit Coverage shape with counts=0/cursor=null; partial if required current inputs missing. Only granted targets/basis; private registry/Library inputs represented by digest, no private inventory.\"}\nRC2_RELEVANT coverage {\"shape\": \"{status:complete|partial|unavailable,scope:authorized-projection,history:full-required|birth-only|unverified,node_set_complete:bool,relation_set_complete:bool,external_references:bool,boundaries:[Boundary],returned_nodes:int,returned_relations:int,next_cursor:str|null}\", \"boundaries\": [\"query-depth\", \"node-page\", \"relation-page\", \"grant\", \"read-budget\", \"deadline\", \"source-missing\", \"integrity-failure\"], \"rules\": \"complete requires full required history for requested query and no page/budget/deadline/missing/integrity truncation. It means requested authorized projection, never full home/global graph. record query history=birth-only can report locally verified selected record but status partial, no Task completeness. query-depth/grant describe intentionally bounded projection; flags state omissions. Pagination offsets separate nodes/relations inside one authenticated cursor, deterministic frozen result sequence; nonnull cursor iff page remains. Missing/corrupt history or exhausted proof cannot yield semantic absence or valid full TaskView. Partial output only for already authenticated items, otherwise unavailable error.\"}\n",
+      "occurred_at_utc": null,
+      "occurred_time_limit": "host tool UTC start/end not independently captured; preserve actual chunk/duration and command output timestamps when present"
+    },
+    {
+      "purpose": "Final19 identity/currentrecorder declared method identities, independent documentary requirement/axis/link/approval trace mechanics; not semantic pass-by-count or ledger read",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path,PurePosixPath\nimport json,hashlib,re,posixpath,datetime\nbase=Path('docs/optimization/2026-12-kernel-process-upgrade/share-disclosure');mf=base/'evidence/p1-input/manifest.json';m=json.loads(mf.read_text());allowed={x['path']:x for x in m['files']};source=base/'p1-scope.md';text=source.read_text();lines=text.splitlines();req=[]\nfor i,l in enumerate(lines,1):\n if re.match(r'^\\| SH-R\\d\\d ',l):\n  cols=[x.strip() for x in l.strip('|').split('|')];mid=re.match(r'(SH-R\\d\\d) (.+)',cols[0]);req.append({'id':mid.group(1),'type':mid.group(2),'line':i,'requirement':cols[1],'question':cols[2]})\nassert [x['id'] for x in req]==[f'SH-R{i:02d}' for i in range(1,15)]\naxes=[]\nfor i,l in enumerate(lines,1):\n if 70<=i<=75:\n  cols=[x.strip() for x in l.strip('|').split('|')];ids=re.findall(r'R\\d\\d',cols[1]);axes.append({'axis':cols[0],'requirements':ids,'line':i,'reverse_signal':cols[2]})\nassert len(axes)==6 and set(x['id'].replace('SH-','') for x in req)=={s for a in axes for s in a['requirements']}\ncrit=set(re.findall(r'\\bC0[1-6]\\b',text));assert crit=={f'C0{i}' for i in range(1,7)}\nlinks=[]\nfor label,target in re.findall(r'\\[([^\\]]+)\\]\\(([^)]+)\\)',text):\n raw=target.split('#',1)[0];rel=posixpath.normpath(str(PurePosixPath(source).parent/raw));included=rel in allowed;links.append({'label':label,'target':target,'normalized_path':rel,'in_manifest':included,'read_followed':False if not included else 'member identity independently checked, semantic reads separately logged'})\n assert included or raw=='design-ledger.md',('Unexpected unbound essential reference',label,target)\nidentities=[]\nfor x in m['files']:\n for kind,p in [('source',Path(x['path'])),('snapshot',mf.parent/x['snapshot'])]:\n  b=p.read_bytes();assert not p.is_symlink() and len(b)==x['bytes'] and hashlib.sha256(b).hexdigest()==x['sha256'],(kind,x['path'])\n identities.append({'path':x['path'],'bytes':x['bytes'],'sha256':x['sha256'],'source_snapshot_match':True})\nap=json.loads((base/'evidence/local-repair-approval.json').read_text());obj=ap['object'];assert obj['sha256']==allowed[obj['path']]['sha256'] and obj['bytes']==allowed[obj['path']]['bytes']\nrec=json.loads((base/'evidence/recorder-supply.json').read_text());assert rec['current_supply_available'] and rec['unit_identity']=='/root/awm_recorder'\nfor entry in rec['FDP_loading']['sources']:\n f=Path('<AUTHORIZED_EXTERNAL_METHOD_ROOT>')/entry['document'];assert hashlib.sha256(f.read_bytes()).hexdigest()==entry['sha256']\nres={'recorded_at_utc':datetime.datetime.now(datetime.UTC).isoformat(),'manifest_sha256':hashlib.sha256(mf.read_bytes()).hexdigest(),'sources':19,'snapshots':19,'all_identity_match':True,'source_inventory':identities,'requirements':req,'six_axes':axes,'criteria_ids':sorted(crit),'candidate_links':links,'authorization_request_hash_binding':True,'recorder_actual_current_commitment_available':True,'recorder_declared_original_FDP_source_identities_match':True,'limits':'Mechanical table/link/SHA checks are not semantic requirement completeness or actual producer-reading/understanding proof. Outside-manifest ledger body neither touched nor followed; no product executed, no oldquality/records read.'}\nprint(json.dumps(res,ensure_ascii=False,indent=2))\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "chunk_id": "4dac22",
+      "wall_time_seconds": 0.000067721,
+      "exit_code": 1,
+      "original_token_count": 23,
+      "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 12, in <module>\nAssertionError\n",
+      "occurred_at_utc": null,
+      "occurred_time_limit": "host tool UTC start/end not independently captured; preserve actual chunk/duration and command output timestamps when present"
+    },
+    {
+      "purpose": "Correct own shorthand ID parser R01/02→R01/R02; exact19 current identities/approval/supply and formal trace count, original failed checker retained not design defect",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path,PurePosixPath\nimport json,hashlib,re,posixpath,datetime\nbase=Path('docs/optimization/2026-12-kernel-process-upgrade/share-disclosure');mf=base/'evidence/p1-input/manifest.json';m=json.loads(mf.read_text());allowed={x['path']:x for x in m['files']};source=base/'p1-scope.md';text=source.read_text();lines=text.splitlines();req=[]\nfor i,l in enumerate(lines,1):\n if re.match(r'^\\| SH-R\\d\\d ',l):\n  cols=[x.strip() for x in l.strip('|').split('|')];mid=re.match(r'(SH-R\\d\\d) (.+)',cols[0]);req.append({'id':mid.group(1),'type':mid.group(2),'line':i,'requirement':cols[1],'question':cols[2]})\nassert [x['id'] for x in req]==[f'SH-R{i:02d}' for i in range(1,15)]\naxes=[]\nfor i,l in enumerate(lines,1):\n if 70<=i<=75:\n  cols=[x.strip() for x in l.strip('|').split('|')];ids=[x if x.startswith('R') else 'R'+x for x in cols[1].split('/')];assert all(re.fullmatch(r'R\\d\\d',x) for x in ids)\n  axes.append({'axis':cols[0],'requirements':ids,'line':i,'reverse_signal':cols[2]})\nassert len(axes)==6 and set(x['id'].replace('SH-','') for x in req)=={s for a in axes for s in a['requirements']}\ncrit=set(re.findall(r'\\bC0[1-6]\\b',text));assert crit=={f'C0{i}' for i in range(1,7)}\nlinks=[]\nfor label,target in re.findall(r'\\[([^\\]]+)\\]\\(([^)]+)\\)',text):\n raw=target.split('#',1)[0];rel=posixpath.normpath(str(PurePosixPath(source).parent/raw));included=rel in allowed;links.append({'label':label,'target':target,'normalized_path':rel,'in_manifest':included,'read_followed':False if not included else 'member identity independently checked, semantic reads separately logged'})\n assert included or raw=='design-ledger.md',('Unexpected unbound essential reference',label,target)\nidentities=[]\nfor x in m['files']:\n for kind,p in [('source',Path(x['path'])),('snapshot',mf.parent/x['snapshot'])]:\n  b=p.read_bytes();assert not p.is_symlink() and len(b)==x['bytes'] and hashlib.sha256(b).hexdigest()==x['sha256'],(kind,x['path'])\n identities.append({'path':x['path'],'bytes':x['bytes'],'sha256':x['sha256'],'source_snapshot_match':True})\nap=json.loads((base/'evidence/local-repair-approval.json').read_text());obj=ap['object'];assert obj['sha256']==allowed[obj['path']]['sha256'] and obj['bytes']==allowed[obj['path']]['bytes']\nrec=json.loads((base/'evidence/recorder-supply.json').read_text());assert rec['current_supply_available'] and rec['unit_identity']=='/root/awm_recorder'\nfor entry in rec['FDP_loading']['sources']:\n f=Path('<AUTHORIZED_EXTERNAL_METHOD_ROOT>')/entry['document'];assert hashlib.sha256(f.read_bytes()).hexdigest()==entry['sha256']\nres={'recorded_at_utc':datetime.datetime.now(datetime.UTC).isoformat(),'manifest_sha256':hashlib.sha256(mf.read_bytes()).hexdigest(),'sources':19,'snapshots':19,'all_identity_match':True,'source_inventory':identities,'requirements':req,'six_axes':axes,'criteria_ids':sorted(crit),'candidate_links':links,'authorization_request_hash_binding':True,'recorder_actual_current_commitment_available':True,'recorder_declared_original_FDP_source_identities_match':True,'limits':'Mechanical table/link/SHA checks are not semantic requirement completeness or actual producer-reading/understanding proof. Outside-manifest ledger body neither touched nor followed; no product executed, no oldquality/records read. Prior checker failure was bare compressed-ID parsing, not a candidate defect; original preserved.'}\nprint(json.dumps(res,ensure_ascii=False,indent=2))\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "chunk_id": "225f29",
+      "wall_time_seconds": 0.000030734,
+      "exit_code": 1,
+      "original_token_count": 23,
+      "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\nAssertionError\n",
+      "occurred_at_utc": null,
+      "occurred_time_limit": "host tool UTC start/end not independently captured; preserve actual chunk/duration and command output timestamps when present"
+    },
+    {
+      "purpose": "Correct documentary checker to select axis rows by labels, not hard-coded stale line positions; retain both earlier failed parser receipts",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path,PurePosixPath\nimport json,hashlib,re,posixpath,datetime\nbase=Path('docs/optimization/2026-12-kernel-process-upgrade/share-disclosure');mf=base/'evidence/p1-input/manifest.json';m=json.loads(mf.read_text());allowed={x['path']:x for x in m['files']};source=base/'p1-scope.md';text=source.read_text();lines=text.splitlines();req=[]\nfor i,l in enumerate(lines,1):\n if re.match(r'^\\| SH-R\\d\\d ',l):\n  cols=[x.strip() for x in l.strip('|').split('|')];mid=re.match(r'(SH-R\\d\\d) (.+)',cols[0]);req.append({'id':mid.group(1),'type':mid.group(2),'line':i,'requirement':cols[1],'question':cols[2]})\nassert [x['id'] for x in req]==[f'SH-R{i:02d}' for i in range(1,15)]\naxes=[]\nfor i,l in enumerate(lines,1):\n if l.startswith('| ') and any(l.startswith('| '+name+' |') for name in ['对象与表示','主体与权限','时间与变更','输出与副作用','失败与恢复','消费与证据']):\n  cols=[x.strip() for x in l.strip('|').split('|')];ids=[x if x.startswith('R') else 'R'+x for x in cols[1].split('/')];assert all(re.fullmatch(r'R\\d\\d',x) for x in ids)\n  axes.append({'axis':cols[0],'requirements':ids,'line':i,'reverse_signal':cols[2]})\nassert len(axes)==6 and set(x['id'].replace('SH-','') for x in req)=={s for a in axes for s in a['requirements']}\ncrit=set(re.findall(r'\\bC0[1-6]\\b',text));assert crit=={f'C0{i}' for i in range(1,7)}\nlinks=[]\nfor label,target in re.findall(r'\\[([^\\]]+)\\]\\(([^)]+)\\)',text):\n raw=target.split('#',1)[0];rel=posixpath.normpath(str(PurePosixPath(source).parent/raw));included=rel in allowed;links.append({'label':label,'target':target,'normalized_path':rel,'in_manifest':included,'read_followed':False if not included else 'member identity independently checked, semantic reads separately logged'})\n assert included or raw=='design-ledger.md',('Unexpected unbound essential reference',label,target)\nidentities=[]\nfor x in m['files']:\n for kind,p in [('source',Path(x['path'])),('snapshot',mf.parent/x['snapshot'])]:\n  b=p.read_bytes();assert not p.is_symlink() and len(b)==x['bytes'] and hashlib.sha256(b).hexdigest()==x['sha256'],(kind,x['path'])\n identities.append({'path':x['path'],'bytes':x['bytes'],'sha256':x['sha256'],'source_snapshot_match':True})\nap=json.loads((base/'evidence/local-repair-approval.json').read_text());obj=ap['object'];assert obj['sha256']==allowed[obj['path']]['sha256'] and obj['bytes']==allowed[obj['path']]['bytes']\nrec=json.loads((base/'evidence/recorder-supply.json').read_text());assert rec['current_supply_available'] and rec['unit_identity']=='/root/awm_recorder'\nfor entry in rec['FDP_loading']['sources']:\n f=Path('<AUTHORIZED_EXTERNAL_METHOD_ROOT>')/entry['document'];assert hashlib.sha256(f.read_bytes()).hexdigest()==entry['sha256']\nres={'recorded_at_utc':datetime.datetime.now(datetime.UTC).isoformat(),'manifest_sha256':hashlib.sha256(mf.read_bytes()).hexdigest(),'sources':19,'snapshots':19,'all_identity_match':True,'source_inventory':identities,'requirements':req,'six_axes':axes,'criteria_ids':sorted(crit),'candidate_links':links,'authorization_request_hash_binding':True,'recorder_actual_current_commitment_available':True,'recorder_declared_original_FDP_source_identities_match':True,'limits':'Mechanical table/link/SHA checks are not semantic requirement completeness or actual producer-reading/understanding proof. Outside-manifest ledger body neither touched nor followed; no product executed, no oldquality/records read. Prior checker failure was bare compressed-ID parsing, not a candidate defect; original preserved.'}\nprint(json.dumps(res,ensure_ascii=False,indent=2))\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "chunk_id": "385012",
+      "wall_time_seconds": 0.000070319,
+      "exit_code": 1,
+      "original_token_count": 23,
+      "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\nAssertionError\n",
+      "occurred_at_utc": null,
+      "occurred_time_limit": "host tool UTC start/end not independently captured; preserve actual chunk/duration and command output timestamps when present"
+    },
+    {
+      "purpose": "Inspect own documentary parser input only",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\np=Path('docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p1-scope.md')\nfor i,l in enumerate(p.read_text().splitlines(),1):\n if any(l.startswith('| '+n+' |') for n in ['对象与表示','主体与权限','时间与变更','输出与副作用','失败与恢复','消费与证据']):\n  c=[x.strip() for x in l.strip('|').split('|')];print(i,repr(c[1]),[x if x.startswith('R') else 'R'+x for x in c[1].split('/')])\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "chunk_id": "27d634",
+      "wall_time_seconds": 0.000069278,
+      "exit_code": 0,
+      "original_token_count": 78,
+      "output": "70 'R01/02/03/09' ['R01', 'R02', 'R03', 'R09']\n71 'R01/04/06/07/08/12' ['R01', 'R04', 'R06', 'R07', 'R08', 'R12']\n72 'R05/08/10' ['R05', 'R08', 'R10']\n73 'R01/06/08/09/10' ['R01', 'R06', 'R08', 'R09', 'R10']\n74 'R03/05/06/07/10' ['R03', 'R05', 'R06', 'R07', 'R10']\n75 'R11/12/13/14' ['R11', 'R12', 'R13', 'R14']\n",
+      "occurred_at_utc": null,
+      "occurred_time_limit": "host tool UTC start/end not independently captured; preserve actual chunk/duration and command output timestamps when present"
+    },
+    {
+      "purpose": "Documentary source/trace identity check, corrected Latin/Chinese criterion boundary; earlier local checker failures retained",
+      "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path,PurePosixPath\nimport json,hashlib,re,posixpath,datetime\nbase=Path('docs/optimization/2026-12-kernel-process-upgrade/share-disclosure');mf=base/'evidence/p1-input/manifest.json';m=json.loads(mf.read_text());allowed={x['path']:x for x in m['files']};source=base/'p1-scope.md';text=source.read_text();lines=text.splitlines();req=[]\nfor i,l in enumerate(lines,1):\n if re.match(r'^\\| SH-R\\d\\d ',l):\n  cols=[x.strip() for x in l.strip('|').split('|')];mid=re.match(r'(SH-R\\d\\d) (.+)',cols[0]);req.append({'id':mid.group(1),'type':mid.group(2),'line':i,'requirement':cols[1],'question':cols[2]})\nassert [x['id'] for x in req]==[f'SH-R{i:02d}' for i in range(1,15)]\naxes=[]\nfor i,l in enumerate(lines,1):\n if l.startswith('| ') and any(l.startswith('| '+name+' |') for name in ['对象与表示','主体与权限','时间与变更','输出与副作用','失败与恢复','消费与证据']):\n  cols=[x.strip() for x in l.strip('|').split('|')];ids=[x if x.startswith('R') else 'R'+x for x in cols[1].split('/')];assert all(re.fullmatch(r'R\\d\\d',x) for x in ids)\n  axes.append({'axis':cols[0],'requirements':ids,'line':i,'reverse_signal':cols[2]})\nassert len(axes)==6 and set(x['id'].replace('SH-','') for x in req)=={s for a in axes for s in a['requirements']}\ncrit=set(re.findall(r'C0[1-6]',text));assert crit=={f'C0{i}' for i in range(1,7)}\nlinks=[]\nfor label,target in re.findall(r'\\[([^\\]]+)\\]\\(([^)]+)\\)',text):\n raw=target.split('#',1)[0];rel=posixpath.normpath(str(PurePosixPath(source).parent/raw));included=rel in allowed;links.append({'label':label,'target':target,'normalized_path':rel,'in_manifest':included,'read_followed':False if not included else 'member identity independently checked, semantic reads separately logged'})\n assert included or raw=='design-ledger.md',('Unexpected unbound essential reference',label,target)\nidentities=[]\nfor x in m['files']:\n for kind,p in [('source',Path(x['path'])),('snapshot',mf.parent/x['snapshot'])]:\n  b=p.read_bytes();assert not p.is_symlink() and len(b)==x['bytes'] and hashlib.sha256(b).hexdigest()==x['sha256'],(kind,x['path'])\n identities.append({'path':x['path'],'bytes':x['bytes'],'sha256':x['sha256'],'source_snapshot_match':True})\nap=json.loads((base/'evidence/local-repair-approval.json').read_text());obj=ap['object'];assert obj['sha256']==allowed[obj['path']]['sha256'] and obj['bytes']==allowed[obj['path']]['bytes']\nrec=json.loads((base/'evidence/recorder-supply.json').read_text());assert rec['current_supply_available'] and rec['unit_identity']=='/root/awm_recorder'\nfor entry in rec['FDP_loading']['sources']:\n f=Path('<AUTHORIZED_EXTERNAL_METHOD_ROOT>')/entry['document'];assert hashlib.sha256(f.read_bytes()).hexdigest()==entry['sha256']\nres={'recorded_at_utc':datetime.datetime.now(datetime.UTC).isoformat(),'manifest_sha256':hashlib.sha256(mf.read_bytes()).hexdigest(),'sources':19,'snapshots':19,'all_identity_match':True,'source_inventory':identities,'requirements':req,'six_axes':axes,'criteria_ids':sorted(crit),'candidate_links':links,'authorization_request_hash_binding':True,'recorder_actual_current_commitment_available':True,'recorder_declared_original_FDP_source_identities_match':True,'limits':'Mechanical table/link/SHA checks are not semantic requirement completeness or actual producer-reading/understanding proof. Outside-manifest ledger body neither touched nor followed; no product executed, no oldquality/records read. Prior checker failure was bare compressed-ID parsing, not a candidate defect; original preserved.'}\nprint(json.dumps(res,ensure_ascii=False,indent=2))\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "chunk_id": "68d01f",
+      "wall_time_seconds": 0.000092196,
+      "exit_code": 0,
+      "original_token_count": 4157,
+      "output": "{\n  \"recorded_at_utc\": \"2026-12-10T10:49:02.031522+00:00\",\n  \"manifest_sha256\": \"e7fde5c2068aa376519143b859f9a6a12092c14ac792ce32b79ca1b66c1da87d\",\n  \"sources\": 19,\n  \"snapshots\": 19,\n  \"all_identity_match\": true,\n  \"source_inventory\": [\n    {\n      \"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p1-scope.md\",\n      \"bytes\": 13615,\n      \"sha256\": \"c93d6c2d5013a881060e43ef97c9ae02bd712baa0d582a4c05047d4bf4380e2d\",\n      \"source_snapshot_match\": true\n    },\n    {\n      \"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/p1-task.md\",\n      \"bytes\": 2437,\n      \"sha256\": \"844cc2ba934534bfd6d261aed346508c90d8473f3a37042ebd30acfd620dac96\",\n      \"source_snapshot_match\": true\n    },\n    {\n      \"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/local-repair-approval.json\",\n      \"bytes\": 1542,\n      \"sha256\": \"bfce32319a24c468cdf994491823a7c32a4815d9175b876cd71d4839c7634b99\",\n      \"source_snapshot_match\": true\n    },\n    {\n      \"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/executor-load.json\",\n      \"bytes\": 2035,\n      \"sha256\": \"151e51d156d3dd4c23abed74844d708bac733b32bd774af98ca6e2b79009e1cb\",\n      \"source_snapshot_match\": true\n    },\n    {\n      \"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/verifier-supply.json\",\n      \"bytes\": 26390,\n      \"sha256\": \"c126b94d835d067e9af1f19fd672ec2ea6e937d7e818b978cb56cdc839434792\",\n      \"source_snapshot_match\": true\n    },\n    {\n      \"path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/recorder-supply.json\",\n      \"bytes\": 15040,\n      \"sha256\": \"81874dbbd080a0287fe6e67803d02b5a00e1fd3d49437fe4eb9ee526e1706082\",\n      \"source_snapshot_match\": true\n    },\n    {\n      \"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/s4-share-return-request.md\",\n      \"bytes\": 3725,\n      \"sha256\": \"394d90443807f27de655221179a93efc49a3ea41f844bdd0fbc83a4b8bdbef57\",\n      \"source_snapshot_match\": true\n    },\n    {\n      \"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/s4-share-supply-assessment.json\",\n      \"bytes\": 32144,\n      \"sha256\": \"f8d493ef3e8cb8c435afacbb3140d52fcc1e80a4e51bf2e46ce0ad6902c4e7ef\",\n      \"source_snapshot_match\": true\n    },\n    {\n      \"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/README.md\",\n      \"bytes\": 9021,\n      \"sha256\": \"36cd21cbfc4c0bda350e3a7b0e304c6a7595f51a04133e830db19c5d62a107b4\",\n      \"source_snapshot_match\": true\n    },\n    {\n      \"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md\",\n      \"bytes\": 5703,\n      \"sha256\": \"fb428ef44bade1d2a0d62766fffd748dfd12798ad02b1d90f6b47082571911ea\",\n      \"source_snapshot_match\": true\n    },\n    {\n      \"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md\",\n      \"bytes\": 27254,\n      \"sha256\": \"7794cb0f5c093236c4c9f336c9766b833f86e3037901510d6d0bfab214fedb31\",\n      \"source_snapshot_match\": true\n    },\n    {\n      \"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/domain-fields.json\",\n      \"bytes\": 23092,\n      \"sha256\": \"b3ee5de42b5afe88bcd81762c783d1938a6376515f078276f37c5f73e01fb394\",\n      \"source_snapshot_match\": true\n    },\n    {\n      \"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/command-fields.json\",\n      \"bytes\": 7543,\n      \"sha256\": \"a178825466b1d9c2f6e2aa179f3da6aac4c0eb63ec1a446f716d94af82952a63\",\n      \"source_snapshot_match\": true\n    },\n    {\n      \"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/read-contract.json\",\n      \"bytes\": 16772,\n      \"sha256\": \"caafc7e8363fb4b988a7ece506c1fb14f94baf7196ab2862730b7d03f4bb0ae9\",\n      \"source_snapshot_match\": true\n    },\n    {\n      \"path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/resources.json\",\n      \"bytes\": 2777,\n      \"sha256\": \"6a111eee9e5efc22bf1ebca10341687d7c4d9c33142a7f7316dc8ff6903df9ee\",\n      \"source_snapshot_match\": true\n    },\n    {\n      \"path\": \"docs/optimization/2026-12-kernel-process-upgrade/consumers.md\",\n      \"bytes\": 19625,\n      \"sha256\": \"b303b12c2e4e588689ef02a91e43453aaea2a61e623cf3421313a6ce5392a0d3\",\n      \"source_snapshot_match\": true\n    },\n    {\n      \"path\": \"docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md\",\n      \"bytes\": 22983,\n      \"sha256\": \"aa10187d7f7260dfdb18d4481f7a64939f0673a39c3fddf3426f5d446a0efd4c\",\n      \"source_snapshot_match\": true\n    },\n    {\n      \"path\": \"docs/guides/architecture.md\",\n      \"bytes\": 12598,\n      \"sha256\": \"56a215aa61bcc54cefc91b9591290d1edd59fff2c70890bd59a362d6ff08bec7\",\n      \"source_snapshot_match\": true\n    },\n    {\n      \"path\": \"skills/fairy/scripts/astrofairy/_package_codec.py\",\n      \"bytes\": 11114,\n      \"sha256\": \"1dcaf2beaf048a177658938986b7110361609705ccd8e57b07df882caf5dc5e6\",\n      \"source_snapshot_match\": true\n    }\n  ],\n  \"requirements\": [\n    {\n      \"id\": \"SH-R01\",\n      \"type\": \"U/N\",\n      \"line\": 49,\n      \"requirement\": \"单个显式资产、此次用途/披露范围与产物清楚；I1/I2/I4\",\n      \"question\": \"生成可携出文件与实际发送/发布的授权如何分开，入口是否会扩大对象/受众/外部动作\"\n    },\n    {\n      \"id\": \"SH-R02\",\n      \"type\": \"U/N\",\n      \"line\": 50,\n      \"requirement\": \"所有实际传输字段可完整审阅；I2/I4/I5\",\n      \"question\": \"provenance/note/描述符/身份/可选知识字段均入预览；遗漏或私有来源不能因只看正文通过\"\n    },\n    {\n      \"id\": \"SH-R03\",\n      \"type\": \"U/D\",\n      \"line\": 51,\n      \"requirement\": \"完整可审阅且交互有界，正确说明人类阅读的不可证明边界；I2/I5\",\n      \"question\": \"大包如何读完，摘要/片段是否明确，能否在不伪造“已读”证明下给用户一次明确决定对象\"\n    },\n    {\n      \"id\": \"SH-R04\",\n      \"type\": \"U/N\",\n      \"line\": 52,\n      \"requirement\": \"本次披露须有实际用户输入/明确可信宿主转交；I2/I4/I5\",\n      \"question\": \"来源/否决/缺许可如何表示；模型候选、质量通过、选用开关、常设skip均不能替代\"\n    },\n    {\n      \"id\": \"SH-R05\",\n      \"type\": \"U/D\",\n      \"line\": 53,\n      \"requirement\": \"许可绑定最终实际表示，变化后不得套用旧决定；I2/I4\",\n      \"question\": \"包正文、来源声明、source_ref等任一实际传输字段变化、缓存/文件篡改、并发或重放是否被检出；寿命/重复导出如何明确\"\n    },\n    {\n      \"id\": \"SH-R06\",\n      \"type\": \"N\",\n      \"line\": 54,\n      \"requirement\": \"先满足独立读取grant，再解析/转换local证据；I4/I5\",\n      \"question\": \"越权/缺源先拒；只收集获准记录的直接blob身份，不以hash/cites遍历整个Task或未来流\"\n    },\n    {\n      \"id\": \"SH-R07\",\n      \"type\": \"N/D\",\n      \"line\": 55,\n      \"requirement\": \"机械核验与用户/宿主的披露判断各有明确责任和限界；I3/I4/I5\",\n      \"question\": \"必拒的结构、身份、权限、预算及可判敏感类别如何给出可执行规则；私人自由文字/真实披露权无法机械全判时怎样兑现或明确修订原承诺，不能暗降保证\"\n    },\n    {\n      \"id\": \"SH-R08\",\n      \"type\": \"N\",\n      \"line\": 56,\n      \"requirement\": \"质量/选用/激活/读取/披露不串权，导入不继承本地许可；I4/I5\",\n      \"question\": \"候选/退役管理分享规则、只读预览不推进质量、导入和重导入不重置采用/激活、发送者同意不充本地同意\"\n    },\n    {\n      \"id\": \"SH-R09\",\n      \"type\": \"N\",\n      \"line\": 57,\n      \"requirement\": \"保留唯一Codec及值/来源身份；I4/I6\",\n      \"question\": \"Package/Profile内容与evidence id保持；local转external明确发送者声明；变化重算身份，不在旧hash下静默删改；source/transport/bundle/local分列\"\n    },\n    {\n      \"id\": \"SH-R10\",\n      \"type\": \"N/D\",\n      \"line\": 58,\n      \"requirement\": \"拒绝、取消、并发、超限、部分输出或未知都有明确恢复；I4/S4§4\",\n      \"question\": \"不产生误导成功/半个批准；效果与事实写入顺序如实，能定位原表示/许可/输出，只恢复相应步骤，不盲目重发/覆盖\"\n    },\n    {\n      \"id\": \"SH-R11\",\n      \"type\": \"U/D\",\n      \"line\": 59,\n      \"requirement\": \"简明、局部、按需的交互与实现；I2及主架构要求\",\n      \"question\": \"无分享时不增加常驻步骤；避免逐字段重复询问/假装全量隐私识别；比较成本和必要性，不以行数代架构证明\"\n    },\n    {\n      \"id\": \"SH-R12\",\n      \"type\": \"N/D\",\n      \"line\": 60,\n      \"requirement\": \"授权权威与留痕归属自洽，维持统一图与领域分层；I4/I5\",\n      \"question\": \"宿主前置、已有输入/事实复用、新类型/临时能力等如何比较；何者唯一负责、如何追溯、是否需要新增定义；不滥用choice/quality含义或建立平行批准库\"\n    },\n    {\n      \"id\": \"SH-R13\",\n      \"type\": \"N/D\",\n      \"line\": 61,\n      \"requirement\": \"设计采用后对共享契约和受影响消费点回验；I4/S4§4\",\n      \"question\": \"版本/字段/MC、CLI/host/学习、导入/备份/恢复、切片/汇合和资源的实际影响清单；S4.05/.06/O13原反例与错误须真实闭合，S4仍有正式复核/用户门\"\n    },\n    {\n      \"id\": \"SH-R14\",\n      \"type\": \"N/D\",\n      \"line\": 62,\n      \"requirement\": \"验证来源、覆盖限界、残余及评估回边可追踪；I3/I4/I5\",\n      \"question\": \"合成数据/用户转交/真实宿主和平台各证明什么；不把fixture当真实效果，不覆盖历史未知或以设计成绩替实施接受\"\n    }\n  ],\n  \"six_axes\": [\n    {\n      \"axis\": \"对象与表示\",\n      \"requirements\": [\n        \"R01\",\n        \"R02\",\n        \"R03\",\n        \"R09\"\n      ],\n      \"line\": 70,\n      \"reverse_signal\": \"可携出表示出现未预览字段/身份或内容类别，就回需求轴\"\n    },\n    {\n      \"axis\": \"主体与权限\",\n      \"requirements\": [\n        \"R01\",\n        \"R04\",\n        \"R06\",\n        \"R07\",\n        \"R08\",\n        \"R12\"\n      ],\n      \"line\": 71,\n      \"reverse_signal\": \"出现未说明的主体、决定来源或grant来源，就回定形\"\n    },\n    {\n      \"axis\": \"时间与变更\",\n      \"requirements\": [\n        \"R05\",\n        \"R08\",\n        \"R10\"\n      ],\n      \"line\": 72,\n      \"reverse_signal\": \"同意后内容/来源/用途变化、重复/并发没有处置，就补需求再比较\"\n    },\n    {\n      \"axis\": \"输出与副作用\",\n      \"requirements\": [\n        \"R01\",\n        \"R06\",\n        \"R08\",\n        \"R09\",\n        \"R10\"\n      ],\n      \"line\": 73,\n      \"reverse_signal\": \"引入文件外发/发布、事实写入或源流推进而未分权，就停受影响设计\"\n    },\n    {\n      \"axis\": \"失败与恢复\",\n      \"requirements\": [\n        \"R03\",\n        \"R05\",\n        \"R06\",\n        \"R07\",\n        \"R10\"\n      ],\n      \"line\": 74,\n      \"reverse_signal\": \"拒绝/取消/超限/部分/未知中任一缺可判出口，不能进入实现\"\n    },\n    {\n      \"axis\": \"消费与证据\",\n      \"requirements\": [\n        \"R11\",\n        \"R12\",\n        \"R13\",\n        \"R14\"\n      ],\n      \"line\": 75,\n      \"reverse_signal\": \"有消费者无承接、机制无需求、反例无证据入口或限界失落，就回相应关口\"\n    }\n  ],\n  \"criteria_ids\": [\n    \"C01\",\n    \"C02\",\n    \"C03\",\n    \"C04\",\n    \"C05\",\n    \"C06\"\n  ],\n  \"candidate_links\": [\n    {\n      \"label\": \"局部启动批准\",\n      \"target\": \"evidence/local-repair-approval.json\",\n      \"normalized_path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/local-repair-approval.json\",\n      \"in_manifest\": true,\n      \"read_followed\": \"member identity independently checked, semantic reads separately logged\"\n    },\n    {\n      \"label\": \"原有界回补请求\",\n      \"target\": \"../../../plans/2026-12-kernel-process-upgrade/artifacts/s4-share-return-request.md\",\n      \"normalized_path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/s4-share-return-request.md\",\n      \"in_manifest\": true,\n      \"read_followed\": \"member identity independently checked, semantic reads separately logged\"\n    },\n    {\n      \"label\": \"独立供料核定\",\n      \"target\": \"../../../plans/2026-12-kernel-process-upgrade/artifacts/s4-share-supply-assessment.json\",\n      \"normalized_path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/s4-share-supply-assessment.json\",\n      \"in_manifest\": true,\n      \"read_followed\": \"member identity independently checked, semantic reads separately logged\"\n    },\n    {\n      \"label\": \"MC4契约§5\",\n      \"target\": \"../../../plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md\",\n      \"normalized_path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md\",\n      \"in_manifest\": true,\n      \"read_followed\": \"member identity independently checked, semantic reads separately logged\"\n    },\n    {\n      \"label\": \"领域字段\",\n      \"target\": \"../../../plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/domain-fields.json\",\n      \"normalized_path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/domain-fields.json\",\n      \"in_manifest\": true,\n      \"read_followed\": \"member identity independently checked, semantic reads separately logged\"\n    },\n    {\n      \"label\": \"命令字段\",\n      \"target\": \"../../../plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/command-fields.json\",\n      \"normalized_path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/command-fields.json\",\n      \"in_manifest\": true,\n      \"read_followed\": \"member identity independently checked, semantic reads separately logged\"\n    },\n    {\n      \"label\": \"资源\",\n      \"target\": \"../../../plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/resources.json\",\n      \"normalized_path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/resources.json\",\n      \"in_manifest\": true,\n      \"read_followed\": \"member identity independently checked, semantic reads separately logged\"\n    },\n    {\n      \"label\": \"S4§2/4\",\n      \"target\": \"../../../plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md\",\n      \"normalized_path\": \"docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md\",\n      \"in_manifest\": true,\n      \"read_followed\": \"member identity independently checked, semantic reads separately logged\"\n    },\n    {\n      \"label\": \"原消费者§4.2–4.4\",\n      \"target\": \"../consumers.md\",\n      \"normalized_path\": \"docs/optimization/2026-12-kernel-process-upgrade/consumers.md\",\n      \"in_manifest\": true,\n      \"read_followed\": \"member identity independently checked, semantic reads separately logged\"\n    },\n    {\n      \"label\": \"统一图结构§1/6/7\",\n      \"target\": \"../graph-reconsideration/p3/architecture.md\",\n      \"normalized_path\": \"docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md\",\n      \"in_manifest\": true,\n      \"read_followed\": \"member identity independently checked, semantic reads separately logged\"\n    },\n    {\n      \"label\": \"当前架构的信任边界\",\n      \"target\": \"../../../guides/architecture.md\",\n      \"normalized_path\": \"docs/guides/architecture.md\",\n      \"in_manifest\": true,\n      \"read_followed\": \"member identity independently checked, semantic reads separately logged\"\n    },\n    {\n      \"label\": \"executor-load\",\n      \"target\": \"evidence/executor-load.json\",\n      \"normalized_path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/executor-load.json\",\n      \"in_manifest\": true,\n      \"read_followed\": \"member identity independently checked, semantic reads separately logged\"\n    },\n    {\n      \"label\": \"台账\",\n      \"target\": \"design-ledger.md\",\n      \"normalized_path\": \"docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/design-ledger.md\",\n      \"in_manifest\": false,\n      \"read_followed\": false\n    }\n  ],\n  \"authorization_request_hash_binding\": true,\n  \"recorder_actual_current_commitment_available\": true,\n  \"recorder_declared_original_FDP_source_identities_match\": true,\n  \"limits\": \"Mechanical table/link/SHA checks are not semantic requirement completeness or actual producer-reading/understanding proof. Outside-manifest ledger body neither touched nor followed; no product executed, no oldquality/records read. Prior checker failure was bare compressed-ID parsing, not a candidate defect; original preserved.\"\n}\n",
+      "occurred_at_utc": null,
+      "occurred_time_limit": "host tool UTC start/end not independently captured; preserve actual chunk/duration and command output timestamps when present"
+    },
+    {
+      "purpose": "Incremental original METHOD C/F2/A creation checkpoint exact recheck; private method body omitted in persisted ledger",
+      "cmd": "sed -n '105,220p' .claude/skills/fdp/METHOD.md",
+      "workdir": "<AUTHORIZED_EXTERNAL_METHOD_ROOT>",
+      "chunk_id": "44c6c2",
+      "exit_code": 0,
+      "wall_time_seconds": 0.000064589,
+      "output": "[Private original method body redacted; complete selected lines105–220 received for C/F2/A checkpoint semantics, no truncation. Current source identity retained from 41aafc.]",
+      "original_token_count": 3829,
+      "occurred_at_utc": null,
+      "occurred_time_limit": "host tool UTC start/end not independently captured; preserve actual chunk/duration and command output timestamps when present"
+    },
+    {
+      "purpose": "Own/current recorder supply metadata field inventory only, no quality or records bodies",
+      "cmd": "python3 -B - <<'PY'\nimport json\nfrom pathlib import Path\nb=Path('docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence')\nfor n in ['verifier-supply.json','recorder-supply.json']:\n d=json.loads((b/n).read_text());print(n, list(d))\n if n=='verifier-supply.json':\n  print(json.dumps({k:v for k,v in d.items() if k in ['unit_identity','three_axis','three_axes','method_sources','current_supply_available','FDP_loading','AWM_loading']},ensure_ascii=False))\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "chunk_id": "5a20e1",
+      "wall_time_seconds": 0.020140843,
+      "exit_code": 0,
+      "original_token_count": 639,
+      "output": "verifier-supply.json ['artifact_type', 'object', 'unit_identity', 'role', 'recorded_at_utc', 'current_supply_available', 'can_receive_formal_P1_task', 'status', 'roles', 'authorization_context', 'domain_and_route', 'requested_original_loads', 'loading_completeness', 'entry_obligations_to_apply', 'three_axes', 'allowed_normative_identity_only_this_round', 'prior_own_norm_supply_history', 'AWM_retained_loading_lineage', 'capability_and_current_availability', 'read_and_write_boundary', 'tool_evidence', 'pressure_and_hints', 'undecidable', 'next_state']\n{\"unit_identity\": \"/root/awm_intake_verifier\", \"current_supply_available\": true, \"three_axes\": {\"structural_distance\": \"Original distinct verifier unit, not current P1producer, not recorder, not arbiter. No newagent, no production/records edits.\", \"information_isolation\": \"Only authorized method source loading, allowed oldnorm/prior ownassessment byte identities and own supplymetadata. NewP1candidate/parent work/selfchecks/results, oldwholequality reports, STATUS/run/five records/audit/notes not read. Links from originalmethods not followed into old reports.\", \"perspective\": \"Same generalAI and original continuing context, not newcleared/newmodel/statisticallyindependent. Own intake/technology/plan/slices/convergence/S0/S1/S2/S3/S4supply history retained.\", \"prior_involvement\": \"This unit authored earlier bounded sharing norm-supply assessment and identified a gap, creating issue-framing/confirmation-bias limits. It did not author the newP1solution. That earlier result is problem history, not this P1's pass or exhaustive requirement set.\", \"conflict_rule\": \"If actual formal P1object includes this unit's own new conceptual production rather than historical problem input, disclose actual conflict and stop affected check for user disposition; do not invent clean separation.\", \"retained_limits\": \"Earlier loading/timing/cache/nativeambient/source-origin and R2 administrative-status contact limitations persist; no oldresult retrospectively recertified.\"}}\nrecorder-supply.json ['artifact_type', 'unit_identity', 'role', 'recorded_at_utc', 'current_supply_available', 'status', 'context', 'roles', 'FDP_loading', 'AWM_loading', 'recording_interface_binding', 'three_axes', 'actual_current_tools', 'capability_floor', 'write_domain', 'records_before_and_after', 'all_five_records_unchanged', 'prior_stage_identity_only_preserved', 'prior_stage_originals_unchanged', 'next_expected_sources', 'no_approval_or_stage_result_transcribed_here', 'limits', 'python_actual', 'model_version']\n",
+      "occurred_at_utc": null,
+      "occurred_time_limit": "host tool UTC start/end not independently captured; preserve actual chunk/duration and command output timestamps when present"
+    }
+  ],
+  "mechanical_check": {
+    "recorded_at_utc": "2026-12-10T10:49:02.031522+00:00",
+    "manifest_sha256": "e7fde5c2068aa376519143b859f9a6a12092c14ac792ce32b79ca1b66c1da87d",
+    "sources": 19,
+    "snapshots": 19,
+    "all_identity_match": true,
+    "source_inventory": [
+      {
+        "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p1-scope.md",
+        "bytes": 13615,
+        "sha256": "c93d6c2d5013a881060e43ef97c9ae02bd712baa0d582a4c05047d4bf4380e2d",
+        "source_snapshot_match": true
+      },
+      {
+        "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/p1-task.md",
+        "bytes": 2437,
+        "sha256": "844cc2ba934534bfd6d261aed346508c90d8473f3a37042ebd30acfd620dac96",
+        "source_snapshot_match": true
+      },
+      {
+        "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/local-repair-approval.json",
+        "bytes": 1542,
+        "sha256": "bfce32319a24c468cdf994491823a7c32a4815d9175b876cd71d4839c7634b99",
+        "source_snapshot_match": true
+      },
+      {
+        "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/executor-load.json",
+        "bytes": 2035,
+        "sha256": "151e51d156d3dd4c23abed74844d708bac733b32bd774af98ca6e2b79009e1cb",
+        "source_snapshot_match": true
+      },
+      {
+        "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/verifier-supply.json",
+        "bytes": 26390,
+        "sha256": "c126b94d835d067e9af1f19fd672ec2ea6e937d7e818b978cb56cdc839434792",
+        "source_snapshot_match": true
+      },
+      {
+        "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/recorder-supply.json",
+        "bytes": 15040,
+        "sha256": "81874dbbd080a0287fe6e67803d02b5a00e1fd3d49437fe4eb9ee526e1706082",
+        "source_snapshot_match": true
+      },
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s4-share-return-request.md",
+        "bytes": 3725,
+        "sha256": "394d90443807f27de655221179a93efc49a3ea41f844bdd0fbc83a4b8bdbef57",
+        "source_snapshot_match": true
+      },
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s4-share-supply-assessment.json",
+        "bytes": 32144,
+        "sha256": "f8d493ef3e8cb8c435afacbb3140d52fcc1e80a4e51bf2e46ce0ad6902c4e7ef",
+        "source_snapshot_match": true
+      },
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/README.md",
+        "bytes": 9021,
+        "sha256": "36cd21cbfc4c0bda350e3a7b0e304c6a7595f51a04133e830db19c5d62a107b4",
+        "source_snapshot_match": true
+      },
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+        "bytes": 5703,
+        "sha256": "fb428ef44bade1d2a0d62766fffd748dfd12798ad02b1d90f6b47082571911ea",
+        "source_snapshot_match": true
+      },
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md",
+        "bytes": 27254,
+        "sha256": "7794cb0f5c093236c4c9f336c9766b833f86e3037901510d6d0bfab214fedb31",
+        "source_snapshot_match": true
+      },
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/domain-fields.json",
+        "bytes": 23092,
+        "sha256": "b3ee5de42b5afe88bcd81762c783d1938a6376515f078276f37c5f73e01fb394",
+        "source_snapshot_match": true
+      },
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/command-fields.json",
+        "bytes": 7543,
+        "sha256": "a178825466b1d9c2f6e2aa179f3da6aac4c0eb63ec1a446f716d94af82952a63",
+        "source_snapshot_match": true
+      },
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/read-contract.json",
+        "bytes": 16772,
+        "sha256": "caafc7e8363fb4b988a7ece506c1fb14f94baf7196ab2862730b7d03f4bb0ae9",
+        "source_snapshot_match": true
+      },
+      {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/resources.json",
+        "bytes": 2777,
+        "sha256": "6a111eee9e5efc22bf1ebca10341687d7c4d9c33142a7f7316dc8ff6903df9ee",
+        "source_snapshot_match": true
+      },
+      {
+        "path": "docs/optimization/2026-12-kernel-process-upgrade/consumers.md",
+        "bytes": 19625,
+        "sha256": "b303b12c2e4e588689ef02a91e43453aaea2a61e623cf3421313a6ce5392a0d3",
+        "source_snapshot_match": true
+      },
+      {
+        "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md",
+        "bytes": 22983,
+        "sha256": "aa10187d7f7260dfdb18d4481f7a64939f0673a39c3fddf3426f5d446a0efd4c",
+        "source_snapshot_match": true
+      },
+      {
+        "path": "docs/guides/architecture.md",
+        "bytes": 12598,
+        "sha256": "56a215aa61bcc54cefc91b9591290d1edd59fff2c70890bd59a362d6ff08bec7",
+        "source_snapshot_match": true
+      },
+      {
+        "path": "skills/fairy/scripts/astrofairy/_package_codec.py",
+        "bytes": 11114,
+        "sha256": "1dcaf2beaf048a177658938986b7110361609705ccd8e57b07df882caf5dc5e6",
+        "source_snapshot_match": true
+      }
+    ],
+    "requirements": [
+      {
+        "id": "SH-R01",
+        "type": "U/N",
+        "line": 49,
+        "requirement": "单个显式资产、此次用途/披露范围与产物清楚；I1/I2/I4",
+        "question": "生成可携出文件与实际发送/发布的授权如何分开，入口是否会扩大对象/受众/外部动作"
+      },
+      {
+        "id": "SH-R02",
+        "type": "U/N",
+        "line": 50,
+        "requirement": "所有实际传输字段可完整审阅；I2/I4/I5",
+        "question": "provenance/note/描述符/身份/可选知识字段均入预览；遗漏或私有来源不能因只看正文通过"
+      },
+      {
+        "id": "SH-R03",
+        "type": "U/D",
+        "line": 51,
+        "requirement": "完整可审阅且交互有界，正确说明人类阅读的不可证明边界；I2/I5",
+        "question": "大包如何读完，摘要/片段是否明确，能否在不伪造“已读”证明下给用户一次明确决定对象"
+      },
+      {
+        "id": "SH-R04",
+        "type": "U/N",
+        "line": 52,
+        "requirement": "本次披露须有实际用户输入/明确可信宿主转交；I2/I4/I5",
+        "question": "来源/否决/缺许可如何表示；模型候选、质量通过、选用开关、常设skip均不能替代"
+      },
+      {
+        "id": "SH-R05",
+        "type": "U/D",
+        "line": 53,
+        "requirement": "许可绑定最终实际表示，变化后不得套用旧决定；I2/I4",
+        "question": "包正文、来源声明、source_ref等任一实际传输字段变化、缓存/文件篡改、并发或重放是否被检出；寿命/重复导出如何明确"
+      },
+      {
+        "id": "SH-R06",
+        "type": "N",
+        "line": 54,
+        "requirement": "先满足独立读取grant，再解析/转换local证据；I4/I5",
+        "question": "越权/缺源先拒；只收集获准记录的直接blob身份，不以hash/cites遍历整个Task或未来流"
+      },
+      {
+        "id": "SH-R07",
+        "type": "N/D",
+        "line": 55,
+        "requirement": "机械核验与用户/宿主的披露判断各有明确责任和限界；I3/I4/I5",
+        "question": "必拒的结构、身份、权限、预算及可判敏感类别如何给出可执行规则；私人自由文字/真实披露权无法机械全判时怎样兑现或明确修订原承诺，不能暗降保证"
+      },
+      {
+        "id": "SH-R08",
+        "type": "N",
+        "line": 56,
+        "requirement": "质量/选用/激活/读取/披露不串权，导入不继承本地许可；I4/I5",
+        "question": "候选/退役管理分享规则、只读预览不推进质量、导入和重导入不重置采用/激活、发送者同意不充本地同意"
+      },
+      {
+        "id": "SH-R09",
+        "type": "N",
+        "line": 57,
+        "requirement": "保留唯一Codec及值/来源身份；I4/I6",
+        "question": "Package/Profile内容与evidence id保持；local转external明确发送者声明；变化重算身份，不在旧hash下静默删改；source/transport/bundle/local分列"
+      },
+      {
+        "id": "SH-R10",
+        "type": "N/D",
+        "line": 58,
+        "requirement": "拒绝、取消、并发、超限、部分输出或未知都有明确恢复；I4/S4§4",
+        "question": "不产生误导成功/半个批准；效果与事实写入顺序如实，能定位原表示/许可/输出，只恢复相应步骤，不盲目重发/覆盖"
+      },
+      {
+        "id": "SH-R11",
+        "type": "U/D",
+        "line": 59,
+        "requirement": "简明、局部、按需的交互与实现；I2及主架构要求",
+        "question": "无分享时不增加常驻步骤；避免逐字段重复询问/假装全量隐私识别；比较成本和必要性，不以行数代架构证明"
+      },
+      {
+        "id": "SH-R12",
+        "type": "N/D",
+        "line": 60,
+        "requirement": "授权权威与留痕归属自洽，维持统一图与领域分层；I4/I5",
+        "question": "宿主前置、已有输入/事实复用、新类型/临时能力等如何比较；何者唯一负责、如何追溯、是否需要新增定义；不滥用choice/quality含义或建立平行批准库"
+      },
+      {
+        "id": "SH-R13",
+        "type": "N/D",
+        "line": 61,
+        "requirement": "设计采用后对共享契约和受影响消费点回验；I4/S4§4",
+        "question": "版本/字段/MC、CLI/host/学习、导入/备份/恢复、切片/汇合和资源的实际影响清单；S4.05/.06/O13原反例与错误须真实闭合，S4仍有正式复核/用户门"
+      },
+      {
+        "id": "SH-R14",
+        "type": "N/D",
+        "line": 62,
+        "requirement": "验证来源、覆盖限界、残余及评估回边可追踪；I3/I4/I5",
+        "question": "合成数据/用户转交/真实宿主和平台各证明什么；不把fixture当真实效果，不覆盖历史未知或以设计成绩替实施接受"
+      }
+    ],
+    "six_axes": [
+      {
+        "axis": "对象与表示",
+        "requirements": [
+          "R01",
+          "R02",
+          "R03",
+          "R09"
+        ],
+        "line": 70,
+        "reverse_signal": "可携出表示出现未预览字段/身份或内容类别，就回需求轴"
+      },
+      {
+        "axis": "主体与权限",
+        "requirements": [
+          "R01",
+          "R04",
+          "R06",
+          "R07",
+          "R08",
+          "R12"
+        ],
+        "line": 71,
+        "reverse_signal": "出现未说明的主体、决定来源或grant来源，就回定形"
+      },
+      {
+        "axis": "时间与变更",
+        "requirements": [
+          "R05",
+          "R08",
+          "R10"
+        ],
+        "line": 72,
+        "reverse_signal": "同意后内容/来源/用途变化、重复/并发没有处置，就补需求再比较"
+      },
+      {
+        "axis": "输出与副作用",
+        "requirements": [
+          "R01",
+          "R06",
+          "R08",
+          "R09",
+          "R10"
+        ],
+        "line": 73,
+        "reverse_signal": "引入文件外发/发布、事实写入或源流推进而未分权，就停受影响设计"
+      },
+      {
+        "axis": "失败与恢复",
+        "requirements": [
+          "R03",
+          "R05",
+          "R06",
+          "R07",
+          "R10"
+        ],
+        "line": 74,
+        "reverse_signal": "拒绝/取消/超限/部分/未知中任一缺可判出口，不能进入实现"
+      },
+      {
+        "axis": "消费与证据",
+        "requirements": [
+          "R11",
+          "R12",
+          "R13",
+          "R14"
+        ],
+        "line": 75,
+        "reverse_signal": "有消费者无承接、机制无需求、反例无证据入口或限界失落，就回相应关口"
+      }
+    ],
+    "criteria_ids": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06"
+    ],
+    "candidate_links": [
+      {
+        "label": "局部启动批准",
+        "target": "evidence/local-repair-approval.json",
+        "normalized_path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/local-repair-approval.json",
+        "in_manifest": true,
+        "read_followed": "member identity independently checked, semantic reads separately logged"
+      },
+      {
+        "label": "原有界回补请求",
+        "target": "../../../plans/2026-12-kernel-process-upgrade/artifacts/s4-share-return-request.md",
+        "normalized_path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s4-share-return-request.md",
+        "in_manifest": true,
+        "read_followed": "member identity independently checked, semantic reads separately logged"
+      },
+      {
+        "label": "独立供料核定",
+        "target": "../../../plans/2026-12-kernel-process-upgrade/artifacts/s4-share-supply-assessment.json",
+        "normalized_path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s4-share-supply-assessment.json",
+        "in_manifest": true,
+        "read_followed": "member identity independently checked, semantic reads separately logged"
+      },
+      {
+        "label": "MC4契约§5",
+        "target": "../../../plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md",
+        "normalized_path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md",
+        "in_manifest": true,
+        "read_followed": "member identity independently checked, semantic reads separately logged"
+      },
+      {
+        "label": "领域字段",
+        "target": "../../../plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/domain-fields.json",
+        "normalized_path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/domain-fields.json",
+        "in_manifest": true,
+        "read_followed": "member identity independently checked, semantic reads separately logged"
+      },
+      {
+        "label": "命令字段",
+        "target": "../../../plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/command-fields.json",
+        "normalized_path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/command-fields.json",
+        "in_manifest": true,
+        "read_followed": "member identity independently checked, semantic reads separately logged"
+      },
+      {
+        "label": "资源",
+        "target": "../../../plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/resources.json",
+        "normalized_path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/resources.json",
+        "in_manifest": true,
+        "read_followed": "member identity independently checked, semantic reads separately logged"
+      },
+      {
+        "label": "S4§2/4",
+        "target": "../../../plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+        "normalized_path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+        "in_manifest": true,
+        "read_followed": "member identity independently checked, semantic reads separately logged"
+      },
+      {
+        "label": "原消费者§4.2–4.4",
+        "target": "../consumers.md",
+        "normalized_path": "docs/optimization/2026-12-kernel-process-upgrade/consumers.md",
+        "in_manifest": true,
+        "read_followed": "member identity independently checked, semantic reads separately logged"
+      },
+      {
+        "label": "统一图结构§1/6/7",
+        "target": "../graph-reconsideration/p3/architecture.md",
+        "normalized_path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md",
+        "in_manifest": true,
+        "read_followed": "member identity independently checked, semantic reads separately logged"
+      },
+      {
+        "label": "当前架构的信任边界",
+        "target": "../../../guides/architecture.md",
+        "normalized_path": "docs/guides/architecture.md",
+        "in_manifest": true,
+        "read_followed": "member identity independently checked, semantic reads separately logged"
+      },
+      {
+        "label": "executor-load",
+        "target": "evidence/executor-load.json",
+        "normalized_path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/executor-load.json",
+        "in_manifest": true,
+        "read_followed": "member identity independently checked, semantic reads separately logged"
+      },
+      {
+        "label": "台账",
+        "target": "design-ledger.md",
+        "normalized_path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/design-ledger.md",
+        "in_manifest": false,
+        "read_followed": false
+      }
+    ],
+    "authorization_request_hash_binding": true,
+    "recorder_actual_current_commitment_available": true,
+    "recorder_declared_original_FDP_source_identities_match": true,
+    "limits": "Mechanical table/link/SHA checks are not semantic requirement completeness or actual producer-reading/understanding proof. Outside-manifest ledger body neither touched nor followed; no product executed, no oldquality/records read. Prior checker failure was bare compressed-ID parsing, not a candidate defect; original preserved."
+  },
+  "source_read_levels": [
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p1-scope.md",
+      "bytes": 13615,
+      "sha256": "c93d6c2d5013a881060e43ef97c9ae02bd712baa0d582a4c05047d4bf4380e2d",
+      "source_snapshot_match": true,
+      "snapshot_read": "full bytes for identity only; semantic reading uses current matched source",
+      "source_semantic_read": "full"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/p1-task.md",
+      "bytes": 2437,
+      "sha256": "844cc2ba934534bfd6d261aed346508c90d8473f3a37042ebd30acfd620dac96",
+      "source_snapshot_match": true,
+      "snapshot_read": "full bytes for identity only; semantic reading uses current matched source",
+      "source_semantic_read": "full"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/local-repair-approval.json",
+      "bytes": 1542,
+      "sha256": "bfce32319a24c468cdf994491823a7c32a4815d9175b876cd71d4839c7634b99",
+      "source_snapshot_match": true,
+      "snapshot_read": "full bytes for identity only; semantic reading uses current matched source",
+      "source_semantic_read": "full"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/executor-load.json",
+      "bytes": 2035,
+      "sha256": "151e51d156d3dd4c23abed74844d708bac733b32bd774af98ca6e2b79009e1cb",
+      "source_snapshot_match": true,
+      "snapshot_read": "full bytes for identity only; semantic reading uses current matched source",
+      "source_semantic_read": "full declared loading metadata; not independent proof of actual cognition"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/verifier-supply.json",
+      "bytes": 26390,
+      "sha256": "c126b94d835d067e9af1f19fd672ec2ea6e937d7e818b978cb56cdc839434792",
+      "source_snapshot_match": true,
+      "snapshot_read": "full bytes for identity only; semantic reading uses current matched source",
+      "source_semantic_read": "own role/loading/three-axis metadata; no old quality body"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/recorder-supply.json",
+      "bytes": 15040,
+      "sha256": "81874dbbd080a0287fe6e67803d02b5a00e1fd3d49437fe4eb9ee526e1706082",
+      "source_snapshot_match": true,
+      "snapshot_read": "full bytes for identity only; semantic reading uses current matched source",
+      "source_semantic_read": "current role/method/interface/commitment metadata; old record identity metadata only"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s4-share-return-request.md",
+      "bytes": 3725,
+      "sha256": "394d90443807f27de655221179a93efc49a3ea41f844bdd0fbc83a4b8bdbef57",
+      "source_snapshot_match": true,
+      "snapshot_read": "full bytes for identity only; semantic reading uses current matched source",
+      "source_semantic_read": "full"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s4-share-supply-assessment.json",
+      "bytes": 32144,
+      "sha256": "f8d493ef3e8cb8c435afacbb3140d52fcc1e80a4e51bf2e46ce0ad6902c4e7ef",
+      "source_snapshot_match": true,
+      "snapshot_read": "full bytes for identity only; semantic reading uses current matched source",
+      "source_semantic_read": "identity + retained own issue history only, not new P1 pass evidence"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/README.md",
+      "bytes": 9021,
+      "sha256": "36cd21cbfc4c0bda350e3a7b0e304c6a7595f51a04133e830db19c5d62a107b4",
+      "source_snapshot_match": true,
+      "snapshot_read": "full bytes for identity only; semantic reading uses current matched source",
+      "source_semantic_read": "identity only"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+      "bytes": 5703,
+      "sha256": "fb428ef44bade1d2a0d62766fffd748dfd12798ad02b1d90f6b47082571911ea",
+      "source_snapshot_match": true,
+      "snapshot_read": "full bytes for identity only; semantic reading uses current matched source",
+      "source_semantic_read": "§4 failure/return obligations; §2 boundary via task binding; not all file claimed"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md",
+      "bytes": 27254,
+      "sha256": "7794cb0f5c093236c4c9f336c9766b833f86e3037901510d6d0bfab214fedb31",
+      "source_snapshot_match": true,
+      "snapshot_read": "full bytes for identity only; semantic reading uses current matched source",
+      "source_semantic_read": "§5 full selected sharing contract"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/domain-fields.json",
+      "bytes": 23092,
+      "sha256": "b3ee5de42b5afe88bcd81762c783d1938a6376515f078276f37c5f73e01fb394",
+      "source_snapshot_match": true,
+      "snapshot_read": "full bytes for identity only; semantic reading uses current matched source",
+      "source_semantic_read": "package_transport_codec subtree"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/command-fields.json",
+      "bytes": 7543,
+      "sha256": "a178825466b1d9c2f6e2aa179f3da6aac4c0eb63ec1a446f716d94af82952a63",
+      "source_snapshot_match": true,
+      "snapshot_read": "full bytes for identity only; semantic reading uses current matched source",
+      "source_semantic_read": "top-level index; assets choice/activate fields and preconditions"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/read-contract.json",
+      "bytes": 16772,
+      "sha256": "caafc7e8363fb4b988a7ece506c1fb14f94baf7196ab2862730b7d03f4bb0ae9",
+      "source_snapshot_match": true,
+      "snapshot_read": "full bytes for identity only; semantic reading uses current matched source",
+      "source_semantic_read": "top-level index; document_handle/derived_cache/assessment/coverage"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/resources.json",
+      "bytes": 2777,
+      "sha256": "6a111eee9e5efc22bf1ebca10341687d7c4d9c33142a7f7316dc8ff6903df9ee",
+      "source_snapshot_match": true,
+      "snapshot_read": "full bytes for identity only; semantic reading uses current matched source",
+      "source_semantic_read": "full current resource data"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/consumers.md",
+      "bytes": 19625,
+      "sha256": "b303b12c2e4e588689ef02a91e43453aaea2a61e623cf3421313a6ce5392a0d3",
+      "source_snapshot_match": true,
+      "snapshot_read": "full bytes for identity only; semantic reading uses current matched source",
+      "source_semantic_read": "§4.2–4.4"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md",
+      "bytes": 22983,
+      "sha256": "aa10187d7f7260dfdb18d4481f7a64939f0673a39c3fddf3426f5d446a0efd4c",
+      "source_snapshot_match": true,
+      "snapshot_read": "full bytes for identity only; semantic reading uses current matched source",
+      "source_semantic_read": "§1/6/7"
+    },
+    {
+      "path": "docs/guides/architecture.md",
+      "bytes": 12598,
+      "sha256": "56a215aa61bcc54cefc91b9591290d1edd59fff2c70890bd59a362d6ff08bec7",
+      "source_snapshot_match": true,
+      "snapshot_read": "full bytes for identity only; semantic reading uses current matched source",
+      "source_semantic_read": "trust/responsibility/user source/read budgets/sharing status selected passages"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_package_codec.py",
+      "bytes": 11114,
+      "sha256": "1dcaf2beaf048a177658938986b7110361609705ccd8e57b07df882caf5dc5e6",
+      "source_snapshot_match": true,
+      "snapshot_read": "full bytes for identity only; semantic reading uses current matched source",
+      "source_semantic_read": "lines1–248 baseline textual declarations only; no import or runtime judgment"
+    }
+  ],
+  "private_method_policy": "Only identity/read ranges/chunk/exit retained, private original body omitted. Absolute machine roots replaced by declared aliases; no claim redacted aliases are literal on-disk paths.",
+  "extra_host_reads": [
+    {
+      "chunk_id": "e559fd",
+      "exit_code": 0,
+      "purpose": "Candidate full reread1–120, same admitted source; original host output retained by chunk; duplicate body not recopied"
+    },
+    {
+      "chunk_id": "9238dd",
+      "exit_code": 0,
+      "purpose": "Formal task full reread, same admitted source; raw host output retained by chunk"
+    }
+  ],
+  "time_policy": "No invented earlier UTC start/end; documentary source timestamps preserved as observations.",
+  "recorded_at_utc": "2026-12-10T10:53:40.817Z",
+  "occurred_at_utc": null
+}

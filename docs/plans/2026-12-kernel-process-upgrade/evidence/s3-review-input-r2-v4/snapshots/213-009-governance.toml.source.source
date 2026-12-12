@@ -1,0 +1,32 @@
+format = 1
+
+[architecture]
+core_files = ["skills/fairy/scripts/astrofairy/_contracts.py", "skills/fairy/scripts/astrofairy/_graph.py", "skills/fairy/scripts/astrofairy/_kernel.py", "skills/fairy/scripts/astrofairy/_store.py", "skills/fairy/scripts/astrofairy/_runtime.py", "skills/fairy/scripts/astrofairy/_task_graph.py", "skills/fairy/scripts/astrofairy/_task_input.py", "skills/fairy/scripts/astrofairy/_record_codecs.py", "skills/fairy/scripts/astrofairy/_task_commands.py", "skills/fairy/scripts/astrofairy/_task_work.py", "skills/fairy/scripts/astrofairy/_task_delivery.py", "skills/fairy/scripts/astrofairy/_task_presentation.py"]
+
+[tests]
+pattern = "test*.py"
+
+[[tests.surfaces]]
+path = "skills/fairy/scripts/astrofairy/tests"
+top = "skills/fairy/scripts"
+
+[[tests.surfaces]]
+path = "dev/tests"
+top = "."
+
+[checks]
+commands = [
+  ["-m", "dev.evidence", "check"],
+  ["-m", "dev.notes", "check"],
+  ["dev/check_work_program.py"],
+  ["dev/check_vendor.py"],
+  ["dev/check_process_assets.py"],
+  ["dev/check_model_profile.py"],
+  ["dev/lock_dependencies.py", "--check"],
+  ["dev/sync_metadata.py", "--check"],
+  ["dev/smoke_task.py"],
+  ["-m", "skills_ref.cli", "validate", "skills/fairy"],
+  ["-m", "ruff", "check", "."],
+  ["-m", "ruff", "format", "--check", "."],
+  ["-m", "mypy"],
+]

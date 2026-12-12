@@ -79,7 +79,7 @@ class StoreAdmissionTests(WorkshopTest):
 
     def test_new_store_and_reopen_use_only_current_epoch(self) -> None:
         version = self.workshop.store.connection.execute("SELECT version FROM metadata").fetchall()
-        self.assertEqual([tuple(row) for row in version], [(10,)])
+        self.assertEqual([tuple(row) for row in version], [(11,)])
         task = self.workshop.start("Current epoch")
         self.produce(task)
         with Workshop(self.home) as reopened:

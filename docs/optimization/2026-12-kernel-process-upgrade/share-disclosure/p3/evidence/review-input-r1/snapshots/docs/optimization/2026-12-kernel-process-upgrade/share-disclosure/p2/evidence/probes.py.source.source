@@ -1,0 +1,93 @@
+from __future__ import annotations
+import copy, hashlib, json, os, platform, sqlite3, stat, sys, traceback
+from pathlib import Path
+from unittest.mock import patch
+os.environ["ORT_DISABLE_TELEMETRY"] = "1"
+ROOT=Path.cwd()
+sys.path.insert(0,str(ROOT/"skills/fairy/scripts"))
+from astrofairy._contracts import canonical, digest, parse_json, task_spec_value
+from astrofairy._package_codec import package_value, bundle_value
+from astrofairy._documents import freeze
+from astrofairy._presentation import read_document
+from astrofairy._capabilities import atomic_write
+from astrofairy._errors import FairyError
+from astrofairy._store import Store
+from astrofairy._library import Library
+from astrofairy._task_commands import TaskCommands
+from astrofairy._graph import GraphRead
+home=Path(sys.argv[1]); home.mkdir(mode=0o700,parents=True,exist_ok=False)
+fixture={"name":"probe-guide","scope":"personal","kind":"guide","summary":"Synthetic material only","tags":["probe"],"content":"Synthetic instructions. "*100,"evidence":[{"id":"probe-evidence","type":"external","source":"https://example.invalid/synthetic","note":"EXAMPLE_PRIVATE_NOTE_NOT_REAL"}],"format":2,"version":1,"base":None}
+print(json.dumps({"environment":{"python":sys.version,"executable":sys.executable,"platform":platform.platform(),"sqlite":sqlite3.sqlite_version,"telemetry":os.environ["ORT_DISABLE_TELEMETRY"]},"fixture":fixture},ensure_ascii=False))
+results=[]
+def run(name, action):
+    try:
+        result=action(); results.append({"id":name,"ok":True,"observed":result})
+    except Exception as exc:
+        results.append({"id":name,"ok":False,"error":repr(exc),"traceback":traceback.format_exc()})
+def forbidden(action):
+    try: action()
+    except FairyError as exc: return exc.code
+    raise AssertionError("Expected a denial")
+pkg=package_value(fixture)
+bundle={"format":2,"source_ref":"a"*64,"ref":digest(canonical(pkg)),"package":pkg}
+def binding():
+    a=bundle_value(bundle); b=bundle_value({**bundle,"source_ref":"b"*64})
+    altered=copy.deepcopy(a); altered["package"]["evidence"][0]["note"]="Second synthetic note"
+    altered["ref"]=digest(canonical(altered["package"])); altered=bundle_value(altered)
+    assert a["ref"]==b["ref"] and digest(canonical(a))!=digest(canonical(b))
+    assert a["package"]["content"]==altered["package"]["content"] and a["ref"]!=altered["ref"]
+    assert canonical(parse_json(json.dumps(a,indent=3)))==canonical(a)
+    return {"same_transport_different_source_whole_digest":[digest(canonical(a)),digest(canonical(b))],"same_body_different_note_transport":[a["ref"],altered["ref"]],"whitespace_normalized":True}
+run("X01-whole-representation",binding)
+def sorting():
+    keys=["\ue000","\U0001f600"]
+    python_order=sorted(keys); utf16_order=sorted(keys,key=lambda s:s.encode("utf-16-be"))
+    assert python_order!=utf16_order
+    return {"python_codepoints":[[hex(ord(c)) for c in s] for s in python_order],"utf16_codepoints":[[hex(ord(c)) for c in s] for s in utf16_order],"existing_canonical_hex":canonical({k:1 for k in keys}).hex(),"not_full_jcs_test":True}
+run("X02-rfc-sort-comparison",sorting)
+def document():
+    Store(home/"documents").close()
+    descriptor=freeze(home/"documents",bundle,task=None); offset=0; fragments=[]; count=0
+    while True:
+        part=read_document(home/"documents",descriptor["document"],pointer="/package/content",offset=offset,limit=128)
+        fragments.append(part["text"]); count+=1
+        if part["next_offset"] is None: break
+        offset=part["next_offset"]
+    assert parse_json("".join(fragments))==pkg["content"] and count>1
+    code=forbidden(lambda:read_document(home/"documents",descriptor["document"],task="a"*32,limit=128))
+    # A nonexistent task may be mapped back to the original owner denial.
+    assert code=="permission",code
+    return {"descriptor":descriptor,"selected_chunks":count,"reconstructed_exact":True,"wrong_owner":code,"human_read_or_rights_not_proven":True}
+run("X03-bounded-preview-owner",document)
+def graph():
+    state=home/"graph"; store=Store(state)
+    try:
+        commands=TaskCommands(store); a=commands.start(task_spec_value("Synthetic A"),[]); b=commands.start(task_spec_value("Synthetic B"),[])
+        records=store.graph().records(); ar=next(r["ref"] for r in records if r["kind"]=="task.created" and r["owner"]["id"]==a); br=next(r["ref"] for r in records if r["kind"]=="task.created" and r["owner"]["id"]==b)
+        with GraphRead.open(state,task=a) as reader:
+            reader.resolve(ar); cross=forbidden(lambda:reader.resolve(br))
+        proposal={k:copy.deepcopy(v) for k,v in fixture.items() if k not in {"format","version","base"}}
+        proposal["evidence"]=[{"id":"local-probe","type":"local","note":"Synthetic citation, not a read grant","records":[br]}]
+        lib=Library(store); ref=lib.propose(proposal); occurrence=lib.view().record(ref)["ref"]
+        with GraphRead.open_library(state) as reader:
+            reader.resolve(occurrence); cited=forbidden(lambda:reader.resolve(br))
+        assert cross in {"not_found","permission"} and cited in {"not_found","permission"}
+        command={"target":{"scope":"personal","name":"probe-family"},"decision":"disable","text":"Synthetic disable only","expected_control":None,"message_id":"p2-synthetic-choice"}
+        first=lib.control("assets.choice",command); second=lib.control("assets.choice",command)
+        conflict=forbidden(lambda:lib.control("assets.choice",{**command,"text":"Changed synthetic original"}))
+        assert first["record"]==second["record"] and second["duplicate"] and conflict=="conflict"
+        return {"task_a":a,"task_b":b,"cross_task":cross,"cited_task_from_library":cited,"package":ref,"original_record":first["record"],"duplicate":second,"changed_original":conflict,"not_share_authority":True}
+    finally: store.close()
+run("X04-read-grants-and-command-dedup",graph)
+def file_output():
+    target=home/"output"/"bundle.json"; data=canonical(bundle); atomic_write(target,data)
+    mode=stat.S_IMODE(target.stat().st_mode); assert mode==0o600
+    with patch.object(Path,"replace",side_effect=OSError("Synthetic replacement failure")):
+        try: atomic_write(target,b"synthetic replacement")
+        except OSError: pass
+        else: raise AssertionError("Failure injection did not run")
+    assert target.read_bytes()==data and not list(target.parent.glob(".fairy-*"))
+    return {"file_sha256":digest(target.read_bytes()),"mode":oct(mode),"failed_replace_preserves_original":True,"temporary_removed":True,"not_crash_durability_or_transaction_proof":True}
+run("X05-atomic-file-failure",file_output)
+print(json.dumps({"results":results,"passed":sum(r["ok"] for r in results),"total":len(results)},ensure_ascii=False,indent=2))
+sys.exit(0 if all(r["ok"] for r in results) else 1)

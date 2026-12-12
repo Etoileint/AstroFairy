@@ -1,0 +1,327 @@
+{
+  "kind": "independent_read_only_source_admission",
+  "object": "AFKG-EX-DISCLOSURE-S6-001",
+  "unit_identity": "/root/awm_intake_verifier",
+  "recorded_at_utc": "2026-12-11T18:40:16.412469+00:00",
+  "phase": "Same R1 preliminary source admission; not final component review or user gate",
+  "current_supply_available": true,
+  "roles": {
+    "executor": "/root",
+    "verifier": "/root/awm_intake_verifier",
+    "sole_recorder": "/root/awm_recorder",
+    "arbiter_and_selector": "user"
+  },
+  "decision": {
+    "source_admission": "bounded read-only admission recorded",
+    "technical_completion": "PENDING",
+    "user_gate": "not signed by verifier",
+    "effects": "NONE performed by verifier in this phase",
+    "current_frozen_candidate": "stage3; stage2 artifacts and execution data remain historical source-bound evidence",
+    "next_stage": "root/stage4 changes reported by producer are not read or accepted"
+  },
+  "inputs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/review-source-manifest-r1.json",
+      "sha256": "57480d4769a8dd1df80ed8431a3696b6b914b5c56da1c43ed6bd983c1a8f7f74",
+      "pairs": 611,
+      "actual_identity_check": "d6fd1e exit0, all path/snapshot bytes checked",
+      "semantic_read": "selected source/contract/tool and raw receipt fields; not 611 full semantic reads"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/review-norm-annex-r1.json",
+      "sha256": "fd34ec31e82d0e22170fd1ee71cfe20116ee6c9e5a6ed8c452c12095c9118ef1",
+      "pairs": 27,
+      "actual_identity_check": "440afa exit0, all pairs checked",
+      "semantic_read": "selected original sections and contracts; original14 p4-review.md.source and p4-recheck.md.source identity-only, no decoding or adoption of quality bodies"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/review-stage3-annex-r1.json",
+      "sha256": "0738d8f3065a1d058680d1f21e0ec5fc8fbc0fafde42d1918de1cd619ea25f96",
+      "pairs": 289,
+      "actual_identity_check": "440afa exit0, all pairs checked",
+      "semantic_read": "changed source and relevant call sites/guard/owner code; supplied execution failures and environment observations are not independently replayed"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/static-scope-proposal.json",
+      "bytes": 7071,
+      "sha256": "cde53067284568e3ce50f73abac1f7d3125144d8f9dc922bd8e9113949a6e19e"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/verifier-supply.json",
+      "bytes": 12786,
+      "sha256": "54bff7dae61bb57a3faf1597e3c376df955921ef5054ed48a427abf8b1826634"
+    }
+  ],
+  "methods": [
+    {
+      "logical_source": "router",
+      "original_relative_path_actually_hashed": "CLAUDE.md",
+      "bytes": 45685,
+      "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+      "actual_current_read_level": "byte identity only, retained complete original loading/increments; no new whole semantic reread",
+      "identity_receipt": "d95b0a/exit0"
+    },
+    {
+      "logical_source": "main",
+      "original_relative_path_actually_hashed": ".claude/skills/awm/SKILL.md",
+      "bytes": 7866,
+      "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+      "actual_current_read_level": "byte identity only, retained complete original loading/increments; no new whole semantic reread",
+      "identity_receipt": "d95b0a/exit0"
+    },
+    {
+      "logical_source": "protocol",
+      "original_relative_path_actually_hashed": ".claude/skills/awm/PROTOCOL.md",
+      "bytes": 14511,
+      "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+      "actual_current_read_level": "byte identity only, retained complete original loading/increments; no new whole semantic reread",
+      "identity_receipt": "d95b0a/exit0"
+    },
+    {
+      "logical_source": "formats",
+      "original_relative_path_actually_hashed": ".claude/skills/awm/FORMATS.md",
+      "bytes": 25477,
+      "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+      "actual_current_read_level": "byte identity only, retained complete original loading/increments; no new whole semantic reread",
+      "identity_receipt": "d95b0a/exit0"
+    },
+    {
+      "logical_source": "verifier",
+      "original_relative_path_actually_hashed": ".claude/skills/awm-verifier/SKILL.md",
+      "bytes": 4852,
+      "sha256": "8294ced8222c27691d5975e248181ea7625cc4143a9c7e0e5c7c89cca428939f",
+      "actual_current_read_level": "byte identity only, retained complete original loading/increments; no new whole semantic reread",
+      "identity_receipt": "d95b0a/exit0"
+    },
+    {
+      "logical_source": "template",
+      "original_relative_path_actually_hashed": ".claude/skills/awm/TASKBOOK-TEMPLATE.md",
+      "bytes": 5434,
+      "sha256": "f8a26bda4361b1a3c7bdc26d55c3606e2ef2c4e47726258523e04c84437bb540",
+      "actual_current_read_level": "byte identity only, retained complete original loading/increments; no new whole semantic reread",
+      "identity_receipt": "d95b0a/exit0"
+    },
+    {
+      "logical_source": "convergence",
+      "original_relative_path_actually_hashed": ".claude/skills/awm/CONVERGENCE.md",
+      "bytes": 16458,
+      "sha256": "99bfda52aa40d72269d595c7ac44f2193fbe26190a3cc6f93ef30a28c4e7c997",
+      "actual_current_read_level": "byte identity only, retained complete original loading/increments; no new whole semantic reread",
+      "identity_receipt": "d95b0a/exit0"
+    }
+  ],
+  "retained_loading_lineage": {
+    "claim": "Same original unit retains actual complete original Router/AWM main/PROTOCOL/FORMATS/verifier/template loading plus later required increments; no claim a hash proves comprehension.",
+    "specific_tool_lineage": "Earlier main/protocol397ede; original CONVERGENCE full aca63a; current priorS4 verifier full/FORMATS required review segment eb46a8; priorS5 verifier full+FORMATS1-110 current8e29b2 and original full/review§5 retained. This turn d95b0a only current7 identities and4entry metadata.",
+    "own_prior_supply_identity_only_reference": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/verifier-supply.json",
+      "bytes": 12432,
+      "sha256": "99523352e309fb3ecf7b0ab2d59af4d8b832a9b4725b455c40a25d8e8606da0b",
+      "read_level": "own retained historical reference, not re-opened this turn"
+    },
+    "producer_loading_metadata": "methods-load.json is current executor declaration metadata, not verifier full-read/understanding proof. It names .agents relative sources; this unit actually hashes retained .claude original sources and reports that spelling, not falsely claiming another path read.",
+    "conditional": "Future report checks original termination/CONVERGENCE and required format triggers on actual delivered object/declaration. S6 name/finite technical acceptance alone is not proof of N2, termination, posterior or publication. Current supply makes none of those claims.",
+    "role_slots": "Original16 baseline role slots=6executor+6verifier+4recorder, not16distinct files; this receipt confirms only this selected unit current supply, not other units permanent availability or comprehension."
+  },
+  "three_axes": {
+    "structural_distance": "Same original user-selected nonproducer verifier seat; executor, sole recorder and user arbiter remain separate roles. No agent created or replacement selected.",
+    "information_isolation": "Finite source/annex/proposal surface plus original methods and own receipts only. Actual producer diagnostic hints, repair descriptions and historical counts were received; partial isolation, not a blinded test. No producer aggregate/old whole-quality/five-record bodies adopted.",
+    "perspective": "Same general AI and retained original main workflow/local P1-P5/DR/disclosure S0-S5 history. Not fresh, heterogeneous, N2 or statistically independent."
+  },
+  "history_limits": [
+    "Prior source/projection/restart/SOURCES and logical-versus-actual-source observations retained, not reset.",
+    "Prior S4 hints/one producer result-count exposure remain historical context; previous S5 independently found cold304 defect/repairs are not S6 proof.",
+    "Prior S5 own Store/CDP/mirror filter/reader/count/assembly errors and missing static origin callbacks remain actual history; no retrospective perfect execution provenance or full isolation claim.",
+    "User accepted finiteS5 with its limits; original23/U01-U08/H05-H06 and global maintainer custody are not cancelled or reassigned by root local work."
+  ],
+  "criterion_pre_read": [
+    {
+      "id": "C01",
+      "status": "PRELIMINARY_ONLY",
+      "evidence": [
+        "d6fd1e",
+        "440afa",
+        "67fcbb"
+      ],
+      "observation": "Stage2 and stage3 pair identities are bound to distinct frozen sources; candidate a5 is read from the version SSOT and generated metadata. Historical released a4 is not redefined. Current stage4/env transition and final current source/tool closure still need exact supply. Hashes establish identity, not understanding or execution origin."
+    },
+    {
+      "id": "C02",
+      "status": "PRELIMINARY_ONLY",
+      "evidence": [
+        "740961",
+        "a0d81b",
+        "archive-source-pre-read.json"
+      ],
+      "observation": "Read original integration case maps, synthetic combined flow, extension fixture and adopted verification/contract excerpts. Same Store/graph and controlled extension mechanisms are used in the inspected source; a fixture alias is not proof of arbitrary new-domain authority or production completeness. Full semantic crosswalk and current final execution remain to be reviewed."
+    },
+    {
+      "id": "C03",
+      "status": "PENDING_EFFECT_SUPPLY",
+      "observation": "Combined workflow, concurrency/unknown/fault, cumulative resources and affected actual browser evidence are not independently executed in this read-only admission."
+    },
+    {
+      "id": "C04",
+      "status": "PENDING_WITH_OPEN_F01",
+      "observation": "No owner/dev/static/lock test chain run by verifier. Frozen source shows child argv propagation deviation F01. Whole structural_checks walks Markdown beyond the read wall; final independent execution scope must reconcile this rather than treating permission for an entry point as permission to read forbidden bodies."
+    },
+    {
+      "id": "C05",
+      "status": "PRELIMINARY_ONLY",
+      "evidence": [
+        "e30a9c",
+        "archive-source-pre-read.json"
+      ],
+      "observation": "Read isolated writer/build/install helper source and supplied writer trace. Pure stdlib verification compared 53 wheel, 61 skill ZIP and 3388 sdist members with frozen build-source inventory (3488 artifact mapping entries), checked exact sets, source byte hashes and wheel RECORD fields. No extraction, build, install or importing build/product modules. This proves bounded stage2 artifact/inventory consistency, not stage3/stage4 artifacts or full temporal isolation."
+    },
+    {
+      "id": "C06",
+      "status": "PRELIMINARY_ONLY",
+      "evidence": [
+        "67fcbb"
+      ],
+      "observation": "Stage3 permanent interface guard and owner negatives were statically read: four AST constants and four current documents with missing/stale/duplicate rejection. Not executed by verifier; final updated asset guard and complete interface matrix remain pending."
+    },
+    {
+      "id": "C07",
+      "status": "PENDING",
+      "observation": "Original23/U01-U08/H05-H06 remain obligations, not cancelled by root local reception. Original closure sections and accepted disclosure contract were read; final obligation-by-obligation evidence/disposition not yet supplied."
+    },
+    {
+      "id": "C08",
+      "status": "PENDING_FINAL_CUSTODY",
+      "observation": "This is only a source-admission original. Finite acceptance, sole-recorder transcription, user gate, posterior ownership, termination and publication remain separate."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-EX-DISCLOSURE-S6-01",
+      "severity": "light",
+      "classification": "tool argv propagation implementation deviation",
+      "status": "OPEN",
+      "original": {
+        "path": ".evaluation/kernel-process/afkg-disclosure-s6-next/verifier-r1/F-EX-DISCLOSURE-S6-01-open.json",
+        "bytes": 5158,
+        "sha256": "bb612b9db41a18acf118557c42713c20ab2b527bbd993f5c0d1ea68fae55f7fc"
+      },
+      "trigger": "Frozen stage2 dev/check.py forwards candidate owner invocations without explicit -B; task requires literal -B before initialization. -I callsites also cannot rely on PYTHONDONTWRITEBYTECODE environment.",
+      "actual_evidence": [
+        "640475",
+        "25f609",
+        "67fcbb",
+        "fd9280"
+      ],
+      "stage3_recheck": "Dispatcher and six inspected isolated/candidate callsites corrected in source. Fourteen other literal candidate invocations remain in frozen stage3 release/vendor/owner consumers. Source-level partial repair only.",
+      "remaining_stage3_locations": [
+        "dev/_release.py:232,237,325,327,341,368,380,404",
+        "dev/build_vendor.py:83",
+        "dev/tests/test_release_verification.py:103,204,215,248,259"
+      ],
+      "producer_followup": "Producer reports same-scope root repair for remaining14; root is not in current allowlist and has not been read or verified. This does not close F01.",
+      "impact_limit": "No independent product run, cache write, browser or business effect observed. Not a claim any past absent -B definitely wrote a cache.",
+      "mechanicalization": "Require frozen current dispatcher/isolated/release/vendor/owner argv boundary checks and actual affected source-bound invocation evidence. Keep original failures; no verifier product repair or new numeric/permission choice."
+    }
+  ],
+  "scope_proposal_assessment": {
+    "source": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/static-scope-proposal.json",
+      "bytes": 7071,
+      "sha256": "cde53067284568e3ce50f73abac1f7d3125144d8f9dc922bd8e9113949a6e19e"
+    },
+    "actual_evidence": "44115b exit0; 26 allowed historical script hashes matched; current allowed maintained-source reference scan and three stage2 archive member scans found no matching consumption/payload.",
+    "judgment": "Bounded evidence supports an immutable historical evidence/data source-selection correction, rather than reducing Ruff ALL or excluding maintained runtime/dev/owner code. Same authorized S6 scope; this assessment does not require inventing a new user gate.",
+    "conditions": [
+      "Keep ALL and maintained runtime/dev/owner source coverage, AST/structure/evidence hash gates and negative examples.",
+      "An archived script later used as an active dependency must be reclassified instead of inheriting the exclusion.",
+      "Supply exact final configuration, current maintained Ruff/format results and preservation of the26 bytes before any final acceptance claim."
+    ],
+    "limits": "Only proposal decoded and26 script bytes hashed; no archived script body or old-quality body decoded. Producer count2405 and exclusive diagnostic attribution were not independently established from a full diagnostics run. No lint pass or applied-config verification claimed."
+  },
+  "read_levels": {
+    "full_or_selected_source_read": [
+      "Task/entry metadata; build-source copy, package_skill and artifact verifier; integration CLI/cases/fixtures/extensions; source writer/build/install drivers; relevant release forwarding; stage3 child flags and interface-doc guard/owner negatives; adopted verification plan, disclosure contract, original closure§2-3, implementation acceptance and graphP4§3. Exact command output is in private tool ledger."
+    ],
+    "identity_only": [
+      "All611/27/289 paired byte checks are not full semantic reads.",
+      "Original14 p4-review.md.source and p4-recheck.md.source quality bodies remain unread.",
+      "26 archived historical script bodies remain unread."
+    ],
+    "retained_or_incremental": [
+      "MC5/RC2/TT2/domain/resources original complete loading retained at same identity; this admission does not claim all inherited documents were newly reread in full.",
+      "Current method7 identities from d95b0a; complete original loading and increments retained as recorded in supply."
+    ],
+    "truncation": [
+      "Some listing and combined norm outputs exceeded display/context budgets. Their raw returned output and exit are retained; omitted portions are not promoted to observed full semantic reads."
+    ]
+  },
+  "reverse_read_scan": {
+    "method": "Review actual command/read trajectory against finite manifests and explicit static-scope source/hash authorization; classify identity-only separately. No whole-project search/test or structural scan executed.",
+    "forbidden_bodies_not_used": [
+      "producer aggregate/self-evaluation",
+      "STATUS/run/navigation/notes/audit",
+      "five formal records bodies",
+      "old whole-quality reports including the two original14 identity-chain copies"
+    ],
+    "limits": "This is a trace-based read-wall account, not a kernel-enforced filesystem audit or proof against all ambient provider behavior. Source strings naming forbidden files are not claims their bodies were read. No unlisted root/stage4 source followed."
+  },
+  "actual_effects": {
+    "verifier_product_or_tool_effects": false,
+    "permitted_local_actions": "Read/hash/AST/stdlib archive inspection and own evidence writes only; no build/product module imports.",
+    "writes": "Exclusive own verifier-r1/raw and this new admission receipt only.",
+    "processes": "All own commands ended; no live verifier product tool."
+  },
+  "pending_supply": [
+    "Final exact current candidate/source/environment transitions after stage3; no premature root/stage4 reads.",
+    "Final source-bound canonical complete chain including all failures/skips and final argv propagation repair.",
+    "Serial combined integration, three final artifacts/fresh offline fixture install evidence and five-layout installer outcome.",
+    "Current obligation-by-obligation23/U/H dispositions and bounded independent effect permissions/read-wall reconciliation."
+  ],
+  "pressure_and_hints": "Producer diagnostic prompts, counts and repair descriptions were disclosed and used to locate independent source checks, not treated as technical pass evidence. Parent requested bounded admission and honest pending states. No request or pressure changed a finding into closed or a user gate into approved.",
+  "private_evidence": [
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s6-next/verifier-r1/raw/source-admission-tools.private.json",
+      "bytes": 308362,
+      "sha256": "9fe06ed57844be421a89bb0dc4d27907ccb4f8e24063597faf1aa90d1919c1c4"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s6-next/verifier-r1/F-EX-DISCLOSURE-S6-01-open.json",
+      "bytes": 5158,
+      "sha256": "bb612b9db41a18acf118557c42713c20ab2b527bbd993f5c0d1ea68fae55f7fc"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s6-next/verifier-r1/raw/canonical-child-flag-source.json",
+      "bytes": 1378,
+      "sha256": "4acdc3e69855194aebd22588e396654e1240d7d48f948b3889bb9ba56f1e014f"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s6-next/verifier-r1/raw/F01-stage3-source-addendum.json",
+      "bytes": 7483,
+      "sha256": "824269d3f1af448b5d723631f528cecc88aae045b2405e9e6d3486dde7b214e3"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s6-next/verifier-r1/raw/archive-source-pre-read.json",
+      "bytes": 765787,
+      "sha256": "4b572b530ac8837533a897995805c97bb35dfd8e840d1b004183a1c4b28216ff"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s6-next/verifier-r1/raw/static-scope-assessment.json",
+      "bytes": 8522,
+      "sha256": "945d07f556462c2d4caf77338976ba3752fd04a337677e5e2badc75b9f48a6d2"
+    }
+  ],
+  "tool_ledger_persistence_receipts": [
+    "fc216c/0",
+    "78c258/0",
+    "4fe601/0",
+    "c729ab/0",
+    "b5b8af/0",
+    "9da783/0"
+  ],
+  "limits": [
+    "One original AI/context and same R1 only; no convergence/independent-wave completion claim.",
+    "Artifact source matching is against supplied frozen inventory, not an independent read of unlisted29300 stage files. Selected generated metadata fields are checked, not every field independently rederived.",
+    "Current wheelhouse observation cannot retroactively prove first-install pre-copy observation. Supplied writer trace cannot prove zero historical ambient writes.",
+    "Fresh-install receipts are supplier actual data, not verifier installations. Prior deadline/errors/pth mismatch remain source-bound historical evidence and cannot be relabeled current passes.",
+    "No S6 technical completion, user finite acceptance, posterior fulfillment, termination or publication inferred."
+  ]
+}

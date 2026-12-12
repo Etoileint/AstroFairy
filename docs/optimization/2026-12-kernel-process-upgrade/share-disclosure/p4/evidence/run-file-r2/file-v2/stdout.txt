@@ -1,0 +1,190 @@
+{
+  "kind": "EXCLUSIVE_FILE_DESIGN_PROTOTYPE_NOT_PRODUCT",
+  "environment": {
+    "python": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:39:32) [GCC 14.3.0]",
+    "platform": "Linux-5.10.97-arm64-desktop-full-aarch64-with-glibc2.28",
+    "O_NOFOLLOW_available": true,
+    "ORT_DISABLE_TELEMETRY": "1"
+  },
+  "payload_sha256": "8d62c804e3cb972f80719c8878894bb5c9af94305ec07e7646adb1bcc915a1bd",
+  "payload_bytes": 3844,
+  "cases": [
+    {
+      "case": "nonregular-fifo-rejected-before-open",
+      "groups": [
+        "T14",
+        "T15"
+      ],
+      "observed": {
+        "state": "unknown",
+        "reason": "unsafe-path-before-open"
+      }
+    },
+    {
+      "case": "nonregular-directory-rejected-before-open",
+      "groups": [
+        "T14",
+        "T15"
+      ],
+      "observed": {
+        "state": "unknown",
+        "reason": "unsafe-path-before-open"
+      }
+    },
+    {
+      "case": "same-bytes-nonprivate-file-refused",
+      "groups": [
+        "T14"
+      ],
+      "observed": {
+        "state": "unknown",
+        "reason": "unsafe-path-before-open"
+      }
+    },
+    {
+      "case": "exclusive-private-create",
+      "groups": [
+        "T14"
+      ],
+      "observed": {
+        "state": "created",
+        "sha256": "8d62c804e3cb972f80719c8878894bb5c9af94305ec07e7646adb1bcc915a1bd",
+        "bytes": 3844
+      }
+    },
+    {
+      "case": "same-target-read-only-recovery",
+      "groups": [
+        "T14",
+        "T15"
+      ],
+      "observed": {
+        "state": "verified-existing",
+        "sha256": "8d62c804e3cb972f80719c8878894bb5c9af94305ec07e7646adb1bcc915a1bd",
+        "bytes": 3844
+      }
+    },
+    {
+      "case": "different-target-no-overwrite",
+      "groups": [
+        "T14"
+      ],
+      "observed": {
+        "state": "conflict",
+        "bytes": 26
+      }
+    },
+    {
+      "case": "symlink-target-no-follow",
+      "groups": [
+        "T14",
+        "T17"
+      ],
+      "observed": {
+        "state": "unknown",
+        "reason": "unsafe-path-before-open"
+      }
+    },
+    {
+      "case": "failure-partial",
+      "groups": [
+        "T15"
+      ],
+      "observed": {
+        "state": "unknown",
+        "reason": "Synthetic partial write"
+      },
+      "read_only_recovery": {
+        "state": "conflict",
+        "bytes": 1922
+      },
+      "left_bytes": 1922,
+      "not_blindly_deleted_or_rewritten": true
+    },
+    {
+      "case": "failure-flush",
+      "groups": [
+        "T15"
+      ],
+      "observed": {
+        "state": "unknown",
+        "reason": "Synthetic pre-fsync uncertainty"
+      },
+      "read_only_recovery": {
+        "state": "verified-existing",
+        "sha256": "8d62c804e3cb972f80719c8878894bb5c9af94305ec07e7646adb1bcc915a1bd",
+        "bytes": 3844
+      },
+      "left_bytes": 3844,
+      "not_blindly_deleted_or_rewritten": true
+    },
+    {
+      "case": "failure-response",
+      "groups": [
+        "T15"
+      ],
+      "observed": {
+        "state": "unknown",
+        "reason": "synthetic-lost-ack"
+      },
+      "read_only_recovery": {
+        "state": "verified-existing",
+        "sha256": "8d62c804e3cb972f80719c8878894bb5c9af94305ec07e7646adb1bcc915a1bd",
+        "bytes": 3844
+      },
+      "left_bytes": 3844,
+      "not_blindly_deleted_or_rewritten": true
+    },
+    {
+      "case": "missing-recovery-no-create",
+      "groups": [
+        "T15"
+      ],
+      "observed": {
+        "state": "unknown",
+        "reason": "missing"
+      }
+    },
+    {
+      "case": "actual-two-thread-create-race",
+      "groups": [
+        "T06",
+        "T14"
+      ],
+      "race": [
+        {
+          "payload_sha256": "8d62c804e3cb972f80719c8878894bb5c9af94305ec07e7646adb1bcc915a1bd",
+          "observed": {
+            "state": "conflict",
+            "bytes": 38
+          }
+        },
+        {
+          "payload_sha256": "6a52f4bf59aefe8aa27e926cb7e6c61f64b8f8ac97bc1300053be8111c79ea29",
+          "observed": {
+            "state": "created",
+            "sha256": "6a52f4bf59aefe8aa27e926cb7e6c61f64b8f8ac97bc1300053be8111c79ea29",
+            "bytes": 38
+          }
+        }
+      ],
+      "final_sha256": "6a52f4bf59aefe8aa27e926cb7e6c61f64b8f8ac97bc1300053be8111c79ea29",
+      "created_count": 1
+    }
+  ],
+  "oracle_sensitivity": [
+    {
+      "fault": "permission-means-file-success",
+      "claimed": "created",
+      "actual_path_exists": false,
+      "detected": true
+    }
+  ],
+  "limits": [
+    "Linux aarch64 synthetic private directory only",
+    "Parent is precreated trusted fixture; not hostile ancestor-path/Windows ACL backend validation",
+    "No process kill/power-failure/directory durability proof",
+    "Core approval and file effects are not a joint atomic transaction",
+    "Only fixture files created, no production export or outbound send"
+  ]
+}

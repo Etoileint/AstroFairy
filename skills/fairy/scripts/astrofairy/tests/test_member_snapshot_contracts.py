@@ -34,8 +34,16 @@ class MemberSnapshotContractTests(WorkshopTest):
                 },
             ),
         )
+        self.prepare_task(task)
         first = self.produce(task, "identical bytes", publish=False, path="a.txt")
-        request = self.workshop.submit(task, {"op": "request", "purpose": "second view"})
+        request = self.workshop.submit(
+            task,
+            {
+                "op": "request",
+                "purpose": "second view",
+                "expected_context": self.workshop.state(task).context,
+            },
+        )
         second = self.workshop.submit(
             task,
             {
@@ -45,16 +53,19 @@ class MemberSnapshotContractTests(WorkshopTest):
                 "path": "b.txt",
                 "media_type": "text/plain",
             },
-        )
+        )["outputs"][0]
         self.assertEqual(first["ref"], second["ref"])
         self.assertNotEqual(first["media_type"], second["media_type"])
         self.publish_members(task, [first, second], ["main", "main"])
         snapshot = self.workshop.state(task).snapshot
         self.assertEqual([member["path"] for member in snapshot["members"]], ["a.txt", "b.txt"])
         self.assertEqual({member["ref"] for member in snapshot["members"]}, {first["ref"]})
-        self.workshop.submit(task, {"op": "check"})
+        self.workshop.submit(task, {"op": "check", "expected_context": self.workshop.state(task).context})
         self.semantic(task)
-        delivery = self.workshop.submit(task, {"op": "close", "outcome": "complete"})["delivery"]
+        delivery = self.workshop.submit(
+            task,
+            {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+        )["delivery"]
         self.assertEqual(sorted(delivery["files"]), ["a.txt", "b.txt"])
         self.assertEqual(
             [Path(delivery["files"][name]).read_text(encoding="utf-8") for name in ("a.txt", "b.txt")],
@@ -96,20 +107,33 @@ class MemberSnapshotContractTests(WorkshopTest):
                 required_roles=["report", "data"],
             ),
         )
+        self.prepare_task(task)
         report = self.produce(task, "report body", publish=False, path="report.md")
         self.publish_members(task, [report], ["report"])
-        self.assertEqual(self.workshop.next(task)["missing_roles"], ["data"])
+        self.assertEqual(self.workshop.next(task)["acceptance"]["missing_roles"], ["data"])
         self.assertEqual(self.workshop.next(task)["action"], "publish")
         self.semantic(task)
         with self.assertRaises(FairyError):
-            self.workshop.submit(task, {"op": "close", "outcome": "complete"})
+            self.workshop.submit(
+                task,
+                {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+            )
         data = self.produce(task, "1,2", publish=False, path="data.csv")
         self.publish_members(task, [report, data], ["report", "data"])
-        self.assertEqual(self.workshop.next(task)["missing_roles"], [])
+        self.assertEqual(self.workshop.next(task)["acceptance"]["missing_roles"], [])
         self.semantic(task)
-        self.assertEqual(self.workshop.submit(task, {"op": "check"})["checks"], [])
         self.assertEqual(
-            self.workshop.submit(task, {"op": "close", "outcome": "complete"})["outcome"], "complete"
+            self.workshop.submit(
+                task, {"op": "check", "expected_context": self.workshop.state(task).context}
+            )["checks"],
+            [],
+        )
+        self.assertEqual(
+            self.workshop.submit(
+                task,
+                {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+            )["outcome"],
+            "complete",
         )
 
     def test_criterion_scopes_bind_content_members_and_collections(self) -> None:
@@ -137,10 +161,13 @@ class MemberSnapshotContractTests(WorkshopTest):
                 },
             ),
         )
+        self.prepare_task(task)
         data = self.produce(task, "{}", publish=False, path="data.json")
         note = self.produce(task, "needle", publish=False, path="note.txt")
         self.publish_members(task, [data, note], ["data", "note"])
-        results = self.workshop.submit(task, {"op": "check"})["checks"]
+        results = self.workshop.submit(
+            task, {"op": "check", "expected_context": self.workshop.state(task).context}
+        )["checks"]
         self.assertEqual(len(results), 4)
         self.assertTrue(all(item["result"]["verdict"] == "pass" for item in results))
         reviews = self.workshop.state(task).active_reviews()
@@ -168,17 +195,25 @@ class MemberSnapshotContractTests(WorkshopTest):
                 }
             ),
         )
+        self.prepare_task(task)
         workspace = Path(self.workshop.next(task)["workspace"])
         (workspace / "empty.txt").write_bytes(b"")
-        empty = self.workshop.invoke(task, "file.capture", {"path": "empty.txt"})["outputs"][0]
+        empty = self.workshop.invoke(
+            task, "file.capture", {"path": "empty.txt"}, expected_context=self.workshop.state(task).context
+        )["outputs"][0]
         self.publish_members(task, [empty], ["main"])
-        result = self.workshop.submit(task, {"op": "check"})["checks"][0]
+        result = self.workshop.submit(
+            task, {"op": "check", "expected_context": self.workshop.state(task).context}
+        )["checks"][0]
         self.assertEqual(result["result"]["verdict"], "fail")
         self.assertFalse(self.workshop.state(task).complete())
         content = self.produce(task, "content", publish=False, path="content.txt")
         self.publish_members(task, [content], ["main"])
         self.assertEqual(
-            self.workshop.submit(task, {"op": "check"})["checks"][0]["result"]["verdict"], "pass"
+            self.workshop.submit(
+                task, {"op": "check", "expected_context": self.workshop.state(task).context}
+            )["checks"][0]["result"]["verdict"],
+            "pass",
         )
         self.assertTrue(self.workshop.state(task).complete())
 
@@ -195,10 +230,14 @@ class MemberSnapshotContractTests(WorkshopTest):
                 }
             ),
         )
+        self.prepare_task(task)
         bad = self.produce(task, "bad", publish=False, path="bad.txt")
         self.publish_members(task, [bad], ["main"])
         self.assertEqual(
-            self.workshop.submit(task, {"op": "check"})["checks"][0]["result"]["verdict"], "fail"
+            self.workshop.submit(
+                task, {"op": "check", "expected_context": self.workshop.state(task).context}
+            )["checks"][0]["result"]["verdict"],
+            "fail",
         )
         failure = self.workshop.state(task).unresolved_failures()[0]
         good = self.produce(task, "X good", publish=False, path="good.txt")
@@ -208,7 +247,10 @@ class MemberSnapshotContractTests(WorkshopTest):
         self.assertEqual(state.next_action(), "review")
         self.assertFalse(state.complete())
         self.assertEqual(
-            self.workshop.submit(task, {"op": "check"})["checks"][0]["result"]["verdict"], "pass"
+            self.workshop.submit(
+                task, {"op": "check", "expected_context": self.workshop.state(task).context}
+            )["checks"][0]["result"]["verdict"],
+            "pass",
         )
         self.assertEqual(self.workshop.state(task).unresolved_failures(), [])
         self.assertTrue(self.workshop.state(task).complete())
@@ -218,6 +260,7 @@ class MemberSnapshotContractTests(WorkshopTest):
             "Rename disposition",
             spec=self.explicit({"id": "goal", "description": "Relevant", "checker": "semantic"}),
         )
+        self.prepare_task(task)
         first = self.produce(task, "same content", publish=False, path="a.txt")
         self.publish_members(task, [first], ["main"])
         self.semantic(task, verdict="fail")
@@ -245,10 +288,14 @@ class MemberSnapshotContractTests(WorkshopTest):
                 }
             ),
         )
+        self.prepare_task(task)
         invalid = self.produce(task, "not-json", publish=False, path="data.json")
         self.publish_members(task, [invalid], ["data"])
         self.assertEqual(
-            self.workshop.submit(task, {"op": "check"})["checks"][0]["result"]["verdict"], "fail"
+            self.workshop.submit(
+                task, {"op": "check", "expected_context": self.workshop.state(task).context}
+            )["checks"][0]["result"]["verdict"],
+            "fail",
         )
         failure = self.workshop.state(task).unresolved_failures()[0]
         same_content = self.produce(task, "not-json", publish=False, path="data.json")
@@ -256,13 +303,19 @@ class MemberSnapshotContractTests(WorkshopTest):
         state = self.workshop.state(task)
         self.assertEqual([item["id"] for item in state.unresolved_failures()], [failure["id"]])
         self.assertEqual(
-            self.workshop.submit(task, {"op": "check"})["checks"][0]["result"]["verdict"], "fail"
+            self.workshop.submit(
+                task, {"op": "check", "expected_context": self.workshop.state(task).context}
+            )["checks"][0]["result"]["verdict"],
+            "fail",
         )
         self.assertFalse(self.workshop.state(task).complete())
         valid = self.produce(task, "{}", publish=False, path="data.json")
         self.publish_members(task, [valid], ["report"])
         self.assertEqual(
-            self.workshop.submit(task, {"op": "check"})["checks"][0]["result"]["verdict"], "pass"
+            self.workshop.submit(
+                task, {"op": "check", "expected_context": self.workshop.state(task).context}
+            )["checks"][0]["result"]["verdict"],
+            "pass",
         )
         self.assertTrue(self.workshop.state(task).complete())
 
@@ -271,6 +324,7 @@ class MemberSnapshotContractTests(WorkshopTest):
             "Snapshot-bound review",
             spec=self.explicit({"id": "goal", "description": "Relevant", "checker": "semantic"}),
         )
+        self.prepare_task(task)
         first = self.produce(task, "first", publish=False, path="a.txt")
         self.publish_members(task, [first], ["main"])
         self.semantic(task)
@@ -294,6 +348,7 @@ class MemberSnapshotContractTests(WorkshopTest):
                 }
             ),
         )
+        self.prepare_task(task)
         first = self.produce(task, "first", publish=False, path="a.txt")
         self.publish_members(task, [first], ["main"])
         criteria = self.workshop.state(task).spec["criteria"]
@@ -305,13 +360,24 @@ class MemberSnapshotContractTests(WorkshopTest):
                 "goal": "Content reuse",
                 "criteria": criteria,
                 "reason": "Bind the exact content target",
+                "expected_agreement": self.workshop.state(task).agreement,
             },
         )
-        self.assertEqual(len(self.workshop.submit(task, {"op": "check"})["checks"]), 1)
+        self.prepare_task(task)
+        self.assertEqual(
+            len(
+                self.workshop.submit(
+                    task, {"op": "check", "expected_context": self.workshop.state(task).context}
+                )["checks"]
+            ),
+            1,
+        )
         calls = len(self.workshop.state(task).calls)
         second = self.produce(task, "second", publish=False, path="b.txt")
         self.publish_members(task, [first, second], ["main", "extra"])
-        result = self.workshop.submit(task, {"op": "check"})
+        result = self.workshop.submit(
+            task, {"op": "check", "expected_context": self.workshop.state(task).context}
+        )
         self.assertEqual(result["checks"], [])
         self.assertEqual(len(result["reused"]), 1)
         self.assertEqual(len(self.workshop.state(task).calls), calls + 1)
@@ -323,11 +389,16 @@ class MemberSnapshotContractTests(WorkshopTest):
             "Ordinary task containing candidate bytes",
             spec=self.explicit({"id": "goal", "description": "Relevant", "checker": "semantic"}),
         )
+        self.prepare_task(task)
         output = self.produce(task, content, publish=False, path="candidate.json")
         self.publish_members(task, [output], ["report"])
         self.semantic(task)
         self.assertEqual(
-            self.workshop.submit(task, {"op": "close", "outcome": "complete"})["outcome"], "complete"
+            self.workshop.submit(
+                task,
+                {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+            )["outcome"],
+            "complete",
         )
         with self.assertRaises(FairyError):
             self.workshop.library.adopt(candidate, task)
@@ -338,12 +409,19 @@ class MemberSnapshotContractTests(WorkshopTest):
         self.assertEqual(self.workshop.next(task)["action"], "refine")
         self.produce(task)
         with self.assertRaises(FairyError):
-            self.workshop.submit(task, {"op": "close", "outcome": "complete"})
+            self.workshop.submit(
+                task,
+                {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+            )
         self.refine(task)
-        self.workshop.submit(task, {"op": "check"})
+        self.workshop.submit(task, {"op": "check", "expected_context": self.workshop.state(task).context})
         self.semantic(task)
         self.assertEqual(
-            self.workshop.submit(task, {"op": "close", "outcome": "complete"})["outcome"], "complete"
+            self.workshop.submit(
+                task,
+                {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+            )["outcome"],
+            "complete",
         )
 
     def test_snapshot_identity_is_order_independent(self) -> None:

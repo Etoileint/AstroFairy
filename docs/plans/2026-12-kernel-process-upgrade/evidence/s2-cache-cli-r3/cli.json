@@ -1,0 +1,606 @@
+{
+  "input_manifest": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-review-input-r1-v3/manifest.json",
+  "manifest_sha256": "a9b61f6dc35b629b1e2a0ce7ceeba41d8176e01c025de478e1084ce7e641e106",
+  "argv": [
+    ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "dev.run_tests",
+    "skills/fairy/scripts/astrofairy/tests",
+    "skills/fairy/scripts",
+    "test_cli.py"
+  ],
+  "cwd": "ASTROFAIRY_ROOT",
+  "started_at": "2026-12-09T18:50:12.385775+00:00",
+  "ended_at": "2026-12-09T18:50:35.170593+00:00",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_doctor_checks_environment_without_creating_state (astrofairy.tests.test_cli.CliTests.test_doctor_checks_environment_without_creating_state) ... ok\ntest_doctor_rejects_a_file_in_the_data_directory_path (astrofairy.tests.test_cli.CliTests.test_doctor_rejects_a_file_in_the_data_directory_path) ... ok\ntest_failed_invocation_has_nonzero_status_and_keeps_receipt (astrofairy.tests.test_cli.CliTests.test_failed_invocation_has_nonzero_status_and_keeps_receipt) ... ok\ntest_json_submission_errors_have_nonzero_status (astrofairy.tests.test_cli.CliTests.test_json_submission_errors_have_nonzero_status) ... ok\ntest_missing_dependencies_are_diagnosed_by_both_entrypoints_without_home_creation (astrofairy.tests.test_cli.CliTests.test_missing_dependencies_are_diagnosed_by_both_entrypoints_without_home_creation) ... ok\ntest_next_and_inspect_do_not_construct_a_missing_home (astrofairy.tests.test_cli.CliTests.test_next_and_inspect_do_not_construct_a_missing_home) ... ok\ntest_request_with_shell_syntax_is_plain_data (astrofairy.tests.test_cli.CliTests.test_request_with_shell_syntax_is_plain_data) ... ok\ntest_schema_is_available_without_creating_home (astrofairy.tests.test_cli.CliTests.test_schema_is_available_without_creating_home) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 22.529s\n\nOK\n",
+  "source_unchanged": true,
+  "project_bytecode_before": [
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "bcfcd83f958b3c0dba0a2eb6283a2ddb2d05366e24b2d6654aa399f15bee2693",
+      "mtime_ns": 1796836542181682015
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/__main__.cpython-312.pyc",
+      "sha256": "46d503f5a940f263949db723120c396b1181a301e14ee774dff1b9008eb98f5f",
+      "mtime_ns": 1793133841694057775
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_capabilities.cpython-312.pyc",
+      "sha256": "c1bf04c04ac79372172f0f7b2814d73325773342bb53f2faad49301b5b6cadbd",
+      "mtime_ns": 1796838303297173351
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_cli.cpython-312.pyc",
+      "sha256": "e7b5a9195c91839248291c6673e98256418de61e642322f0bee33d10c2e4e315",
+      "mtime_ns": 1796836542401570041
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_contracts.cpython-312.pyc",
+      "sha256": "4f9720bb78560d92de374aedecc7986e00f05c43d36de79b6bec2da941887325",
+      "mtime_ns": 1796836542225659620
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_delivery.cpython-312.pyc",
+      "sha256": "26e851a06b22af0ce20798c8707de7465e2da9bf1cbdeb7fdbff373c813562b0",
+      "mtime_ns": 1796836542341600580
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_documents.cpython-312.pyc",
+      "sha256": "ea816b1cd0271d4dfd02f1985a95449084054bbae00daeaaa8720fd761125ad6",
+      "mtime_ns": 1796836542413563934
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_errors.cpython-312.pyc",
+      "sha256": "54272b0fdca66fcb7a7c00ed17b1845af9fc8e859f2490af431bc528c821791e",
+      "mtime_ns": 1793655970295141355
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_graph.cpython-312.pyc",
+      "sha256": "b26f0785d43a3e7054431079a252b2795fed2d8dd5956080ccb2a3ef507b2be7",
+      "mtime_ns": 1796838303453160231
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_kernel.cpython-312.pyc",
+      "sha256": "be51d3e1a9188fdde0903344ff126bddafd26a138cc607b4fd4da29db0031e7a",
+      "mtime_ns": 1796840969480119188
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_library.cpython-312.pyc",
+      "sha256": "22899e68f3ca21f99e7713c1c97100c4781916b2d4eca7a9e0159bf559b2efdf",
+      "mtime_ns": 1796836542285629082
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_limits.cpython-312.pyc",
+      "sha256": "f6b82f72209a8618ccef2ae16fa9826c55de1a8c888c7d730e44211781addb06",
+      "mtime_ns": 1796836542265639261
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_maintenance.cpython-312.pyc",
+      "sha256": "0d15ffb89532b0dcbe54dac4cc261ef58cc972d44cd8124534385f09186a2669",
+      "mtime_ns": 1796836542421559862
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_pagination.cpython-312.pyc",
+      "sha256": "daaca305e3113c8a398630497064905ba327f39058c09040efc51ec717919294",
+      "mtime_ns": 1793655970331139632
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_paths.cpython-312.pyc",
+      "sha256": "cbcc70672a4822d67b18ea8128cabb2fcf9513cb8282f63245e6fa05839f79ed",
+      "mtime_ns": 1796262574563413555
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_presentation.cpython-312.pyc",
+      "sha256": "c79e13d6a81369dd2ccad52ac6e7e96845e9c3e4e722a80ae1449653ec6d080a",
+      "mtime_ns": 1796839905690106374
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_record_codecs.cpython-312.pyc",
+      "sha256": "9e84032d6f2ef4d0f175fd02c9f4aef1042b56d57503306b28dbce5fec355082",
+      "mtime_ns": 1796838312948338430
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_runtime.cpython-312.pyc",
+      "sha256": "500f06bcb7195ea4c50597499af9220f93ab3fa514e2ade1e8893bb5691e713f",
+      "mtime_ns": 1796838303477158212
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_search.cpython-312.pyc",
+      "sha256": "f238f3831c01e3882ed0bdc1e5f885f1f8eb8f9b0d2d48555985a1ea0003f3e4",
+      "mtime_ns": 1796836542433553754
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_store.cpython-312.pyc",
+      "sha256": "df04c350767008a52d3b171a6ad974a83155f8032e1b9a10a5cf8f212bc1260d",
+      "mtime_ns": 1796839905662111261
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_task_commands.cpython-312.pyc",
+      "sha256": "b4fc65714db86b48694e0e92beb871dd8766b6bdf301dd0216f62204ba48f9c5",
+      "mtime_ns": 1796838303509155521
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_task_delivery.cpython-312.pyc",
+      "sha256": "914b63ebb2509881d92679ee5d28a49fbc67187724659b1888b5947f22b37dc6",
+      "mtime_ns": 1796840969484118986
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_task_graph.cpython-312.pyc",
+      "sha256": "fa7431baac981c846c6533096dbee8114fe265235c394d0e24bc4069536023e1",
+      "mtime_ns": 1796836542357592436
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_task_input.cpython-312.pyc",
+      "sha256": "e40fc89517d30cf60b9c3c91839cac302dfe8e1e7ec5eaee72c86c5229db7bd2",
+      "mtime_ns": 1796836542357592436
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_task_presentation.cpython-312.pyc",
+      "sha256": "34988502c180d7523c81a78aa40b332cd5f623b4ec5f3b017803b27cf048074f",
+      "mtime_ns": 1796839905670109865
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_task_work.cpython-312.pyc",
+      "sha256": "a3c1434d46368fc7b74f4ad28e9565fd64923dae8dc1fcb53f7ac3694f9fc497",
+      "mtime_ns": 1796839905678108468
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_version.cpython-312.pyc",
+      "sha256": "2dc6990d6ce4624d2a1e2b2b830ec12e3d48511f86837e715e84aa1ee883ecb6",
+      "mtime_ns": 1796262574579412981
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "8a9a7147fb0d45705347fd304e7998feec221fff7ee43cd20859d4c7b274519e",
+      "mtime_ns": 1793136170194995019
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/_support.cpython-312.pyc",
+      "sha256": "95cbd966217769f904698b97ae1a9c605f263b77ec703bd5fdc0cfd59f56c84f",
+      "mtime_ns": 1794176819120660180
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_admission.cpython-312.pyc",
+      "sha256": "c07b171e777ff80c4ef31e043b042ccfad7420486b83a2e6f3fecd4bb97bfa7c",
+      "mtime_ns": 1794176819092660373
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_available_actions.cpython-312.pyc",
+      "sha256": "3bff1ae0103c9ac2b377dd8c95bff921d53c6698c7f94a0adcf032e74d1ba849",
+      "mtime_ns": 1794176819120660180
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_bag_delivery.cpython-312.pyc",
+      "sha256": "f40260ca6bc68befcbc531150299a3d0499fb84e52ae23c4be45c4449ed1c43b",
+      "mtime_ns": 1796262574607411976
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_cli.cpython-312.pyc",
+      "sha256": "6839f8e6c5833cbda95f02d23e999858d02384deabdf9384a887cc8bf7432fa3",
+      "mtime_ns": 1793649356023315942
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_delivery_boundaries.cpython-312.pyc",
+      "sha256": "ee9ca3cc298d45f1bcafcfef5521f00044f4f9ed889d62fc48b294e03cb1c46b",
+      "mtime_ns": 1796262574615411689
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_delivery_hardening.cpython-312.pyc",
+      "sha256": "29ef1d149b2de012334acc3fed7ee9da7e172c00eb1d3cf61bb3b023d386f3b1",
+      "mtime_ns": 1796262574627411258
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_delivery_native_io.cpython-312.pyc",
+      "sha256": "7143e7bcc35b7c692d3c0f046cf475635917af3bbd191f8589f8395d340cbae8",
+      "mtime_ns": 1796262574631411114
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_delivery_recovery.cpython-312.pyc",
+      "sha256": "2b5c1e6c32d2f267dd3ec91e496166552b022d4be2c6d3a1d761a6dcfad138c9",
+      "mtime_ns": 1794176819156659933
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_documents.cpython-312.pyc",
+      "sha256": "3e6739062205f8a1f08e7d3c0034cd00af7cb6176390c90dc92ba438b92bfcd9",
+      "mtime_ns": 1794176819164659878
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_fairy_stage_packets.cpython-312.pyc",
+      "sha256": "f0dc3e69b9234164ff794377c1b2c139d78604a1ee114d40a87f4587b1659386",
+      "mtime_ns": 1794176819176659795
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_initial_agreement.cpython-312.pyc",
+      "sha256": "9f180302f5c2c4587f723c610257a32d8adae4b11ba39a4cee6c04647e4b8962",
+      "mtime_ns": 1793364749055815524
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_library.cpython-312.pyc",
+      "sha256": "a2bddfdcdeae9ebc9cc299b0dd6adce4f4092b17fafd31139e303d4e2a0779cc",
+      "mtime_ns": 1793656380599856455
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_maintenance.cpython-312.pyc",
+      "sha256": "1c1d3c5b184d0c2bc8c55e7fe934aa9e5a29b310590a0fa5c52435de810166be",
+      "mtime_ns": 1794176819180659768
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_member_snapshot_contracts.cpython-312.pyc",
+      "sha256": "7468e75b26789795d6172653af5a9e9d9f90bea06f87bf527af8fe8aaf72b6fa",
+      "mtime_ns": 1794176819184659740
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_model_recovery.cpython-312.pyc",
+      "sha256": "8f5d146b569a84e3c304c0151985c10f7c064a6bbdc274b899eb1cc4fd6f732e",
+      "mtime_ns": 1796262574647410540
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_presentation.cpython-312.pyc",
+      "sha256": "ad6e318b019c7a39f7b983c8e06e33c4d1f6d7427769293c670a8fd2e417afcd",
+      "mtime_ns": 1794176819188659713
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_receipt_golden.cpython-312.pyc",
+      "sha256": "9412873bc677b9177d9f6ae50f25eb8b18da725e0f48099f330094139c5359ac",
+      "mtime_ns": 1794176819188659713
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_reconciliation.cpython-312.pyc",
+      "sha256": "20e9ba5e807482ef2d719a470875d9f1a9f3c19845dd603f783679ebc27ebd1e",
+      "mtime_ns": 1796262574659410110
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_resource_limits.cpython-312.pyc",
+      "sha256": "98380982335d04db1aee6f07569e805ce54dd92febb1877b5408c6380e68ca99",
+      "mtime_ns": 1793656743975149557
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_resource_policy.cpython-312.pyc",
+      "sha256": "5b36146b5ddc303c19c043637021d16ad2ab5fd9aaa59eaa84ab9c3f35b40e73",
+      "mtime_ns": 1793658717337121250
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_review_contracts.cpython-312.pyc",
+      "sha256": "804e0728b0ef1efcb8befef8275be836530994686d46eb0bf5bbca0153cd6006",
+      "mtime_ns": 1793646669606586864
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_rework_contracts.cpython-312.pyc",
+      "sha256": "592b28d995f3d87936dd279cbf2e101ec0bb07be1ee88a2d60033c90cafd8cc4",
+      "mtime_ns": 1796262574663409966
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_search_contracts.cpython-312.pyc",
+      "sha256": "dfd40e95157e1afa131e293ed4b229085d429982c0216613b3d88965a2b1b3d0",
+      "mtime_ns": 1794176819204659603
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_search_preparation.cpython-312.pyc",
+      "sha256": "72df02bba2eca49753177b57728e4f71a7139d6503ba4fc38011b22d842fc937",
+      "mtime_ns": 1796262574651410397
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_sqlite_runtime.cpython-312.pyc",
+      "sha256": "97faf0d740e62652f8a064ca0c30325862983af5e502ab38c645ebac058a446d",
+      "mtime_ns": 1794176819208659575
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_storage_errors.cpython-312.pyc",
+      "sha256": "d1e001f14dc29ab0561f258af9031d512b31c7835dc5b03367c0bde661cf115e",
+      "mtime_ns": 1793364749059813946
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_store_admission.cpython-312.pyc",
+      "sha256": "d8e2796ab1daee902356bfc7259c83ec0a77c3a32137e8b7ce7907001759a9c7",
+      "mtime_ns": 1793652913228738386
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_tool_contracts.cpython-312.pyc",
+      "sha256": "dc3855af0996de9e915591fa1ad658c913b090551f66d352ce660a35fcb711be",
+      "mtime_ns": 1793656380619855528
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_workshop.cpython-312.pyc",
+      "sha256": "b14f53b0a00b16e09a07dbf21779895e304b0195fa98d5e427d14f4f8cc53511",
+      "mtime_ns": 1794176819212659548
+    }
+  ],
+  "project_bytecode_after": [
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "bcfcd83f958b3c0dba0a2eb6283a2ddb2d05366e24b2d6654aa399f15bee2693",
+      "mtime_ns": 1796836542181682015
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/__main__.cpython-312.pyc",
+      "sha256": "46d503f5a940f263949db723120c396b1181a301e14ee774dff1b9008eb98f5f",
+      "mtime_ns": 1793133841694057775
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_capabilities.cpython-312.pyc",
+      "sha256": "c1bf04c04ac79372172f0f7b2814d73325773342bb53f2faad49301b5b6cadbd",
+      "mtime_ns": 1796838303297173351
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_cli.cpython-312.pyc",
+      "sha256": "e7b5a9195c91839248291c6673e98256418de61e642322f0bee33d10c2e4e315",
+      "mtime_ns": 1796836542401570041
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_contracts.cpython-312.pyc",
+      "sha256": "4f9720bb78560d92de374aedecc7986e00f05c43d36de79b6bec2da941887325",
+      "mtime_ns": 1796836542225659620
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_delivery.cpython-312.pyc",
+      "sha256": "26e851a06b22af0ce20798c8707de7465e2da9bf1cbdeb7fdbff373c813562b0",
+      "mtime_ns": 1796836542341600580
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_documents.cpython-312.pyc",
+      "sha256": "ea816b1cd0271d4dfd02f1985a95449084054bbae00daeaaa8720fd761125ad6",
+      "mtime_ns": 1796836542413563934
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_errors.cpython-312.pyc",
+      "sha256": "54272b0fdca66fcb7a7c00ed17b1845af9fc8e859f2490af431bc528c821791e",
+      "mtime_ns": 1793655970295141355
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_graph.cpython-312.pyc",
+      "sha256": "b26f0785d43a3e7054431079a252b2795fed2d8dd5956080ccb2a3ef507b2be7",
+      "mtime_ns": 1796838303453160231
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_kernel.cpython-312.pyc",
+      "sha256": "be51d3e1a9188fdde0903344ff126bddafd26a138cc607b4fd4da29db0031e7a",
+      "mtime_ns": 1796840969480119188
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_library.cpython-312.pyc",
+      "sha256": "22899e68f3ca21f99e7713c1c97100c4781916b2d4eca7a9e0159bf559b2efdf",
+      "mtime_ns": 1796836542285629082
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_limits.cpython-312.pyc",
+      "sha256": "f6b82f72209a8618ccef2ae16fa9826c55de1a8c888c7d730e44211781addb06",
+      "mtime_ns": 1796836542265639261
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_maintenance.cpython-312.pyc",
+      "sha256": "0d15ffb89532b0dcbe54dac4cc261ef58cc972d44cd8124534385f09186a2669",
+      "mtime_ns": 1796836542421559862
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_pagination.cpython-312.pyc",
+      "sha256": "daaca305e3113c8a398630497064905ba327f39058c09040efc51ec717919294",
+      "mtime_ns": 1793655970331139632
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_paths.cpython-312.pyc",
+      "sha256": "cbcc70672a4822d67b18ea8128cabb2fcf9513cb8282f63245e6fa05839f79ed",
+      "mtime_ns": 1796262574563413555
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_presentation.cpython-312.pyc",
+      "sha256": "c79e13d6a81369dd2ccad52ac6e7e96845e9c3e4e722a80ae1449653ec6d080a",
+      "mtime_ns": 1796839905690106374
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_record_codecs.cpython-312.pyc",
+      "sha256": "9e84032d6f2ef4d0f175fd02c9f4aef1042b56d57503306b28dbce5fec355082",
+      "mtime_ns": 1796838312948338430
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_runtime.cpython-312.pyc",
+      "sha256": "500f06bcb7195ea4c50597499af9220f93ab3fa514e2ade1e8893bb5691e713f",
+      "mtime_ns": 1796838303477158212
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_search.cpython-312.pyc",
+      "sha256": "f238f3831c01e3882ed0bdc1e5f885f1f8eb8f9b0d2d48555985a1ea0003f3e4",
+      "mtime_ns": 1796836542433553754
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_store.cpython-312.pyc",
+      "sha256": "df04c350767008a52d3b171a6ad974a83155f8032e1b9a10a5cf8f212bc1260d",
+      "mtime_ns": 1796839905662111261
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_task_commands.cpython-312.pyc",
+      "sha256": "b4fc65714db86b48694e0e92beb871dd8766b6bdf301dd0216f62204ba48f9c5",
+      "mtime_ns": 1796838303509155521
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_task_delivery.cpython-312.pyc",
+      "sha256": "914b63ebb2509881d92679ee5d28a49fbc67187724659b1888b5947f22b37dc6",
+      "mtime_ns": 1796840969484118986
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_task_graph.cpython-312.pyc",
+      "sha256": "fa7431baac981c846c6533096dbee8114fe265235c394d0e24bc4069536023e1",
+      "mtime_ns": 1796836542357592436
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_task_input.cpython-312.pyc",
+      "sha256": "e40fc89517d30cf60b9c3c91839cac302dfe8e1e7ec5eaee72c86c5229db7bd2",
+      "mtime_ns": 1796836542357592436
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_task_presentation.cpython-312.pyc",
+      "sha256": "34988502c180d7523c81a78aa40b332cd5f623b4ec5f3b017803b27cf048074f",
+      "mtime_ns": 1796839905670109865
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_task_work.cpython-312.pyc",
+      "sha256": "a3c1434d46368fc7b74f4ad28e9565fd64923dae8dc1fcb53f7ac3694f9fc497",
+      "mtime_ns": 1796839905678108468
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__pycache__/_version.cpython-312.pyc",
+      "sha256": "2dc6990d6ce4624d2a1e2b2b830ec12e3d48511f86837e715e84aa1ee883ecb6",
+      "mtime_ns": 1796262574579412981
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "8a9a7147fb0d45705347fd304e7998feec221fff7ee43cd20859d4c7b274519e",
+      "mtime_ns": 1793136170194995019
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/_support.cpython-312.pyc",
+      "sha256": "95cbd966217769f904698b97ae1a9c605f263b77ec703bd5fdc0cfd59f56c84f",
+      "mtime_ns": 1794176819120660180
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_admission.cpython-312.pyc",
+      "sha256": "c07b171e777ff80c4ef31e043b042ccfad7420486b83a2e6f3fecd4bb97bfa7c",
+      "mtime_ns": 1794176819092660373
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_available_actions.cpython-312.pyc",
+      "sha256": "3bff1ae0103c9ac2b377dd8c95bff921d53c6698c7f94a0adcf032e74d1ba849",
+      "mtime_ns": 1794176819120660180
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_bag_delivery.cpython-312.pyc",
+      "sha256": "f40260ca6bc68befcbc531150299a3d0499fb84e52ae23c4be45c4449ed1c43b",
+      "mtime_ns": 1796262574607411976
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_cli.cpython-312.pyc",
+      "sha256": "6839f8e6c5833cbda95f02d23e999858d02384deabdf9384a887cc8bf7432fa3",
+      "mtime_ns": 1793649356023315942
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_delivery_boundaries.cpython-312.pyc",
+      "sha256": "ee9ca3cc298d45f1bcafcfef5521f00044f4f9ed889d62fc48b294e03cb1c46b",
+      "mtime_ns": 1796262574615411689
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_delivery_hardening.cpython-312.pyc",
+      "sha256": "29ef1d149b2de012334acc3fed7ee9da7e172c00eb1d3cf61bb3b023d386f3b1",
+      "mtime_ns": 1796262574627411258
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_delivery_native_io.cpython-312.pyc",
+      "sha256": "7143e7bcc35b7c692d3c0f046cf475635917af3bbd191f8589f8395d340cbae8",
+      "mtime_ns": 1796262574631411114
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_delivery_recovery.cpython-312.pyc",
+      "sha256": "2b5c1e6c32d2f267dd3ec91e496166552b022d4be2c6d3a1d761a6dcfad138c9",
+      "mtime_ns": 1794176819156659933
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_documents.cpython-312.pyc",
+      "sha256": "3e6739062205f8a1f08e7d3c0034cd00af7cb6176390c90dc92ba438b92bfcd9",
+      "mtime_ns": 1794176819164659878
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_fairy_stage_packets.cpython-312.pyc",
+      "sha256": "f0dc3e69b9234164ff794377c1b2c139d78604a1ee114d40a87f4587b1659386",
+      "mtime_ns": 1794176819176659795
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_initial_agreement.cpython-312.pyc",
+      "sha256": "9f180302f5c2c4587f723c610257a32d8adae4b11ba39a4cee6c04647e4b8962",
+      "mtime_ns": 1793364749055815524
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_library.cpython-312.pyc",
+      "sha256": "a2bddfdcdeae9ebc9cc299b0dd6adce4f4092b17fafd31139e303d4e2a0779cc",
+      "mtime_ns": 1793656380599856455
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_maintenance.cpython-312.pyc",
+      "sha256": "1c1d3c5b184d0c2bc8c55e7fe934aa9e5a29b310590a0fa5c52435de810166be",
+      "mtime_ns": 1794176819180659768
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_member_snapshot_contracts.cpython-312.pyc",
+      "sha256": "7468e75b26789795d6172653af5a9e9d9f90bea06f87bf527af8fe8aaf72b6fa",
+      "mtime_ns": 1794176819184659740
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_model_recovery.cpython-312.pyc",
+      "sha256": "8f5d146b569a84e3c304c0151985c10f7c064a6bbdc274b899eb1cc4fd6f732e",
+      "mtime_ns": 1796262574647410540
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_presentation.cpython-312.pyc",
+      "sha256": "ad6e318b019c7a39f7b983c8e06e33c4d1f6d7427769293c670a8fd2e417afcd",
+      "mtime_ns": 1794176819188659713
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_receipt_golden.cpython-312.pyc",
+      "sha256": "9412873bc677b9177d9f6ae50f25eb8b18da725e0f48099f330094139c5359ac",
+      "mtime_ns": 1794176819188659713
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_reconciliation.cpython-312.pyc",
+      "sha256": "20e9ba5e807482ef2d719a470875d9f1a9f3c19845dd603f783679ebc27ebd1e",
+      "mtime_ns": 1796262574659410110
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_resource_limits.cpython-312.pyc",
+      "sha256": "98380982335d04db1aee6f07569e805ce54dd92febb1877b5408c6380e68ca99",
+      "mtime_ns": 1793656743975149557
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_resource_policy.cpython-312.pyc",
+      "sha256": "5b36146b5ddc303c19c043637021d16ad2ab5fd9aaa59eaa84ab9c3f35b40e73",
+      "mtime_ns": 1793658717337121250
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_review_contracts.cpython-312.pyc",
+      "sha256": "804e0728b0ef1efcb8befef8275be836530994686d46eb0bf5bbca0153cd6006",
+      "mtime_ns": 1793646669606586864
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_rework_contracts.cpython-312.pyc",
+      "sha256": "592b28d995f3d87936dd279cbf2e101ec0bb07be1ee88a2d60033c90cafd8cc4",
+      "mtime_ns": 1796262574663409966
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_search_contracts.cpython-312.pyc",
+      "sha256": "dfd40e95157e1afa131e293ed4b229085d429982c0216613b3d88965a2b1b3d0",
+      "mtime_ns": 1794176819204659603
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_search_preparation.cpython-312.pyc",
+      "sha256": "72df02bba2eca49753177b57728e4f71a7139d6503ba4fc38011b22d842fc937",
+      "mtime_ns": 1796262574651410397
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_sqlite_runtime.cpython-312.pyc",
+      "sha256": "97faf0d740e62652f8a064ca0c30325862983af5e502ab38c645ebac058a446d",
+      "mtime_ns": 1794176819208659575
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_storage_errors.cpython-312.pyc",
+      "sha256": "d1e001f14dc29ab0561f258af9031d512b31c7835dc5b03367c0bde661cf115e",
+      "mtime_ns": 1793364749059813946
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_store_admission.cpython-312.pyc",
+      "sha256": "d8e2796ab1daee902356bfc7259c83ec0a77c3a32137e8b7ce7907001759a9c7",
+      "mtime_ns": 1793652913228738386
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_tool_contracts.cpython-312.pyc",
+      "sha256": "dc3855af0996de9e915591fa1ad658c913b090551f66d352ce660a35fcb711be",
+      "mtime_ns": 1793656380619855528
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__pycache__/test_workshop.cpython-312.pyc",
+      "sha256": "b14f53b0a00b16e09a07dbf21779895e304b0195fa98d5e427d14f4f8cc53511",
+      "mtime_ns": 1794176819212659548
+    }
+  ],
+  "observed_project_bytecode_unchanged": true,
+  "limits": "Exact input bytes checked before/after; -B no-write control, existing pyc reads and host/tool identity are not externally authenticated. Current cache inventory only, not whole-host syscall proof. Executor observation, not independent gate."
+}

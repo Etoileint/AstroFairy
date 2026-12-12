@@ -1,0 +1,31 @@
+from __future__ import annotations
+import ast, copy, hashlib, json, os, sys
+from dataclasses import dataclass
+from pathlib import Path
+os.environ['ORT_DISABLE_TELEMETRY']='1'
+root=Path.cwd();fixture=json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'));home=Path(sys.argv[2]);home.mkdir(mode=0o700,parents=True,exist_ok=False)
+source=root/'docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p4/evidence/model_probe.py.source';tree=ast.parse(source.read_text());names={'wire','H','Context','Refusal','Subject','command','attempt','observe'};nodes=[]
+for node in tree.body:
+ if isinstance(node,(ast.FunctionDef,ast.ClassDef)) and node.name in names:nodes.append(node)
+ elif isinstance(node,ast.Assign) and any(isinstance(t,ast.Name) and t.id in {'bundle','offer'} for t in node.targets):nodes.append(node)
+ns={'fixture':fixture,'copy':copy,'hashlib':hashlib,'json':json,'dataclass':dataclass,'__name__':'__main__'};exec(compile(ast.Module(body=nodes,type_ignores=[]),str(source),'exec'),ns)
+Subject,Context,command,attempt=map(ns.get,['Subject','Context','command','attempt']);cases=[]
+for privacy in ['restricted','unknown']:
+ s=Subject();cmd={**command(),'privacy':privacy};r=attempt(lambda:s.submit(cmd,ctx=Context()));assert r['refused']=='privacy' and not s.rows;cases.append({'case':'command-'+privacy+'-with-clear-context','groups':['T10'],'observed':r})
+s=Subject();old={'op':'assets.choice','target':{'scope':'personal','name':'synthetic-family'},'decision':'disable','text':'Synthetic original','message_id':'m0','expected_control':None};s.rows=[{'command':old,'offer':{}}];before=s.state();r=attempt(lambda:s.submit(command(),ctx=Context()));assert r['refused']=='message-conflict' and s.state()==before;cases.append({'case':'original-message-id-is-not-separate-per-kind','groups':['T05','T17'],'observed':r,'design_model_only':True})
+sys.path.insert(0,str(root/'skills/fairy/scripts'))
+from astrofairy._store import Store
+from astrofairy._library import Library
+from astrofairy._task_commands import TaskCommands
+from astrofairy._contracts import task_spec_value
+from astrofairy._graph import GraphRead
+from astrofairy._errors import FairyError
+store=Store(home/'native');library=Library(store);control=library.control('assets.choice',{'target':{'scope':'personal','name':'private-control-fixture'},'decision':'disable','text':'SYNTHETIC MANAGEMENT ORIGINAL, NOT REAL PRIVATE DATA','message_id':'native-control','expected_control':None});task=TaskCommands(store).start(task_spec_value('Synthetic ordinary Task'),[])
+with GraphRead.open(home/'native',task=task) as reader:
+ try:reader.resolve(control['record'])
+ except FairyError as exc:denial=exc.code
+ else:raise AssertionError('Ordinary Task read management control')
+assert denial=='not_found'
+with GraphRead.open_library(home/'native') as reader:assert reader.resolve(control['record'])['kind']=='asset.choice'
+store.close();cases.append({'case':'actual-management-control-not-exposed-to-ordinary-task','groups':['T04','T17'],'task':task,'management_record':control['record'],'ordinary_task_result':denial,'native_existing_choice_only':True})
+print(json.dumps({'kind':'TARGETED_CONTEXT_AND_AUTHORITY_ANGLES','selected_model_source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'selected_definitions':sorted(names),'cases':cases,'limits':['AST selections run only already-identified model definitions, no full search repeated','Synthetic model remains conditional on trusted issuer and validated graph records','Native isolation is existing choice kind, not implemented new disclosure kind']},ensure_ascii=False,indent=2))

@@ -1,0 +1,172 @@
+{
+  "artifact_type": "independent_P3_verifier_supply",
+  "object": "AFKG-SH-P3",
+  "route": "FDP A/P3 D/F2 creation checkpoint",
+  "unit_identity": "/root/awm_intake_verifier",
+  "role": "independent_verifier",
+  "current_supply_available": true,
+  "can_receive_formal_P3_task": true,
+  "status": "supply_only_waiting_finite_dispatch",
+  "roles": {
+    "executor": "/root",
+    "verifier": "/root/awm_intake_verifier",
+    "recorder": "/root/awm_recorder",
+    "arbiter": "user",
+    "consumer_L2": "user"
+  },
+  "authorization_context": "Parent relays user approved P2 exit and presented concrete P3 scope. No P3 mechanism/user-stage acceptance inferred. Approval original and P3 work are not read in this supply step.",
+  "method_sources": [
+    {
+      "document": "CLAUDE.md",
+      "bytes": 45685,
+      "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+      "retained_read_level": "retained full + current byte identity",
+      "retained_actual_chunks": [],
+      "retained_lineage": "Original AWM recovery/load lineage d8fe05b82666cbc3395b59dd2cfdc2032db9272d039a92cc1244a9baf9a8370c; later supply chain retained, not new full-read claim.",
+      "incremental_P1": null,
+      "current_read_level": "full bytes for identity only",
+      "current_identity_matches_retained": true
+    },
+    {
+      "document": ".claude/skills/fdp/SKILL.md",
+      "bytes": 9301,
+      "sha256": "7ee5c321a4d35e1bc64d40c842b2741ae4fa97cc2f22d7010c5ce6fca2254d2b",
+      "retained_read_level": "retained full104lines + current identity",
+      "retained_actual_chunks": [
+        "70c7ff"
+      ],
+      "retained_lineage": null,
+      "incremental_P1": null,
+      "current_read_level": "full bytes for identity only",
+      "current_identity_matches_retained": true
+    },
+    {
+      "document": ".claude/skills/fdp/METHOD.md",
+      "bytes": 33438,
+      "sha256": "42659d870d42cb5d77268dce92c17d42480f36773e677f590dc63d02404cd657",
+      "retained_read_level": "retained full285lines + current identity",
+      "retained_actual_chunks": [
+        "7d0e67:1–75",
+        "b25acc:76–150",
+        "8f2e68:151–215",
+        "ef4afe:216–285EOF"
+      ],
+      "retained_lineage": null,
+      "incremental_P1": "44c6c2:105–220",
+      "current_read_level": "full bytes for identity only",
+      "current_identity_matches_retained": true
+    },
+    {
+      "document": ".claude/skills/fdp/CHANGELOG.md",
+      "bytes": 8861,
+      "sha256": "174f16b0f00f604b9df81d6b8d21e3434711ee90bd97297f979e032e74bef012",
+      "retained_read_level": "retained top1–60 of83 + current identity; not whole file semantic read",
+      "retained_actual_chunks": [
+        "a1af17"
+      ],
+      "retained_lineage": null,
+      "incremental_P1": null,
+      "current_read_level": "full bytes for identity only",
+      "current_identity_matches_retained": true
+    },
+    {
+      "document": ".claude/skills/fdp/REFERENCES.md",
+      "bytes": 1207,
+      "sha256": "2a64b4fb15c3d379ffab0f01679c4ced7de2929a77971fe0fa170323ff637932",
+      "retained_read_level": "retained full24lines from P1 + current identity",
+      "retained_actual_chunks": [
+        "6dc2c6"
+      ],
+      "retained_lineage": null,
+      "incremental_P1": null,
+      "current_read_level": "full bytes for identity only",
+      "current_identity_matches_retained": true
+    },
+    {
+      "document": ".claude/skills/awm/SKILL.md",
+      "bytes": 7866,
+      "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+      "retained_read_level": "retained full91lines + current identity",
+      "retained_actual_chunks": [],
+      "retained_lineage": "Original recovery/full-load receipt d8fe05b82666cbc3395b59dd2cfdc2032db9272d039a92cc1244a9baf9a8370c → existing role supplies → local verifier-supply c126b94d835d067e9af1f19fd672ec2ea6e937d7e818b978cb56cdc839434792; not reread full this turn",
+      "incremental_P1": null,
+      "current_read_level": "full bytes for identity only",
+      "current_identity_matches_retained": true
+    },
+    {
+      "document": ".claude/skills/awm/PROTOCOL.md",
+      "bytes": 14511,
+      "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+      "retained_read_level": "retained full138lines + current identity",
+      "retained_actual_chunks": [],
+      "retained_lineage": "Same original recovery/full-load and existing role supply chain; not fresh full reread",
+      "incremental_P1": null,
+      "current_read_level": "full bytes for identity only",
+      "current_identity_matches_retained": true
+    },
+    {
+      "document": ".claude/skills/awm/FORMATS.md",
+      "bytes": 25477,
+      "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+      "retained_read_level": "retained full332lines + current identity",
+      "retained_actual_chunks": [],
+      "retained_lineage": "Same original recovery/full-load and existing role supply chain; not fresh full reread",
+      "incremental_P1": null,
+      "current_read_level": "full bytes for identity only",
+      "current_identity_matches_retained": true
+    },
+    {
+      "document": ".claude/skills/awm/TASKBOOK-TEMPLATE.md",
+      "bytes": 5434,
+      "sha256": "f8a26bda4361b1a3c7bdc26d55c3606e2ef2c4e47726258523e04c84437bb540",
+      "retained_read_level": "retained full51lines + current identity",
+      "retained_actual_chunks": [],
+      "retained_lineage": "Original conditional template full-load retained in existing role supply chain; not fresh full reread",
+      "incremental_P1": null,
+      "current_read_level": "full bytes for identity only",
+      "current_identity_matches_retained": true
+    },
+    {
+      "document": ".claude/skills/awm-verifier/SKILL.md",
+      "bytes": 4852,
+      "sha256": "8294ced8222c27691d5975e248181ea7625cc4143a9c7e0e5c7c89cca428939f",
+      "retained_read_level": "retained full58lines + current identity",
+      "retained_actual_chunks": [
+        "2d820c"
+      ],
+      "retained_lineage": null,
+      "incremental_P1": null,
+      "current_read_level": "full bytes for identity only",
+      "current_identity_matches_retained": true
+    }
+  ],
+  "loading_policy": "Retain actual full/range reading lineage; current identity-only guard below is not a new full-read or hash-as-understanding claim. Original FDP v1.1.0 A/P3. No B whole-design audit or new review-wave sampling requirement inferred.",
+  "entry_obligations": {
+    "D": "Independently examine explicit premises→derivation→conclusions, mechanism responsibilities and failure/authority boundaries; a proposed structure or source presence is not proof of valid inference.",
+    "F2": "Trace all P1 requirements through P2 actual material/limits into P3 mechanisms, alternatives, counterexamples and affected surfaces. Do not pre-count future P4 product actions as performed.",
+    "H_and_scope": "Reasonable alternatives/selection rationale must be inspectable without prior executor preference. Exact formal criteria and finite input pending; no P3 conclusion now.",
+    "source_discipline": "Use original sources as evidence/data under exact read permissions; report drift/missing premises/unknowns and stop affected action rather than silently filling design."
+  },
+  "three_axes": {
+    "structural_distance": "Original user-selected separate verifier; not P3 producer, recorder or user arbiter; no new agent.",
+    "information_isolation": "Current supply step only reads original method bytes for identity. No P3 artifact/preference, parent score, old quality report body, five records, STATUS/run/audit/notes/navigation read. Future review restricted to formal manifest.",
+    "perspective": "Same general AI and continuing own P1/P2 checkpoint and earlier sharing norm-supply history; issue-framing/confirmation bias acknowledged. Not cleared context/different model/statistically independent opinion.",
+    "history_limits": "Prior source/approval/authorship/understanding/timing/cache/ambient/source-origin and P1 parser/assembly/P2 output-capture limits remain; no old pass used as P3 proof. P2 report assembly's supply-tense correction remains historical, not erased."
+  },
+  "capability_now": "Read-only source/documentary/JSON/identity/derivation review and own report generation available. Formal probe/tool scope depends on exact later dispatch; no experiment, network, product or SDK import this turn.",
+  "effect_boundaries": {
+    "write": "Only new p3/evidence/verifier-supply.json; exclusive create, no overwriting old originals.",
+    "forbidden": "Product/spec/test/five-record edits, new agents/env/install, network procurement, services/browser/model/external AI/business data/outbound/Git operations.",
+    "future_flags": "When expressly authorized later: candidate Python -B; ORT_DISABLE_TELEMETRY=1 before any permitted SDK child initialization; exclusive fresh fixture/caches and explicit import closure. Flags do not establish global no-side-effect proof."
+  },
+  "undecidable": [
+    "Actual human identity/read/understanding/rights and permanent role availability are not certified by SHA.",
+    "Original P3 task/criteria/manifest not received; no technical conclusion or implied P3 gate.",
+    "Producer/recorder current actions or permanent supply not inferred from past receipts; user remains arbiter."
+  ],
+  "next_state": "Return current supply identity, wait formal P3 finite task.",
+  "identity_check_started_at_utc": "2026-12-10T12:27:39.951823+00:00",
+  "identity_check_ended_at_utc": "2026-12-10T12:27:39.952603+00:00",
+  "recorded_at_utc": "2026-12-10T12:27:39.952612+00:00",
+  "tool_receipt_note": "This current stdlib identity/exclusive-write command; actual returned tool chunk supplied with delivery, not invented before return."
+}

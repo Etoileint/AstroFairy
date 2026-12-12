@@ -1,0 +1,526 @@
+{
+  "format": 1,
+  "recorded_at": "2026-12-08T12:34:24.178758+00:00",
+  "kind": "executor-design-recheck",
+  "product_runtime_imported": false,
+  "independent_verification": false,
+  "model_source_sha256": "fda0c9b5bb1e547e2668b974ceae7f5363ece85ac8b7fc6aa546d753bb3307ae",
+  "runner_source_sha256": "b1be61db0591a8952789e6be81060f0cee2e7e483d6cf05bbacd9f3d8987bc6f",
+  "input_manifest_sha256": "5391f504f129d26ddf6cab1dc8a9a3305ede4e7e9d9bb7b2dce2a908b1419716",
+  "original_model": {
+    "cases": [
+      {
+        "id": "branch-old-reference-collides",
+        "finding": "F01",
+        "observed": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "branch-anchored-reference-differs",
+        "finding": "F01",
+        "observed": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "unversioned-task-skip-overwrites-require",
+        "finding": "F02",
+        "observed": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "unversioned-brief-accept-overwrites-require",
+        "finding": "F02",
+        "observed": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "stale-task-skip-rejected",
+        "finding": "F02",
+        "observed": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "stale-brief-accept-rejected",
+        "finding": "F02",
+        "observed": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "fresh-brief-accept-works",
+        "finding": "F02",
+        "observed": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "current-state-alone-admits-old-command",
+        "finding": "F03",
+        "observed": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "queued-old-command-rejected",
+        "finding": "F03",
+        "observed": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "id": "matching-current-command-admitted",
+        "finding": "F03",
+        "observed": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "late-old-call-observation-retained",
+        "finding": "F03",
+        "observed": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "old-rule-rejects-unsolicited-context",
+        "finding": "F04",
+        "observed": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "new-context-keeps-other-question",
+        "finding": "F04",
+        "observed": "q2",
+        "expected": "q2",
+        "pass": true
+      },
+      {
+        "id": "late-reply-keeps-current-question",
+        "finding": "F04",
+        "observed": "q2",
+        "expected": "q2",
+        "pass": true
+      },
+      {
+        "id": "exact-reply-clears-its-question",
+        "finding": "F04",
+        "observed": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "context-still-changes-agreement",
+        "finding": "F04",
+        "observed": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "existing-cross-task-ref-is-not-granted",
+        "finding": "F05",
+        "observed": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "captured-source-does-not-grant-later-source",
+        "finding": "F05",
+        "observed": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "id": "fitness-and-local-source-do-not-create-standing-directive",
+        "finding": "F06",
+        "observed": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "no-activation-keeps-default-wait",
+        "finding": "F06",
+        "observed": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "id": "disabled-profile-cannot-apply-directive",
+        "finding": "F06",
+        "observed": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "id": "old-viewer-rule-can-stay-forever",
+        "finding": "F07",
+        "observed": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "id": "idle-exit-does-not-require-task-close",
+        "finding": "F07",
+        "observed": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "same-message-retry-does-not-create-new-input",
+        "finding": "none",
+        "observed": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "same-message-cannot-be-retargeted",
+        "finding": "none",
+        "observed": true,
+        "expected": true,
+        "pass": true
+      }
+    ],
+    "state_count": 960,
+    "guard_evaluations": 20160,
+    "operations": [
+      "read_view",
+      "context_call",
+      "work",
+      "complete_preconditions",
+      "existing_observation",
+      "reconcile",
+      "cancel"
+    ],
+    "standing_preference_combinations": 64
+  },
+  "cross_rule_cases": [
+    {
+      "id": "require-skip-require-controls-are-ordered",
+      "findings": [
+        "F02",
+        "F03"
+      ],
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "id": "fresh-waiver-does-not-change-agreement",
+      "findings": [
+        "F02"
+      ],
+      "observed": "a1",
+      "expected": "a1",
+      "pass": true
+    },
+    {
+      "id": "reject-first-arrival-from-initial",
+      "findings": [
+        "F02"
+      ],
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "id": "reject-first-arrival-from-prior-require",
+      "findings": [
+        "F02"
+      ],
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "id": "reject-first-arrival-from-waived",
+      "findings": [
+        "F02"
+      ],
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "id": "plan-revision-needs-new-brief",
+      "findings": [
+        "F02",
+        "F03"
+      ],
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "id": "old-plan-command-remains-rejected-after-new-accept",
+      "findings": [
+        "F02",
+        "F03"
+      ],
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "id": "current-plan-command-can-proceed",
+      "findings": [
+        "F03"
+      ],
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "id": "accept-does-not-clear-unrelated-question",
+      "findings": [
+        "F02",
+        "F04"
+      ],
+      "observed": "q2",
+      "expected": "q2",
+      "pass": true
+    },
+    {
+      "id": "unrelated-question-still-blocks-new-work",
+      "findings": [
+        "F03",
+        "F04"
+      ],
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "id": "late-old-reply-does-not-clear-new-question",
+      "findings": [
+        "F04"
+      ],
+      "observed": "q2",
+      "expected": "q2",
+      "pass": true
+    },
+    {
+      "id": "correct-reply-clears-only-its-question",
+      "findings": [
+        "F04"
+      ],
+      "observed": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "id": "answer-still-requires-replanned-context",
+      "findings": [
+        "F03",
+        "F04"
+      ],
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "id": "withdrawal-does-not-create-waiver",
+      "findings": [
+        "F04"
+      ],
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "id": "withdrawal-does-not-create-an-ack",
+      "findings": [
+        "F04"
+      ],
+      "observed": [
+        "a1",
+        "p1",
+        0
+      ],
+      "expected": [
+        "a1",
+        "p1",
+        0
+      ],
+      "pass": true
+    },
+    {
+      "id": "late-observation-survives-terminal-and-pending",
+      "findings": [
+        "F03",
+        "F04"
+      ],
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "id": "closed-task-cannot-start-context-call",
+      "findings": [
+        "F03"
+      ],
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "id": "closed-task-cannot-start-reconciler",
+      "findings": [
+        "F03"
+      ],
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "id": "captured-source-is-readable",
+      "findings": [
+        "F05"
+      ],
+      "observed": "captured B",
+      "expected": "captured B",
+      "pass": true
+    },
+    {
+      "id": "known-reference-does-not-expand-grant-B/3",
+      "findings": [
+        "F05"
+      ],
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "id": "known-reference-does-not-expand-grant-C/1",
+      "findings": [
+        "F05"
+      ],
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "id": "shared-prefix-has-same-anchor",
+      "findings": [
+        "F01"
+      ],
+      "observed": "f7d757b1150bc9acc38aa1b5f588f06982f6460fa0c9ddb9adca76746256314f",
+      "expected": "f7d757b1150bc9acc38aa1b5f588f06982f6460fa0c9ddb9adca76746256314f",
+      "pass": true
+    },
+    {
+      "id": "fork-revision-has-different-anchor",
+      "findings": [
+        "F01"
+      ],
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "id": "explicit-exact-active-preference-can-apply",
+      "findings": [
+        "F06"
+      ],
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "id": "standing-directive-defaults-to-wait-new-version",
+      "findings": [
+        "F06"
+      ],
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "id": "standing-directive-defaults-to-wait-disabled",
+      "findings": [
+        "F06"
+      ],
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "id": "standing-directive-defaults-to-wait-activation-revoked",
+      "findings": [
+        "F06"
+      ],
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "id": "standing-directive-defaults-to-wait-imported",
+      "findings": [
+        "F06"
+      ],
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "id": "standing-directive-defaults-to-wait-conflicting",
+      "findings": [
+        "F06"
+      ],
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "id": "library-stop-does-not-rewrite-old-task",
+      "findings": [
+        "F06"
+      ],
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "id": "new-task-without-applicable-activation-waits",
+      "findings": [
+        "F06"
+      ],
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "id": "require-overrides-old-task-policy",
+      "findings": [
+        "F02",
+        "F06"
+      ],
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "id": "no-client-viewer-has-bounded-exit",
+      "findings": [
+        "F07"
+      ],
+      "observed": 300,
+      "expected": 300,
+      "pass": true
+    },
+    {
+      "id": "connected-client-is-not-idle-expiry",
+      "findings": [
+        "F07"
+      ],
+      "observed": false,
+      "expected": false,
+      "pass": true
+    }
+  ],
+  "limits": "Finite design models and cross-rule examples; not all reachable states, product implementation, complete permissions/evidence checks, HTTP/GUI or usability verification."
+}

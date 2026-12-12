@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AstroFairy · Process</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/settings.js"></script>
+<script src="/static/app.js"></script>
+<script src="/static/cytoscape.min.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="/">✦ <span>AstroFairy</span></a><span class="divider"></span><span class="eyebrow">PROCESS EXPLORER</span><span class="readonly">Read only</span></header>
+<main>
+<section class="intro"><div><p class="eyebrow">FROM INTENT TO EVIDENCE</p><h1>See how the work connects.</h1><p id="task" class="muted">A trusted local session is required.</p></div><button id="refresh" type="button">Refresh state ↗</button></section>
+<section class="workspace">
+<div class="graph-panel"><nav aria-label="Graph view"><button id="issues" class="selected" type="button">Issues & context</button><button id="neighbors" type="button">Neighborhood</button><button id="plan" type="button">Plan dependencies</button><button id="text" type="button">Text view</button><span id="count" class="muted"></span></nav><div id="graph" role="img" aria-label="Authorized process graph"></div><pre id="text-view" hidden></pre><div class="legend"><span>● Fact</span><span class="warning">● Needs attention</span><span>◌ Reference only</span><button id="more" type="button" hidden>Load next page</button></div></div>
+<aside><div class="section-label">INSPECTOR</div><h2 id="selection">Select a node</h2><p id="hint" class="muted">Follow its recorded relationships and inspect the exact facts behind an issue.</p><div id="issues-list"></div><pre id="detail"></pre><button id="detail-more" type="button" hidden>Read next fragment</button></aside>
+</section>
+<footer><span id="status" role="status">Connecting…</span><span id="cut">No state loaded</span><a href="/static/THIRD_PARTY_NOTICES.txt" target="_blank" rel="noopener noreferrer">Licenses</a></footer>
+</main>
+</body></html>

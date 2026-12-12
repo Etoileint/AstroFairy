@@ -1,0 +1,20 @@
+{
+  "artifact_type": "Actual independent command/session returned record; assembly excluded",
+  "object": "AFKG-EX-S1 v1 R1",
+  "index": 48,
+  "started_at_utc": "2026-12-09T11:59:32.665Z",
+  "ended_at_utc": "2026-12-09T11:59:32.681Z",
+  "time_limit_note": "Actual outer orchestration UTC and tool wall/session time; subprocess UTC lives in bound raw native JSON.",
+  "record": {
+    "command": "write_stdin(session_id=46796, chars='', yield_time_ms=1000)",
+    "workdir": "ASTROFAIRY_ROOT",
+    "started_at": "2026-12-09T11:59:32.665Z",
+    "ended_at": "2026-12-09T11:59:32.681Z",
+    "chunk_id": "1bd0d6",
+    "wall_time_seconds": 0.000055206,
+    "exit_code": 0,
+    "original_token_count": 132,
+    "output": "{\"name\": \"probe-backup-clock-v5\", \"exit_code\": 0, \"elapsed_seconds\": 5.171237563015893, \"stdout\": \"{\\\"normal_backup_verified\\\": true, \\\"metadata_preflight_did_not_consume_injected_clock\\\": true, \\\"backup_deadline_clock_calls\\\": 2, \\\"actual_error\\\": \\\"storage_busy\\\", \\\"real_partial_database_exists\\\": true, \\\"no_manifest_published\\\": true, \\\"source_bytes_identical\\\": true, \\\"process_monotonic_unchanged\\\": true, \\\"scope\\\": \\\"real SQLite backup/progress only, no Workshop or domain end-to-end acceptance\\\"}\\n\", \"stderr\": \"\"}\n"
+  },
+  "command_representation": "Project/external roots use named aliases where present; exact original argv/workdir retained in host tool chunks. Returned text is exactly what tool returned; may have bounded/truncated output. Full child stdout/stderr is separately bound in own native JSON, not inferred from console tail."
+}

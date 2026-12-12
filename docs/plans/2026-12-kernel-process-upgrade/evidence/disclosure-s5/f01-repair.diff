@@ -1,0 +1,266 @@
+--- v2/skills/fairy/scripts/astrofairy/_documents.py
++++ F01/skills/fairy/scripts/astrofairy/_documents.py
+@@ -219,7 +219,27 @@
+         ) from exc
+ 
+ 
+-def _writer(path: Path, deadline: float | None = None) -> sqlite3.Connection:
++def _initialize(connection: sqlite3.Connection) -> None:
++    connection.executescript("""
++        BEGIN IMMEDIATE;
++        CREATE TABLE metadata(version INTEGER NOT NULL);
++        INSERT INTO metadata VALUES (1);
++        CREATE TABLE nodes(ref TEXT PRIMARY KEY NOT NULL, payload BLOB NOT NULL);
++        COMMIT;
++    """)
++
++
++def _writer(path: Path | None, deadline: float | None = None) -> sqlite3.Connection:
++    if path is None:
++        temporary = sqlite3.connect(":memory:", isolation_level=None)
++        try:
++            if deadline is not None:
++                temporary.set_progress_handler(lambda: int(time.monotonic() >= deadline), 1000)
++            _initialize(temporary)
++            return temporary
++        except BaseException:
++            temporary.close()
++            raise
+     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+     path.parent.chmod(0o700)
+     connection = None
+@@ -242,13 +262,7 @@
+             if deadline is not None:
+                 connection.set_progress_handler(lambda: int(time.monotonic() >= deadline), 1000)
+             if fresh:
+-                connection.executescript("""
+-                    BEGIN IMMEDIATE;
+-                    CREATE TABLE metadata(version INTEGER NOT NULL);
+-                    INSERT INTO metadata VALUES (1);
+-                    CREATE TABLE nodes(ref TEXT PRIMARY KEY NOT NULL, payload BLOB NOT NULL);
+-                    COMMIT;
+-                """)
++                _initialize(connection)
+             _version(connection)
+             path.chmod(0o600)
+         if connection is None:
+@@ -263,7 +277,7 @@
+ class _Archive:
+     def __init__(
+         self,
+-        home: Path,
++        home: Path | None,
+         *,
+         write: bool = False,
+         deadline: float | None = None,
+@@ -276,7 +290,7 @@
+                 "Prepare the locked runtime dependencies",
+                 details={"dependencies": issues},
+             )
+-        path = home.resolve() / "documents.sqlite3"
++        path = None if home is None else home.resolve() / "documents.sqlite3"
+         self.write = write
+         self.deadline = deadline
+         self.budget = budget
+@@ -284,6 +298,8 @@
+         if write:
+             self.connection = _writer(path, deadline)
+         else:
++            if path is None:
++                _invalid()
+             if not path.is_file():
+                 raise FairyError("missing", "Unknown document archive")
+             self.connection = read_connection(
+@@ -638,11 +654,25 @@
+     _owner(task)
+     normalized = parse_json(canonical(value).decode("utf-8"))
+     with _Archive(home, write=True, deadline=deadline, budget=budget) as archive:
+-        node = archive.build(normalized)
+-        root = archive.put(
+-            {"kind": "document", "format": 1, "owner": task, "value": node.edge("value").encoded()}
+-        )
+-        return _metadata(root.ref, task, node)
++        return _encode(archive, normalized, task)
++
++
++def _describe(
++    value: Any, *, task: str, deadline: float | None = None, budget: Budget | None = None
++) -> dict[str, Any]:
++    _owner(task)
++    normalized = parse_json(canonical(value).decode("utf-8"))
++    # Reuse the exact document encoding without opening or creating a disk archive.
++    with _Archive(None, write=True, deadline=deadline, budget=budget) as archive:
++        return _encode(archive, normalized, task)
++
++
++def _encode(archive: _Archive, value: Any, task: str | None) -> dict[str, Any]:
++    node = archive.build(value)
++    root = archive.put(
++        {"kind": "document", "format": 1, "owner": task, "value": node.edge("value").encoded()}
++    )
++    return _metadata(root.ref, task, node)
+ 
+ 
+ @contextmanager
+--- v2/skills/fairy/scripts/astrofairy/_viewer.py
++++ F01/skills/fairy/scripts/astrofairy/_viewer.py
+@@ -17,7 +17,7 @@
+ from urllib.parse import unquote_to_bytes
+ 
+ from astrofairy._contracts import canonical, content_ref, digest, object_value, parse_json
+-from astrofairy._documents import freeze
++from astrofairy._documents import _describe, freeze
+ from astrofairy._errors import FairyError
+ from astrofairy._graph import GraphRead, _read_operation, validate
+ from astrofairy._limits import LIMITS
+@@ -100,13 +100,19 @@
+     return int(value)
+ 
+ 
++def _etag(data: bytes) -> str:
++    return '"' + hashlib.sha256(data).hexdigest() + '"'
++
++
+ @dataclass
+ class _Session:
+     task: str
+     reader: GraphRead
+     documents: OrderedDict[tuple[str, str], dict[str, Any]] = field(default_factory=OrderedDict)
+ 
+-    def read(self, home: Path, path: str, values: dict[str, str], method: str) -> dict[str, Any]:
++    def read(
++        self, home: Path, path: str, values: dict[str, str], method: str, conditional: str | None
++    ) -> dict[str, Any]:
+         required, optional = _ROUTES[path]
+         if not required <= values.keys() or values.keys() - required - optional:
+             raise FairyError("invalid_query", "Route query fields are invalid")
+@@ -125,10 +131,22 @@
+                 ref = _json(values["ref"], "invalid_ref")
+                 record = self.reader.resolve(ref, cut=cut)
+                 frame = self.reader.query({"kind": "record", "ref": ref}, cut=cut)
++                value = {
++                    "format": 1,
++                    "cut": frame["cut"],
++                    "ref": ref,
++                    "coverage": frame["coverage"],
++                    "integrity": frame["integrity"],
++                }
+                 key = digest(canonical(frame["cut"])), digest(canonical(ref))
+                 handle = self.documents.get(key)
+                 if handle is None and method != "HEAD":
+                     try:
++                        if conditional is not None:
++                            description = _describe(record, task=self.task, deadline=deadline, budget=budget)
++                            candidate = dict(value, document=description)
++                            if _etag(canonical(candidate)) == conditional:
++                                return candidate
+                         handle = freeze(home, record, task=self.task, deadline=deadline, budget=budget)
+                     except (FairyError, OSError) as exc:
+                         raise FairyError("view_unavailable", "The derived document is unavailable") from exc
+@@ -137,21 +155,8 @@
+                         self.documents.popitem(last=False)
+                 if handle is None:
+                     # Metadata is computable without creating a derived archive on HEAD.
+-                    return {
+-                        "format": 1,
+-                        "cut": frame["cut"],
+-                        "ref": ref,
+-                        "coverage": frame["coverage"],
+-                        "integrity": frame["integrity"],
+-                    }
+-                return {
+-                    "format": 1,
+-                    "cut": frame["cut"],
+-                    "ref": ref,
+-                    "document": handle,
+-                    "coverage": frame["coverage"],
+-                    "integrity": frame["integrity"],
+-                }
++                    return value
++                return dict(value, document=handle)
+             document = content_ref(values["document"], "document")
+             # Always reauthenticate the source/cut, including cached derivatives and HEAD.
+             self.reader.query({"kind": "issues"}, cut=cut)
+@@ -366,7 +371,9 @@
+             if environment.get("CONTENT_LENGTH", "0") not in {"", "0"}:
+                 raise FairyError("invalid_query", "Read requests have no body")
+             value = self.worker.call(
+-                lambda: self.worker.sessions[client].read(self.home, path, query, method)
++                lambda: self.worker.sessions[client].read(
++                    self.home, path, query, method, environment.get("HTTP_IF_NONE_MATCH")
++                )
+             )
+             data = canonical(value)
+             if len(data) > LIMITS.http_max_data_response_bytes:
+@@ -422,7 +429,7 @@
+             ("Cross-Origin-Resource-Policy", "same-origin"),
+         ]
+         if etag_allowed:
+-            etag = '"' + hashlib.sha256(data).hexdigest() + '"'
++            etag = _etag(data)
+             headers.append(("ETag", etag))
+             if environment.get("HTTP_IF_NONE_MATCH") == etag:
+                 status = 304
+--- v2/skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py
++++ F01/skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py
+@@ -88,6 +88,60 @@
+         ]:
+             status, _, _ = self.live.request("/v1/document", values)
+             self.assertIn(status, {400, 404, 413})
++
++    def test_cold_conditional_record_never_recreates_evicted_derived_archive(self) -> None:
++        frame = self.live.frame()
++        args = {"ref": frame["nodes"][0]["ref"], "cut": frame["cut"]}
++        status, headers, _body = self.live.request("/v1/record", args)
++        self.assertEqual(status, 200)
++        archive = self.home / "documents.sqlite3"
++        archive.unlink()
++        main = (self.home / "workshop.sqlite3").read_bytes()
++        registration = _control(
++            self.live.descriptor,
++            "/control/register",
++            {"instance": self.live.descriptor["instance"], "task": self.task},
++        )
++        for method, expected in (("HEAD", 200), ("GET", 304)):
++            actual, response, raw = self.live.request(
++                "/v1/record",
++                args,
++                method=method,
++                token=registration["token"],
++                headers={"If-None-Match": headers["etag"]},
++            )
++            self.assertEqual((actual, raw), (expected, b""))
++            if method == "GET":
++                self.assertEqual(response["etag"], headers["etag"])
++            self.assertFalse(archive.exists())
++        status, _, _ = self.live.request(
++            "/v1/record",
++            args,
++            token="invalid",  # noqa: S106 - deliberately invalid credential
++            headers={"If-None-Match": headers["etag"]},
++        )
++        self.assertEqual(status, 401)
++        self.assertFalse(archive.exists())
++        status, changed, _ = self.live.request(
++            "/v1/record",
++            args,
++            token=registration["token"],
++            headers={"If-None-Match": '"different"'},
++        )
++        self.assertEqual((status, changed["etag"]), (200, headers["etag"]))
++        self.assertTrue(archive.exists())
++        self.assertEqual(main, (self.home / "workshop.sqlite3").read_bytes())
++
++    def test_conditional_record_reauthenticates_source_before_returning_cached_etag(self) -> None:
++        frame = self.live.frame()
++        args = {"ref": frame["nodes"][0]["ref"], "cut": frame["cut"]}
++        status, headers, _ = self.live.request("/v1/record", args)
++        self.assertEqual(status, 200)
++        archive = (self.home / "documents.sqlite3").read_bytes()
++        self.store.connection.execute("DELETE FROM graph_relations")
++        status, _, raw = self.live.request("/v1/record", args, headers={"If-None-Match": headers["etag"]})
++        self.assertEqual((status, json.loads(raw)["error"]["code"]), (503, "integrity_failure"))
++        self.assertEqual(archive, (self.home / "documents.sqlite3").read_bytes())
+ 
+     def test_fixed_captured_document_does_not_grant_source_future_history(self) -> None:
+         pair = captured_pair(self.store)

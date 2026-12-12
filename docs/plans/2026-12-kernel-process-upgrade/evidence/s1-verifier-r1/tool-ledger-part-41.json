@@ -1,0 +1,20 @@
+{
+  "artifact_type": "Actual independent command/session returned record; assembly excluded",
+  "object": "AFKG-EX-S1 v1 R1",
+  "index": 41,
+  "started_at_utc": "2026-12-09T11:51:02.881Z",
+  "ended_at_utc": "2026-12-09T11:51:03.090Z",
+  "time_limit_note": "Actual outer orchestration UTC and tool wall/session time; subprocess UTC lives in bound raw native JSON.",
+  "record": {
+    "command": "python3 - <<'PY'\nfrom pathlib import Path\nimport ast,json\np=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v3');rows={r['path']:r for r in json.loads((p/'manifest.json').read_text())['files']}\ndef text(path):return(p/rows[path]['snapshot']).read_text()\ntree=ast.parse(text('skills/fairy/scripts/astrofairy/_graph.py'));constants={}\nfor n in tree.body:\n if isinstance(n,ast.Assign):\n  for target in n.targets:\n   if isinstance(target,ast.Name) and target.id in {'_WRITER_RULES','_HEAD_WRITERS'}:constants[target.id]=ast.literal_eval(n.value)\nmodel=json.loads(text('skills/fairy/scripts/astrofairy/_process_model.json'));missing_records={name:meta['writers'] for name,meta in model['kinds']['records'].items() if meta['writers'] not in constants['_WRITER_RULES']};missing_heads={name:meta['writers'] for name,meta in model['heads'].items() if meta['writers'] not in constants['_HEAD_WRITERS']};assert not missing_records and not missing_heads\nprint('REGISTERED_WRITER_COVERAGE',{'record_kinds':len(model['kinds']['records']),'head_templates':len(model['heads']),'unmapped_record_writers':missing_records,'unmapped_head_writers':missing_heads})\nfor name,meta in model['kinds']['records'].items():\n if meta['authenticated_document_fields'] or meta['blob_fields']:print('ROOT_TYPE_DECLARATION',name,'blob',meta['blob_fields'],'authenticated_document',meta['authenticated_document_fields'])\nprint('ALL_RELATIONS_ANCHOR_KIND_REGISTERED',all(meta['anchor_kind'] in model['kinds']['records'] for meta in model['relations'].values()))\nprint('NO_PRODUCT_IMPORTED; SNAPSHOT_AST_AND_JSON_ONLY')\nPY",
+    "workdir": "ASTROFAIRY_ROOT",
+    "started_at": "2026-12-09T11:51:02.881Z",
+    "ended_at": "2026-12-09T11:51:03.090Z",
+    "chunk_id": "12bbe7",
+    "wall_time_seconds": 0.017755365,
+    "exit_code": 0,
+    "original_token_count": 243,
+    "output": "REGISTERED_WRITER_COVERAGE {'record_kinds': 26, 'head_templates': 12, 'unmapped_record_writers': {}, 'unmapped_head_writers': {}}\nROOT_TYPE_DECLARATION asset.package blob ['package_ref', 'import_source.bundle_ref'] authenticated_document []\nROOT_TYPE_DECLARATION call blob ['contract_ref', 'reconciler.contract_ref'] authenticated_document []\nROOT_TYPE_DECLARATION content blob ['ref'] authenticated_document []\nROOT_TYPE_DECLARATION input blob ['canonical_input_ref'] authenticated_document []\nROOT_TYPE_DECLARATION member blob ['ref'] authenticated_document []\nROOT_TYPE_DECLARATION output blob ['ref'] authenticated_document []\nROOT_TYPE_DECLARATION review blob ['checker.contract_ref', 'snapshot'] authenticated_document []\nROOT_TYPE_DECLARATION snapshot blob ['ref'] authenticated_document []\nROOT_TYPE_DECLARATION source.captured blob [] authenticated_document ['document']\nALL_RELATIONS_ANCHOR_KIND_REGISTERED True\nNO_PRODUCT_IMPORTED; SNAPSHOT_AST_AND_JSON_ONLY\n"
+  },
+  "command_representation": "Project/external roots use named aliases where present; exact original argv/workdir retained in host tool chunks. Returned text is exactly what tool returned; may have bounded/truncated output. Full child stdout/stderr is separately bound in own native JSON, not inferred from console tail."
+}

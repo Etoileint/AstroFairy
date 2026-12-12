@@ -1,0 +1,23 @@
+{
+  "step_id": "S3.01-05 affected component",
+  "name": "sqlite",
+  "source_inventory": "sources.json",
+  "input_inventory": "commands.json; approved MC4/S3 in s3-preimplementation plus current task",
+  "argv": [
+    "<project>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "dev.run_tests",
+    "skills/fairy/scripts/astrofairy/tests",
+    "skills/fairy/scripts",
+    "test_sqlite_runtime.py"
+  ],
+  "environment": "environment.json",
+  "started_at": "2026-12-10T01:45:35.657592+00:00",
+  "ended_at": "2026-12-10T01:45:36.498887+00:00",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_current_sqlite_probe_closes_connection_and_creates_no_persistent_state (astrofairy.tests.test_sqlite_runtime.SqliteRuntimeTests.test_current_sqlite_probe_closes_connection_and_creates_no_persistent_state) ... ok\ntest_each_durable_connection_enforces_foreign_keys (astrofairy.tests.test_sqlite_runtime.SqliteRuntimeTests.test_each_durable_connection_enforces_foreign_keys) ... ok\ntest_missing_capabilities_refuse_before_new_or_existing_home_mutation (astrofairy.tests.test_sqlite_runtime.SqliteRuntimeTests.test_missing_capabilities_refuse_before_new_or_existing_home_mutation) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.504s\n\nOK\n",
+  "source_unchanged": true,
+  "limits": "Executor observation at exact source; not independent acceptance or user gate. Old failed/unknown observations remain."
+}

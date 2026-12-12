@@ -1,0 +1,53 @@
+Metadata-Version: 2.4
+Name: astrofairy
+Version: 0.1.0a1
+Summary: 星灵 — a small, auditable workshop for AI-assisted work
+Author: Etoileint
+License-Expression: Apache-2.0
+Requires-Python: >=3.12
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Dynamic: license-file
+
+# AstroFairy · 星灵
+
+把一句愿望推进成可用成果，保留检查依据，并把有价值的经验沉淀为可复用资产。
+
+独立的 Python 3.12+ 项目，运行时仅用标准库。借鉴 AstroProject 的规范单源、自动门禁、
+测试归属与文档分层经验；不属于它的 monorepo，不依赖它的代码或本机路径。
+
+## 使用
+
+主要入口是 [AstroFairy skill](skills/astrofairy/SKILL.md)，由会话智能体承担澄清、组织、执行和交付。
+用户无需操作下面的开发接口。
+
+```sh
+python -m astrofairy --home .fairy start --wish '根据材料整理一份可用的方案'
+python -m astrofairy --home .fairy next TASK_ID
+python -m astrofairy --home .fairy submit TASK_ID --file command.json
+python -m astrofairy --home .fairy inspect TASK_ID --history
+```
+
+运行器调用真实注册工具并记录回执；当前会话模型通过工作包提交内容和语义判断，无需另配 API key。
+本地交付包含成果与 JSON receipt。学习维护使用同一任务机制，候选资产经检查后才能进入使用库。
+资产可导出为 JSON 包分享，导入后重新验证。首版不提供远程服务或独立模型托管。
+
+许可证：[Apache License 2.0](LICENSE)。
+
+## 开发
+
+```sh
+python -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.lock
+.venv/bin/python dev/check.py
+.venv/bin/python -m build --no-isolation
+.venv/bin/python dev/package_skill.py
+git config core.hooksPath .githooks
+```
+
+`requirements-dev.lock` 是开发工具版本单源。包版本来自 `astrofairy/_version.py`。
+测试在代码归属目录，`governance.toml` 登记测试面和增长预算。
+skill 打包时自动带上运行器，源代码只维护一份；打包产物不入库。
+
+详见 [架构](docs/guides/architecture.md)、[运行与验证](docs/guides/operation.md)、
+[组织决策](docs/adr/0001-small-workshop.md)、[首版验证记录](docs/reports/initial-validation.md)。

@@ -1,0 +1,41 @@
+{
+  "kind": "executor-recheck-attempt-1",
+  "checks": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "ruff",
+        "command": ".venv/bin/python -B -m ruff check docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/recheck/check.py",
+        "chunk_id": "0074c9",
+        "wall_time_seconds": 0.000033335,
+        "exit_code": 1,
+        "original_token_count": 647,
+        "output": "F401 [*] `sqlite3` imported but unused\n  --> docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/recheck/check.py:10:8\n   |\n 8 | import itertools\n 9 | import json\n10 | import sqlite3\n   |        ^^^^^^^\n11 | import sys\n12 | from collections import deque\n   |\nhelp: Remove unused import: `sqlite3`\n   |\n9  | import json\n   - import sqlite3\n10 | import sys\n   |\n\nE501 Line too long (115 > 110)\n   --> docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/recheck/check.py:544:111\n    |\n542 |         \"independent_verification\": False,\n543 |         **result,\n544 |         \"limits\": \"Finite metadata/reference/head/closure model and necessary old guards only. Independent oracle \"\n    |                                                                                                               ^^^^^\n545 |         \"enumerates legal recorded-dependency interleavings, not certified physical wall-clock snapshots. \"\n546 |         \"No full schema/domain/permission parser, product concurrency/crash recovery, HTTP/GUI, runtime resource \"\n    |\n\nE501 Line too long (114 > 110)\n   --> docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/recheck/check.py:546:111\n    |\n544 |         \"limits\": \"Finite metadata/reference/head/closure model and necessary old guards only. Independent oracle \"\n545 |         \"enumerates legal recorded-dependency interleavings, not certified physical wall-clock snapshots. \"\n546 |         \"No full schema/domain/permission parser, product concurrency/crash recovery, HTTP/GUI, runtime resource \"\n    |                                                                                                               ^^^^\n547 |         \"isolation or performance acceptance. Reduced test budgets exercise model failures, not OS enforcement.\",\n548 |     }\n    |\n\nE501 Line too long (113 > 110)\n   --> docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/recheck/check.py:547:111\n    |\n545 |         \"enumerates legal recorded-dependency interleavings, not certified physical wall-clock snapshots. \"\n546 |         \"No full schema/domain/permission parser, product concurrency/crash recovery, HTTP/GUI, runtime resource \"\n547 |         \"isolation or performance acceptance. Reduced test budgets exercise model failures, not OS enforcement.\",\n    |                                                                                                               ^^^\n548 |     }\n549 |     (source.parent / \"evidence/model.json\").write_text(\n    |\n\nFound 4 errors.\n[*] 1 fixable with `--fix`.\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "mypy",
+        "command": ".venv/bin/python -B -m mypy docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/recheck/check.py",
+        "chunk_id": "966285",
+        "wall_time_seconds": 0.257303546,
+        "exit_code": 1,
+        "original_token_count": 186,
+        "output": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/recheck/check.py:104: error: Need type annotation for \"values\" (hint: \"values: list[<type>] = ...\")  [var-annotated]\ndocs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/recheck/check.py:382: error: Value of type \"tuple[str, int] | None\" is not indexable  [index]\ndocs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/recheck/check.py:428: error: Value of type \"tuple[str, int] | None\" is not indexable  [index]\ndocs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/recheck/check.py:485: error: Value of type \"tuple[str, int] | None\" is not indexable  [index]\nFound 4 errors in 1 file (checked 1 source file)\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "model",
+        "command": ".venv/bin/python -B docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/recheck/check.py",
+        "chunk_id": "6b458b",
+        "wall_time_seconds": 0.232609698,
+        "exit_code": 0,
+        "original_token_count": 13,
+        "output": "{\"cases\": 18, \"full_cuts\": 36, \"partial_cuts\": 80}\n"
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+E501 Line too long (114 > 110)
+   --> skills/fairy/scripts/astrofairy/_cli.py:422:111
+    |
+420 |                         "observed_status": observed["status"],
+421 |                         "error": "host_completion_failed",
+422 |                         "recovery": "Inspect the existing file read-only; do not repeat or overwrite the effect.",
+    |                                                                                                               ^^^^
+423 |                     }
+424 |                 raise
+    |
+
+SIM105 Use `contextlib.suppress(FairyError)` instead of `try`-`except`-`pass`
+   --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:278:13
+    |
+276 |                   )
+277 |                   other.library.disclosure(command, self.host.original)
+278 | /             try:
+279 | |                 yield "clear"
+280 | |             except FairyError:
+281 | |                 pass
+    | |____________________^
+282 |
+283 |           with self.assertRaises(FairyError):
+    |
+help: Replace `try`-`except`-`pass` with `with contextlib.suppress(FairyError): ...`
+    |
+12  | from concurrent.futures import ThreadPoolExecutor
+    - from contextlib import contextmanager
+13  + from contextlib import contextmanager, suppress
+14  | from dataclasses import replace
+--------------------------------------------------------------------------------
+277 |                 other.library.disclosure(command, self.host.original)
+    -             try:
+278 +             with suppress(FairyError):
+279 |                 yield "clear"
+    -             except FairyError:
+    -                 pass
+280 |
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+Found 2 errors.
+1 unsafe fix available with `--fix --unsafe-fixes`.

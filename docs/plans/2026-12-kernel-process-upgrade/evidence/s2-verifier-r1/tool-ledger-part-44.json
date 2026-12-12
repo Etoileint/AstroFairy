@@ -1,0 +1,15 @@
+{
+  "number": 44,
+  "host_tool_receipt": {
+    "command": "python - <<'PY'\nfrom pathlib import Path\nimport importlib.util\np=Path('.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v3/run_tool_v3.py');s=importlib.util.spec_from_file_location('s2_v3_runner',p);r=importlib.util.module_from_spec(s);s.loader.exec_module(r)\nout=Path.cwd()/'docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v3/formal-loading-image-result.json'\nr.run('formal-loading-source-image',['dev/check_process_plan_evidence.py','--input','docs/plans/2026-12-kernel-process-upgrade/evidence/s2-review-input-r1-v3/manifest.json','--role-loads','docs/plans/2026-12-kernel-process-upgrade/artifacts/s2-loading-bindings.json','--references','docs/plans/2026-12-kernel-process-upgrade/artifacts/s2-reference-bindings.json','--method-source','<AUTHORIZED_EXTERNAL_METHOD_ROOT>','--require-original','--out',str(out)])\nPY",
+    "workdir": "$PROJECT",
+    "started_at": "2026-12-09T18:57:20.550Z",
+    "ended_at": "2026-12-09T18:57:21.245Z",
+    "chunk_id": "f6f864",
+    "wall_time_seconds": 0.514414862,
+    "exit_code": 0,
+    "original_token_count": 93,
+    "output": "{\"name\": \"formal-loading-source-image\", \"exit_code\": 0, \"elapsed_seconds\": 0.4944777189521119, \"stdout_tail\": \"{\\\"status\\\": \\\"verified\\\", \\\"exit_code\\\": 0}\\n\", \"stderr_tail\": \"\", \"origin_logs\": [{\"path\": \"docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v3/origins-4.json\", \"sha256\": \"59da6638c4d0655f35133c899a5702e202989b0da96ee0e1f9bfd78b2982e914\"}]}\n"
+  },
+  "limits": "Actual host receipt; raw output truncation and uncaptured host UTC are not inferred. Product run dual-time/environment/output receipts are separate bound artifacts."
+}

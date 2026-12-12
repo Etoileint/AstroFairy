@@ -1,0 +1,61 @@
+from __future__ import annotations
+import io
+import json
+import os
+from contextlib import nullcontext
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+from astrofairy import Workshop
+from astrofairy._capabilities import Capability
+from astrofairy._cli import main
+from astrofairy._contracts import canonical, parse_json
+from astrofairy._graph import GraphRead
+from astrofairy._limits import LIMITS
+from astrofairy._presentation import read_document
+from astrofairy.tests._support import LiteralSearch
+
+base=Path(os.environ['AFKG_VERIFIER_RUN_ROOT'])
+home=base/'success-control-home'
+assert not home.exists()
+fake={'task':'e'*32,'call':{'store':'0'*32,'commit':'f'*64,'key':'callback-invented'},'committed':True,'partial':True,'validation_task':'c'*32,'ref':'d'*64}
+rows=[]
+with Workshop(home,search=LiteralSearch(home)) as w:
+    for size,fallback in [('small',False),('large',False),('large',True)]:
+        task=w.start('Synthetic successful callback data must remain nested')
+        def handler(context,parameters):
+            return {'outputs':[],'text':'Synthetic callback result '+('x'*(LIMITS.response_bytes+4096) if size=='large' else 'small'),**fake}
+        w.register('r3.synthetic.read',Capability('read',handler,admission='context',counted=False,description='R3 synthetic public result data',input_schema={'$schema':'https://json-schema.org/draft/2020-12/schema','type':'object','properties':{},'additionalProperties':False}),replace=True)
+        command=base/('success-command-'+size+'-'+str(fallback)+'.json')
+        command.write_bytes(canonical({'op':'invoke','capability':'r3.synthetic.read','parameters':{}}));command.chmod(0o600)
+        output=io.BytesIO()
+        with patch('astrofairy._cli.Workshop',return_value=nullcontext(w)),patch('astrofairy._cli.sys.stdout',SimpleNamespace(buffer=output)):
+            if fallback:
+                with patch('astrofairy._cli.encode_response',side_effect=OSError('R3 explicit response fallback injection')):
+                    code=main(['--home',str(home),'submit',task,'--file',str(command)])
+            else:code=main(['--home',str(home),'submit',task,'--file',str(command)])
+        response=parse_json(output.getvalue().decode('utf-8'))
+        control=response['control'] if response.get('deferred') else response
+        assert control['task']==task and control.get('validation_task') is None and control.get('ref') is None
+        assert control.get('partial') is None and control.get('committed') is None
+        assert control['call']!=fake['call']
+        state=w.state(task)
+        assert len(state.calls)==1
+        actual=next(iter(state.calls.values()))
+        with GraphRead.open(home,task=task) as reader:
+            assert reader.resolve(control['call'])['kind']=='call'
+        if fallback:
+            assert code==1 and response['error']=='projection_failed'
+        else:
+            assert code==0
+            if size=='large':
+                assert response['deferred'] is True and response['task']==task
+                original_fake=parse_json(read_document(home,response['document'],task=task,pointer='/result/task')['text'])
+                assert original_fake==fake['task']
+                try:read_document(home,response['document'],task=fake['task'],pointer='/result/task')
+                except Exception as exc:assert getattr(exc,'code',None)=='permission'
+                else:raise AssertionError('Callback fake task became archive owner')
+            else:assert response['result']['task']==fake['task']
+        rows.append({'size':size,'forced_fallback':fallback,'code':code,'deferred':bool(response.get('deferred')),'actual_call':control['call'],'fake_data_stays_nested':True,'observations':len([r for r in w.store.graph().records() if r['kind']=='observation' and r['owner']=={'type':'task','id':task}])})
+        assert rows[-1]['observations']==1
+    print(json.dumps({'status':'verified','scenarios':rows,'boundary':'Actual registered successful read callback and CLI main, real Call+Observation. Factory only delegates existing real Workshop; explicit fallback fault is not a natural encoding failure. No product return mocked. Callback additional result data remains diagnostic data even when body is naturally deferred.'}))

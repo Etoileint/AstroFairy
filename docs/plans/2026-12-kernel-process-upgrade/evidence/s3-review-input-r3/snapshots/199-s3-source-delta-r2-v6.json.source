@@ -1,0 +1,44 @@
+{
+  "object": "AFKG-EX-S3 v1 R2 input revision v6 F04 Context reference isolation",
+  "recorded_at_utc": "2026-12-10T01:58:31.387983+00:00",
+  "before_manifest": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-review-input-r2-v5/manifest.json",
+  "before_manifest_sha256": "abb63368198ae0ac89ab39b63a2bde7d15e47ba4ac47d357c37b8e7b29cf335d",
+  "changed_original_files": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-regression-scope.json",
+      "before": {
+        "bytes": 135233,
+        "sha256": "57339f808b48bddbcda2fa361258a3ec0c369237e42ac9c2b239b71167d27ffc"
+      },
+      "after": {
+        "bytes": 135797,
+        "sha256": "52b6344a1c2c211f4cdc8eefdbd56bdf0392912aa654c72607bae20091c6a1dd"
+      }
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_capabilities.py",
+      "before": {
+        "bytes": 19305,
+        "sha256": "d3e9a877ef441a309f747eae30fda11774fa8c2336c806cb48cae023b175cddf"
+      },
+      "after": {
+        "bytes": 19437,
+        "sha256": "a92998f885087aff259ba348412de0f5e417c695732f4312fefa84c1b2078c81"
+      }
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_cli.py",
+      "before": {
+        "bytes": 21764,
+        "sha256": "0c0740c8ab71c89d65e8e8c4c4ae0ecf4be8518e57dacae8a3a6fc00fed06d55"
+      },
+      "after": {
+        "bytes": 23443,
+        "sha256": "69c303148f0f9085a909727d4eb19be3fce3fdc6b01665c2aaae04d99570afbb"
+      }
+    }
+  ],
+  "unchanged_original_files": 411,
+  "purpose": "Exact F04 repair delta; reviewer judges actual impact. No executor scores. Core controls unchanged, Context constructor isolates callback call_id from core Reference.",
+  "same_wave": "R2 product clusters2/finding4, F03/F04 provisional same-cluster instances, not newwave/reset"
+}

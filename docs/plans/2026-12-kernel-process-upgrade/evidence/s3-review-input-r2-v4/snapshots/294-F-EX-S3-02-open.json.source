@@ -1,0 +1,153 @@
+{
+  "id": "F-EX-S3-02",
+  "object": "AFKG-EX-S3 v1 R2 repair input v2",
+  "reviewer": "/root/awm_intake_verifier",
+  "recorded_at_utc": "2026-12-10T01:26:07.103150+00:00",
+  "severity": "中等",
+  "status": "OPEN",
+  "single_claim_cluster": "Arbitrary capability preflight diagnostic details promoted to authoritative top-level recovery controls by generic CLI failure conversion",
+  "locations": [
+    {
+      "path": "skills/fairy/scripts/astrofairy/_cli.py",
+      "lines": "43-49 _failure;main catch uses_failure"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_task_work.py",
+      "lines": "317-321;372-386",
+      "note": "Preexisting public callback FairyError propagation; current shared lifting creates new outward promotion"
+    }
+  ],
+  "criteria": [
+    "MS-C07",
+    "MS-C08",
+    "MS-C10",
+    "S3.05"
+  ],
+  "normative_anchors": [
+    "skills/fairy/references/host.md:64-67: recovery identities must be authoritative; nested tool fields do not become recovery identities",
+    "MC4/P3 typed factual provenance and public consumer controls do not derive authority from arbitrary data",
+    "R2 supplement specifically requires shared control change preserve ordinary error/delivery boundaries"
+  ],
+  "description": "New _failure does result.update(controls(exc.details,None)) for every FairyError. A legitimate registered context-read capability prepare callback can emit explicit public diagnostic details containing syntactically valid arbitrary validation_task/ref/committed/partial. TaskWork overrides actual task/call/stage/recovery but does not establish provenance for those candidate fields. Current real CLI lifts the fake ids and committedtrue/partialtrue to top level although the actual prepare refused before any Call and graph proof/tasks unchanged. A handler-stage comparator retains the same diagnostic nested and does not promote the fake ids.",
+  "actual_counterexample": {
+    "status": "observed",
+    "rows": [
+      {
+        "preflight": true,
+        "code": 1,
+        "actual_task": "002a3751f6604eb58f74e5bda0d7a5d7",
+        "callback_handler_calls": 0,
+        "no_core_child_created": true,
+        "fake_validation_task_promoted": true,
+        "fake_package_ref_promoted": true,
+        "public_main_result": {
+          "committed": true,
+          "details": {
+            "attempted_seq": 2,
+            "call": null,
+            "commit": "not_committed",
+            "committed": true,
+            "effect_state": "not_started",
+            "invoked": false,
+            "known_seq": 1,
+            "note": "These ids are callback data, not core-created recovery identities",
+            "operation": "verifier.read:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "partial": true,
+            "recovery": {
+              "command": "inspect 002a3751f6604eb58f74e5bda0d7a5d7 --history",
+              "repeats_effect": false
+            },
+            "ref": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "rollback": {
+              "state": "rolled_back"
+            },
+            "stage": "call",
+            "task": "002a3751f6604eb58f74e5bda0d7a5d7",
+            "validation_task": "cccccccccccccccccccccccccccccccc"
+          },
+          "error": "synthetic_refusal",
+          "message": "Explicitly public callback diagnostic",
+          "partial": true,
+          "recovery": {
+            "command": "inspect 002a3751f6604eb58f74e5bda0d7a5d7 --history"
+          },
+          "ref": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "task": "002a3751f6604eb58f74e5bda0d7a5d7",
+          "validation_task": "cccccccccccccccccccccccccccccccc"
+        }
+      },
+      {
+        "preflight": false,
+        "code": 1,
+        "actual_task": "f9babdc38c8f4a9dbe9ffecbe6334c29",
+        "callback_handler_calls": 1,
+        "no_core_child_created": true,
+        "fake_validation_task_promoted": false,
+        "fake_package_ref_promoted": false,
+        "public_main_result": {
+          "call": {
+            "commit": "1d9dda56af0c8f9352873dd710d90b465a28de7af580ba84d06394aff97b2b54",
+            "key": "call",
+            "store": "960f0bebd1294fe692b8d2a2b019772b"
+          },
+          "delivery": {
+            "seq": null,
+            "state": "not_applicable",
+            "task": "f9babdc38c8f4a9dbe9ffecbe6334c29"
+          },
+          "effect_state": "error",
+          "origin": "tool",
+          "outputs": [],
+          "record": {
+            "commit": "7bdc0756d0f930ef78d08a94adde6cacd3e9f25038d1a10b67755d1a69966934",
+            "key": "observation",
+            "store": "960f0bebd1294fe692b8d2a2b019772b"
+          },
+          "result": {
+            "details": {
+              "committed": true,
+              "note": "These ids are callback data, not core-created recovery identities",
+              "partial": true,
+              "ref": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "validation_task": "cccccccccccccccccccccccccccccccc"
+            },
+            "error": "synthetic_refusal",
+            "message": "Explicitly public callback diagnostic",
+            "outputs": []
+          },
+          "seq": 3,
+          "status": "error",
+          "task": "f9babdc38c8f4a9dbe9ffecbe6334c29"
+        }
+      }
+    ],
+    "boundary": "Actual registered synthetic callback, transaction, original CLI main and JSON; factory supplies actual Workshop, no handler result mocked."
+  },
+  "raw_receipt": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v2/callback-control-boundary-v2.json",
+    "sha256": "0b7f7b977499df362d72aa2b52c70d7af664bd5588b83ac1fc2f179ae0645b1e",
+    "probe": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v2/callback-control-boundary-v2.py.source",
+    "probe_sha256": "d21b2429838a71cf46c4fe7998ee2ec9ed8e6b6cd276fe70d27bd49317204cd4",
+    "tool_chunks": "c11b7a/1b11a9",
+    "exit_code": 0,
+    "argv": [
+      "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+      "-B",
+      "<ASTROFAIRY_ROOT>/docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v2/callback-control-boundary-v2.py.source"
+    ],
+    "started_at_utc": "2026-12-10T01:24:48.949398+00:00",
+    "ended_at_utc": "2026-12-10T01:24:55.467628+00:00"
+  },
+  "input": {
+    "manifest_sha256": "09a1c42b61e7a0e88c8ce4595ca65f1da32f3965a12435c24ad1eb154d925f5b",
+    "sources": 399
+  },
+  "attack_origin": "Real synthetic registered Capability prepare raises allowed FairyError public diagnostic. Actual transaction/rollback, TaskWork and original CLI main/JSON execute; factory supplies actual Workshop only; no callback return value or product result mocked. Initial probe without mandatory2020-12 schema was rejected before callback and preserved as verifier harness error.",
+  "impact": "Response/recovery identity and commit-certainty misrepresentation; fake validation child/ref appears as core controls and can misdirect host recovery. No new child, no backend grant/write escalation or actual data disclosure proven.",
+  "closure_path": "Keep proven core-produced partial/unknown controls for F01, but do not generically promote arbitrary public diagnostic details into recovery authority. Establish trusted product control provenance at concrete command/call boundaries; reject callback-supplied fake child/ref/partial/commit claims while preserving actual task/call/transaction certainty. Re-freeze changed sources and real owner guard tests, independently check both F01 and callback preflight/handler/deferred/fallback paths. Not satisfied by regex/hash shape or existence alone.",
+  "mechanization": {
+    "classification": "可机械化",
+    "destination": "Add actual CLI preflight FairyError fake-control regression (no Call/child/graph change) and handler nested comparator; keep all5 genuine candidate partial/unknown controls tests. Preserve original raw/source."
+  },
+  "wave_count": "Second distinct product new cluster in same R2; not a third wave, F01 closure not reset to0; no overall convergence/pass."
+}

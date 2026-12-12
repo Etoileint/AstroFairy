@@ -1,0 +1,20 @@
+{
+  "artifact_type": "Actual independent command/session returned record; assembly excluded",
+  "object": "AFKG-EX-S1 v1 R1",
+  "index": 21,
+  "started_at_utc": "2026-12-09T11:31:30.623Z",
+  "ended_at_utc": "2026-12-09T11:31:31.794Z",
+  "time_limit_note": "Actual outer orchestration UTC and tool wall/session time; subprocess UTC lives in bound raw native JSON.",
+  "record": {
+    "command": "python3 - <<'PY'\nfrom pathlib import Path\nimport importlib.util,json\nroot=Path('.evaluation/kernel-process/afkg-20261209/s1/verifier-r1');spec=importlib.util.spec_from_file_location('own_native_runner',root/'run_native.py');runner=importlib.util.module_from_spec(spec);spec.loader.exec_module(runner)\nmanifest=json.loads(Path('docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v2/manifest.json').read_text());sources=[row['path'] for row in manifest['files'] if row['path'].endswith('.py') and not row['path'].startswith('docs/')]\nrunner.run('ruff-check',['-m','ruff','check','--force-exclude',*sources])\nrunner.run('ruff-format',['-m','ruff','format','--check','--force-exclude',*sources])\nrunner.run('mypy',['-m','mypy','--no-incremental','--cache-dir',str(root/'mypy-cache')])\nrunner.run('metadata',['dev/sync_metadata.py','--check'])\nrunner.run('assets',['dev/check_process_assets.py'])\nrunner.run('lock',['dev/lock_dependencies.py','--check'])\nPY",
+    "workdir": "ASTROFAIRY_ROOT",
+    "started_at": "2026-12-09T11:31:30.623Z",
+    "ended_at": "2026-12-09T11:31:31.794Z",
+    "chunk_id": "b448a1",
+    "wall_time_seconds": 1.001213413,
+    "session_id": 62841,
+    "original_token_count": 66,
+    "output": "{\"name\": \"ruff-check\", \"exit_code\": 0, \"elapsed_seconds\": 0.11593451804947108, \"stdout\": \"All checks passed!\\n\", \"stderr\": \"\"}\n{\"name\": \"ruff-format\", \"exit_code\": 0, \"elapsed_seconds\": 0.07793339504860342, \"stdout\": \"98 files already formatted\\n\", \"stderr\": \"\"}\n"
+  },
+  "command_representation": "Project/external roots use named aliases where present; exact original argv/workdir retained in host tool chunks. Returned text is exactly what tool returned; may have bounded/truncated output. Full child stdout/stderr is separately bound in own native JSON, not inferred from console tail."
+}

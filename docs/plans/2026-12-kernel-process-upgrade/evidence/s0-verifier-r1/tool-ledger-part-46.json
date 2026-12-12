@@ -1,0 +1,35 @@
+[
+  {
+    "command": "timeout 600 env PYTHONDONTWRITEBYTECODE=1 TMPDIR=<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s0-verifier-r1/tmp .evaluation/kernel-process/afkg-20261209/env/bin/python -B -m dev.run_tests skills/fairy/scripts/astrofairy/tests skills/fairy/scripts test_process_contracts.py",
+    "chunk_id": "281165",
+    "wall_time_seconds": 1.000926837,
+    "session_id": 99353,
+    "original_token_count": 48,
+    "output": "test_assessment_and_export_observation_require_real_utc_times (astrofairy.tests.test_process_contracts.ProcessContractTests.test_assessment_and_export_observation_require_real_utc_times) ... ",
+    "original_returned_command_text_sha256": "3e264e92f4b7c60b0d0d8f0c58380b72b358478a8c0481eb72744bc8e08f6127",
+    "original_returned_output_text_sha256": "4832c51854c2cfeefed6141959ba41a74e27e31d06720bf1374d6fa1c031b28e",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  },
+  {
+    "command": "timeout 600 env PYTHONDONTWRITEBYTECODE=1 .evaluation/kernel-process/afkg-20261209/env/bin/python -B -m ruff check --no-cache dev/tests/test_process_workflow.py",
+    "chunk_id": "123f0c",
+    "wall_time_seconds": 6.0938e-05,
+    "exit_code": 0,
+    "original_token_count": 5,
+    "output": "All checks passed!\n",
+    "original_returned_command_text_sha256": "811e1bcaeb2f2d5e44ef70407b3cc62017cf49afd8ec1a09b1d66670caeee3a5",
+    "original_returned_output_text_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  },
+  {
+    "command": "timeout 600 env PYTHONDONTWRITEBYTECODE=1 .evaluation/kernel-process/afkg-20261209/env/bin/python -B -m ruff format --check --no-cache dev/tests/test_process_workflow.py",
+    "chunk_id": "70d30a",
+    "wall_time_seconds": 6.6146e-05,
+    "exit_code": 0,
+    "original_token_count": 7,
+    "output": "1 file already formatted\n",
+    "original_returned_command_text_sha256": "a0fdcf011826add9408ae26bed46264b4fd983a722b4eadcb4ca44713c26ad41",
+    "original_returned_output_text_sha256": "fd2299c9f1c6dc869070883e281051bfe93aacf66c1a3b0069f45b4aa410ca50",
+    "representation": "Full returned command/output text with declared machine-root aliases only; original returned-text digests and host tool chunks bind exact original. No method source body copied."
+  }
+]

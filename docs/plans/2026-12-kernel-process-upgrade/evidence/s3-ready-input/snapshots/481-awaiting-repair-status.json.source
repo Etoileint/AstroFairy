@@ -1,0 +1,30 @@
+{
+  "status": "waiting_precise_repair_dispatch_not_final_review",
+  "unit_identity": "/root/awm_intake_verifier",
+  "object": "AFKG-EX-S3 v1 R2",
+  "input_manifest_sha256": "aec2de5dcc98229bca95ac54f34deb04bcd85670bd5187278fb7716db2d4eda1",
+  "input_count": 394,
+  "current_supply_available": true,
+  "open_finding": {
+    "id": "F-EX-S3-01",
+    "severity": "中等",
+    "original_sha256": "88d32bf93ef2c857302f3db7d1e85ad6c95364ca3a2454d774b3838d0bca32eb"
+  },
+  "no_live_product_sessions": true,
+  "live_product_read_import_tools_paused": true,
+  "remaining_dependency": "Executor exact changed-source/frozen manifest supplement before current product recheck; no repair source dispatch received yet. Existing394 image and original counterexamples preserved.",
+  "three_report_files": "Own full-scope pending skeletons only, not final frozen originals or pass",
+  "administrative_metadata_contact": "list_agents for parent-running status additionally exposed recorder administrative R1 aggregate/status/record hashes; no linked report/records body read or product conclusion derived.",
+  "receipts": [
+    {
+      "purpose": "Preserve current full12/five/O pending R2 review coverage and actual OPEN finding while awaiting precise repair input",
+      "cmd": "python3 -B - <<'PY'\nimport json,datetime\nfrom pathlib import Path\nP=Path('docs/plans/2026-12-kernel-process-upgrade');A=P/'artifacts';p=A/'s3-review-r2.json';d=json.loads(p.read_text());d['recorded_at_utc']=datetime.datetime.now(datetime.UTC).isoformat();d['status']='in_progress_waiting_precise_repair_input_not_final';d['current_original_input_conclusion']='F-EX-S3-01 OPEN; no current pass or convergence claim';d['criteria']=[{'id':f'MS-C{i:02d}','status':'需修复/影响复验' if i in {6,8,10} else '当前已审读/同源历史承接，最终整合待修复原件','r2_evidence':{1:'394身份/原393同一/原方法与当前供应/TT1',2:'S3五步完整保留，三组新不同角度组合反例实际成功，公开CLI复合失败通知新反例F01',3:'O10–12生产源同R1，公开propose通知属于当前O10/O11消费点F01',4:'MC4/RC2/model/Limits当前字节同R1；未新增语义/权限',5:'Package/quality/child仍同一Commit图，真实源/候选/恢复按封存事实读，返回Package副本改动不改事实',6:'A workspace失败、B导出/恢复、C诊断/未解决捕获通过；D真实child INSERT failure证F01',7:'普通local birth/external文字不授来源文档；后续源Ref拒绝；read足迹不推进；历史Doc/当前checker分离',8:'F01：外层复合公开命令未保留先提交候选身份，只给后事务committed:false，未通知部分成功',9:'TT1本轮实际verified394，R1同源owner/样式/类型/资产锁metadata仅历史承接，不说R2新跑；自己的脚本/新镜像/缓存可定位',10:'F01开放交执行岗修，所有live产品工具明确暂停；原394和反例不覆盖',11:'新簇/夹具实例区分；不把原本S4采用/检索未实现推作本片豁免；B01/B02原保留不注销',12:'当前同AI/自身历史延续，R1三文件仅字节身份；精确源/读面/命令原件留存；list_agents附带他岗行政摘要接触如实记'}[i]} for i in range(1,13)];d['steps']=[{'id':f'S3.0{i}','status':'需修复F01与影响复验' if i in {3,5} else '当前限定核面已取实证/同源承接，最终整合待补面','outputs':{1:['O10'],2:['O11'],3:['O11'],4:['O12'],5:['O10','O11','O12']}[i]} for i in range(1,6)];d['new_actual_evidence']={'A':'post-commit-and-grants.json exit0: actual learn/validation workspace refusal after sealed Commit retains exact child/commit; readonlyLibrary, no Plan bypass; plain local/external no grant; wrong-store rollback; deepcopy value stable','B':'export-failure-and-restore.json exit0: actual export failure preserves learning Commit, deliver-only no new facts, backup/restore exactproof/records/relations/doc and future grant denied','C':'unresolved-diagnosis-capture.json exit0: ordinary synthetic model report/responds_to leaves failure exactbasis; learn child captures unresolved state/currentassessment immutable after registrychange','D':'compound-propose-failure-v4.json exit0 observed bug F01: real Package Commit retained, next actual child INSERT rolls back, escaped handler error onlycommittedfalse/no ref. Original three harness failures retained.'};d['R1_history_not_reread']={'same_source':'all original393 identity equal; R1 report/tool bodies not opened','remembered_actual_native':'380 methods/356PASS22ERROR2SKIP; complete native raw690ec40b… as prior actual only, no new R2 run','remembered_offline':'R1 workflow11/locks/assets/metadata/configuredRuff120/mypy41 complete as historical observations only','original_three_identity_check':'2a60d7, exact size/SHA byte-read only'};d['pending_supplier']='root has F01 original/raw/probe and explicit all-live-tool pause; no precise repair supplement received yet';d['corrections_and_limits']={'harness':'D1/D2 installed SQLite trigger too early, schema defense blocked; D3 correct insertion but rollback removed fixture trigger and unconditional cleanup failed; D4 IF EXISTS cleanup/freshhome captured original real fault. These do not change product conclusion or wave count.','administrative_status_metadata':'list_agents for root-running coordination also returned recorder administrative R1 aggregate/recordsSHA. No report/records bodies followed; not product evidence and no fresh-information absolute-isolation claim.','wave':'R1 supply newcluster1 remains; R2 product newcluster1 nowconfirmed, not rewritten to0 for N=2. Repairs/rechecks within R2 do not create new independent waves.'}\np.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\\n')\nmd=['# AFKG-EX-S3 v1 R2 · 进行中，待精确修复补面','','当前394身份/原393一致及原方法TT1已核。F-EX-S3-01中等OPEN，未作正式通过/收口/用户门初判。','', '新增实证：']\nfor k,v in d['new_actual_evidence'].items():md+=['',f'- {k}：{v}']\nmd+=['','全部MS-C01–12/S3五步/O10–12仍覆盖，详同名JSON；MS-C06/08/10及S3.03/05的失败通知问题待修。R1工具只按同源历史引用，未再读R1质量正文或伪称R2新跑380。原反例、夹具错误及数据不覆盖。当前全部live产品新读/导入/owner/style/type暂停，等root另冻精确修复；没有新门放行。','', 'R1供应新簇1不改；R2新产品簇1，不为连续零新簇信号改数。后续普通修复回核仍属R2，不将重试算新波。','']\n(A/'s3-review-r2.md').write_text('\\n'.join(md));print('Updated own pending full-scope R2 originals; F01 remains OPEN; no formal conclusion')\nPY",
+      "workdir": "<ASTROFAIRY_ROOT>",
+      "chunk_id": "0941f2",
+      "wall_time_seconds": 0.000056247,
+      "exit_code": 0,
+      "original_token_count": 21,
+      "output": "Updated own pending full-scope R2 originals; F01 remains OPEN; no formal conclusion\n"
+    }
+  ]
+}

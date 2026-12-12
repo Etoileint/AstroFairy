@@ -1,0 +1,14 @@
+{
+  "number": 76,
+  "host_tool_receipt": {
+    "purpose": "precise missing offline-check input from admitted config only; unlisted live source not opened",
+    "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport tomllib,json\nroot=Path('.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v4/source-image');m=json.loads((root/'docs/plans/2026-12-kernel-process-upgrade/evidence/s2-review-input-r1-v4/manifest.json').read_text());allowed={f['path'] for f in m['files']};cfg=tomllib.loads((root/'dev/dependency-profiles.toml').read_text());print(json.dumps({'profiles':[{'name':p['name'],'roots':p['roots'],'roots_listed':p['roots'] in allowed,'lock_listed':p['lock'] in allowed,'snapshot_manifest_listed':p['snapshots']+'/manifest.json' in allowed} for p in cfg['profile']]}))\nPY",
+    "workdir": "<PROJECT>",
+    "chunk_id": "c25605",
+    "wall_time_seconds": 0.00035259,
+    "exit_code": 0,
+    "original_token_count": 69,
+    "output": "{\"profiles\": [{\"name\": \"core\", \"roots\": \"pyproject.toml\", \"roots_listed\": true, \"lock_listed\": true, \"snapshot_manifest_listed\": true}, {\"name\": \"search\", \"roots\": \"dev/search-requirements.in\", \"roots_listed\": false, \"lock_listed\": true, \"snapshot_manifest_listed\": true}]}\n"
+  },
+  "limits": "Actual host receipt; raw output truncation and uncaptured host UTC are not inferred. Product run dual-time/environment/output receipts are separate bound artifacts."
+}

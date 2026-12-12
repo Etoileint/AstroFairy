@@ -1,0 +1,31 @@
+S106 Possible hardcoded password assigned to argument: "token"
+   --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py:118:33
+    |
+116 |             self.assertFalse(archive.exists())
+117 |         status, _, _ = self.live.request(
+118 |             "/v1/record", args, token="invalid", headers={"If-None-Match": headers["etag"]}
+    |                                 ^^^^^^^^^^^^^^^
+119 |         )  # noqa: S106 - deliberately invalid credential
+120 |         self.assertEqual(status, 401)
+    |
+
+RUF100 [*] Unused `noqa` directive (unused: `S106`)
+   --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py:119:12
+    |
+117 |         status, _, _ = self.live.request(
+118 |             "/v1/record", args, token="invalid", headers={"If-None-Match": headers["etag"]}
+119 |         )  # noqa: S106 - deliberately invalid credential
+    |            ^^^^^^^^^^^^
+120 |         self.assertEqual(status, 401)
+121 |         self.assertFalse(archive.exists())
+    |
+help: Remove unused `noqa` directive
+    |
+118 |             "/v1/record", args, token="invalid", headers={"If-None-Match": headers["etag"]}
+    -         )  # noqa: S106 - deliberately invalid credential
+119 +         )
+120 |         self.assertEqual(status, 401)
+    |
+
+Found 2 errors.
+[*] 1 fixable with `--fix`.

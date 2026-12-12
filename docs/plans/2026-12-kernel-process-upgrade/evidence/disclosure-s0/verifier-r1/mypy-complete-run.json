@@ -1,0 +1,49 @@
+{
+  "argv": [
+    ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "mypy",
+    "--config-file",
+    ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/pyproject.toml",
+    "--no-incremental",
+    "--cache-dir",
+    ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/mypy-cache-complete",
+    ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy",
+    ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/dev/_records.py",
+    ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/dev/notes.py",
+    ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/dev/evidence.py",
+    ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/dev/_release_artifacts.py",
+    ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/dev/_release.py",
+    ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/dev/release.py",
+    ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/dev/sync_metadata.py",
+    ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/dev/check_process_plan_evidence.py",
+    ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/dev/check_process_assets.py"
+  ],
+  "config_targets": [
+    "skills/fairy/scripts/astrofairy",
+    "dev/_records.py",
+    "dev/notes.py",
+    "dev/evidence.py",
+    "dev/_release_artifacts.py",
+    "dev/_release.py",
+    "dev/release.py",
+    "dev/sync_metadata.py",
+    "dev/check_process_plan_evidence.py",
+    "dev/check_process_assets.py"
+  ],
+  "coverage": "Exact unchanged pyproject mypy.files rebased onto exact source image, test exclude unchanged; no rule overrides/no script execution",
+  "cwd": "AstroFairy",
+  "input_sha256": "676b5461ea48c049a5bca343749447410387e74eff690c8c173fd3a8448ad91a",
+  "static_supplement_sha256": "3a5cac7eda0ed80da06da588c4ca9e946c1676c4b9521c22ae5133e2c2fba8eb",
+  "started_at_utc": "2026-12-10T20:35:21.109412+00:00",
+  "ended_at_utc": "2026-12-10T20:35:33.211382+00:00",
+  "elapsed_seconds": 12.102435845998116,
+  "exit": 0,
+  "stdout_sha256": "355a435c33a29b8f3f0db0815b88731b7ae35c080fe47fdbc27e9330572711aa",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment_overrides": {
+    "TMPDIR": ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/tmp",
+    "ORT_DISABLE_TELEMETRY": "1"
+  }
+}

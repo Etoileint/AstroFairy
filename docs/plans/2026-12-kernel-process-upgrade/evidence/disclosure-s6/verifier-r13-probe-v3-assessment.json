@@ -1,0 +1,71 @@
+{
+  "format": "AFKG-S6-verifier-assessment/1",
+  "assessment": "r13 v3 finite readonly supplement to immutable r13 v1/v2 assessment",
+  "unit_identity": "/root/awm_intake_verifier",
+  "created_at_utc": "2026-12-11 23:00:51 UTC",
+  "prior_assessment": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/verifier-r13-probe-assessment.json",
+    "bytes": 17605,
+    "sha256": "990f3737893d1f13000d0618f79c66ddea3cc173be286e74420ee737dab95eb4",
+    "not_rewritten": true
+  },
+  "input": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/review-r13-probe-v3-annex-r1.json",
+    "pairs": 3,
+    "bytes": 2070,
+    "sha256": "01af6d48fe63d5c067899810055c8e696ceaeebca848e536a25cf468ad552b87",
+    "read_level": "All actual originals and snapshots hashed. Complete v2-v3 source diff decoded/AST parsed; unchanged v2 prefix retained. Inventory hashed identity-only, no linked body expansion."
+  },
+  "driver": {
+    "bytes": 18734,
+    "sha256": "231afe0008a5406facb0c05694e4a07a0d2091c3c3987e003769627175821fba",
+    "spec_unchanged_sha256": "7daf4b8bf4921c9df54f1ca389a74761eb5b46c31861fe3902aab5e101ebaa85",
+    "inventory_unchanged_sha256": "18bcfe1ec058edffc4007c8b5aa605c32b1ae85a262767d9ce7b72ba06c5f88b"
+  },
+  "source_oracle_conclusion": "v3 preserves v2's bounded exact deadline-only pure read retries, complete32client/fourworker/ref/cursor/capacity/audit/typed restore success conditions and monotonic acceptance horizon. This remains an unexecuted proposed oracle, not a successful joint sample or product acceptance.",
+  "observations": [
+    {
+      "id": "O-R13-01",
+      "status": "CLOSED_IN_V3_SOURCE",
+      "evidence": "The transient predicate now requires the exact actual frozen viewer's neutral literal, The requested view is unavailable, alongside exact keys/status/code/format/retryable/coverage. This excludes the non-string/private/arbitrary-message counterexample for that selected deadline response.",
+      "source": {
+        "path": "stage19 _viewer.py admitted snapshot",
+        "bytes": 20723,
+        "sha256": "ed5775b481a0b4ba7b77acdecc2aa34159c7b62046a9a6be32f8ed8fafaf28f4",
+        "line": 416
+      },
+      "limit": "Source-bound oracle classification only, no injected frame or HTTP execution."
+    },
+    {
+      "id": "O-R13-02",
+      "status": "MAIN_SCOPE_CLOSED_IN_V3_SOURCE_WITH_RESIDUAL_TIMING_LIMIT",
+      "evidence": "Direct query and task_view success/error now retain operation, attempt, UTC/UTC_end/elapsed and actual safe result or error plus cut/query/cursor or actual plan. Retry waits retain UTC/UTC_end/requested/actual duration. This repairs the explicitly claimed direct/wait observation coverage.",
+      "residual": "The two final control-negatives rows still omit their own UTC/elapsed; full per-negative timing is not claimed. They remain actual parsed responses under the shared horizon and outer reader observation. This provenance observation does not require product change or reinterpret failure as success."
+    }
+  ],
+  "time_budget_detail": "check_horizon now calculates remaining once and refuses nonpositive values before returning it to request timeout/wait consumers. After-response/refs/cleanup checks from v2 remain. Bounded success acceptance is not hard real-time cancellation of in-flight OS work.",
+  "effect_state": {
+    "r13": "NOT_EXECUTED_BY_VERIFIER",
+    "stage19_component": "Separate previously released finite component window; this readonly diff does not invoke it or certify its result",
+    "F02": "OPEN",
+    "S6": "NOT_ACCEPTED"
+  },
+  "roles_and_limits": {
+    "same_unit_and_AI_history": true,
+    "not_fresh_or_N2": true,
+    "parent_hints_disclosed": true,
+    "no_new_product_effects_in_this_supplement": true,
+    "forbidden_bodies_not_read": true,
+    "origin_labels_not_dereferenced": true,
+    "canonical_records_not_written": true
+  },
+  "tool_evidence": {
+    "command": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,hashlib,difflib,ast\nE=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6');p=E/'review-r13-probe-v3-annex-r1.json';b=p.read_bytes();assert hashlib.sha256(b).hexdigest()=='01af6d48fe63d5c067899810055c8e696ceaeebca848e536a25cf468ad552b87';m=json.loads(b)\nprint('MANIFEST',len(b),hashlib.sha256(b).hexdigest())\nfor r in m['main']:\n for k in ('path','snapshot'):\n  d=Path(r[k]).read_bytes();assert len(d)==r['bytes'] and hashlib.sha256(d).hexdigest()==r['sha256']\n print('ROW',r['bytes'],r['sha256'])\nx=json.loads((E/'review-r13-probe-v2-annex-r1.json').read_bytes());old=Path(x['main'][0]['snapshot']).read_text();new=Path(m['main'][0]['snapshot']).read_text();ast.parse(new);print(''.join(difflib.unified_diff(old.splitlines(True),new.splitlines(True),fromfile='v2',tofile='v3')))\ns=json.loads((E/'review-component-effects-stage19-supply-r1.json').read_bytes());r=next(r for r in s['main'] if r['path'].endswith('/astrofairy/_viewer.py'));d=Path(r['snapshot']).read_bytes();assert hashlib.sha256(d).hexdigest()==r['sha256'];print('VIEWER_IDENTITY',len(d),r['sha256'])\nfor i,l in enumerate(d.decode().splitlines(),1):\n if 'The requested view is unavailable' in l:print('SAFE_MESSAGE',i,l)\nPY",
+    "chunk": "0ee06e",
+    "exit": 0,
+    "started_at_utc": "2026-12-11 22:59:55 UTC",
+    "returned_at_utc": "2026-12-11 22:59:56 UTC",
+    "output": "MANIFEST 2070 01af6d48fe63d5c067899810055c8e696ceaeebca848e536a25cf468ad552b87\nROW 18734 231afe0008a5406facb0c05694e4a07a0d2091c3c3987e003769627175821fba\nROW 491 7daf4b8bf4921c9df54f1ca389a74761eb5b46c31861fe3902aab5e101ebaa85\nROW 7271835 18bcfe1ec058edffc4007c8b5aa605c32b1ae85a262767d9ce7b72ba06c5f88b\n--- v2\n+++ v3\n@@ -106,16 +106,17 @@\n    probe_deadline=time.monotonic()+3600\n    abort=threading.Event()\n    def check_horizon():\n-    assert time.monotonic()<probe_deadline,'The explicit complete-reader fixture deadline was exhausted'\n+    remaining=probe_deadline-time.monotonic()\n+    assert remaining>0,'The explicit complete-reader fixture deadline was exhausted'\n+    return remaining\n    def response_timeout():\n-    check_horizon()\n-    return min(LIMITS.frame_deadline_seconds+LIMITS.shutdown_grace_seconds,probe_deadline-time.monotonic())\n+    return min(LIMITS.frame_deadline_seconds+LIMITS.shutdown_grace_seconds,check_horizon())\n    def wait_for_read_retry(client,page,attempt):\n     check_horizon()\n-    wait=min(LIMITS.poll_backoff_seconds,LIMITS.poll_seconds*(2**(attempt-1)),probe_deadline-time.monotonic())\n-    start=time.monotonic();stop.wait(wait)\n+    wait=min(LIMITS.poll_backoff_seconds,LIMITS.poll_seconds*(2**(attempt-1)),check_horizon())\n+    start=time.monotonic();stamp=datetime.now(UTC).isoformat();stop.wait(wait)\n     with guard:\n-     with (folder/'read-retries.private.jsonl').open('a') as stream:stream.write(json.dumps({'client_ordinal':client,'page':page,'attempt':attempt,'requested_wait_seconds':wait,'actual_wait_seconds':time.monotonic()-start})+'\\n')\n+     with (folder/'read-retries.private.jsonl').open('a') as stream:stream.write(json.dumps({'client_ordinal':client,'page':page,'attempt':attempt,'UTC':stamp,'UTC_end':datetime.now(UTC).isoformat(),'requested_wait_seconds':wait,'actual_wait_seconds':time.monotonic()-start})+'\\n')\n     check_horizon()\n    def pages(credential):\n     frames=[];cursor=None;attempts=0;refusals=0;client=registrations.index(credential)\n@@ -135,7 +136,7 @@\n        check_horizon()\n        if status==200:break\n        error=frame.get('error') if isinstance(frame,dict) else None\n-       transient=status==503 and isinstance(frame,dict) and set(frame)=={'format','error','coverage'} and type(frame['format']) is int and frame['format']==1 and frame['coverage'] is None and isinstance(error,dict) and set(error)=={'code','message','retryable'} and error['code']=='deadline' and error['retryable'] is True\n+       transient=status==503 and isinstance(frame,dict) and set(frame)=={'format','error','coverage'} and type(frame['format']) is int and frame['format']==1 and frame['coverage'] is None and isinstance(error,dict) and set(error)=={'code','message','retryable'} and error['code']=='deadline' and error['message']=='The requested view is unavailable' and error['retryable'] is True\n        assert transient,(status,frame)\n        refusals+=1\n        assert attempt<3,'The explicit per-page read-attempt bound was exhausted'\n@@ -156,24 +157,30 @@\n     while True:\n      for attempt in range(1,4):\n       assert time.monotonic()<probe_deadline,'The explicit direct-reader fixture deadline was exhausted'\n+      start=time.monotonic();stamp=datetime.now(UTC).isoformat()\n       try:frame=reader.query(query_spec,cut=fixed_cut,cursor=cursor)\n       except FairyError as error:\n-       with (folder/'direct-read-errors.private.jsonl').open('a') as stream:stream.write(json.dumps({'page':len(local),'attempt':attempt,'UTC':datetime.now(UTC).isoformat(),'query':query_spec,'cut':fixed_cut,'cursor':cursor,'error':error.as_dict()})+'\\n')\n+       with (folder/'direct-read-attempts.private.jsonl').open('a') as stream:stream.write(json.dumps({'operation':'query','outcome':'error','page':len(local),'attempt':attempt,'UTC':stamp,'UTC_end':datetime.now(UTC).isoformat(),'seconds':time.monotonic()-start,'query':query_spec,'cut':fixed_cut,'cursor':cursor,'error':error.as_dict()})+'\\n')\n        assert error.code=='deadline' and attempt<3,'Direct baseline read failed or exhausted its finite deadline retry bound'\n        wait_for_read_retry('direct',len(local),attempt)\n-      else:break\n+      else:\n+       with (folder/'direct-read-attempts.private.jsonl').open('a') as stream:stream.write(json.dumps({'operation':'query','outcome':'response','page':len(local),'attempt':attempt,'UTC':stamp,'UTC_end':datetime.now(UTC).isoformat(),'seconds':time.monotonic()-start,'query':query_spec,'cut':fixed_cut,'cursor':cursor,'frame':frame})+'\\n')\n+       break\n      check_horizon()\n      local.append(semantic(frame));cursor=frame['coverage']['next_cursor']\n      if cursor is None:break\n     assert local==expected\n     for attempt in range(1,4):\n      check_horizon()\n+     start=time.monotonic();stamp=datetime.now(UTC).isoformat()\n      try:state=reader.task_view(cut=fixed_cut)\n      except FairyError as error:\n-      with (folder/'direct-read-errors.private.jsonl').open('a') as stream:stream.write(json.dumps({'operation':'task_view','attempt':attempt,'UTC':datetime.now(UTC).isoformat(),'cut':fixed_cut,'error':error.as_dict()})+'\\n')\n+      with (folder/'direct-read-attempts.private.jsonl').open('a') as stream:stream.write(json.dumps({'operation':'task_view','outcome':'error','attempt':attempt,'UTC':stamp,'UTC_end':datetime.now(UTC).isoformat(),'seconds':time.monotonic()-start,'cut':fixed_cut,'error':error.as_dict()})+'\\n')\n       assert error.code=='deadline' and attempt<3,'Direct complete state read failed or exhausted its finite deadline retry bound'\n       wait_for_read_retry('direct-state',0,attempt)\n-     else:break\n+     else:\n+      with (folder/'direct-read-attempts.private.jsonl').open('a') as stream:stream.write(json.dumps({'operation':'task_view','outcome':'response','attempt':attempt,'UTC':stamp,'UTC_end':datetime.now(UTC).isoformat(),'seconds':time.monotonic()-start,'cut':state.cut,'outcome_value':state.outcome,'plan':state.plan})+'\\n')\n+      break\n     check_horizon()\n     from astrofairy._contracts import canonical\n     intent_refs={canonical(item['ref']) for item in state.plan['intents']}\n\nVIEWER_IDENTITY 20723 ed5775b481a0b4ba7b77acdecc2aa34159c7b62046a9a6be32f8ed8fafaf28f4\nSAFE_MESSAGE 416                         \"message\": \"The requested view is unavailable\",\n"
+  },
+  "next_state": "No source-based retry/oracle blocker remains within the stated scope. Run only under original authorized S6 and actual serial release/origin/resource controls; retain every refusal/failure, no effect replays, no projection of future successful results. User alone decides final acceptance."
+}

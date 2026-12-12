@@ -1,0 +1,469 @@
+{
+  "kind": "DESIGN_MODEL_NOT_PRODUCT",
+  "source_contract": "P3-v2",
+  "fixture": {
+    "prototype_limits": {
+      "history_depth": 4,
+      "alphabet": [
+        "allow",
+        "deny",
+        "revoke",
+        "replay",
+        "conflict",
+        "export",
+        "grant",
+        "privacy",
+        "model",
+        "stale"
+      ],
+      "read_work": 3
+    },
+    "package": {
+      "format": 2,
+      "name": "p4-synthetic-guide",
+      "scope": "personal",
+      "kind": "guide",
+      "summary": "Synthetic test material only",
+      "tags": [
+        "synthetic"
+      ],
+      "content": "Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. Synthetic body. ",
+      "evidence": [
+        {
+          "id": "p4-evidence",
+          "type": "external",
+          "source": "https://example.invalid/synthetic",
+          "note": "Synthetic provenance note; not actual private information"
+        }
+      ],
+      "version": 1,
+      "base": null,
+      "applicability": {
+        "use_when": [
+          "synthetic only"
+        ]
+      },
+      "dependencies": [
+        "synthetic input"
+      ],
+      "invalidation": [
+        "synthetic assumption changes"
+      ]
+    },
+    "store": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "model": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "package_occurrence": {
+      "store": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "commit": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "key": "package"
+    },
+    "purpose": "produce one synthetic portable Bundle",
+    "limits": "All user relay/privacy/grants in new policy model are synthetic hypotheses; they do not authenticate a human or implement production policy."
+  },
+  "cases": [
+    {
+      "case": "fresh-allow-and-value-read",
+      "groups": [
+        "T01",
+        "T04",
+        "T07"
+      ],
+      "observed": [
+        {
+          "row": 0,
+          "duplicate": false,
+          "selected": true
+        },
+        "6902506145aa04ad05fda3748a3bb3e4c37e75dd86d5a70a0d1240e14e6c77f8"
+      ]
+    },
+    {
+      "case": "allow-refuses-none",
+      "groups": [
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "observed": "no-current-context"
+    },
+    {
+      "case": "allow-refuses-expired",
+      "groups": [
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "observed": "context-binding"
+    },
+    {
+      "case": "allow-refuses-untrusted",
+      "groups": [
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "observed": "context-binding"
+    },
+    {
+      "case": "allow-refuses-no-grant",
+      "groups": [
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "observed": "grant"
+    },
+    {
+      "case": "allow-refuses-wrong-target",
+      "groups": [
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "observed": "context-binding"
+    },
+    {
+      "case": "allow-refuses-restricted",
+      "groups": [
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "observed": "privacy"
+    },
+    {
+      "case": "allow-refuses-unknown",
+      "groups": [
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "observed": "privacy"
+    },
+    {
+      "case": "allow-refuses-deadline",
+      "groups": [
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "observed": "deadline"
+    },
+    {
+      "case": "allow-refuses-cumulative-budget",
+      "groups": [
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "observed": "budget"
+    },
+    {
+      "case": "deny-revoke-without-reader",
+      "groups": [
+        "T04",
+        "T08",
+        "T10"
+      ],
+      "observed": [
+        "deny",
+        "revoke"
+      ]
+    },
+    {
+      "case": "two-contenders-one-prestate",
+      "groups": [
+        "T06"
+      ],
+      "observed": {
+        "winner": {
+          "row": 0,
+          "duplicate": false,
+          "selected": true
+        },
+        "loser": {
+          "result": null,
+          "refused": "stale"
+        }
+      }
+    },
+    {
+      "case": "old-allow-replay-does-not-resurrect",
+      "groups": [
+        "T05",
+        "T13"
+      ],
+      "observed": {
+        "row": 0,
+        "duplicate": true,
+        "selected": false
+      }
+    },
+    {
+      "case": "revocation-linearization",
+      "groups": [
+        "T07"
+      ],
+      "observed": {
+        "admitted_before_revoke_retains_bytes": true,
+        "new_admission": "not-current"
+      }
+    },
+    {
+      "case": "offer-binding-variants",
+      "groups": [
+        "T01"
+      ],
+      "observed": [
+        "purpose",
+        "nonce",
+        "store",
+        "model",
+        "package"
+      ]
+    },
+    {
+      "case": "full-bundle-binding-variants",
+      "groups": [
+        "T02",
+        "T12"
+      ],
+      "observed": [
+        "source_ref",
+        "note",
+        "content",
+        "dependencies",
+        "applicability"
+      ]
+    },
+    {
+      "case": "restore-explicit-accepted-boundary",
+      "groups": [
+        "T16"
+      ],
+      "observed": {
+        "old_allow_selected_by_old_backup": true,
+        "current_host_restriction_still_blocks": true,
+        "not_anti_rollback_proof": true,
+        "automatic_output_count": 0
+      }
+    },
+    {
+      "case": "typed-fixture-root-closure",
+      "groups": [
+        "T16",
+        "T17"
+      ],
+      "observed": {
+        "registered_fixture_roots": [
+          "6902506145aa04ad05fda3748a3bb3e4c37e75dd86d5a70a0d1240e14e6c77f8",
+          "d5fc4702a9a52450d54c7345a2702f60da7b98fe6ab0e4d47a70c0c9d28cc5e1",
+          "d6d553401c0a263442b9eee1770874690662d028efc852e923fa5eb71dcf011c"
+        ],
+        "missing_each_is_detected": 3,
+        "prototype_only_not_product_root_codec": true
+      }
+    },
+    {
+      "case": "unknown-commit-read-first",
+      "groups": [
+        "T13"
+      ],
+      "observed": {
+        "committed_but_ack_lost_found_original": 0,
+        "no_matching_fact_stays_unknown": null,
+        "recovery_performed_no_write": true,
+        "not_actual_SQLite_fault_injection": true
+      }
+    },
+    {
+      "case": "management-eligibility-not-adoption",
+      "groups": [
+        "T11"
+      ],
+      "observed": [
+        {
+          "quality": "candidate",
+          "management_design_allows": true,
+          "no_quality_write": true
+        },
+        {
+          "quality": "retired",
+          "management_design_allows": true,
+          "no_quality_write": true
+        }
+      ]
+    }
+  ],
+  "finite_search": {
+    "alphabet": [
+      "allow",
+      "deny",
+      "revoke",
+      "replay",
+      "conflict",
+      "export",
+      "grant",
+      "privacy",
+      "model",
+      "stale"
+    ],
+    "max_depth": 4,
+    "traces": 11111,
+    "steps": 43210,
+    "violations": []
+  },
+  "oracle_sensitivity": [
+    {
+      "fault": "skip-grant",
+      "path": [
+        "grant",
+        "allow"
+      ],
+      "detected": [
+        "allow-without-independent-current-authority"
+      ],
+      "events": [
+        {
+          "action": "allow",
+          "outcome": {
+            "result": {
+              "row": 0,
+              "duplicate": false,
+              "selected": true
+            },
+            "refused": null
+          },
+          "head": 0
+        }
+      ]
+    },
+    {
+      "fault": "trust-model",
+      "path": [
+        "model"
+      ],
+      "detected": [
+        "model-relay-admitted"
+      ],
+      "events": [
+        {
+          "action": "model",
+          "outcome": {
+            "result": {
+              "row": 0,
+              "duplicate": false,
+              "selected": true
+            },
+            "refused": null
+          },
+          "head": 0
+        }
+      ]
+    },
+    {
+      "fault": "revive-replay",
+      "path": [
+        "allow",
+        "revoke",
+        "replay"
+      ],
+      "detected": [
+        "replay-not-pure-original-fact"
+      ],
+      "events": [
+        {
+          "action": "allow",
+          "outcome": {
+            "result": {
+              "row": 0,
+              "duplicate": false,
+              "selected": true
+            },
+            "refused": null
+          },
+          "head": 0
+        },
+        {
+          "action": "revoke",
+          "outcome": {
+            "result": {
+              "row": 1,
+              "duplicate": false,
+              "selected": true
+            },
+            "refused": null
+          },
+          "head": 1
+        },
+        {
+          "action": "replay",
+          "outcome": {
+            "result": {
+              "row": 0,
+              "duplicate": true,
+              "selected": true
+            },
+            "refused": null
+          },
+          "head": 0
+        }
+      ]
+    },
+    {
+      "fault": "ignore-cas",
+      "path": [
+        "allow",
+        "stale"
+      ],
+      "detected": [
+        "stale-precondition-admitted"
+      ],
+      "events": [
+        {
+          "action": "allow",
+          "outcome": {
+            "result": {
+              "row": 0,
+              "duplicate": false,
+              "selected": true
+            },
+            "refused": null
+          },
+          "head": 0
+        },
+        {
+          "action": "stale",
+          "outcome": {
+            "result": {
+              "row": 1,
+              "duplicate": false,
+              "selected": true
+            },
+            "refused": null
+          },
+          "head": 1
+        }
+      ]
+    },
+    {
+      "fault": "reset-budget",
+      "detected": [
+        "allow-without-independent-current-authority"
+      ]
+    },
+    {
+      "fault": "package-only",
+      "detected": [
+        "whole-payload-oracle-mismatch"
+      ],
+      "observed_sha256": "3ea5544d44b78df5af0e66611beb0c2de3d7d4ee6dcc7fc161fa4e1fe2f9009f"
+    }
+  ],
+  "limits": [
+    "Synthetic issuer/actual-user/privacy hypotheses only",
+    "Finite history <=4; not unbounded theorem or production concurrency",
+    "No graph commit/backup/new root codec implemented here",
+    "Mutation faults are artificial sensitivity cases, not product findings"
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "format": "AFKG-S6-verifier-assessment/1",
+  "assessment": "Original S6 R1 readonly review.evidence contract and repair-path classification",
+  "unit_identity": "/root/awm_intake_verifier",
+  "created_at_utc": "2026-12-11 23:25:07 UTC",
+  "roles": {
+    "executor": "/root",
+    "verifier": "/root/awm_intake_verifier",
+    "sole_recorder": "/root/awm_recorder",
+    "arbiter": "user"
+  },
+  "scope": "Existing admitted immutable Stage19 source/norms only. No current live-root new implementation, installer raw, other quality aggregate or records read; no product execution/SQL/network/build/install/native test.",
+  "input": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/review-component-effects-stage19-supply-r1.json",
+    "sha256": "ef323f823b4d024e21011877421576d7ce0a577df0bd370f7ed4a22ce787e9d5",
+    "read_level": "Selected admitted snapshots hashed before decoding. Prior124 pair admission retained; no claim to have newly read all124 bodies or new repair."
+  },
+  "source_bindings": [
+    {
+      "name": "_process_model.json",
+      "bytes": 135777,
+      "sha256": "dc657fbedcc00a9b41329fe06aa005eb56cd76419ea3de789a500982ed74affe",
+      "anchors": "commands.review.schema.properties.evidence; relations.review.evidence"
+    },
+    {
+      "name": "_task_work.py",
+      "bytes": 32222,
+      "sha256": "b52f3cc85be55cb632dcfe0680e80fdf4bf14e5517963a314bcd4fa09c366e9b",
+      "anchors": "read70–72;commit83–115;review517–611;check613–695"
+    },
+    {
+      "name": "_graph.py",
+      "bytes": 96753,
+      "sha256": "c21cfd315e6a033d5373e24e7b163e2e14cbdb9166a39cb08cd05a0fa22a2a80",
+      "anchors": "validate_authority215–244;resolve1617–1640;_local_record1642–1750;_source_snapshot1469–1513"
+    },
+    {
+      "name": "_capabilities.py",
+      "bytes": 19462,
+      "sha256": "d3565b7c84b32bb03fa0d08eae192ecb535cb2e716ae9ae264ef88781b9c3964",
+      "anchors": "Context.content58–73"
+    },
+    {
+      "name": "_task_graph.py",
+      "bytes": 4899,
+      "sha256": "507ab9edeb2621af2a723ee75e8b93a3db97af619104f840d1fd3d6f3ad7398c",
+      "anchors": "TaskFacts38–49;TaskBatch84–127"
+    },
+    {
+      "name": "_store.py",
+      "bytes": 41422,
+      "sha256": "48bf6ec35865fda1c68c549ecbb057b9e9fb7edac36ec12b87978f0125fd661a",
+      "anchors": "Store.commit491–550"
+    },
+    {
+      "name": "_graph_batch.py",
+      "bytes": 3917,
+      "sha256": "fe01f9b45fa61a491b18eacdf804f1f54bf4536ec174149e89f9d18ed7206211",
+      "anchors": "link50–71;seal93–116"
+    }
+  ],
+  "finding": {
+    "id": "F-EX-DISCLOSURE-S6-03",
+    "severity": "medium",
+    "status": "OPEN_SOURCE_CONFIRMED",
+    "category": "Existing typed RecordRef consumer implementation mismatch",
+    "evidence": "Command schema explicitly accepts unique RecordRef objects for review.evidence. review.evidence relation targets *record, same_task=false. Frozen TaskWork.review instead passes each object to Context.content, whose string-content membership set raises TypeError for a dict, then searches content.value.ref==evidence as if evidence were a content SHA. This cannot correctly consume a valid nonempty RecordRef array.",
+    "counterexample": "A schema-valid review command using an existing authorized Observation RecordRef in evidence reaches Context.content(dict); such a dict is unhashable at ref not in known. Even merely bypassing that expression leaves the content-SHA lookup unable to link the exact Observation Ref.",
+    "level_of_confirmation": "Independent source/type/flow derivation, not a new executed reproduction. Parent reported installer/CLI failures and later focused red cases; their new raw/source is not yet admitted or read here.",
+    "impact": "Current explicit-evidence review consumer, end-to-end installed CLI workflow and affected delivery validation. Empty/omitted evidence does not execute the bad loop and cannot prove the nonempty contract. Mechanical check currently invokes review without evidence and needs regression but its existing omission is not independently declared another defect.",
+    "mechanicalization": "Repair existing consumer against RecordRef and add positive/negative typed-evidence and atomicity regression; retain the previous nonempty consumer failure, never remove evidence/schema or broaden owner authority to make the fixture pass."
+  },
+  "interpretation": {
+    "design_classification": "This is a same-semantics S6 contract implementation/consumer repair. Evidence remains RecordRef, not content SHA; exact relation remains review.evidence to the referenced sealed record. No new kind/field/model/unit/permission/guarantee or extra user gate follows merely from repairing this mismatch.",
+    "existing_permission_path": "Task-bound GraphRead.resolve on the exact supplied Ref reuses current source/catalog identity, explicit task grant, typed birth-value/root authentication, original shared Budget/deadline and public SafeRecord validation. A RecordRef's existence in Store or proof closure alone is not a grant; TaskFacts.record/global catalog visibility must not replace that check.",
+    "authentication_vs_history": "resolve(cut=None) authenticates that authorized record's birth value and required typed roots; it is not a claim of full Task history, publication quality or truth of the review verdict. Preserve current expected_context/criterion/target/replacement/producer checks independently.",
+    "commit_authority_gap": "TaskWork.commit currently supplies only current Task owner and declared owner reads, no authority.records. validate_authority checks every sealed external reference against read/write owner grants or exact records. A Ref which GraphRead legitimately grants from a foreign owner can therefore still be rejected unless its exact validated RecordRef is carried into commit's existing record-level authority/closure. GraphBatch.link does not itself grant the foreign owner.",
+    "forbidden_shortcuts": [
+      "Do not pass unverified command Refs directly into authority.records as their own authorization.",
+      "Do not grant whole foreign owners or all proof-closure records to make one evidence link work.",
+      "Do not turn a SHA into a fabricated RecordRef, resolve only by content digest, or discard evidence.",
+      "Do not reuse stale SafeRecord/old grant between admission and commit, reset Budget/deadline per evidence, skip roots/indexes/current state/CAS or replay an uncertain write."
+    ],
+    "evidence_kind_rule": "Target *record permits every otherwise granted record kind; do not introduce an Observation-only or content-only kind allowlist. Non-record relation references are distinct from valid other record kinds."
+  },
+  "proposal_assessment": {
+    "source": "Parent later described an unadmitted candidate: private TaskWork.commit records tuple; outer shared _read_operation and one task GraphRead; successful exact per-input prevalidation, Store.commit build-time fresh revalidation then exact links; Store/authority mechanisms otherwise unchanged.",
+    "classification": "Consistent in principle with the read original contract. Reuses existing least-privilege record authority and fresh validation. No source-based reason to require a new design decision or a different smaller authority mechanism. Outer precheck and locked build-time recheck are explicit consumer/admission binding, not permission from a caller's string.",
+    "conditions": [
+      "Only actually resolved exact Refs form records; command shape/uniqueness remain original and no additional private caller gets arbitrary authority injection.",
+      "One existing outer operation Budget/deadline across all inputs and commit, no fresh5s/allowance per resolve or domain stage.",
+      "Validate every input under the current Task-bound reader again in transactional build before batch is sealed; preserve original state/context/CAS/index/root verification and all-or-nothing failure.",
+      "Close readonly reader on all paths, retain rollback/unknown certainty and no implicit retry of effects.",
+      "Do not imply a new foreign-owner grant or use entire owner read grants in place of exact allowed record references."
+    ],
+    "limits": "No repair implementation, focused-red results or new artifact was read or certified. These conditions are not a source-level closure or an executable design mandate."
+  },
+  "necessary_revalidation": [
+    "Existing schema-valid own Observation RecordRef positive through real SDK and installed CLI; relation links exact original Ref, not output digest/content substitute.",
+    "A legitimate current Task explicit birth-source/captured-source foreign Ref positive; other record in that same source commit/owner without explicit grant must reject. Preserve same_task=false without granting whole owner.",
+    "Unknown/nonexistent/foreign-Store/a non-record RelationRef or malformed Ref and private other Task reject under original schema/grant; malformed SHA evidence remains schema invalid.",
+    "Corrupt referenced sealed bytes/typed authenticated root, changed current source or exhausted shared Budget/deadline reject; multiple evidence inputs share one allowance.",
+    "Failure at any input leaves task seq/Review/head/index state unchanged; success yields complete typed closure and original expected_context/revision/target/producer/replacement semantics.",
+    "Manual review without evidence and tool-generated check/review/replacement remain functional. Include unaffected current call/Observation/workflow consumers under actual source binding.",
+    "Because runtime _task_work changes, final stage19 canonical/artifacts/installed CLI evidence predating it remains historical. Rebuild/retake affected authorized delivery chain with exact new source/artifact/install identities; use precise impact mapping for browser/component evidence, not automatic reassignment of old results."
+  ],
+  "tool_evidence": {
+    "private_ledger": ".evaluation/kernel-process/afkg-disclosure-s6-next/verifier-r1/raw/review-evidence-contract-tools.private.json",
+    "bytes": 67630,
+    "sha256": "5346d23b929282cdd0f7c69f9c88b02974caa5c09f659d57506ac47cc02793ef",
+    "entries": 4,
+    "chunks": [
+      {
+        "chunk": "66ceb7",
+        "exit": 1,
+        "started_at_utc": "2026-12-11 23:21:59 UTC",
+        "returned_at_utc": "2026-12-11 23:21:59 UTC"
+      },
+      {
+        "chunk": "110890",
+        "exit": 0,
+        "started_at_utc": "2026-12-11 23:22:11 UTC",
+        "returned_at_utc": "2026-12-11 23:22:12 UTC"
+      },
+      {
+        "chunk": "1f9bb8",
+        "exit": 0,
+        "started_at_utc": "2026-12-11 23:22:30 UTC",
+        "returned_at_utc": "2026-12-11 23:22:30 UTC"
+      },
+      {
+        "chunk": "283d2b",
+        "exit": 0,
+        "started_at_utc": "2026-12-11 23:23:22 UTC",
+        "returned_at_utc": "2026-12-11 23:23:22 UTC"
+      }
+    ],
+    "failure": "66ceb7/exit1: after valid model/task_work/graph reading, the reader incorrectly expected a file named _context.py; assertion found no such admitted row, no file access occurred.110890 corrected actual Context import to _capabilities; all other commands0. Original failed command/output retained, not product failure or missing external supply."
+  },
+  "boundaries": {
+    "same_original_AI_history": true,
+    "partial_isolation": true,
+    "parent_diagnostic_and_proposal_contact_disclosed": true,
+    "not_fresh_or_N2": true,
+    "no_new_effect_window_used": true,
+    "forbidden_bodies_not_read": true,
+    "origin_labels_not_dereferenced": true,
+    "only_selected_admitted_snapshots_decoded": true,
+    "write_surface": "Own assessment and ignored private tool ledger only",
+    "methods": "Original retained AWM/verifier/FORMATS lineage; hashes identify input bytes, not understanding or permanent human identity."
+  },
+  "conclusion": {
+    "F03": "OPEN pending frozen repair and actual consumer/permission/atomicity/delivery revalidation",
+    "F02": "OPEN independently; typed review repair does not close joint resource requirement",
+    "S6": "NOT_ACCEPTED",
+    "user": "Only arbiter signs final acceptance; no new design choice inferred or new user permission requested for already authorized same-semantics repair."
+  },
+  "assembly_history": {
+    "prior_undelivered_draft_bytes": 11986,
+    "prior_undelivered_draft_sha256": "2b4ce2d698cbbb8e3bf6c842c019e381b318b495a2f3e734f7c9c0f45aa7d4a0",
+    "preserved_private_path": ".evaluation/kernel-process/afkg-disclosure-s6-next/verifier-r1/raw/review-evidence-contract-assessment-pre-delivery-draft.json",
+    "correction": "Disambiguate the draft phrase wrong-kind: reject non-record references, not otherwise granted record kinds under *record. No source/result or verdict changed."
+  }
+}

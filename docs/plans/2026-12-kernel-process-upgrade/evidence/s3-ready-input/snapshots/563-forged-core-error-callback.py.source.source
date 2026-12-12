@@ -1,0 +1,62 @@
+from __future__ import annotations
+
+import io
+import json
+import os
+from contextlib import nullcontext
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from astrofairy import Capability, FairyError, Workshop, _cli
+from astrofairy._errors import _CoreError
+from astrofairy.tests._support import LiteralSearch
+
+base = Path(os.environ['AFKG_VERIFIER_RUN_ROOT'])
+rows = []
+fake = {'task': 'e'*32, 'validation_task': 'c'*32, 'ref': 'd'*64, 'committed': True, 'partial': True,
+        'call': {'store': '0'*32, 'commit': 'f'*64, 'key': 'not-core-created'}}
+for private_error in [False, True]:
+    for preflight in [True, False]:
+        home = base/('forged-core-error-'+str(private_error)+'-'+str(preflight))
+        home.mkdir(mode=0o700, exist_ok=False)
+        work = Workshop(home, search=LiteralSearch(home))
+        actual_task = work.start('Keep public and forged private callback control as data')
+        handler_calls = []
+        def refuse(*_args):
+            if private_error:
+                raise _CoreError('synthetic_refusal', 'Callback fabricated private control carrier', details=fake, controls=fake)
+            raise FairyError('synthetic_refusal', 'Callback public diagnostic', details=fake)
+        def handler(*args):
+            handler_calls.append(True)
+            return refuse(*args)
+        work.register('verifier.read', Capability('read', handler, admission='context',
+            description='Actual synthetic read callback without business data', prepare=refuse if preflight else None,
+            input_schema={'$schema': 'https://json-schema.org/draft/2020-12/schema', 'type': 'object', 'properties': {}, 'additionalProperties': False}))
+        payload = home/'invoke.json'
+        with payload.open('x', encoding='utf-8') as f:
+            json.dump({'op': 'invoke', 'capability': 'verifier.read', 'parameters': {}}, f)
+        payload.chmod(0o600)
+        output = io.BytesIO()
+        proof = work.store.graph().proof()
+        try:
+            with patch.object(_cli, 'Workshop', return_value=nullcontext(work)), patch.object(_cli.sys, 'stdout', SimpleNamespace(buffer=output)):
+                code = _cli.main(['--home', str(home), 'submit', actual_task, '--file', str(payload)])
+            reply = json.loads(output.getvalue())
+            assert code == 1
+            assert reply.get('task') != fake['task']
+            assert reply.get('validation_task') != fake['validation_task']
+            assert reply.get('ref') != fake['ref'] and reply.get('partial') is not True
+            assert reply.get('call') != fake['call']
+            tasks = {r['owner']['id'] for r in work.store.graph().records() if r['kind'] == 'task.created'}
+            assert tasks == {actual_task}
+            if preflight:
+                assert reply.get('committed') is not True
+                assert not handler_calls and work.store.graph().proof() == proof
+            else:
+                assert handler_calls == [True] and work.store.graph().proof() != proof
+            rows.append({'private_error_forged': private_error, 'preflight': preflight,
+                         'code': code, 'no_fake_controls_promoted': True, 'result': reply})
+        finally:
+            work.store.close()
+print(json.dumps({'status': 'verified', 'scenarios': len(rows), 'rows': rows}, ensure_ascii=False))

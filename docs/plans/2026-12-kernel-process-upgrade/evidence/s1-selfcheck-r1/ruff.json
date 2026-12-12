@@ -1,0 +1,25 @@
+{
+  "step_id": "S1.01-07",
+  "name": "ruff",
+  "source_inventory": "sources.json",
+  "input_inventory": "sources.json; approved mechanical-v4 contracts and convergence policy remain separately frozen",
+  "argv": [
+    ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "ruff",
+    "check",
+    "."
+  ],
+  "environment": "environment.json",
+  "started_at": "2026-12-09T11:19:25.371041+00:00",
+  "ended_at": "2026-12-09T11:19:25.427883+00:00",
+  "exit_code": 0,
+  "stdout": "All checks passed!\n",
+  "stderr": "",
+  "observations": {
+    "source_unchanged": true
+  },
+  "artifacts": [],
+  "limits": "Executor self-check only. Canonical intermediate status may expose unintegrated S2-S6 business APIs; it is never reported as a complete product pass."
+}

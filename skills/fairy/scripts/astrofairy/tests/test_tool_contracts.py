@@ -7,6 +7,7 @@ from unittest.mock import patch
 from astrofairy import FairyError
 from astrofairy._capabilities import Capability, Context
 from astrofairy._contracts import SchemaContract, canonical
+from astrofairy._task_graph import ref_key
 from astrofairy.tests._support import WorkshopTest
 
 DIALECT = "https://json-schema.org/draft/2020-12/schema"
@@ -44,6 +45,7 @@ class ToolContractTests(WorkshopTest):
             self.workshop.describe("domain.measure")["inputSchema"]["properties"]["count"]["minimum"], 1
         )
         task = self.workshop.start("Measure")
+        self.prepare_task(task)
         before = canonical(self.workshop.inspect(task, history=True))
         blobs = self.workshop.store.connection.execute("SELECT count(*) FROM blobs").fetchone()[0]
         for parameters in (
@@ -56,14 +58,21 @@ class ToolContractTests(WorkshopTest):
             {"count": 2, "extra": 1},
         ):
             with self.subTest(parameters=parameters), self.assertRaises(FairyError) as caught:
-                self.workshop.invoke(task, "domain.measure", parameters)
+                self.workshop.invoke(
+                    task, "domain.measure", parameters, expected_context=self.workshop.state(task).context
+                )
             self.assertNotIn("SYNTHETIC_SECRET", json.dumps(caught.exception.as_dict()))
         self.assertEqual(canonical(self.workshop.inspect(task, history=True)), before)
         self.assertEqual(
             self.workshop.store.connection.execute("SELECT count(*) FROM blobs").fetchone()[0], blobs
         )
         self.assertEqual(effects, [])
-        self.assertEqual(self.workshop.invoke(task, "domain.measure", {"count": 2.0})["status"], "ok")
+        self.assertEqual(
+            self.workshop.invoke(
+                task, "domain.measure", {"count": 2.0}, expected_context=self.workshop.state(task).context
+            )["status"],
+            "ok",
+        )
         self.assertEqual(effects, [2.0])
         self.workshop.register(
             "domain.measure",
@@ -161,8 +170,22 @@ class ToolContractTests(WorkshopTest):
             ),
         )
         task = self.workshop.start("Work")
-        request = self.workshop.submit(task, {"op": "request", "purpose": "Explain", "refs": []})
-        result = self.workshop.invoke(task, "model", {"purpose": "Explain", "refs": []})
+        self.prepare_task(task)
+        request = self.workshop.submit(
+            task,
+            {
+                "op": "request",
+                "purpose": "Explain",
+                "refs": [],
+                "expected_context": self.workshop.state(task).context,
+            },
+        )
+        result = self.workshop.invoke(
+            task,
+            "model",
+            {"purpose": "Explain", "refs": []},
+            expected_context=self.workshop.state(task).context,
+        )
         self.assertEqual(result["status"], "ok")
         self.assertNotEqual(request["call"], result["call"])
 
@@ -203,16 +226,24 @@ class ToolContractTests(WorkshopTest):
             raise RuntimeError("SYNTHETIC_SECRET")
 
         task = self.workshop.start("Render")
+        self.prepare_task(task)
         for name, handler in (("public", public), ("private", private)):
             self.workshop.register(
                 name,
                 Capability("read", handler, description="Fixture rendering", input_schema=object_schema()),
             )
         self.assertEqual(
-            self.workshop.invoke(task, "public", {})["result"]["message"],
+            self.workshop.invoke(task, "public", {}, expected_context=self.workshop.state(task).context)[
+                "result"
+            ]["message"],
             "Choose an active rendering profile",
         )
-        self.assertNotIn("SYNTHETIC_SECRET", json.dumps(self.workshop.invoke(task, "private", {})))
+        self.assertNotIn(
+            "SYNTHETIC_SECRET",
+            json.dumps(
+                self.workshop.invoke(task, "private", {}, expected_context=self.workshop.state(task).context)
+            ),
+        )
         for error in (
             FairyError("invalid", "x" * 5000),
             FairyError("invalid", "line\nbreak"),
@@ -223,9 +254,12 @@ class ToolContractTests(WorkshopTest):
 
     def test_known_write_refusal_does_not_create_unknown_and_preflight_is_ordered(self) -> None:
         task = self.workshop.start("Write")
+        self.prepare_task(task)
         for parameters in ({"path": "note.txt", "text": 3}, {"path": "../../escape", "text": "data"}):
             with self.assertRaises(FairyError):
-                self.workshop.invoke(task, "text.write", parameters)
+                self.workshop.invoke(
+                    task, "text.write", parameters, expected_context=self.workshop.state(task).context
+                )
         self.assertEqual(self.workshop.state(task).calls, {})
         prepared: list[str] = []
 
@@ -245,10 +279,12 @@ class ToolContractTests(WorkshopTest):
         )
         readonly = self.workshop.start("Read only", effects=["read"])
         with self.assertRaises(FairyError):
-            self.workshop.invoke(readonly, "preflight", {})
+            self.workshop.invoke(
+                readonly, "preflight", {}, expected_context=self.workshop.state(readonly).context
+            )
         self.assertEqual(prepared, [])
         with self.assertRaises(FairyError):
-            self.workshop.invoke(task, "preflight", {})
+            self.workshop.invoke(task, "preflight", {}, expected_context=self.workshop.state(task).context)
         self.assertEqual(prepared, ["checked"])
         self.assertEqual(self.workshop.state(task).calls, {})
 
@@ -267,8 +303,9 @@ class ToolContractTests(WorkshopTest):
             ),
         )
         task = self.workshop.start("Work")
+        self.prepare_task(task)
         with self.assertRaises(FairyError):
-            self.workshop.invoke(task, "changing", {})
+            self.workshop.invoke(task, "changing", {}, expected_context=self.workshop.state(task).context)
         self.assertEqual(self.workshop.state(task).calls, {})
 
     def test_unexpected_preflight_and_deep_diagnostics_fail_safely(self) -> None:
@@ -286,8 +323,11 @@ class ToolContractTests(WorkshopTest):
             ),
         )
         task = self.workshop.start("Work")
+        self.prepare_task(task)
         with self.assertRaises(FairyError) as caught:
-            self.workshop.invoke(task, "preflight.failure", {})
+            self.workshop.invoke(
+                task, "preflight.failure", {}, expected_context=self.workshop.state(task).context
+            )
         self.assertNotIn("SYNTHETIC_SECRET", json.dumps(caught.exception.as_dict()))
         self.assertEqual(self.workshop.state(task).calls, {})
         value: Any = 0
@@ -324,19 +364,31 @@ class ToolContractTests(WorkshopTest):
             ),
         )
         task = self.workshop.start("Work")
-        self.assertEqual(self.workshop.invoke(task, "write", {})["status"], "unknown")
+        self.prepare_task(task)
+        self.assertEqual(
+            self.workshop.invoke(task, "write", {}, expected_context=self.workshop.state(task).context)[
+                "status"
+            ],
+            "unknown",
+        )
         self.workshop.register(
             "write",
             Capability("write", performed, description="Replacement metadata", input_schema=object_schema()),
             replace=True,
         )
         with self.assertRaises(FairyError):
-            self.workshop.invoke(task, "write", {})
+            self.workshop.invoke(task, "write", {}, expected_context=self.workshop.state(task).context)
         self.assertEqual(effects, ["effect"])
 
     def test_historical_definitions_are_task_scoped_lazy_and_survive_changes(self) -> None:
         task = self.workshop.start("Write")
-        self.workshop.invoke(task, "text.write", {"path": "note.txt", "text": "data"})
+        self.prepare_task(task)
+        self.workshop.invoke(
+            task,
+            "text.write",
+            {"path": "note.txt", "text": "data"},
+            expected_context=self.workshop.state(task).context,
+        )
         call = next(iter(self.workshop.state(task).calls.values()))
         ref = call["contract_ref"]
         original = self.workshop.inspect_contract(task, ref)
@@ -396,10 +448,15 @@ class ToolContractTests(WorkshopTest):
                     replace=True,
                 )
                 task = self.workshop.start("Work")
-                result = self.workshop.invoke(task, "bad.diagnostic", {})
+                self.prepare_task(task)
+                result = self.workshop.invoke(
+                    task, "bad.diagnostic", {}, expected_context=self.workshop.state(task).context
+                )
                 self.assertEqual(result["status"], "unknown")
                 self.assertEqual(result["result"]["error"], "invalid_diagnostic")
-                self.assertEqual(self.workshop.state(task).calls[result["call"]]["status"], "unknown")
+                self.assertEqual(
+                    self.workshop.state(task).calls[ref_key(result["call"])]["status"], "unknown"
+                )
                 self.assertEqual(
                     (self.home / "workspaces" / task / "effect.txt").read_text(encoding="utf-8"),
                     "Actual effect",

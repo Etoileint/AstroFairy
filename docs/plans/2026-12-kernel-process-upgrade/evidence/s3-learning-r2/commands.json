@@ -1,0 +1,32 @@
+[
+  [
+    "learning",
+    [
+      "-m",
+      "dev.run_tests",
+      "skills/fairy/scripts/astrofairy/tests",
+      "skills/fairy/scripts",
+      "test_process_learning.py"
+    ]
+  ],
+  [
+    "mypy",
+    [
+      "-m",
+      "mypy",
+      "--no-incremental",
+      "--cache-dir",
+      ".evaluation/kernel-process/afkg-20261209/s3/learning-mypy-r2"
+    ]
+  ],
+  [
+    "ruff",
+    [
+      "-m",
+      "ruff",
+      "check",
+      "--no-cache",
+      "."
+    ]
+  ]
+]

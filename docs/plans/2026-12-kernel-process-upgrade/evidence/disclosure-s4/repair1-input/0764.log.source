@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "${PROJECT}/.evaluation/kernel-process/afkg-disclosure-s4-next/probe_close.py", line 17, in <module>
+    result=write_bundle(path,b'exact synthetic bytes')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${STDLIB}/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/_share_files.py", line 123, in write_bundle
+    with _read_operation() as (budget, deadline), _parent(path) as parent:
+                                                  ^^^^^^^^^^^^^
+  File "${STDLIB}/lib/python3.12/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/_share_files.py", line 67, in _parent
+    os.close(descriptor)
+  File "${STDLIB}/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${STDLIB}/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${STDLIB}/lib/python3.12/unittest/mock.py", line 1204, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PROJECT}/.evaluation/kernel-process/afkg-disclosure-s4-next/probe_close.py", line 15, in close
+    if is_parent:raise OSError('Synthetic lost parent close acknowledgement after completed file write')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: Synthetic lost parent close acknowledgement after completed file write

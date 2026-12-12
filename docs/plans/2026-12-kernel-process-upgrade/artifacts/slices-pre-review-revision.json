@@ -1,0 +1,98 @@
+{
+  "artifact_type": "producer-pre-dispatch-mechanical-spec-revision",
+  "recorded_at_utc": "2026-12-08T23:26:17.400835+00:00",
+  "executor": "/root",
+  "old": "AFKG-MS-S0..S6 v1/MC1",
+  "current": "AFKG-MS-S0..S6 v2/MC2",
+  "reason": "Before independent dispatch, producer compared original adopted architecture§5.1/5.3: all new decisions must match content target and epoch; task-only target in initialMC lost Agreement/Plan freshness. Correct wire target, not add a new control policy.",
+  "normative_source": "docs/optimization/2026-12-kernel-process-upgrade/architecture.md §5.1/5.2/5.3 as adopted by currentP3",
+  "correction": "Task control target contains TaskCreatedRef plus current Agreement and current applicable Plan (explicitnull only when absent), oldepoch required; mixed context compares one prestate before generating new agreement/policy. Brief still requires applicable Plan pair.",
+  "unchanged": "O01-O18 allocation,45step IDs,MS-C v1/TT1,all14v1 source files and original84 snapshots/records unchanged; new versions get own paths/hashes.",
+  "changes": [
+    {
+      "file": "README.md",
+      "old_sha256": "8160c9215a6f67b730a4bcfacff6b79f66c6ab4dbb06ed47bd93d3726e1215cd",
+      "new_sha256": "8473e5135998a297a39c3dcb3d70537e015fefc0c50e146d5cf11dc620a6ad27",
+      "changed": true
+    },
+    {
+      "file": "S0.md",
+      "old_sha256": "77e9a8286e6a0a585b55669f0ad4f9b60f7cf9cb3764e48ed3c008417080eead",
+      "new_sha256": "8f1a99c9a6b6a667c737f82d16e4c5d1542553641ca5168cdaaf841f711a1f1f",
+      "changed": true
+    },
+    {
+      "file": "S1.md",
+      "old_sha256": "956bf8a409eb26f40f7b2ce59ed47006e092f946337ddc267bb4364937cd10cf",
+      "new_sha256": "266deab57181767e5631b01cc0390e585c55598cb6adb1e0e42a0c1bc4c2d5c7",
+      "changed": true
+    },
+    {
+      "file": "S2.md",
+      "old_sha256": "71626b0e4787355081f576daffb017fbaa16b7dbb667faec141a6abb439ae211",
+      "new_sha256": "95edd90cc6ce0a89ae237b1e71908a78d1772495ac3ed4daefa5fd34cf917996",
+      "changed": true
+    },
+    {
+      "file": "S3.md",
+      "old_sha256": "34fe2ce922d0948ccd2c634ed333b2dfd69200687a16bd1013e2bcc2f300f002",
+      "new_sha256": "e363cb7c8e0b738c8f7aea3eab0edca796c3dd2e43a6d3b54fac7eab3e84f78e",
+      "changed": true
+    },
+    {
+      "file": "S4.md",
+      "old_sha256": "de544b1895ef54f00288cae235fd7da5b353db5c8b828e2eff064ba9c54f6850",
+      "new_sha256": "c7b110f8bfdcf5b8a5a0f9834d4026e0a57bdd16ffc26a8d385092c787443e12",
+      "changed": true
+    },
+    {
+      "file": "S5.md",
+      "old_sha256": "a2a6806461a3c107ed551ee016c13a4e00fe8a39cd6f2bc61888d0a34a82e1d4",
+      "new_sha256": "ebdc677c61b3fcc933d9c8233af947b407636a4fb54e1cea731d34b874dc6346",
+      "changed": true
+    },
+    {
+      "file": "S6.md",
+      "old_sha256": "26b774c436799be4684f1d63d75164d9b401c7dc5e6538494c4990aade60c584",
+      "new_sha256": "1a549d7e684f796c964c673ef3bb64a7d0a17acccdb414b76dd49d545125611b",
+      "changed": true
+    },
+    {
+      "file": "command-fields.json",
+      "old_sha256": "a5f479ab177a2f327fa2d5bdbc36686ebc2f8e82984d8ef0bd337dabaabc8c2e",
+      "new_sha256": "0775a9ea6d48b98aca528dea957aab9d8d4e7a8e35c0f6a809931becedf9126f",
+      "changed": true
+    },
+    {
+      "file": "contracts.md",
+      "old_sha256": "2bb5e75843fd48e01997482760ab9a3178383d239ea439dab6559a85cfbd454b",
+      "new_sha256": "a484367909ff49247b80416eb104a25fd0e69f0e90f5c00316c35981b8d5917f",
+      "changed": true
+    },
+    {
+      "file": "domain-fields.json",
+      "old_sha256": "f3efe6022f6ba0c80f32d4d0ce63f5d787a1a1c1589bbe920a06068bcfccb12b",
+      "new_sha256": "42d4970a02b307387543ff88ca6d4ffb4ccdf8865d4e39d69970dc4d19d6a389",
+      "changed": true
+    },
+    {
+      "file": "resources.json",
+      "old_sha256": "1e0dd73380d517dde4e56ed0e79812468a8b63098768b0c23d8c2f6c6b2f8b06",
+      "new_sha256": "1e0dd73380d517dde4e56ed0e79812468a8b63098768b0c23d8c2f6c6b2f8b06",
+      "changed": false
+    },
+    {
+      "file": "slice-index.json",
+      "old_sha256": "aa7d3675244cfced5cf83717cc3e509777315ce1a39b9b44f1edda5f1ba93c48",
+      "new_sha256": "6d4f7c5d277f9d74ccb7513cd13833cb9e2e8755bac6d48bf91510ffa3a06a58",
+      "changed": true
+    },
+    {
+      "file": "test-tools.md",
+      "old_sha256": "27725ad9d4306dbb8f08716816f66845d9b41b48c86df77ea67a903b82899080",
+      "new_sha256": "27725ad9d4306dbb8f08716816f66845d9b41b48c86df77ea67a903b82899080",
+      "changed": false
+    }
+  ],
+  "state": "New candidates for independent review; no self-verdict or user gate, no product code executed."
+}

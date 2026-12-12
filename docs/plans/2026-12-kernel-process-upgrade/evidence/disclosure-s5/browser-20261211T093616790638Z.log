@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/_contracts.py", line 70, in parse_json
+    value = json.loads(text, object_pairs_hook=_pairs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${STDLIB}/lib/python3.12/json/__init__.py", line 359, in loads
+    return cls(**kw).decode(s)
+           ^^^^^^^^^^^^^^^^^^^
+  File "${STDLIB}/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${STDLIB}/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "${PROJECT}/dev/check_process_viewer.py", line 144, in <module>
+    main()
+  File "${PROJECT}/dev/check_process_viewer.py", line 137, in main
+    _control(descriptor, "/control/stop")
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/_viewer_runtime.py", line 154, in _control
+    value = object_value(parse_json(raw.decode("utf-8")))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/_contracts.py", line 74, in parse_json
+    raise FairyError("invalid", "Invalid JSON") from exc
+astrofairy._errors.FairyError: Invalid JSON

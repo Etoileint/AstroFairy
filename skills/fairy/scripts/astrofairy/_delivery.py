@@ -12,13 +12,19 @@ from pathlib import Path, PurePosixPath
 from typing import TYPE_CHECKING, Any, cast
 
 from astrofairy._capabilities import atomic_write
-from astrofairy._contracts import canonical, object_value, parse_json, relative_path
+from astrofairy._contracts import (
+    RECEIPT_PROJECTION_FORMAT,
+    canonical,
+    object_value,
+    parse_json,
+    relative_path,
+)
 from astrofairy._errors import FairyError
 from astrofairy._limits import LIMITS
 from astrofairy._paths import native_path, public_path, windows_logical_path
 
 if TYPE_CHECKING:
-    from astrofairy._kernel import State
+    from astrofairy._kernel import TaskView
     from astrofairy._store import Store
 
 _DELIVERY_LOCK_TIMEOUT = LIMITS.delivery_lock_seconds
@@ -254,7 +260,7 @@ def _manifest_name(name: str) -> str:
 
 def _verify(
     root: Path,
-    state: State | None = None,
+    state: TaskView | None = None,
     store: Store | None = None,
     inspection: dict[str, Any] | None = None,
 ) -> None:
@@ -288,11 +294,11 @@ def _verify(
         if store is None or inspection is None:
             raise FairyError("integrity", "Delivery authority check needs the recorded store and projection")
         receipt = object_value(json.loads((root / "receipt.json").read_text(encoding="utf-8")))
-        if receipt.get("format") != 2:
+        if receipt.get("format") != RECEIPT_PROJECTION_FORMAT:
             raise FairyError(
                 "version",
                 "This delivery uses an unsupported receipt projection; rebuild it explicitly",
-                details={"receipt_format": receipt.get("format"), "supported": 2},
+                details={"receipt_format": receipt.get("format"), "supported": RECEIPT_PROJECTION_FORMAT},
             )
         snapshot = state.snapshot
         members = [] if snapshot is None else snapshot["members"]
@@ -314,7 +320,7 @@ def _verify(
         raise FairyError("integrity", "BagIt delivery did not pass full validation") from exc
 
 
-def _links(root: Path, state: State) -> dict[str, Any]:
+def _links(root: Path, state: TaskView) -> dict[str, Any]:
     root = public_path(root)
     snapshot = state.snapshot
     members = [] if snapshot is None else snapshot["members"]
@@ -331,13 +337,17 @@ def _links(root: Path, state: State) -> dict[str, Any]:
         "instructions_path": str(root / "README.txt"),
         "files": files,
         "artifact_path": next(iter(files.values())) if len(files) == 1 else None,
-        "validation": {"depth": "full", "at": datetime.now(UTC).isoformat(), "receipt_projection": 2},
+        "validation": {
+            "depth": "full",
+            "at": datetime.now(UTC).isoformat(),
+            "receipt_projection": RECEIPT_PROJECTION_FORMAT,
+        },
         "execution_settled": state.execution_settled(),
         "execution_conflicts": state.execution_conflicts(),
     }
 
 
-def _receipt(state: State, inspection: dict[str, Any]) -> dict[str, Any]:
+def _receipt(state: TaskView, inspection: dict[str, Any]) -> dict[str, Any]:
     snapshot = state.snapshot
     members = {
         "data/" + member["path"]: {
@@ -348,7 +358,7 @@ def _receipt(state: State, inspection: dict[str, Any]) -> dict[str, Any]:
         for member in ([] if snapshot is None else snapshot["members"])
     }
     return {
-        "format": 2,
+        "format": RECEIPT_PROJECTION_FORMAT,
         **inspection,
         "bag": {
             "format": "bagit-1.0",
@@ -359,7 +369,7 @@ def _receipt(state: State, inspection: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _readme(state: State) -> bytes:
+def _readme(state: TaskView) -> bytes:
     snapshot = state.snapshot
     lines = [
         f"AstroFairy delivery for task {state.task}",
@@ -401,7 +411,7 @@ def _readme(state: State) -> bytes:
     return "\n".join(lines).encode("utf-8")
 
 
-def _build_staging(staging: Path, state: State, store: Store, inspection: dict[str, Any]) -> None:
+def _build_staging(staging: Path, state: TaskView, store: Store, inspection: dict[str, Any]) -> None:
     staging = native_path(staging)
     (staging / "data").mkdir(mode=0o700)
     snapshot = state.snapshot
@@ -466,7 +476,7 @@ def observe(home: Path, task: str, seq: int) -> dict[str, Any]:
         return {**observation, "state": "unsafe", "reason": "unreadable"}
 
 
-def _repair_hint(state: State, target: Path) -> dict[str, Any]:
+def _repair_hint(state: TaskView, target: Path) -> dict[str, Any]:
     return {
         "target": target.name,
         "repair_command": f"deliver {state.task} --repair --expected-seq {state.seq}",
@@ -475,7 +485,7 @@ def _repair_hint(state: State, target: Path) -> dict[str, Any]:
 
 def _validated_or_refuse(
     final: Path,
-    state: State,
+    state: TaskView,
     store: Store,
     inspection: dict[str, Any],
     *,
@@ -545,7 +555,7 @@ def _progress_failure(exc: BaseException, *, task: str, progress: dict[str, Any]
 
 def _deliver_locked(
     home: Path,
-    state: State,
+    state: TaskView,
     store: Store,
     inspection: dict[str, Any],
     *,
@@ -613,7 +623,7 @@ def _deliver_locked(
 
 def deliver(
     home: Path,
-    state: State,
+    state: TaskView,
     store: Store,
     inspection: dict[str, Any],
     *,

@@ -1,0 +1,59 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime
+from pathlib import Path
+
+base = Path(__file__).resolve().parent
+out = base / sys.argv[1]
+out.mkdir()
+started = datetime.now(UTC).isoformat()
+maximum = 1024 * 1024
+
+def fetch(item: tuple[str, str]) -> dict:
+    name, url = item
+    row = {"id": name, "requested_url": url, "started_at_utc": datetime.now(UTC).isoformat()}
+    try:
+        request = urllib.request.Request(url, headers={"User-Agent": "AstroFairy-design-research/1.0", "Accept": "text/plain, application/json;q=0.9, */*;q=0.1"})
+        with urllib.request.urlopen(request, timeout=25) as response:
+            raw = response.read(maximum + 1)
+            if len(raw) > maximum:
+                raise ValueError("Source exceeds explicit 1MiB procurement bound")
+            raw.decode("utf-8")
+            path = out / (name + ".source")
+            path.write_bytes(raw)
+            row.update(status=response.status, final_url=response.url, bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest(), snapshot=path.name,
+                       headers={key: response.headers.get(key) for key in ("Content-Type", "ETag", "Last-Modified", "Date")})
+    except (OSError, ValueError, urllib.error.URLError) as exc:
+        row.update(error_type=type(exc).__name__, error=str(exc), status=getattr(exc, "code", None))
+    row["ended_at_utc"] = datetime.now(UTC).isoformat()
+    return row
+
+with ThreadPoolExecutor(max_workers=3) as pool:
+    rows = list(pool.map(fetch, [("owasp-commit", "https://api.github.com/repos/OWASP/CheatSheetSeries/commits/master"),
+                                ("rfc8785", "https://www.rfc-editor.org/rfc/rfc8785.txt")]))
+commit = next(row for row in rows if row["id"] == "owasp-commit")
+if "snapshot" in commit:
+    revision = json.loads((out / commit["snapshot"]).read_text(encoding="utf-8"))["sha"]
+    items = [(name, "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/" + revision + "/" + path) for name, path in [
+        ("owasp-transaction", "cheatsheets/Transaction_Authorization_Cheat_Sheet.md"),
+        ("owasp-authorization", "cheatsheets/Authorization_Cheat_Sheet.md"),
+        ("owasp-secrets", "cheatsheets/Secrets_Management_Cheat_Sheet.md"),
+        ("owasp-license", "LICENSE.md")]]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        rows.extend(pool.map(fetch, items))
+else:
+    revision = None
+result = {"started_at_utc": started, "ended_at_utc": datetime.now(UTC).isoformat(), "argv": [sys.executable, "-B", str(Path(__file__)), sys.argv[1]],
+          "python": sys.version, "owasp_revision": revision, "sources": rows,
+          "scope": "Official public GET only; no user/repository body uploaded, no install or execution of acquired text. SHA/headers are observed source identity, not legal/semantic adequacy or user gate.",
+          "all_acquired": all("snapshot" in row for row in rows) and len(rows) == 6}
+(out / "receipt.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+for row in rows:
+    print(json.dumps({key: row[key] for key in ("id", "status", "bytes", "sha256", "error_type", "error") if key in row}), flush=True)
+raise SystemExit(0 if result["all_acquired"] else 1)

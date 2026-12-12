@@ -1,0 +1,43 @@
+{
+  "recorded_at": "2026-12-09T11:50:51.938995+00:00",
+  "object": "AFKG-EX-S1 v1",
+  "finding": "F-EX-S1-02",
+  "changes": [
+    {
+      "path": "skills/fairy/scripts/astrofairy/_graph.py",
+      "old_sha256": "e4c61369a14e540d5a78232070bad562b76f3cfbcf654c99c6f4d0e4d58d2138",
+      "old_snapshot": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v3/snapshots/222-_graph.py.source",
+      "new_sha256": "94baf8058f5c9761fad90b98429f56b25143464aece2fd2431ab7d223e64faea",
+      "new_bytes": 73664
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_store.py",
+      "old_sha256": "9f2d96cfeedeb2b67d5b8b23b9bcf61a14e32588bf1a8747dcb02e3476aee213",
+      "old_snapshot": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v3/snapshots/233-_store.py.source",
+      "new_sha256": "ee3aed9ca27a248399a7c0ac0e34d72589a03e4ccfb88d9070eaaba1c99934bf",
+      "new_bytes": 34558
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_documents.py",
+      "old_sha256": "2e0c8d1b24faac809a821f9fcafcb340c056ac74e249a1c9b682f19dbc467a81",
+      "old_snapshot": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v3/snapshots/220-_documents.py.source",
+      "new_sha256": "4380964029c4131cc68e235c45f5241d9a45fc46e3e734d54bf0b84f3174100e",
+      "new_bytes": 26884
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_graph_read.py",
+      "old_sha256": "d53a875d1acb0bd56670ac1fc728633e262e3340e0ae6c249f82381cfdd4e57f",
+      "old_snapshot": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v3/snapshots/257-test_process_graph_read.py.source",
+      "new_sha256": "1114a6928eb0f8a1a077e7f63f628690c20fa81c7648fd8e859350f55df5048b",
+      "new_bytes": 26282
+    }
+  ],
+  "original_independent_counterexample": "evidence/s1-verifier-r1/v3/probe-read-deadline.json; real lock, warm 1s/0.7s controlled work with remaining0.2998s and busy_timeout1000ms; actual1.705s/integrity_failure; not a hard realtime/default5s SLO claim",
+  "mechanism": "One read-only SQLite connection primitive clamps busy_timeout before each execute to actual remaining operation deadline and native busy bound. Store and authenticated archive reuse it; metadata must preserve transient SQLite errors and deadline, not relabel them as version/corruption. The read deadline is cleared before rollback cleanup.",
+  "scope": "Graph source and authenticated-document SQL, reader initialization, metadata classification and lock-release reuse; no writer transaction/unknown semantics changed",
+  "regression_cases": "Real exclusive main-source lock after controlled0.7s of a process-only1s read budget records timeout<=300ms and deadline; real authenticated document lock also deadline; unlocked reuse remains healthy",
+  "accepted_contract_or_numeric_budget_changed": false,
+  "grant_changed": false,
+  "archive_hash_or_format_changed": false,
+  "independent_status": "Awaiting independent recheck; executor does not mark closed"
+}

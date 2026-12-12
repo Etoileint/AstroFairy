@@ -1,0 +1,108 @@
+{
+  "recorded_at_utc": "2026-12-09T20:20:36.363914+00:00",
+  "kind": "Final source/note/navigation administrative checks; no new product test or user gate",
+  "checks": [
+    {
+      "name": "capture",
+      "argv": [
+        "<project>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "dev.notes",
+        "capture",
+        "2026-12-09-kernel-graph-s2"
+      ],
+      "started_at_utc": "2026-12-09T20:20:31.457357+00:00",
+      "ended_at_utc": "2026-12-09T20:20:33.547466+00:00",
+      "exit_code": 0,
+      "stdout": "Note source state verified or captured: 2026-12-09-kernel-graph-s2\n",
+      "stderr": ""
+    },
+    {
+      "name": "note-index",
+      "argv": [
+        "<project>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "dev.notes",
+        "index",
+        "--write"
+      ],
+      "started_at_utc": "2026-12-09T20:20:33.547528+00:00",
+      "ended_at_utc": "2026-12-09T20:20:34.489809+00:00",
+      "exit_code": 0,
+      "stdout": "Developer notes and derived index agree\n",
+      "stderr": ""
+    },
+    {
+      "name": "notes",
+      "argv": [
+        "<project>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "dev.notes",
+        "check"
+      ],
+      "started_at_utc": "2026-12-09T20:20:34.489986+00:00",
+      "ended_at_utc": "2026-12-09T20:20:35.436985+00:00",
+      "exit_code": 0,
+      "stdout": "Developer notes and derived index agree\n",
+      "stderr": ""
+    },
+    {
+      "name": "structure",
+      "argv": [
+        "<project>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-c",
+        "from dev.check import structural_checks; import sys; errors=structural_checks(); print(\"\\n\".join(errors)); sys.exit(bool(errors))"
+      ],
+      "started_at_utc": "2026-12-09T20:20:35.437142+00:00",
+      "ended_at_utc": "2026-12-09T20:20:36.265695+00:00",
+      "exit_code": 0,
+      "stdout": "\n",
+      "stderr": ""
+    },
+    {
+      "name": "diff-whitespace",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "started_at_utc": "2026-12-09T20:20:36.265833+00:00",
+      "ended_at_utc": "2026-12-09T20:20:36.303171+00:00",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "ready_manifest": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-ready-input/manifest.json",
+    "sha256": "460365b0b9caa13816bc7a3f37a90fe1af73863f049b1fcc23c1911a1a99757d",
+    "current_and_snapshot_sides": 778,
+    "mismatches": []
+  },
+  "native_TT1_scope_projection": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-ready-input/tt1-manifest.json",
+    "sha256": "f970901e166fb52b50bb0375880795efe2d1fd35bf8e73f1e4e8c17efba5dbf5",
+    "result_path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s2-ready-send-check-v2.json",
+    "result": {
+      "format": 1,
+      "status": "verified",
+      "exit_code": 0,
+      "errors": [],
+      "frozen_sources": 389,
+      "original_bytes_checked": true,
+      "limits": "Byte identities and recorded loading claims only; not proof of reading, understanding, semantic sufficiency or human identity. Section meaning and coverage completeness remain independently reviewed."
+    }
+  },
+  "original_admin_failures_retained": [
+    "4f01c9: wrong backtick assumption for standalone format marker, before any presentation write; corrected actual-line checks passed",
+    "s2-ready-send-check.json: missing checker-only coverage_scope; original presentation unchanged; explicit-scope projection verified"
+  ],
+  "limits": [
+    "No S2 user signature or S3 execution. Full package still nonzero, current bounded pass and all original report limits retained.",
+    "This receipt lives in the deliberately excluded notes subtree, so it does not change captured source-state or presentation hashes."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "artifact_type": "Actual independent command/session returned record; assembly excluded",
+  "object": "AFKG-EX-S1 v1 R1",
+  "index": 34,
+  "started_at_utc": "2026-12-09T11:43:24.802Z",
+  "ended_at_utc": "2026-12-09T11:43:24.816Z",
+  "time_limit_note": "Actual outer orchestration UTC and tool wall/session time; subprocess UTC lives in bound raw native JSON.",
+  "record": {
+    "command": "write_stdin(session_id=53055, chars='', yield_time_ms=1000)",
+    "workdir": "ASTROFAIRY_ROOT",
+    "started_at": "2026-12-09T11:43:24.802Z",
+    "ended_at": "2026-12-09T11:43:24.816Z",
+    "chunk_id": "1ace71",
+    "wall_time_seconds": 0.000025001,
+    "exit_code": 0,
+    "original_token_count": 311,
+    "output": "{\"name\": \"probe-local-budget-v3\", \"exit_code\": 0, \"elapsed_seconds\": 8.938248495105654, \"stdout\": \"eration\\\": \\\"resolve-cut\\\", \\\"code\\\": \\\"read_budget\\\"}, {\\\"limit\\\": \\\"read_scopes\\\", \\\"operation\\\": \\\"query-record\\\", \\\"code\\\": \\\"read_budget\\\"}, {\\\"limit\\\": \\\"read_ref_total\\\", \\\"operation\\\": \\\"resolve-local\\\", \\\"code\\\": \\\"read_budget\\\"}, {\\\"limit\\\": \\\"read_ref_total\\\", \\\"operation\\\": \\\"resolve-cut\\\", \\\"code\\\": \\\"read_budget\\\"}, {\\\"limit\\\": \\\"read_ref_total\\\", \\\"operation\\\": \\\"query-record\\\", \\\"code\\\": \\\"read_budget\\\"}, {\\\"limit\\\": \\\"read_commit_bytes\\\", \\\"operation\\\": \\\"resolve-local\\\", \\\"code\\\": \\\"read_budget\\\"}, {\\\"limit\\\": \\\"read_commit_bytes\\\", \\\"operation\\\": \\\"resolve-cut\\\", \\\"code\\\": \\\"read_budget\\\"}, {\\\"limit\\\": \\\"read_commit_bytes\\\", \\\"operation\\\": \\\"query-record\\\", \\\"code\\\": \\\"read_budget\\\"}, {\\\"cross_scope\\\": [1, 100, 64], \\\"outcome\\\": \\\"read_budget\\\"}, {\\\"cross_scope\\\": [2, 2, 64], \\\"outcome\\\": \\\"read_budget\\\"}, {\\\"cross_scope\\\": [2, 3, 0], \\\"outcome\\\": \\\"read_budget\\\"}, {\\\"cross_scope\\\": [2, 3, 1], \\\"outcome\\\": \\\"accepted\\\"}, {\\\"missing_index\\\": \\\"local accepted/full query integrity_failure\\\"}], \\\"exact_one_reference_scope_boundary\\\": \\\"accepted\\\", \\\"grant_or_full_history_not_expanded\\\": true}\\n\", \"stderr\": \"\"}\n"
+  },
+  "command_representation": "Project/external roots use named aliases where present; exact original argv/workdir retained in host tool chunks. Returned text is exactly what tool returned; may have bounded/truncated output. Full child stdout/stderr is separately bound in own native JSON, not inferred from console tail."
+}

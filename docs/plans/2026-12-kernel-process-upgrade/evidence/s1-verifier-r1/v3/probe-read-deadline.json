@@ -1,0 +1,18 @@
+{
+  "name": "probe-read-deadline",
+  "argv": "[\"<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python\", \"-B\", \".evaluation/kernel-process/afkg-20261209/s1/verifier-r1/v3/probe_read_deadline.py\"]",
+  "cwd": "ASTROFAIRY_ROOT",
+  "environment": {
+    "TMPDIR": ".evaluation/kernel-process/afkg-20261209/s1/verifier-r1/v3/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "interpreter": ".evaluation/kernel-process/afkg-20261209/env/bin/python"
+  },
+  "input_manifest_sha256": "4637c00e2fd8cf350de4347efccec56490e23f947736f9d9f36442da7846c263",
+  "source_inventory": "Exact272 source/snapshot manifest; selected argv and actual import closure as bounded by declared test sources",
+  "started_at_utc": "2026-12-09T11:38:09.527386+00:00",
+  "ended_at_utc": "2026-12-09T11:38:17.585430+00:00",
+  "elapsed_seconds": 8.058955901069567,
+  "exit_code": 0,
+  "stdout": "{\"results\": [{\"configured_deadline_seconds\": 1, \"controlled_work_before_first_source_SQL_seconds\": 0, \"elapsed_seconds\": 2.2014226799365133, \"outcome\": \"integrity_failure\", \"observations\": [{\"busy_timeout_ms\": 1000, \"remaining_seconds\": 0.999845807091333}]}, {\"configured_deadline_seconds\": 1, \"controlled_work_before_first_source_SQL_seconds\": 0.7, \"elapsed_seconds\": 1.7051488470751792, \"outcome\": \"integrity_failure\", \"observations\": [{\"busy_timeout_ms\": 1000, \"remaining_seconds\": 0.2997922790236771}]}], \"scope\": \"real synthetic SQLite exclusive lock plus controlled elapsed work; no production write or permission change\", \"limitation\": \"Test uses integer1s process-only limit and controlled0.7s work; not an OS hard realtime SLO or measured production5s worst case\"}\n",
+  "stderr": ""
+}

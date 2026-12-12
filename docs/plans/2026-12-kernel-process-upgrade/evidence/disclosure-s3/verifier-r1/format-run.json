@@ -1,0 +1,60 @@
+{
+  "name": "format",
+  "kind": "static",
+  "argv": [
+    ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-c",
+    "\nimport sys,os,runpy,json,hashlib,sysconfig\nfrom pathlib import Path\nimage=Path(sys.argv[1]);origin=Path(sys.argv[2]);args=sys.argv[3:]\nos.chdir(image);sys.path[:0]=[str(image/'skills/fairy/scripts'),str(image)];sys.argv=args\ntry:\n runpy.run_module(args[0],run_name='__main__')\nfinally:\n modules={}\n for name,mod in list(sys.modules.items()):\n  if name=='astrofairy' or name.startswith(('astrofairy.','dev.')):\n   f=getattr(mod,'__file__',None)\n   if f:\n    p=Path(f);assert p.is_relative_to(image),(name,str(p));modules[name]={'path':str(p.relative_to(image)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n graph=sys.modules.get('astrofairy._graph')\n value={'cwd':'own source-image','modules':modules,'model_identity':None if graph is None else graph.model_identity(),'python_version':sys.version,'provider_binary_sha256':hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(),'native_child_environment':{'ORT_DISABLE_TELEMETRY':os.environ.get('ORT_DISABLE_TELEMETRY'),'PYTHONDONTWRITEBYTECODE':os.environ.get('PYTHONDONTWRITEBYTECODE'),'TMPDIR':os.environ.get('TMPDIR')},'stdlib_root':sysconfig.get_path('stdlib')}\n origin.write_text(json.dumps(value,indent=2)+'\\n')\n",
+    "@PROJECT@/.evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/source-image",
+    "@PROJECT@/.evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/raw/format-origins.json",
+    "ruff",
+    "format",
+    "--check",
+    "--no-cache",
+    "skills/fairy/scripts/astrofairy/_task_learning.py",
+    "skills/fairy/scripts/astrofairy/_documents.py",
+    "skills/fairy/scripts/astrofairy/_diagnostics.py",
+    "skills/fairy/scripts/astrofairy/_task_presentation.py",
+    "skills/fairy/scripts/astrofairy/_runtime.py",
+    "skills/fairy/scripts/astrofairy/_sources.py",
+    "skills/fairy/scripts/astrofairy/_library.py",
+    "skills/fairy/scripts/astrofairy/_library_codec.py",
+    "skills/fairy/scripts/astrofairy/_library_policy.py",
+    "skills/fairy/scripts/astrofairy/_package_codec.py"
+  ],
+  "actual_argv_raw_in_ignored_root": true,
+  "host_cwd": "AstroFairy",
+  "child_cwd": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/source-image",
+  "env_overrides": {
+    "ORT_DISABLE_TELEMETRY": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/tmp",
+    "ASTROFAIRY_MODEL_CACHE": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/model-cache",
+    "PYTHONPATH": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/source-image/skills/fairy/scripts:.evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/source-image",
+    "MYPYPATH": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/source-image/skills/fairy/scripts"
+  },
+  "started_at_utc": "2026-12-11T00:18:38.170472+00:00",
+  "ended_at_utc": "2026-12-11T00:18:38.243077+00:00",
+  "elapsed_seconds": 0.07375347905326635,
+  "exit_code": 0,
+  "timed_out": false,
+  "streams": {
+    "stdout": {
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/raw/format.stdout",
+      "bytes": 27,
+      "sha256": "5b9f70ad96522f492ef846065642c069b5627379aff2ab3f74acd2e3b9ecfe34",
+      "public_projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/format.stdout.txt"
+    },
+    "stderr": {
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s3-next/verifier-r1/raw/format.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/verifier-r1/format.stderr.txt"
+    }
+  },
+  "origins": null,
+  "input_manifest_sha256": "6187c67e4a8b1cb8d3525bc498c061b0cc0d4df586bc467f0713ad23e7624650",
+  "source_image_index_sha256": "5ab535c27de328fff66b838403563907e83456dd78d5c8277838859227670bb8",
+  "timeout_seconds": 600
+}

@@ -1,0 +1,76 @@
+{
+  "recorded_at": "2026-12-09T13:07:47.263763+00:00",
+  "object": "AFKG-EX-S1 v1",
+  "finding": "F-EX-S1-03",
+  "original_independent_counterexample": "evidence/s1-verifier-r1/v6/probe-budget-units.json",
+  "changes": [
+    {
+      "path": "skills/fairy/scripts/astrofairy/_graph.py",
+      "old_sha256": "94baf8058f5c9761fad90b98429f56b25143464aece2fd2431ab7d223e64faea",
+      "old_snapshot": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v6/snapshots/238-_graph.py.source",
+      "new_sha256": "4e2e97bcbc406286b86ef6fdd9fe50edb1bf12e24108c2edeaa48a8bfa29d229",
+      "new_bytes": 76342
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_store.py",
+      "old_sha256": "ee3aed9ca27a248399a7c0ac0e34d72589a03e4ccfb88d9070eaaba1c99934bf",
+      "old_snapshot": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v6/snapshots/249-_store.py.source",
+      "new_sha256": "40637b9b1a01d42f40913e97fb611f67c1fd6dcc9d47350713e9b7fcea988792",
+      "new_bytes": 35570
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_limits.py",
+      "old_sha256": "9bf0f785a06a8da2ff1d9b972e1f766de21691f5a5f8cb7240d7561c4098887d",
+      "old_snapshot": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v6/snapshots/241-_limits.py.source",
+      "new_sha256": "626d07f01dbe4266e99964a176b5688e0a398decd8a4e3ee9d7a5deb4361b6c0",
+      "new_bytes": 12821
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_documents.py",
+      "old_sha256": "4380964029c4131cc68e235c45f5241d9a45fc46e3e734d54bf0b84f3174100e",
+      "old_snapshot": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v6/snapshots/236-_documents.py.source",
+      "new_sha256": "da9476aa8b7f8ab9b41988a11d57115e26e1d0dedd8b77b9522656d01fe62fba",
+      "new_bytes": 27352
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_maintenance.py",
+      "old_sha256": "acf27ea657be7d591fd4577931de3b5a8f821762219a1ca20f18011b5e95c469",
+      "old_snapshot": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v6/snapshots/242-_maintenance.py.source",
+      "new_sha256": "750e3346653d4e6f3ac647d8586e29e3d1a905928c069f5ddf6375d00680ea4c",
+      "new_bytes": 14790
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_graph.py",
+      "old_sha256": "0483f7b630984ecfe7941bfc888735f03ced00a31cc5b25fde9895f440d8dd2d",
+      "old_snapshot": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v6/snapshots/272-test_process_graph.py.source",
+      "new_sha256": "f73502d210130474474f72db44ffa8dba968363585e34a58b4deb3e1d26a7803",
+      "new_bytes": 20719
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_graph_read.py",
+      "old_sha256": "1114a6928eb0f8a1a077e7f63f628690c20fa81c7648fd8e859350f55df5048b",
+      "old_snapshot": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v6/snapshots/273-test_process_graph_read.py.source",
+      "new_sha256": "818925c6351cddf487c17801e0dadd201fb8df3006a0afa95ccccb730f9380cd",
+      "new_bytes": 31625
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_contracts.py",
+      "old_sha256": "7bf90286a504bdfa7e5ac2f68d3e9e13ff06eac75c4eaee40c2cfcabe7d2fe1d",
+      "old_snapshot": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v6/snapshots/271-test_process_contracts.py.source",
+      "new_sha256": "dea0793c73059647c9e209f3380154bc602035a6f83087587d6d326d6c2043d3",
+      "new_bytes": 20705
+    }
+  ],
+  "implementation_scope": [
+    "G05 counts each existing-reference use across roles, not distinct targets.",
+    "One read-operation Budget flows through canonical catalog/index verification, closure/history/projection, content hashing and authenticated document selection/audit. G10 reserves canonical batch bytes once by sealed identity and includes actual blob/document verification bytes. G11 charges headers/footprints/heads, validation/traversal/lookup/projection work.",
+    "Commit decoded data is an ephemeral detached cache derived only from payload_bytes; history/index consumers share the same Commit instances. Public values remain deep copies, canonical bytes/identity remain sole fact authority.",
+    "Budget.charge_once is generic accounting only, with exhaustion monotonicity; no new numeric parameters. Metadata unit wording for G05/G10/G11 now matches original P4 resource-unit definition.",
+    "Explicit index rebuild reuses derived counts calculated before commit instead of recomputing them after the transaction."
+  ],
+  "all_limit_field_value_ASTs_unchanged": true,
+  "new_schema_fields_or_numeric_budget_changed": false,
+  "data_value_or_archive_hash_algorithm_changed": false,
+  "new_authority_or_grant_changed": false,
+  "independent_status": "Pending independent identity/source/original-counterexample and impact review; not marked closed by executor."
+}

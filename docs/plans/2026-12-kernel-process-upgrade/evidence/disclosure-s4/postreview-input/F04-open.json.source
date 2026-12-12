@@ -1,0 +1,28 @@
+{
+  "id": "F-EX-DISCLOSURE-S4-04",
+  "severity": "轻微（当前公开接口说明）",
+  "status": "OPEN",
+  "unit_identity": "/root/awm_intake_verifier",
+  "object": "AFKG-EX-DISCLOSURE-S4-001",
+  "recorded_at_utc": "2026-12-11T07:41:19.574756+00:00",
+  "wave": "sameR1; actualcurrentdoc inconsistency, not code regression or new model",
+  "location": "docs/guides/operation.md:9; _contracts.py:25; docs/guides/architecture.md:168",
+  "proposition": "Current operational format statement must match actual unchanged authoritative protocol13 and current architecture.",
+  "attack_origin": "Independent newly allowed seven-interface-doc review; no producer version hint.",
+  "observed": "operation.md says current protocol12; _contracts.PROTOCOL_VERSION literal13 and architecture currentformats protocol13. This is current guide misstatement, not a claim the release-baseline understanding guide must be rewritten.",
+  "evidence_tool": "b6c427/exit0",
+  "old_document": {
+    "path": "docs/guides/operation.md",
+    "bytes": 26456,
+    "sha256": "86f7ade393385757e6889bdf3f1a425aa114752e9982354fc333b83e8a48a363",
+    "snapshot": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/repair2-input/0869.md.source"
+  },
+  "impact": "Wrong user/developer interface version expectation; no observed runtime/permission/code impact.",
+  "recommended_disposition": "Correct only current operation format statement to authoritative13 with exact old/new identity; no product/model/fixture/permission change and no extra tests required for this scalar prose correction.",
+  "mechanicalization": {
+    "judgement": "可机械化",
+    "destination": "Protocol/current-format doc projection or existing metadata/doc consistency backlog under _contracts SSOT; register rather than duplicate a new version authority",
+    "status": "Current exact prose fix pending; permanent doc-generation/checker not claimed"
+  },
+  "resource_boundary": "Independent18 owner is running only frozen218 code/resources. This guide is not in its image or execution closure; pause this doc live reading during correction, preserve original snapshot and all running receipts. Only doc replacement supplement/diff needed, not re-run unchanged product targets."
+}

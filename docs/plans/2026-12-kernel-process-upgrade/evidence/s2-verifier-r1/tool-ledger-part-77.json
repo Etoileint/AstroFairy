@@ -1,0 +1,14 @@
+{
+  "number": 77,
+  "host_tool_receipt": {
+    "purpose": "current admitted type/style/selected asset-check scope before invoking; no global structural scan",
+    "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport ast,tomllib,json\nroot=Path('.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v4/source-image');cfg=tomllib.loads((root/'pyproject.toml').read_text());print('MYPY',json.dumps(cfg['tool'].get('mypy',{})));print('RUFF',json.dumps({k:v for k,v in cfg['tool'].get('ruff',{}).items() if k not in ['lint']}));p=root/'dev/check.py';text=p.read_text();tree=ast.parse(text)\nprint('CHECK_FUNCTIONS',[(n.name,n.lineno,n.end_lineno) for n in tree.body if isinstance(n,ast.FunctionDef)])\nfor n in tree.body:\n if isinstance(n,ast.FunctionDef) and any(k in n.name for k in ['asset','type','style']):print(ast.get_source_segment(text,n))\nPY",
+    "workdir": "<PROJECT>",
+    "chunk_id": "299274",
+    "wall_time_seconds": 0.000190097,
+    "exit_code": 0,
+    "original_token_count": 166,
+    "output": "MYPY {\"python_version\": \"3.12\", \"check_untyped_defs\": true, \"disallow_untyped_defs\": true, \"warn_return_any\": true, \"warn_unused_ignores\": true, \"files\": [\"skills/fairy/scripts/astrofairy\", \"dev/_records.py\", \"dev/notes.py\", \"dev/evidence.py\", \"dev/_release_artifacts.py\", \"dev/_release.py\", \"dev/release.py\", \"dev/sync_metadata.py\", \"dev/check_process_plan_evidence.py\", \"dev/check_process_assets.py\"], \"exclude\": [\"skills/fairy/scripts/astrofairy/tests/\"]}\nRUFF {\"target-version\": \"py312\", \"line-length\": 110, \"extend-exclude\": [\"dev/model_profiles/fastembed-0.9.1\"]}\nCHECK_FUNCTIONS [('project_files', 36, 43), ('structural_checks', 46, 79), ('main', 82, 104)]\n"
+  },
+  "limits": "Actual host receipt; raw output truncation and uncaptured host UTC are not inferred. Product run dual-time/environment/output receipts are separate bound artifacts."
+}

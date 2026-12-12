@@ -1,0 +1,1592 @@
+{
+  "UTC": "2026-12-11T10:50:26.688710+00:00",
+  "object": "S5 executor actual selected check matrix, source-version-separated",
+  "checks": [
+    {
+      "name": "ruff",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "skills/fairy/scripts/astrofairy/_graph.py",
+        "skills/fairy/scripts/astrofairy/_cli.py",
+        "skills/fairy/scripts/astrofairy/__init__.py",
+        "skills/fairy/scripts/astrofairy/_presentation.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/_viewer_runtime.py",
+        "skills/fairy/scripts/astrofairy/tests/_viewer_support.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_lifecycle.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "dev/check_process_viewer.py",
+        "dev/_process_viewer_browser.py"
+      ],
+      "UTC": "2026-12-11T10:06:42.511111+00:00",
+      "UTC_end": "2026-12-11T10:06:42.578520+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/ruff-20261211T100642466713Z.log",
+      "raw_bytes": 19,
+      "raw_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/ruff-20261211T100642466713Z.log",
+      "projection_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T100642466713Z.json",
+        "bytes": 100386,
+        "sha256": "675aff6da30b1e80f3c9131b54f7f44d82bce39e952998702aff973f4bd31d64"
+      },
+      "observed_methods": null,
+      "whole_source_inventory_current_mismatches": [
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "MANIFEST.in",
+        "dev/_process_viewer_browser.py",
+        "dev/check_process_assets.py",
+        "dev/check_process_viewer.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "format",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "skills/fairy/scripts/astrofairy/_graph.py",
+        "skills/fairy/scripts/astrofairy/_cli.py",
+        "skills/fairy/scripts/astrofairy/__init__.py",
+        "skills/fairy/scripts/astrofairy/_presentation.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/_viewer_runtime.py",
+        "skills/fairy/scripts/astrofairy/tests/_viewer_support.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_lifecycle.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "dev/check_process_viewer.py",
+        "dev/_process_viewer_browser.py"
+      ],
+      "UTC": "2026-12-11T10:06:42.580403+00:00",
+      "UTC_end": "2026-12-11T10:06:42.642725+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/format-20261211T100642466713Z.log",
+      "raw_bytes": 27,
+      "raw_sha256": "cfe5c6461b42a90595a492aed11f2c8e6eb98b7c4caf2cc9f47e3333185e3f33",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/format-20261211T100642466713Z.log",
+      "projection_sha256": "cfe5c6461b42a90595a492aed11f2c8e6eb98b7c4caf2cc9f47e3333185e3f33",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T100642466713Z.json",
+        "bytes": 100386,
+        "sha256": "675aff6da30b1e80f3c9131b54f7f44d82bce39e952998702aff973f4bd31d64"
+      },
+      "observed_methods": null,
+      "whole_source_inventory_current_mismatches": [
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "MANIFEST.in",
+        "dev/_process_viewer_browser.py",
+        "dev/check_process_assets.py",
+        "dev/check_process_viewer.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "mypy",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "mypy",
+        "--cache-dir",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/mypy-cache"
+      ],
+      "UTC": "2026-12-11T10:06:42.644781+00:00",
+      "UTC_end": "2026-12-11T10:06:43.008440+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/mypy-20261211T100642466713Z.log",
+      "raw_bytes": 44,
+      "raw_sha256": "d65cae0083d77ec23a4483dfe03fa5cbfde2ebbad3bc4205bfa20ae5ff3edceb",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/mypy-20261211T100642466713Z.log",
+      "projection_sha256": "d65cae0083d77ec23a4483dfe03fa5cbfde2ebbad3bc4205bfa20ae5ff3edceb",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T100642466713Z.json",
+        "bytes": 100386,
+        "sha256": "675aff6da30b1e80f3c9131b54f7f44d82bce39e952998702aff973f4bd31d64"
+      },
+      "observed_methods": null,
+      "whole_source_inventory_current_mismatches": [
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "MANIFEST.in",
+        "dev/_process_viewer_browser.py",
+        "dev/check_process_assets.py",
+        "dev/check_process_viewer.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "lock",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "dev/lock_dependencies.py",
+        "--check"
+      ],
+      "UTC": "2026-12-11T10:06:43.010499+00:00",
+      "UTC_end": "2026-12-11T10:06:43.981732+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/lock-20261211T100642466713Z.log",
+      "raw_bytes": 98,
+      "raw_sha256": "56e2ee59020dd970e658538bab5f1ac98208a2921667ed3e1beaee3559538841",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/lock-20261211T100642466713Z.log",
+      "projection_sha256": "56e2ee59020dd970e658538bab5f1ac98208a2921667ed3e1beaee3559538841",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T100642466713Z.json",
+        "bytes": 100386,
+        "sha256": "675aff6da30b1e80f3c9131b54f7f44d82bce39e952998702aff973f4bd31d64"
+      },
+      "observed_methods": null,
+      "whole_source_inventory_current_mismatches": [
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "MANIFEST.in",
+        "dev/_process_viewer_browser.py",
+        "dev/check_process_assets.py",
+        "dev/check_process_viewer.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "metadata",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "dev/sync_metadata.py",
+        "--check"
+      ],
+      "UTC": "2026-12-11T10:06:43.992065+00:00",
+      "UTC_end": "2026-12-11T10:06:44.067218+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/metadata-20261211T100642466713Z.log",
+      "raw_bytes": 30,
+      "raw_sha256": "d456aae7db7c297e5507c3c5220ac40d8aab28e6b106fe2494737888b515b0da",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/metadata-20261211T100642466713Z.log",
+      "projection_sha256": "d456aae7db7c297e5507c3c5220ac40d8aab28e6b106fe2494737888b515b0da",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T100642466713Z.json",
+        "bytes": 100386,
+        "sha256": "675aff6da30b1e80f3c9131b54f7f44d82bce39e952998702aff973f4bd31d64"
+      },
+      "observed_methods": null,
+      "whole_source_inventory_current_mismatches": [
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "MANIFEST.in",
+        "dev/_process_viewer_browser.py",
+        "dev/check_process_assets.py",
+        "dev/check_process_viewer.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "assets",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "dev/check_process_assets.py"
+      ],
+      "UTC": "2026-12-11T10:06:44.076242+00:00",
+      "UTC_end": "2026-12-11T10:06:44.229467+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/assets-20261211T100642466713Z.log",
+      "raw_bytes": 88,
+      "raw_sha256": "a505a3cefcc9cf21c49f0a233c1307246ac32fbffc872808beaed7c3e95db801",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/assets-20261211T100642466713Z.log",
+      "projection_sha256": "a505a3cefcc9cf21c49f0a233c1307246ac32fbffc872808beaed7c3e95db801",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T100642466713Z.json",
+        "bytes": 100386,
+        "sha256": "675aff6da30b1e80f3c9131b54f7f44d82bce39e952998702aff973f4bd31d64"
+      },
+      "observed_methods": null,
+      "whole_source_inventory_current_mismatches": [
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "MANIFEST.in",
+        "dev/_process_viewer_browser.py",
+        "dev/check_process_assets.py",
+        "dev/check_process_viewer.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "process_viewer_http",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_process_viewer_http.py"
+      ],
+      "UTC": "2026-12-11T10:06:44.237778+00:00",
+      "UTC_end": "2026-12-11T10:07:27.026974+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/process_viewer_http-20261211T100642466713Z.log",
+      "raw_bytes": 3282,
+      "raw_sha256": "54b1937d3fadc25f0fbf9f4c66cff097d7af81063f6c99ef1a2caf3a75513098",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/process_viewer_http-20261211T100642466713Z.log",
+      "projection_sha256": "54b1937d3fadc25f0fbf9f4c66cff097d7af81063f6c99ef1a2caf3a75513098",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T100642466713Z.json",
+        "bytes": 100386,
+        "sha256": "675aff6da30b1e80f3c9131b54f7f44d82bce39e952998702aff973f4bd31d64"
+      },
+      "observed_methods": 15,
+      "whole_source_inventory_current_mismatches": [
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "MANIFEST.in",
+        "dev/_process_viewer_browser.py",
+        "dev/check_process_assets.py",
+        "dev/check_process_viewer.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "process_viewer_lifecycle",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_process_viewer_lifecycle.py"
+      ],
+      "UTC": "2026-12-11T10:07:27.036213+00:00",
+      "UTC_end": "2026-12-11T10:07:49.317240+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/process_viewer_lifecycle-20261211T100642466713Z.log",
+      "raw_bytes": 3142,
+      "raw_sha256": "7502cb472465660d68b88e17e182c270b09dfc4caec7c61f79e9b88b6a094625",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/process_viewer_lifecycle-20261211T100642466713Z.log",
+      "projection_sha256": "7502cb472465660d68b88e17e182c270b09dfc4caec7c61f79e9b88b6a094625",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T100642466713Z.json",
+        "bytes": 100386,
+        "sha256": "675aff6da30b1e80f3c9131b54f7f44d82bce39e952998702aff973f4bd31d64"
+      },
+      "observed_methods": 14,
+      "whole_source_inventory_current_mismatches": [
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "MANIFEST.in",
+        "dev/_process_viewer_browser.py",
+        "dev/check_process_assets.py",
+        "dev/check_process_viewer.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "process_graph_read",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_process_graph_read.py"
+      ],
+      "UTC": "2026-12-11T10:07:49.327856+00:00",
+      "UTC_end": "2026-12-11T10:07:59.099506+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/process_graph_read-20261211T100642466713Z.log",
+      "raw_bytes": 4921,
+      "raw_sha256": "43bd6206b9773663fe93341f317da15099407b384b30f14dae76da8b58db2038",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/process_graph_read-20261211T100642466713Z.log",
+      "projection_sha256": "43bd6206b9773663fe93341f317da15099407b384b30f14dae76da8b58db2038",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T100642466713Z.json",
+        "bytes": 100386,
+        "sha256": "675aff6da30b1e80f3c9131b54f7f44d82bce39e952998702aff973f4bd31d64"
+      },
+      "observed_methods": 23,
+      "whole_source_inventory_current_mismatches": [
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "MANIFEST.in",
+        "dev/_process_viewer_browser.py",
+        "dev/check_process_assets.py",
+        "dev/check_process_viewer.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "process_disclosure",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_process_disclosure.py"
+      ],
+      "UTC": "2026-12-11T10:07:59.109143+00:00",
+      "UTC_end": "2026-12-11T10:08:31.999386+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/process_disclosure-20261211T100642466713Z.log",
+      "raw_bytes": 9798,
+      "raw_sha256": "9e2d2d67fad00643c8b425d39b9cb8e71599ebf43ddd86dc8e4ef3dd06eecfaa",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/process_disclosure-20261211T100642466713Z.log",
+      "projection_sha256": "9e2d2d67fad00643c8b425d39b9cb8e71599ebf43ddd86dc8e4ef3dd06eecfaa",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T100642466713Z.json",
+        "bytes": 100386,
+        "sha256": "675aff6da30b1e80f3c9131b54f7f44d82bce39e952998702aff973f4bd31d64"
+      },
+      "observed_methods": 48,
+      "whole_source_inventory_current_mismatches": [
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "MANIFEST.in",
+        "dev/_process_viewer_browser.py",
+        "dev/check_process_assets.py",
+        "dev/check_process_viewer.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "process_plan",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_process_plan.py"
+      ],
+      "UTC": "2026-12-11T10:08:32.008516+00:00",
+      "UTC_end": "2026-12-11T10:09:08.629119+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/process_plan-20261211T100642466713Z.log",
+      "raw_bytes": 1567,
+      "raw_sha256": "864078eb7dca088fc05cccbdb6f4429c44996dd338ce4bb01d95f8d9a2e9cd88",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/process_plan-20261211T100642466713Z.log",
+      "projection_sha256": "864078eb7dca088fc05cccbdb6f4429c44996dd338ce4bb01d95f8d9a2e9cd88",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T100642466713Z.json",
+        "bytes": 100386,
+        "sha256": "675aff6da30b1e80f3c9131b54f7f44d82bce39e952998702aff973f4bd31d64"
+      },
+      "observed_methods": 8,
+      "whole_source_inventory_current_mismatches": [
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "MANIFEST.in",
+        "dev/_process_viewer_browser.py",
+        "dev/check_process_assets.py",
+        "dev/check_process_viewer.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "process_interaction",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_process_interaction.py"
+      ],
+      "UTC": "2026-12-11T10:09:08.639728+00:00",
+      "UTC_end": "2026-12-11T10:09:11.957833+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/process_interaction-20261211T100642466713Z.log",
+      "raw_bytes": 1539,
+      "raw_sha256": "2c14b9b2c66c259e4a2a095895bbad151e6bc3fdf382581d39cf35d22f1f7071",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/process_interaction-20261211T100642466713Z.log",
+      "projection_sha256": "2c14b9b2c66c259e4a2a095895bbad151e6bc3fdf382581d39cf35d22f1f7071",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T100642466713Z.json",
+        "bytes": 100386,
+        "sha256": "675aff6da30b1e80f3c9131b54f7f44d82bce39e952998702aff973f4bd31d64"
+      },
+      "observed_methods": 7,
+      "whole_source_inventory_current_mismatches": [
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "MANIFEST.in",
+        "dev/_process_viewer_browser.py",
+        "dev/check_process_assets.py",
+        "dev/check_process_viewer.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "process_work",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_process_work.py"
+      ],
+      "UTC": "2026-12-11T10:09:11.967391+00:00",
+      "UTC_end": "2026-12-11T10:09:17.067629+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/process_work-20261211T100642466713Z.log",
+      "raw_bytes": 1679,
+      "raw_sha256": "f2bcc6df8abcecfe53b76425371ded7ebcad61d4551994073dcc6c6a7cddcd46",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/process_work-20261211T100642466713Z.log",
+      "projection_sha256": "f2bcc6df8abcecfe53b76425371ded7ebcad61d4551994073dcc6c6a7cddcd46",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T100642466713Z.json",
+        "bytes": 100386,
+        "sha256": "675aff6da30b1e80f3c9131b54f7f44d82bce39e952998702aff973f4bd31d64"
+      },
+      "observed_methods": 9,
+      "whole_source_inventory_current_mismatches": [
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "MANIFEST.in",
+        "dev/_process_viewer_browser.py",
+        "dev/check_process_assets.py",
+        "dev/check_process_viewer.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "documents",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_documents.py"
+      ],
+      "UTC": "2026-12-11T10:09:17.079720+00:00",
+      "UTC_end": "2026-12-11T10:09:21.862368+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/documents-20261211T100642466713Z.log",
+      "raw_bytes": 2068,
+      "raw_sha256": "4fafe2bf5edaa52af5c87de7c7f91e9e68709ad73da2ea77c50920caf9d2464d",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/documents-20261211T100642466713Z.log",
+      "projection_sha256": "4fafe2bf5edaa52af5c87de7c7f91e9e68709ad73da2ea77c50920caf9d2464d",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T100642466713Z.json",
+        "bytes": 100386,
+        "sha256": "675aff6da30b1e80f3c9131b54f7f44d82bce39e952998702aff973f4bd31d64"
+      },
+      "observed_methods": 11,
+      "whole_source_inventory_current_mismatches": [
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "MANIFEST.in",
+        "dev/_process_viewer_browser.py",
+        "dev/check_process_assets.py",
+        "dev/check_process_viewer.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "cli",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_cli.py"
+      ],
+      "UTC": "2026-12-11T10:09:21.871537+00:00",
+      "UTC_end": "2026-12-11T10:09:45.671623+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/cli-20261211T100642466713Z.log",
+      "raw_bytes": 3132,
+      "raw_sha256": "b09157507b0c9820abca6b3dc3b0224ed2a7ff43131c6616c4f73f3c26e53a45",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/cli-20261211T100642466713Z.log",
+      "projection_sha256": "b09157507b0c9820abca6b3dc3b0224ed2a7ff43131c6616c4f73f3c26e53a45",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T100642466713Z.json",
+        "bytes": 100386,
+        "sha256": "675aff6da30b1e80f3c9131b54f7f44d82bce39e952998702aff973f4bd31d64"
+      },
+      "observed_methods": 18,
+      "whole_source_inventory_current_mismatches": [
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "MANIFEST.in",
+        "dev/_process_viewer_browser.py",
+        "dev/check_process_assets.py",
+        "dev/check_process_viewer.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "maintenance",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_maintenance.py"
+      ],
+      "UTC": "2026-12-11T10:09:45.681150+00:00",
+      "UTC_end": "2026-12-11T10:09:57.113699+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/maintenance-20261211T100642466713Z.log",
+      "raw_bytes": 2816,
+      "raw_sha256": "7bf30ece59d152e8997b5640b168610daf95eb8f08fbe2308bf7f20a6f923caa",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/maintenance-20261211T100642466713Z.log",
+      "projection_sha256": "7bf30ece59d152e8997b5640b168610daf95eb8f08fbe2308bf7f20a6f923caa",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T100642466713Z.json",
+        "bytes": 100386,
+        "sha256": "675aff6da30b1e80f3c9131b54f7f44d82bce39e952998702aff973f4bd31d64"
+      },
+      "observed_methods": 15,
+      "whole_source_inventory_current_mismatches": [
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "MANIFEST.in",
+        "dev/_process_viewer_browser.py",
+        "dev/check_process_assets.py",
+        "dev/check_process_viewer.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "process_contracts",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_process_contracts.py"
+      ],
+      "UTC": "2026-12-11T10:09:57.123517+00:00",
+      "UTC_end": "2026-12-11T10:10:01.391947+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/process_contracts-20261211T100642466713Z.log",
+      "raw_bytes": 3611,
+      "raw_sha256": "a6dd7136a100e7f7faa4f4b6361297249617670ebbe388c933e87b2572c1a1fe",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/process_contracts-20261211T100642466713Z.log",
+      "projection_sha256": "a6dd7136a100e7f7faa4f4b6361297249617670ebbe388c933e87b2572c1a1fe",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T100642466713Z.json",
+        "bytes": 100386,
+        "sha256": "675aff6da30b1e80f3c9131b54f7f44d82bce39e952998702aff973f4bd31d64"
+      },
+      "observed_methods": 18,
+      "whole_source_inventory_current_mismatches": [
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "MANIFEST.in",
+        "dev/_process_viewer_browser.py",
+        "dev/check_process_assets.py",
+        "dev/check_process_viewer.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "receipt_golden",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_receipt_golden.py"
+      ],
+      "UTC": "2026-12-11T10:10:01.401780+00:00",
+      "UTC_end": "2026-12-11T10:10:03.118869+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/receipt_golden-20261211T100642466713Z.log",
+      "raw_bytes": 661,
+      "raw_sha256": "23586535f3a5af3fbaa91b11e1e9316b44e074bec11f07420a88873f373bc261",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/receipt_golden-20261211T100642466713Z.log",
+      "projection_sha256": "23586535f3a5af3fbaa91b11e1e9316b44e074bec11f07420a88873f373bc261",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T100642466713Z.json",
+        "bytes": 100386,
+        "sha256": "675aff6da30b1e80f3c9131b54f7f44d82bce39e952998702aff973f4bd31d64"
+      },
+      "observed_methods": 3,
+      "whole_source_inventory_current_mismatches": [
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "MANIFEST.in",
+        "dev/_process_viewer_browser.py",
+        "dev/check_process_assets.py",
+        "dev/check_process_viewer.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "workflow",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "dev/tests",
+        ".",
+        "test_process_workflow.py"
+      ],
+      "UTC": "2026-12-11T10:10:03.128958+00:00",
+      "UTC_end": "2026-12-11T10:10:03.825906+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/workflow-20261211T100642466713Z.log",
+      "raw_bytes": 1965,
+      "raw_sha256": "9e7ce70342c9e289d8e776e4645e87917f60f1b75c2cb97780fdf53e002bc7b4",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/workflow-20261211T100642466713Z.log",
+      "projection_sha256": "9e7ce70342c9e289d8e776e4645e87917f60f1b75c2cb97780fdf53e002bc7b4",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T100642466713Z.json",
+        "bytes": 100386,
+        "sha256": "675aff6da30b1e80f3c9131b54f7f44d82bce39e952998702aff973f4bd31d64"
+      },
+      "observed_methods": 11,
+      "whole_source_inventory_current_mismatches": [
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "MANIFEST.in",
+        "dev/_process_viewer_browser.py",
+        "dev/check_process_assets.py",
+        "dev/check_process_viewer.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "browser",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "dev/check_process_viewer.py",
+        "--root",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/browser-r4",
+        "--browser-python",
+        ".evaluation/kernel-process/afkg-20261209/browser-tool-env/bin/python",
+        "--browser-cache",
+        ".evaluation/kernel-process/afkg-20261209/browser-cache",
+        "--browser",
+        ".evaluation/kernel-process/afkg-20261209/browser-cache/chromium_headless_shell-1228/chrome-linux/headless_shell"
+      ],
+      "UTC": "2026-12-11T10:10:03.835458+00:00",
+      "UTC_end": "2026-12-11T10:10:34.950302+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/browser-20261211T100642466713Z.log",
+      "raw_bytes": 79,
+      "raw_sha256": "a8827245d1ee0e65567c0791e70b17d22be5b28b782dde365b4ec9eac537e752",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/browser-20261211T100642466713Z.log",
+      "projection_sha256": "a8827245d1ee0e65567c0791e70b17d22be5b28b782dde365b4ec9eac537e752",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T100642466713Z.json",
+        "bytes": 100386,
+        "sha256": "675aff6da30b1e80f3c9131b54f7f44d82bce39e952998702aff973f4bd31d64"
+      },
+      "observed_methods": null,
+      "whole_source_inventory_current_mismatches": [
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "MANIFEST.in",
+        "dev/_process_viewer_browser.py",
+        "dev/check_process_assets.py",
+        "dev/check_process_viewer.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "ruff",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "skills/fairy/scripts/astrofairy/_graph.py",
+        "skills/fairy/scripts/astrofairy/_cli.py",
+        "skills/fairy/scripts/astrofairy/__init__.py",
+        "skills/fairy/scripts/astrofairy/_presentation.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/_viewer_runtime.py",
+        "skills/fairy/scripts/astrofairy/tests/_viewer_support.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_lifecycle.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "dev/check_process_viewer.py",
+        "dev/_process_viewer_browser.py",
+        "dev/check_process_assets.py",
+        "dev/tests/test_process_viewer_tools.py"
+      ],
+      "UTC": "2026-12-11T10:15:28.906811+00:00",
+      "UTC_end": "2026-12-11T10:15:28.978109+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/ruff-20261211T101528877042Z.log",
+      "raw_bytes": 19,
+      "raw_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/ruff-20261211T101528877042Z.log",
+      "projection_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T101528877042Z.json",
+        "bytes": 90137,
+        "sha256": "29e26c9f7116d00597e46248e76c84603a1408bc342ff82d2ce1a592610df1bf"
+      },
+      "observed_methods": null,
+      "whole_source_inventory_current_mismatches": [
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        "README.md",
+        "README.zh-CN.md",
+        "docs/guides/architecture.md",
+        "docs/guides/operation.md",
+        "skills/fairy/SKILL.md",
+        "skills/fairy/references/host.md",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "format",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "skills/fairy/scripts/astrofairy/_graph.py",
+        "skills/fairy/scripts/astrofairy/_cli.py",
+        "skills/fairy/scripts/astrofairy/__init__.py",
+        "skills/fairy/scripts/astrofairy/_presentation.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/_viewer_runtime.py",
+        "skills/fairy/scripts/astrofairy/tests/_viewer_support.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_lifecycle.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "dev/check_process_viewer.py",
+        "dev/_process_viewer_browser.py",
+        "dev/check_process_assets.py",
+        "dev/tests/test_process_viewer_tools.py"
+      ],
+      "UTC": "2026-12-11T10:15:28.979579+00:00",
+      "UTC_end": "2026-12-11T10:15:29.031360+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/format-20261211T101528877042Z.log",
+      "raw_bytes": 27,
+      "raw_sha256": "2afb1c293434bc55d84b35d54454a0bf9aa84e41cda426817a5c6693d432e37a",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/format-20261211T101528877042Z.log",
+      "projection_sha256": "2afb1c293434bc55d84b35d54454a0bf9aa84e41cda426817a5c6693d432e37a",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T101528877042Z.json",
+        "bytes": 90137,
+        "sha256": "29e26c9f7116d00597e46248e76c84603a1408bc342ff82d2ce1a592610df1bf"
+      },
+      "observed_methods": null,
+      "whole_source_inventory_current_mismatches": [
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        "README.md",
+        "README.zh-CN.md",
+        "docs/guides/architecture.md",
+        "docs/guides/operation.md",
+        "skills/fairy/SKILL.md",
+        "skills/fairy/references/host.md",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "mypy",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "mypy",
+        "--cache-dir",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/mypy-cache"
+      ],
+      "UTC": "2026-12-11T10:15:29.032807+00:00",
+      "UTC_end": "2026-12-11T10:15:29.341169+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/mypy-20261211T101528877042Z.log",
+      "raw_bytes": 44,
+      "raw_sha256": "d65cae0083d77ec23a4483dfe03fa5cbfde2ebbad3bc4205bfa20ae5ff3edceb",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/mypy-20261211T101528877042Z.log",
+      "projection_sha256": "d65cae0083d77ec23a4483dfe03fa5cbfde2ebbad3bc4205bfa20ae5ff3edceb",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T101528877042Z.json",
+        "bytes": 90137,
+        "sha256": "29e26c9f7116d00597e46248e76c84603a1408bc342ff82d2ce1a592610df1bf"
+      },
+      "observed_methods": null,
+      "whole_source_inventory_current_mismatches": [
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        "README.md",
+        "README.zh-CN.md",
+        "docs/guides/architecture.md",
+        "docs/guides/operation.md",
+        "skills/fairy/SKILL.md",
+        "skills/fairy/references/host.md",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "viewer_tools",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "dev/tests",
+        ".",
+        "test_process_viewer_tools.py"
+      ],
+      "UTC": "2026-12-11T10:15:29.342693+00:00",
+      "UTC_end": "2026-12-11T10:15:29.857752+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/viewer_tools-20261211T101528877042Z.log",
+      "raw_bytes": 1092,
+      "raw_sha256": "622b5eef2d29e74a69cf06e49618313bc48e6ff1fd88d01253217172bd7c5715",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/viewer_tools-20261211T101528877042Z.log",
+      "projection_sha256": "622b5eef2d29e74a69cf06e49618313bc48e6ff1fd88d01253217172bd7c5715",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T101528877042Z.json",
+        "bytes": 90137,
+        "sha256": "29e26c9f7116d00597e46248e76c84603a1408bc342ff82d2ce1a592610df1bf"
+      },
+      "observed_methods": 5,
+      "whole_source_inventory_current_mismatches": [
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        "README.md",
+        "README.zh-CN.md",
+        "docs/guides/architecture.md",
+        "docs/guides/operation.md",
+        "skills/fairy/SKILL.md",
+        "skills/fairy/references/host.md",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "browser",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "dev/check_process_viewer.py",
+        "--python",
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "--browser-python",
+        ".evaluation/kernel-process/afkg-20261209/browser-tool-env/bin/python",
+        "--browser-cache",
+        ".evaluation/kernel-process/afkg-20261209/browser-cache",
+        "--home",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/browser-r5/home",
+        "--out",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/browser-r5"
+      ],
+      "UTC": "2026-12-11T10:15:29.867601+00:00",
+      "UTC_end": "2026-12-11T10:16:00.352764+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/browser-20261211T101528877042Z.log",
+      "raw_bytes": 79,
+      "raw_sha256": "a8827245d1ee0e65567c0791e70b17d22be5b28b782dde365b4ec9eac537e752",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/browser-20261211T101528877042Z.log",
+      "projection_sha256": "a8827245d1ee0e65567c0791e70b17d22be5b28b782dde365b4ec9eac537e752",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T101528877042Z.json",
+        "bytes": 90137,
+        "sha256": "29e26c9f7116d00597e46248e76c84603a1408bc342ff82d2ce1a592610df1bf"
+      },
+      "observed_methods": null,
+      "whole_source_inventory_current_mismatches": [
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        "README.md",
+        "README.zh-CN.md",
+        "docs/guides/architecture.md",
+        "docs/guides/operation.md",
+        "skills/fairy/SKILL.md",
+        "skills/fairy/references/host.md",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "metadata",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "dev/sync_metadata.py",
+        "--check"
+      ],
+      "UTC": "2026-12-11T10:25:16.329975+00:00",
+      "UTC_end": "2026-12-11T10:25:16.403817+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/metadata-20261211T102516299724Z.log",
+      "raw_bytes": 30,
+      "raw_sha256": "d456aae7db7c297e5507c3c5220ac40d8aab28e6b106fe2494737888b515b0da",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/metadata-20261211T102516299724Z.log",
+      "projection_sha256": "d456aae7db7c297e5507c3c5220ac40d8aab28e6b106fe2494737888b515b0da",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T102516299724Z.json",
+        "bytes": 86473,
+        "sha256": "b0fa977608edbb80b3ca41961857044e7b46a5142193a38addef3c8729e68e2c"
+      },
+      "observed_methods": null,
+      "whole_source_inventory_current_mismatches": [
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "assets",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "dev/check_process_assets.py"
+      ],
+      "UTC": "2026-12-11T10:25:16.405364+00:00",
+      "UTC_end": "2026-12-11T10:25:16.534532+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/assets-20261211T102516299724Z.log",
+      "raw_bytes": 88,
+      "raw_sha256": "a505a3cefcc9cf21c49f0a233c1307246ac32fbffc872808beaed7c3e95db801",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/assets-20261211T102516299724Z.log",
+      "projection_sha256": "a505a3cefcc9cf21c49f0a233c1307246ac32fbffc872808beaed7c3e95db801",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T102516299724Z.json",
+        "bytes": 86473,
+        "sha256": "b0fa977608edbb80b3ca41961857044e7b46a5142193a38addef3c8729e68e2c"
+      },
+      "observed_methods": null,
+      "whole_source_inventory_current_mismatches": [
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "workflow",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "dev/tests",
+        ".",
+        "test_process_workflow.py"
+      ],
+      "UTC": "2026-12-11T10:25:16.536612+00:00",
+      "UTC_end": "2026-12-11T10:25:17.179437+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/workflow-20261211T102516299724Z.log",
+      "raw_bytes": 1965,
+      "raw_sha256": "5fa93050bb16171842085f52f64f6c7be688836589bb0a4f435de02cb576eef7",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/workflow-20261211T102516299724Z.log",
+      "projection_sha256": "5fa93050bb16171842085f52f64f6c7be688836589bb0a4f435de02cb576eef7",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T102516299724Z.json",
+        "bytes": 86473,
+        "sha256": "b0fa977608edbb80b3ca41961857044e7b46a5142193a38addef3c8729e68e2c"
+      },
+      "observed_methods": 11,
+      "whole_source_inventory_current_mismatches": [
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "ruff",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "skills/fairy/scripts/astrofairy/_graph.py",
+        "skills/fairy/scripts/astrofairy/_cli.py",
+        "skills/fairy/scripts/astrofairy/__init__.py",
+        "skills/fairy/scripts/astrofairy/_presentation.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/_viewer_runtime.py",
+        "skills/fairy/scripts/astrofairy/tests/_viewer_support.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_lifecycle.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "dev/check_process_viewer.py",
+        "dev/_process_viewer_browser.py",
+        "dev/check_process_assets.py",
+        "dev/tests/test_process_viewer_tools.py"
+      ],
+      "UTC": "2026-12-11T10:42:57.562876+00:00",
+      "UTC_end": "2026-12-11T10:42:57.631646+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/ruff-20261211T104257531106Z.log",
+      "raw_bytes": 19,
+      "raw_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/ruff-20261211T104257531106Z.log",
+      "projection_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T104257531106Z.json",
+        "bytes": 96406,
+        "sha256": "6852c049299e8e8808a15caa20d7be79032b1fb25509bdb260b80df7f7e17f3d"
+      },
+      "observed_methods": null,
+      "whole_source_inventory_current_mismatches": [
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "format",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "skills/fairy/scripts/astrofairy/_graph.py",
+        "skills/fairy/scripts/astrofairy/_cli.py",
+        "skills/fairy/scripts/astrofairy/__init__.py",
+        "skills/fairy/scripts/astrofairy/_presentation.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/_viewer_runtime.py",
+        "skills/fairy/scripts/astrofairy/tests/_viewer_support.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_lifecycle.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "dev/check_process_viewer.py",
+        "dev/_process_viewer_browser.py",
+        "dev/check_process_assets.py",
+        "dev/tests/test_process_viewer_tools.py"
+      ],
+      "UTC": "2026-12-11T10:42:57.634611+00:00",
+      "UTC_end": "2026-12-11T10:42:57.688675+00:00",
+      "exit": 1,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/format-20261211T104257531106Z.log",
+      "raw_bytes": 626,
+      "raw_sha256": "a94311ac73b37b6add228af45763fe8f5fe6ab4ac08494967742d3dfc94261f3",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/format-20261211T104257531106Z.log",
+      "projection_sha256": "a94311ac73b37b6add228af45763fe8f5fe6ab4ac08494967742d3dfc94261f3",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T104257531106Z.json",
+        "bytes": 96406,
+        "sha256": "6852c049299e8e8808a15caa20d7be79032b1fb25509bdb260b80df7f7e17f3d"
+      },
+      "observed_methods": null,
+      "whole_source_inventory_current_mismatches": [
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "mypy",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "mypy",
+        "--cache-dir",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/mypy-cache"
+      ],
+      "UTC": "2026-12-11T10:42:57.691075+00:00",
+      "UTC_end": "2026-12-11T10:42:58.730516+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/mypy-20261211T104257531106Z.log",
+      "raw_bytes": 44,
+      "raw_sha256": "d65cae0083d77ec23a4483dfe03fa5cbfde2ebbad3bc4205bfa20ae5ff3edceb",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/mypy-20261211T104257531106Z.log",
+      "projection_sha256": "d65cae0083d77ec23a4483dfe03fa5cbfde2ebbad3bc4205bfa20ae5ff3edceb",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T104257531106Z.json",
+        "bytes": 96406,
+        "sha256": "6852c049299e8e8808a15caa20d7be79032b1fb25509bdb260b80df7f7e17f3d"
+      },
+      "observed_methods": null,
+      "whole_source_inventory_current_mismatches": [
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "process_viewer_http",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_process_viewer_http.py"
+      ],
+      "UTC": "2026-12-11T10:42:58.733728+00:00",
+      "UTC_end": "2026-12-11T10:43:44.438605+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/process_viewer_http-20261211T104257531106Z.log",
+      "raw_bytes": 3720,
+      "raw_sha256": "c83d9f071ebb287f9c5d606844d74e2049d1fd1ae5fec4a612d1c3a87f5a5535",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/process_viewer_http-20261211T104257531106Z.log",
+      "projection_sha256": "c83d9f071ebb287f9c5d606844d74e2049d1fd1ae5fec4a612d1c3a87f5a5535",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T104257531106Z.json",
+        "bytes": 96406,
+        "sha256": "6852c049299e8e8808a15caa20d7be79032b1fb25509bdb260b80df7f7e17f3d"
+      },
+      "observed_methods": 17,
+      "whole_source_inventory_current_mismatches": [
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "documents",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_documents.py"
+      ],
+      "UTC": "2026-12-11T10:43:44.448532+00:00",
+      "UTC_end": "2026-12-11T10:43:48.999911+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/documents-20261211T104257531106Z.log",
+      "raw_bytes": 2068,
+      "raw_sha256": "e91803aa86acc381752a6d86bdce8dc1b5a4b2b444420772e33030331577d323",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/documents-20261211T104257531106Z.log",
+      "projection_sha256": "e91803aa86acc381752a6d86bdce8dc1b5a4b2b444420772e33030331577d323",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T104257531106Z.json",
+        "bytes": 96406,
+        "sha256": "6852c049299e8e8808a15caa20d7be79032b1fb25509bdb260b80df7f7e17f3d"
+      },
+      "observed_methods": 11,
+      "whole_source_inventory_current_mismatches": [
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "process_graph_read",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_process_graph_read.py"
+      ],
+      "UTC": "2026-12-11T10:43:49.009370+00:00",
+      "UTC_end": "2026-12-11T10:43:58.702669+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/process_graph_read-20261211T104257531106Z.log",
+      "raw_bytes": 4921,
+      "raw_sha256": "8b6253ac83b8ee97316b2eca5d55969ed854d9a85853dd64ae5dfe513fa7d401",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/process_graph_read-20261211T104257531106Z.log",
+      "projection_sha256": "8b6253ac83b8ee97316b2eca5d55969ed854d9a85853dd64ae5dfe513fa7d401",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T104257531106Z.json",
+        "bytes": 96406,
+        "sha256": "6852c049299e8e8808a15caa20d7be79032b1fb25509bdb260b80df7f7e17f3d"
+      },
+      "observed_methods": 23,
+      "whole_source_inventory_current_mismatches": [
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "process_viewer_lifecycle",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_process_viewer_lifecycle.py"
+      ],
+      "UTC": "2026-12-11T10:43:58.713745+00:00",
+      "UTC_end": "2026-12-11T10:44:21.915321+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/process_viewer_lifecycle-20261211T104257531106Z.log",
+      "raw_bytes": 3142,
+      "raw_sha256": "f4983de936a104c040f7607b9f92c2ad2edfe137b7329a7cc41f4f425c8410c9",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/process_viewer_lifecycle-20261211T104257531106Z.log",
+      "projection_sha256": "f4983de936a104c040f7607b9f92c2ad2edfe137b7329a7cc41f4f425c8410c9",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T104257531106Z.json",
+        "bytes": 96406,
+        "sha256": "6852c049299e8e8808a15caa20d7be79032b1fb25509bdb260b80df7f7e17f3d"
+      },
+      "observed_methods": 14,
+      "whole_source_inventory_current_mismatches": [
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "viewer_tools",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "dev/tests",
+        ".",
+        "test_process_viewer_tools.py"
+      ],
+      "UTC": "2026-12-11T10:44:21.924216+00:00",
+      "UTC_end": "2026-12-11T10:44:22.427467+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/viewer_tools-20261211T104257531106Z.log",
+      "raw_bytes": 1092,
+      "raw_sha256": "48bfdaa8fd53d404d1c07b9f090e82cb2d336f2a98ca08345a37abd39a8c09fb",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/viewer_tools-20261211T104257531106Z.log",
+      "projection_sha256": "48bfdaa8fd53d404d1c07b9f090e82cb2d336f2a98ca08345a37abd39a8c09fb",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T104257531106Z.json",
+        "bytes": 96406,
+        "sha256": "6852c049299e8e8808a15caa20d7be79032b1fb25509bdb260b80df7f7e17f3d"
+      },
+      "observed_methods": 5,
+      "whole_source_inventory_current_mismatches": [
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "browser",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "dev/check_process_viewer.py",
+        "--python",
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "--browser-python",
+        ".evaluation/kernel-process/afkg-20261209/browser-tool-env/bin/python",
+        "--browser-cache",
+        ".evaluation/kernel-process/afkg-20261209/browser-cache",
+        "--home",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/browser-r6/home",
+        "--out",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/browser-r6"
+      ],
+      "UTC": "2026-12-11T10:44:22.437263+00:00",
+      "UTC_end": "2026-12-11T10:44:53.276242+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/browser-20261211T104257531106Z.log",
+      "raw_bytes": 79,
+      "raw_sha256": "a8827245d1ee0e65567c0791e70b17d22be5b28b782dde365b4ec9eac537e752",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/browser-20261211T104257531106Z.log",
+      "projection_sha256": "a8827245d1ee0e65567c0791e70b17d22be5b28b782dde365b4ec9eac537e752",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T104257531106Z.json",
+        "bytes": 96406,
+        "sha256": "6852c049299e8e8808a15caa20d7be79032b1fb25509bdb260b80df7f7e17f3d"
+      },
+      "observed_methods": null,
+      "whole_source_inventory_current_mismatches": [
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "metadata",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "dev/sync_metadata.py",
+        "--check"
+      ],
+      "UTC": "2026-12-11T10:44:53.285885+00:00",
+      "UTC_end": "2026-12-11T10:44:53.348649+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/metadata-20261211T104257531106Z.log",
+      "raw_bytes": 30,
+      "raw_sha256": "d456aae7db7c297e5507c3c5220ac40d8aab28e6b106fe2494737888b515b0da",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/metadata-20261211T104257531106Z.log",
+      "projection_sha256": "d456aae7db7c297e5507c3c5220ac40d8aab28e6b106fe2494737888b515b0da",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T104257531106Z.json",
+        "bytes": 96406,
+        "sha256": "6852c049299e8e8808a15caa20d7be79032b1fb25509bdb260b80df7f7e17f3d"
+      },
+      "observed_methods": null,
+      "whole_source_inventory_current_mismatches": [
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "assets",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "dev/check_process_assets.py"
+      ],
+      "UTC": "2026-12-11T10:44:53.359546+00:00",
+      "UTC_end": "2026-12-11T10:44:53.495494+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/assets-20261211T104257531106Z.log",
+      "raw_bytes": 88,
+      "raw_sha256": "a505a3cefcc9cf21c49f0a233c1307246ac32fbffc872808beaed7c3e95db801",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/assets-20261211T104257531106Z.log",
+      "projection_sha256": "a505a3cefcc9cf21c49f0a233c1307246ac32fbffc872808beaed7c3e95db801",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T104257531106Z.json",
+        "bytes": 96406,
+        "sha256": "6852c049299e8e8808a15caa20d7be79032b1fb25509bdb260b80df7f7e17f3d"
+      },
+      "observed_methods": null,
+      "whole_source_inventory_current_mismatches": [
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "lock",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "dev/lock_dependencies.py",
+        "--check"
+      ],
+      "UTC": "2026-12-11T10:44:53.505276+00:00",
+      "UTC_end": "2026-12-11T10:44:54.190154+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/lock-20261211T104257531106Z.log",
+      "raw_bytes": 98,
+      "raw_sha256": "56e2ee59020dd970e658538bab5f1ac98208a2921667ed3e1beaee3559538841",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/lock-20261211T104257531106Z.log",
+      "projection_sha256": "56e2ee59020dd970e658538bab5f1ac98208a2921667ed3e1beaee3559538841",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T104257531106Z.json",
+        "bytes": 96406,
+        "sha256": "6852c049299e8e8808a15caa20d7be79032b1fb25509bdb260b80df7f7e17f3d"
+      },
+      "observed_methods": null,
+      "whole_source_inventory_current_mismatches": [
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    },
+    {
+      "name": "ruff",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "skills/fairy/scripts/astrofairy/_graph.py",
+        "skills/fairy/scripts/astrofairy/_cli.py",
+        "skills/fairy/scripts/astrofairy/__init__.py",
+        "skills/fairy/scripts/astrofairy/_presentation.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/_viewer_runtime.py",
+        "skills/fairy/scripts/astrofairy/tests/_viewer_support.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_lifecycle.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "dev/check_process_viewer.py",
+        "dev/_process_viewer_browser.py",
+        "dev/check_process_assets.py",
+        "dev/tests/test_process_viewer_tools.py"
+      ],
+      "UTC": "2026-12-11T10:45:10.038990+00:00",
+      "UTC_end": "2026-12-11T10:45:10.102226+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/ruff-20261211T104510008814Z.log",
+      "raw_bytes": 19,
+      "raw_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/ruff-20261211T104510008814Z.log",
+      "projection_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T104510008814Z.json",
+        "bytes": 89371,
+        "sha256": "16590147aada4e0d2695f0ff2be2ac97cfc5e1ae17dd1cd34284307c99270aed"
+      },
+      "observed_methods": null,
+      "whole_source_inventory_current_mismatches": []
+    },
+    {
+      "name": "format",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "skills/fairy/scripts/astrofairy/_graph.py",
+        "skills/fairy/scripts/astrofairy/_cli.py",
+        "skills/fairy/scripts/astrofairy/__init__.py",
+        "skills/fairy/scripts/astrofairy/_presentation.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/_viewer_runtime.py",
+        "skills/fairy/scripts/astrofairy/tests/_viewer_support.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_lifecycle.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "dev/check_process_viewer.py",
+        "dev/_process_viewer_browser.py",
+        "dev/check_process_assets.py",
+        "dev/tests/test_process_viewer_tools.py"
+      ],
+      "UTC": "2026-12-11T10:45:10.103686+00:00",
+      "UTC_end": "2026-12-11T10:45:10.167098+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/format-20261211T104510008814Z.log",
+      "raw_bytes": 27,
+      "raw_sha256": "2afb1c293434bc55d84b35d54454a0bf9aa84e41cda426817a5c6693d432e37a",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/format-20261211T104510008814Z.log",
+      "projection_sha256": "2afb1c293434bc55d84b35d54454a0bf9aa84e41cda426817a5c6693d432e37a",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T104510008814Z.json",
+        "bytes": 89371,
+        "sha256": "16590147aada4e0d2695f0ff2be2ac97cfc5e1ae17dd1cd34284307c99270aed"
+      },
+      "observed_methods": null,
+      "whole_source_inventory_current_mismatches": []
+    },
+    {
+      "name": "mypy",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "mypy",
+        "--cache-dir",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/mypy-cache"
+      ],
+      "UTC": "2026-12-11T10:45:10.169398+00:00",
+      "UTC_end": "2026-12-11T10:45:10.461644+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/mypy-20261211T104510008814Z.log",
+      "raw_bytes": 44,
+      "raw_sha256": "d65cae0083d77ec23a4483dfe03fa5cbfde2ebbad3bc4205bfa20ae5ff3edceb",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/mypy-20261211T104510008814Z.log",
+      "projection_sha256": "d65cae0083d77ec23a4483dfe03fa5cbfde2ebbad3bc4205bfa20ae5ff3edceb",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T104510008814Z.json",
+        "bytes": 89371,
+        "sha256": "16590147aada4e0d2695f0ff2be2ac97cfc5e1ae17dd1cd34284307c99270aed"
+      },
+      "observed_methods": null,
+      "whole_source_inventory_current_mismatches": []
+    },
+    {
+      "name": "process_viewer_http",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_process_viewer_http.py"
+      ],
+      "UTC": "2026-12-11T10:45:10.464041+00:00",
+      "UTC_end": "2026-12-11T10:45:56.099375+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/process_viewer_http-20261211T104510008814Z.log",
+      "raw_bytes": 3720,
+      "raw_sha256": "955a861811b166332818fcda7fc58aa651447acf8d7beda12a21dfd35451e531",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/process_viewer_http-20261211T104510008814Z.log",
+      "projection_sha256": "955a861811b166332818fcda7fc58aa651447acf8d7beda12a21dfd35451e531",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T104510008814Z.json",
+        "bytes": 89371,
+        "sha256": "16590147aada4e0d2695f0ff2be2ac97cfc5e1ae17dd1cd34284307c99270aed"
+      },
+      "observed_methods": 17,
+      "whole_source_inventory_current_mismatches": []
+    },
+    {
+      "name": "idle_native",
+      "argv": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/idle_native.py"
+      ],
+      "UTC": "2026-12-11T10:06:42.502807+00:00",
+      "UTC_end": "2026-12-11T10:12:16.181973+00:00",
+      "exit": 0,
+      "raw": ".evaluation/kernel-process/afkg-disclosure-s5-next/idle_native-20261211T100642466309Z.log",
+      "raw_bytes": 856,
+      "raw_sha256": "7bce55b69b2a7a0eabdf08c580854bd9d3f2b7ba589172bf65e3732e949c0612",
+      "projection": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/idle_native-20261211T100642466309Z.log",
+      "projection_sha256": "7bce55b69b2a7a0eabdf08c580854bd9d3f2b7ba589172bf65e3732e949c0612",
+      "receipt": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s5/checks-20261211T100642466309Z.json",
+        "bytes": 82291,
+        "sha256": "fa03374a4c35db2c8632ef32780ff573c1685d19ab7ff50a0dfd85298403f890"
+      },
+      "observed_methods": null,
+      "whole_source_inventory_current_mismatches": [
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/run_checks.py",
+        ".evaluation/kernel-process/afkg-disclosure-s5-next/test_runner.py",
+        "MANIFEST.in",
+        "dev/_process_viewer_browser.py",
+        "dev/check_process_assets.py",
+        "dev/check_process_viewer.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_viewer.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py"
+      ]
+    }
+  ],
+  "unique_pass_method_names_across_selected_runs": 207,
+  "all_current_complete_suite": false,
+  "limits": "Unique methods across selected actual runs are not a single current-source complete suite. Each source inventory/raw/UTC/argv/env remains in its actual receipt. Parent counts are not supplied to verifier. Earlier failed/partial receipts remain separately indexed."
+}

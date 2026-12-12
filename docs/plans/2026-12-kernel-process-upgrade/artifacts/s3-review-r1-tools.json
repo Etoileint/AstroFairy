@@ -1,0 +1,1491 @@
+{
+  "object": "AFKG-EX-S3 v1",
+  "gate": "G-AFKG-EX-S3",
+  "review": "R1",
+  "unit_identity": "/root/awm_intake_verifier",
+  "status": "final_original",
+  "recorded_at_utc": "2026-12-10T00:39:58.157878+00:00",
+  "current_input": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-review-input-r1-v2/manifest.json",
+    "sha256": "7ea9a6d956de80cdd333a72931775eac53aa2bacd02be134bb7f63397bb3abdd",
+    "sources": 393,
+    "snapshots": 393
+  },
+  "original_input": {
+    "sha256": "d32af806ea78da3eb80a262c35ef6a8834b871920d3ecbcd5f0bbd643aeeac09",
+    "sources": 389,
+    "native_product_child_started": false,
+    "stop_receipt": "fc4879/exit1 preflight"
+  },
+  "actual_current_runs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/formal-loading-source-image.json",
+      "sha256": "1e3da2598f2128edfe4a613c6d260af9f8a4c42cb2aafd1cda521709a56ec4f0",
+      "name": "formal-loading-source-image",
+      "argv": [
+        "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "dev/check_process_plan_evidence.py",
+        "--input",
+        "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-review-input-r1-v2/manifest.json",
+        "--role-loads",
+        "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-loading-bindings.json",
+        "--references",
+        "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-reference-bindings.json",
+        "--method-source",
+        "<AUTHORIZED_EXTERNAL_METHOD_ROOT>",
+        "--require-original",
+        "--out",
+        "<ASTROFAIRY_ROOT>/docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/formal-loading-image-result.json"
+      ],
+      "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+      "environment": {
+        "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/tmp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/python-cache",
+        "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/ruff-cache",
+        "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+        "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+        "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-logs",
+        "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2",
+        "ORT_DISABLE_TELEMETRY": "1",
+        "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/model-cache-no-real-model"
+      },
+      "started_at_utc": "2026-12-10T00:20:25.249070+00:00",
+      "ended_at_utc": "2026-12-10T00:20:25.677183+00:00",
+      "elapsed_seconds": 0.42811610898934305,
+      "exit_code": 0,
+      "timed_out": false,
+      "full_output_in_raw": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/mypy-no-incremental.json",
+      "sha256": "9aea611da29869d0aee183ed3de02e4bede860675dc7daa7410d0692980a9f5e",
+      "name": "mypy-no-incremental",
+      "argv": [
+        "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "mypy",
+        "--no-incremental",
+        "--cache-dir",
+        "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/mypy-final-owned"
+      ],
+      "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+      "environment": {
+        "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/tmp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/python-cache",
+        "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/ruff-cache",
+        "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+        "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+        "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-logs",
+        "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2",
+        "ORT_DISABLE_TELEMETRY": "1",
+        "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/model-cache-no-real-model"
+      },
+      "started_at_utc": "2026-12-10T00:35:10.967667+00:00",
+      "ended_at_utc": "2026-12-10T00:35:20.305094+00:00",
+      "elapsed_seconds": 9.337424886063673,
+      "exit_code": 0,
+      "timed_out": false,
+      "full_output_in_raw": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/native-runtime-owner.json",
+      "sha256": "690ec40b39a1fc4d09f87b41bbf06b8b760164a7e97b8efdef9acca75dfbaaba",
+      "name": "native-runtime-owner",
+      "argv": [
+        "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "dev.run_tests",
+        "skills/fairy/scripts/astrofairy/tests",
+        "skills/fairy/scripts",
+        "test_*.py"
+      ],
+      "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+      "environment": {
+        "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/tmp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/python-cache",
+        "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/ruff-cache",
+        "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+        "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+        "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-logs",
+        "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2",
+        "ORT_DISABLE_TELEMETRY": "1",
+        "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/model-cache-no-real-model"
+      },
+      "started_at_utc": "2026-12-10T00:21:03.247554+00:00",
+      "ended_at_utc": "2026-12-10T00:32:01.173059+00:00",
+      "elapsed_seconds": 657.9255094799446,
+      "exit_code": 1,
+      "timed_out": false,
+      "full_output_in_raw": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/native-workflow-owner.json",
+      "sha256": "2094ac0805d0c393e1e4181ead0e9706e7531a80da86316e923d6d0fd47d4407",
+      "name": "native-workflow-owner",
+      "argv": [
+        "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "dev.run_tests",
+        "dev/tests",
+        ".",
+        "test_process_workflow.py"
+      ],
+      "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+      "environment": {
+        "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/tmp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/python-cache",
+        "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/ruff-cache",
+        "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+        "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+        "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-logs",
+        "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2",
+        "ORT_DISABLE_TELEMETRY": "1",
+        "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/model-cache-no-real-model"
+      },
+      "started_at_utc": "2026-12-10T00:32:50.254179+00:00",
+      "ended_at_utc": "2026-12-10T00:32:51.378252+00:00",
+      "elapsed_seconds": 1.1241120179183781,
+      "exit_code": 0,
+      "timed_out": false,
+      "full_output_in_raw": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/offline-locks.json",
+      "sha256": "44506c414f9df53d67e387ff13a08ca7d4122f0761d00bea35f9e855e0bafb9e",
+      "name": "offline-locks",
+      "argv": [
+        "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "dev/lock_dependencies.py",
+        "--check"
+      ],
+      "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+      "environment": {
+        "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/tmp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/python-cache",
+        "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/ruff-cache",
+        "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+        "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+        "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-logs",
+        "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2",
+        "ORT_DISABLE_TELEMETRY": "1",
+        "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/model-cache-no-real-model"
+      },
+      "started_at_utc": "2026-12-10T00:32:51.953884+00:00",
+      "ended_at_utc": "2026-12-10T00:32:53.111828+00:00",
+      "elapsed_seconds": 1.1579436738975346,
+      "exit_code": 0,
+      "timed_out": false,
+      "full_output_in_raw": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/offline-metadata.json",
+      "sha256": "d92615ac0012c0c94a74729f1f017158ddb16b39183beb4a78c50c520abc5e58",
+      "name": "offline-metadata",
+      "argv": [
+        "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "dev/sync_metadata.py",
+        "--check"
+      ],
+      "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+      "environment": {
+        "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/tmp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/python-cache",
+        "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/ruff-cache",
+        "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+        "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+        "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-logs",
+        "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2",
+        "ORT_DISABLE_TELEMETRY": "1",
+        "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/model-cache-no-real-model"
+      },
+      "started_at_utc": "2026-12-10T00:32:53.181739+00:00",
+      "ended_at_utc": "2026-12-10T00:32:53.470475+00:00",
+      "elapsed_seconds": 0.2887329609366134,
+      "exit_code": 0,
+      "timed_out": false,
+      "full_output_in_raw": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/offline-process-assets.json",
+      "sha256": "e52bd1105fc5ddf3704b964e608b70332e350e78b00133042b5af5063aff5f8d",
+      "name": "offline-process-assets",
+      "argv": [
+        "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "dev/check_process_assets.py"
+      ],
+      "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+      "environment": {
+        "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/tmp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/python-cache",
+        "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/ruff-cache",
+        "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+        "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+        "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-logs",
+        "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2",
+        "ORT_DISABLE_TELEMETRY": "1",
+        "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/model-cache-no-real-model"
+      },
+      "started_at_utc": "2026-12-10T00:32:51.456969+00:00",
+      "ended_at_utc": "2026-12-10T00:32:51.891552+00:00",
+      "elapsed_seconds": 0.43457652104552835,
+      "exit_code": 0,
+      "timed_out": false,
+      "full_output_in_raw": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/public-mechanism-probe-correct-path.json",
+      "sha256": "c692d9862dd194b3977fbacc0394996f1c5fa4c777f55e99aa91199084e20a23",
+      "name": "public-mechanism-probe-correct-path",
+      "argv": [
+        "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "<ASTROFAIRY_ROOT>/docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/public-mechanism-probe.py.source"
+      ],
+      "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+      "environment": {
+        "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/tmp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/python-cache",
+        "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/ruff-cache",
+        "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+        "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+        "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-logs",
+        "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2",
+        "ORT_DISABLE_TELEMETRY": "1",
+        "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/model-cache-no-real-model"
+      },
+      "started_at_utc": "2026-12-10T00:33:58.298937+00:00",
+      "ended_at_utc": "2026-12-10T00:34:09.809108+00:00",
+      "elapsed_seconds": 11.510170172085054,
+      "exit_code": 1,
+      "timed_out": false,
+      "full_output_in_raw": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/public-mechanism-probe-v2.json",
+      "sha256": "f1bb16497acdf5061153f11e131fc7f07e80b7b6db2d049c6fd94ef90043930f",
+      "name": "public-mechanism-probe-v2",
+      "argv": [
+        "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "<ASTROFAIRY_ROOT>/docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/public-mechanism-probe-v2.py.source"
+      ],
+      "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+      "environment": {
+        "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/tmp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/python-cache",
+        "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/ruff-cache",
+        "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+        "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+        "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-logs",
+        "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2",
+        "ORT_DISABLE_TELEMETRY": "1",
+        "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/model-cache-no-real-model"
+      },
+      "started_at_utc": "2026-12-10T00:34:38.407846+00:00",
+      "ended_at_utc": "2026-12-10T00:34:53.526282+00:00",
+      "elapsed_seconds": 15.118429451948032,
+      "exit_code": 0,
+      "timed_out": false,
+      "full_output_in_raw": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/public-mechanism-probe.json",
+      "sha256": "1edae2fa2ba820ba34df50c3e315d7b5770aab4464f9b282c42f527be44cd9f7",
+      "name": "public-mechanism-probe",
+      "argv": [
+        "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "../../../../../../../docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/public-mechanism-probe.py.source"
+      ],
+      "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+      "environment": {
+        "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/tmp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/python-cache",
+        "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/ruff-cache",
+        "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+        "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+        "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-logs",
+        "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2",
+        "ORT_DISABLE_TELEMETRY": "1",
+        "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/model-cache-no-real-model"
+      },
+      "started_at_utc": "2026-12-10T00:33:51.118421+00:00",
+      "ended_at_utc": "2026-12-10T00:33:51.279782+00:00",
+      "elapsed_seconds": 0.16135667194612324,
+      "exit_code": 2,
+      "timed_out": false,
+      "full_output_in_raw": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/ruff-check-configured-no-cache.json",
+      "sha256": "a9ce128210bde3ec3bdcd0289fdc6a9392a8a324ff47dee3194a679413780437",
+      "name": "ruff-check-configured-no-cache",
+      "argv": [
+        "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "--force-exclude",
+        "dev/__init__.py",
+        "dev/_records.py",
+        "dev/_release.py",
+        "dev/_release_artifacts.py",
+        "dev/_testing.py",
+        "dev/build_vendor.py",
+        "dev/check.py",
+        "dev/check_installation.py",
+        "dev/check_model_profile.py",
+        "dev/check_process_assets.py",
+        "dev/check_process_plan_evidence.py",
+        "dev/check_review_preparation.py",
+        "dev/check_validation_handoff.py",
+        "dev/check_vendor.py",
+        "dev/check_work_program.py",
+        "dev/diagnose_postrelease.py",
+        "dev/evaluate_learning.py",
+        "dev/evaluate_retrieval.py",
+        "dev/evidence.py",
+        "dev/lock_dependencies.py",
+        "dev/measure_resources.py",
+        "dev/model_profiles/fastembed-0.9.1/fastembed/common/preprocessor_utils.py",
+        "dev/model_profiles/fastembed-0.9.1/fastembed/text/pooled_embedding.py",
+        "dev/notes.py",
+        "dev/package_skill.py",
+        "dev/release.py",
+        "dev/run_tests.py",
+        "dev/smoke_task.py",
+        "dev/sync_metadata.py",
+        "dev/tests/__init__.py",
+        "dev/tests/test_continuity.py",
+        "dev/tests/test_dependency_lock.py",
+        "dev/tests/test_diagnostic_capture.py",
+        "dev/tests/test_metadata.py",
+        "dev/tests/test_model_profile.py",
+        "dev/tests/test_package_skill.py",
+        "dev/tests/test_process_workflow.py",
+        "dev/tests/test_release_verification.py",
+        "dev/tests/test_review_baseline.py",
+        "dev/tests/test_test_execution.py",
+        "dev/tests/test_validation_handoff.py",
+        "dev/tests/test_work_program.py",
+        "dev/verify_model_recovery.py",
+        "dev/verify_recovery.py",
+        "skills/fairy/scripts/astrofairy/__init__.py",
+        "skills/fairy/scripts/astrofairy/__main__.py",
+        "skills/fairy/scripts/astrofairy/_capabilities.py",
+        "skills/fairy/scripts/astrofairy/_cli.py",
+        "skills/fairy/scripts/astrofairy/_contracts.py",
+        "skills/fairy/scripts/astrofairy/_delivery.py",
+        "skills/fairy/scripts/astrofairy/_diagnostics.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_errors.py",
+        "skills/fairy/scripts/astrofairy/_graph.py",
+        "skills/fairy/scripts/astrofairy/_graph_batch.py",
+        "skills/fairy/scripts/astrofairy/_kernel.py",
+        "skills/fairy/scripts/astrofairy/_library.py",
+        "skills/fairy/scripts/astrofairy/_limits.py",
+        "skills/fairy/scripts/astrofairy/_maintenance.py",
+        "skills/fairy/scripts/astrofairy/_package_codec.py",
+        "skills/fairy/scripts/astrofairy/_pagination.py",
+        "skills/fairy/scripts/astrofairy/_paths.py",
+        "skills/fairy/scripts/astrofairy/_presentation.py",
+        "skills/fairy/scripts/astrofairy/_record_codecs.py",
+        "skills/fairy/scripts/astrofairy/_runtime.py",
+        "skills/fairy/scripts/astrofairy/_search.py",
+        "skills/fairy/scripts/astrofairy/_sources.py",
+        "skills/fairy/scripts/astrofairy/_store.py",
+        "skills/fairy/scripts/astrofairy/_task_commands.py",
+        "skills/fairy/scripts/astrofairy/_task_delivery.py",
+        "skills/fairy/scripts/astrofairy/_task_graph.py",
+        "skills/fairy/scripts/astrofairy/_task_input.py",
+        "skills/fairy/scripts/astrofairy/_task_learning.py",
+        "skills/fairy/scripts/astrofairy/_task_presentation.py",
+        "skills/fairy/scripts/astrofairy/_task_work.py",
+        "skills/fairy/scripts/astrofairy/_version.py",
+        "skills/fairy/scripts/astrofairy/tests/__init__.py",
+        "skills/fairy/scripts/astrofairy/tests/_process_support.py",
+        "skills/fairy/scripts/astrofairy/tests/_process_task_support.py",
+        "skills/fairy/scripts/astrofairy/tests/_support.py",
+        "skills/fairy/scripts/astrofairy/tests/test_admission.py",
+        "skills/fairy/scripts/astrofairy/tests/test_available_actions.py",
+        "skills/fairy/scripts/astrofairy/tests/test_bag_delivery.py",
+        "skills/fairy/scripts/astrofairy/tests/test_cli.py",
+        "skills/fairy/scripts/astrofairy/tests/test_delivery_boundaries.py",
+        "skills/fairy/scripts/astrofairy/tests/test_delivery_hardening.py",
+        "skills/fairy/scripts/astrofairy/tests/test_delivery_native_io.py",
+        "skills/fairy/scripts/astrofairy/tests/test_delivery_recovery.py",
+        "skills/fairy/scripts/astrofairy/tests/test_documents.py",
+        "skills/fairy/scripts/astrofairy/tests/test_fairy_stage_packets.py",
+        "skills/fairy/scripts/astrofairy/tests/test_initial_agreement.py",
+        "skills/fairy/scripts/astrofairy/tests/test_learning_admission.py",
+        "skills/fairy/scripts/astrofairy/tests/test_library.py",
+        "skills/fairy/scripts/astrofairy/tests/test_maintenance.py",
+        "skills/fairy/scripts/astrofairy/tests/test_member_snapshot_contracts.py",
+        "skills/fairy/scripts/astrofairy/tests/test_model_recovery.py",
+        "skills/fairy/scripts/astrofairy/tests/test_presentation.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_codecs.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_contracts.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_diagnosis.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_graph.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_graph_read.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_interaction.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_learning.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_package.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_plan.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_validation.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_work.py",
+        "skills/fairy/scripts/astrofairy/tests/test_receipt_golden.py",
+        "skills/fairy/scripts/astrofairy/tests/test_reconciliation.py",
+        "skills/fairy/scripts/astrofairy/tests/test_resource_limits.py",
+        "skills/fairy/scripts/astrofairy/tests/test_resource_policy.py",
+        "skills/fairy/scripts/astrofairy/tests/test_review_contracts.py",
+        "skills/fairy/scripts/astrofairy/tests/test_rework_contracts.py",
+        "skills/fairy/scripts/astrofairy/tests/test_search_contracts.py",
+        "skills/fairy/scripts/astrofairy/tests/test_search_preparation.py",
+        "skills/fairy/scripts/astrofairy/tests/test_sqlite_runtime.py",
+        "skills/fairy/scripts/astrofairy/tests/test_storage_errors.py",
+        "skills/fairy/scripts/astrofairy/tests/test_store_admission.py",
+        "skills/fairy/scripts/astrofairy/tests/test_tool_contracts.py",
+        "skills/fairy/scripts/astrofairy/tests/test_workshop.py",
+        "skills/fairy/scripts/fairy.py"
+      ],
+      "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+      "environment": {
+        "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/tmp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/python-cache",
+        "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/ruff-cache",
+        "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+        "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+        "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-logs",
+        "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2",
+        "ORT_DISABLE_TELEMETRY": "1",
+        "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/model-cache-no-real-model"
+      },
+      "started_at_utc": "2026-12-10T00:35:31.453242+00:00",
+      "ended_at_utc": "2026-12-10T00:35:31.700291+00:00",
+      "elapsed_seconds": 0.24704760499298573,
+      "exit_code": 0,
+      "timed_out": false,
+      "full_output_in_raw": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/ruff-check-no-cache.json",
+      "sha256": "a9a8abeaaf5cf79ef1008fb2909cc25fdeb52f534d1743b3423309d318c1854b",
+      "name": "ruff-check-no-cache",
+      "argv": [
+        "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "dev/__init__.py",
+        "dev/_records.py",
+        "dev/_release.py",
+        "dev/_release_artifacts.py",
+        "dev/_testing.py",
+        "dev/build_vendor.py",
+        "dev/check.py",
+        "dev/check_installation.py",
+        "dev/check_model_profile.py",
+        "dev/check_process_assets.py",
+        "dev/check_process_plan_evidence.py",
+        "dev/check_review_preparation.py",
+        "dev/check_validation_handoff.py",
+        "dev/check_vendor.py",
+        "dev/check_work_program.py",
+        "dev/diagnose_postrelease.py",
+        "dev/evaluate_learning.py",
+        "dev/evaluate_retrieval.py",
+        "dev/evidence.py",
+        "dev/lock_dependencies.py",
+        "dev/measure_resources.py",
+        "dev/model_profiles/fastembed-0.9.1/fastembed/common/preprocessor_utils.py",
+        "dev/model_profiles/fastembed-0.9.1/fastembed/text/pooled_embedding.py",
+        "dev/notes.py",
+        "dev/package_skill.py",
+        "dev/release.py",
+        "dev/run_tests.py",
+        "dev/smoke_task.py",
+        "dev/sync_metadata.py",
+        "dev/tests/__init__.py",
+        "dev/tests/test_continuity.py",
+        "dev/tests/test_dependency_lock.py",
+        "dev/tests/test_diagnostic_capture.py",
+        "dev/tests/test_metadata.py",
+        "dev/tests/test_model_profile.py",
+        "dev/tests/test_package_skill.py",
+        "dev/tests/test_process_workflow.py",
+        "dev/tests/test_release_verification.py",
+        "dev/tests/test_review_baseline.py",
+        "dev/tests/test_test_execution.py",
+        "dev/tests/test_validation_handoff.py",
+        "dev/tests/test_work_program.py",
+        "dev/verify_model_recovery.py",
+        "dev/verify_recovery.py",
+        "skills/fairy/scripts/astrofairy/__init__.py",
+        "skills/fairy/scripts/astrofairy/__main__.py",
+        "skills/fairy/scripts/astrofairy/_capabilities.py",
+        "skills/fairy/scripts/astrofairy/_cli.py",
+        "skills/fairy/scripts/astrofairy/_contracts.py",
+        "skills/fairy/scripts/astrofairy/_delivery.py",
+        "skills/fairy/scripts/astrofairy/_diagnostics.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_errors.py",
+        "skills/fairy/scripts/astrofairy/_graph.py",
+        "skills/fairy/scripts/astrofairy/_graph_batch.py",
+        "skills/fairy/scripts/astrofairy/_kernel.py",
+        "skills/fairy/scripts/astrofairy/_library.py",
+        "skills/fairy/scripts/astrofairy/_limits.py",
+        "skills/fairy/scripts/astrofairy/_maintenance.py",
+        "skills/fairy/scripts/astrofairy/_package_codec.py",
+        "skills/fairy/scripts/astrofairy/_pagination.py",
+        "skills/fairy/scripts/astrofairy/_paths.py",
+        "skills/fairy/scripts/astrofairy/_presentation.py",
+        "skills/fairy/scripts/astrofairy/_record_codecs.py",
+        "skills/fairy/scripts/astrofairy/_runtime.py",
+        "skills/fairy/scripts/astrofairy/_search.py",
+        "skills/fairy/scripts/astrofairy/_sources.py",
+        "skills/fairy/scripts/astrofairy/_store.py",
+        "skills/fairy/scripts/astrofairy/_task_commands.py",
+        "skills/fairy/scripts/astrofairy/_task_delivery.py",
+        "skills/fairy/scripts/astrofairy/_task_graph.py",
+        "skills/fairy/scripts/astrofairy/_task_input.py",
+        "skills/fairy/scripts/astrofairy/_task_learning.py",
+        "skills/fairy/scripts/astrofairy/_task_presentation.py",
+        "skills/fairy/scripts/astrofairy/_task_work.py",
+        "skills/fairy/scripts/astrofairy/_version.py",
+        "skills/fairy/scripts/astrofairy/tests/__init__.py",
+        "skills/fairy/scripts/astrofairy/tests/_process_support.py",
+        "skills/fairy/scripts/astrofairy/tests/_process_task_support.py",
+        "skills/fairy/scripts/astrofairy/tests/_support.py",
+        "skills/fairy/scripts/astrofairy/tests/test_admission.py",
+        "skills/fairy/scripts/astrofairy/tests/test_available_actions.py",
+        "skills/fairy/scripts/astrofairy/tests/test_bag_delivery.py",
+        "skills/fairy/scripts/astrofairy/tests/test_cli.py",
+        "skills/fairy/scripts/astrofairy/tests/test_delivery_boundaries.py",
+        "skills/fairy/scripts/astrofairy/tests/test_delivery_hardening.py",
+        "skills/fairy/scripts/astrofairy/tests/test_delivery_native_io.py",
+        "skills/fairy/scripts/astrofairy/tests/test_delivery_recovery.py",
+        "skills/fairy/scripts/astrofairy/tests/test_documents.py",
+        "skills/fairy/scripts/astrofairy/tests/test_fairy_stage_packets.py",
+        "skills/fairy/scripts/astrofairy/tests/test_initial_agreement.py",
+        "skills/fairy/scripts/astrofairy/tests/test_learning_admission.py",
+        "skills/fairy/scripts/astrofairy/tests/test_library.py",
+        "skills/fairy/scripts/astrofairy/tests/test_maintenance.py",
+        "skills/fairy/scripts/astrofairy/tests/test_member_snapshot_contracts.py",
+        "skills/fairy/scripts/astrofairy/tests/test_model_recovery.py",
+        "skills/fairy/scripts/astrofairy/tests/test_presentation.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_codecs.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_contracts.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_diagnosis.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_graph.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_graph_read.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_interaction.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_learning.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_package.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_plan.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_validation.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_work.py",
+        "skills/fairy/scripts/astrofairy/tests/test_receipt_golden.py",
+        "skills/fairy/scripts/astrofairy/tests/test_reconciliation.py",
+        "skills/fairy/scripts/astrofairy/tests/test_resource_limits.py",
+        "skills/fairy/scripts/astrofairy/tests/test_resource_policy.py",
+        "skills/fairy/scripts/astrofairy/tests/test_review_contracts.py",
+        "skills/fairy/scripts/astrofairy/tests/test_rework_contracts.py",
+        "skills/fairy/scripts/astrofairy/tests/test_search_contracts.py",
+        "skills/fairy/scripts/astrofairy/tests/test_search_preparation.py",
+        "skills/fairy/scripts/astrofairy/tests/test_sqlite_runtime.py",
+        "skills/fairy/scripts/astrofairy/tests/test_storage_errors.py",
+        "skills/fairy/scripts/astrofairy/tests/test_store_admission.py",
+        "skills/fairy/scripts/astrofairy/tests/test_tool_contracts.py",
+        "skills/fairy/scripts/astrofairy/tests/test_workshop.py",
+        "skills/fairy/scripts/fairy.py"
+      ],
+      "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+      "environment": {
+        "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/tmp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/python-cache",
+        "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/ruff-cache",
+        "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+        "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+        "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-logs",
+        "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2",
+        "ORT_DISABLE_TELEMETRY": "1",
+        "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/model-cache-no-real-model"
+      },
+      "started_at_utc": "2026-12-10T00:35:10.378158+00:00",
+      "ended_at_utc": "2026-12-10T00:35:10.622325+00:00",
+      "elapsed_seconds": 0.2441628020023927,
+      "exit_code": 1,
+      "timed_out": false,
+      "full_output_in_raw": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/ruff-format-configured-no-cache.json",
+      "sha256": "3cd78dd6c74c9bf78d53ee7bbb0e84ca49e44bacee00889ac0a1644256f62ca7",
+      "name": "ruff-format-configured-no-cache",
+      "argv": [
+        "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "--force-exclude",
+        "dev/__init__.py",
+        "dev/_records.py",
+        "dev/_release.py",
+        "dev/_release_artifacts.py",
+        "dev/_testing.py",
+        "dev/build_vendor.py",
+        "dev/check.py",
+        "dev/check_installation.py",
+        "dev/check_model_profile.py",
+        "dev/check_process_assets.py",
+        "dev/check_process_plan_evidence.py",
+        "dev/check_review_preparation.py",
+        "dev/check_validation_handoff.py",
+        "dev/check_vendor.py",
+        "dev/check_work_program.py",
+        "dev/diagnose_postrelease.py",
+        "dev/evaluate_learning.py",
+        "dev/evaluate_retrieval.py",
+        "dev/evidence.py",
+        "dev/lock_dependencies.py",
+        "dev/measure_resources.py",
+        "dev/model_profiles/fastembed-0.9.1/fastembed/common/preprocessor_utils.py",
+        "dev/model_profiles/fastembed-0.9.1/fastembed/text/pooled_embedding.py",
+        "dev/notes.py",
+        "dev/package_skill.py",
+        "dev/release.py",
+        "dev/run_tests.py",
+        "dev/smoke_task.py",
+        "dev/sync_metadata.py",
+        "dev/tests/__init__.py",
+        "dev/tests/test_continuity.py",
+        "dev/tests/test_dependency_lock.py",
+        "dev/tests/test_diagnostic_capture.py",
+        "dev/tests/test_metadata.py",
+        "dev/tests/test_model_profile.py",
+        "dev/tests/test_package_skill.py",
+        "dev/tests/test_process_workflow.py",
+        "dev/tests/test_release_verification.py",
+        "dev/tests/test_review_baseline.py",
+        "dev/tests/test_test_execution.py",
+        "dev/tests/test_validation_handoff.py",
+        "dev/tests/test_work_program.py",
+        "dev/verify_model_recovery.py",
+        "dev/verify_recovery.py",
+        "skills/fairy/scripts/astrofairy/__init__.py",
+        "skills/fairy/scripts/astrofairy/__main__.py",
+        "skills/fairy/scripts/astrofairy/_capabilities.py",
+        "skills/fairy/scripts/astrofairy/_cli.py",
+        "skills/fairy/scripts/astrofairy/_contracts.py",
+        "skills/fairy/scripts/astrofairy/_delivery.py",
+        "skills/fairy/scripts/astrofairy/_diagnostics.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_errors.py",
+        "skills/fairy/scripts/astrofairy/_graph.py",
+        "skills/fairy/scripts/astrofairy/_graph_batch.py",
+        "skills/fairy/scripts/astrofairy/_kernel.py",
+        "skills/fairy/scripts/astrofairy/_library.py",
+        "skills/fairy/scripts/astrofairy/_limits.py",
+        "skills/fairy/scripts/astrofairy/_maintenance.py",
+        "skills/fairy/scripts/astrofairy/_package_codec.py",
+        "skills/fairy/scripts/astrofairy/_pagination.py",
+        "skills/fairy/scripts/astrofairy/_paths.py",
+        "skills/fairy/scripts/astrofairy/_presentation.py",
+        "skills/fairy/scripts/astrofairy/_record_codecs.py",
+        "skills/fairy/scripts/astrofairy/_runtime.py",
+        "skills/fairy/scripts/astrofairy/_search.py",
+        "skills/fairy/scripts/astrofairy/_sources.py",
+        "skills/fairy/scripts/astrofairy/_store.py",
+        "skills/fairy/scripts/astrofairy/_task_commands.py",
+        "skills/fairy/scripts/astrofairy/_task_delivery.py",
+        "skills/fairy/scripts/astrofairy/_task_graph.py",
+        "skills/fairy/scripts/astrofairy/_task_input.py",
+        "skills/fairy/scripts/astrofairy/_task_learning.py",
+        "skills/fairy/scripts/astrofairy/_task_presentation.py",
+        "skills/fairy/scripts/astrofairy/_task_work.py",
+        "skills/fairy/scripts/astrofairy/_version.py",
+        "skills/fairy/scripts/astrofairy/tests/__init__.py",
+        "skills/fairy/scripts/astrofairy/tests/_process_support.py",
+        "skills/fairy/scripts/astrofairy/tests/_process_task_support.py",
+        "skills/fairy/scripts/astrofairy/tests/_support.py",
+        "skills/fairy/scripts/astrofairy/tests/test_admission.py",
+        "skills/fairy/scripts/astrofairy/tests/test_available_actions.py",
+        "skills/fairy/scripts/astrofairy/tests/test_bag_delivery.py",
+        "skills/fairy/scripts/astrofairy/tests/test_cli.py",
+        "skills/fairy/scripts/astrofairy/tests/test_delivery_boundaries.py",
+        "skills/fairy/scripts/astrofairy/tests/test_delivery_hardening.py",
+        "skills/fairy/scripts/astrofairy/tests/test_delivery_native_io.py",
+        "skills/fairy/scripts/astrofairy/tests/test_delivery_recovery.py",
+        "skills/fairy/scripts/astrofairy/tests/test_documents.py",
+        "skills/fairy/scripts/astrofairy/tests/test_fairy_stage_packets.py",
+        "skills/fairy/scripts/astrofairy/tests/test_initial_agreement.py",
+        "skills/fairy/scripts/astrofairy/tests/test_learning_admission.py",
+        "skills/fairy/scripts/astrofairy/tests/test_library.py",
+        "skills/fairy/scripts/astrofairy/tests/test_maintenance.py",
+        "skills/fairy/scripts/astrofairy/tests/test_member_snapshot_contracts.py",
+        "skills/fairy/scripts/astrofairy/tests/test_model_recovery.py",
+        "skills/fairy/scripts/astrofairy/tests/test_presentation.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_codecs.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_contracts.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_diagnosis.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_graph.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_graph_read.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_interaction.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_learning.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_package.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_plan.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_validation.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_work.py",
+        "skills/fairy/scripts/astrofairy/tests/test_receipt_golden.py",
+        "skills/fairy/scripts/astrofairy/tests/test_reconciliation.py",
+        "skills/fairy/scripts/astrofairy/tests/test_resource_limits.py",
+        "skills/fairy/scripts/astrofairy/tests/test_resource_policy.py",
+        "skills/fairy/scripts/astrofairy/tests/test_review_contracts.py",
+        "skills/fairy/scripts/astrofairy/tests/test_rework_contracts.py",
+        "skills/fairy/scripts/astrofairy/tests/test_search_contracts.py",
+        "skills/fairy/scripts/astrofairy/tests/test_search_preparation.py",
+        "skills/fairy/scripts/astrofairy/tests/test_sqlite_runtime.py",
+        "skills/fairy/scripts/astrofairy/tests/test_storage_errors.py",
+        "skills/fairy/scripts/astrofairy/tests/test_store_admission.py",
+        "skills/fairy/scripts/astrofairy/tests/test_tool_contracts.py",
+        "skills/fairy/scripts/astrofairy/tests/test_workshop.py",
+        "skills/fairy/scripts/fairy.py"
+      ],
+      "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+      "environment": {
+        "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/tmp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/python-cache",
+        "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/ruff-cache",
+        "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+        "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+        "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-logs",
+        "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2",
+        "ORT_DISABLE_TELEMETRY": "1",
+        "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/model-cache-no-real-model"
+      },
+      "started_at_utc": "2026-12-10T00:35:31.763766+00:00",
+      "ended_at_utc": "2026-12-10T00:35:32.003848+00:00",
+      "elapsed_seconds": 0.2400688650086522,
+      "exit_code": 0,
+      "timed_out": false,
+      "full_output_in_raw": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/ruff-format-no-cache.json",
+      "sha256": "6f2131ae2c1bd09cb5b21fa361dad53576c2e7757c81139940b5dd5a0747f35a",
+      "name": "ruff-format-no-cache",
+      "argv": [
+        "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "dev/__init__.py",
+        "dev/_records.py",
+        "dev/_release.py",
+        "dev/_release_artifacts.py",
+        "dev/_testing.py",
+        "dev/build_vendor.py",
+        "dev/check.py",
+        "dev/check_installation.py",
+        "dev/check_model_profile.py",
+        "dev/check_process_assets.py",
+        "dev/check_process_plan_evidence.py",
+        "dev/check_review_preparation.py",
+        "dev/check_validation_handoff.py",
+        "dev/check_vendor.py",
+        "dev/check_work_program.py",
+        "dev/diagnose_postrelease.py",
+        "dev/evaluate_learning.py",
+        "dev/evaluate_retrieval.py",
+        "dev/evidence.py",
+        "dev/lock_dependencies.py",
+        "dev/measure_resources.py",
+        "dev/model_profiles/fastembed-0.9.1/fastembed/common/preprocessor_utils.py",
+        "dev/model_profiles/fastembed-0.9.1/fastembed/text/pooled_embedding.py",
+        "dev/notes.py",
+        "dev/package_skill.py",
+        "dev/release.py",
+        "dev/run_tests.py",
+        "dev/smoke_task.py",
+        "dev/sync_metadata.py",
+        "dev/tests/__init__.py",
+        "dev/tests/test_continuity.py",
+        "dev/tests/test_dependency_lock.py",
+        "dev/tests/test_diagnostic_capture.py",
+        "dev/tests/test_metadata.py",
+        "dev/tests/test_model_profile.py",
+        "dev/tests/test_package_skill.py",
+        "dev/tests/test_process_workflow.py",
+        "dev/tests/test_release_verification.py",
+        "dev/tests/test_review_baseline.py",
+        "dev/tests/test_test_execution.py",
+        "dev/tests/test_validation_handoff.py",
+        "dev/tests/test_work_program.py",
+        "dev/verify_model_recovery.py",
+        "dev/verify_recovery.py",
+        "skills/fairy/scripts/astrofairy/__init__.py",
+        "skills/fairy/scripts/astrofairy/__main__.py",
+        "skills/fairy/scripts/astrofairy/_capabilities.py",
+        "skills/fairy/scripts/astrofairy/_cli.py",
+        "skills/fairy/scripts/astrofairy/_contracts.py",
+        "skills/fairy/scripts/astrofairy/_delivery.py",
+        "skills/fairy/scripts/astrofairy/_diagnostics.py",
+        "skills/fairy/scripts/astrofairy/_documents.py",
+        "skills/fairy/scripts/astrofairy/_errors.py",
+        "skills/fairy/scripts/astrofairy/_graph.py",
+        "skills/fairy/scripts/astrofairy/_graph_batch.py",
+        "skills/fairy/scripts/astrofairy/_kernel.py",
+        "skills/fairy/scripts/astrofairy/_library.py",
+        "skills/fairy/scripts/astrofairy/_limits.py",
+        "skills/fairy/scripts/astrofairy/_maintenance.py",
+        "skills/fairy/scripts/astrofairy/_package_codec.py",
+        "skills/fairy/scripts/astrofairy/_pagination.py",
+        "skills/fairy/scripts/astrofairy/_paths.py",
+        "skills/fairy/scripts/astrofairy/_presentation.py",
+        "skills/fairy/scripts/astrofairy/_record_codecs.py",
+        "skills/fairy/scripts/astrofairy/_runtime.py",
+        "skills/fairy/scripts/astrofairy/_search.py",
+        "skills/fairy/scripts/astrofairy/_sources.py",
+        "skills/fairy/scripts/astrofairy/_store.py",
+        "skills/fairy/scripts/astrofairy/_task_commands.py",
+        "skills/fairy/scripts/astrofairy/_task_delivery.py",
+        "skills/fairy/scripts/astrofairy/_task_graph.py",
+        "skills/fairy/scripts/astrofairy/_task_input.py",
+        "skills/fairy/scripts/astrofairy/_task_learning.py",
+        "skills/fairy/scripts/astrofairy/_task_presentation.py",
+        "skills/fairy/scripts/astrofairy/_task_work.py",
+        "skills/fairy/scripts/astrofairy/_version.py",
+        "skills/fairy/scripts/astrofairy/tests/__init__.py",
+        "skills/fairy/scripts/astrofairy/tests/_process_support.py",
+        "skills/fairy/scripts/astrofairy/tests/_process_task_support.py",
+        "skills/fairy/scripts/astrofairy/tests/_support.py",
+        "skills/fairy/scripts/astrofairy/tests/test_admission.py",
+        "skills/fairy/scripts/astrofairy/tests/test_available_actions.py",
+        "skills/fairy/scripts/astrofairy/tests/test_bag_delivery.py",
+        "skills/fairy/scripts/astrofairy/tests/test_cli.py",
+        "skills/fairy/scripts/astrofairy/tests/test_delivery_boundaries.py",
+        "skills/fairy/scripts/astrofairy/tests/test_delivery_hardening.py",
+        "skills/fairy/scripts/astrofairy/tests/test_delivery_native_io.py",
+        "skills/fairy/scripts/astrofairy/tests/test_delivery_recovery.py",
+        "skills/fairy/scripts/astrofairy/tests/test_documents.py",
+        "skills/fairy/scripts/astrofairy/tests/test_fairy_stage_packets.py",
+        "skills/fairy/scripts/astrofairy/tests/test_initial_agreement.py",
+        "skills/fairy/scripts/astrofairy/tests/test_learning_admission.py",
+        "skills/fairy/scripts/astrofairy/tests/test_library.py",
+        "skills/fairy/scripts/astrofairy/tests/test_maintenance.py",
+        "skills/fairy/scripts/astrofairy/tests/test_member_snapshot_contracts.py",
+        "skills/fairy/scripts/astrofairy/tests/test_model_recovery.py",
+        "skills/fairy/scripts/astrofairy/tests/test_presentation.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_codecs.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_contracts.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_diagnosis.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_graph.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_graph_read.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_interaction.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_learning.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_package.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_plan.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_validation.py",
+        "skills/fairy/scripts/astrofairy/tests/test_process_work.py",
+        "skills/fairy/scripts/astrofairy/tests/test_receipt_golden.py",
+        "skills/fairy/scripts/astrofairy/tests/test_reconciliation.py",
+        "skills/fairy/scripts/astrofairy/tests/test_resource_limits.py",
+        "skills/fairy/scripts/astrofairy/tests/test_resource_policy.py",
+        "skills/fairy/scripts/astrofairy/tests/test_review_contracts.py",
+        "skills/fairy/scripts/astrofairy/tests/test_rework_contracts.py",
+        "skills/fairy/scripts/astrofairy/tests/test_search_contracts.py",
+        "skills/fairy/scripts/astrofairy/tests/test_search_preparation.py",
+        "skills/fairy/scripts/astrofairy/tests/test_sqlite_runtime.py",
+        "skills/fairy/scripts/astrofairy/tests/test_storage_errors.py",
+        "skills/fairy/scripts/astrofairy/tests/test_store_admission.py",
+        "skills/fairy/scripts/astrofairy/tests/test_tool_contracts.py",
+        "skills/fairy/scripts/astrofairy/tests/test_workshop.py",
+        "skills/fairy/scripts/fairy.py"
+      ],
+      "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+      "environment": {
+        "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/tmp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/python-cache",
+        "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/ruff-cache",
+        "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+        "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/source-v2",
+        "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-logs",
+        "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2",
+        "ORT_DISABLE_TELEMETRY": "1",
+        "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/model-cache-no-real-model"
+      },
+      "started_at_utc": "2026-12-10T00:35:10.689386+00:00",
+      "ended_at_utc": "2026-12-10T00:35:10.902751+00:00",
+      "elapsed_seconds": 0.21336490800604224,
+      "exit_code": 1,
+      "timed_out": false,
+      "full_output_in_raw": true
+    }
+  ],
+  "evidence_inventory": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/admission-identity.json",
+      "bytes": 101838,
+      "sha256": "54ac5b15f4c3e60faf0f8d1af62451225acb30f7ab74b0e6ab613b2e57206fe4"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/final-extra-host-receipts.json",
+      "bytes": 5830,
+      "sha256": "a9b9cc21226778c28bc745bfd134759fbd1ce8177b32529c32aec89ff2489432"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/formal-loading-image-result.json",
+      "bytes": 350,
+      "sha256": "9f9010d8f48907c3a35c87cad1f92dfff8f34d8564a15817eb0e774d3fb22cd8"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/formal-loading-source-image.json",
+      "bytes": 3172,
+      "sha256": "843afd4e5d12c3ed5f2baa1831fabe28cc9b9948927a000c91bca491380d4bba"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/host-tool-part-01.json",
+      "bytes": 44932,
+      "sha256": "397f7a5645cfe6fa6ca00e3eb4c40e5540494497b7543d03fc74048c83d79d74"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/host-tool-part-02.json",
+      "bytes": 24455,
+      "sha256": "5baa2dd07f0e293034ce683ff3f9df14dc09627b01def4b33a264287effc01f9"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/host-tool-part-03.json",
+      "bytes": 25637,
+      "sha256": "6328275d605da5b1049867077b24841358519f85a1b00b2b47bd5474769716cb"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/host-tool-part-04.json",
+      "bytes": 44784,
+      "sha256": "065a494d16babf6850d1cf86577d4de7775982802b4cc3de7b0548765edd3e9c"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/host-tool-part-05.json",
+      "bytes": 36441,
+      "sha256": "4cae66a4b040ef642083f30c7f8c866b0086e699fa43a1f47ef09311b87a1911"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/host-tool-part-06.json",
+      "bytes": 47252,
+      "sha256": "09677b51469cb7ea385e8dea34475cc43b87488d48b1abe2fdfddeaba54ee8e0"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/host-tool-part-07.json",
+      "bytes": 44845,
+      "sha256": "cddb58d6274e6d60d6f160715387b99eeec3b92ee0f885ff86168e2b2f4e4827"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/host-tool-part-08.json",
+      "bytes": 42153,
+      "sha256": "dfadac7e3f0dc9d004c98ac65da5f65add7a4754e218b92edc36a4311e3e9a2c"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/host-tool-part-09.json",
+      "bytes": 44014,
+      "sha256": "e3c982401c3226b25a74f9a51288f93b12e60dc2757cbe59ea8d86e87991f60c"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/host-tool-part-10.json",
+      "bytes": 30067,
+      "sha256": "9c0eddfa1e835e5b7eed17492a53818c4458bcc080d385e0e3198a21b789bcbd"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/host-tool-part-11.json",
+      "bytes": 44373,
+      "sha256": "90289f75713e38e38982610f117ad3b41158ca49a00f68b19dd539110a30d76b"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/host-tool-part-12.json",
+      "bytes": 42031,
+      "sha256": "2a670a6b46b6205ff9bd918dd2469466a06384d6f563005b8a1d1664bde946a8"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/host-tool-part-13.json",
+      "bytes": 45366,
+      "sha256": "94e87571c031ab4bba94abcbce1bb812a4267804bde36666570bc950b82f9e87"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/host-tool-part-14.json",
+      "bytes": 3791,
+      "sha256": "6c27b950be5984c59a69f30697578196f71b7e9dbd8962624fd455e816af469b"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/live-input-drift-01.json",
+      "bytes": 11106,
+      "sha256": "3c5d238deb86845e9276db30204268a2372dcc431d398455edbadcccacd28f06"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/origins-4-3af2cc2c0b6a4a82a52e1562da873320.json",
+      "bytes": 295,
+      "sha256": "2ad1e6ca776dbdedff88144518846cc5a29937ed4a13295e3bbac91a4a73f046"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/source-image-identity.json",
+      "bytes": 193061,
+      "sha256": "d7b0210aee7e9752139c73480f0f02587470d51d35c825ea052f6d3a4d404ae1"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/admission-identity.json",
+      "bytes": 103613,
+      "sha256": "c614dbc3e758ccfbc5d624a2f7436cfd37c74447d3f7720783dfb363c09d2f3c"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/final-identity-and-origins.json",
+      "bytes": 152213,
+      "sha256": "1f4869622de03903f76f630ff5749ea3656c80f2b5476aa769b605e891e22386"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/final-method-identities.json",
+      "bytes": 1931,
+      "sha256": "ff6d83c72e28252f77506796448747812803ab61eab7cb21a5069243f5dced4d"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/formal-loading-image-result.json",
+      "bytes": 350,
+      "sha256": "512d4e4ad6607c321febafd830a6d5b7c7b7c362e445a85f424cb4844af6c4f4"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/formal-loading-source-image.json",
+      "bytes": 3191,
+      "sha256": "1e3da2598f2128edfe4a613c6d260af9f8a4c42cb2aafd1cda521709a56ec4f0"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/mypy-no-incremental.json",
+      "bytes": 2524,
+      "sha256": "9aea611da29869d0aee183ed3de02e4bede860675dc7daa7410d0692980a9f5e"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/native-obligation-classification.json",
+      "bytes": 166696,
+      "sha256": "ed7808092b995b5d7ee616953124eb42b819d0dbf1394d956be3c12694f093b5"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/native-runtime-owner.json",
+      "bytes": 114602,
+      "sha256": "690ec40b39a1fc4d09f87b41bbf06b8b760164a7e97b8efdef9acca75dfbaaba"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/native-workflow-owner.json",
+      "bytes": 4618,
+      "sha256": "2094ac0805d0c393e1e4181ead0e9706e7531a80da86316e923d6d0fd47d4407"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/offline-locks.json",
+      "bytes": 2686,
+      "sha256": "44506c414f9df53d67e387ff13a08ca7d4122f0761d00bea35f9e855e0bafb9e"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/offline-metadata.json",
+      "bytes": 2617,
+      "sha256": "d92615ac0012c0c94a74729f1f017158ddb16b39183beb4a78c50c520abc5e58"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/offline-process-assets.json",
+      "bytes": 2674,
+      "sha256": "e52bd1105fc5ddf3704b964e608b70332e350e78b00133042b5af5063aff5f8d"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-10-8cf8f5b39b924ab28369f497861f53a1.json",
+      "bytes": 6805,
+      "sha256": "8ff2c68868de509926722927712b86a0749954944591ce2193cece8c57bdadab"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-109-fd28943232e54e12abd21489f499c48c.json",
+      "bytes": 6806,
+      "sha256": "c7a64d1f2c4841287634ce005fb2a7f7ad25ef0b370c7f56c041ea3ed96e6307"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-17-b5703acf26d44ab3ac4811d755c2ee21.json",
+      "bytes": 6805,
+      "sha256": "e3ea08044353bb52cbe1013391603bf94b6220745456d816e2e0b872a98a0132"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-18-933b9efcf993418d9ae8c7645ab61ca8.json",
+      "bytes": 6805,
+      "sha256": "37c7740038ade486e6548a5864e3ae9ed0e02c74012aba9383c666c1544757f0"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-19-491d3544329b406da23323367ebd705e.json",
+      "bytes": 6400,
+      "sha256": "5bdb51509e5e8347dfcfc2befd1485c07dc1e8cdd7bea4c3c08456523b1dd7d9"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-20-092eaa9b071c4d239baa79c5e465efd9.json",
+      "bytes": 6400,
+      "sha256": "289cd3c850161481963a701f5b9b70fa1883f57ff6fb6fd917b55d45b61940e7"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-21-59a940fe9db945eb997c6487bed6f05a.json",
+      "bytes": 7239,
+      "sha256": "8350637c5768d645c73dfa2dfd10fed5d3b00c7f8d34f5d38b9dcec5fc0e06b9"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-22-cab80f391c0c412ab950726ccc966dff.json",
+      "bytes": 6805,
+      "sha256": "93c7d9cf84125fe998927552ec3feb3f57db6456b93ce3867f59c221d89a0458"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-4-017d08da3900460f849defbf86456e85.json",
+      "bytes": 295,
+      "sha256": "2ad1e6ca776dbdedff88144518846cc5a29937ed4a13295e3bbac91a4a73f046"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-4-0757150e409d484c8d346f2119e30add.json",
+      "bytes": 18194,
+      "sha256": "d4720b5f03e566693984262d7dbb8c39732d29e4d3383c23fcd5b8894da1632c"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-4-09994eff5ae14fd789e85c8441b08e3f.json",
+      "bytes": 295,
+      "sha256": "2ad1e6ca776dbdedff88144518846cc5a29937ed4a13295e3bbac91a4a73f046"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-4-6c67c086a62d4450833446bbfd2cff82.json",
+      "bytes": 6643,
+      "sha256": "e5e0dd958bc215705db36cbd08e4a65fc06b09211795df6b644ab6e15babf1f0"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-4-6e519fe0271f43759a1a58c2a5ae1145.json",
+      "bytes": 6643,
+      "sha256": "e5e0dd958bc215705db36cbd08e4a65fc06b09211795df6b644ab6e15babf1f0"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-4-b7407e68ccac459cba25725a886f0588.json",
+      "bytes": 6863,
+      "sha256": "80e7125cb40baa510644a65440cf6a23aa09cb05ce429539bfc7afae9cfa244d"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-5-af2f0503f0c646659c4d0c5c23db3854.json",
+      "bytes": 295,
+      "sha256": "1185fc521c3dacac2cb3b38fb8b9e6214c44b9e8befecda8b132f2581204643b"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-58-204eca54f5a6431f98ba371190f9574f.json",
+      "bytes": 7024,
+      "sha256": "1599d00ef95a2c22f6a39a88d259359568ced95319738a1e655d30f36e1ba3f4"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-59-d33989584b52442c90cc7095f3f1ce87.json",
+      "bytes": 7239,
+      "sha256": "3e794a813fd4c0c02e19791cf0518a480df4bb1607c3586ac1c43eabd95439ea"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-6-9456aa86459641cea10edeb03bbf08fd.json",
+      "bytes": 295,
+      "sha256": "d9aed6f69fa5256ff9dadd381dd2de44affab1a8765a9ed6919431678b28d035"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-60-d5b8eac4c29d451bb1c9a8548dd1ee2c.json",
+      "bytes": 6805,
+      "sha256": "3f5792540e131e910d9c01c44be8eec80a4d8e25a6351df5ea01d68c9e421db0"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-61-71fbf9affc984296aaf3b6e545b485a1.json",
+      "bytes": 6805,
+      "sha256": "6a7b120e54a376f82c266ac7ac045bb2ff88e4cdd50e702c95b05016a54262eb"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-62-98b394cf29784fe589568810717b6be4.json",
+      "bytes": 6805,
+      "sha256": "095103a4a05b981342e3efe235173dedd2e02ffd6b4bb74487820a42e4315f84"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-63-083077f384b54851af55c84e94c3cbcb.json",
+      "bytes": 6805,
+      "sha256": "ac797326b5d56e269b5ae658a68cb80d31b333918e857d99b52c34bf5dc66902"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-64-9440ba1a1670431389a72b3d4786bcd9.json",
+      "bytes": 6805,
+      "sha256": "9b1cb4d65451cba2d4e77c744e6e9277f9a06a4243b5830beeace2835599eb24"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-65-2cf0a51122b6444a9bf8d5407b06d006.json",
+      "bytes": 6805,
+      "sha256": "a9c10a6efcab1fd908f3dd55a7935ddf07c8350127cfa6c62180a207f70f1f6c"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-66-c704337eb5b24ffb96c8407353e13112.json",
+      "bytes": 6805,
+      "sha256": "eaa304c7dd4be38c8c09583e5b79dba3f93c576c531ab5cd6f65d4587599a424"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-67-55c1cbeec83944839e63982865b73326.json",
+      "bytes": 6805,
+      "sha256": "77b24895b41738e9d9fee2ea7a83b4dd7df88440e637906a5e36e9c6ba4f85f8"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-68-8c957603c9004d369befff3864491138.json",
+      "bytes": 6805,
+      "sha256": "d5bba5dcc4cd8b5290a48de68e5abe009bf7502fc0e3d344487d03c2105a4d25"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-69-8aa2e0945eba4626a9e39f9ee79c1cfb.json",
+      "bytes": 6805,
+      "sha256": "0e089436ac94fac7d279ef2c9f3d892d06a2e24e605be59e59bb3b0a1b617409"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-7-60f195ee45084739b353b54852c2ab0e.json",
+      "bytes": 6804,
+      "sha256": "633bbc55437e879cbf4a896b8c66e84132ee85ef93630051d596fe01b6ff57a8"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-7-681361f5998b40548da5e2867c421241.json",
+      "bytes": 295,
+      "sha256": "9c98d3e9e2b400e4389adaa1573986a2a376ee11dc4f666dc2d0b7f851e70ca6"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-70-6da26891e0e0432d8007e6073f3e7395.json",
+      "bytes": 6805,
+      "sha256": "9c9cf553931703dac9511545630fc1aee936ac0ca7c3753db04c57245f8aed69"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-71-c37004d485464d259a8dc099b13873f1.json",
+      "bytes": 6805,
+      "sha256": "d6a85c33ada3c50764e35da70fc98ae276f6a1c5dd7513e039cb647ece4a4ff5"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-72-8bdf3146efe1460b8efbeae303d17490.json",
+      "bytes": 6805,
+      "sha256": "d8f4eeafed3be7074b08eff5b25ae63d4ed392a5100c98ed35ad52c5396bdafa"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-73-3c68fe1288e54a4787252130f9bf40f9.json",
+      "bytes": 6805,
+      "sha256": "88531356c3eca49d696248cce05010a6c839b7d8b8cb3e6c2b8d4167e7ff066f"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-74-7bf186cae70c4a48a8a6640483bf3096.json",
+      "bytes": 6805,
+      "sha256": "84e8e2c291b5d9bdd3f630a871829a05bfda1c07baa404514ca21ddec235aa5f"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-75-777ff58a65704ff59b4739c3a464b9d6.json",
+      "bytes": 6805,
+      "sha256": "f4ed69ef4f6e61bced454b8603634d54a138df11104ed65f7a146de7fcebf05c"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-76-695f000b80094eac8eaed30a7ac7cb2d.json",
+      "bytes": 6805,
+      "sha256": "206957e8fdda59cb19e6adb3f11aa016d50b5fd2b1562f9f708be3ed3410f4a3"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-77-4bbbd44c250742e8a9a9bd9f21ce77fc.json",
+      "bytes": 6805,
+      "sha256": "cb4e1edb0a04f2fc29d5570109d5dc0c99e564447bd8f41c7bf8056649edd58f"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-78-5e5ed5aa366a4dffb5cf31cd80b4ce58.json",
+      "bytes": 6805,
+      "sha256": "c454f9927e865d7d8e94ef69c3246d97e3a8624b4545838cce05b5e7ba0cec03"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-79-25a8383008db495db4ad17420671d89e.json",
+      "bytes": 6805,
+      "sha256": "9eaa0ed7442ded4bd2e5fa10faa2649deae8327e8cb990dc01eeadd9bef0b71c"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-8-11cd17e86a674b24b8c9357df4d95f35.json",
+      "bytes": 6804,
+      "sha256": "99be5a62ee6fa4765c3fb0be51fa81502bbb4817b7f9151cf50ed11345dc1b5d"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-80-70a40d1c9de84c99b773057d792f5348.json",
+      "bytes": 6805,
+      "sha256": "f3b39f5b5982dbadd46b6243fc8ee80c10cef867f65fa820177ee3d7aadd2069"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-81-9bfe26882a7746f7bffd31c1f72cb5f7.json",
+      "bytes": 6805,
+      "sha256": "a8ddb80552c1f11ddd6a814d1cf8ff524f1eb52cd996897130ed0295f52684a1"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-82-745c2a49099d4c4fb4809f4c8560fc8f.json",
+      "bytes": 7239,
+      "sha256": "a4f860592217b812f801af21f48df86692a6f0551e2c314d92440c554e61796b"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-86-b3e2a4d3ac824146bc47221258ad9914.json",
+      "bytes": 7239,
+      "sha256": "7e7d174019b2c0e80281eebc2cad3f5017d37853600d697b90e2770be8fbd42e"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-87-4cc8ecbf945b4a9580b1a3cb8cf549b5.json",
+      "bytes": 6805,
+      "sha256": "a516f31a0d17f1290eece8917913f67e72734ea76cc272e48f185b069017635f"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-88-05c53c35a13d44ceb40b4a9fe94f7e09.json",
+      "bytes": 6805,
+      "sha256": "344657d3c690fe1733a6d390963e528d383fcf1daabc09b049115dfdddc1fc97"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-89-f7e2fb7286ad4f32bd6366b445c1d4db.json",
+      "bytes": 6805,
+      "sha256": "a2cda532c5120fcc7241edd9b1e031cc9103708055895d17442e15ad1acdb1cd"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-9-118756d324484591a9c4dca606411839.json",
+      "bytes": 7023,
+      "sha256": "455e332c7080cebdbe140c6897cabb547b30074d15ed8dd9e9eec71252dfbf8f"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-90-c9f6513ff39f41089ee8e3e32e158206.json",
+      "bytes": 6805,
+      "sha256": "9f14da7027e9193ebe913a9b46b326069879f5372e60054c1666e0bea308beb6"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-91-31037dd1aa62416db7c1033bf35e93d2.json",
+      "bytes": 6805,
+      "sha256": "1c545fa20d5e463258de7d39ea7a3f178f737474956c6befe500bb5d3a7fb5d2"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-92-b75e4b53c7e541afbd7433bd22b1692b.json",
+      "bytes": 6805,
+      "sha256": "b933d349c23da4fc38696563633a8a92d970f5f44220b4cc9d993c02a17b6273"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-93-dfca4ea1e66342009a41b42ddcc8d78b.json",
+      "bytes": 6805,
+      "sha256": "c99b795f62bed9c3178d2b35c09e389acdcfa84841ce125ad64f10084a336bd9"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-94-33cc9635f5044516976c0f6266dc823a.json",
+      "bytes": 6805,
+      "sha256": "9cc9c4fe3d09b33e88236942d79d858262a9d0bca40ef13bddfc0149af9fd376"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/origins-95-fcb9a8812ee245878c4dcab85a694467.json",
+      "bytes": 6805,
+      "sha256": "3f5c1534561f0b24500c1352af40192a87ad4e2d5fe5d30908528491c181f784"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/public-mechanism-probe-correct-path.json",
+      "bytes": 3466,
+      "sha256": "c692d9862dd194b3977fbacc0394996f1c5fa4c777f55e99aa91199084e20a23"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/public-mechanism-probe-v2.json",
+      "bytes": 3578,
+      "sha256": "f1bb16497acdf5061153f11e131fc7f07e80b7b6db2d049c6fd94ef90043930f"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/public-mechanism-probe-v2.py.source",
+      "bytes": 5221,
+      "sha256": "d5ad3a99049c23590688ead8553d2703cafda1ffccc36affa944aefa6c6d62ab"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/public-mechanism-probe.json",
+      "bytes": 3018,
+      "sha256": "1edae2fa2ba820ba34df50c3e315d7b5770aab4464f9b282c42f527be44cd9f7"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/public-mechanism-probe.py.source",
+      "bytes": 5216,
+      "sha256": "eda2c4b47f13eecf237a6a9f1db22e67e0208d1585f4f587fcbc2c1b72017f0b"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/read-boundary-and-levels.json",
+      "bytes": 4288,
+      "sha256": "69ffe1796596169c7e7d685165a94c024e59a1106faedaee91e2a5f2e11b1479"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/ruff-check-configured-no-cache.json",
+      "bytes": 8748,
+      "sha256": "a9ce128210bde3ec3bdcd0289fdc6a9392a8a324ff47dee3194a679413780437"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/ruff-check-no-cache.json",
+      "bytes": 17315,
+      "sha256": "a9a8abeaaf5cf79ef1008fb2909cc25fdeb52f534d1743b3423309d318c1854b"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/ruff-format-configured-no-cache.json",
+      "bytes": 8773,
+      "sha256": "3cd78dd6c74c9bf78d53ee7bbb0e84ca49e44bacee00889ac0a1644256f62ca7"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/ruff-format-no-cache.json",
+      "bytes": 9638,
+      "sha256": "6f2131ae2c1bd09cb5b21fa361dad53576c2e7757c81139940b5dd5a0747f35a"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/source-image-identity.json",
+      "bytes": 196390,
+      "sha256": "343e41cef253ca63a13146b810d5a64603eee19bfc15717a40cbab5976e63439"
+    }
+  ],
+  "owned_helpers": [
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/run_tool.py",
+      "bytes": 4220,
+      "sha256": "4cff25e97ee72932d3b0cbe37132a8f0dcd009d8ff78e01078cb8ca51f5aeda7"
+    },
+    {
+      "path": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r1/v2/origin-hooks/sitecustomize.py",
+      "bytes": 1810,
+      "sha256": "11de45e50b1fc11e2ea5876568ff2c4885722586f1a3e1f01219587fe3d391c0"
+    }
+  ],
+  "source_identity_final": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/final-identity-and-origins.json",
+    "sha256": "1f4869622de03903f76f630ff5749ea3656c80f2b5476aa769b605e891e22386",
+    "receipt": "ec83ac/exit0"
+  },
+  "read_boundary": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/v2/read-boundary-and-levels.json",
+    "sha256": "69ffe1796596169c7e7d685165a94c024e59a1106faedaee91e2a5f2e11b1479",
+    "receipt": "ad578f/exit0"
+  },
+  "host_tool_receipts": "host-tool-part-01..14.json plus final-extra-host-receipts.json under evidence root. Literal command/output retained for original admission/TT1/full semantic reads and actual runs; supplementary static-read rows explicitly mark command summaries and point to actual transcript tool input by chunk, never present summary as literal argv.",
+  "method_text_privacy": "Private method body not copied; original full-read chunks and SHA are bound in final-method-identities.json and extra receipts.",
+  "actual_write_roots": [
+    "own verifier-r1 source images and fresh fixture/cache/tmp trees",
+    "source-v2/.test-runs fixed native ROOT surface",
+    "this review own artifacts and evidence"
+  ],
+  "limits": [
+    "Python product/dev origins guarded by admitted source-image SHA before module execution; 55 logs/1603 events matched, not whole-host/native syscall execution proof. Isolated -I/-S children bypass hook and are source-audited; explicit -B where isolated.",
+    "Every SDK tool child receives ORT_DISABLE_TELEMETRY=1 before initialization; observed CPU info warnings persist. No claim of verified native telemetry/network suppression or all ambient writes absent.",
+    "Full dev.check/Markdown sweep and full development owner/sdist build not executed because of read/write boundaries.",
+    "Ruff first explicit122-file run included verbatim excluded vendor sources and failed16 findings/one unformatted file; second --force-exclude used preexisting unchanged config,120 owned files pass. Originals retained.",
+    "Probe first path failed before execution; second wrong footprint mode key stopped after substantive assertions; third freshhome/access-key corrected exit0. These are verifier harness corrections, not product repair or separate review waves.",
+    "Static guessed nonexistent unlisted filename attempted read failed before body; corrected via allowlist. Not claimed zero attempted boundary error."
+  ]
+}

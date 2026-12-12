@@ -49,11 +49,14 @@ class DeliveryNativeIoTests(WorkshopTest):
         task = self.workshop.start("Deliver without changing process cwd")
         self.produce(task)
         self.refine(task)
-        self.workshop.submit(task, {"op": "check"})
+        self.workshop.submit(task, {"op": "check", "expected_context": self.workshop.state(task).context})
         self.semantic(task)
         cwd = Path.cwd()
         with patch("os.chdir", side_effect=AssertionError("Process cwd must remain unchanged")):
-            result = self.workshop.submit(task, {"op": "close", "outcome": "complete"})
+            result = self.workshop.submit(
+                task,
+                {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+            )
             self.assertEqual(result["delivery"]["state"], "validated")
             self.assertEqual(self.workshop.deliver(task)["state"], "validated")
         self.assertEqual(Path.cwd(), cwd)

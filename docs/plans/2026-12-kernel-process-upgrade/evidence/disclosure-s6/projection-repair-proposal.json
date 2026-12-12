@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "UTC": "2026-12-11T19:08:34.916707+00:00",
+  "observed_problem": "Maximum Plan completed work/delivery, but actual source+learning child admission exceeded unchanged read deadline inside TaskView.history. All learning decision/capture/child facts absent in read-only postinspection; source stays complete; DB before/after inspection equal.",
+  "repair": "Pure TaskView.history owner filtering indexes its already verified owned exact refs; copy each owned record once, consume identical per-relation work/deadline checks, return same ordering and deep-copied bytes. No cross-operation cache, limit, permission, model/schema/H, Store writer or transaction change.",
+  "before_projection": {
+    "scope": "Read-only isolated projection cost, original runtime Limits unchanged",
+    "records": 277,
+    "relations": 4385,
+    "record_lookups": 4662,
+    "seconds": 0.9700385819887742,
+    "projection_bytes": 2945762,
+    "projection_sha256": "ca421c759f5bafd55e3e8d18924eae1301e8ce1604e06faba5bae5ba2f7678cd"
+  },
+  "after_projection": {
+    "scope": "Read-only isolated projection cost, original runtime Limits unchanged",
+    "records": 277,
+    "relations": 4385,
+    "record_lookups": 277,
+    "seconds": 0.19634103402495384,
+    "projection_bytes": 2945762,
+    "projection_sha256": "ca421c759f5bafd55e3e8d18924eae1301e8ce1604e06faba5bae5ba2f7678cd"
+  },
+  "permanent_regression": "Actual old body fails 24 lookups <=10, repaired body passes expected foreign-owner filtering, exact bytes/mutation isolation, identical N+2E work charging and exhausted-budget refusal. The first test/profiler TaskView.facts() typo is preserved as harness error, not a product defect.",
+  "not_yet_proven": "No claim joint completion, all affected consumers, browser/current artifacts or independent acceptance. Further calibration and native/source/sharing/restore/browser affected tests required.",
+  "impact_proposal": [
+    "Task history/inspect --history, source_payload/capture and source-root verification",
+    "Learning/typed provenance, Library/share consumers of captured sources",
+    "Backup/restore and all native owner tests",
+    "Conservative browser source closure changes: do not reuse old all-package byte-equality envelope; new actual affected browser evidence before final TT2 tool"
+  ],
+  "scope": "Original S6 implementation repair candidate; user final finite technical gate remains pending."
+}

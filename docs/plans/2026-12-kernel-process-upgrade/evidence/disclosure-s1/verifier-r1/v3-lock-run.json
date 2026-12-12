@@ -1,0 +1,33 @@
+{
+  "artifact_type": "actual independent bounded tool receipt",
+  "label": "v3-lock",
+  "argv": [
+    ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    ".evaluation/kernel-process/afkg-disclosure-s1-next/verifier-r1/source-image-v3/dev/lock_dependencies.py",
+    "--check",
+    "--root",
+    ".evaluation/kernel-process/afkg-disclosure-s1-next/verifier-r1/source-image-v3"
+  ],
+  "cwd": "AstroFairy",
+  "input_manifest_sha256": "c28f8c14df0a185b5a36fd28150c3f51c6a0194a63c41ff33cc18a8c950c5cb5",
+  "source_image_manifest": "source-image-v3.json",
+  "source_image_sha256": "50ce28bfd0c84ab7b536c395434b1f7a5dcef205b9eab460db38d357f7dc8fb0",
+  "started_at_utc": "2026-12-10T22:27:12.092939+00:00",
+  "ended_at_utc": "2026-12-10T22:27:12.758192+00:00",
+  "elapsed_seconds": 0.6662279319716617,
+  "exit": 0,
+  "timeout": false,
+  "environment_overrides": {
+    "TMPDIR": ".evaluation/kernel-process/afkg-disclosure-s1-next/verifier-r1/tmp",
+    "ORT_DISABLE_TELEMETRY": "1",
+    "ASTROFAIRY_MODEL_CACHE": ".evaluation/kernel-process/afkg-disclosure-s1-next/verifier-r1/model-cache",
+    "MYPYPATH": "<PROJECT_ROOT>/.evaluation/kernel-process/afkg-disclosure-s1-next/verifier-r1/source-image-v3/skills/fairy/scripts:<PROJECT_ROOT>/.evaluation/kernel-process/afkg-disclosure-s1-next/verifier-r1/source-image-v3"
+  },
+  "stdin_source": null,
+  "stdin_sha256": null,
+  "stdout_sha256": "56e2ee59020dd970e658538bab5f1ac98208a2921667ed3e1beaee3559538841",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "raw_private_prefix": ".evaluation/kernel-process/afkg-disclosure-s1-next/verifier-r1/v3-lock",
+  "public_projection": "Project/provider/stdlib aliases; exact raw streams saved before projection; not a native-I/O absence proof"
+}

@@ -1,0 +1,22 @@
+E501 Line too long (112 > 110)
+   --> skills/fairy/scripts/astrofairy/_library.py:553:111
+    |
+551 |                 raise _CoreError(
+552 |                     "storage_failed",
+553 |                     "Disclosure fact exists but its host admission could not finish; inspect by original input",
+    |                                                                                                               ^^
+554 |                     details={"committed": True, "record": result["record"], "stage": "post_commit"},
+555 |                     controls={"committed": True, "record": result["record"]},
+    |
+
+FBT003 Boolean positional value in function call
+   --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:309:62
+    |
+307 |                 command, self.host.original, context=replace(context, admission=lost_completion)
+308 |             )
+309 |         self.assertIs(caught.exception.details["committed"], True)
+    |                                                              ^^^^
+310 |         self.assertTrue(self.library.recover_disclosure(command)["current_effective"])
+    |
+
+Found 2 errors.

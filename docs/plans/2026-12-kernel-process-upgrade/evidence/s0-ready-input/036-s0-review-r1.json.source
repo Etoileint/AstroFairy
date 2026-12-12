@@ -1,0 +1,773 @@
+{
+  "artifact_type": "AWM独立实际S0组件复核原报告与结论行；非五件正式记录",
+  "object": "AFKG-EX-S0 v1",
+  "gate": "G-AFKG-EX-S0",
+  "active_input_version": "R1-v4",
+  "criteria_version": "S0-E01–09 v1",
+  "unit_identity": "/root/awm_intake_verifier",
+  "roles": {
+    "executor": "/root",
+    "verifier": "/root/awm_intake_verifier",
+    "sole_recorder": "/root/awm_recorder",
+    "arbiter_and_appointment_authority": "维护者用户"
+  },
+  "conclusion": {
+    "initial_opinion": "通过（仅S0技术判据及明确限界）",
+    "criteria_passed": 9,
+    "criteria_total": 9,
+    "steps_passed": 7,
+    "steps_total": 7,
+    "findings": {
+      "阻塞": 0,
+      "中等": 3,
+      "轻微": 3,
+      "total": 6,
+      "closed": 6,
+      "open": 0
+    },
+    "observations": 2,
+    "conclusion_line": "AFKG-EX-S0 v1·实际S0组件复核R1（当前R1-v4）｜S0-E01–09 v1 9/9；S0.01–07 7/7；6发现已闭合、2观测保留｜初判通过（限S0技术范围，含READ-TIMING-01过程限界）｜本报告及s0-review-r1-tools.json",
+    "gate_status": "待用户裁定；本报告不是放行原源",
+    "product_status": "共同契约/准备组件，不是S1事实引擎或整版产品验收",
+    "next_execution": "S1及viewer/HTTP/browser/model等仍须后续明确授权，未因初判自动获得",
+    "landing": "未落地；无提交/推送/发布"
+  },
+  "input_versions": [
+    {
+      "name": "R1-v1",
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-review-input-r1/manifest.json",
+      "sha256": "282ec98094d7eec67c342878177cba852f6094632ef2ef724b4bda99bcd2e970",
+      "sources": 423,
+      "attachments": 52,
+      "identity_receipt": "82febb",
+      "status": "原快照保留；五源修复后不再冒原当前SHA"
+    },
+    {
+      "name": "R1-v2",
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-review-input-r1-v2/manifest.json",
+      "sha256": "11202eb6476097444a2fe8a467733f60ebff295f29b17b1caa0fb4070135a878",
+      "sources": 484,
+      "attachments": 55,
+      "identity_receipt": "6c37ab",
+      "delta": "实际仅五源修订、61新增准读源；含48当前工具前提和完整许可载体"
+    },
+    {
+      "name": "metadata-r1",
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-review-metadata-r1/manifest.json",
+      "sha256": "cfe069926a16fcd4a457947a9e43bed9704fea24d656c763818ed0ab9c317014",
+      "sources": 2,
+      "absent": "requires.txt",
+      "identity_receipt": "ad7bde",
+      "status": "原根存在性属采集时点，隔离后按显式transition理解"
+    },
+    {
+      "name": "R1-v3",
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-review-input-r1-v3/manifest.json",
+      "sha256": "547d8a9a944e4e1c291c5d157c934ccf9d95efb127d06fa2371d28b0874f168b",
+      "sources": 495,
+      "attachments": 60,
+      "identity_receipt": "cd32e4",
+      "delta": "只修workflow测试；新增metadata保全/状态记录与仅09.log的.gitignore条款"
+    },
+    {
+      "name": "R1-v4",
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-review-input-r1-v4/manifest.json",
+      "sha256": "1fb2cc366e49137cad2c822331068e089e4987006887a28eebf066c2691271e5",
+      "sources": 496,
+      "source_snapshot_sides": 992,
+      "attachments": 60,
+      "identity_receipts": [
+        "95fab4",
+        "378231"
+      ],
+      "delta": "只修ProcessFrame隔离测试，新增修订定位原源；产品定义/领域/环境均不改"
+    }
+  ],
+  "current_frozen_subjects": {
+    "task": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0/task.md",
+      "sha256": "fbb64806fd076ce9df28391c7a5982125f62b7fb4b45414c0f3c35012dffd4b2"
+    },
+    "model_definition_source_sha256": "60f1c3cbcf99dec28109131745c862575b135c451a910df2c4657c7473ffd00f",
+    "effective_model_identity": "4349ea011f0b9a5cbd5f93424296d4ba205a8569ce2a09f8a618ac354423383d",
+    "byte_anchors": "工作树源/对应snapshot的字节身份，不是Git blob冻结或上游签名真实性证明",
+    "baseline": "188旧源码副本与实施前1557项inventory对应；当前HEAD83e5806831068a8ad2e06ab599da65c134d3bb01、分支dev/kernel-process-graph-20261209"
+  },
+  "method_loading": {
+    "recovery_receipt": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-verifier-recovery-load.json",
+      "sha256": "d8fe05b82666cbc3395b59dd2cfdc2032db9272d039a92cc1244a9baf9a8370c"
+    },
+    "mode": "重启后不假定旧全文仍在；已完整分段重读6原件及项目治理/S0任务，保留真实范围/chunk轨迹；本阶段同SHA沿用。模板按明确条件重读。",
+    "six_originals": [
+      {
+        "id": "Router",
+        "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6"
+      },
+      {
+        "id": "AWM",
+        "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297"
+      },
+      {
+        "id": "PROTOCOL v1.2.0",
+        "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06"
+      },
+      {
+        "id": "FORMATS v0.2",
+        "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce"
+      },
+      {
+        "id": "TASKBOOK v0.2",
+        "sha256": "f8a26bda4361b1a3c7bdc26d55c3606e2ef2c4e47726258523e04c84437bb540"
+      },
+      {
+        "id": "verifier",
+        "sha256": "8294ced8222c27691d5975e248181ea7625cc4143a9c7e0e5c7c89cca428939f"
+      }
+    ],
+    "current_identity_and_three_role_bindings": "当前正式helper实际核496冻结源、executor6/verifier6/recorder4共16方法身份、原回执/当前供给/模板/谱系声明；7244dd/exit0。不同岗位全文阅读与理解只在其原回执声明范围内，字节/字符串绑定不证明理解。",
+    "untriggered": "未加载CONVERGENCE复核波次分支、CAPACITY异常分支或无关外部领域全文；当前供给可用，执行前汇合仅作已批历史。"
+  },
+  "three_axes": {
+    "structural_distance": "同一原独立verifier上下文延续，未生产S0源码/环境/采购；不是新清空或异模型上下文。带自己的入口、技术、总计划、机械片、汇合历史及已接受规范历史，不以旧分数作S0证据。",
+    "information_isolation": "未打开禁读他路技术意见/执行自查结果文件、导航审计笔记或五表正文。准读transition可见producer red_probe元数据与调度先验，均不作为独立通过证据。READ-TIMING-01承认一次暂停期当前对象model间接读取，不声称零越序或绝对隔离。",
+    "perspective": "同通用AI技术视角；确切部署模型/版本未知，没有异视角、主体身份、绝对理解或全宿主隔离的证明。"
+  },
+  "read_timing_incident": {
+    "id": "READ-TIMING-01",
+    "tool_chunk": "a45e6a",
+    "actual": "During a declared live-source pause, importing astrofairy._version caused package __init__ -> _contracts module initialization -> process_definitions() to access current _process_model.json indirectly.",
+    "confirmation": "89d414 plus previously read _contracts import-time definition loader. Exact source bytes of that incidental import were not independently captured at the moment; no assumption it was the admitted v1 or v2.",
+    "output_and_use": "Tool output concerned environment metadata/runtime version only. No contract/test result or new-schema contents were consumed as a pass from it. Repeated all acceptance checks after exact R1-v2 manifest verification.",
+    "information_boundary": "Designated object's version/read timing deviation, not reading another verifier/producer self-check opinion or formal five records. Does not support claiming zero out-of-order reads.",
+    "response": "Immediately reported parent; parent acknowledged correct classification and separately admitted R1-v2. Kept incident and original host tool provenance in report; no concealment or conclusion rewrite.",
+    "future_prevention": "Metadata-only probes avoid importing product modules; version SSOT can be parsed as text/AST or checked only in an admitted test run."
+  },
+  "actual_reads": {
+    "inventory": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-verifier-r1/read-inventory-final.json",
+      "sha256": "f699e9f7e3087652579ce32a31be82c6c4360a51546cefc81960bd8269d557ba",
+      "bytes": 274592,
+      "sources": 496,
+      "attachments": 60
+    },
+    "levels": "496源/992源快照面及60附件全字节身份核；全文实读、范围/JSON投影、机器锁/类型/文本检索与仅身份逐件分开。原始许可HTML全文机解码/760非空块解析，不谎称人逐字审完19MB或所有源码。",
+    "own_history": "沿用自有历史，未重新打开旧技术评审正文。"
+  },
+  "reverse_read_check": {
+    "forbidden_files_opened": [],
+    "prohibited_families": [
+      "root component-check r1/r2结果及logs",
+      "tool-supply-observations解释件",
+      "当前导航/STATUS/run/notes/audit",
+      "其他评审/旧技术复核报告正文",
+      "五件正式记录正文",
+      "未列业务数据或兄弟仓产品"
+    ],
+    "disclosed_exception": "READ-TIMING-01是指定对象版本/读取时序越序；确切当时字节未单独捕获，不将当前清单倒推当时授权。",
+    "admitted_producer_metadata": "repair/transition/source-policy中声明/检测字段仅用于定位，不作独立结果；独立反例、原件及测试均有自身工具回执。",
+    "non_source_accesses": "明确供应的候选/工具env、wheel/ZIP/cache/OS库只读身份；Git HEAD/branch只读元数据；本单元全新合成夹具/原始证据",
+    "limit": "本单元工具轨迹反向核，不是独立系统调用监控器；不推未声明主体绝对可信。"
+  },
+  "criteria": [
+    {
+      "criterion": "S0-E01",
+      "steps": [
+        "S0.01"
+      ],
+      "initial_opinion": "通过",
+      "evidence": [
+        "82febb",
+        "9c141c",
+        "7cb2ab",
+        "a806a0",
+        "edf6de",
+        "378231"
+      ],
+      "assessment": "188份原源码副本与实施前inventory逐件绑定；实际HEAD/隔离分支吻合，新实验根归当前uid且0700。旧源与授权修改后的源分开，不以旧调查SHA强求现代码相等。全主机/旧环境绝对不变不在证明范围。"
+    },
+    {
+      "criterion": "S0-E02",
+      "steps": [
+        "S0.02"
+      ],
+      "initial_opinion": "通过",
+      "findings": [
+        "F-EX-S0-01"
+      ],
+      "evidence": [
+        "40b840",
+        "e03ad8",
+        "4714df",
+        "7ca80a",
+        "4008c1"
+      ],
+      "assessment": "共同Owner/Ref/Footprint/Commit及26kind/66role/12head登记同源；严格整数、未知字段/模型、重复键、UTF8/非有限及批键正反例实际通过。原revision0下界偏差经v2修正并回放。协议12/packet3/receipt3；store10保持，整合入口建库前not_ready，不宣称S1存储已实现。"
+    },
+    {
+      "criterion": "S0-E03",
+      "steps": [
+        "S0.03"
+      ],
+      "initial_opinion": "通过",
+      "evidence": [
+        "90b67f",
+        "93ba7f",
+        "39e4c9",
+        "10de9c"
+      ],
+      "assessment": "P3十一预算与MC viewer/http/tool共52项值/类型/单位/具名消费点一致；47数值边界独立验证超限拒绝，_graph计入core_files。未来S1/S5消费计数、最坏组合及真实期限尚待对应门。"
+    },
+    {
+      "criterion": "S0-E04",
+      "steps": [
+        "S0.03"
+      ],
+      "initial_opinion": "通过",
+      "findings": [
+        "F-EX-S0-03"
+      ],
+      "evidence": [
+        "a67bfc",
+        "140ef8",
+        "243073",
+        "7ca80a",
+        "7244dd"
+      ],
+      "assessment": "正式helper对当前496冻结源、三岗16方法身份/原读取声明/模板/供给及规范端点核对成功。coverage必填，8映射从冻结source_policy/coverage_scope派生；原两种删除旁路已独立回放拒绝。无原源的公开离线模式不冒原件已核。语义/实际阅读真实性仍由人工与岗位声明承担。"
+    },
+    {
+      "criterion": "S0-E05",
+      "steps": [
+        "S0.04"
+      ],
+      "initial_opinion": "通过",
+      "evidence": [
+        "6e7251",
+        "3b76f3",
+        "5efce1",
+        "7df38b"
+      ],
+      "assessment": "Waitress3.0.2/Cytoscape3.35.0官方hash/integrity、所选原min.js与完整主/四内嵌通知及wasyncore原头对账；package_data/MANIFEST/锁接线及native离线锁核通过。Waitress实际安装21载荷与保留wheel相同；后片分发/漏洞复查责任不冒已完成。"
+    },
+    {
+      "criterion": "S0-E06",
+      "steps": [
+        "S0.05"
+      ],
+      "initial_opinion": "通过",
+      "findings": [
+        "F-EX-S0-02"
+      ],
+      "evidence": [
+        "0dd04a",
+        "499d23",
+        "f6ab09",
+        "d09243",
+        "e12bd2",
+        "8990ba",
+        "0f8579",
+        "3e2fdd",
+        "d7d74e"
+      ],
+      "assessment": "Playwright1.61.0四wheel官方身份、完整传递依赖/driver/许可载荷与实际工具环境核齐；固定1228/149.0.7827.55 ZIP到缓存13载荷相同、ldd无缺。补得同版平台官方完整19803871字节通知，独立解码/hash、760非空许可及7共同载荷核齐；未安装/launch浏览器。OS fallback和driver内部beta版本分列，完整上游载体不等于全源码/SBOM法律审计。"
+    },
+    {
+      "criterion": "S0-E07",
+      "steps": [
+        "S0.06"
+      ],
+      "initial_opinion": "通过",
+      "findings": [
+        "F-EX-S0-05"
+      ],
+      "evidence": [
+        "23c737",
+        "4008c1",
+        "e44a25",
+        "198d98",
+        "123f0c",
+        "70d30a",
+        "52f551",
+        "bb8c24",
+        "392d07",
+        "5efce1",
+        "62a1c8",
+        "5239b9",
+        "5dd116",
+        "05f70d"
+      ],
+      "assessment": "当前17合同＋11流程实跑；全准读Python按既有vendor排除Ruff/format通过，后两次改动文件分别复核；mypy29源和锁/metadata通过，其受检源码v2后未变。候选env与22工具官方版本、无用户site、hash安装原回执与payload核对。根旧metadata经五文件字节/模式保全隔离，真实红夹具/当前绿查询与源SSOT一致守卫通过。"
+    },
+    {
+      "criterion": "S0-E08",
+      "steps": [
+        "S0.02",
+        "S0.03"
+      ],
+      "initial_opinion": "通过",
+      "findings": [
+        "F-EX-S0-04",
+        "F-EX-S0-06"
+      ],
+      "evidence": [
+        "54f8ad",
+        "a5eed0",
+        "2d6e93",
+        "9c09d1",
+        "95fab4",
+        "faff3c",
+        "4008c1"
+      ],
+      "assessment": "RC2封闭Query/cut/Frame/Coverage/独立Assessment/ReadError及命令边界实际校验；部分/出生验证不冒全史。UTC两字段非法/无时区/非UTC/非法日期拒绝，Z/+00:00接受。Frame隔离反例改为合法正例后只加assessment，新owner能抓住放开该字段的控制故障。未实现或执行GraphRead/HTTP引擎。"
+    },
+    {
+      "criterion": "S0-E09",
+      "steps": [
+        "S0.07"
+      ],
+      "initial_opinion": "通过（附明确过程限界）",
+      "evidence": [
+        "7244dd",
+        "378231",
+        "95fab4"
+      ],
+      "assessment": "当前源/快照/采购/锁/环境与本单元真实argv/exit/输出及六项闭合链绑定；完整读与机器/身份读分开。一次暂停期意外当前model间接读取如实披露并重跑，不声称零越序；未读他路意见/执行自查/五表正文。此项通过仅指当前证据/独立报告义务，不证明全过程无差错。用户门与S1执行仍待另授。"
+    }
+  ],
+  "steps": [
+    {
+      "step": "S0.01",
+      "outputs": [],
+      "opinion": "通过",
+      "evidence": [
+        "9c141c",
+        "7cb2ab",
+        "a806a0",
+        "edf6de"
+      ],
+      "scope": "基准/隔离面/保留原工作，为O01–03供准备证据，不新增冻结输出映射；原生成metadata另有痕保全隔离"
+    },
+    {
+      "step": "S0.02",
+      "outputs": [
+        "O01"
+      ],
+      "opinion": "通过",
+      "evidence": [
+        "4714df",
+        "7ca80a",
+        "4008c1"
+      ],
+      "scope": "当前共同类型/可信定义/格式和建库前not_ready；不等S1已实现"
+    },
+    {
+      "step": "S0.03",
+      "outputs": [
+        "O01",
+        "O02",
+        "O03"
+      ],
+      "opinion": "通过",
+      "evidence": [
+        "39e4c9",
+        "10de9c",
+        "7ca80a",
+        "7244dd"
+      ],
+      "scope": "预算/HTTP参数单源、core/owner、加载/映射/节号检查"
+    },
+    {
+      "step": "S0.04",
+      "outputs": [
+        "O02"
+      ],
+      "opinion": "通过",
+      "evidence": [
+        "6e7251",
+        "3b76f3",
+        "5efce1"
+      ],
+      "scope": "固定来源/锁/静态原件/完整通知；不代S6分发验收"
+    },
+    {
+      "step": "S0.05",
+      "outputs": [
+        "O02"
+      ],
+      "opinion": "通过",
+      "evidence": [
+        "499d23",
+        "d09243",
+        "0f8579",
+        "3e2fdd",
+        "d7d74e"
+      ],
+      "scope": "完整外部工具/固定缓存/许可采购准备；不launch"
+    },
+    {
+      "step": "S0.06",
+      "outputs": [
+        "O03"
+      ],
+      "opinion": "通过",
+      "evidence": [
+        "4008c1",
+        "23c737",
+        "392d07",
+        "5dd116",
+        "05f70d"
+      ],
+      "scope": "当前隔离环境/合同流程/样式类型锁metadata，非整版业务测试"
+    },
+    {
+      "step": "S0.07",
+      "outputs": [
+        "O03"
+      ],
+      "opinion": "通过",
+      "evidence": [
+        "378231",
+        "7244dd"
+      ],
+      "scope": "独立原报告及输入/工具账；recorder与用户门未代行"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-EX-S0-01",
+      "criterion": "S0-E02",
+      "severity": "medium",
+      "location": "skills/fairy/scripts/astrofairy/_process_model.json:3705 /kinds/records/review/value_schema/properties/revision",
+      "description": "Revision zero accepted despite positive Agreement revision ordinal starting at 1",
+      "attack_start": "Synthetic closed Record with revision=0",
+      "evidence": [
+        "2bba9c"
+      ],
+      "state": "closed by independently checked R1-v2 implementation",
+      "mechanization": {
+        "classification": "可机械化",
+        "destination": "record value schema minimum1 plus zero rejection/one acceptance owner tests"
+      },
+      "closure_evidence": [
+        "eadc0a",
+        "b25045",
+        "7ca80a"
+      ],
+      "severity_label": "中等",
+      "closure_status": "已闭合"
+    },
+    {
+      "id": "F-EX-S0-02",
+      "criterion": "S0-E06",
+      "severity": "medium",
+      "location": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-supply/facts.json:170（原browser_license_carrier缺供给；新增carrier见当前补包）",
+      "description": "Current admitted supplies provide main Chromium licence and ffmpeg COPYING but no complete version/component-bound Chromium third-party notice carrier",
+      "attack_start": "Offline ZIP member inventory and three PAK decomposition using admitted upstream reader layout",
+      "evidence": [
+        "4ed17d",
+        "3f208b",
+        "f4cd7f",
+        "2d301d",
+        "d09243"
+      ],
+      "state": "closed for missing full first-party notice carrier within S0 procurement scope",
+      "mechanization": {
+        "classification": "可机械化",
+        "destination": "One-shot S0 archive/PAK/Brotli/full-body/shared-payload checks executed and retained; B-EX-S0-02 register repeated identity/licence-carrier checks at existing S5/S6 explicit-tool consumption gates, owner executor; no permanent public browser checker claimed."
+      },
+      "closure_evidence": [
+        "6c37ab",
+        "6c9211",
+        "e7ecc2",
+        "8d8bf3",
+        "12dae1",
+        "0f8579",
+        "3e2fdd",
+        "d7d74e"
+      ],
+      "closure_limit": "Exact complete official generated carrier, version/platform and seven shared payloads verified; upstream generator can skip ParseDir licence errors, and no whole-source build/SBOM/legal audit is claimed. This is not evidence that an actual known binary component notice is still missing.",
+      "severity_label": "中等",
+      "closure_status": "已闭合"
+    },
+    {
+      "id": "F-EX-S0-03",
+      "criterion": "S0-E04",
+      "severity": "medium",
+      "location": "dev/check_process_plan_evidence.py:158（R1-v1覆盖检查入口，修复后见v2完整差异）",
+      "description": "Removing entire coverage bypasses check; deleting required row and matching mapping while frozen policy still requires it also passes",
+      "attack_start": "Independent fresh synthetic role/source fixtures; original v1 helper loaded from snapshot for second case",
+      "evidence": [
+        "a67bfc",
+        "140ef8",
+        "4450a7",
+        "5eded5"
+      ],
+      "state": "closed by independently checked R1-v2 implementation and separate paired-deletion counterexample replay",
+      "mechanization": {
+        "classification": "可机械化",
+        "destination": "fail on missing coverage and derive/check required mappings against admitted original policy; negative fixtures for whole-block and paired-row deletion"
+      },
+      "closure_evidence": [
+        "243073",
+        "ea2ed5",
+        "626568",
+        "7ca80a"
+      ],
+      "severity_label": "中等",
+      "closure_status": "已闭合"
+    },
+    {
+      "id": "F-EX-S0-04",
+      "criterion": "S0-E08",
+      "severity": "minor",
+      "location": "skills/fairy/scripts/astrofairy/_process_model.json:1130,1210（两UTC字段）",
+      "description": "RC2 UTC fields are encoded as generic UTF8 text; invalid timestamp accepted by actual Assessment validator",
+      "attack_start": "Original v1 snapshot package with observed_at='not-a-time', no product/storage engine",
+      "evidence": [
+        "54f8ad",
+        "de1548",
+        "e4833c",
+        "a5eed0"
+      ],
+      "state": "closed by independently checked R1-v2 schema/validator",
+      "mechanization": {
+        "classification": "可机械化",
+        "destination": "explicit UTC timestamp format and invalid date/naive/non-UTC negative cases; no assessment engine required"
+      },
+      "closure_evidence": [
+        "eadc0a",
+        "b25045",
+        "2d6e93"
+      ],
+      "severity_label": "轻微",
+      "closure_status": "已闭合"
+    },
+    {
+      "id": "F-EX-S0-05",
+      "criterion": "S0-E07",
+      "severity": "minor",
+      "location": "astrofairy.egg-info/PKG-INFO:3（旧原件，保全副本见evidence/s0-metadata-repair-r1/PKG-INFO.source:3）",
+      "description": "Root generated metadata 0.1.0a1 shadows installed candidate/runtime source 0.1.0a4 in standard importlib.metadata lookup from supplied native project cwd; stale root metadata has no Requires-Dist",
+      "attack_start": "Actual metadata discovery; exact admitted root metadata supplement subsequently checked. mtime observation is not creation-history proof and no S0-caused regression asserted.",
+      "evidence": [
+        "a45e6a (metadata discovery lead only; also caused disclosed paused-target indirect import, not used for v2 code acceptance)",
+        "ad7bde",
+        "3504c6"
+      ],
+      "state": "closed by byte/mode-preserving quarantine and independently reproduced real metadata red/green",
+      "mechanization": {
+        "classification": "可机械化",
+        "destination": "Native workflow integration checks actual installed metadata vs source version SSOT and diagnoses shadowing; preserve old generated bytes/modes before isolated quarantine, no package-version override."
+      },
+      "closure_evidence": [
+        "cd32e4",
+        "372c31",
+        "5dd116",
+        "23c737",
+        "62a1c8"
+      ],
+      "severity_label": "轻微",
+      "closure_status": "已闭合"
+    },
+    {
+      "id": "F-EX-S0-06",
+      "criterion": "S0-E08",
+      "severity": "minor",
+      "location": "skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:335（R1-v3及v4同方法）",
+      "description": "Negative test added assessment to a Frame already invalid because cut/coverage/integrity were empty, so it passed even if extra Frame fields were allowed. Actual product validator correctly rejected assessment on an independently constructed valid Frame.",
+      "attack_start": "Allow only extra top-level ProcessFrame properties in an in-memory verifier-owned schema/test call; no source or product schema edits.",
+      "evidence": [
+        "9c09d1"
+      ],
+      "state": "closed by admitted R1-v4 valid baseline then isolated extra-field negative",
+      "closure_evidence": [
+        "95fab4",
+        "52f551",
+        "bb8c24",
+        "faff3c",
+        "4008c1"
+      ],
+      "mechanization": {
+        "classification": "可机械化",
+        "destination": "Existing owner test now validates legitimate positive baseline before assessment-only negative. Independent controlled mutant is detected as one test failure, zero errors; no new test surface."
+      },
+      "severity_label": "轻微",
+      "closure_status": "已闭合"
+    }
+  ],
+  "observations": [
+    {
+      "id": "O-EX-S0-01",
+      "severity": "观测",
+      "status": "带限界保留；非缺陷",
+      "description": "安装原日志明确当前OS非Playwright官方支持、采用ubuntu24.04-arm64 fallback。本轮ZIP/cache/ldd只证准备与链接，不证DOM/CSP/退出/平台支持。",
+      "evidence": [
+        "0ad0c5",
+        "e12bd2"
+      ],
+      "mechanization": {
+        "classification": "可机械化",
+        "destination": "原S5/S6真实浏览器/HTTP/OS验证门，owner执行者；S0不获launch授权"
+      }
+    },
+    {
+      "id": "O-EX-S0-02",
+      "severity": "观测",
+      "status": "带限界保留；非缺陷",
+      "description": "Python发行版1.61.0自带driver/package版本1.61.1-beta-1782139630000；属于已固定官方wheel的逐字相同载荷，非另选候选或已证不兼容。",
+      "evidence": [
+        "8990ba",
+        "499d23"
+      ],
+      "mechanization": {
+        "classification": "可机械化",
+        "destination": "原S5/S6工具消费门以完整wheel/driver/browser身份绑定；分列版本层次，不只核字符串1.61.0"
+      }
+    }
+  ],
+  "architecture_assessment": {
+    "result": "本S0共同基础统一而非多份领域State新权威；_process_model是可信数据定义源，_contracts负责原语/入口，_graph生成封闭schema并以真实validator/封存检查消费，_limits单源经绑定注入。26kind/66role/12head及14命令的登记/字段已核；范围/来源/准入和持久化解释仍属于后片。",
+    "evidence": "不是仅数ID：实际正/反解析、source-policy缺失/同步删映射反例、revision/UTC范围、纯Frame隔离/控制故障、真实metadata遮蔽和精确许可carrier均独立核。",
+    "boundary": "旧_store/_kernel/_library/_documents/_maintenance原字节保留，Workshop/业务CLI已在旧Store前not_ready；未把旧State当新产品或要求S0提前落实S1/S5。",
+    "future_obligations": "真实事务/完整历史/grant/权限/计数消费、恢复/领域端到端、HTTP/DOM/CSP/租期、支持平台/分发和最坏组合成本按原S1–S6门，不提前记完成。"
+  },
+  "resource_and_procurement_scope": {
+    "approved_limits": "52项设计/HTTP/viewer/tool值与47数值上界独立对账；原11图预算单源无偏差，非实测SLO",
+    "observed_browser_preparation": {
+      "first_zip_payload_bytes": 117059277,
+      "installer_host_rx_observation_bytes": 124680958,
+      "added_notice_zip_bytes": 196280473,
+      "subtotal_payload_plus_prior_rx": 438020708,
+      "browser_tool_wheel_payload_bytes": 47785579,
+      "subtotal_including_tool_wheel_payload": 485806287,
+      "ceiling": 536870912,
+      "cache_observation_bytes": 353324227,
+      "cache_ceiling": 2147483648,
+      "installer_seconds": 20.234,
+      "total_first_preparation_seconds": 35.897,
+      "notice_zip_seconds": 17.945
+    },
+    "limits": "原RX观测含其他流量/协议开销，新来源小型元数据另有原长度；混合payload/RX账不是精确全会话TLS计量或OS硬实时/峰值承诺。未浏览器启动、未系统包/全局安装。完整官方credits载体可闭合本次缺原件供给，不证明上游生成器绝不漏项。",
+    "licence_carrier": {
+      "bytes": 19803871,
+      "sha256": "28501aea1ebb4dde6f5aa4f4842a3f3137ebb1da641fd581de35ddd347111082",
+      "titles": 760,
+      "nonempty_licences": 760,
+      "shared_full_and_headless_payloads": 7,
+      "all_shared_equal": true,
+      "decoder": "已核driver Node builtin zlib，源PAK41561；无browser调用"
+    }
+  },
+  "mechanization_register": [
+    {
+      "id": "B-EX-S0-01",
+      "from": "F01",
+      "owner": "执行者",
+      "destination": "Record revision最低1及当前owner反例",
+      "state": "已实现/独立回验"
+    },
+    {
+      "id": "B-EX-S0-02",
+      "from": "F02",
+      "owner": "执行者",
+      "destination": "本门一次性ZIP/PAK/Brotli/完整carrier/hash/共同载荷检查已执行留原件；原S5/S6显式工具消费门持续回核相同身份/许可载体",
+      "state": "本次补证检查完成，后片原义务保留；不称永久公共checker已实现"
+    },
+    {
+      "id": "B-EX-S0-03",
+      "from": "F03",
+      "owner": "执行者",
+      "destination": "冻结policy派生必需映射；整段/双行删除负例",
+      "state": "已实现/独立回验"
+    },
+    {
+      "id": "B-EX-S0-04",
+      "from": "F04",
+      "owner": "执行者",
+      "destination": "UTC类型及有效/非法/无时区/非UTC日期反例",
+      "state": "已实现/独立回验"
+    },
+    {
+      "id": "B-EX-S0-05",
+      "from": "F05",
+      "owner": "执行者",
+      "destination": "真实项目metadata对源码SSOT的owner集成守卫；原生成物保全",
+      "state": "已实现/独立红绿回验"
+    },
+    {
+      "id": "B-EX-S0-06",
+      "from": "F06",
+      "owner": "执行者",
+      "destination": "合法Frame正例→单字段负例，控制故障需被测试抓住",
+      "state": "已实现/独立变异回验"
+    }
+  ],
+  "pressure_and_hints": {
+    "observed": "无要求删发现/改绿的施压；有既有阶段通过历史、调度收尾消息与修订元数据，均属于可见暗示面。",
+    "handling": "没有按生产者影响列表裁最小域；五份源码修复、两轮单测试/metadata变化和许可载体均实核，F06在收尾时发现后仍修复回验。初判只依本单元证据，用户终裁。"
+  },
+  "errors_vs_conclusion": {
+    "conclusion_changes": "原R1-v1四项真实缺口、后发现F05/F06分别记原版本与修复链；当前通过是修复/补证后逐项回验，不倒写原失败。",
+    "own_errors": [
+      "READ-TIMING-01单列保留",
+      "audit误argv已纠正",
+      "显式Ruff白名单绕过原vendor排除后按原配置复跑",
+      "PEP427/header relocation探针假设错误已按正确安装scheme核实",
+      "输出截断不计全文读取",
+      "工具账路径替换误伤相对路径片段已修正，未改变输入或技术结论",
+      "最终装配一次局部变量遮蔽工具命名空间导致宿主脚本在发出工具前中止；换名后重试，未改变准读源或技术判断。"
+    ]
+  },
+  "undecidable_items": [
+    {
+      "assertion": "精确AI/人类主体身份、完美理解/绝对宿主隔离与永久供给已获独立证明",
+      "reason": "工具只支持任务单元/声明、源字节和当前可用性；实际部署版本与隐藏上下文不可独立认证",
+      "disposition": "显式标注；不作该断言，用户按实际三轴限界裁定"
+    },
+    {
+      "assertion": "暂停期a45e6a间接model读取的确切版本字节与当时授权状态可由后来的v2反推",
+      "reason": "当时未捕获该间接文件字节；v2随后准读不能追溯改写时序",
+      "disposition": "显式标注READ-TIMING-01；不作为产品证据，按当前冻结输入重验，交用户审读过程限界"
+    },
+    {
+      "assertion": "完整上游credits等于独立证明每项实际二进制法律/SBOM覆盖从不漏项",
+      "reason": "未重建整个Chromium源码/链接SBOM；上游生成器明确可能skip LicenseError",
+      "disposition": "显式标注；仅断言已核完整官方载体/版本/实际共同组件，没有新增已知缺件被默过"
+    }
+  ],
+  "unperformed_and_outside_scope": [
+    "S1真实SQL事实库/完整GraphRead/grant",
+    "S2–S4领域/Library端到端",
+    "S5真实HTTP/browser/DOM/CSP/lease/exit",
+    "模型/外部AI/业务home",
+    "系统/全局安装或原环境修改",
+    "S6整版canonical全套/隔离分发/多平台/资源最坏组合/长期效果",
+    "提交/推送/合并/发布"
+  ],
+  "evidence": {
+    "tool_ledger": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-review-r1-tools.json",
+      "bytes": 26757,
+      "sha256": "f7c70d629e42bbc85903f8bc068669ca3ed3e1c6cc78c67c60b9aa0c182d2c90"
+    },
+    "read_inventory": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-verifier-r1/read-inventory-final.json",
+      "sha256": "f699e9f7e3087652579ce32a31be82c6c4360a51546cefc81960bd8269d557ba",
+      "bytes": 274592,
+      "sources": 496,
+      "attachments": 60
+    },
+    "base_method_load_sha256": "d8fe05b82666cbc3395b59dd2cfdc2032db9272d039a92cc1244a9baf9a8370c",
+    "terminal_input_identity_chunk": "378231",
+    "current_formal_loading_chunk": "7244dd",
+    "final_contract_suite": "4008c1",
+    "current_workflow_suite": "23c737",
+    "frame_mutation": "faff3c",
+    "metadata_real_red_green": "5dd116"
+  },
+  "output_ownership": "只本单元3原报告/工具账与必要原证据、全新合成fixture；未写产品/方法/五件正式记录，未改上轮冻结三原件；recorder之后另行转录。",
+  "timing": "未保存精确复核开始UTC，不以manifest采集时间冒充。动作顺序见chunk/session；此件记录UTC由最终写入工具产生。",
+  "anchor_status": "Untracked/uncommitted working artifacts; completion of this review is not landing or gate release.",
+  "recorded_at_utc": "2026-12-09T03:26:51.466442+00:00"
+}

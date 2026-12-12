@@ -1,0 +1,55 @@
+{
+  "object": "AFKG-EX-S3 v1 R1 input revision v2",
+  "gate": "G-AFKG-EX-S3",
+  "recorded_at_utc": "2026-12-10T00:16:18.410893+00:00",
+  "event": "independent_input_guard_stop_and_exact_refreeze_redispatch",
+  "roles": {
+    "executor": "/root",
+    "verifier": "/root/awm_intake_verifier",
+    "sole_recorder": "/root/awm_recorder",
+    "arbiter": "user"
+  },
+  "inputs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-review-input-r1-v2/manifest.json",
+      "bytes": 103459,
+      "sha256": "7ea9a6d956de80cdd333a72931775eac53aa2bacd02be134bb7f63397bb3abdd"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-review-task-r1-v2-supplement.md",
+      "bytes": 2394,
+      "sha256": "12ca437221d04bce49613c6371c10a82b0ef2706b0a3e79dbae12669b1f6ed84"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-source-delta-r1-v2.json",
+      "bytes": 1729,
+      "sha256": "e27e4c33f59bd986960982470304007d09e51493959713221f81e2d2bab5b92a"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-send-check-v2.json",
+      "bytes": 350,
+      "sha256": "512d4e4ad6607c321febafd830a6d5b7c7b7c362e445a85f424cb4844af6c4f4"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/live-input-drift-01.json",
+      "bytes": 11106,
+      "sha256": "3c5d238deb86845e9276db30204268a2372dcc431d398455edbadcccacd28f06"
+    }
+  ],
+  "file_count": 393,
+  "preserved": "Original389 manifest/snapshots/source-image and independent drift stop unchanged; current adds four exact original/supplemental files, no original removed.",
+  "delta": "Observed old389 ->388 same bytes, SOURCES.txt generated metadata changed; executor byte delta not final impact judgment. Candidate writer relation/source and unproven exact writer stated in delta.",
+  "source_control": "No current product/fixture/norm changes; root had completed native dev/build tools, no further live builder/development owner during frozen review.",
+  "tools": {
+    "delta_and_freeze": {
+      "chunk": "be6c22",
+      "exit_code": 0
+    },
+    "TT1_original_send_v2": {
+      "chunk": "62de7c",
+      "exit_code": 0
+    }
+  },
+  "state": "Existing verifier explicitly redispatched v2 for identity/impact/independent work; awaiting actual review, S3 user gate and S4 authorization still pending.",
+  "limits": "No executor quality results sent. No old scores relabeled current, no five-record write by root, no Git/external effects."
+}

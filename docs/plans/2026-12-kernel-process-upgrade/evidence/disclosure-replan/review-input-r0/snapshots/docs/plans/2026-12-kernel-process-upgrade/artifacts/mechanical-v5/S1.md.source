@@ -1,0 +1,40 @@
+# AFKG-MS-S1 v5：共同事实、事务与GraphRead
+
+2026-12-10。门G-AFKG-MS-S1-V5待本轮独立复核/用户；高风险/完整深度/全流程。只编制新计划，无产品执行许可；七面与共享规范继承[共同面](README.md)。
+
+## 1. 入口、产物与意图锚
+
+前驱：[用户局部采用及AWM回接许可](../../evidence/disclosure-replan/user-approval.json)。原v4片门/旧实际S0–S3接受保持历史，S4未完成，S5/S6未获实施授权。当前是受影响上游回接，不把所有旧步骤重置为未做，也不称新source已过旧门。
+
+主责输出：O04, O05, O06，原[18条清单](../plan-outputs.json)不变；共享MC5见[contracts](contracts.md)、[字段/根](domain-fields.json)、[输入适配](command-fields.json)、[读](read-contract.json)、[预算](resources.json)。
+
+意图锚值：P3§2/3/7：唯一Commit、前态、闭合cut与披露分离；追加[披露SH-R01–14](../../../../optimization/2026-12-kernel-process-upgrade/share-disclosure/p1-scope.md)及[已采用交接](../../../../optimization/2026-12-kernel-process-upgrade/share-disclosure/p5/handoff.md)§2–4。检验状态：未检验，当前片独立报告及用户门另附，不借旧批准补新源通过。
+
+角色executor/root、verifier/root/awm_intake_verifier、arbiter及选派权/user、唯一recorder/root/awm_recorder；能力/装载/实际三轴/current supply继承共同面。实际依赖仍为S0，这是组件消费/回验依赖，不是恢复整套采购；新的影响域由独立岗判断，不自免回验。
+
+## 2. 机械步骤、复核点与证据
+
+以下为未来实际动作/验证，45主步骤总身份保持；每原步骤的旧状态/当前处置逐条见[step-dispositions](step-dispositions.json)。当前没有执行这些产品动作。
+
+|步骤|确定动作/产物|复核点及原证据|
+|---|---|---|
+| S1.01 替换事实schema并初始化新身份 | 保留store11布局/可靠事务，实际新模型初始化只用新合成home并核metadata.model与可信定义H。旧home/model不迁移/重标；保留原schema/索引语义，无新批准表。 | 新model正例及错model/旧库/restore.pending拒绝，原库文件保持；packet/receipt/backup/Package等值算法未变。 |
+| S1.02 实现封存与精确Ref | 在原封存/定义机制登记新disclosure结构、三角色、同批内容/同owner/新anchor以及原输入/Offer/Bundle精确typed根；复用唯一领域codec，不靠文本扫描或仅generic content.ref漏嵌套根。 | 新kind真实正反批次：Offer.package/关系/offer_ref/content哈希/expected/raw命令不一致、跨owner/跨store/漏root拒绝；含所有现有source kind直接blob。 |
+| S1.03 同事务前提和头合成 | 保留同事务唯一提交/足迹/头规则；为d.<offer_ref>同前态CAS和三种Library控制原id冲突域接真实读核，重复识别先于新效果条件；不在等待用户/大序列化时持事务。 | 两连接头竞争/同id异输入/重放撤回/逐写点失败和COMMIT unknown；未知不盲重复allow，源read流不写。 |
+| S1.04 构造依赖闭合读取 | 新model下回验GraphRead完整必需历史/最小前缀/纯只读与授权裁剪；管理reader与Task固定grant分开，同一操作共享Budget/期限覆盖全部local Ref/直接blob/重算。 | 无管理JSON scope选择；普通Task/viewer无法取得disclosure/private Offer全文或源未来史；局部证据不冒全量完整。 |
+| S1.05 验证并重建索引 | 将新d头/三关系/codec根接原可重建索引与完整性核，禁止靠索引缺行推无许可或无撤回；保持无第二权威状态。 | 删边/丢原输入/Offer根/当前头/索引损坏或陈旧不绿；相同cut重建一致。 |
+| S1.06 接管理备份恢复 | backup2/restore在新model下纳入全部披露历史、原命令、Offer及Bundle实际根；旧home不迁移，恢复不自动export/导入不携许可，不加全局epoch。 | 缺任一根/跨参与者/字节/模型拒绝；旧backup漏后revoke无外锚不可证，fresh host/grant仍必需。 |
+| S1.07 交机制组件证据 | 交新source的图/读/根/备份组件实际结果与原S1接受历史，独立核受影响面后呈实际门。 | O04–06正反和根/预算/并发故障实证；不是全产品/S4已完成。 |
+
+## 3. 验证入口、复用与接线
+
+未来验证目标：`test_process_graph*.py`, `test_maintenance.py`、`test_process_disclosure.py`（既有运行包owner）。
+沿共同面dev.run_tests入口逐文件/pattern运行，所有实际argv/source/输入/环境/UTC/exit/完整输出另存；不存在/未执行不称通过。原值算法、唯一Store/GraphBatch/PackageCodec/纯视图/认证文档继续复用，原失败/未知保留；新model全部消费点与原测试关联须实际回验。测试清单及F01/F02/根/host义务见[TT2](test-tools.md)。
+
+## 4. 失败、恢复与责任
+
+源漂移、失供/缺权限、unknown或真正反例停相应件并保留原回执。实现偏差按冻结规格修，字段/端口/权限/保证新选择回局部设计并重验影响域；新技术采购回技术门，不临场增加依赖。主事实/文件/发送独立，未知只读核对不盲重做效果。维护者保留U01–U08全局保管裁定，root接受本局部H执行/证据，五表仅recorder写。逐发现机械化分类/具体归属不丢。
+
+## 5. 计划门与实际执行分位
+
+独立逐MS-C01–12/DR-C与本片每步骤/意图锚判断，用户G-AFKG-MS-S1-V5单独裁定。七片可合装呈批但保留明细。计划通过后正式全片汇合复核/用户门，再呈具体实际执行范围；本片计划门不授产品动作，不声明实际组件/S4/整版接受。全部新source回验门由后续实际证据支持。

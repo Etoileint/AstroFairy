@@ -1,0 +1,43 @@
+{
+  "name": "export-failure-and-restore",
+  "argv": [
+    "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "<ASTROFAIRY_ROOT>/docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/export-failure-and-restore.py.source"
+  ],
+  "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image",
+  "environment": {
+    "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/python-cache",
+    "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/ruff-cache",
+    "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image",
+    "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image",
+    "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/origin-logs",
+    "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2",
+    "ORT_DISABLE_TELEMETRY": "1",
+    "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/no-real-model"
+  },
+  "real_model_opt_in_removed": false,
+  "started_at_utc": "2026-12-10T00:53:08.917370+00:00",
+  "ended_at_utc": "2026-12-10T00:53:24.447921+00:00",
+  "elapsed_seconds": 15.530546396970749,
+  "timeout_seconds": 600,
+  "timed_out": false,
+  "exit_code": 0,
+  "stdout": "{\"status\": \"verified\", \"export_failure\": {\"state\": \"failed\", \"task\": \"a6b02550ba924cc18875270a56abd325\", \"operation\": \"learn\", \"committed\": true, \"committed_seq\": 4, \"selection\": \"selected\", \"selected_seq\": 4, \"target\": \"<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/export-failure-home/deliveries/a6b02550ba924cc18875270a56abd325/4\", \"error\": {\"error\": \"storage_failed\", \"message\": \"Delivery export failed; recorded state is preserved\"}, \"recovery\": {\"command\": \"deliver a6b02550ba924cc18875270a56abd325\", \"repeats_effect\": false}}, \"learning_commit\": \"5924357dd1715baeb0333cbf8ef2c78f8d6b850971ba7f7d13bd867c34a0e179\", \"child\": \"221657e71dfb458389c96ecb1be27b7c\", \"deliver_only_recovery_changed_no_fact\": true, \"backup_manifest_commits\": 5, \"backup_result\": {\"backup\": \"<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/export-failure-backup\", \"verified\": true, \"counts\": {\"store\": 11, \"tasks\": 2, \"owners\": 2, \"commits\": 5, \"records\": 14, \"relations\": 11, \"blobs\": 1, \"assets\": 0, \"document_nodes\": 313, \"documents\": 1, \"limits\": {\"whole_store_rollback\": \"not_detectable_without_external_anchor\"}}, \"excludes\": [\"uncaptured_workspace_files\", \"exported_deliveries\", \"uncaptured_environment_and_credentials\", \"external_service_state\", \"viewer_runtime\"]}, \"restore_result\": {\"home\": \"<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r2/export-failure-restored\", \"restored\": true, \"counts\": {\"store\": 11, \"tasks\": 2, \"owners\": 2, \"commits\": 5, \"records\": 14, \"relations\": 11, \"blobs\": 1, \"assets\": 0, \"document_nodes\": 313, \"documents\": 1, \"limits\": {\"whole_store_rollback\": \"not_detectable_without_external_anchor\"}}, \"excludes\": [\"uncaptured_workspace_files\", \"exported_deliveries\", \"uncaptured_environment_and_credentials\", \"external_service_state\", \"viewer_runtime\"]}, \"audit_restored\": {\"store\": 11, \"tasks\": 2, \"owners\": 2, \"commits\": 5, \"records\": 14, \"relations\": 11, \"blobs\": 1, \"assets\": 0, \"document_nodes\": 313, \"documents\": 1, \"limits\": {\"whole_store_rollback\": \"not_detectable_without_external_anchor\"}}, \"exact_records_relations_proof_and_source_doc_restored\": true, \"future_grant_still_denied\": true}\n",
+  "stderr": "",
+  "input": {
+    "manifest_sha256": "aec2de5dcc98229bca95ac54f34deb04bcd85670bd5187278fb7716db2d4eda1",
+    "sources": 394,
+    "snapshots": 394,
+    "four_sided_preflight": true
+  },
+  "module_origin_logs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/origins-4-a23a2e8bc2f3459baaf445453882d91e.json",
+      "sha256": "2b36713d47c6bd5e2283685087afc9a4a39325b7da0d7a657ce1dc7637a90a08"
+    }
+  ],
+  "limits": "Guarded Python origins, not absolute execution/native syscall identity. SDK flag prospective only; old ambient unknown. Fixed native .test-runs in own image is distinct from TMPDIR."
+}

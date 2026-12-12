@@ -1,0 +1,76 @@
+{
+  "object": "AFKG-EX-S4 v1 executor/current original method identity",
+  "recorded_at_utc": "2026-12-10T08:50:48.514884+00:00",
+  "unit": "/root",
+  "role": "executor/admin; user arbiter decision only transcribed",
+  "methods": [
+    {
+      "id": "router",
+      "external_path": "CLAUDE.md",
+      "bytes": 45685,
+      "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6"
+    },
+    {
+      "id": "main",
+      "external_path": ".claude/skills/awm/SKILL.md",
+      "bytes": 7866,
+      "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297"
+    },
+    {
+      "id": "protocol",
+      "external_path": ".claude/skills/awm/PROTOCOL.md",
+      "bytes": 14511,
+      "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06"
+    },
+    {
+      "id": "formats",
+      "external_path": ".claude/skills/awm/FORMATS.md",
+      "bytes": 25477,
+      "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce"
+    },
+    {
+      "id": "executor",
+      "external_path": ".claude/skills/awm-executor/SKILL.md",
+      "bytes": 2522,
+      "sha256": "341515636c2c4937321d60396c8f4360702dca4a5f94c2159f95c317b3319f55"
+    },
+    {
+      "id": "arbiter",
+      "external_path": ".claude/skills/awm-arbiter/SKILL.md",
+      "bytes": 3076,
+      "sha256": "43b8a05cd606551604a56012e33d6fe023b94997c8d2f35b40184519632095b7"
+    },
+    {
+      "id": "template",
+      "external_path": ".claude/skills/awm/TASKBOOK-TEMPLATE.md",
+      "bytes": 5434,
+      "sha256": "f8a26bda4361b1a3c7bdc26d55c3606e2ef2c4e47726258523e04c84437bb540"
+    },
+    {
+      "id": "convergence",
+      "external_path": ".claude/skills/awm/CONVERGENCE.md",
+      "bytes": 16458,
+      "sha256": "99bfda52aa40d72269d595c7ac44f2193fbe26190a3cc6f93ef30a28c4e7c997"
+    }
+  ],
+  "full_read_lineage": "artifacts/executor-load.json; artifacts/s3-component-current-load.json; artifacts/s3-executor-finalization-load.json",
+  "current_turn_full_reads": [
+    "main",
+    "protocol",
+    "formats",
+    "executor",
+    "arbiter",
+    "template"
+  ],
+  "unchanged_original_full_read_inherited": [
+    "router",
+    "convergence"
+  ],
+  "tool_receipts": [
+    "Initial AGENTS/CONTRIBUTING/task scope/main/executor read",
+    "211fe3 role/template full",
+    "Protocol full + FORMATS1–168 standalone",
+    "Formats169–332 standalone"
+  ],
+  "limits": "Full read identity/lineage declaration, not actor authentication or comprehension proof. Original private methods stay external/read-only; no private text copied. AstroFairy native tooling overrides external monorepo package/pin/issue conventions."
+}

@@ -1,0 +1,51 @@
+{
+  "recorded_at_utc": "2026-12-10T22:53:29.151869+00:00",
+  "user_message": "\u6279\u51c6",
+  "user_occurrence_UTC": null,
+  "binding": {
+    "presentation": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/gate-request.md",
+      "bytes": 1471,
+      "sha256": "fb36ed2ff80a05491396cd7b6ecb17c07279de5ae949de6a899c7998d1954ead"
+    },
+    "objects": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/gate-objects.json",
+      "bytes": 2525,
+      "sha256": "2399bbd4feb1cd251f81c513e7ee14a0ee65516d6b7b0b28e0d61114b0917a81"
+    },
+    "request": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/next-execution-request-v2.json",
+      "bytes": 7165,
+      "sha256": "bd7d642b1e49ee4adfb6b733db8e4ec051f032c4df06a95d876139cbc07c026e"
+    },
+    "formal_S1_report": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/disclosure-s1-review-r1.json",
+      "bytes": 22643,
+      "sha256": "8718dfcf0e57daba3451196b256a3e8ea2be821c56cc1a794fe67fdad2112e38"
+    },
+    "custody": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/review-delivery-custody.json",
+      "bytes": 1304,
+      "sha256": "d513fd8ad384665af89bf4f49d7bbe71dc061031bc35a771c28c88f7e482b487"
+    }
+  },
+  "gates": [
+    {
+      "id": "G-AFKG-EX-DISCLOSURE-S1-ACCEPT-001",
+      "user_decision": "PASS",
+      "scope": "Actual bounded S1 component; one finite R1 and3observations/identity/ambient/raw-loss limits retained; no N2 or full S4 acceptance."
+    },
+    {
+      "id": "G-AFKG-EX-DISCLOSURE-S2-001",
+      "user_decision": "PASS",
+      "scope": "Only concrete next-execution-request-v2 affected S2 revalidation and authorized fixture preparation."
+    }
+  ],
+  "roles": {
+    "executor": "/root",
+    "verifier": "/root/awm_intake_verifier",
+    "sole_recorder": "/root/awm_recorder",
+    "arbiter": "user"
+  },
+  "limits": "No S3/S5/S6/S4 share implementation, no install/network/model/browser/HTTP/service/business data/commit/push/release/full devcheck/build/SOURCES writer."
+}

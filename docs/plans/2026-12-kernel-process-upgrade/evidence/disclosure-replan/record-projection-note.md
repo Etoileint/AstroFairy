@@ -1,0 +1,5 @@
+# 原生笔记命令账的公开投影修正
+
+目标CONTRIBUTING要求公开记录不携本机路径。执行方原native-note/receipt.json曾把解释器绝对路径放入argv；原始命令/原postreview-r1全部字节已原样0600保存在项目忽略的任务本地证据区。当前公开命令项改为明确命名的argv_public_projection（项目相对候选env入口），不是把重建命令冒实际argv。原实际每命令argv摘要、总raw receipt摘要、真实UTC/exit/原stdout/stderr字节及host工具88edcd/992870保留。
+
+这是证据公开投影修正，不改MC5/七片/CV4/128语义源/独立报告或结论，不算新的产品/独立复核波。旧r1公开manifest仅元数据归档，快照在私有本地层，不宣称可公开重建；当前送唯一recorder使用新的r2公开包。原命令字节跨机器可得性是明确限界，hash不能证明执行/理解/身份；本轮真实工具输出仍是发生证据。

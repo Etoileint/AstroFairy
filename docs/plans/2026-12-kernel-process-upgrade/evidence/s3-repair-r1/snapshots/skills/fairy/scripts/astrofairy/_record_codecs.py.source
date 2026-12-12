@@ -1,0 +1,79 @@
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import TYPE_CHECKING, Any
+
+from astrofairy._contracts import canonical, object_value, parse_json
+from astrofairy._errors import FairyError
+from astrofairy._package_codec import verify_package
+from astrofairy._task_input import verify_input
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+    from pathlib import Path
+
+    from astrofairy._graph import Commit, GraphHistory
+    from astrofairy._limits import Budget
+
+
+@dataclass(frozen=True)
+class CodecContext:
+    read: Callable[[str], bytes]
+    resolve: Callable[[dict[str, Any]], dict[str, Any]]
+    home: Path
+    history_at: Callable[[list[dict[str, Any]]], GraphHistory] | None
+    commit_at: Callable[[str], Commit] | None
+    budget: Budget | None = None
+    deadline: float | None = None
+
+
+def _input(record: dict[str, Any], relations: list[dict[str, Any]], context: CodecContext) -> None:
+    value = record["value"]
+    raw = context.read(value["canonical_input_ref"])
+    command = object_value(parse_json(raw.decode("utf-8")))
+    if raw != canonical(command):
+        raise FairyError("integrity_failure", "InputCodec requires canonical original command bytes")
+    roles = {relation["kind"].removeprefix("input."): relation["target"] for relation in relations}
+    verify_input(command, value, roles)
+
+
+def _package(record: dict[str, Any], relations: list[dict[str, Any]], context: CodecContext) -> None:
+    verify_package(record, relations, context.read, context.resolve)
+
+
+def _source(record: dict[str, Any], relations: list[dict[str, Any]], context: CodecContext) -> None:
+    from astrofairy._sources import verify_source  # noqa: PLC0415 - fixed domain codec needs verified task projection.
+
+    verify_source(record, relations, context)
+
+
+def _learning(record: dict[str, Any], relations: list[dict[str, Any]], context: CodecContext) -> None:
+    from astrofairy._sources import verify_learning  # noqa: PLC0415 - fixed learning/source birth contract.
+
+    verify_learning(record, relations, context)
+
+
+_CODECS = {
+    "input": _input,
+    "asset.package": _package,
+    "source.captured": _source,
+    "learning.decision": _learning,
+}
+
+
+def codec_kinds() -> frozenset[str]:
+    return frozenset(_CODECS)
+
+
+def verify_record(record: dict[str, Any], relations: list[dict[str, Any]], context: CodecContext) -> None:
+    codec = _CODECS.get(record["kind"])
+    if codec is None:
+        return
+    try:
+        codec(record, relations, context)
+    except FairyError as exc:
+        if exc.code in {"limit", "deadline", "storage_busy", "view_unavailable"}:
+            raise
+        raise FairyError("integrity_failure", "Record codec rejected authenticated content") from exc
+    except UnicodeError as exc:
+        raise FairyError("integrity_failure", "Record codec rejected authenticated content") from exc

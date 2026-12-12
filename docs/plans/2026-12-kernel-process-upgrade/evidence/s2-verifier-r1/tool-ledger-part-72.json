@@ -1,0 +1,14 @@
+{
+  "number": 72,
+  "host_tool_receipt": {
+    "purpose": "own bounded-tool instrumentation preserves timeout evidence instead of losing partial output; no product mutation",
+    "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nbase=Path('.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v4');src=base/'run_tool_v4.py';text=src.read_text()\nold=\"start=datetime.datetime.now(datetime.UTC).isoformat();tick=time.monotonic();argv=[str(PYTHON),'-B',*args];r=subprocess.run(argv,cwd=IMAGE,env=env,capture_output=True,text=True,encoding='utf-8',errors='strict',timeout=timeout)\"\nnew=\"\"\"start=datetime.datetime.now(datetime.UTC).isoformat();tick=time.monotonic();argv=[str(PYTHON),'-B',*args];timed_out=False\n try:r=subprocess.run(argv,cwd=IMAGE,env=env,capture_output=True,text=True,encoding='utf-8',errors='strict',timeout=timeout)\n except subprocess.TimeoutExpired as exc:\n  from types import SimpleNamespace\n  timed_out=True\n  decode=lambda x:x.decode('utf-8',errors='strict') if isinstance(x,bytes) else (x or '')\n  r=SimpleNamespace(returncode=None,stdout=decode(exc.stdout),stderr=decode(exc.stderr)+'\\\\nVERIFIER_TOOL_TIMEOUT: bounded child did not finish; partial output, not complete native result.\\\\n')\"\"\"\nassert old in text;text=text.replace(old,new)\ntext=text.replace(\"'exit_code':r.returncode,'stdout'\",\"'timeout_seconds':timeout,'timed_out':timed_out,'exit_code':r.returncode,'stdout'\")\nout=base/'run_tool_v4b.py';out.write_text(text);out.chmod(0o600)\nrow={'original_runner_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),'new_runner_sha256':hashlib.sha256(out.read_bytes()).hexdigest(),'change':'Own instrumentation only: preserve bounded TimeoutExpired partial output and null child exit; no product/source-image bytes changed; no claim partial run completes owner.','max_seconds':600,'new_runner':str(out)}\ne=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v4/own-runner-timeout-preservation.json');e.write_text(json.dumps(row,indent=2)+'\\n');e.chmod(0o600);print(json.dumps(row))\nPY",
+    "workdir": "<PROJECT>",
+    "chunk_id": "db2309",
+    "wall_time_seconds": 7.3955e-05,
+    "exit_code": 0,
+    "original_token_count": 120,
+    "output": "{\"original_runner_sha256\": \"1f45d403925a34e46efe89e183167a4d3bc544f401c8e314f41715d748d91832\", \"new_runner_sha256\": \"dc18a4a9d707f5c857157e038b3c52b5fe8a0ac4edc993017960e2bd0fac5e29\", \"change\": \"Own instrumentation only: preserve bounded TimeoutExpired partial output and null child exit; no product/source-image bytes changed; no claim partial run completes owner.\", \"max_seconds\": 600, \"new_runner\": \".evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v4/run_tool_v4b.py\"}\n"
+  },
+  "limits": "Actual host receipt; raw output truncation and uncaptured host UTC are not inferred. Product run dual-time/environment/output receipts are separate bound artifacts."
+}

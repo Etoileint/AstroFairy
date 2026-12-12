@@ -1,0 +1,57 @@
+from __future__ import annotations
+import concurrent.futures, hashlib, json, os, platform, stat, sys, threading
+from pathlib import Path
+os.environ['ORT_DISABLE_TELEMETRY']='1'
+fixture=json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'));home=Path(sys.argv[2]);home.mkdir(mode=0o700,parents=True,exist_ok=False)
+def wire(x):return json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+def sha(b):return hashlib.sha256(b).hexdigest()
+pkg=fixture['package'];data=wire({'format':2,'source_ref':sha(wire(pkg)),'ref':sha(wire(pkg)),'package':pkg})
+# Output-strategy prototype only; not a product change and not a full path/ACL backend.
+def inspect(path,expected):
+    if not path.exists() and not path.is_symlink():return {'state':'unknown','reason':'missing'}
+    try:
+        descriptor=os.open(path,os.O_RDONLY|os.O_NOFOLLOW)
+    except OSError as exc:return {'state':'unknown','reason':'open-refused','errno':exc.errno}
+    try:
+        before=os.fstat(descriptor)
+        if not stat.S_ISREG(before.st_mode) or stat.S_IMODE(before.st_mode)!=0o600:return {'state':'unknown','reason':'unsafe-file'}
+        with os.fdopen(descriptor,'rb',closefd=False) as stream:observed=stream.read(len(expected)+1)
+        after=os.stat(path,follow_symlinks=False)
+        if (before.st_dev,before.st_ino)!=(after.st_dev,after.st_ino):return {'state':'unknown','reason':'identity-changed'}
+        if len(observed)==len(expected) and sha(observed)==sha(expected):return {'state':'verified-existing','sha256':sha(observed),'bytes':len(observed)}
+        return {'state':'conflict','bytes':len(observed)}
+    except OSError as exc:return {'state':'unknown','reason':'read-uncertain','errno':exc.errno}
+    finally:os.close(descriptor)
+def create(path,payload,failure=None):
+    try:descriptor=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+    except FileExistsError:return inspect(path,payload)
+    except OSError as exc:return {'state':'unknown','reason':'create-refused','errno':exc.errno}
+    try:
+        with os.fdopen(descriptor,'wb') as stream:
+            if failure=='partial':stream.write(payload[:len(payload)//2]);stream.flush();raise OSError('Synthetic partial write')
+            stream.write(payload);stream.flush()
+            if failure=='flush':raise OSError('Synthetic pre-fsync uncertainty')
+            os.fsync(stream.fileno())
+        if failure=='response':return {'state':'unknown','reason':'synthetic-lost-ack'}
+        observed=inspect(path,payload)
+        return {**observed,'state':'created' if observed['state']=='verified-existing' else 'unknown'}
+    except OSError as exc:return {'state':'unknown','reason':str(exc)}
+cases=[]
+p=home/'new.json';r=create(p,data);assert r['state']=='created' and p.read_bytes()==data and stat.S_IMODE(p.stat().st_mode)==0o600;cases.append({'case':'exclusive-private-create','groups':['T14'],'observed':r})
+before=p.stat().st_mtime_ns;r=create(p,data);assert r['state']=='verified-existing' and p.stat().st_mtime_ns==before;cases.append({'case':'same-target-read-only-recovery','groups':['T14','T15'],'observed':r})
+r=create(p,b'different synthetic bytes');assert r['state']=='conflict' and p.read_bytes()==data;cases.append({'case':'different-target-no-overwrite','groups':['T14'],'observed':r})
+link=home/'redirect';link.symlink_to(p);r=create(link,data);assert r['state']=='unknown' and link.is_symlink() and p.read_bytes()==data;cases.append({'case':'symlink-target-no-follow','groups':['T14','T17'],'observed':r})
+for mode in ['partial','flush','response']:
+    target=home/(mode+'.json');r=create(target,data,mode);assert r['state']=='unknown';saved=target.read_bytes();mtime=target.stat().st_mtime_ns;recovery=inspect(target,data);assert target.read_bytes()==saved and target.stat().st_mtime_ns==mtime
+    if mode=='partial':assert recovery['state']=='conflict' and len(saved)<len(data)
+    else:assert recovery['state']=='verified-existing'
+    cases.append({'case':'failure-'+mode,'groups':['T15'],'observed':r,'read_only_recovery':recovery,'left_bytes':len(saved),'not_blindly_deleted_or_rewritten':True})
+r=inspect(home/'missing.json',data);assert r['state']=='unknown' and not (home/'missing.json').exists();cases.append({'case':'missing-recovery-no-create','groups':['T15'],'observed':r})
+barrier=threading.Barrier(2);target=home/'race.json';other=wire({'different':'synthetic race payload'})
+def racer(payload):barrier.wait(timeout=10);return {'payload_sha256':sha(payload),'observed':create(target,payload)}
+with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:race=list(pool.map(racer,[data,other]))
+winners=[r for r in race if r['observed']['state']=='created'];assert len(winners)==1 and sha(target.read_bytes())==winners[0]['payload_sha256'];assert all(r['observed']['state'] in {'created','conflict','unknown'} for r in race)
+cases.append({'case':'actual-two-thread-create-race','groups':['T06','T14'],'race':race,'final_sha256':sha(target.read_bytes()),'created_count':len(winners)})
+# Negative sensitivity: labeling graph permission as file success fails a filesystem evidence oracle.
+phantom=home/'phantom.json';assert not phantom.exists();mutation={'fault':'permission-means-file-success','claimed':'created','actual_path_exists':phantom.exists(),'detected':not phantom.exists()}
+print(json.dumps({'kind':'EXCLUSIVE_FILE_DESIGN_PROTOTYPE_NOT_PRODUCT','environment':{'python':sys.version,'platform':platform.platform(),'O_NOFOLLOW_available':hasattr(os,'O_NOFOLLOW'),'ORT_DISABLE_TELEMETRY':os.environ['ORT_DISABLE_TELEMETRY']},'payload_sha256':sha(data),'payload_bytes':len(data),'cases':cases,'oracle_sensitivity':[mutation],'limits':['Linux aarch64 synthetic private directory only','Parent is precreated trusted fixture; not hostile ancestor-path/Windows ACL backend validation','No process kill/power-failure/directory durability proof','Core approval and file effects are not a joint atomic transaction','Only fixture files created, no production export or outbound send']},ensure_ascii=False,indent=2))

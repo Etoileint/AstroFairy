@@ -1,0 +1,940 @@
+{
+  "artifact_type": "independent_P2_E_F2_checkpoint_review",
+  "object": "AFKG-SH-P2",
+  "version": "v1",
+  "review": "R1",
+  "unit_identity": "/root/awm_intake_verifier",
+  "roles": {
+    "executor": "/root",
+    "verifier": "/root/awm_intake_verifier",
+    "recorder": "/root/awm_recorder",
+    "arbiter": "user",
+    "consumer_L2": "user"
+  },
+  "status": "final_initial_technical_judgment_user_E_gate_pending",
+  "conclusion": "E01–07 7/7满足；原E/F2在所供材料、实际回执及明确限界内得到支持，未确认供料缺陷。用户E门待裁定，尚不进入P3。",
+  "input_manifest": {
+    "path": "evidence/review-input-r1/manifest.json",
+    "bytes": 19214,
+    "sha256": "ed4f15fe93ef631f5818bcebec2460671e02bf6ad02a9530ab185a12e3eb5a03",
+    "current_files": 51,
+    "snapshots": 51
+  },
+  "current_supply_available": true,
+  "methods": {
+    "source_supply": {
+      "path": "evidence/verifier-supply.json",
+      "sha256": "d9db49e63d3aa9c092055aded93371e786097433ff8f6e84dc0ecab7ac8fa695"
+    },
+    "current_identity_guard": "ba918a/exit0:10 original sources unchanged",
+    "retained_sources": [
+      {
+        "document": "CLAUDE.md",
+        "bytes": 45685,
+        "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+        "symlink": false,
+        "level": "retained full + current byte identity",
+        "lineage": "Original AWM recovery/load lineage d8fe05b82666cbc3395b59dd2cfdc2032db9272d039a92cc1244a9baf9a8370c; later supply chain retained, not new full-read claim.",
+        "matches_retained_identity": true
+      },
+      {
+        "document": ".claude/skills/fdp/SKILL.md",
+        "bytes": 9301,
+        "sha256": "7ee5c321a4d35e1bc64d40c842b2741ae4fa97cc2f22d7010c5ce6fca2254d2b",
+        "symlink": false,
+        "level": "retained full104lines + current identity",
+        "chunks": [
+          "70c7ff"
+        ],
+        "matches_retained_identity": true
+      },
+      {
+        "document": ".claude/skills/fdp/METHOD.md",
+        "bytes": 33438,
+        "sha256": "42659d870d42cb5d77268dce92c17d42480f36773e677f590dc63d02404cd657",
+        "symlink": false,
+        "level": "retained full285lines + current identity",
+        "chunks": [
+          "7d0e67:1–75",
+          "b25acc:76–150",
+          "8f2e68:151–215",
+          "ef4afe:216–285EOF"
+        ],
+        "incremental_P1": "44c6c2:105–220",
+        "matches_retained_identity": true
+      },
+      {
+        "document": ".claude/skills/fdp/CHANGELOG.md",
+        "bytes": 8861,
+        "sha256": "174f16b0f00f604b9df81d6b8d21e3434711ee90bd97297f979e032e74bef012",
+        "symlink": false,
+        "level": "retained top1–60 of83 + current identity; not whole file semantic read",
+        "chunks": [
+          "a1af17"
+        ],
+        "matches_retained_identity": true
+      },
+      {
+        "document": ".claude/skills/fdp/REFERENCES.md",
+        "bytes": 1207,
+        "sha256": "2a64b4fb15c3d379ffab0f01679c4ced7de2929a77971fe0fa170323ff637932",
+        "symlink": false,
+        "level": "retained full24lines from P1 + current identity",
+        "chunks": [
+          "6dc2c6"
+        ],
+        "matches_retained_identity": true
+      },
+      {
+        "document": ".claude/skills/awm/SKILL.md",
+        "bytes": 7866,
+        "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+        "symlink": false,
+        "level": "retained full91lines + current identity",
+        "lineage": "Original recovery/full-load receipt d8fe05b82666cbc3395b59dd2cfdc2032db9272d039a92cc1244a9baf9a8370c → existing role supplies → local verifier-supply c126b94d835d067e9af1f19fd672ec2ea6e937d7e818b978cb56cdc839434792; not reread full this turn",
+        "matches_retained_identity": true
+      },
+      {
+        "document": ".claude/skills/awm/PROTOCOL.md",
+        "bytes": 14511,
+        "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+        "symlink": false,
+        "level": "retained full138lines + current identity",
+        "lineage": "Same original recovery/full-load and existing role supply chain; not fresh full reread",
+        "matches_retained_identity": true
+      },
+      {
+        "document": ".claude/skills/awm/FORMATS.md",
+        "bytes": 25477,
+        "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+        "symlink": false,
+        "level": "retained full332lines + current identity",
+        "lineage": "Same original recovery/full-load and existing role supply chain; not fresh full reread",
+        "matches_retained_identity": true
+      },
+      {
+        "document": ".claude/skills/awm/TASKBOOK-TEMPLATE.md",
+        "bytes": 5434,
+        "sha256": "f8a26bda4361b1a3c7bdc26d55c3606e2ef2c4e47726258523e04c84437bb540",
+        "symlink": false,
+        "level": "retained full51lines + current identity",
+        "lineage": "Original conditional template full-load retained in existing role supply chain; not fresh full reread",
+        "matches_retained_identity": true
+      },
+      {
+        "document": ".claude/skills/awm-verifier/SKILL.md",
+        "bytes": 4852,
+        "sha256": "8294ced8222c27691d5975e248181ea7625cc4143a9c7e0e5c7c89cca428939f",
+        "symlink": false,
+        "level": "retained full58lines + current identity",
+        "chunks": [
+          "2d820c"
+        ],
+        "matches_retained_identity": true
+      }
+    ],
+    "retained_policy": "Original full/range lineage reused; no new whole-read claim or hash-as-understanding. A/P2 E/F2 branch; original REFERENCES L2=user. No B route."
+  },
+  "three_axes": {
+    "structural_distance": "Original independent verifier unit; not P2 producer, recorder or user arbiter. No new unit/agent and no production/record writes.",
+    "information_isolation": "Current formal review reads only the51 admitted current files/their exact snapshots and authorized original methods, with semantic versus identity-only ranges separately disclosed. Parent scores, old whole quality bodies, five records, STATUS/run/audit/notes/navigation and new P3 remain unread; source links/import names do not extend permission.",
+    "perspective": "Same general AI and original continuing context; own P1 checkpoint review and earlier sharing norm-supply assessment retained, including issue-framing bias. Not fresh cleared context, different model or statistically independent opinion.",
+    "prior_history_limit": "Own P1 initial judgment is history, not proof of any P2 E action/material truth. Historical S0 timing/cache/ambient/source-origin and later review evidence limits persist without recertification."
+  },
+  "criteria": [
+    {
+      "id": "E01",
+      "result": "满足（所供采购载体/身份范围）",
+      "sources": [
+        "sources.md:3–17",
+        "evidence/fetch_sources.py.source:1–59",
+        "evidence/sources-r1/receipt.json",
+        "evidence/sources-r1/* listed6"
+      ],
+      "evidence": "官方GET脚本先解析OWASP master至确切commit，再取同revision四原文；RFC来自RFC Editor。6原件status/URL/时序/bytes/SHA与载体核同(f07415)，许可/归属保留；材料已明确web/bank及Informational适用边界。",
+      "limit": "未独立重放网络采购；HTTP/TLS/元数据与API verified字段不是绝对作者或长期现行证明。采购原始JSON未记录宿主进程exit，不能由all_acquired推称独立观察过该exit。"
+    },
+    {
+      "id": "E02",
+      "result": "满足（指定接缝选段）",
+      "sources": [
+        "research.md:15–29",
+        "evidence/seam-index.json",
+        "evidence/seam-sources/* listed14"
+      ],
+      "evidence": "14份接缝身份与清单、r1/r2原36项库存核同；独立核canonical/Bundle/Library/TaskInput/文档/GraphRead/GraphBatch/Store/atomic_write实际选段(f06f97/c50b7a/151dc3/1ef6e8/f07415)。陈述符合现有代码，缺披露输入/跨事务保证未被隐藏。",
+      "limit": "不是14整件逐行审计；_limits/_task_commands只核身份，模型只索引/所涉声明。不认证清单外模块或实际runtime闭包。"
+    },
+    {
+      "id": "E03",
+      "result": "满足（有界合成观测及原回执真实性限界）",
+      "sources": [
+        "evidence/probes.py.source",
+        "evidence/probes-r1/* listed4",
+        "evidence/probes-r2/* listed4",
+        "evidence/probes.md",
+        "research.md:31–43"
+      ],
+      "evidence": "两原始stdout/stderr身份/exit/统计与源码一致；r1真实X03失败保留，r2只补空documents Store单行，5/5不升级产品通过。独立2733ef/-B/ORT1在新fixture执行选定canonical/digest片段，复算X01/X02及X03 bytes/X05摘要，并核两轮raw和代码差异。",
+      "limit": "未重跑会导入清单外live依赖的完整探针；r1执行前源码快照未保存，仅后存恢复，r2有执行前source SHA。真实加载路径/解释器依赖闭包与系统级零副作用未认证。"
+    },
+    {
+      "id": "E04",
+      "result": "满足（P2供料层，有限起点）",
+      "sources": [
+        "p1-scope.md:49–77",
+        "research.md:49–66",
+        "alternatives.md:7–17"
+      ],
+      "evidence": "逐14需求独立核材料/观测/备选问题，反向核S1T/A/S/J、接缝C和X01–05到需求。R11/13/14仍来自项目目标/义务，未以行业资料替用户需要。",
+      "limit": "F2不能用ID数量或一波无缺陷作普遍完备性证明；后续机制/反例/证据仍需延续同轴。"
+    },
+    {
+      "id": "E05",
+      "result": "满足",
+      "sources": [
+        "research.md:7–13",
+        "sources.md:7–17",
+        "sources-r1 original passages",
+        "2733ef selected-primitive check"
+      ],
+      "evidence": "OWASP重要数据/WYSIWYS、变更/执行控制、最小权限、秘密类别引用与原文相符；RFC确为Informational，UTF16反例有效。没有借外部文档批准服务器/MFA/OTP/固定TTL或宣称本算法JCS；相同文本反例范围正确。",
+      "limit": "不能由这些资料证明完整隐私识别、合法权利、真实人已读或本地方案已成立；许可证保全不是完整法律审查。"
+    },
+    {
+      "id": "E06",
+      "result": "满足（申报的独立性与证据限界内）",
+      "sources": [
+        "evidence/p2-task.md",
+        "../evidence/p1-gate-approval.json",
+        "evidence/executor-load.json",
+        "evidence/verifier-supply.json",
+        "evidence/recorder-supply.json"
+      ],
+      "evidence": "原四岗/当前承诺明确；51双面及原10方法核同ba918a。只读有限源/方法，独立新fixture与三原件写面；原批准只进入P2，旧Cpending接受件的较早时间不倒写。",
+      "limit": "同AI/P1自身历史；executor load属声明而非认知证明，recorder当前供给非永久或已转录；原呈批请求全文不在面，仅核批准载体/本任务范围，不递归读取。"
+    },
+    {
+      "id": "E07",
+      "result": "满足",
+      "sources": [
+        "research.md:68–74",
+        "alternatives.md:7–17",
+        "evidence/p2-task.md",
+        "p1-scope.md:81–95"
+      ],
+      "evidence": "载体/权威/可信用户输入/全表示及purpose绑定/grant/拒绝类别/寿命撤回重放/输出图事实恢复/资格/影响都有P3明确去向；A/B/C待构链，D是裁剪、E是辅助，未假选型或暗减隐私承诺。",
+      "limit": "P2-O01/O02目前是拟后续承接，不记已履行；P3需用户E门放行，P5之后再回受影响MC与AWM S4，产品接受另门。"
+    }
+  ],
+  "original_E": {
+    "result": "支持（所供原始载体与独立复算范围）",
+    "evidence": "采购实际原件/请求时序/HTTP身份与脚本、两轮原probe argv/UTC/exit/output/fixture、14接缝、原失败及当前独立2733ef吻合。未声称独立观察过生产者全部process或认知。",
+    "limit": "原动作历史依所供原始载体受理，非对抗伪造的绝对取证证明。"
+  },
+  "original_F2": {
+    "result": "P2供料层支持，声明起点内未见必要遗漏",
+    "evidence": "逐SH-R01–14从原义务/对象到材料/观察/备选问题，再从官方条款/C/X回需求，未用源存在或计数替代实质充分性。机制/正反例/实际产品证据后续延续。",
+    "universal_completeness": false
+  },
+  "requirements": [
+    {
+      "id": "SH-R01",
+      "line": 51,
+      "materials": "P1范围、S1T§1.1、C Bundle/输出",
+      "P3_question": "A/B/C均需分开本地文件生成与发送/受众，用途要明确",
+      "independent_sources": "P1单资产与文件生成边界 + Transaction§1.1 L27–41；Bundle四闭字段/atomic_write选段",
+      "independent_semantic_judgment": "原文只支持明确重要交易数据与执行边界；本项目全部携出字段和外发另授权来自P1，未以Web银行文档偷换本地域。",
+      "result": "P2承接充分；后续机制仍未决"
+    },
+    {
+      "id": "SH-R02",
+      "line": 52,
+      "materials": "C Bundle、X01 note/source_ref反例",
+      "P3_question": "A/B/C的预览必须覆盖实际传输全字段，不只正文；D也不免审",
+      "independent_sources": "Bundle_value L187–202 + X01原始摘要与2733ef独立复算",
+      "independent_semantic_judgment": "source_ref不在transport package ref内；相同正文不同note亦改package摘要。绑定正文或package ref不足，完整表示需求未裁剪。",
+      "result": "P2承接充分；后续机制仍未决"
+    },
+    {
+      "id": "SH-R03",
+      "line": 53,
+      "materials": "C文档、X03有界重组及其单pointer限界",
+      "P3_question": "完整预览入口/缺片说明/预算；不以读取游标代人类理解",
+      "independent_sources": "freeze/select/read_document选段 + X03 raw19片/2872B",
+      "independent_semantic_judgment": "一个pointer的重组仅说明现有有界读取能力；未证全Bundle遍历或实际人类已读。材料足以带此限界进入方案比较。",
+      "result": "P2承接充分；后续机制仍未决"
+    },
+    {
+      "id": "SH-R04",
+      "line": 54,
+      "materials": "S1T§1.4、C输入/原命令、X04",
+      "P3_question": "A信赖宿主前置；B/C如何保存实际输入与可信转交并拒模型自授",
+      "independent_sources": "Transaction§1.4 L51–64 + TaskInput only answer L10–37 + Library控制原始输入",
+      "independent_semantic_judgment": "认证/质量/choice不是披露决定；现有去重不能证明实际用户来源，后续可信转交/原输入权威仍待构链。",
+      "result": "P2承接充分；后续机制仍未决"
+    },
+    {
+      "id": "SH-R05",
+      "line": 55,
+      "materials": "S1T§2.6/2.8/2.9/2.10、X01/X02",
+      "P3_question": "最终表示、purpose及权限状态绑定、变化/撤回/过期/重复，不能换canonical",
+      "independent_sources": "Transaction§2.6/2.8/2.9/2.10 + RFC§3.1/3.2.3 + X01/X02",
+      "independent_semantic_judgment": "变更/执行前核验/时限与重放威胁有一手支持；当前canonical已被具体反例证非JCS，不变更既有算法，purpose/撤回/重用仍留P3。",
+      "result": "P2承接充分；后续机制仍未决"
+    },
+    {
+      "id": "SH-R06",
+      "line": 56,
+      "materials": "S1A least privilege、C GraphRead/Codec、X04",
+      "P3_question": "在合法独立grant内收集确切记录直接blob；无grant拒绝，禁止展开Task未来流",
+      "independent_sources": "Authorization L17–41 + GraphRead _grant/_local_record + X04",
+      "independent_semantic_judgment": "按主体/资源/操作最小权限并逐请求核；Library occurrence可读不推出其cites Task可解引用；不新增来源grant捷径。",
+      "result": "P2承接充分；后续机制仍未决"
+    },
+    {
+      "id": "SH-R07",
+      "line": 57,
+      "materials": "S1S§2.3、§1上下文反例、P1原义务",
+      "P3_question": "A/B/C均欠机械拒绝类别、未知责任/可信判断；E无完备证明，不能暗改原隐私义务",
+      "independent_sources": "Secrets L5/13/23–33 + 相同文本不同公开背景的逻辑反例",
+      "independent_semantic_judgment": "原文给凭据类和最小权限，不给完判私人语义算法。反例仅否定缺背景的输入充分性，未错误断言所有算法不可能，原隐私义务保持。",
+      "result": "P2承接充分；后续机制仍未决"
+    },
+    {
+      "id": "SH-R08",
+      "line": 58,
+      "materials": "C质量/choice/activation/导入、X04",
+      "P3_question": "四类控制与披露分离、管理分享资格、导入不移植本地许可；D裁剪须用户决定",
+      "independent_sources": "Library _candidate/control + LibraryView.selectable L161–169 + 原规范",
+      "independent_semantic_judgment": "candidate/trial/stable、choice与activation语义分别；导入回放原birth而非后来质量，材料未将质量/选用/发送方同意当本地披露权。",
+      "result": "P2承接充分；后续机制仍未决"
+    },
+    {
+      "id": "SH-R09",
+      "line": 59,
+      "materials": "C唯一Codec/导入/X01/X02",
+      "P3_question": "保留值和证据id、转换来源声明、source/transport/bundle/local分列；不静默删改旧hash",
+      "independent_sources": "唯一Codec/Bundle/value + Library import/candidate L50–163/360–367 + X01/X02",
+      "independent_semantic_judgment": "源/传输/Bundle/本地包身份分列；import重新按本地base/version构候选/去重，材料没有改格式或静默削字段。",
+      "result": "P2承接充分；后续机制仍未决"
+    },
+    {
+      "id": "SH-R10",
+      "line": 60,
+      "materials": "S1T§2.5/2.8、C事务/输出、X04/X05",
+      "P3_question": "取消、并发、陈旧、超限、未知和部分结果状态、恢复及重确认，不能推导恰好一次",
+      "independent_sources": "Transaction§2.5/2.8 + GraphBatch.seal/Store.commit + atomic_write/X05",
+      "independent_semantic_judgment": "图内事务/CAS与文件replace分离；replace注入不代表崩溃/目录fsync或跨图文件恰好一次，恢复/部分/未知留P3。",
+      "result": "P2承接充分；后续机制仍未决"
+    },
+    {
+      "id": "SH-R11",
+      "line": 61,
+      "materials": "P1简明局部要求、现有文档/事务原语",
+      "P3_question": "A/B/C的持久性、接口数量、常驻代价比较；不装新框架；E不是低成本替代",
+      "independent_sources": "P1局部/按需目标 + 文档/原始图与文件机制 + A/B/C比较轴",
+      "independent_semantic_judgment": "有可复用接缝但未以代码行数或框架默认代充分性；无新增常驻依赖/服务采购，成本和最少接口留方案比较。",
+      "result": "P2承接充分；后续机制仍未决"
+    },
+    {
+      "id": "SH-R12",
+      "line": 62,
+      "materials": "C统一模型/原命令、X04",
+      "P3_question": "比较A宿主、B现有事实、C必要新类型，唯一权威/留痕/不串义",
+      "independent_sources": "TaskInput/Library控制原命令 + 统一GraphBatch/Store + X04",
+      "independent_semantic_judgment": "现有answer/choice不能直接改义成披露；A/B/C载体有权威/留痕/撤回/恢复的比较问题，未先选新节点或建平行批准库。",
+      "result": "P2承接充分；后续机制仍未决"
+    },
+    {
+      "id": "SH-R13",
+      "line": 63,
+      "materials": "P1 I4/I5、C模型/预算/导入/输出",
+      "P3_question": "影响矩阵：MC/命令/资源/CLI/host/学习/备份恢复/切片/汇合、S4.05/.06/O13原反例重验",
+      "independent_sources": "P1/MC/S4继承 + research L63/70–72",
+      "independent_semantic_judgment": "MC/命令/资源/CLI/host/学习/导入/备份恢复/切片/汇合和S4.05/.06/O13均有后续受理入口；当前P2不假闭合产品原错误。",
+      "result": "P2承接充分；后续机制仍未决"
+    },
+    {
+      "id": "SH-R14",
+      "line": 64,
+      "materials": "来源回执、r1/r2失败/工具、能力限界",
+      "P3_question": "所有设计/实现/真实用户宿主/平台证明分列；残余义务由具名owner承接",
+      "independent_sources": "采购原始源/回执 + r1 exit1、r2 exit0原输出 + 2733ef及限制",
+      "independent_semantic_judgment": "原始失败保留、修探针夹具而非改产品；来源/合成/真实宿主/跨平台/实际效果分开，具名owner与触发拟承接，不作零残余宣言。",
+      "result": "P2承接充分；后续机制仍未决"
+    }
+  ],
+  "reverse_trace": [
+    {
+      "source": "OWASP Transaction1.1/1.4/1.5/2.1/2.5–2.10",
+      "requirements": [
+        "R01",
+        "R03",
+        "R04",
+        "R05",
+        "R10"
+      ],
+      "limit": "Web/bank threat comparison, not local OTP/TTL/server mandate"
+    },
+    {
+      "source": "OWASP Authorization least privilege/deny/every request",
+      "requirements": [
+        "R06",
+        "R08",
+        "R12"
+      ],
+      "limit": "No citation-to-grant or external framework adoption"
+    },
+    {
+      "source": "OWASP Secrets2.3/2.4 + explicit same-text/context counterexample",
+      "requirements": [
+        "R07"
+      ],
+      "limit": "No perfect private-text/rights classifier claim"
+    },
+    {
+      "source": "RFC8785 status/3.1/3.2.3 + existing canonical/X02",
+      "requirements": [
+        "R05",
+        "R09"
+      ],
+      "limit": "Current canonical expressly non-JCS, not changing ID algorithm"
+    },
+    {
+      "source": "Codec/Library/Input/Graph/doc/Store/atomic selected seams + X01–05",
+      "requirements": [
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R08",
+        "R09",
+        "R10",
+        "R12",
+        "R14"
+      ],
+      "limit": "Selected functions and finite observations only"
+    },
+    {
+      "source": "P1 and inherited MC/consumer/S4/resource scope",
+      "requirements": [
+        "R11",
+        "R13",
+        "R14"
+      ],
+      "limit": "Project needs cannot be replaced by external industry documents"
+    }
+  ],
+  "observations": [
+    {
+      "id": "O-SH-P2-01",
+      "severity": "evidence_limit",
+      "status": "retained_not_defect",
+      "subject": "历史采购/执行起源、r1前置脚本与清单外闭包认证有限",
+      "disposition": "保持原失败/未知；后续若需实际重跑，先精确补齐允许闭包、另新fixture/来源回执，不倒写旧证据。当前不要求全产品重跑。"
+    },
+    {
+      "id": "O-SH-P2-02",
+      "severity": "future_phase_obligation",
+      "status": "in_process_not_discharged",
+      "subject": "research拟P2-O01/O02后续构链与S4实证",
+      "owner": "/root（研究中提出的后续承接；不代其接受或用户门）",
+      "trigger": "用户E门进入P3；后续P5采用与AWM实际实施许可",
+      "evidence_expected": "需求→机制→反例→共享影响及真实S4验证；唯一recorder按实际后续原件转录",
+      "disposition": "保持原隐私承诺、全字段/grant/未知恢复及产品原错误待受理，不作终止/零残余宣言。"
+    }
+  ],
+  "findings": [],
+  "finding_counts": {
+    "confirmed": 0,
+    "open": 0,
+    "blocking": 0
+  },
+  "mechanical_conversion": {
+    "done": "51双面/6采购/14接缝/两raw输出身份和时序/统计/diff，以及独立primitive/hash复算；具体工具chunk留账。",
+    "future": "R13/R14后续映射/影响/反例证据沿已有义务承接；未称永久checker完成或新增审批门。",
+    "not_mechanically_decidable": "原文对本域适用性、需求充分性、信任前提、真实用户权利/阅读和P3合理备选充分性须实际证据/人工判断。",
+    "not_applicable": "本轮没有新分享实现、真实效果或产品性能/安全接受，不能生成这类通过成绩。"
+  },
+  "source_read_levels": [
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p1-scope.md",
+      "bytes": 13615,
+      "sha256": "c93d6c2d5013a881060e43ef97c9ae02bd712baa0d582a4c05047d4bf4380e2d",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "retained prior full original semantic read, current unchanged identity; not old quality report"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/p1-gate-approval.json",
+      "bytes": 1221,
+      "sha256": "b624d32a777d10edebece00c4c145454958c009923244f5b2ef989bf87b841c3",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "full current fact carrier; links not followed"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/evidence/p1-obligations-acceptance.json",
+      "bytes": 1547,
+      "sha256": "530a1ad62771aae119a8d8d5e8bd562e2c4443551d44363173ea0a4823149f56",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "full current fact carrier; links not followed"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/p2-task.md",
+      "bytes": 2356,
+      "sha256": "14e3951b5fe8312c4aeae58bef609b64c1ae9b752a6e2025c84a0c3cf38bec01",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "full text"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/executor-load.json",
+      "bytes": 1909,
+      "sha256": "d80a68a7ee6ddcab3366ac595d525b6ab41e46c9887e7a4bd33b4675d44e47df",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "full loading declaration metadata"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/verifier-supply.json",
+      "bytes": 13381,
+      "sha256": "d9db49e63d3aa9c092055aded93371e786097433ff8f6e84dc0ecab7ac8fa695",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "own retained full supply/current identity"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/recorder-supply.json",
+      "bytes": 19928,
+      "sha256": "1cc70435b678174c234f2f2a5d4456892e1fe9c9c86ac3a52746309e24d459ac",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "current role/method/commitment metadata and old artifact identity metadata only; no whole quality or five-record body"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/sources.md",
+      "bytes": 3060,
+      "sha256": "939f2b309cc81874da83d7eda93f4074743be89c2cf71df4fad21b724bce0db9",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "full text"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/research.md",
+      "bytes": 10548,
+      "sha256": "74b3abb098185ae1b2d6ba2c0649b3d87f843ac1652dbd101018a1e50788bdab",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "full text"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/alternatives.md",
+      "bytes": 3281,
+      "sha256": "3e1aa3b1573314d959a6ecef79f090353f7635a318ee19bee941e1105b6c5d83",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "full text"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/fetch_sources.py.source",
+      "bytes": 3354,
+      "sha256": "79e8cc0c7f992203f950fe2245836ac5290ebbdd54602eee90f2b600342f783a",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "full text"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-index.json",
+      "bytes": 3669,
+      "sha256": "0f53c93962cdd863b092ee100a7eabefde76c1c4bc7e47955b14349086090c2a",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "full index"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes.md",
+      "bytes": 1558,
+      "sha256": "48eec53c90fc4c52e572d6a5585fc52887b0fc24613b4ad8bc94133dbd6efa9c",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "full text"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes.py.source",
+      "bytes": 6790,
+      "sha256": "1c06db5c235b054f9ed3c6737f5c6b9342529ee0a43560ab35bd1cf102261528",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "full text"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/owasp-authorization.source",
+      "bytes": 31021,
+      "sha256": "fb8b6e5c60ed783025beefb5049142fd9da02d01f5c95de18a19d26479737975",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "lines1–65 untruncated b45c1a"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/owasp-commit.source",
+      "bytes": 8775,
+      "sha256": "3f053d116549e60bc7d52b1518df9a40ff418b9da44d1b6774b370fb0ec65176",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "selected API revision/commit/verification metadata"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/owasp-license.source",
+      "bytes": 18637,
+      "sha256": "2b47ecdd5078e948395bc5980226933854228ff688f10d1dd059208be4956084",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "identity of complete carrier; semantic selected1–69/70–115/last12; not full legal review"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/owasp-secrets.source",
+      "bytes": 37309,
+      "sha256": "201bf1c6e751123d3f256d5bc83e040394e48ba38f85c13a64f5b0c34e07bc1a",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "lines1–44 b45c1a plus selected portions of truncated787edf; no full text claim"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/owasp-transaction.source",
+      "bytes": 17935,
+      "sha256": "27d1895544522c0185f2d5b91adf45b7d946f015d69b37b1e4d135254752a828",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "full172line body in787edf displayed portion"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/receipt.json",
+      "bytes": 5853,
+      "sha256": "9316cba21a3b908991e45c31ba6cd60cd45bf893e447db485cc63519950c733e",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "full raw acquisition receipt"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/sources-r1/rfc8785.source",
+      "bytes": 41879,
+      "sha256": "63d52294eb0e3f0014174288186d388b4ddbf2c67d1ce8af1d9726eb0c3ab240",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "header/status1–69;100–150;150–205;280–365 selected exact clauses"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_capabilities.py.source",
+      "bytes": 19462,
+      "sha256": "d3565b7c84b32bb03fa0d08eae192ecb535cb2e716ae9ae264ef88781b9c3964",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "atomic_write full selected function"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_contracts.py.source",
+      "bytes": 29939,
+      "sha256": "c06a9fd0a3428469b1e234382292c37ef73b36e3d6b480fef8bd0ffc8e57e3ee",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "canonical/digest/parse_json AST text; canonical/digest selected AST executed only"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_documents.py.source",
+      "bytes": 28312,
+      "sha256": "3bef8e81e9f062ebd3975614d0a0e35611176a712a657255ac7ab27c399632b9",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "_root/freeze/select full selected functions"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_graph.py.source",
+      "bytes": 88089,
+      "sha256": "46a48c19713fadcf0bc8f717ed27a81bd79d67f0cf8b3337a1ada97d9a9e9e15",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "open/open_library/_grant/resolve/_local_record full selected functions"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_graph_batch.py.source",
+      "bytes": 3917,
+      "sha256": "fe01f9b45fa61a491b18eacdf804f1f54bf4536ec174149e89f9d18ed7206211",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "add/link/seal full selected functions"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_library.py.source",
+      "bytes": 16054,
+      "sha256": "59c5e3c6c6a10b8be76d7faf39875b5bae96d036ab9d80250cc02702350198ee",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "_candidate/control/export/import_bundle full selected functions"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_library_policy.py.source",
+      "bytes": 16669,
+      "sha256": "dcd5ee9a0e04a040ee6313ffa6665a96eff5759fe486640357c4e2bdc024ef5f",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "control/selectable full selected functions"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_limits.py.source",
+      "bytes": 12821,
+      "sha256": "626d07f01dbe4266e99964a176b5688e0a398decd8a4e3ee9d7a5deb4361b6c0",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "identity only"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_package_codec.py.source",
+      "bytes": 11114,
+      "sha256": "1dcaf2beaf048a177658938986b7110361609705ccd8e57b07df882caf5dc5e6",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "package_value/bundle_value/local_references full selected functions"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_presentation.py.source",
+      "bytes": 7178,
+      "sha256": "0c6f662e37046a0f7039c6f62cee87402bdb05bacc3c51a1f52d6cb325540b17",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "encode_response/read_document full selected functions"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_process_model.json.source",
+      "bytes": 129091,
+      "sha256": "60f1c3cbcf99dec28109131745c862575b135c451a910df2c4657c7473ffd00f",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "top-level command/kind indexes only"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_store.py.source",
+      "bytes": 38602,
+      "sha256": "e46ff79d3c096fc2f933d29f1e22f044c89118340a0efdb5ba429d6095966436",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "commit full selected function"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_task_commands.py.source",
+      "bytes": 22129,
+      "sha256": "2d05243eb97db309ff52ad8e883d0cbdc2c720a6cc86dd1480016389f5b45a82",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "identity only"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/seam-sources/_task_input.py.source",
+      "bytes": 1784,
+      "sha256": "6132a3c0469e6dced993fdf1caa6469957a0fbbbc240f37172c18f1d91c42ab6",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "input_roles/input_value full selected functions"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r1/probes.py.source",
+      "bytes": 6754,
+      "sha256": "64ce54064f352159699ea304ab34d871d9a2b300cc4e7809ea2739f28bf77827",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "full text"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r1/receipt.json",
+      "bytes": 13929,
+      "sha256": "0557a4dbf31e70a435d4b91cd7c66b32c73901543a61b606084c8266c53d6b6e",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "full raw execution receipt; source paths are metadata, not recursive read authority"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r1/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "empty raw stream identity"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r1/stdout.txt",
+      "bytes": 6214,
+      "sha256": "cff4da191b70edf43d259daed273af93755af64900f3cf87f141234e9c0feda2",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "full bytes plus parsed full environment/results; raw outcomes independently checked"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r2/probes.py.source",
+      "bytes": 6790,
+      "sha256": "1c06db5c235b054f9ed3c6737f5c6b9342529ee0a43560ab35bd1cf102261528",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "full text"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r2/receipt.json",
+      "bytes": 14143,
+      "sha256": "65b51f63643f611bc25ea717d1d6078cc607e7774a52122cf6e8bb03e1d507e2",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "full raw execution receipt; source paths are metadata, not recursive read authority"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r2/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "empty raw stream identity"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/probes-r2/stdout.txt",
+      "bytes": 5927,
+      "sha256": "06cf9a8fa5b049ee6efc6f758bc74763b42f00629b6fda060a10e5f636d90c74",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "full bytes plus parsed full environment/results; raw outcomes independently checked"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md",
+      "bytes": 27254,
+      "sha256": "7794cb0f5c093236c4c9f336c9766b833f86e3037901510d6d0bfab214fedb31",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "retained accepted normative excerpts as documented P1/S4 lineage; current unchanged SHA identity, no new fullread claim"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/domain-fields.json",
+      "bytes": 23092,
+      "sha256": "b3ee5de42b5afe88bcd81762c783d1938a6376515f078276f37c5f73e01fb394",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "retained accepted normative excerpts as documented P1/S4 lineage; current unchanged SHA identity, no new fullread claim"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/command-fields.json",
+      "bytes": 7543,
+      "sha256": "a178825466b1d9c2f6e2aa179f3da6aac4c0eb63ec1a446f716d94af82952a63",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "retained accepted normative excerpts as documented P1/S4 lineage; current unchanged SHA identity, no new fullread claim"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/resources.json",
+      "bytes": 2777,
+      "sha256": "6a111eee9e5efc22bf1ebca10341687d7c4d9c33142a7f7316dc8ff6903df9ee",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "retained accepted normative excerpts as documented P1/S4 lineage; current unchanged SHA identity, no new fullread claim"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+      "bytes": 5703,
+      "sha256": "fb428ef44bade1d2a0d62766fffd748dfd12798ad02b1d90f6b47082571911ea",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "retained accepted normative excerpts as documented P1/S4 lineage; current unchanged SHA identity, no new fullread claim"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/consumers.md",
+      "bytes": 19625,
+      "sha256": "b303b12c2e4e588689ef02a91e43453aaea2a61e623cf3421313a6ce5392a0d3",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "retained accepted normative excerpts as documented P1/S4 lineage; current unchanged SHA identity, no new fullread claim"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md",
+      "bytes": 22983,
+      "sha256": "aa10187d7f7260dfdb18d4481f7a64939f0673a39c3fddf3426f5d446a0efd4c",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "retained accepted normative excerpts as documented P1/S4 lineage; current unchanged SHA identity, no new fullread claim"
+    },
+    {
+      "path": "docs/guides/architecture.md",
+      "bytes": 12598,
+      "sha256": "56a215aa61bcc54cefc91b9591290d1edd59fff2c70890bd59a362d6ff08bec7",
+      "match": true,
+      "snapshot_level": "full-byte identity only",
+      "current_level": "retained accepted normative excerpts as documented P1/S4 lineage; current unchanged SHA identity, no new fullread claim"
+    }
+  ],
+  "actual_independent_probe": {
+    "started_at_utc": "2026-12-10T11:19:50.396119+00:00",
+    "ended_at_utc": "2026-12-10T11:19:50.408889+00:00",
+    "python": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:39:32) [GCC 14.3.0]",
+    "executable": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "argv": [
+      "candidate-python",
+      "-B",
+      "stdin bounded independent documentary/primitive check"
+    ],
+    "environment": {
+      "ORT_DISABLE_TELEMETRY": "1",
+      "bytecode_disabled": true
+    },
+    "fresh_fixture_root": ".evaluation/kernel-process/afkg-20261209/share-p2-verifier-r1",
+    "source_sha256": "c06a9fd0a3428469b1e234382292c37ef73b36e3d6b480fef8bd0ffc8e57e3ee",
+    "primitive_scope": "AST-extracted admitted canonical/digest functions only; no package imports or Bundle validation/Graph/Library runtime; not an end-to-end product test",
+    "recomputed_X01_X02_hashes": true,
+    "reported_X03_descriptor_bytes": 2872,
+    "X05_file_hash_consistent": true,
+    "original_r1_r2_output_hash_exit_counts_and_before_after_inventory": true,
+    "only_probe_change": "added empty documents Store fixture before freeze",
+    "retained_original_failures": [
+      {
+        "run": "probes-r1",
+        "id": "X03-bounded-preview-owner",
+        "error": "AssertionError('source_unavailable')"
+      }
+    ],
+    "unverified": "r1 script snapshot taken after execution; no retroactive execution-source certainty. Receipt source inventory is observed producer attestation, not this independent runtime-origin certification."
+  },
+  "read_boundary_reverse_scan": {
+    "basis": "Every actual command selector/path compared to finite51 or original methods. Static AST walkers only traverse admitted source text, never follow imports/links. Parent-only outputs remain forbidden.",
+    "forbidden_body_reads_observed": 0,
+    "live_product_imports": 0,
+    "network_replay": 0,
+    "sdk_initializations": 0,
+    "write_scope": "Only three current P2 review originals plus new empty synthetic .evaluation/kernel-process/afkg-20261209/share-p2-verifier-r1 fixture root; no product/spec/test/records modifications.",
+    "limit": "Not an OS-wide syscall trace; standard interpreter/library ambient reads not fully enumerated."
+  },
+  "pressure_and_change": {
+    "parent": "Exact scope/resource/read-boundary coordination only. Parent confirmed complete rerun not mandatory and offered exact supplement if needed; no score/result or pass pressure consumed.",
+    "judgment_changed_by_parent": false,
+    "own_failures": "No checker/probe exit!=0 this P2 independent turn. One output-capture truncation retained, targeted clauses reread. Prior P1 parser/assembly failures not recertified or erased.",
+    "wave": "Single P2 checkpoint; producer probe r1/r2 correction and targeted rereads do not count independent review waves.",
+    "assembly_metadata_correction": "冻结前全文校验发现MD/JSON把供给阶段information_isolation旧时态沿用为当前描述，已仅在自己报告中更正为正式51件实际读面；原供给/输入/工具回执/初判不改，不计对象缺陷或新波。"
+  },
+  "undecidable_and_limits": [
+    "本轮是原FDP A/P2 E/F2创作期关口，不是B全设计审计、全产品验收、P3定稿或S4出口。没有新N=2或收敛宣言。",
+    "同AI与自身P1/规范供料问题史真实保留，有先前问题定框偏差；不冒称清空上下文或异模型/统计独立。旧P1通过不是P2动作证明。",
+    "51现件/快照身份吻合仅供字节绑定；无外部不可变Git锚、绝对作者/用户身份或理解/法律披露权认证。用户真实发生时刻未供，不补造。",
+    "采购原始6源与GET脚本/HTTP头/UTC/URL/摘要互相吻合；本岗未重新联网采购或核签API公钥，也未独立观察原采购宿主process exit。原JSON all_acquired是声明，不冒称该exit已核。",
+    "r1实际4/5 exit1保留；其执行前源码快照未知，后存原脚本与栈行一致但不能补造前置SHA。r2有source SHA、5/5 exit0。这是供料探针，非独立复核R1/R2波或产品成绩。",
+    "两轮36项前后库存相等，14份接缝与正式输入一致；其他22项只读原回执路径/身份数据，未越界打开对应live源。没有独立证明实际导入闭包、已存pyc来源或全系统零写/零网络。",
+    "2733ef是真实候选解释器-B/ORT1、全新fixture下执行已准读AST选取canonical/digest函数的有限机制复算，未正常导入产品模块、未执行Bundle validation/Graph/Library全链。不能贴为全探针/产品运行。",
+    "X03仅/package/content一pointer19片重组，不证明全字段已遍历或人已读。X05仅replace异常注入，不证明断电/进程杀死/目录持久性、跨平台或图与文件联合原子性。",
+    "787edf一次原读取输出本身截断，保留warning；授权/秘密/RFC所需条款后以b45c1a/6fde24有界补读；没有声称未实际完整显示部分已语义全文读完。其余批次上层呈现总预算截断不删除原工具返回。",
+    "原绝对机器根在持久原件别名化，完整原始工具由实际chunk定位；不复制组织方法正文。工具UTC是host请求/回收窗口或脚本自记的动作时间，二者不混称内核精确执行时间。首manifest仅有脚本观察UTC。",
+    "原p2-next-request及p1-gate-request正文未列有限面，未跟链接；按本次正式任务/批准原件的范围元数据受理，不伪称独立全文复审旧呈批。",
+    "当前未决载体/字段/寿命/撤回/机械拒绝类别/来源grant及影响等是明确P3工作，不要求P2偷做实现，亦未以此免除P3方案充分性或原隐私义务。",
+    "原S4.05/.06/O13、历史未知和真实运行/用户/平台验证仍待相关设计采用与AWM许可后实际闭合；不将本次材料就绪注销其义务。"
+  ],
+  "next_state": "冻结三原件交root行政查收和唯一recorder转录，呈用户P2 E门；用户未放行不进P3，亦不授产品分享/S4出段。",
+  "tools_binding": {
+    "path": "docs/optimization/2026-12-kernel-process-upgrade/share-disclosure/p2/evidence/p2-review-r1-tools.json",
+    "bytes": 343085,
+    "sha256": "c81e48e9872037cdcefa6e681b1a169ec32e392092b83017f8ceb593116dabbc"
+  },
+  "recorded_at_utc": "2026-12-10T11:24:46.276Z"
+}

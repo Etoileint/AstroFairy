@@ -1,0 +1,18 @@
+{
+  "artifact_type": "S0 metadata identity correction scope, pending independent revalidation",
+  "finding": "F-EX-S0-05",
+  "object": "AFKG-EX-S0 v1",
+  "previous_input": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-review-input-r1-v2/manifest.json",
+    "sha256": "11202eb6476097444a2fe8a467733f60ebff295f29b17b1caa0fb4070135a878"
+  },
+  "changed_source": {
+    "path": "dev/tests/test_process_workflow.py",
+    "previous_sha256": "9327507dd976fdd246220fa75ea07e0c9df50fbc0703f4b7a2e2928267bda8bb",
+    "sha256": "0c8087385b286169e8b682d399c4594d941110548850a4eaa3dc03477efd4eef"
+  },
+  "action": "Complete byte/mode preservation then atomic quarantine of five generated root metadata files; original root directory now absent. No deletion, .venv or installed environment modification, version override or business home. One real metadata/source version integration guard added to owner workflow tests.",
+  "transition": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-metadata-repair-r1/transition.json",
+  "local_data_retention": "Original raw pip09 diagnostics retained under exact receipt paths/hashes but ignored for public source because they include a machine cache path; .gitignore only matches those log files, no Python/test source.",
+  "limits": "Original metadata creator/time not proved. Old two-source metadata supplement remains historical; current evidence declares original root absence and binds preserved raw files. Other v2 source bytes unchanged."
+}

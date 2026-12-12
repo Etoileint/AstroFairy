@@ -1,115 +1,96 @@
-# Learning and reusable workflows
+# Learning and reusable knowledge
 
-Observe successes, failures, edits, useful interactions, efficient tool choices and repeated task structures.
-Silence is not success; frequency is not proof of usefulness. Retain evidence and applicability.
-Keep task facts, personal preferences and behavioral constraints distinct. Apply SCHF-style scope, failure mode,
-hardening and explanatory function to constraints; ordinary facts and transient task state are not constraints.
+The task loop records actual requests, plan versions, user corrections, Calls, Observations, Reviews,
+feedback and outcomes on one typed graph. Learning interprets this evidence; it does not create a second
+memory authority. Silence is not success, repeated use is not usefulness, and a model report is not a
+tool observation. Keep task facts, personal preferences and standing user instructions distinct.
 
-After closure, `feedback` records actual user feedback (`text`, optional `kind`). The closed task's
-`next` exposes `maintain`, `defer` and `no_change` choices whether or not the local export currently
-validates; learning decisions do not wait for a derived file. `defer` records a visible todo for a later
-session; `no_change` is an explicit evidence-backed conclusion; `{"op":"learn","decision":"maintain"}`
-records the source decision, creates a separate maintenance task with a performance snapshot and links
-the child id. `todos` (or `Workshop.todos()`) discovers unresolved deferred decisions across tasks without
-requiring a task id. Use the normal task loop to propose a
-supported improvement. Maintenance records its decision on the source; it does not revise the source's
-delivered content or promote assets by itself. Source snapshot, child creation and linked source decision
-share one main-database transaction. The snapshot records the source task and sequence before the decision;
-the reply reports the committed decision sequence. A failed child or decision write rolls back both.
-Use the source's `expected_seq` to reject stale maintenance requests: after success, retrying that sequence
-conflicts. Requests without this precondition, or with a newly read sequence, can create another child;
-the sequence is a freshness precondition rather than a durable idempotency token.
-The maintenance input is a small JSON locator with `document`, source `task` and `seq`. Read it, then use
-the free document route from the [host protocol](host.md), for example `read DOCUMENT --task SOURCE_TASK
---pointer /feedback` or `/events`. The source snapshot includes the recorded facts and raw events under
-one labelled history; a separate `current_assessment` carries the live checker-contract identity and
-current issues, so changed installed checkers do not rewrite the historical record. Forwarded answers
-and their order remain available along with calls, reviews and feedback. Read only relevant sections and
-all necessary supporting evidence. A snapshot exceeding the ordinary 16 MiB blob limit still uses this
-locator contract; it is not silently truncated. Later feedback does not alter the captured document.
-Document files and SQLite are separate resources: child rollback may leave an unreferenced derived
-file; failed main-database writes leave no committed child or source decision. No automatic pruning or
-constant-time replay is claimed.
+The development integration implements fixed sources, learning children, candidate validation, quality,
+selection, local activation, retrieval and identity on the shared graph. Sharing requires an explicit
+whole-object disclosure and a [trusted current host context](host.md#sharing-host-adapter); complete
+integration acceptance is pending. Do not call a refused service successful,
+promote an asset from a task result, or infer user permission from adoption.
+Feedback on an existing task remains a typed user-report fact, including after closure; it does not
+change delivered bytes or automatically revise an asset.
 
-## Candidate contract
+## Source and child boundary
 
-Run `assets propose <file>` with exactly these fields:
+A learning source is a fixed authenticated task cut and assessment identity, not the source task's future
+stream. Source capture, a linked maintenance task and the source decision must share one main-database
+commit. Content/document roots are immutable and verified before that commit; failed admission may leave
+only an unreferenced derived object, never a committed half-child. Whole capture documents are distinct
+from small immutable locators used as task inputs. Captured source relations grant only that fixed
+representation, not future source history. Later feedback cannot rewrite the captured document.
 
-```json
-{
-  "name":"clear-summary",
-  "scope":"personal",
-  "kind":"workflow",
-  "summary":"Organize a concise summary with traceable source claims",
-  "tags":["summary","sources"],
-  "content":{"inputs":["source"],"parameters":{},"steps":[
-    {"instruction":"Identify the audience's decision and relevant source claims","done":"Claims have source locations"},
-    {"instruction":"Write and check the summary","done":"Necessary claims are covered and additions are identified"}
-  ]},
-  "evidence":[{"source":"task:SOURCE_TASK_ID","note":"State the observed benefit and its limits"}],
-  "applicability":{"use_when":["internal summary"],"avoid_when":["legal advice"]},
-  "dependencies":["source note"],
-  "invalidation":["audience changes"]
-}
-```
+`maintain` creates a new child; `defer` and `no_change` record only the source decision. The child starts
+with confirmation required and no declared plan. A validation task pins the exact candidate and any
+explicitly cited captured sources without advancing the source or Library streams. Its initial candidate
+snapshot is input data; it does not approve new work or adopt the package. Normal plan, confirmation,
+review and completion checks still apply.
 
-`applicability`, `dependencies` and `invalidation` are optional structured fields; they remain in the
-package and enter the retrieval projection rather than disappearing into a free-form workflow blob.
-Kinds are `workflow`, `guide`, `profile`, `case`, `constraint`, `tool-spec`.
-Workflow content is structured; other kinds contain text. Tool specifications are passive descriptions:
-importing or reading them never installs or executes code.
+The CLI proposal command performs candidate creation and validation-task creation in separate commits.
+If the second phase fails, its partial response retains the candidate `ref`, separates the child's
+commit certainty and supplies an inspection or validation-only recovery command. Use that existing ref;
+do not re-propose the same candidate to recover a failed child phase.
 
-Proposing returns a candidate reference and a validation task seeded with a one-member snapshot containing
-that exact package under the `candidate` role. Read the package, assess the evidence, scope, dependencies and
-completion conditions, run mechanical checks, and review `asset-fitness`. Close the validation task only when
-requirements are met. For a candidate, read its validation task's input reference with `content.read`;
-ordinary `asset.read` is for already adopted assets. The adoption-policy criteria are immutable; retain their
-scopes, targets, checkers and descriptions. Adoption requires the current snapshot to contain the exact
-candidate member and active policy reviews bound to that content and member descriptor; candidate bytes merely
-appearing in a collection are insufficient. Then `assets adopt <ref> --task <validation-task> --status trial`
-(or `stable`) makes it searchable. Candidates are excluded from ordinary search. Import always produces a
-candidate requiring local validation.
+Historical facts and current checker assessment stay separately labelled. An installed checker change
+can affect current applicability without changing an old tool observation or historical receipt. Read
+only the relevant sections and their supporting evidence with the owner-bound document route in the
+[host protocol](host.md); never guess authority from an arbitrary hash or sender text.
 
-## Discovery
+Text and graph issue views derive the same mechanical problem codes and precise supporting RecordRefs
+from the same fixed task cut. They do not persist another issue state. A diagnostic model report is an
+ordinary Call result; `responds_to` records a connection and cannot clear a failed review or prove a cause.
 
-Search projects the current adopted head of each scope/name family into a local LanceDB index. Chunks cover
-name, summary, tags, applicability/inputs/parameters, workflow steps, body and evidence; BM25 with bundled
-ICU segmentation, exact-vector multilingual E5 results and weighted RRF (full-text 2:1) are fused. The fixed profile records the
-model source/revision, the six actually consumed files with SHA-256 (ONNX model, external data, tokenizer
-and three tokenizer/config JSON files), tokenizer, prefixes, normalization and field/chunking scope. Each
-query returns the source generation, profile and table version; a stale or unavailable projection returns
-`search_not_ready` with the offending stage and an explicit recovery route. `assets prepare` downloads when
-absent and SHA-256-verifies all six files without building an index or running inference;
-`assets search --refresh` composes the same preparation with a projection rebuild, and an empty active
-library returns `projection.state=empty` with the preparation result. Ordinary search uses the fixed local
-directory, does not download or start another model. Empty queries browse active heads; `asset.search` defaults to 8, ordinary CLI
-pages default to 50, and either accepts up to 200 plus an opaque `cursor` from `next_cursor` (the agent
-capability also uses `cursor` in its parameters). A cursor binds the
-query, scope, kind, source generation, profile, table and version; changed state returns a conflict or
-`search_not_ready` instead of mixing pages. `--scope` and `--kind` filter discovery. Candidates and retired
-heads do not enter ordinary discovery. The index is a rebuildable
-cache; SQLite asset events remain the authority. A missing match is not proof that no useful method exists,
-and similarity is not an applicability or adoption decision.
+## Knowledge, selection and permission
 
-A task agreement may fix adopted `governance` asset refs. `governance --scope personal|team` lists adopted
-constraint assets and their structured applicability/dependencies/invalidation; `governance_scope` in
-the start spec fixes matching refs automatically. Read and pin them before completion; search top-k never
-determines required rules, and unknown applicability remains an explicit host judgment.
-Success can revise an existing method or its recommendation rather than add a new asset.
-A changed base rejects stale adoption. Rebase as a new candidate and revalidate. Reverting likewise creates
-a new version from the previous content. `assets retire <ref>` removes that version from active selection;
-the latest remaining approved version may become the head. Historical references remain readable.
+Package value identity is separate from the precise package occurrence. Package evidence is typed:
+external declarations are sender/source claims; local evidence contains exact RecordRefs resolved under
+the current trusted grant. A foreign package cannot create locally verified observations or local user
+activation by describing them as text.
 
-## Sharing
+Quality (candidate, validated adoption, retired), selection (enabled/disabled family or exact version),
+and standing user activation are distinct facts. Adoption does not grant future task permission.
+A task can fix an initial policy only from an exact adopted, selectable, applicable entry with explicit
+local user activation and no conflict; otherwise default confirmation applies. A task-level require
+instruction takes priority. Imported packages and new versions do not inherit that activation; a later
+Library change does not rewrite an existing task's fixed sources.
 
-When requested, `assets export <ref> --out <file>` writes a portable JSON package.
-`assets import <file>` verifies its content digest and creates a local candidate.
-The bundle contains the selected asset and provenance notes, not the task ledger or attachment blobs.
-Import retains sender-declared evidence notes under bundle provenance; it does not turn them into local observations.
-Personal/team scopes are local namespaces, not account permissions or a remote sharing service.
+Workflow, guide, case and profile content may describe useful methods, applicability, dependencies and
+invalidation, but remains passive data. It never installs tools, grants external host permissions or
+loads a schema/policy into the trusted kernel. A profile entry distinguishes a recommendation from a
+standing user instruction; a package's assertion of the latter is not user permission.
+
+## Sharing and retention
+
+Share only when explicitly requested. Review every transferred field and supporting record under the
+sharing grant and resource budgets. Source package identity, transmitted canonical identity and local
+candidate identity are separate. Converting local evidence to an external declaration must recompute the
+transmitted hash; never silently redact bytes under an old identity or resolve sender refs as local proof.
+Importing a known value/transport must preserve existing local quality and controls, not recreate them.
+
+Retirement affects future selection; it does not delete old task pins or evidence. Backups preserve the
+common fact history and authenticated roots; captured secrets remain captured, so keep equivalent access
+control. Derived search/viewer resources are not evidence authority. Real model effectiveness, native host
+adherence and long-term benefits require their own observations; a synthetic task fixture proves none
+of those outcomes.
 
 
-Learning input descriptors also register the immutable locator as `source_document`. The content blob
-remains the read input; the typed link lets state audit verify the exact document owner/bytes/sequence
-without guessing references in arbitrary JSON or provenance text. Retirement never deletes history or
-pinned content. Recorded-state backup retains all document blocks, including separately issued handles.
+## Local control commands
+
+`assets choice --file FILE` reads closed JSON with `target` (exact `{package_ref}` or `{scope,name}`),
+`decision` (`enable`/`disable`), original user `text` and `expected_control` (current exact control Ref or
+null). `assets activate --file FILE` requires `package`, `entry_key`, `decision` (`activate`/`revoke`),
+`value` (`skip`/`require`), original user `text` and the exact `expected_control`. Both accept an optional
+`message_id`; exact replay within the Library scope returns the original fact/current effectiveness,
+while changed bytes under that id conflict. The same source and guards remain immutable graph data.
+Use `assets inspect REF` to read quality, selectability and family/version/entry control heads before
+constructing a new decision. `identity` also exposes current user controls, including disabled/revoked
+ones; `--task TASK` additionally shows that task's fixed sources and current confirmation policy.
+This is a management read, and its deferred documents do not become task-only read grants.
+
+Only an exact adopted, selectable standing entry can be activated. Plan-confirmation policy uses the
+`plan_confirmation` key. Unknown natural-language applicability or unresolved conflicts default to
+required confirmation; no substring matcher or inferred preference authorizes a skip. A task's explicit
+require remains authoritative. Existing fixed governance/pins survive later disable/retire decisions.
+New versions, imported packages and recommendations never acquire local activation merely by adoption.

@@ -1,0 +1,14 @@
+from __future__ import annotations
+import datetime,hashlib,importlib.metadata,json,os,platform,sqlite3,sys
+from pathlib import Path
+from astrofairy._graph import model_identity
+assert sys.version_info[:2] == (3,12)
+assert os.environ.get('ORT_DISABLE_TELEMETRY') == '1'
+assert sys.dont_write_bytecode
+for name in ['ASTROFAIRY_TEST_E5','ASTROFAIRY_VERIFY_MODEL']:
+    assert not os.environ.get(name), name
+root=Path.cwd()
+origin=Path(sys.modules['astrofairy._graph'].__file__).absolute().relative_to(root)
+result={'recorded_at_utc':datetime.datetime.now(datetime.UTC).isoformat(),'invocation':['.evaluation/kernel-process/afkg-20261209/env/bin/python','-B','.evaluation/kernel-process/afkg-disclosure-s3-next/check_environment.py'],'python':platform.python_version(),'sqlite':sqlite3.sqlite_version,'platform':platform.system(),'machine':platform.machine(),'provider_binary_sha256':hashlib.sha256(Path('.evaluation/kernel-process/afkg-20261209/env/bin/python').read_bytes()).hexdigest(),'versions':{name:importlib.metadata.version(name) for name in ['astrofairy','ruff','mypy','jsonschema']},'model_identity':model_identity(),'actual_graph_origin':str(origin),'env_overrides':{'ORT_DISABLE_TELEMETRY':'1','PYTHONDONTWRITEBYTECODE':'1','TMPDIR':'.evaluation/kernel-process/afkg-disclosure-s3-next/tmp'},'limit':'Existing provider only; flags and source origin do not prove zero ambient, telemetry or network.'}
+Path('docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s3/environment.json').write_text(json.dumps(result,indent=2)+'\n')
+print(json.dumps(result))

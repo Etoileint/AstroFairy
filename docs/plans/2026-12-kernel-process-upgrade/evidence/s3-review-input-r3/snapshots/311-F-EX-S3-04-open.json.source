@@ -1,0 +1,161 @@
+{
+  "id": "F-EX-S3-04",
+  "reviewer": "/root/awm_intake_verifier",
+  "recorded_at_utc": "2026-12-10T01:54:47.788422+00:00",
+  "object": "AFKG-EX-S3 v1 R2",
+  "severity": "中等",
+  "status": "OPEN",
+  "cluster": "F-EX-S3-02",
+  "counting": "F02 core-recovery control provenance cluster new alias-contamination instance/sharpening, not thirdnewproductcluster or newwave; R2clusters2, findings4, instances2. Classification finaluser.",
+  "locations": [
+    {
+      "path": "skills/fairy/scripts/astrofairy/_capabilities.py",
+      "lines": "Context.call_id:43 public dict"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_task_work.py",
+      "functions": {
+        "_observation": [
+          199,
+          251
+        ],
+        "invoke": [
+          268,
+          451
+        ]
+      },
+      "flow": "begun.call→call_ref→Context.call_id same mutable dict→reconciliation/_observation→_CoreError.controls.call"
+    }
+  ],
+  "normative_anchors": [
+    "MC4 contracts typed exact RecordRef and fixed original Call/context; refs do not become mutable authority",
+    "P3 architecture §3 runtime records Call before effect and separate Observation; §6 original context retained; allconsumers use exactfactualRefs",
+    "S3/MS-C07 and host64–67 recovery identities suppliedby corefacts, not callback-controlled payload"
+  ],
+  "description": "Context.call_id shares the core call_ref dictionary. A real registered handler mutates only this public dictionary key, returns valid read output. The alreadysealed Call remains originalkeycall, but core reconciliation/observation follows mutatedRef, fails to recordObservation, and trusted_CoreError outwardcall uses mutated-by-callback key which isnot any actualrecord. Nonmutating comparator returns actualCall and recordsObservation. Separating publicError/controls alone is insufficient when supposedlycore input is aliased tocallback data.",
+  "actual_counterexample": {
+    "status": "observed",
+    "rows": [
+      {
+        "mutate_callback_context": false,
+        "code": 0,
+        "actual_sealed_call": {
+          "store": "ba89b7e345c04ef4ab0651519d2dcc7e",
+          "commit": "13d8f8a511ebd938c7d5a93e5eca8ddd69e2ba9e34dd22303065238d757be37a",
+          "key": "call"
+        },
+        "reply_call_is_actual_sealed_ref": true,
+        "reply_call_exists_as_record": true,
+        "observation_count": 1,
+        "public_main_result": {
+          "call": {
+            "commit": "13d8f8a511ebd938c7d5a93e5eca8ddd69e2ba9e34dd22303065238d757be37a",
+            "key": "call",
+            "store": "ba89b7e345c04ef4ab0651519d2dcc7e"
+          },
+          "delivery": {
+            "seq": null,
+            "state": "not_applicable",
+            "task": "30d49053ccad4fdb9c5ae6ebba0ca027"
+          },
+          "effect_state": "ok",
+          "origin": "tool",
+          "outputs": [],
+          "record": {
+            "commit": "aec63a06059ba12d09b7d37fe936f791091ac8b4498fd6802b419a0a522a4b00",
+            "key": "observation",
+            "store": "ba89b7e345c04ef4ab0651519d2dcc7e"
+          },
+          "result": {
+            "outputs": [],
+            "text": "Synthetic actual read completed"
+          },
+          "seq": 3,
+          "status": "ok",
+          "task": "30d49053ccad4fdb9c5ae6ebba0ca027"
+        }
+      },
+      {
+        "mutate_callback_context": true,
+        "code": 1,
+        "actual_sealed_call": {
+          "store": "e83f2cffa2834b37bae3a5d157e6e488",
+          "commit": "3dc84620bf55da8a2a2ad6519bfc144bd0ebcc7eca30caba736f5f3efdae8bc3",
+          "key": "call"
+        },
+        "reply_call_is_actual_sealed_ref": false,
+        "reply_call_exists_as_record": false,
+        "observation_count": 0,
+        "public_main_result": {
+          "call": {
+            "commit": "3dc84620bf55da8a2a2ad6519bfc144bd0ebcc7eca30caba736f5f3efdae8bc3",
+            "key": "mutated-by-callback",
+            "store": "e83f2cffa2834b37bae3a5d157e6e488"
+          },
+          "committed": true,
+          "committed_seq": 2,
+          "details": {
+            "call": {
+              "commit": "3dc84620bf55da8a2a2ad6519bfc144bd0ebcc7eca30caba736f5f3efdae8bc3",
+              "key": "mutated-by-callback",
+              "store": "e83f2cffa2834b37bae3a5d157e6e488"
+            },
+            "committed": true,
+            "committed_seq": 2,
+            "effect_state": "error",
+            "invoked": true,
+            "observation_commit": "not_committed",
+            "observed": false,
+            "operation": "verifier.read:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "recovery": {
+              "command": "inspect 95a5a914650a458987cc2636126fe48e --history",
+              "repeats_effect": false
+            },
+            "rollback": {
+              "state": "rolled_back"
+            },
+            "stage": "observed",
+            "task": "95a5a914650a458987cc2636126fe48e"
+          },
+          "error": "permission",
+          "message": "The call is committed but its observation could not be recorded; inspect before retrying",
+          "recovery": {
+            "command": "inspect 95a5a914650a458987cc2636126fe48e --history"
+          },
+          "task": "95a5a914650a458987cc2636126fe48e"
+        }
+      }
+    ],
+    "boundary": "Actual public Context.call_id dictionary mutation only; no private kernel/global/DB writes from callback, actual registered synthetic read, actual CLI main. No product return mocked."
+  },
+  "raw_receipt": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v5/context-call-reference-boundary.json",
+    "sha256": "f6d54d7484b4645b6a8600b96a24f745b274e814a6f33974866f09724e7ff41d",
+    "probe": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v5/context-call-reference-boundary.py.source",
+    "probe_sha256": "6008cb32bb49dc4405b0e960ebe50deb3ae4226d5e578a8b344c08707e50b889",
+    "tool_chunks": "d66042/0e77de",
+    "exit_code": 0,
+    "argv": [
+      "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+      "-B",
+      "<ASTROFAIRY_ROOT>/docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v5/context-call-reference-boundary.py.source"
+    ],
+    "started_at_utc": "2026-12-10T01:53:07.742899+00:00",
+    "ended_at_utc": "2026-12-10T01:53:12.753734+00:00"
+  },
+  "input": {
+    "manifest_sha256": "abb63368198ae0ac89ab39b63a2bde7d15e47ba4ac47d357c37b8e7b29cf335d",
+    "sources": 414,
+    "identity": "8c422a/exit0",
+    "TT1": "7e6867/exit0"
+  },
+  "attack_origin": "Only ordinary public Context.call_id nested dictionary assignment inside actual registered synthetic context-read handler. No privatekernel/global/store/sql/file mutation by callback; actualCLI main/CallCommit/consumer/errorcontrol execute, no productreturnmock.",
+  "impact": "False authoritative recovery CallRef + lost Observation despite actualsealedCall and completedsynthetic read. Doesnot prove originalsealedfact alteration, malicioushost sandbox escape, backendgrant escalation or businessdata loss.",
+  "closure_path": "Isolate/fix kernel realsealedCallRef from callback-visible mutabledata; context may expose independentcopy/immutablevalue or mutation may be rejected, but originalCallRef mustremain the one used forObservation and normal/failure recovery. Verify successful handler and intentional contextdata mutation/exception, exactstoredRef and outputcontrols; keep F01/F02/F03 positive/negative regressions. No newpermission/lifecycle/schema needed.",
+  "mechanization": {
+    "classification": "可机械化",
+    "destination": "Owner regression actual handler modifies publiccall_id data; storedCallRef, observation association and outwardCall/fallback must stay original or failtruthfully with originalknownref. Retain normalnonmutating comparator, plain/privatecallbackerrornegatives."
+  },
+  "resource": "All currentverifier producttools ended, root hadpromisedno parallelcurrentproducts; CPUreleasedforrepair only, not currentcandidatefullpass.",
+  "aggregate": "F01/F02/F03 concreteclaims independentlyclosed; F04 currentOPEN; no overallpass/convergence/usergate."
+}

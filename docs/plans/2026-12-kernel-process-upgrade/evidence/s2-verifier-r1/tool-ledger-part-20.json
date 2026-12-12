@@ -1,0 +1,15 @@
+{
+  "number": 20,
+  "host_tool_receipt": {
+    "command": "python - <<'PY'\nfrom pathlib import Path\nimport hashlib,datetime\np=Path('docs/plans/2026-12-kernel-process-upgrade/artifacts/s2-review-task-r1-v2-supplement.md');b=p.read_bytes();print(datetime.datetime.now(datetime.UTC).isoformat(),len(b),hashlib.sha256(b).hexdigest());print(b.decode())\nPY",
+    "workdir": "$PROJECT",
+    "started_at": "2026-12-09T18:28:47.691Z",
+    "ended_at": "2026-12-09T18:28:47.803Z",
+    "chunk_id": "a3a1e5",
+    "wall_time_seconds": 2.5e-05,
+    "exit_code": 0,
+    "original_token_count": 227,
+    "output": "2026-12-09T18:28:47.785538+00:00 803 154dee9fa8302089636fd0b3875a555915c2d1e25753833c808d6ce3401a20bd\n# S2 R1实现修正补面 v2\n\n沿s2-review-task-r1.md所有判据/禁读/角色/深度/工具/写面与原MC4/RC2/TT1/P3/P5。当前唯一正式输入更新为evidence/s2-review-input-r1-v2/manifest.json；原324面及工具/已读轨迹保留，不冒本版结果。先核当前/快照与逐源diff，不读执行自检或旧复核意见。\n\n六个实现/owner源的前后身份见s2-source-delta-r1-v2.json，只提供机械身份不提供通过结论。过程模型、Limits原S1 v7字节、数值、15件机械规格、权限/字段/一致性/值算法及用户授权范围均未改；独立须实核，不凭此声明代证。新证据仍用本轮自己全新目录，不覆盖旧源/失败。复核当前实际源码与反例后才能作出口初判。独立完整owner前仍协调共享资源。\n\n"
+  },
+  "limits": "Actual host receipt; raw output truncation and uncaptured host UTC are not inferred. Product run dual-time/environment/output receipts are separate bound artifacts."
+}

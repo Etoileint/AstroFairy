@@ -1,0 +1,35 @@
+{
+  "argv": [
+    ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "ruff",
+    "format",
+    "--check",
+    "--no-cache",
+    "--config",
+    ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/pyproject.toml",
+    ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/_contracts.py",
+    ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/_graph.py",
+    ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/_record_codecs.py",
+    ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/_library_codec.py",
+    ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/_library_policy.py",
+    ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/_library.py",
+    ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py",
+    ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py"
+  ],
+  "cwd": "AstroFairy",
+  "input_sha256": "676b5461ea48c049a5bca343749447410387e74eff690c8c173fd3a8448ad91a",
+  "source_image": "source-image.json + initializer supplement exact bytes",
+  "environment_overrides": {
+    "TMPDIR": ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/tmp",
+    "ORT_DISABLE_TELEMETRY": "1",
+    "ASTROFAIRY_MODEL_CACHE": ".evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/model-cache"
+  },
+  "started_at_utc": "2026-12-10T20:32:29.551579+00:00",
+  "ended_at_utc": "2026-12-10T20:32:29.606427+00:00",
+  "elapsed_seconds": 0.055335514014586806,
+  "exit": 0,
+  "stdout_sha256": "8e93d18ae56550d4eef2feac77e6630617c7e169246e56e39c75d58b46167985",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,28 @@
+# 痕迹行
+
+format: v0.2
+
+本轮唯一规范记录写入者：`/root/awm_recorder`。本次为入口原件的初次转录，记录时点 `2026-12-08T19:48:54.937523+00:00`（UTC）。
+仅转录已存在的工件、令派与加载回执；技术语义、完整材料身份核验与用户裁定另由各岗位承接。
+
+## T-AFKG-IN-001-R1
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | 岗位令派发生＝2026-12-08（更精确未知），原录＝2026-12-08T19:46:34.349129+00:00；本次转录发生/记录＝`2026-12-08T19:48:54.937523+00:00`（UTC）。入口工件发生精确时刻原件未给，不补造。 |
+| 工具·模型版本 | 本轮工具观察 Git 2.20.1、Python 3.12.13；记录机 Linux 5.10.97-arm64-desktop-full aarch64（Python platform实测）；宿主/模型具体版本 unknown，无实测来源，不凭自述填入。 |
+| 锚（提交 SHA） | 工具观察 HEAD=`83e5806831068a8ad2e06ab599da65c134d3bb01`；本轮新增源/五件记录 **untracked（未锚）**，无提交/推送；原件身份见[items.md](items.md#本次转录原件身份)及 recorder-entry-r1-receipt.json。工作区SHA不作为已提交/冻结声明。 |
+| 修正链注记 | R1初次转录。v1筹备原件保持历史身份，v2落实实际四岗；本次不覆盖先前时点，不改用户裁定或独立结论（两者尚不存在）。 |
+| 消费·注销状态 | 未消费：待完整材料身份清单、独立入口核验及用户G-AFKG-IN-001裁定；未注销。 |
+| 对账·复审周期注记 | 当前建议owner＝维护者，节奏＝每门前、实现/环境变更及首次真实反馈；最终由本门确认。recorder每次收到新原件及重入前对账来源身份/规范转录/实际岗位供给，发现不一致即停线报调度与裁定侧。 |
+| 声明回注指针 | —（切换／降级未触发）；当前默认阻断见 gates.md G-AFKG-IN-001。 |
+| 入口核验结果 | 未核验/未通过声称：入口对象v2与令派可转录；完整材料manifest待补，独立技术/语义复核未开始、用户门未发生。不得先进入技术选型或产品实现。 |
+| 来源及覆盖限界 | 本轮五项原件由执行者指定；逐件SHA写入转录原回执。本次只校验转录来源字节与格式，不替技术/需求审查，不声明完整材料已交齐。 |
+
+## 本次原件身份
+
+- [artifacts/role-appointment.json](../artifacts/role-appointment.json)：`4dff04afaccb3437f1e9df705eeacee1ec8bb7f5fa748b3f4cfa58ee62ee41dc`。
+- [artifacts/intake-v2.md](../artifacts/intake-v2.md)：`b27b8eacba780d5094eddf793722b722486306c42670372ed9efe0b2789cf2d5`。
+- [run.md](../run.md)：`f59c79ae0d996a108f098e7b13f37599fc826c2de281bfb976686daa773216dd`。
+- [artifacts/recorder-load.json](../artifacts/recorder-load.json)：`07356b2b9ba5b43707b26daa294ca995b0e5c18294b88102b207216c800c5dcf`。
+- [artifacts/verifier-load.json](../artifacts/verifier-load.json)：`c15fa20d0a6d8dbabd77e947cd91b27a78df67985490e7a598398214ad52de6d`。

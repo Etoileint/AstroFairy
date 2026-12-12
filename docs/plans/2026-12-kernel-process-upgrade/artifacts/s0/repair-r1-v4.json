@@ -1,0 +1,16 @@
+{
+  "artifact_type": "S0 Frame isolation regression fixture correction, pending independent revalidation",
+  "object": "AFKG-EX-S0 v1",
+  "finding": "F-EX-S0-06",
+  "previous_input": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s0-review-input-r1-v3/manifest.json",
+    "sha256": "547d8a9a944e4e1c291c5d157c934ccf9d95efb127d06fa2371d28b0874f168b"
+  },
+  "changed_source": {
+    "path": "skills/fairy/scripts/astrofairy/tests/test_process_contracts.py",
+    "previous_sha256": "4bea38f9c3ebbf67bd683638ae8d52e67d283145cfdb180a91af0c9fc7f7b1e6",
+    "sha256": "7bf90286a504bdfa7e5ac2f68d3e9e13ff06eac75c4eaee40c2cfcabe7d2fe1d"
+  },
+  "action": "The Frame test now first validates a complete valid PublicCut/Coverage/Integrity baseline and then adds only assessment and requires rejection. The separate ReadError example is retained. No production schema/semantics/environment change.",
+  "scope": "One existing runtime owner test method only; other v3 sources and all60 raw attachments unchanged. No execution result or independent verdict supplied."
+}

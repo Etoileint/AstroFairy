@@ -83,6 +83,7 @@ def main() -> None:
         subprocess.run(
             [
                 sys.executable,
+                "-B",
                 "-m",
                 "pip",
                 "wheel",

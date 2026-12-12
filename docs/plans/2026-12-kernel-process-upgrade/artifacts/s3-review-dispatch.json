@@ -1,0 +1,42 @@
+{
+  "object": "AFKG-EX-S3 v1 R1",
+  "gate": "G-AFKG-EX-S3",
+  "recorded_at_utc": "2026-12-09T23:56:44.963089+00:00",
+  "event": "formal_independent_review_dispatched",
+  "executor": "/root",
+  "verifier": "/root/awm_intake_verifier",
+  "sole_recorder": "/root/awm_recorder",
+  "arbiter": "user",
+  "original_task_authority": "artifacts/s3-task.md; s2-gate-approval.json",
+  "inputs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-review-input-r1/manifest.json",
+      "bytes": 102179,
+      "sha256": "d32af806ea78da3eb80a262c35ef6a8834b871920d3ecbcd5f0bbd643aeeac09"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-review-task-r1.md",
+      "bytes": 4506,
+      "sha256": "d5911f6bab670f303ff91ca6a8a42e73e0ebccc55630bf2dcc522393852aac45"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-send-check.json",
+      "bytes": 350,
+      "sha256": "9f9010d8f48907c3a35c87cad1f92dfff8f34d8564a15817eb0e774d3fb22cd8"
+    }
+  ],
+  "file_count": 389,
+  "tools": {
+    "freeze": {
+      "chunk": "fa573d",
+      "exit_code": 0
+    },
+    "TT1_original_send_check": {
+      "chunk": "ca1c3c",
+      "exit_code": 0
+    }
+  },
+  "dispatch": "Existing user-selected verifier followup_task with exact 389 manifest/task/read and effect boundaries; no executor selfcheck results or opinions sent.",
+  "state": "awaiting actual independent originals; not a review result, S3 release or S4 authorization",
+  "limits": "Same-AI/history/identity/platform/resource/no external Git anchor and original O-EX-S2-01 ambient unknown retained. Five records only recorder."
+}

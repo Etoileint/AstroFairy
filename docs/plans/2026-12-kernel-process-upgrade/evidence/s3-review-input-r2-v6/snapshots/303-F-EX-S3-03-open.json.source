@@ -1,0 +1,103 @@
+{
+  "id": "F-EX-S3-03",
+  "object": "AFKG-EX-S3 v1 R2",
+  "reviewer": "/root/awm_intake_verifier",
+  "recorded_at_utc": "2026-12-10T01:40:29.300893+00:00",
+  "severity": "中等",
+  "status": "OPEN",
+  "cluster": "F-EX-S3-01",
+  "counting": "F01 retained-fact/recovery-identity completeness cluster additional instance/sharpening; not new product cluster or third wave. R2 cumulative clusters stay2, total findings3. User has final classification authority.",
+  "locations": {
+    "path": "skills/fairy/scripts/astrofairy/_cli.py",
+    "functions_and_lines": {
+      "_failure": [
+        45,
+        55
+      ],
+      "_run": [
+        221,
+        384
+      ],
+      "main": [
+        387,
+        422
+      ]
+    },
+    "branches": "direct assets validate returns validation_task only on success; exception→generic_failure→response fallback controls(result,None)"
+  },
+  "normative_anchors": [
+    "skills/fairy/references/host.md:64-67 projection_failed retains authoritative task/call and newlycreated validation/learning ids whenavailable; nestedtoolfields not recovery authority",
+    "R2-v3 task: withdraw arbitrary details lifting without losing other currently required controls, including ordinary errors/deferred/fallback/delivery",
+    "S3 mechanical:39 committed facts followed by later failure retained and recover without blind effect retry"
+  ],
+  "description": "Direct assets validate REF creates child Commit, then actual workspace mkdir fails. Ordinary error retains authoritative child+committedtrue inside core-generated details. If the implemented response-export fallback is triggered, current generic conversion offers no trusted control carrier for this known child; CLI args has no task, controls(result,None) returns no identity/commit state. Actual fallback JSON only error/message, while newly committed child persists. F01 compound helper remains fixed; this direct consumer is not covered by its fields.",
+  "actual_counterexample": {
+    "status": "observed",
+    "rows": [
+      {
+        "forced_response_fallback": false,
+        "status": 1,
+        "candidate_ref": "8001d1b772ef3394074d15843161b838eefd2edf40351bdeb72a294ad37e854d",
+        "actual_committed_child": "ae21d6305a444886975411e69ab77844",
+        "actual_child_commit": "db3b7971c1dcb43eb7ec897b790af4ae58d90a6c0425c69bface701541253e4a",
+        "known_child_identity_retained_in_response": true,
+        "public_main_result": {
+          "details": {
+            "commit": "db3b7971c1dcb43eb7ec897b790af4ae58d90a6c0425c69bface701541253e4a",
+            "committed": true,
+            "operation": "validation_task",
+            "repeats_effect": false,
+            "source": null,
+            "stage": "post_commit",
+            "task": "ae21d6305a444886975411e69ab77844"
+          },
+          "error": "storage_failed",
+          "message": "Child facts committed but its workspace could not be prepared"
+        }
+      },
+      {
+        "forced_response_fallback": true,
+        "status": 1,
+        "candidate_ref": "8001d1b772ef3394074d15843161b838eefd2edf40351bdeb72a294ad37e854d",
+        "actual_committed_child": "63860c9d3e0142ec879b9624a7f00402",
+        "actual_child_commit": "b6578e5347de8db1f6fa91477a56eaa784d7b0f8082ce9a41908f519164f1170",
+        "known_child_identity_retained_in_response": false,
+        "public_main_result": {
+          "error": "projection_failed",
+          "message": "Response export failed; work may be recorded. Inspect before retrying."
+        }
+      }
+    ],
+    "boundary": "Real direct CLI assets validate, candidate and child Commit, actual workspace PermissionError; separate forced encode-response OSError tests implemented fallback. No short-response natural disk failure claim, no mocked product result."
+  },
+  "raw_receipt": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v4/direct-validation-fallback.json",
+    "sha256": "42db9ee72ce80bbda4d551453b808810ae0785a9813128821a3cbb62c87dfaad",
+    "probe": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v4/direct-validation-fallback.py.source",
+    "probe_sha256": "b624921634642effdfa3394629ef47e7bfe4b663c5893ee490c75f2dbe01d2c9",
+    "tool_chunks": "58c567/2bea46",
+    "exit_code": 0,
+    "argv": [
+      "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+      "-B",
+      "<ASTROFAIRY_ROOT>/docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v4/direct-validation-fallback.py.source"
+    ],
+    "started_at_utc": "2026-12-10T01:38:45.133196+00:00",
+    "ended_at_utc": "2026-12-10T01:38:50.198111+00:00"
+  },
+  "input": {
+    "manifest_sha256": "7050b34b175b84562cc75098d5c27dee55dca0bf667dcafc11a0c1da856eff5f",
+    "sources": 407,
+    "identity_receipt": "4c38c8/exit0",
+    "TT1": "8ba47a/exit0"
+  },
+  "attack_origin": "Real original CLI main/direct validate/actual candidate+child Commit and PermissionError at workspace mkdir; response encode boundary OSError is separately injected to exercise existing fallback, same fault class as current compound-fallback owner test. No mocked product return, no claim short native error naturally performs disk I/O or naturally fails encoding.",
+  "impact": "Fallback loses already available exact child recovery identity/commit status; caller cannot resume that child from returned envelope and may create another. Facts remain intact. No data loss/backend permission escalation or actual natural encoding-failure frequency proven.",
+  "closure_path": "Preserve trusted, concrete core-created recovery controls for direct validation and other affected known-fact error paths, while keeping F02 arbitrary callback diagnostics unpromoted. Do not restore generic any-details lift. Check source learning postcommit child and actual Call/observation failure consumers as adjacent impact paths (not yet independent confirmed defects), alongside compound positive cases. User/code owner chooses implementation; no new atomicity/lifecycle/authority required.",
+  "mechanization": {
+    "classification": "可机械化",
+    "destination": "Real direct assets validate postcommit workspace failure + forced response fallback must retain actual knownchild/commitcertainty; keep normal-error comparison, callback fakecontrols negative and F01 partial/unknown positives. Cover analogous concrete learn/Call failure consumers proportionately."
+  },
+  "resource_limits": "Parent full native386 announced start01:37:14UTC while these short probes may overlap; raw dual times preserved, no exclusivity/SLO claim, no probe failures attributed to CPU or hidden.",
+  "aggregate": "F01 original andF02 closed for concrete claims, F03 current OPEN; no overall pass/convergence/user gate."
+}

@@ -1,0 +1,43 @@
+{
+  "name": "workflow-field-observation",
+  "argv": [
+    "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "<ASTROFAIRY_ROOT>/docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r4/workflow-field-observation.py.source"
+  ],
+  "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r4/source-image",
+  "environment": {
+    "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4/python-cache",
+    "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4/ruff-cache",
+    "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4/source-image/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4/source-image",
+    "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4/source-image",
+    "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4/origin-logs",
+    "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4",
+    "ORT_DISABLE_TELEMETRY": "1",
+    "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r4/no-real-model"
+  },
+  "real_model_opt_in_removed": false,
+  "started_at_utc": "2026-12-10T02:54:31.317006+00:00",
+  "ended_at_utc": "2026-12-10T02:54:35.160397+00:00",
+  "elapsed_seconds": 3.8433856030460447,
+  "timeout_seconds": 600,
+  "timed_out": false,
+  "exit_code": 0,
+  "stdout": "{\"status\": \"observed\", \"rows\": [{\"case\": \"control\", \"accepted\": true, \"canonical_package_ref\": \"c3c97c064435d16ef5de46243261d21ef30ad0dca9813586483fafbac2dcec62\", \"content\": {\"steps\": [{\"done\": \"Synthetic inspection result stated\", \"instruction\": \"Synthetic inspect fixed data\"}]}, \"quality\": \"candidate\"}, {\"case\": \"extra-content-field\", \"accepted\": true, \"canonical_package_ref\": \"b4ff68a796e9823a609a2bb214680d2ed1b2f3c9f59a4856ba13da137628300b\", \"content\": {\"steps\": [{\"done\": \"Synthetic inspection result stated\", \"instruction\": \"Synthetic inspect fixed data\"}], \"unexpected\": \"Synthetic extra content key\"}, \"quality\": \"candidate\"}, {\"case\": \"extra-step-field\", \"accepted\": true, \"canonical_package_ref\": \"e199ece3209d9676639c210c739c60848afbc27197d168d2c4e8d1650822d281\", \"content\": {\"steps\": [{\"done\": \"Synthetic inspection result stated\", \"instruction\": \"Synthetic inspect fixed data\", \"unexpected\": \"Synthetic extra step key\"}]}, \"quality\": \"candidate\"}], \"classification\": \"Pending exact normative workflow value-field boundary; acceptance observation alone is not default through or defect proof. No workflow instructions executed, no S4 adoption/activation.\"}\n",
+  "stderr": "",
+  "input": {
+    "manifest_sha256": "3c650b1713ee2e6a6b25e62c0e6207c4abdd5600e2a4790e356f4d6eabe8e9bc",
+    "sources": 429,
+    "snapshots": 429,
+    "four_sided_preflight": true
+  },
+  "module_origin_logs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r4/origins-29-a3307c1d9f9f4cfd90548c3e39154294.json",
+      "sha256": "798135c3837fc367d97cfbffc883eee56b8876c9b4aa5356164082f982519796"
+    }
+  ],
+  "limits": "Python guard not native/syscall/network or absolute execution identity. Prospective ORTflag not historicalambientzero. Own .test-runs distinct from TMPDIR."
+}

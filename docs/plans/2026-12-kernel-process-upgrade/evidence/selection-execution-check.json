@@ -1,0 +1,69 @@
+{
+  "artifact_type": "execution-side technical-selection delivery identity and documentation check",
+  "checked_at_utc": "2026-12-08T20:55:38.441489+00:00",
+  "scope": "Scoped workflow/documentation verification, not independent review, product conformance or performance/security acceptance",
+  "head": "83e5806831068a8ad2e06ab599da65c134d3bb01",
+  "branch": "main",
+  "prior_attempt": {
+    "tool_chunk": "886560",
+    "exit_code": 1,
+    "failure": "Installed git branch --show-current unsupported (git exit129); no output artifact written. Read-only metadata replaced by git rev-parse --abbrev-ref HEAD; no environment or product changed."
+  },
+  "original_product_tool_inventories": [
+    {
+      "manifest": "docs/optimization/2026-12-kernel-process-upgrade/evidence/observations.json",
+      "unchanged_entries": 57
+    },
+    {
+      "manifest": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/evidence/source-observations.json",
+      "unchanged_entries": 18
+    }
+  ],
+  "accepted_design": {
+    "unchanged_sources_and_snapshots": 23,
+    "manifest_sha256": "f5375425739b3bc52fea34d235abb20514aceb8b988f92cc2139ba52f82eac73"
+  },
+  "historical_review_input": {
+    "manifest_sha256": "ff8dc99f0f3f92727ff91b7ac9d147c33b6e45705e59ccd784001098dd1ad2cd",
+    "unchanged_nonrecord_sources": 42,
+    "append_only_record_sources": 4,
+    "snapshot_identity_count": 46
+  },
+  "current_presentation": {
+    "files": 30,
+    "manifest_sha256": "a2a2975d537a00f0f52f0784e42152e78b05114fc5d79ac6a1297717425389a6",
+    "all_sources_equal_snapshots": true
+  },
+  "latest_recorder_transcription": {
+    "five_current_hashes_and_prior_prefixes_match": true,
+    "gate_state": "G-AFKG-TS-001 default non-release, only user arbitration pending; no user rejection or release invented",
+    "receipt_sha256": "2d35669c4db518b6e8210d6e0763da57232e19075c90e39a55d43a5feb3704ea"
+  },
+  "independent_report_binding": {
+    "markdown_sha256": "a27bd47636982f5af34ffb4096e5ff61a08cec6720e1aeb8ce83aa347b609caa",
+    "json_sha256": "5d5760b8d6f4c79885247fd4bf9fe692da2117a4786dc27dbdfd620589a4d10a",
+    "counts": {
+      "criteria_passed": 12,
+      "criteria_total": 12,
+      "blocking": 0,
+      "medium": 0,
+      "minor": 0,
+      "observations": 2,
+      "observations_retained_to_existing_gates": 2
+    },
+    "scope": "Independent preliminary technical-selection judgment; not user release or implementation acceptance"
+  },
+  "structural_checks": {
+    "errors": 0
+  },
+  "git_diff_check": {
+    "exit_code": 0
+  },
+  "state": "technical gate waiting for user; no total plan or product execution",
+  "limits": [
+    "No product, SQL/model/HTTP/browser/CSP/performance/platform/installation suite executed this batch.",
+    "No installs/service/business-home/sibling writes/commit/push/release.",
+    "All workflow artifacts uncommitted/unanchored.",
+    "Final developer-note capture/index/check follows this evidence write; note subtree excluded from its source capture."
+  ]
+}

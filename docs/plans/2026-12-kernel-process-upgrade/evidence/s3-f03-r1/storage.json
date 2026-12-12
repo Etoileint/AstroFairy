@@ -1,0 +1,23 @@
+{
+  "step_id": "S3.01-05 affected component",
+  "name": "storage",
+  "source_inventory": "sources.json",
+  "input_inventory": "commands.json; approved MC4/S3 in s3-preimplementation plus current task",
+  "argv": [
+    "<project>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "dev.run_tests",
+    "skills/fairy/scripts/astrofairy/tests",
+    "skills/fairy/scripts",
+    "test_storage_errors.py"
+  ],
+  "environment": "environment.json",
+  "started_at": "2026-12-10T01:45:33.798876+00:00",
+  "ended_at": "2026-12-10T01:45:35.657258+00:00",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_actual_sqlite_errors_and_missing_optional_diagnostics (astrofairy.tests.test_storage_errors.StorageErrorTests.test_actual_sqlite_errors_and_missing_optional_diagnostics) ... ok\ntest_current_format_wrong_events_schema_returns_json_without_traceback (astrofairy.tests.test_storage_errors.StorageErrorTests.test_current_format_wrong_events_schema_returns_json_without_traceback) ... ok\ntest_real_readonly_and_busy_errors_are_preserved_as_diagnostics (astrofairy.tests.test_storage_errors.StorageErrorTests.test_real_readonly_and_busy_errors_are_preserved_as_diagnostics) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 1.508s\n\nOK\n",
+  "source_unchanged": true,
+  "limits": "Executor observation at exact source; not independent acceptance or user gate. Old failed/unknown observations remain."
+}

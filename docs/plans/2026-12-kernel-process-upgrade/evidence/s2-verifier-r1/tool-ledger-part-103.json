@@ -1,0 +1,14 @@
+{
+  "number": 103,
+  "host_tool_receipt": {
+    "purpose": "own F02 fixture correction; original permission result retained as inconclusive and not counted closure; capture actual Task-owned refs",
+    "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nbase=Path('.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v5');text=(base/'probe_named_ref_budget.py').read_text().replace('named-ref-budget-home','named-ref-budget-home-b')\nold='refs=[store.put(b\"First synthetic input\"),store.put(b\"Second synthetic input\")];before=view().seq;previous=work_module.LIMITS'\nnew='''refs=[]\nfor index,text in enumerate([\"First synthetic input\",\"Second synthetic input\"]):\n call=work.request(task,{\"op\":\"request\",\"purpose\":\"Capture synthetic input\",\"refs\":[],\"expected_context\":view().context})\n report=work.report(task,{\"op\":\"report\",\"call\":call[\"call\"],\"text\":text,\"path\":\"input-\"+str(index)+\".txt\",\"media_type\":\"text/plain\"})\n refs.append(report[\"outputs\"][0][\"ref\"])\nbefore=view().seq;previous=work_module.LIMITS'''\nassert old in text;text=text.replace(old,new);q=base/'probe_named_ref_budget_b.py';q.write_text(text);q.chmod(0o600);print(json.dumps({'own_probe':str(q),'sha256':hashlib.sha256(q.read_bytes()).hexdigest(),'previous_fixture_limit':'Raw-put refs were not Task-owned, so permission refusal did not isolate the named guard; original inconclusive receipt remains unchanged. This new fixture first records two synthetic model output facts.'}))\nPY",
+    "workdir": "<PROJECT>",
+    "chunk_id": "f01879",
+    "wall_time_seconds": 5.7807e-05,
+    "exit_code": 0,
+    "original_token_count": 104,
+    "output": "{\"own_probe\": \".evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v5/probe_named_ref_budget_b.py\", \"sha256\": \"0b1e1450ad8fc87abf4b024b03d1789cd64be603d5b3b96abdd4160674696cfa\", \"previous_fixture_limit\": \"Raw-put refs were not Task-owned, so permission refusal did not isolate the named guard; original inconclusive receipt remains unchanged. This new fixture first records two synthetic model output facts.\"}\n"
+  },
+  "limits": "Actual host receipt. Truncated output and uncaptured host UTC are not inferred; product dual-time/env/output originals are separately bound. Private method text is not copied."
+}

@@ -1,0 +1,23 @@
+{
+  "step_id": "S3.01-05 affected component",
+  "name": "packages",
+  "source_inventory": "sources.json",
+  "input_inventory": "commands.json; approved MC4/S3 in s3-preimplementation plus current task",
+  "argv": [
+    "<project>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "dev.run_tests",
+    "skills/fairy/scripts/astrofairy/tests",
+    "skills/fairy/scripts",
+    "test_process_package.py"
+  ],
+  "environment": "environment.json",
+  "started_at": "2026-12-10T01:16:49.678153+00:00",
+  "ended_at": "2026-12-10T01:16:53.299517+00:00",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_closed_typed_evidence_and_profile_schema_reject_invalid_claims (astrofairy.tests.test_process_package.ProcessPackageTests.test_closed_typed_evidence_and_profile_schema_reject_invalid_claims) ... ok\ntest_local_evidence_links_exact_records_without_advancing_the_source (astrofairy.tests.test_process_package.ProcessPackageTests.test_local_evidence_links_exact_records_without_advancing_the_source) ... ok\ntest_package_scope_byte_and_typed_evidence_mismatches_rollback (astrofairy.tests.test_process_package.ProcessPackageTests.test_package_scope_byte_and_typed_evidence_mismatches_rollback) ... ok\ntest_proposal_is_canonical_graph_candidate_with_no_legacy_fact_tables (astrofairy.tests.test_process_package.ProcessPackageTests.test_proposal_is_canonical_graph_candidate_with_no_legacy_fact_tables) ... ok\ntest_same_canonical_package_keeps_value_identity_across_occurrences (astrofairy.tests.test_process_package.ProcessPackageTests.test_same_canonical_package_keeps_value_identity_across_occurrences) ... ok\ntest_transport_is_external_claim_and_does_not_create_local_proof (astrofairy.tests.test_process_package.ProcessPackageTests.test_transport_is_external_claim_and_does_not_create_local_proof) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 3.322s\n\nOK\n",
+  "source_unchanged": true,
+  "limits": "Executor observation at exact source; not independent acceptance or user gate. Old failed/unknown observations remain."
+}

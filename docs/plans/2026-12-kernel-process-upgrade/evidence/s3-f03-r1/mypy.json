@@ -1,0 +1,20 @@
+{
+  "step_id": "S3.01-05 affected component",
+  "name": "mypy",
+  "source_inventory": "sources.json",
+  "input_inventory": "commands.json; approved MC4/S3 in s3-preimplementation plus current task",
+  "argv": [
+    "<project>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "mypy"
+  ],
+  "environment": "environment.json",
+  "started_at": "2026-12-10T01:46:07.980120+00:00",
+  "ended_at": "2026-12-10T01:46:09.378394+00:00",
+  "exit_code": 1,
+  "stdout": "skills/fairy/scripts/astrofairy/_task_learning.py:248: error: No overload variant of \"update\" of \"MutableMapping\" matches argument types \"str\", \"str\"  [call-overload]\nskills/fairy/scripts/astrofairy/_task_learning.py:248: note: Possible overload variants:\nskills/fairy/scripts/astrofairy/_task_learning.py:248: note:     def update(self, SupportsKeysAndGetItem[str, bool], /) -> None\nskills/fairy/scripts/astrofairy/_task_learning.py:248: note:     def update(self, SupportsKeysAndGetItem[str, bool], /, **kwargs: bool) -> None\nskills/fairy/scripts/astrofairy/_task_learning.py:248: note:     def update(self, Iterable[tuple[str, bool]], /) -> None\nskills/fairy/scripts/astrofairy/_task_learning.py:248: note:     def update(self, Iterable[tuple[str, bool]], /, **kwargs: bool) -> None\nskills/fairy/scripts/astrofairy/_task_learning.py:248: note:     def update(self, **kwargs: bool) -> None\nskills/fairy/scripts/astrofairy/_task_learning.py:250: error: No overload variant of \"update\" of \"MutableMapping\" matches argument types \"bool\", \"str\"  [call-overload]\nskills/fairy/scripts/astrofairy/_task_learning.py:250: note: Possible overload variants:\nskills/fairy/scripts/astrofairy/_task_learning.py:250: note:     def update(self, SupportsKeysAndGetItem[str, bool], /) -> None\nskills/fairy/scripts/astrofairy/_task_learning.py:250: note:     def update(self, SupportsKeysAndGetItem[str, bool], /, **kwargs: bool) -> None\nskills/fairy/scripts/astrofairy/_task_learning.py:250: note:     def update(self, Iterable[tuple[str, bool]], /) -> None\nskills/fairy/scripts/astrofairy/_task_learning.py:250: note:     def update(self, Iterable[tuple[str, bool]], /, **kwargs: bool) -> None\nskills/fairy/scripts/astrofairy/_task_learning.py:250: note:     def update(self, **kwargs: bool) -> None\nskills/fairy/scripts/astrofairy/_task_learning.py:251: error: Incompatible types in assignment (expression has type \"dict[str, object]\", target has type \"bool\")  [assignment]\nFound 3 errors in 1 file (checked 41 source files)\n",
+  "stderr": "",
+  "source_unchanged": true,
+  "limits": "Executor observation at exact source; not independent acceptance or user gate. Old failed/unknown observations remain."
+}

@@ -1,0 +1,37 @@
+{
+  "gate": "G-AFKG-EX-S1",
+  "object": "AFKG-EX-S1 v1",
+  "decision": "release",
+  "arbiter": "user",
+  "utterance": "批准继续",
+  "occurred_at": "Current conversation user turn; exact user timestamp unavailable",
+  "recorded_at_utc": "2026-12-09T15:40:43.993943+00:00",
+  "criteria": "mechanical-v4/README.md MS-C01–12 and S1.md S1.01–07; MC4/RC2 unchanged",
+  "basis": {
+    "request": "artifacts/s1-gate-request.md",
+    "request_sha256": "e3a7cd1782c64be55936209b33df61b15b01a22a05ab614cade4b1abd3df07a7",
+    "ready_manifest": "evidence/s1-ready-input/manifest.json",
+    "sha256": "730815647c5cbbc4b81703e3b8402e2008f5a9f93e663b40b8815678fca4c0a9",
+    "current_and_snapshot_files_verified": 358,
+    "independent_originals": [
+      "artifacts/s1-review-r1.md",
+      "artifacts/s1-review-r1.json",
+      "artifacts/s1-review-r1-tools.json",
+      "artifacts/s1-review-r1-metadata-clarification.json"
+    ],
+    "sole_recording": "artifacts/recorder-s1-postreview-receipt.json"
+  },
+  "decision_comparison": {
+    "chosen": "Release S1 mechanism component and implement originally presented S2.01–07/O07–09",
+    "alternative": "Retain S1 pending and do not start S2",
+    "reason": "User explicitly approves the concrete paired request after independent S1 technical pass and preserved limits; no AI gate signature"
+  },
+  "authorized_next": "Only original mechanical-v4/S2.md seven steps and exact s1-gate-request.md scope; reuse approved branch/candidate env; fresh synthetic s2 subtree; actual local synthetic effects, BagIt, unknown/recovery fixtures and necessary source/consumer/tests/docs/evidence; independent review and S2 user gate required",
+  "limits": [
+    "All four S1 independent originals and S1 request limits retained; old full-business failures remain old-source observations.",
+    "No S3–S6 business implementation, HTTP/browser/model/external AI/business data/old environment/new dependency installation/commit/push/release or sibling writes.",
+    "No semantic/permission/consistency/contract change authorized; ordinary implementation deviations repaired under originals.",
+    "Roles remain user-selected; current supplies confirmed before corresponding actions. No whole-product acceptance or release."
+  ],
+  "trace": "User current conversation approval; sole recorder to append canonical records; root does not write five records"
+}

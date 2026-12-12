@@ -1,0 +1,62 @@
+{
+  "recorded_at": "2026-12-09T11:55:13.363558+00:00",
+  "object": "AFKG-EX-S1 v1",
+  "role": "executor",
+  "unit": "/root",
+  "predecessor": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s1-executor-receipt-r3.json",
+    "sha256": "8bb49011891c9fbc7af3a5d5744ce775a268acde9a12fb7a7c3ff43d35748207"
+  },
+  "source_inventory": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-selfcheck-r5/sources.json",
+  "source_inventory_sha256": "1c9cfefe5a5f7de5b77427f056f4191095e8177e6fa286704d805ea6074ce65f",
+  "tested_sources_still_match": true,
+  "actual_tools": {
+    "results": [
+      {
+        "name": "maintenance-components",
+        "exit_code": 0,
+        "source_unchanged": true
+      },
+      {
+        "name": "ruff",
+        "exit_code": 0,
+        "source_unchanged": true
+      },
+      {
+        "name": "format",
+        "exit_code": 0,
+        "source_unchanged": true
+      },
+      {
+        "name": "mypy",
+        "exit_code": 0,
+        "source_unchanged": true
+      }
+    ],
+    "source_unchanged": true,
+    "limits": "Observed statuses, not independent review or user acceptance. Original failures preserved."
+  },
+  "maintenance_result": {
+    "exit_code": 0,
+    "summary": [
+      "Ran 15 tests in 17.424s",
+      "OK"
+    ]
+  },
+  "process_result": {
+    "round": "s1-selfcheck-r4",
+    "cases": 53,
+    "exit_code": 0,
+    "limits": "Exact all production sources and process tests unchanged since r4; only maintenance-test clock injection changes in r5, verified by formal v4/v5 diff. No pretended rerun."
+  },
+  "preserved_failure": "r4 maintenance15/1 failure: global time-module injection also changed new reader-admission clock; actual code was deadline, expected storage_busy. Original r4 full output/source retained. Test isolation corrected to the maintenance module and stronger partial-file assertion, no production/error/budget change.",
+  "current_independent_input": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v5/manifest.json",
+    "files": 289,
+    "sha256": "5d5840ea19975f69ec5cfbb580e5aa9c8d44a4752ca0e01278a24b4a977dab94",
+    "TT1_actual_exit": 0,
+    "tool": "61f894"
+  },
+  "state": "F01 independently rechecked; F02 and test-isolation impact pending independent recheck/formal report; user component gate pending",
+  "limits": "Original canonical319/249not_ready/1skip and development83/2fail remain r2 original-source observations, not current product pass. S2-S6 unimplemented. No accepted semantic/numeric/grant or archive algorithm change; no services/models/new installation/commit/release."
+}

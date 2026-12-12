@@ -1,0 +1,14 @@
+{
+  "number": 53,
+  "host_tool_receipt": {
+    "purpose": "static own-image path-index only; no live product reads",
+    "cmd": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json\np=Path('.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v3/source-image/docs/plans/2026-12-kernel-process-upgrade/evidence/s2-review-input-r1-v3/manifest.json')\nm=json.loads(p.read_text())\nprint('keys',list(m))\nfor x in m.get('files',[]):\n s=x.get('source','')\n if 'criter' in str(s) or 'mechanical-v4' in str(s):print(s)\nPY",
+    "workdir": "<PROJECT>",
+    "chunk_id": "9aa5e2",
+    "wall_time_seconds": 6.8227e-05,
+    "exit_code": 0,
+    "original_token_count": 30,
+    "output": "keys ['format', 'object', 'created_at', 'baseline_commit', 'coverage_scope', 'predecessor_manifest', 'files', 'limits']\n"
+  },
+  "limits": "Actual host receipt; raw output truncation and uncaptured host UTC are not inferred. Product run dual-time/environment/output receipts are separate bound artifacts."
+}

@@ -15,15 +15,19 @@ from astrofairy.tests._support import WorkshopTest
 class DeliveryBoundaryTests(WorkshopTest):
     def ready_task(self) -> str:
         task = self.workshop.start("Deliver a boundary-checked result")
+        self.prepare_task(task)
         self.produce(task)
         self.refine(task)
-        self.workshop.submit(task, {"op": "check"})
+        self.workshop.submit(task, {"op": "check", "expected_context": self.workshop.state(task).context})
         self.semantic(task)
         return task
 
     def closed_task(self) -> tuple[str, Path]:
         task = self.ready_task()
-        response = self.workshop.submit(task, {"op": "close", "outcome": "complete"})
+        response = self.workshop.submit(
+            task,
+            {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+        )
         delivery = response["delivery"]
         self.assertEqual(delivery["state"], "validated")
         return task, Path(delivery["bag_path"])
@@ -44,7 +48,7 @@ class DeliveryBoundaryTests(WorkshopTest):
                 return {key: value for key, value in self.entries.items() if key.startswith("data\\")}
 
         state = self.workshop.state(task)
-        inspection = self.workshop._inspection(state)
+        inspection = self.workshop._presentation.inspect(state)
         with patch("astrofairy._delivery._bagit", return_value=WindowsBag):
             _delivery._verify(final, state, self.workshop.store, inspection)
 
@@ -65,7 +69,7 @@ class DeliveryBoundaryTests(WorkshopTest):
                 return []
 
         state = self.workshop.state(task)
-        inspection = self.workshop._inspection(state)
+        inspection = self.workshop._presentation.inspect(state)
         with (
             patch("astrofairy._delivery._bagit", return_value=CollidingBag),
             self.assertRaisesRegex(FairyError, "collide"),
@@ -90,7 +94,7 @@ class DeliveryBoundaryTests(WorkshopTest):
                 self.assertFalse(outside.is_relative_to(self.home))
                 sentinel = outside / "sentinel.txt"
                 sentinel.write_bytes(b"Keep this external target unchanged")
-                before = canonical(self.workshop.store.events(task))
+                before = canonical(self.workshop.state(task).history())
                 link = {
                     "ancestor": self.home / "deliveries",
                     "task": bag.parent,
@@ -109,7 +113,7 @@ class DeliveryBoundaryTests(WorkshopTest):
                         self.assertEqual(caught.exception.code, "unsafe_delivery")
                         self.assertEqual(sentinel.read_bytes(), b"Keep this external target unchanged")
                         self.assertEqual([p.name for p in outside.iterdir()], ["sentinel.txt"])
-                        self.assertEqual(canonical(self.workshop.store.events(task)), before)
+                        self.assertEqual(canonical(self.workshop.state(task).history()), before)
                     expected = "verify_delivery" if position == "payload" else "inspect_delivery"
                     self.assertEqual(self.workshop.next(task)["action"], expected)
                 finally:
@@ -122,7 +126,10 @@ class DeliveryBoundaryTests(WorkshopTest):
         external = Path(self.temporary.name) / "outside"
         external.mkdir()
         self.directory_redirect(self.home / "deliveries", external)
-        response = self.workshop.submit(task, {"op": "close", "outcome": "complete"})
+        response = self.workshop.submit(
+            task,
+            {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+        )
         delivery = response["delivery"]
         self.assertEqual(delivery["state"], "failed")
         self.assertTrue(delivery["committed"])
@@ -137,7 +144,10 @@ class DeliveryBoundaryTests(WorkshopTest):
         external.mkdir()
         (self.home / "deliveries").mkdir()
         self.directory_redirect(self.home / "deliveries" / task, external)
-        response = self.workshop.submit(task, {"op": "close", "outcome": "complete"})
+        response = self.workshop.submit(
+            task,
+            {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+        )
         self.assertEqual(response["delivery"]["state"], "failed")
         self.assertEqual(list(external.iterdir()), [])
         self.assertEqual(self.workshop.next(task)["action"], "inspect_delivery")

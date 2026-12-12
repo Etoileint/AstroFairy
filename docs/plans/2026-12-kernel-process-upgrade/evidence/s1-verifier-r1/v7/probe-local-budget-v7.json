@@ -1,0 +1,18 @@
+{
+  "name": "probe-local-budget-v7",
+  "argv": "[\"<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python\", \"-B\", \".evaluation/kernel-process/afkg-20261209/s1/verifier-r1/v7/probe_local_budget_v7.py\"]",
+  "cwd": "ASTROFAIRY_ROOT",
+  "environment": {
+    "TMPDIR": ".evaluation/kernel-process/afkg-20261209/s1/verifier-r1/v7/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "interpreter": ".evaluation/kernel-process/afkg-20261209/env/bin/python"
+  },
+  "input_manifest_sha256": "66312f4b343b021eda2741e65fdbf879b276ce62cb2f940b0cf74f88baf9d8d9",
+  "source_inventory": "Exact current305 source/snapshot manifest; selected argv/import closure only; initial identity7ab27e.",
+  "started_at_utc": "2026-12-09T13:11:26.773441+00:00",
+  "ended_at_utc": "2026-12-09T13:11:36.395054+00:00",
+  "elapsed_seconds": 9.622156493016519,
+  "exit_code": 0,
+  "stdout": "{\"fresh_home\": \".evaluation/kernel-process/afkg-20261209/s1/verifier-r1/v7/local-budget-home\", \"results\": [{\"limit\": \"read_scopes\", \"operation\": \"resolve-local\", \"code\": \"read_budget\"}, {\"limit\": \"read_scopes\", \"operation\": \"resolve-cut\", \"code\": \"read_budget\"}, {\"limit\": \"read_scopes\", \"operation\": \"query-record\", \"code\": \"read_budget\"}, {\"limit\": \"read_ref_total\", \"operation\": \"resolve-local\", \"code\": \"read_budget\"}, {\"limit\": \"read_ref_total\", \"operation\": \"resolve-cut\", \"code\": \"read_budget\"}, {\"limit\": \"read_ref_total\", \"operation\": \"query-record\", \"code\": \"read_budget\"}, {\"limit\": \"read_commit_bytes\", \"operation\": \"resolve-local\", \"code\": \"read_budget\"}, {\"limit\": \"read_commit_bytes\", \"operation\": \"resolve-cut\", \"code\": \"read_budget\"}, {\"limit\": \"read_commit_bytes\", \"operation\": \"query-record\", \"code\": \"read_budget\"}, {\"cross_scope\": [1, 100, 64], \"outcome\": \"read_budget\"}, {\"cross_scope\": [2, 2, 64], \"outcome\": \"read_budget\"}, {\"cross_scope\": [2, 3, 0], \"outcome\": \"read_budget\"}, {\"cross_scope\": [2, 3, 1], \"outcome\": \"accepted\"}, {\"missing_index\": \"local accepted/full query integrity_failure\"}], \"exact_one_reference_scope_boundary\": \"accepted\", \"grant_or_full_history_not_expanded\": true}\n",
+  "stderr": ""
+}

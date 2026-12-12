@@ -1,0 +1,516 @@
+{
+  "format": 1,
+  "roles": {
+    "executor": {
+      "unit": "/root",
+      "unit_binding": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-executor-recovery-load.json",
+        "pointer": "/unit_identity"
+      },
+      "methods": [
+        {
+          "id": "router",
+          "external_path": "CLAUDE.md",
+          "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+          "current": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-executor-recovery-load.json",
+            "pointer": "/loaded_external_sources/0",
+            "identity_field": "identity",
+            "identity": "authorized external router"
+          },
+          "original": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/executor-load.json",
+            "pointer": "/loaded_external_sources/0",
+            "identity_field": "identity",
+            "identity": "authorized external router"
+          },
+          "full_read": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/executor-load.json",
+            "pointer": "/tool_receipt_metadata/2/observation",
+            "value": "Original router read in ranges 1-145 and 146-282 after combined response truncation; ranges together cover original."
+          }
+        },
+        {
+          "id": "main",
+          "external_path": ".claude/skills/awm/SKILL.md",
+          "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+          "current": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-executor-recovery-load.json",
+            "pointer": "/loaded_external_sources/1",
+            "identity_field": "identity",
+            "identity": "awm/SKILL.md"
+          },
+          "original": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/executor-load.json",
+            "pointer": "/loaded_external_sources/1",
+            "identity_field": "identity",
+            "identity": "awm/SKILL.md"
+          },
+          "full_read": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/executor-load.json",
+            "pointer": "/tool_receipt_metadata/0/observation",
+            "value": "Original cat output returned; combined output truncated in formats, completed by standalone formats read."
+          }
+        },
+        {
+          "id": "protocol",
+          "external_path": ".claude/skills/awm/PROTOCOL.md",
+          "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+          "current": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-executor-recovery-load.json",
+            "pointer": "/loaded_external_sources/2",
+            "identity_field": "identity",
+            "identity": "awm/PROTOCOL.md"
+          },
+          "original": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/executor-load.json",
+            "pointer": "/loaded_external_sources/2",
+            "identity_field": "identity",
+            "identity": "awm/PROTOCOL.md"
+          },
+          "full_read": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/executor-load.json",
+            "pointer": "/tool_receipt_metadata/0/observation",
+            "value": "Original cat output returned; combined output truncated in formats, completed by standalone formats read."
+          }
+        },
+        {
+          "id": "formats",
+          "external_path": ".claude/skills/awm/FORMATS.md",
+          "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+          "current": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-executor-recovery-load.json",
+            "pointer": "/loaded_external_sources/3",
+            "identity_field": "identity",
+            "identity": "awm/FORMATS.md"
+          },
+          "original": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/executor-load.json",
+            "pointer": "/loaded_external_sources/3",
+            "identity_field": "identity",
+            "identity": "awm/FORMATS.md"
+          },
+          "full_read": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/executor-load.json",
+            "pointer": "/tool_receipt_metadata/1/observation",
+            "value": "Complete original formats text returned without truncation."
+          }
+        },
+        {
+          "id": "executor",
+          "external_path": ".claude/skills/awm-executor/SKILL.md",
+          "sha256": "341515636c2c4937321d60396c8f4360702dca4a5f94c2159f95c317b3319f55",
+          "current": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-executor-recovery-load.json",
+            "pointer": "/loaded_external_sources/4",
+            "identity_field": "identity",
+            "identity": "awm-executor/SKILL.md"
+          },
+          "original": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/executor-load.json",
+            "pointer": "/loaded_external_sources/4",
+            "identity_field": "identity",
+            "identity": "awm-executor/SKILL.md"
+          },
+          "full_read": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/executor-load.json",
+            "pointer": "/tool_receipt_metadata/0/observation",
+            "value": "Original cat output returned; combined output truncated in formats, completed by standalone formats read."
+          }
+        },
+        {
+          "id": "template",
+          "external_path": ".claude/skills/awm/TASKBOOK-TEMPLATE.md",
+          "sha256": "f8a26bda4361b1a3c7bdc26d55c3606e2ef2c4e47726258523e04c84437bb540",
+          "current": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-executor-recovery-load.json",
+            "pointer": "/loaded_external_sources/5",
+            "identity_field": "identity",
+            "identity": "awm/TASKBOOK-TEMPLATE.md"
+          },
+          "original": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-executor-load.json",
+            "pointer": "/loaded_external_sources/5",
+            "identity_field": "identity",
+            "identity": "awm/TASKBOOK-TEMPLATE.md"
+          },
+          "full_read": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-executor-load.json",
+            "pointer": "/new_conditional_load/read",
+            "value": "full original text"
+          }
+        }
+      ],
+      "supply": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-executor-recovery-load.json",
+        "pointer": "/current_supply_available"
+      }
+    },
+    "verifier": {
+      "unit": "/root/awm_intake_verifier",
+      "unit_binding": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-verifier-recovery-load.json",
+        "pointer": "/unit_identity"
+      },
+      "methods": [
+        {
+          "id": "router",
+          "external_path": "CLAUDE.md",
+          "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+          "current": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-verifier-recovery-load.json",
+            "pointer": "/sources/0",
+            "identity_field": "identity",
+            "identity": "Router"
+          },
+          "original": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/verifier-load.json",
+            "pointer": "/loaded_external_method/0",
+            "identity_field": "identity",
+            "identity": "authorized external router"
+          },
+          "full_read": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-verifier-recovery-load.json",
+            "pointer": "/sources/0/read_level",
+            "value": "full_text_reread"
+          }
+        },
+        {
+          "id": "main",
+          "external_path": ".claude/skills/awm/SKILL.md",
+          "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+          "current": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-verifier-recovery-load.json",
+            "pointer": "/sources/1",
+            "identity_field": "identity",
+            "identity": "AWM"
+          },
+          "original": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/verifier-load.json",
+            "pointer": "/loaded_external_method/1",
+            "identity_field": "identity",
+            "identity": "awm/SKILL.md"
+          },
+          "full_read": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-verifier-recovery-load.json",
+            "pointer": "/sources/1/read_level",
+            "value": "full_text_reread"
+          }
+        },
+        {
+          "id": "protocol",
+          "external_path": ".claude/skills/awm/PROTOCOL.md",
+          "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+          "current": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-verifier-recovery-load.json",
+            "pointer": "/sources/2",
+            "identity_field": "identity",
+            "identity": "PROTOCOL"
+          },
+          "original": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/verifier-load.json",
+            "pointer": "/loaded_external_method/2",
+            "identity_field": "identity",
+            "identity": "awm/PROTOCOL.md"
+          },
+          "full_read": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-verifier-recovery-load.json",
+            "pointer": "/sources/2/read_level",
+            "value": "full_text_reread"
+          }
+        },
+        {
+          "id": "formats",
+          "external_path": ".claude/skills/awm/FORMATS.md",
+          "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+          "current": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-verifier-recovery-load.json",
+            "pointer": "/sources/3",
+            "identity_field": "identity",
+            "identity": "FORMATS"
+          },
+          "original": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/verifier-load.json",
+            "pointer": "/loaded_external_method/3",
+            "identity_field": "identity",
+            "identity": "awm/FORMATS.md"
+          },
+          "full_read": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-verifier-recovery-load.json",
+            "pointer": "/sources/3/read_level",
+            "value": "full_text_reread"
+          }
+        },
+        {
+          "id": "verifier",
+          "external_path": ".claude/skills/awm-verifier/SKILL.md",
+          "sha256": "8294ced8222c27691d5975e248181ea7625cc4143a9c7e0e5c7c89cca428939f",
+          "current": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-verifier-recovery-load.json",
+            "pointer": "/sources/5",
+            "identity_field": "identity",
+            "identity": "VERIFIER"
+          },
+          "original": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/verifier-load.json",
+            "pointer": "/loaded_external_method/4",
+            "identity_field": "identity",
+            "identity": "awm-verifier/SKILL.md"
+          },
+          "full_read": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-verifier-recovery-load.json",
+            "pointer": "/sources/5/read_level",
+            "value": "full_text_reread"
+          }
+        },
+        {
+          "id": "template",
+          "external_path": ".claude/skills/awm/TASKBOOK-TEMPLATE.md",
+          "sha256": "f8a26bda4361b1a3c7bdc26d55c3606e2ef2c4e47726258523e04c84437bb540",
+          "current": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-verifier-recovery-load.json",
+            "pointer": "/sources/4",
+            "identity_field": "identity",
+            "identity": "TASKBOOK"
+          },
+          "original": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-verifier-load.json",
+            "pointer": "/conditional_increment",
+            "identity_field": "identity",
+            "identity": "awm/TASKBOOK-TEMPLATE.md"
+          },
+          "full_read": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-verifier-recovery-load.json",
+            "pointer": "/sources/4/read_level",
+            "value": "full_text_reread"
+          }
+        }
+      ],
+      "supply": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-verifier-recovery-load.json",
+        "pointer": "/capability_floor/current_supply_available"
+      }
+    },
+    "recorder": {
+      "unit": "/root/awm_recorder",
+      "unit_binding": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-recorder-recovery-load.json",
+        "pointer": "/current_supply/unit"
+      },
+      "methods": [
+        {
+          "id": "router",
+          "external_path": "CLAUDE.md",
+          "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+          "current": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-recorder-recovery-load.json",
+            "pointer": "/methods/0",
+            "identity_field": "document",
+            "identity": "CLAUDE.md"
+          },
+          "original": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-load.json",
+            "pointer": "/loaded_documents/3",
+            "identity_field": "document",
+            "identity": "CLAUDE.md"
+          },
+          "full_read": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-load.json",
+            "pointer": "/loaded_documents/3/read",
+            "value": "full text"
+          }
+        },
+        {
+          "id": "main",
+          "external_path": ".claude/skills/awm/SKILL.md",
+          "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+          "current": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-recorder-recovery-load.json",
+            "pointer": "/methods/1",
+            "identity_field": "document",
+            "identity": ".claude/skills/awm/SKILL.md"
+          },
+          "original": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-load.json",
+            "pointer": "/loaded_documents/4",
+            "identity_field": "document",
+            "identity": ".claude/skills/awm/SKILL.md"
+          },
+          "full_read": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-load.json",
+            "pointer": "/loaded_documents/4/read",
+            "value": "full text"
+          }
+        },
+        {
+          "id": "protocol",
+          "external_path": ".claude/skills/awm/PROTOCOL.md",
+          "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+          "current": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-recorder-recovery-load.json",
+            "pointer": "/methods/2",
+            "identity_field": "document",
+            "identity": ".claude/skills/awm/PROTOCOL.md"
+          },
+          "original": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-load.json",
+            "pointer": "/loaded_documents/5",
+            "identity_field": "document",
+            "identity": ".claude/skills/awm/PROTOCOL.md"
+          },
+          "full_read": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-load.json",
+            "pointer": "/loaded_documents/5/read",
+            "value": "full text"
+          }
+        },
+        {
+          "id": "formats",
+          "external_path": ".claude/skills/awm/FORMATS.md",
+          "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+          "current": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-recorder-recovery-load.json",
+            "pointer": "/methods/3",
+            "identity_field": "document",
+            "identity": ".claude/skills/awm/FORMATS.md"
+          },
+          "original": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-load.json",
+            "pointer": "/loaded_documents/6",
+            "identity_field": "document",
+            "identity": ".claude/skills/awm/FORMATS.md"
+          },
+          "full_read": {
+            "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-load.json",
+            "pointer": "/loaded_documents/6/read",
+            "value": "full text"
+          }
+        }
+      ],
+      "supply": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-recorder-recovery-load.json",
+        "pointer": "/current_supply/available_now"
+      }
+    }
+  },
+  "coverage": {
+    "source_policy": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence-v2/forward-coverage.json",
+    "required": [
+      {
+        "output": "O01",
+        "owner": "S0",
+        "step": "S0.02"
+      },
+      {
+        "output": "O01",
+        "owner": "S0",
+        "step": "S0.03"
+      },
+      {
+        "output": "O02",
+        "owner": "S0",
+        "step": "S0.03"
+      },
+      {
+        "output": "O02",
+        "owner": "S0",
+        "step": "S0.04"
+      },
+      {
+        "output": "O02",
+        "owner": "S0",
+        "step": "S0.05"
+      },
+      {
+        "output": "O03",
+        "owner": "S0",
+        "step": "S0.03"
+      },
+      {
+        "output": "O03",
+        "owner": "S0",
+        "step": "S0.06"
+      },
+      {
+        "output": "O03",
+        "owner": "S0",
+        "step": "S0.07"
+      }
+    ],
+    "mappings": [
+      {
+        "output": "O01",
+        "owner": "S0",
+        "step": "S0.02",
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+        "sha256": "1385aa3fa59bf4e2cb36563cb1d771641f5f78e8c3a732b26ca76792acc6b652",
+        "line_start": 18,
+        "line_end": 18
+      },
+      {
+        "output": "O01",
+        "owner": "S0",
+        "step": "S0.03",
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+        "sha256": "1385aa3fa59bf4e2cb36563cb1d771641f5f78e8c3a732b26ca76792acc6b652",
+        "line_start": 19,
+        "line_end": 19
+      },
+      {
+        "output": "O02",
+        "owner": "S0",
+        "step": "S0.03",
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+        "sha256": "1385aa3fa59bf4e2cb36563cb1d771641f5f78e8c3a732b26ca76792acc6b652",
+        "line_start": 19,
+        "line_end": 19
+      },
+      {
+        "output": "O02",
+        "owner": "S0",
+        "step": "S0.04",
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+        "sha256": "1385aa3fa59bf4e2cb36563cb1d771641f5f78e8c3a732b26ca76792acc6b652",
+        "line_start": 20,
+        "line_end": 20
+      },
+      {
+        "output": "O02",
+        "owner": "S0",
+        "step": "S0.05",
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+        "sha256": "1385aa3fa59bf4e2cb36563cb1d771641f5f78e8c3a732b26ca76792acc6b652",
+        "line_start": 21,
+        "line_end": 21
+      },
+      {
+        "output": "O03",
+        "owner": "S0",
+        "step": "S0.03",
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+        "sha256": "1385aa3fa59bf4e2cb36563cb1d771641f5f78e8c3a732b26ca76792acc6b652",
+        "line_start": 19,
+        "line_end": 19
+      },
+      {
+        "output": "O03",
+        "owner": "S0",
+        "step": "S0.06",
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+        "sha256": "1385aa3fa59bf4e2cb36563cb1d771641f5f78e8c3a732b26ca76792acc6b652",
+        "line_start": 22,
+        "line_end": 22
+      },
+      {
+        "output": "O03",
+        "owner": "S0",
+        "step": "S0.07",
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+        "sha256": "1385aa3fa59bf4e2cb36563cb1d771641f5f78e8c3a732b26ca76792acc6b652",
+        "line_start": 23,
+        "line_end": 23
+      }
+    ],
+    "limits": "Required mappings inherited from approved convergence-v2, not inferred by keywords. Semantic completeness is independently reviewed."
+  }
+}

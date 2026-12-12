@@ -1,0 +1,40 @@
+# AFKG-MS-S0 v5：契约、采购及证据准备
+
+2026-12-10。门G-AFKG-MS-S0-V5待本轮独立复核/用户；高风险/完整深度/全流程。只编制新计划，无产品执行许可；七面与共享规范继承[共同面](README.md)。
+
+## 1. 入口、产物与意图锚
+
+前驱：[用户局部采用及AWM回接许可](../../evidence/disclosure-replan/user-approval.json)。原v4片门/旧实际S0–S3接受保持历史，S4未完成，S5/S6未获实施授权。当前是受影响上游回接，不把所有旧步骤重置为未做，也不称新source已过旧门。
+
+主责输出：O01, O02, O03，原[18条清单](../plan-outputs.json)不变；共享MC5见[contracts](contracts.md)、[字段/根](domain-fields.json)、[输入适配](command-fields.json)、[读](read-contract.json)、[预算](resources.json)。
+
+意图锚值：P5实施§2 S0：契约、计数、夹具、采购与权限；追加[披露SH-R01–14](../../../../optimization/2026-12-kernel-process-upgrade/share-disclosure/p1-scope.md)及[已采用交接](../../../../optimization/2026-12-kernel-process-upgrade/share-disclosure/p5/handoff.md)§2–4。检验状态：未检验，当前片独立报告及用户门另附，不借旧批准补新源通过。
+
+角色executor/root、verifier/root/awm_intake_verifier、arbiter及选派权/user、唯一recorder/root/awm_recorder；能力/装载/实际三轴/current supply继承共同面。实际依赖仍为无前片，这是组件消费/回验依赖，不是恢复整套采购；新的影响域由独立岗判断，不自免回验。
+
+## 2. 机械步骤、复核点与证据
+
+以下为未来实际动作/验证，45主步骤总身份保持；每原步骤的旧状态/当前处置逐条见[step-dispositions](step-dispositions.json)。当前没有执行这些产品动作。
+
+|步骤|确定动作/产物|复核点及原证据|
+|---|---|---|
+| S0.01 固定工作基准与准备隔离执行面 | 保留当前dev/kernel-process-graph-20261209/HEAD83e5806与所有WIP，核真实源/锁/旧批准/已有隔离env归属。将来获实际执行门后仅建全新合成home/结果目录；不重建已有根、不reset/clean或重装旧env。 | 身份/路径/原件清单；旧源保留，已存在目标不覆盖；当前只编制。 |
+| S0.02 落实MC类型/封闭定义/契约版本 | 按MC5登记27kind、disclosure-control-v1、disclosure_offer/based_on/package角色、d.<offer_ref>、原输入和Offer/Bundle typed根及安全显示；协议13，其他布局/值保持。S1接齐codec/纯策略前新写入端口明确not_ready，不先接受新事实后补校验。 | 实际生成modelH/定义schema/codec kind/源资格集合/版本一致，非法字段/根/旧model拒绝；无复制的新格式或并行批准路径。 |
+| S0.03 统一预算与测试/文档门接线 | 现有_limits数值不变，接MC5资源表各共享Budget消费点与原B-IN/B-PL/owner测试面；登记新test_process_disclosure.py、F01/F02真实反例及全消费者回验，不新增第三测试根或公开私有方法依赖。 | Offer/whole Bundle外层超限和总读取/期限共享应红；新kind漏注册/原输入或备份根丢失应红。 |
+| S0.04 采购锁与原样静态制品 | 沿已批准S0采购/锁/原样JS及完整通知历史核当前供应与字节；披露不引新依赖，不重跑采购/lock --update。确有漂移/失供时呈原技术/安装门后另案补供。 | 旧S0接受不是永久供应证明；无新依赖delta与原制品/许可身份记录，禁止凭旧文件名推当前已验。 |
+| S0.05 核定外部浏览器测试供应 | 沿旧S0显式浏览器工具/cache供应作身份/可得核，当前不下载/安装或启动。后续S5消费前再核实际工具/OS权限，缺供给阻对应真实出口。 | 已存在供应不重建/覆盖；未来新增采购/网络/系统权限独立呈门，不自装。 |
+| S0.06 准备候选env并核合同行为 | 后续获执行门时复用核归属的候选env，以新source运行契约/owner治理目标及静态检查；不在本轮安装。环境需变更先呈具体供应门，所有新测试/脚本状态按实际存在与执行记。 | 新源/解释器/锁/argv/exit绑定；本轮无产品测试；原环境构建/SOURCES写入隔离未知保留。 |
+| S0.07 交S0组件回执 | 交新MC5定义/版本/预算接线的受影响S0组件证据和保留的旧接受，独立核后呈该实际组件门；新model消费者未回验不得借原S0接受绿灯。 | O01–03有新source证据；当前候选/计划门不是这个未来组件门。 |
+
+## 3. 验证入口、复用与接线
+
+未来验证目标：`test_process_contracts.py`, `dev/tests/test_process_workflow.py`、`test_process_disclosure.py`（既有运行包owner）。
+沿共同面dev.run_tests入口逐文件/pattern运行，所有实际argv/source/输入/环境/UTC/exit/完整输出另存；不存在/未执行不称通过。原值算法、唯一Store/GraphBatch/PackageCodec/纯视图/认证文档继续复用，原失败/未知保留；新model全部消费点与原测试关联须实际回验。测试清单及F01/F02/根/host义务见[TT2](test-tools.md)。
+
+## 4. 失败、恢复与责任
+
+源漂移、失供/缺权限、unknown或真正反例停相应件并保留原回执。实现偏差按冻结规格修，字段/端口/权限/保证新选择回局部设计并重验影响域；新技术采购回技术门，不临场增加依赖。主事实/文件/发送独立，未知只读核对不盲重做效果。维护者保留U01–U08全局保管裁定，root接受本局部H执行/证据，五表仅recorder写。逐发现机械化分类/具体归属不丢。
+
+## 5. 计划门与实际执行分位
+
+独立逐MS-C01–12/DR-C与本片每步骤/意图锚判断，用户G-AFKG-MS-S0-V5单独裁定。七片可合装呈批但保留明细。计划通过后正式全片汇合复核/用户门，再呈具体实际执行范围；本片计划门不授产品动作，不声明实际组件/S4/整版接受。全部新source回验门由后续实际证据支持。

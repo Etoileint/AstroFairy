@@ -1,0 +1,126 @@
+{
+  "kind": "independent_read_only_document_repair_and_O16_assessment",
+  "object": "AFKG-EX-DISCLOSURE-S6-001",
+  "unit_identity": "/root/awm_intake_verifier",
+  "recorded_at_utc": "2026-12-11T20:00:15.861120+00:00",
+  "phase": "Original same R1; source/criterion/impact only, no product-effect execution or completion gate",
+  "inputs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/review-document-repair-annex-r1.json",
+      "bytes": 20061,
+      "sha256": "49b9e5db11190b3cd0fc31bcc89f3284394fecc009675fd0cd4263940dd3e0e2"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/review-document-repair-current-annex-r1.json",
+      "bytes": 16591,
+      "sha256": "80f3f349ccdf56524dbdaaf02b4805e582db0b46c6fce6917dfa67814df11f07"
+    }
+  ],
+  "identity_and_reading": {
+    "initial40": "eca89d/exit0 verifies all original/snapshot pairs before semantic reading.",
+    "later25": "b38be6/exit0 verifies25 immutable actual-original/snapshot pairs; origin_at_capture labels are not live-root read permission.",
+    "end_guard": "1850f8/exit0 verifies all40 immutable snapshots and25 stable pairs. Does not claim old live40 remained equal.",
+    "semantic_read": "Actual stage8/stage9 documents diff and relevant complete cache/build/fragment/audit code; precise owner tests; original source/learning path and graph deadline propagation; exact red/green envelopes/streams, cold failures and isolated encoding source/data. Selected profiles/receipt fields only, not every nested source-inventory body."
+  },
+  "finding_state": {
+    "id": "F-EX-DISCLOSURE-S6-02",
+    "severity": "medium",
+    "status": "OPEN",
+    "relationship": "Same combination-resource/cost/accounting repair cluster. Document-cache refinements and source Budget/deadline leakage are assessed as instances, not a new wave or erased prior failure. No current all-S6 acceptance."
+  },
+  "input_handoff_observation": {
+    "id": "O-S6-DOC-01",
+    "classification": "input timing/identity handoff error, not a product verdict",
+    "actual": "After the initial40 guard,732c9e read a new live capture_source forwarding body. Immediate guard2b3219 found only _sources.py changed from8847B/Ha06ea7c851fbbfff052287902133cd262166409cb66ad49f1601c8ea91b7b923 to8983B/Hfaa5a91f02cd904f55f7fcda77315e9d8d44fa5f0e62b605ce8f74439495a8c8.",
+    "response": "Verifier stopped live reads/effects immediately, reported exact identities, then used only original immutable snapshots. Executor acknowledged implementing the proposal after freezing40 before waiting for the live-read boundary. Original40 and actual new-body contact remain recorded.",
+    "current_disposition": "Later authorized25 supplies exactly the new body in stable copies plus old source and actual repair evidence. This stabilizes present assessment; it does not retroactively make732c9e a read of the original40 or establish full temporal isolation. No opinion-wall contamination inferred: encountered content was implementation source, not producer grading."
+  },
+  "question1_document_cache": {
+    "judgment": "The inspected local cache/stream rewrite can remain an implementation repair under existing immutable-document semantics. It does not itself require new document/hash/layout/permission choices. Final assurance remains conditional on current affected evidence, not the producer proposal.",
+    "writer_reuse": "The new put fast path is write-only inside one _Archive writer lifetime/BEGIN IMMEDIATE transaction. It recomputes canonical body bytes and the same namespace digest, compares cached.body canonical bytes, charges existing-hit read_commit_bytes and invokes _remember with its deadline check. The first encounter still fetches/checks an existing row or inserts the identical content; eviction uses the existing128-node LRU, with subsequent miss returning to fetch. Cache clears at exit. No persisted second value or cross-operation trust cache is introduced.",
+    "small_stream_reuse": "fragments calls expect on every incoming edge before examining cached json_text, retaining ref/type/size/character/count checks and get work charge. Only value/key nodes with serialized characters<=the existing2048 threshold retain the exact fragment computed by the original traversal. Large values still stream; selected fragment reading and unique-node full audit are unchanged. Avoided repeated traversal is no longer actual work, so identical old traversal totals are not a new invariant.",
+    "deadline": "get now checks its current absolute deadline even for LRU hits; prior get hit could return without this check. put hits reach _remember deadline checking. This improves existing enforcement, not a new deadline value. CPU steps/native calls are not proven hard real-time or preemptible by parameter propagation.",
+    "budget": "Each incoming expect/get is still charged. Writer same-content hit retains the byte charge the old fetch would have incurred. Full root/node audit remains mandatory and separately charged. Reuse does not authorize resetting Budget for encoding/audit or skipping required roots. No claim all old total work counts or execution times stay identical.",
+    "memory": "There is no new unbounded global map. Incremental retained json_text payload is at most2048 characters per Node currently retained in the128-entry LRU, plus ordinary live local/root references and Python overhead. This is a local cache payload bound, not a hard process-RSS bound: original normalization/build stacks, input graphs and privately retained Node references already have separate lifetimes. No full-memory measurement was supplied.",
+    "validation_risks": [
+      "Trust reuse is valid only within the same authenticated immutable archive/transaction and protected private Node state; a mutable caller input must remain isolated by freeze normalization.",
+      "A cached string cannot excuse a malformed later incoming edge, wrong owner/root/kind/count/size, or a fresh-transaction corrupt/missing row.",
+      "Full audit must still detect an unread corrupt sibling and canonical/type/order/hash mismatch; a cached serialization is not a substitute for node verification."
+    ],
+    "specific_remaining_counterexamples": [
+      "Exercise2047/2048/2049 serialized-character boundaries, non-ASCII/escaping/float/key/object/array forms and many unique values causing eviction; verify exact canonical bytes and cache residency.",
+      "Warm duplicate put/get/fragments with expired deadlines and exhausted shared budgets, including cache hits and absent/corrupt targets; verify counters and cleanup rather than just parameter presence.",
+      "Warm cached small child followed by wrong incoming length/size/kind/count/owner, and fresh archive after corruption; repeated refs must never waive verification.",
+      "Deadline/limit during freeze/build/audit/exit must leave source/child/decision atomic state unchanged and connections/locks usable. Unreferenced derived archive blocks/files are separate possible effects, not a zero-filesystem-effect claim."
+    ]
+  },
+  "question2_O16_combination": {
+    "norms": [
+      "plan-outputs O16 acceptance",
+      "mechanical-v5 S6.03",
+      "graphP4 revisions section3 lines67-68",
+      "graphP5 implementation section4 lines68,72-74",
+      "mechanical-v5 resources semantics/shared Budget"
+    ],
+    "interpretation": "The original text requires maximum allowed Plan counts together with typical source+child and actual asset application under all applicable limits. It does not expressly require that the maximum-Plan Task itself be the captured learning source, nor promise success with every independent limit simultaneously saturated.",
+    "same_store_is_not_sufficient_alone": "A disconnected maximum-Plan branch sitting in the same database while the actual admission/read cut excludes it does not establish the relevant resource/verification interaction. Joint evidence must show the intersecting actual state, required authenticated history and shared resource/deadline path, not merely common directory or summed independent passes.",
+    "latest_executor_fixture_proposal": "During this assessment executor proposed a completed typical Task -> real captured source/learning child -> evidenced asset proposal/validation/adoption -> new application Task applying that adopted asset with the maximum Plan and real asset.read/delivery. The claimed applied-asset/Package-evidence/captured-source chain would make the application cut carry both maximum Plan and representative source history; multi-readers/audit/backup/restore would then observe that state.",
+    "proposal_judgment": "This is a norm-consistent candidate for the requested joint sample if actual approved relations, immutable source/cut identities, complete required roots, real applied-asset use and concurrent-reader observations establish the claimed intersection. No new design choice or extra gate follows solely from selecting this already-authorized synthetic fixture. No driver/source/raw for this future sample was read here; it is not executed or accepted evidence.",
+    "preserved_boundary": "Repeated maximum-Plan-as-source cold failures remain actual known unavailability. A successful typical-source application sample cannot overwrite them or support an unconditional claim that every admitted Task size can be learned/captured within5s. Independent maxPlan/source/32client examples alone still do not create an unexecuted joint sample."
+  },
+  "question3_budget_deadline_forwarding": {
+    "judgment": "Forward the existing operation Budget and absolute deadline through fixed-history selection and freeze is an original-semantics implementation repair, not a new numeric/authority decision. Do not create a fresh budget/TTL or extend the original expiry.",
+    "original_gap": "The original40 _sources Ha06ea7... called freeze without either argument. GraphHistory.close in H936303... also omitted deadline when calling select_history; its new fixed GraphHistory could have deadline=None even though consume still saw the outer context deadline. Only forwarding historical.history.deadline before fixing close was insufficient.",
+    "supplied_current_diff": "Frozen25 _sources Hfaa5a91f... passes historical.facts.history.budget and .deadline to freeze. Frozen _graph H33eb5196... adds deadline=self._deadline to close -> select_history. The independent94b460 diff confirms those exact changes, without altering roots, fields, numeric values or source digest algorithms.",
+    "actual_supplier_sensitivity": "capture-budget red returns None instead of the existing Budget object; first green proves only that forwarding assertion. Additional fixed-cut test then fails None != original absolute deadline; final green with the extended same test source H6e95838e... binds current _graph/_sources and reports14 learning methods OK. Verifier read actual streams/envelopes and code, did not execute them.",
+    "remaining_proof": "Final actual admission must demonstrate same object identity, non-None/unextended nested deadlines, cumulative charges across payload/encoding/codec/audit, early and late refusal with atomic facts/cleanup. Preserve explicit standalone history with no deadline as a different context; a None field must not be assumed to inherit a ContextVar in _documents. Parameter equality/small green tests do not prove maximum-source cost or the required whole workflow."
+  },
+  "question4_resource_or_structure_return": {
+    "current_status": "Unresolved resource/structure evaluation is justified and must remain visible through F02. The supplied full-source encoding/audit samples exceed the operation budget and the required combination has not completed. Correct fail-closed refusal is not a successful calibration result.",
+    "why": "GraphP5 section4 requires actual worst allowed combination rather than isolated maxima, and directs explicit unavailability back to resource/structure disposition if required full-history verification cannot fit. The original missing propagation also prevented inner encoding from borrowing the intended scope before later graph refusal.",
+    "what_does_not_follow": "These samples do not by themselves prove that architecture, model, limits or every legal maximum must change. Same-semantics optimization and correct object propagation can continue under existing authority. A typical-source/maximum-application joint fixture can test the original combination without inventing a maximum-source guarantee.",
+    "decision_branch": "If a required combined use still cannot be supported, or closing F02 would require changing a frozen limit, reducing a promised source/history scope, splitting an atomic action, deferring verification or adding an authority/cache, use the original resource/structure/design failure branch and user disposition. Do not silently reinterpret a failed case as passed. If the remaining refusal is contract-permitted and outside the bounded claim, disclose it at the existing finite S6 acceptance gate for user judgment; do not invent an automatic extra approval flow or self-sign acceptance."
+  },
+  "actual_evidence_limits": {
+    "original_cold_failures": "Immutable stage8 joint-r3 and stage9 joint-r4 both exit1 with deadline while constructing the learning child after source encoding; supplied result durations12.8815s and11.2173s. Later graph check detects expiry; no successful full chain inferred.",
+    "encoding_profile": "Stage9 isolated diagnostic reports graph3.2705s, cold freeze7.1272s and audit8.7465s on a3128996-byte source. Memory and disk profiling both cost about19s under profiling. They are isolated diagnostics without a Store.commit5s proof, not a calibrated SLO or prediction of the current correctly shared-budget path.",
+    "document_red_green": "Exact test_documents H958783... is bound in both old three-test failures and new14-test green. Document source changes H4fe8fdf8... -> H82245e2e... . Mechanism/canonical/deadline sensitivity is supplied, not independent product execution or whole-S6 closure.",
+    "overall": "Current native/browser/TT2/all-artifact evidence remains pending. Earlier failures, raw diagnostics, input drift and incomplete object propagation are preserved."
+  },
+  "impact_and_mechanicalization": [
+    "Same F02 original finding remains OPEN; append this increment rather than rewriting prior originals or resetting a wave.",
+    "Final current-source document/source/learning/native regressions, scope/cut/privacy and immutable typed-root/codec negatives, combined budget/atomicity/unknown/maintenance and fresh-archive verification are required as applicable.",
+    "Document encoder changes affect freeze and in-memory _describe/cold conditional record paths as well as full audit: recheck current HEAD/GET304/no-cache-write/authentication/document identity and affected HTTP/browser/TT2 consumers, not only learning.",
+    "Final artifacts/offline fixture deliveries must bind final _documents/_sources/_graph bytes. No new procurement/model or real-human/native-host guarantee follows.",
+    "Register cache deadline and original object propagation regressions as implementation guards; implementation call-count limits are not new product resource constants."
+  ],
+  "tool_receipts": {
+    "identity40": "eca89d/0",
+    "document_diff": "08b232/0",
+    "archive_and_tests": "865ddf/0",
+    "context_and_encoding": "732c9e/0 (includes actual drift contact)",
+    "drift_guard": "2b3219/0",
+    "frozen_deadline_chain": "d12948/0",
+    "old40_snapshot_raw": "e22242/0",
+    "stable25_guard": "b38be6/0",
+    "current_exact_diff_and_sensitivity": "94b460/0",
+    "final_immutable_guard": "1850f8/0",
+    "private_tools": {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s6-next/verifier-r1/raw/document-repair-tools.private.json",
+      "bytes": 124223,
+      "sha256": "9d5e8cb2b5da8b25ae5d0b32371ce964a58f889543b4f70dc148ffc620dd3d17"
+    },
+    "ledger_persistence": [
+      "a0aedb/0",
+      "f7e4a2/0",
+      "396a0a/0"
+    ]
+  },
+  "three_axes_and_boundary": {
+    "structural": "Same original nonproducer selected verifier; no new unit or agent.",
+    "isolation": "Finite explicit40+25/prior norm/source snapshots only; producer hypothesis/repair prompts and later intersecting-fixture proposal disclosed. Actual mid-read source change is recorded. No producer score, old whole-quality, notes/audit/STATUS/run or five-record bodies.",
+    "perspective": "Same general AI and retained original history, partial isolation; not fresh/N2 or a new independent wave.",
+    "effects": "Only readonly bytes/AST/diff/receipt/norm inspection and own evidence writes. No product test/import/SDK/CLI/browser/build/install/SQL/network/model execution.",
+    "authority": "No field/threshold/support choice or final gate signed. F02 OPEN, user arbiter; current supply remains available for later exact frozen effect dispatch."
+  }
+}

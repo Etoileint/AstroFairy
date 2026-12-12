@@ -1,0 +1,54 @@
+{
+  "recorded_at_utc": "2026-12-10T22:42:56.095590+00:00",
+  "object": "Two concrete user gate objects after actual finite S1 independent delivery",
+  "arbiter": "user",
+  "no_new_user_approval_received": true,
+  "user_occurrence_UTC": null,
+  "gates": [
+    {
+      "id": "G-AFKG-EX-DISCLOSURE-S1-ACCEPT-001",
+      "state": "PENDING_USER",
+      "action": "Accept this actual affected S1 component within current finite R1 source/evidence/observations and retained limits.",
+      "binding": [
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/disclosure-s1-review-r1.md",
+          "bytes": 9933,
+          "sha256": "6ebc422fa6456140865dc373473992ad4357b36f5235f63675e3e220d68e1f1f"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/disclosure-s1-review-r1.json",
+          "bytes": 22643,
+          "sha256": "8718dfcf0e57daba3451196b256a3e8ea2be821c56cc1a794fe67fdad2112e38"
+        },
+        {
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/disclosure-s1-review-r1-tools.json",
+          "bytes": 196772,
+          "sha256": "091bcbdb5c2f27ce714c5e8323b2193ef1f02908e823985369196cd477a4b20b"
+        }
+      ],
+      "source": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/review-input-r1-v3/manifest.json",
+        "bytes": 85291,
+        "sha256": "c28f8c14df0a185b5a36fd28150c3f51c6a0194a63c41ff33cc18a8c950c5cb5"
+      },
+      "does_not_grant": "No full S4/whole-product acceptance, N2, release, or new business sharing."
+    },
+    {
+      "id": "G-AFKG-EX-DISCLOSURE-S2-001",
+      "state": "PENDING_USER",
+      "precondition": "G-AFKG-EX-DISCLOSURE-S1-ACCEPT-001 passed",
+      "action": "Release only affected S2 Task-consumer revalidation and exact test preparation specified in v2 request.",
+      "binding": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/next-execution-request-v2.json",
+        "bytes": 7165,
+        "sha256": "bd7d642b1e49ee4adfb6b733db8e4ec051f032c4df06a95d876139cbc07c026e"
+      },
+      "plan": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/S2.md",
+        "bytes": 8465,
+        "sha256": "f9dc55003915c7878ea83b2b402f2010a2c73cb4b23ca597ed26c0e43347ef6e"
+      },
+      "does_not_grant": "No S3/S5/S6 implementation, new S4 share port, installation/network/model/browser/HTTP/service/business data/commit/push/release/full devcheck/build/SOURCES writer."
+    }
+  ]
+}

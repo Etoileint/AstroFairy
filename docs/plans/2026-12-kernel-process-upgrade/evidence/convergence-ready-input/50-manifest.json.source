@@ -1,0 +1,612 @@
+{
+  "format": 1,
+  "captured_at_utc": "2026-12-09T00:31:56.281328+00:00",
+  "object": "AFKG-CV-001 v1",
+  "gate": "G-AFKG-CV-001",
+  "criteria": "CV-C01-CV-C08 v1",
+  "active_task": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence/task.md",
+  "allowed_read_files": [
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence/README.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence/execution-supply.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence/execution-supply.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence/forward-coverage.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence/forward-coverage.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence/interfaces.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence/interfaces.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence/obligations.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence/obligations.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence/reverse-anchors.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence/reverse-anchors.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence/task.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/README.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/command-fields.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/domain-fields.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/read-contract.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/resources.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/slice-index.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/test-tools.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/total-plan-v2.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-outputs.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-traceability.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-gate-approval.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/slices-gate-approval.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-slices-gate-receipt.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/producer-convergence-receipt.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence-executor-load.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence-verifier-load.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-convergence-intake-receipt.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/executor-load.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/verifier-load.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-load.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-executor-load.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-verifier-load.json",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/slices-review-response.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/technical-selection.md",
+    "docs/plans/2026-12-kernel-process-upgrade/artifacts/selection-gate-approval.json",
+    "docs/plans/2026-12-kernel-process-upgrade/records/items.md",
+    "docs/plans/2026-12-kernel-process-upgrade/records/assignments.md",
+    "docs/plans/2026-12-kernel-process-upgrade/records/gates.md",
+    "docs/plans/2026-12-kernel-process-upgrade/records/trace.md",
+    "docs/plans/2026-12-kernel-process-upgrade/evidence/convergence-loading-policy.json",
+    "docs/plans/2026-12-kernel-process-upgrade/evidence/convergence-tool-observation.json",
+    "docs/plans/2026-12-kernel-process-upgrade/evidence/slices-ready-input/manifest.json",
+    "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+    "docs/optimization/2026-12-kernel-process-upgrade/architecture.md",
+    "docs/optimization/2026-12-kernel-process-upgrade/consumers.md",
+    "docs/optimization/2026-12-kernel-process-upgrade/verification-plan.md",
+    "docs/optimization/2026-12-kernel-process-upgrade/research.md",
+    "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/README.md",
+    "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md",
+    "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/definitions.md",
+    "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/comparison.md",
+    "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/consumers-and-verification.md",
+    "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/limits.json",
+    "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/README.md",
+    "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/implementation-plan.md",
+    "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/closure.md",
+    "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/acceptance.md",
+    "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/evidence/acceptance.json",
+    "docs/adr/0016-unified-process-graph.md",
+    "AGENTS.md",
+    "CONTRIBUTING.md",
+    "README.md",
+    "governance.toml",
+    "pyproject.toml",
+    "dev/check.py",
+    "dev/run_tests.py",
+    "dev/lock_dependencies.py",
+    "dev/sync_metadata.py",
+    "dev/check_installation.py",
+    "dev/package_skill.py",
+    "dev/verify_recovery.py",
+    "skills/fairy/scripts/astrofairy/_limits.py",
+    "skills/fairy/scripts/astrofairy/_documents.py",
+    "skills/fairy/scripts/astrofairy/_presentation.py"
+  ],
+  "files": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence/README.md",
+      "snapshot": "001-README.md.source",
+      "bytes": 4516,
+      "sha256": "9078d548ec678de2cf3b7d898822c007162d992c9a22d27c6e8b3ae182984589"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence/execution-supply.json",
+      "snapshot": "002-execution-supply.json.source",
+      "bytes": 7590,
+      "sha256": "a91f31a293b569cc8a1893154f5425887127c6c4c1ad90ae9fc900fd9d04fdc4"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence/execution-supply.md",
+      "snapshot": "003-execution-supply.md.source",
+      "bytes": 5840,
+      "sha256": "9ad0116e17d55969e90526fa863dd2332d1d266af523b76abea24cf53e4de29c"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence/forward-coverage.json",
+      "snapshot": "004-forward-coverage.json.source",
+      "bytes": 43974,
+      "sha256": "797f7837887e8643651a94e584bfacafefc6c58e8151433e98131880b37ef1f8"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence/forward-coverage.md",
+      "snapshot": "005-forward-coverage.md.source",
+      "bytes": 4165,
+      "sha256": "386b55ab5a0dcfbab37a356a4eedb69a7d96b04504737264ddcb2a4a36ec1397"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence/interfaces.json",
+      "snapshot": "006-interfaces.json.source",
+      "bytes": 146098,
+      "sha256": "0f82654bb631c8bdb5fec6210d1c13b028a6cb8f5fca89dcd9c1ca4553dfc44a"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence/interfaces.md",
+      "snapshot": "007-interfaces.md.source",
+      "bytes": 14562,
+      "sha256": "4f4b597663a5a6faeab28cece687f455e1e3e508a345f7904c05ba6e7992a74f"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence/obligations.json",
+      "snapshot": "008-obligations.json.source",
+      "bytes": 13188,
+      "sha256": "84dc384587a6809fe8d83254b4516e406b726b7ac555494380c5d9facf2a054b"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence/obligations.md",
+      "snapshot": "009-obligations.md.source",
+      "bytes": 5133,
+      "sha256": "4c752b05aee9fd4308484d7b821c4c45e6bc54c213dd090125af9b2be2df25e8"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence/reverse-anchors.json",
+      "snapshot": "010-reverse-anchors.json.source",
+      "bytes": 31192,
+      "sha256": "323a9178c408746a61b04ec53bf8706f70760695fa6a408706a111c74593ead8"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence/reverse-anchors.md",
+      "snapshot": "011-reverse-anchors.md.source",
+      "bytes": 2747,
+      "sha256": "7a0b4c866c777a57c9a14ef952cea0690e97ee2c604e133937331f5e06235156"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence/task.md",
+      "snapshot": "012-task.md.source",
+      "bytes": 4598,
+      "sha256": "b63730fdfdd9b2cf27d00694d91bac652a213eeca4a9f9ba90001b3a05722eee"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/README.md",
+      "snapshot": "013-README.md.source",
+      "bytes": 9021,
+      "sha256": "36cd21cbfc4c0bda350e3a7b0e304c6a7595f51a04133e830db19c5d62a107b4"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+      "snapshot": "014-S0.md.source",
+      "bytes": 6436,
+      "sha256": "1385aa3fa59bf4e2cb36563cb1d771641f5f78e8c3a732b26ca76792acc6b652"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+      "snapshot": "015-S1.md.source",
+      "bytes": 5969,
+      "sha256": "d5984b28bbfde2a94b3064a7b5b13ca04c09892eec4a5879be6f586cef8a70af"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+      "snapshot": "016-S2.md.source",
+      "bytes": 6568,
+      "sha256": "24247d8e6af683a9fde42d0dca6e56ebb63dd10aba080a6a7c6ccf3b229c5a33"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+      "snapshot": "017-S3.md.source",
+      "bytes": 5443,
+      "sha256": "9170d9467946fd0ce0a7cc93ebaacb3d9001871aafe6eeed345101763c89f8da"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+      "snapshot": "018-S4.md.source",
+      "bytes": 5703,
+      "sha256": "fb428ef44bade1d2a0d62766fffd748dfd12798ad02b1d90f6b47082571911ea"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+      "snapshot": "019-S5.md.source",
+      "bytes": 5913,
+      "sha256": "ce6e6c24784bbc1aad001295720d4aebaefafb846dbf56837914eb7131a969c6"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+      "snapshot": "020-S6.md.source",
+      "bytes": 6348,
+      "sha256": "e2e84ecfe6b1425ab9d57bea25f0dce763cdb1299c26e24dc46dd2f4fb9f0ea9"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/command-fields.json",
+      "snapshot": "021-command-fields.json.source",
+      "bytes": 7543,
+      "sha256": "a178825466b1d9c2f6e2aa179f3da6aac4c0eb63ec1a446f716d94af82952a63"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md",
+      "snapshot": "022-contracts.md.source",
+      "bytes": 27254,
+      "sha256": "7794cb0f5c093236c4c9f336c9766b833f86e3037901510d6d0bfab214fedb31"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/domain-fields.json",
+      "snapshot": "023-domain-fields.json.source",
+      "bytes": 23092,
+      "sha256": "b3ee5de42b5afe88bcd81762c783d1938a6376515f078276f37c5f73e01fb394"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/read-contract.json",
+      "snapshot": "024-read-contract.json.source",
+      "bytes": 16772,
+      "sha256": "caafc7e8363fb4b988a7ece506c1fb14f94baf7196ab2862730b7d03f4bb0ae9"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/resources.json",
+      "snapshot": "025-resources.json.source",
+      "bytes": 2777,
+      "sha256": "6a111eee9e5efc22bf1ebca10341687d7c4d9c33142a7f7316dc8ff6903df9ee"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/slice-index.json",
+      "snapshot": "026-slice-index.json.source",
+      "bytes": 5475,
+      "sha256": "04da3c7ea64bb9bfa34dc41195839a30fa95eb51e3782960ba9cd542687fe019"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/test-tools.md",
+      "snapshot": "027-test-tools.md.source",
+      "bytes": 3620,
+      "sha256": "27725ad9d4306dbb8f08716816f66845d9b41b48c86df77ea67a903b82899080"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/total-plan-v2.md",
+      "snapshot": "028-total-plan-v2.md.source",
+      "bytes": 22034,
+      "sha256": "b07655bd38bdb3c607028dd4172ad46fcc68bd9e6c98c828d450603b52c71216"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-outputs.json",
+      "snapshot": "029-plan-outputs.json.source",
+      "bytes": 15555,
+      "sha256": "63ff1faccba9ebc00895677094759d1168778aa265918840c080a6680ae846bb"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-traceability.json",
+      "snapshot": "030-plan-traceability.json.source",
+      "bytes": 19451,
+      "sha256": "da55ff78a88b32f3467208749c92a8b17232bba94ba9f761ecbc64a6a6386144"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-gate-approval.json",
+      "snapshot": "031-plan-gate-approval.json.source",
+      "bytes": 1449,
+      "sha256": "b0c841ca5472b55345e76fe99f318b8c98b3e2383ac94680a84ef2e323c1ba56"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/slices-gate-approval.json",
+      "snapshot": "032-slices-gate-approval.json.source",
+      "bytes": 2698,
+      "sha256": "10fe3c169fb6fa1eb62cd48fec7d1dd64a391a945823d1dcae5036b6f659a1e1"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-slices-gate-receipt.json",
+      "snapshot": "033-recorder-slices-gate-receipt.json.source",
+      "bytes": 38263,
+      "sha256": "aaed2aa973fa3d1f91aa3b242737d7194c61d17d3ee9d09b2e9bdd6ba3d47951"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/producer-convergence-receipt.json",
+      "snapshot": "034-producer-convergence-receipt.json.source",
+      "bytes": 3506,
+      "sha256": "295becca5f8e564536ea381674ba951f592d4fef803463d5e470a2f6a6b1a6e4"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence-executor-load.json",
+      "snapshot": "035-convergence-executor-load.json.source",
+      "bytes": 3440,
+      "sha256": "fad8ed3a4de7ef1702a94438a5e2741a61a7e88d6ef6e2f25ce3b2df1cf6b049"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence-verifier-load.json",
+      "snapshot": "036-convergence-verifier-load.json.source",
+      "bytes": 8029,
+      "sha256": "22a5758148f6bd7c18982669dc6ac5a1d3f4e574c94468293eee2ba897a0f527"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-convergence-intake-receipt.json",
+      "snapshot": "037-recorder-convergence-intake-receipt.json.source",
+      "bytes": 14761,
+      "sha256": "7bf6d50e09a176d40371d1fa10ca735b14f7d47da79d43e81e61403847b884d7"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/executor-load.json",
+      "snapshot": "038-executor-load.json.source",
+      "bytes": 2862,
+      "sha256": "2e5f2174624ab62d9196e7483c21fff6d432ee7f09615441ac2395f0b4eab986"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/verifier-load.json",
+      "snapshot": "039-verifier-load.json.source",
+      "bytes": 3272,
+      "sha256": "c15fa20d0a6d8dbabd77e947cd91b27a78df67985490e7a598398214ad52de6d"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-load.json",
+      "snapshot": "040-recorder-load.json.source",
+      "bytes": 2766,
+      "sha256": "07356b2b9ba5b43707b26daa294ca995b0e5c18294b88102b207216c800c5dcf"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-executor-load.json",
+      "snapshot": "041-plan-executor-load.json.source",
+      "bytes": 2371,
+      "sha256": "d418f44feb9f804c39a6ac8893cb405127ce4ae99e06f4da250bbfba50fe13f9"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-verifier-load.json",
+      "snapshot": "042-plan-verifier-load.json.source",
+      "bytes": 5494,
+      "sha256": "460f2a6082218ba3db896de185bf6acaf403f182a0e4e1e956c8b4c9ef88f3af"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/slices-review-response.md",
+      "snapshot": "043-slices-review-response.md.source",
+      "bytes": 3281,
+      "sha256": "67ceb691ce3eb135f1c2813f9f1cce3575f9717124a93cf4395d1799056579d9"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/technical-selection.md",
+      "snapshot": "044-technical-selection.md.source",
+      "bytes": 19401,
+      "sha256": "6853399a6ebe795a92bd9658e567497b69c33a30eb308243c4fdda7040206497"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/selection-gate-approval.json",
+      "snapshot": "045-selection-gate-approval.json.source",
+      "bytes": 1386,
+      "sha256": "7d26c6f5cf3b2b29280d8f7ed998e7cb944702deedf65c9c36a3ea9709c0b1ea"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/items.md",
+      "snapshot": "046-items.md.source",
+      "bytes": 89082,
+      "sha256": "32e0bc4808ed454571d502e3a701d2708f4b03776e4c13a57a821fd1a0ba8f34"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/assignments.md",
+      "snapshot": "047-assignments.md.source",
+      "bytes": 53817,
+      "sha256": "84519cddd192c47778b0e71f086eed59e84a57d59657f02ce00435723d0ceadf"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/gates.md",
+      "snapshot": "048-gates.md.source",
+      "bytes": 73917,
+      "sha256": "7e653432c91b2a2b9266de74f54c46412cebb260c105dabed1c2049df34f4c43"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/trace.md",
+      "snapshot": "049-trace.md.source",
+      "bytes": 85656,
+      "sha256": "7e465073fa7db6ff012dc7d24b3fdd863d6c320877c95b5341528165bfdae38f"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/convergence-loading-policy.json",
+      "snapshot": "050-convergence-loading-policy.json.source",
+      "bytes": 2316,
+      "sha256": "72a748ec84201375bd584d028e4aab4d38f9f7a8bc58199bb987727527163c7f"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/convergence-tool-observation.json",
+      "snapshot": "051-convergence-tool-observation.json.source",
+      "bytes": 1028,
+      "sha256": "da59616ec47a6744462f369dff791fa32510d088861bb0cebe403f68b0471ef6"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/slices-ready-input/manifest.json",
+      "snapshot": "052-manifest.json.source",
+      "bytes": 13910,
+      "sha256": "6bbada6e5c843c557314860e920b7d0572d2dd8e7ec63904e18ff417dcd16fd1"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+      "snapshot": "053-design.md.source",
+      "bytes": 16404,
+      "sha256": "9e32f825fd272556e3e3e2e1ffaabb6a3e5cf33b198d15153a29eab07240ab07"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/architecture.md",
+      "snapshot": "054-architecture.md.source",
+      "bytes": 25723,
+      "sha256": "685573adab9842ed3f62a33ac2a57b948a4c9b86533d92cbae4d6c6aca489dd9"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/consumers.md",
+      "snapshot": "055-consumers.md.source",
+      "bytes": 19625,
+      "sha256": "b303b12c2e4e588689ef02a91e43453aaea2a61e623cf3421313a6ce5392a0d3"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/verification-plan.md",
+      "snapshot": "056-verification-plan.md.source",
+      "bytes": 9986,
+      "sha256": "5f33b3dd14c598093c6d34573a901d38376382ec92f7ebb4951da0f8f2794fa6"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/research.md",
+      "snapshot": "057-research.md.source",
+      "bytes": 19470,
+      "sha256": "2caa3288ac6fcd3924976d124ee2e87e7c1d2c72dbc8bdb0d9b6faf53ad7c010"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/README.md",
+      "snapshot": "058-README.md.source",
+      "bytes": 5121,
+      "sha256": "12cce91869307ef91216b7fc3d24548fddb9f8ac6492a07678f7b257610651b5"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md",
+      "snapshot": "059-architecture.md.source",
+      "bytes": 22983,
+      "sha256": "aa10187d7f7260dfdb18d4481f7a64939f0673a39c3fddf3426f5d446a0efd4c"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/definitions.md",
+      "snapshot": "060-definitions.md.source",
+      "bytes": 9547,
+      "sha256": "38b7134fa73c6ff9e38bffab623d62f9bf78f7de73ff9d8abaec9af34aa89d26"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/comparison.md",
+      "snapshot": "061-comparison.md.source",
+      "bytes": 8337,
+      "sha256": "501d754d83b81414e0542b786045e19c0d39964ab8e1602024fe05f982d58f24"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/consumers-and-verification.md",
+      "snapshot": "062-consumers-and-verification.md.source",
+      "bytes": 10793,
+      "sha256": "5da19e6d1d4d6b6df838b9b158ceca78e3de253f15a90a4c8410c4bede3359b2"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/limits.json",
+      "snapshot": "063-limits.json.source",
+      "bytes": 1352,
+      "sha256": "063891ea638ac348f26a39b60aaf49e4cc74afbcb7b37f2a205db6ff27f7f099"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/README.md",
+      "snapshot": "064-README.md.source",
+      "bytes": 4803,
+      "sha256": "905df73c68f39d36e9c1b6570bbe883008a4f8cb43be3025ff5258aca4c71f4d"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/implementation-plan.md",
+      "snapshot": "065-implementation-plan.md.source",
+      "bytes": 9755,
+      "sha256": "12513f210bf59bdca80177d2031619f23941f0e66d7d46ed022ffa868006f319"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/closure.md",
+      "snapshot": "066-closure.md.source",
+      "bytes": 10630,
+      "sha256": "c7fa3f4a6c17614712a94d428d1d2d70ef3afa83583f69e8c805d9769086d23e"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/acceptance.md",
+      "snapshot": "067-acceptance.md.source",
+      "bytes": 6303,
+      "sha256": "38672585c1dfe18305bdc3cb21a5fcbfcff3b5af72fb9c8314410ae76ecf4485"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/evidence/acceptance.json",
+      "snapshot": "068-acceptance.json.source",
+      "bytes": 7361,
+      "sha256": "ec53827c879b168cfc37c0ee152b6d255f80201ef397b6ff1bed6013bf1c022a"
+    },
+    {
+      "path": "docs/adr/0016-unified-process-graph.md",
+      "snapshot": "069-0016-unified-process-graph.md.source",
+      "bytes": 5161,
+      "sha256": "fb94fb914684cb9ff0d25c6f5405cb3a26795dfdca3e0d0414b9aa3dcb966f71"
+    },
+    {
+      "path": "AGENTS.md",
+      "snapshot": "070-AGENTS.md.source",
+      "bytes": 3438,
+      "sha256": "304331adf8d58b222040e8f5a601734fc4df684bf8e5346e446758d82526b2c5"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "snapshot": "071-CONTRIBUTING.md.source",
+      "bytes": 12736,
+      "sha256": "feb8b5aaf6e7310967022d3bf078fe03687802f69b56ae357ac0128b088a7d33"
+    },
+    {
+      "path": "README.md",
+      "snapshot": "072-README.md.source",
+      "bytes": 14485,
+      "sha256": "e6a084859b9f30ddafd68e5a673fcbd99c2c23b1050327977df5e05f6ac0d938"
+    },
+    {
+      "path": "governance.toml",
+      "snapshot": "073-governance.toml.source",
+      "bytes": 846,
+      "sha256": "7ce3886675f86d3141b106a767756ee620d71644e91155f8189eae9b81d29757"
+    },
+    {
+      "path": "pyproject.toml",
+      "snapshot": "074-pyproject.toml.source",
+      "bytes": 3016,
+      "sha256": "45e7817f409863fdfe7d69063fbbd3a8e6f5de50df938f3c9b16c0e1a65384be"
+    },
+    {
+      "path": "dev/check.py",
+      "snapshot": "075-check.py.source",
+      "bytes": 3969,
+      "sha256": "bc6065abe3f2554a6c5aa2aa13b7399004e4a8426abeacc920a1a61947515da6"
+    },
+    {
+      "path": "dev/run_tests.py",
+      "snapshot": "076-run_tests.py.source",
+      "bytes": 545,
+      "sha256": "e19a5521214e1da3809b614d4c0cae094c796a6e1a8c5f15ad6d307d6d869f8c"
+    },
+    {
+      "path": "dev/lock_dependencies.py",
+      "snapshot": "077-lock_dependencies.py.source",
+      "bytes": 44132,
+      "sha256": "27346a4be9450eb45747875c7faab9360fb59dadc048add6ba2348c4579d55e1"
+    },
+    {
+      "path": "dev/sync_metadata.py",
+      "snapshot": "078-sync_metadata.py.source",
+      "bytes": 3426,
+      "sha256": "6a5a8032990a31f8e28a5fe1f9e889af33005564c933b55cf97a7d6c863b81d7"
+    },
+    {
+      "path": "dev/check_installation.py",
+      "snapshot": "079-check_installation.py.source",
+      "bytes": 7092,
+      "sha256": "05a42259ec0145879bfdc4c73015fb6d665dfbae3adb6a9686cd921fb199cf91"
+    },
+    {
+      "path": "dev/package_skill.py",
+      "snapshot": "080-package_skill.py.source",
+      "bytes": 2146,
+      "sha256": "cdd72806ea62db5764e6b5ac4e8e6a61ee75d6e6b9c92a9b367d6b6e0989c7c4"
+    },
+    {
+      "path": "dev/verify_recovery.py",
+      "snapshot": "081-verify_recovery.py.source",
+      "bytes": 8085,
+      "sha256": "e46615a3642806f74419ac39b2b23d125de798eab99a2f517295809bb5dfad57"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_limits.py",
+      "snapshot": "082-_limits.py.source",
+      "bytes": 5644,
+      "sha256": "b85aa3230ea3017e315533d53bef7bd4d339e155de68290db30815023a263d21"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_documents.py",
+      "snapshot": "083-_documents.py.source",
+      "bytes": 26311,
+      "sha256": "21f27bc91ce86fb647a4a0fc20611b32251715abff54636a9dc4e6d9568d7ba9"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_presentation.py",
+      "snapshot": "084-_presentation.py.source",
+      "bytes": 5076,
+      "sha256": "4563bf3cb21066036cfdead49ae6d5160ff9bece73ff22df43089aec59b5ea7a"
+    }
+  ],
+  "allowed_original_methods": "Authorized original router/AWM/protocol/formats/verifier/taskbook; current source hashes and original receipts listed. Originals read-only, no private method body copied.",
+  "original_architecture_adoption": "Old architecture/consumers only clauses explicitly adopted by current G2 P3, never old State/event wrapper compatibility authority.",
+  "historical_manifest_limit": "slices-ready-input is presentation identity metadata only. Its nested paths/old report bodies are not newly authorized. Four current normative records included; reviews.md forbidden.",
+  "forbidden": [
+    "root current convergence selfchecks/loading/coverage/execution-check",
+    "STATUS.md/run.md/current audit and notes",
+    "all previous independent review opinion reports including slices/plan/selection/FDP/P4 bodies and experimental models",
+    "unlisted sources and unlisted refs followed from an admitted file",
+    "product/SQL/HTTP/browser/model execution, install/service, business home, sibling mutations, commit/push/release"
+  ],
+  "independence": "Same already approved verifier separate context with its own past history and same AI view; no new fresh/cross-model claim. Actual current input and new comparison evidence independently judged.",
+  "limits": "Snapshot identity only. User convergence/S0 execution gate pending; no product or tool procurement evidence claimed."
+}

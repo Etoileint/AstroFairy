@@ -1,0 +1,102 @@
+{
+  "kind": "independent_read_only_criterion_interpretation",
+  "object": "AFKG-EX-DISCLOSURE-S6-001",
+  "output": "O16",
+  "unit_identity": "/root/awm_intake_verifier",
+  "recorded_at_utc": "2026-12-11T18:51:56.840410+00:00",
+  "purpose": "Same R1 O16/S6.03 criterion clarification only; no new semantic choice, numeric threshold, product effect, technical completion or user gate.",
+  "prompt_exposure": "Executor asked whether separately sampled small combined flow, maximum Plan and prior32-client/busy/wall-clock cases suffice. These are producer descriptions, not new admitted source or independently established execution outcomes. This clarification uses only previously allowed original norms.",
+  "sources": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-outputs.json",
+      "sha256": "63ff1faccba9ebc00895677094759d1168778aa265918840c080a6680ae846bb",
+      "locator": "entry id=O16, acceptance",
+      "quote": "11参数和继承上限同时，最大Plan/source+child/资产应用/完整历史/32客户端/壁钟回退与busy线程；不跳验拆原子"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/S6.md",
+      "sha256": "639298581c69a14513f701d735e8977c9262c72d3d641fdaa0f223de026058b4",
+      "locator": "S6.03 line23",
+      "quote": "未来执行原组合故障/资源恢复，并加入新disclosure全源集共享Budget/原输入/Offer/Bundle typed根、并发/unknown/旧backup与在途撤回真实组合；保持新home/无外锚边界。"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/resources.json",
+      "sha256": "589f607ed6794c9c7b7a2a573749577efa38630a660841b84e1adf69309d6647",
+      "locator": "semantics / failures / disclosure_consumption.shared",
+      "quotes": [
+        "32 clients with bounded connections and4 workers do not establish throughput/lock/latency guarantees.",
+        "Read exhausted explicit unavailable/partial coverage, never skip integrity or disclose proof-closure scopes.",
+        "One existing graph Budget/deadline across all source refs/direct blobs/full recomputation/current final admission; never reset per evidence or stage within operation"
+      ]
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/revisions.md",
+      "sha256": "70ee9ada9e28ecfea32579cc6c7cb99c51b7077aa72026a73061c6eabe47e432",
+      "locator": "section3 lines67-68",
+      "quotes": [
+        "所有限制同时成立；不能承诺每个独立上限同时取最大还一定能接纳。",
+        "最大允许计划的成员/依赖计数和典型来源＋child/资产应用需要在实施中同验。"
+      ]
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/implementation-plan.md",
+      "sha256": "12513f210bf59bdca80177d2031619f23941f0e66d7d46ed022ffa868006f319",
+      "locator": "section4 lines68,72-74",
+      "quotes": [
+        "与独立上限同时约束，最大允许计划、source＋child和资产应用不拆坏原子性",
+        "需测最坏允许事务组合和实际超限失败，不能只验每个上限独立成立。",
+        "若实际完整历史核验不满足期限，明确不可用并回资源/结构决定，不能跳验或加第二权威状态换速度。"
+      ]
+    }
+  ],
+  "actual_source_checks": {
+    "receipts": [
+      "63f859/exit0",
+      "8c64d7/exit0"
+    ],
+    "scope": "Five exact already-allowed source/snapshot pairs rehashed and compared. O16 JSON entry, full S6/resources, graphP4 section3 and graphP5 section4 were read. No old whole-quality body or linked report read.",
+    "private_tools": {
+      "path": ".evaluation/kernel-process/afkg-disclosure-s6-next/verifier-r1/raw/o16-criteria-tools.private.json",
+      "bytes": 21267,
+      "sha256": "53bcf004f5098ae1aa1839fd064fef36c471ed23c9a2f210715b063bfd8c1c39"
+    }
+  },
+  "distinctions": [
+    {
+      "term": "同时生效的限制",
+      "interpretation": "All applicable existing limits and deadlines constrain each real operation together; shared work/byte/history/ref costs remain in one operation Budget. A legal Plan/source-child/asset and complete required history cannot obtain a fresh budget at each stage, avoid integrity verification, or split a required atomic operation to pass. Caller count, busy workers and wall-clock behavior add actual scheduling/interaction evidence, not new entitlement to throughput or hard real-time support.",
+      "consequence_for_O16": "Actual joint calibration is required by O16 and graphP4/P5. Independent maximum-Plan, small compound and separate client-load cases cannot alone establish the previously unobserved joint interaction."
+    },
+    {
+      "term": "全部上限同时饱和",
+      "interpretation": "Not required and explicitly not promised. Independent maxima can conflict within total bytes/work/deadline or other applicable limits; a combined input exceeding any one limit must reject or return explicit bounded read unavailability as specified. Maximum allowed Plan means its approved member/dependency boundary subject to all other limits, with representative valid source+child and actual asset application, not every field/blob/history/ref bound at its individual maximum.",
+      "not_inferred": [
+        "No requirement to fill every client request to every maximum.",
+        "No requirement to make an input satisfying separate count maxima succeed despite violating another limit.",
+        "No new fixed history length, workload size, latency threshold or headroom selected here."
+      ]
+    },
+    {
+      "term": "跨场景累计证据",
+      "interpretation": "A source-bound evidence matrix may combine separate samples for orthogonal mechanisms and failure cuts; it need not be one monolithic test or one uninterrupted process. To cover the combination itself, at least some actual samples must join the interacting state/load and applicable constraints. Summing isolated passes does not create an unexecuted joint sample.",
+      "reuse_conditions": [
+        "Bind current execution body/configuration/environment and actual input state; identify changed consumers and impact.",
+        "Reuse prior same-source client/busy/wall-clock raw only for the unchanged local mechanism it actually exercised. No old whole-report score as normative or current completion proof.",
+        "Preserve independent sample failures, skips and unmeasured combinations; report cost/scheduling jitter and unavailable behavior rather than general SLO."
+      ]
+    }
+  ],
+  "answer_to_same_store_question": {
+    "answer": "Yes to actual joint calibration; no to a new rule that every failure, independent maximum and every client must occur in one single transaction/process.",
+    "meaning": "A common real Store with the maximum legal Plan, representative source+child, actual asset application and complete history required by the tested cut, observed under the relevant multi-reader condition, is a direct way to supply the required joint evidence. The combination cannot be replaced by three unrelated Stores carrying only one stressor each. A controlled sequence of samples on the combined Store can separately exercise busy/wall-clock/unknown/recovery cuts while retaining their genuine state/source bindings.",
+    "minimum_claim_limit": "The norm requires resource-combination calibration, not guaranteed success of all individually maximal inputs or fixed wall-clock performance. Explicit unavailable can be contract-correct; if it prevents the intended complete-history use from meeting its admitted contract, record the limitation and return to resource/structure disposition instead of skipping work, weakening limits or declaring O16 supported.",
+    "current_sample_verdict": "Not determined here. No new source/raw from the described maximum-Plan or S5 cases was read in this clarification; final O16 judgment awaits exact supplied actual evidence and independent review."
+  },
+  "mechanicalization": "In the O16 final evidence matrix distinguish jointly executed state/load, independent boundary tests and inherited same-source local mechanism samples. Record active limits, real operation and Store/cut/Plan/source-child/asset identities, full required-history verification, actual reader load, costs, failures/atomic invariance and limits. This is traceability of the existing criterion, not a new permanent checker or threshold claim.",
+  "authority_and_limits": [
+    "Same original selected verifier and same general AI/history/partial isolation. Executor preference and diagnostic hints are disclosed, not adopted as normative authority.",
+    "This is a bounded criterion supplement to the source admission; the original admission/F01 OPEN and earlier receipts are not rewritten.",
+    "No SDK/browser/CLI/test/build/install/network/model/SQL effects, new source or new fixture. Only original normative data read and own receipt writes.",
+    "No S6 acceptance, termination, posterior fulfillment, publication or new user permission inferred. User remains arbiter."
+  ]
+}

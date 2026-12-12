@@ -1,0 +1,20 @@
+{
+  "artifact_type": "Actual independent command/session returned record; assembly excluded",
+  "object": "AFKG-EX-S1 v1 R1",
+  "index": 46,
+  "started_at_utc": "2026-12-09T11:56:15.884Z",
+  "ended_at_utc": "2026-12-09T11:56:17.058Z",
+  "time_limit_note": "Actual outer orchestration UTC and tool wall/session time; subprocess UTC lives in bound raw native JSON.",
+  "record": {
+    "command": "python3 - <<'PY'\nfrom pathlib import Path\nimport importlib.util,json,os\nos.umask(0o077);base=Path('.evaluation/kernel-process/afkg-20261209/s1/verifier-r1');root=base/'v5';root.mkdir(mode=0o700,exist_ok=False);(root/'tmp').mkdir(mode=0o700);Path('docs/plans/2026-12-kernel-process-upgrade/evidence/s1-verifier-r1/v5').mkdir(mode=0o700)\nwrapper=(base/'v3/run_native_v3.py').read_text().replace('/s1/verifier-r1/v3','/s1/verifier-r1/v5').replace('/evidence/s1-verifier-r1/v3','/evidence/s1-verifier-r1/v5').replace('s1-review-input-r1-v3/manifest.json','s1-review-input-r1-v5/manifest.json').replace('Exact272 source/snapshot manifest; selected argv and actual import closure as bounded by declared test sources','Exact current289 source/snapshot manifest; selected argv/import closure only; initial identity d7c099.')\nf=root/'run_native_v5.py';f.write_text(wrapper);f.chmod(0o600);spec=importlib.util.spec_from_file_location('own_native_v5',f);runner=importlib.util.module_from_spec(spec);spec.loader.exec_module(runner)\nrunner.run('owner-process',['-m','dev.run_tests','skills/fairy/scripts/astrofairy/tests','skills/fairy/scripts','test_process_*.py'])\nrunner.run('owner-maintenance',['-m','dev.run_tests','skills/fairy/scripts/astrofairy/tests','skills/fairy/scripts','test_maintenance.py'])\nrunner.run('owner-workflow',['-m','dev.run_tests','dev/tests','.','test_process_workflow.py'])\nrunner.run('formal-loading',['dev/check_process_plan_evidence.py','--input','docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v5/manifest.json','--role-loads','docs/plans/2026-12-kernel-process-upgrade/artifacts/s1-loading-bindings.json','--references','docs/plans/2026-12-kernel-process-upgrade/artifacts/s1-reference-bindings.json','--method-source','<AUTHORIZED_EXTERNAL_METHOD_ROOT>','--require-original','--out','docs/plans/2026-12-kernel-process-upgrade/evidence/s1-verifier-r1/v5/formal-loading-result.json'])\nm=json.loads(Path('docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v5/manifest.json').read_text());sources=[r['path'] for r in m['files'] if r['path'].endswith('.py') and not r['path'].startswith('docs/')]\nrunner.run('ruff-check',['-m','ruff','check','--force-exclude',*sources])\nrunner.run('ruff-format',['-m','ruff','format','--check','--force-exclude',*sources])\nrunner.run('mypy',['-m','mypy','--no-incremental','--cache-dir',str(root/'mypy-cache')])\nrunner.run('metadata',['dev/sync_metadata.py','--check'])\nrunner.run('assets',['dev/check_process_assets.py'])\nrunner.run('lock',['dev/lock_dependencies.py','--check'])\nPY",
+    "workdir": "ASTROFAIRY_ROOT",
+    "started_at": "2026-12-09T11:56:15.884Z",
+    "ended_at": "2026-12-09T11:56:17.058Z",
+    "chunk_id": "9c3846",
+    "wall_time_seconds": 1.00115792,
+    "session_id": 15763,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "command_representation": "Project/external roots use named aliases where present; exact original argv/workdir retained in host tool chunks. Returned text is exactly what tool returned; may have bounded/truncated output. Full child stdout/stderr is separately bound in own native JSON, not inferred from console tail."
+}

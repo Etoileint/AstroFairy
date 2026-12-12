@@ -1,0 +1,161 @@
+{
+  "format": 1,
+  "recorded_at_utc": "2026-12-08T23:48:17.540861+00:00",
+  "kind": "producer response to independent R1 findings; candidate revisions only",
+  "base_manifest_sha256": "5dfd2ee49bce06672562c9802a2d44c918eb16bca76fa3a118d5d10fa4bb7fc8",
+  "preserved": "all v1/v2/input105 bytes remain; v3 separate new candidates, no closed finding/user gate inferred",
+  "current_objects": [
+    "AFKG-MS-S0 v3",
+    "AFKG-MS-S1 v3",
+    "AFKG-MS-S2 v3",
+    "AFKG-MS-S3 v3",
+    "AFKG-MS-S4 v3",
+    "AFKG-MS-S5 v3",
+    "AFKG-MS-S6 v3"
+  ],
+  "shared": "MC3/RC1/TT1",
+  "findings": [
+    {
+      "id": "F-MS-01",
+      "source": "verifier in-progress findings",
+      "severity": "medium",
+      "location": "MC2§5/S4.05",
+      "counterexample": "local evidence export conversion missing; sender B/7 and local L/2 package base/version ambiguous",
+      "candidate_repair": "MC3§5/asset.package.import_source: typed local evidence explicitly sender-declared external, distinct original/transport/local package hashes; unchanged content/evidence ids; local propose base/version; immutable transport-ref replay mapping; no foreign proof or quality/activation inheritance",
+      "affected": [
+        "S0",
+        "S1",
+        "S3",
+        "S4",
+        "S6"
+      ],
+      "mechanization": "S0 package/bundle schema and blob roots; S4 actual cross-home conversion, identity/base/version/dedup/private provenance; S6 integration"
+    },
+    {
+      "id": "F-MS-02",
+      "source": "verifier in-progress findings",
+      "severity": "medium",
+      "location": "MC2 Call fields/roles/S2.04",
+      "counterexample": "same-named reconciler contract drift cannot compare frozen read definition or identify original writer by exact graph relation",
+      "candidate_repair": "MC3§4/domain Call: pinned reconciler name+contract blob at writer birth, candidate digest preflight without self insertion; deterministic operation; same-Task prior writer reconciles role; original context recovery exception and exact original-contract final proof",
+      "affected": [
+        "S0",
+        "S1",
+        "S2",
+        "S6"
+      ],
+      "mechanization": "S0 schema/roots; S2 wrong target/contract drift/output multiset/closed and not-ready recovery; S6 late result/fault cases"
+    },
+    {
+      "id": "F-MS-03",
+      "source": "verifier in-progress findings",
+      "severity": "medium",
+      "location": "MC2 read interface/HTTP shapes",
+      "counterexample": "empty query and HTTP Ref/cut fields undefined across S1/S5; local/bounded frame could imply full coverage",
+      "candidate_repair": "RC1 closed three Query branches, CutRequest/PublicCut, Frame nodes/relations/indications/coverage/integrity, cursor, SafeRecord, current Assessment identity, four GET argv/result/errors and original document fragment; pure GraphRead vs existing derived archive cache adapter explicit",
+      "affected": [
+        "S0",
+        "S1",
+        "S3",
+        "S5",
+        "S6"
+      ],
+      "mechanization": "S0 read schema; S1 cut/page/grant/birth-only proof; S5 HTTP exact args/error/304/HEAD, scope/doc roots/assessment; S6 pure read and whole consumer integration"
+    },
+    {
+      "id": "F-MS-04",
+      "source": "verifier in-progress findings with alias clarification",
+      "severity": "medium",
+      "location": "MC2 Review fields/roles/checker alias",
+      "counterexample": "same content C in different snapshots cannot preserve separate snapshot basis; FrozenCheckerIdentity incomplete and ExistingExactTarget semantic alias lacks closed shape/exact validator",
+      "candidate_repair": "MC3 domain Review keeps independent snapshot value+publication role, criterion fingerprint; closed value target and FrozenCheckerIdentity branches, original grounded tool proof, numeric revision ordinal subordinate to exact Agreement",
+      "affected": [
+        "S0",
+        "S2",
+        "S3",
+        "S5",
+        "S6"
+      ],
+      "mechanization": "S0 schema and checker roots; S2 same-C/different-snapshot, semantic/tool, changed checker/wrong Agreement; S3 source/S5 current assessment/S6 integration"
+    }
+  ],
+  "affected_review_scope": "All seven current v3 pieces and shared contracts to independent review, not producer-minimized affected domain",
+  "files": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v3/README.md",
+      "bytes": 9021,
+      "sha256": "784c21e8fd45200e34cea50e5631e55567e1b7093e3ce45540cfe62fa435ada2"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v3/S0.md",
+      "bytes": 6436,
+      "sha256": "305ce1b5c14251f6e017a6c6a97b457a6bb9fe375a8fb68559a1a4bc582495ea"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v3/S1.md",
+      "bytes": 5969,
+      "sha256": "aecbefa7b736c280149410a1e8471aef243c0028ece8a1fb743a97bf9a110822"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v3/S2.md",
+      "bytes": 6568,
+      "sha256": "17596c72a382d847931ccd03d85b6786ee790bf610156bd7710cdd4f32ff42dd"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v3/S3.md",
+      "bytes": 5443,
+      "sha256": "a63d1656ce0c95314567361f9dbe88fae200e4ea529b1e8ba66e6026fa94b064"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v3/S4.md",
+      "bytes": 5703,
+      "sha256": "6d2699c6f366910dbee652e8c02a2d0c970594591a7ca81e563cdfd4ddd630fc"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v3/S5.md",
+      "bytes": 5864,
+      "sha256": "b1462562bcf94e0ba056fd0c5103a1f5186bed1f567eae57aec265563055c9ae"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v3/S6.md",
+      "bytes": 6348,
+      "sha256": "584026fb883241805194b583449a71ab86596f73c9554e71fc10b2f24f748d5b"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v3/command-fields.json",
+      "bytes": 7543,
+      "sha256": "739ed7471316cbf1ed755c72a282278ab410e72fe75e88a3b96bbcffdf829c9c"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v3/contracts.md",
+      "bytes": 27254,
+      "sha256": "e287a7119bdd42a2a655e4ee75ccdb7ee8dcda1e90b642c9610906872ab6ec63"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v3/domain-fields.json",
+      "bytes": 23092,
+      "sha256": "53dae5011795dff60b05111df4259a54b29396266e0b57af2835025fd696ee8d"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v3/read-contract.json",
+      "bytes": 16249,
+      "sha256": "99e8d0356db6cd488df4099bd4593411c33658490d2a87cb291b55ea26b19b8e"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v3/resources.json",
+      "bytes": 2777,
+      "sha256": "6a111eee9e5efc22bf1ebca10341687d7c4d9c33142a7f7316dc8ff6903df9ee"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v3/slice-index.json",
+      "bytes": 5475,
+      "sha256": "8777bbb44a49b76bc5ff61e634886b3b4ad5d4ce732d19dcf0ecf52e6cabe1aa"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v3/test-tools.md",
+      "bytes": 3620,
+      "sha256": "27725ad9d4306dbb8f08716816f66845d9b41b48c86df77ea67a903b82899080"
+    }
+  ],
+  "new_decision_claim": "Repairs materialize already accepted recovery/snapshot/read/portability clauses; if verifier identifies genuinely new domain/permission assumption, stop affected piece and route appropriate design review. No new execution authority."
+}

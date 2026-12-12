@@ -1,0 +1,2820 @@
+{
+  "recorded_at_utc": "2026-12-10T02:24:33.691868+00:00",
+  "manifest": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-review-input-r2-v6/manifest.json",
+  "manifest_sha256": "dff39c2d78899789a4cb3255f1a17aa99561d28e28b41f296ca958b23631ab60",
+  "sources": 422,
+  "snapshots": 422,
+  "four_sided_identity_comparisons": 1688,
+  "all_match": true,
+  "source_inventory": [
+    {
+      "path": ".claude-plugin/marketplace.json",
+      "bytes": 247,
+      "sha256": "80dbe631f2b5dd42f19421f8df0636d268aba7ecb3013f9c1fde428874b0c8f2",
+      "four_sides_match": true
+    },
+    {
+      "path": ".claude-plugin/plugin.json",
+      "bytes": 260,
+      "sha256": "29959dab0ac7ace9282fdfb1c3e43e2e6749b078087df2f0b1c6fe4913c706dd",
+      "four_sides_match": true
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 3438,
+      "sha256": "304331adf8d58b222040e8f5a601734fc4df684bf8e5346e446758d82526b2c5",
+      "four_sides_match": true
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 12836,
+      "sha256": "fa7891d497782745cc361ae0c002c8b744848b2510f9a7189a412835d5c4069e",
+      "four_sides_match": true
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11340,
+      "sha256": "e915b4040942f018b4e1086f236e9ef4a56181cdfe02c484d277f4389ba66018",
+      "four_sides_match": true
+    },
+    {
+      "path": "MANIFEST.in",
+      "bytes": 454,
+      "sha256": "ea7cab38c8603a0d04fd979650f63f395bd5793ed4bcf7462f6d1f1bc4170a13",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/__init__.py",
+      "bytes": 35,
+      "sha256": "5384bfdb2df380b6557cc7a71d16891415bccaa87699406e236f752c6415389f",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/_records.py",
+      "bytes": 10852,
+      "sha256": "364eba7bb5e9f3af148a4b42d48b3fe508786fbb429d927e9680f91c83fc1e97",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/_release.py",
+      "bytes": 27390,
+      "sha256": "b738bd29977c0914daad6c60bdf083d95db1f07682b203fa7b3eb07561615b20",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/_release_artifacts.py",
+      "bytes": 15304,
+      "sha256": "9c2595957381767fa93f3ae5c31ecd3b66083ad0745cbb3aa17b4537beb87eb8",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/_testing.py",
+      "bytes": 1820,
+      "sha256": "5002d2e4cf1c2513b45354b3725fc4ad3382eb60ad4f2cb56585f86f975d19c6",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/build_vendor.py",
+      "bytes": 4981,
+      "sha256": "ab9acf6f5ed8ce76b125d946fa62da67a75a9239df44b39460b855f2b171e3d7",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/check.py",
+      "bytes": 3969,
+      "sha256": "bc6065abe3f2554a6c5aa2aa13b7399004e4a8426abeacc920a1a61947515da6",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/check_installation.py",
+      "bytes": 7092,
+      "sha256": "05a42259ec0145879bfdc4c73015fb6d665dfbae3adb6a9686cd921fb199cf91",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/check_model_profile.py",
+      "bytes": 8368,
+      "sha256": "04fd156424f0ebd849f3f00cfa30ce2b9d3852b7671467f0e06c4756031c5cd2",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/check_process_assets.py",
+      "bytes": 6147,
+      "sha256": "b051f7d9757bee203b461d6fcc5ee14440792fa2d1eec073e132756898217c92",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/check_process_plan_evidence.py",
+      "bytes": 11137,
+      "sha256": "ae7bf04cf079e1bae5c2d6d3b9a1e2af30b1e78b792cc7ad1b48219c4c1d70b5",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/check_review_preparation.py",
+      "bytes": 11079,
+      "sha256": "4a048fa2f32a34d0725c6425b8d1dcf7aba6387e5ddfc347398b39272dd6da78",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/check_validation_handoff.py",
+      "bytes": 6041,
+      "sha256": "51a9c810db13ba8646f1eba6eaddf9f078912698db37e9b67e280ff00d1628a5",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/check_vendor.py",
+      "bytes": 3333,
+      "sha256": "20eb85eeb71ac6f8c17703e0ca5ac8439e37f5a43b81eabd728776d12f85c214",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/check_work_program.py",
+      "bytes": 3472,
+      "sha256": "8e961dbcbf9c96d82dcbdc61035f86a7bfc00d9b62bcf011ca6f61bbb00e2a3f",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/dependency-profiles.toml",
+      "bytes": 1192,
+      "sha256": "2bc3bcf73db661f67a1da13b7cd7cb3006df949b7f0cff0f80fccbc224e92da7",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/diagnose_postrelease.py",
+      "bytes": 9605,
+      "sha256": "138853896929d40a4c93d017abbb3661f34b2034755a66c16dfeb044cadbc1e8",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/evaluate_learning.py",
+      "bytes": 9757,
+      "sha256": "6ac4b819e1089976bd4deeaa87a722e2b217ed5170a8abf76f41213d326b32f8",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/evaluate_retrieval.py",
+      "bytes": 14660,
+      "sha256": "a27136f97a1c9f0ca5d5671dc59a6ae56b3644a05e95b34cda52782809c32839",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/evidence.py",
+      "bytes": 13492,
+      "sha256": "42057e3b91dc64ae719669d6269c3fbda3dbd32dc029f597a7419eae53d934b4",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/evidence.schema.json",
+      "bytes": 3030,
+      "sha256": "fd9d79c4ca9628ac1bfbf433401b5a35dd787e535d41a7648667cc968313635c",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/lock-provenance.json",
+      "bytes": 1061,
+      "sha256": "36b78510e538139c260e4ff53dd1031c61249371d24d28613a27a2e62bd752fe",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/lock_dependencies.py",
+      "bytes": 44132,
+      "sha256": "27346a4be9450eb45747875c7faab9360fb59dadc048add6ba2348c4579d55e1",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/measure_resources.py",
+      "bytes": 13932,
+      "sha256": "06f1ec98c5c7bf42a4d5e8f73adfa85f19f7f424a52f27aa1c1012774ec844c7",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/model_profiles/fastembed-0.9.1/consumer_manifest.json",
+      "bytes": 1143,
+      "sha256": "8054a1f657c99c1ea9dd54070237cfd2990720c1bb76d638c3fa50abf86ec02d",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/model_profiles/fastembed-0.9.1/fastembed/common/preprocessor_utils.py",
+      "bytes": 6476,
+      "sha256": "9961a4ca6ef2b0f29425df3b9cbf7f4d82a1d6534c2b363eac8af589a07b4f8f",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/model_profiles/fastembed-0.9.1/fastembed/text/pooled_embedding.py",
+      "bytes": 4984,
+      "sha256": "dbe109d19a65091ad76ebfb48d394f5a9f1bbd158408bbc6ca48e40dea335da9",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/model_profiles/multilingual-e5-large.api.json",
+      "bytes": 2656,
+      "sha256": "0b18ef7f737b38e01df4643a324cc1c8c8ab1c875b538cc4456e5b04a08b2c78",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/model_profiles/multilingual-e5-large.json",
+      "bytes": 1661,
+      "sha256": "d9aa1893a320c0c1bbd665b541f6e725ebedd7397a79de33a74ae26861044b20",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/notes.py",
+      "bytes": 12087,
+      "sha256": "4628b36aadfa8a1223e43f65faf7578b608f9ae5f21c39ebc62afc7b902381e7",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/package_skill.py",
+      "bytes": 2146,
+      "sha256": "cdd72806ea62db5764e6b5ac4e8e6a61ee75d6e6b9c92a9b367d6b6e0989c7c4",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/release.py",
+      "bytes": 2121,
+      "sha256": "7e7716028c43ef2c36865e02e09dc21e35c611807de261fdc3a9bcca86f42af4",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/retrieval_eval/af-behavior-v1.json",
+      "bytes": 3161,
+      "sha256": "654d3742bb35272693967e6f8d3c3688dc7026149c4c56cf99b1c4ed9eaeef6e",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/retrieval_eval/af-retrieval-v1.json",
+      "bytes": 13920,
+      "sha256": "82b953261a318a9a554502ef54d45fd925f3bca3702c7b6e624b6975b7467376",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/run_tests.py",
+      "bytes": 545,
+      "sha256": "e19a5521214e1da3809b614d4c0cae094c796a6e1a8c5f15ad6d307d6d869f8c",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/runtime_snapshots/attrs-26.1.0.source",
+      "bytes": 11038,
+      "sha256": "a882bf941fb4a0bb748d0194df544121cc130f5fb15a710ab6b804c17d2899b7",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/runtime_snapshots/filelock-4.2.6.source",
+      "bytes": 4047,
+      "sha256": "b41fd205f9a016c5da0e3f3576106bbc0077fd0027702977549e0a7bf9d99922",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/runtime_snapshots/jsonpointer-3.6.source",
+      "bytes": 4688,
+      "sha256": "4e455ab677f9b1d0bfb68b3360cdf17ef8b93deab78dd51d368a076f2d16a121",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/runtime_snapshots/jsonschema-4.26.0.source",
+      "bytes": 9468,
+      "sha256": "d0c9ccdfa30c3cdc57b048c2be21123dfb0c2f4d6bef2e8324dcb4eac985cfcf",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/runtime_snapshots/jsonschema-specifications-2025.9.1.source",
+      "bytes": 5037,
+      "sha256": "91810d8f79384375ad0c0cf631e06903e2790b030d3fad2f1ad657b20ddd839e",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/runtime_snapshots/manifest.json",
+      "bytes": 2662,
+      "sha256": "4c4ed159bdedfb6f9a7cc6382cf299151fee4fdf9159f84123c8d49145c9cefe",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/runtime_snapshots/packaging-26.3.source",
+      "bytes": 5748,
+      "sha256": "4f190d2f0b312b3086058cee64ab4333bf3ce67fb78b4c2bdb43899049b29f4d",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/runtime_snapshots/pathvalidate-3.3.1.source",
+      "bytes": 15033,
+      "sha256": "b144b6d54a2465dba1651d9cfd12eb65400b2b67081926336d9b9e933b7c3d0e",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/runtime_snapshots/referencing-0.37.0.source",
+      "bytes": 4842,
+      "sha256": "a67968d8e03aa45e650fc2ff0d07796676db1a7841ce8e810bf2dba5af689464",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/runtime_snapshots/rpds-py-2026.9.1.source",
+      "bytes": 116828,
+      "sha256": "93808b9ff27aabe26d9a4f03b28422d1d05c3fb8716d88f3826e7ddf4b0b258b",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/runtime_snapshots/typing-extensions-4.16.0.source",
+      "bytes": 5631,
+      "sha256": "2140da00d62dde967f52d0be0ae28444f1d6a3fe603f52c83c23988c32122d5a",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/runtime_snapshots/waitress-3.0.2.source",
+      "bytes": 7876,
+      "sha256": "4d3aa52e4db9f141305b2336b4e58d8d1626e9a530c0237a8a71a02da184b89c",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search-requirements.in",
+      "bytes": 984,
+      "sha256": "4b4d5efa03d11ba71d9843f7649b4a9caedcec8cd1b08b21a434930bde803bf3",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/annotated-types-0.8.0.source",
+      "bytes": 17411,
+      "sha256": "a6e8e5b10c8fd2f596bba53e015cd37f6279fb5cec26ce0c5e9968625be4fefa",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/anyio-4.16.0.source",
+      "bytes": 6904,
+      "sha256": "0ea1314e4706d64fe828b76006f7c790b193979f9fb18c6ce416939a89fca1ff",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/certifi-2026.10.23.source",
+      "bytes": 4631,
+      "sha256": "546ce90e02c152f5ff565baca6bc2a8f43c355855f637756f49a0143e312bdb2",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/charset-normalizer-3.5.2.source",
+      "bytes": 202370,
+      "sha256": "9fda300857ae6a0486b4cd2d2fec7817ed2d45657249a6dfc0c2bbd1a44267b6",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/click-8.5.0.source",
+      "bytes": 4722,
+      "sha256": "4e36adc9b46f837e10ce801b7a478f9146fefdfb287292b7668fc64b1474e41d",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/colorama-0.4.6.source",
+      "bytes": 19759,
+      "sha256": "43fb351344384a44c2b7d7fff1c63496b89ac830aea714301525c1f3718addd1",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/deprecation-2.1.0.source",
+      "bytes": 6803,
+      "sha256": "a86184b8cfda6838017c5ace8c471ea0c4dff97de64abc5476b1f14156ce47fb",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/fastembed-0.9.1.source",
+      "bytes": 13280,
+      "sha256": "17953f6e9bd683fade11cebe66e400e6e8731bf9340d122d199690d5d38e6f79",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/filelock-4.2.6.source",
+      "bytes": 4047,
+      "sha256": "eef6a048275b7444d9cdeba395c3d04cec37030a62893307ec0a719aa211bb63",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/flatbuffers-25.12.19.source",
+      "bytes": 2562,
+      "sha256": "3800bcba3177624044bb53f06f4a588061c10034f93467a0d163549b0928045a",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/fsspec-2026.9.0.source",
+      "bytes": 11349,
+      "sha256": "4a93a853911936a59262f3ccc1a36a42cfbff106beec53d6e247d00f7a3aa1e9",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/h11-0.16.0.source",
+      "bytes": 10603,
+      "sha256": "97f4efb9cc00826f0408076983adc1a1e48e8f2cabf403aaf250f724e081440d",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/hf-xet-1.8.0.source",
+      "bytes": 19855,
+      "sha256": "80b2cd269ee7e7907b0565cb2c89733eab049f5263dfaffca608bf6965f0d075",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/httpcore-1.0.9.source",
+      "bytes": 24057,
+      "sha256": "e26eca5c3d288fe9e6446af9bcbca1038ba688629d5c8a2886c47d74718d87a2",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/httpx-0.28.1.source",
+      "bytes": 9117,
+      "sha256": "293bfab7bf587fcd0825f1bd8eed8e6303285ba14801b15659853827cbe30796",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/huggingface-hub-1.33.0.source",
+      "bytes": 17456,
+      "sha256": "cbb5c8feeaa6e5bb95c5dd4c95cb8e0277c7279892476bde6c3dad53e1beefca",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/idna-3.20.source",
+      "bytes": 9180,
+      "sha256": "e7cbd26e23ce60f6cb3a151d2adf3b1b087bb8f10ac2d9d6db70fdccbf3bb041",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/lance-namespace-0.13.0.source",
+      "bytes": 3919,
+      "sha256": "02d945f018e32bc3547032f4e5f9824cfcd357a08a0ad11d99fb6f32bba3653b",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/lance-namespace-urllib3-client-0.13.0.source",
+      "bytes": 34713,
+      "sha256": "2777405f7405553811713b7c36a03fb5fa6ddfae1c1c4eb4792fbf44a67b8ce3",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/lancedb-0.41.0.source",
+      "bytes": 14907,
+      "sha256": "91e4ed8cd925aca2f83bbbbbc4da7d3849ab54351136b65b01abc3f5f6ff2848",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/loguru-0.7.3.source",
+      "bytes": 24929,
+      "sha256": "ee7b27c01867c9a870e3f432f1fce5a5c3baaccacd0d66e347b733e81f5b2045",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/manifest.json",
+      "bytes": 9692,
+      "sha256": "0a59965677e76022adca3207de14b24555db0069b4b046699216d5eb0fe74a35",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/mmh3-5.3.1.source",
+      "bytes": 153193,
+      "sha256": "200956b1df56ac105d6869c1a4870cf57ce36465b0488efd4bc8cadf2fb60a0e",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/numpy-2.5.4.source",
+      "bytes": 63184,
+      "sha256": "3d5ab646290a0954f48ca6139bccb402377e54165b064b567d50c1106ce5678f",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/onnxruntime-1.31.1.source",
+      "bytes": 26865,
+      "sha256": "b97e9ff4899fa15e3850ee02831d93ca55710e7a09b16098096ef27d0c3b49cf",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/packaging-26.3.source",
+      "bytes": 5748,
+      "sha256": "4f190d2f0b312b3086058cee64ab4333bf3ce67fb78b4c2bdb43899049b29f4d",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/pillow-13.0.0.source",
+      "bytes": 80892,
+      "sha256": "183d4151cbc909acf39d4d5d48469d6bc66d5516e7f506854241839d0611b69e",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/protobuf-7.36.2.source",
+      "bytes": 7940,
+      "sha256": "090d6bb0e21b26299221770a798ec48c5d45dc4d71a374b44b5e0e7c3a7c47f1",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/py-rust-stemmers-0.1.8.source",
+      "bytes": 52825,
+      "sha256": "3996205edda29aa97b3e18dd487af1924c1bfd7c380c54206b15483cb63192c2",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/pyarrow-26.0.0.source",
+      "bytes": 46586,
+      "sha256": "820e0086a99265aeb261219e687d72eae106dba6290a66683315b4fe85276be5",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/pydantic-2.14.2.source",
+      "bytes": 141090,
+      "sha256": "752f55c1d193bf51db156f3a72040605b80f6edfef7c530a0fa45382ff3e6cca",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/pydantic-core-2.50.2.source",
+      "bytes": 131770,
+      "sha256": "47d8d66946499711fad9e5610aa1ee7651a630185f395659483cc03ba7624a5b",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/python-dateutil-4.0.0.source",
+      "bytes": 9677,
+      "sha256": "b13eb57b123adf7f9268e59818dd21bd119d1c55e0f3a2bcceb7057e37c36436",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/pyyaml-6.0.3.source",
+      "bytes": 66402,
+      "sha256": "c3f35597bc2f08cc990c2a5fe57bef6687b3a3d7c61d8b0ba4cc067777eb1def",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/requests-2.34.2.source",
+      "bytes": 6811,
+      "sha256": "8622e50ffd295ed759ec793f2a009172a4ed0204bbc5e948de23111bc3d2aeae",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/tokenizers-0.23.3.source",
+      "bytes": 31436,
+      "sha256": "c08480d45857e1c4d1174f000a98e74f542a875d07130d19b9c500090214487e",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/tqdm-4.70.1.source",
+      "bytes": 60697,
+      "sha256": "0589819a1bc3437c8f215d95f3f64ff24d602dc6a62598eb8d2e420c8e6a0b25",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/typing-extensions-4.16.0.source",
+      "bytes": 5631,
+      "sha256": "2140da00d62dde967f52d0be0ae28444f1d6a3fe603f52c83c23988c32122d5a",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/typing-inspection-0.4.4.source",
+      "bytes": 4629,
+      "sha256": "0605416f2f37f2df04e45360cf5ce4ca5eeca6d414bb6ddb1ec5a9893c62ac30",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/tzdata-2026.6.source",
+      "bytes": 3613,
+      "sha256": "82888ae1ccdc2ed984ce983353520631122c4504e5af2dc40b8eddf8398206a0",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/urllib3-2.8.0.source",
+      "bytes": 9510,
+      "sha256": "5315e7401db3cacccd0c2ce5daf81f752a9cc3614b18c37f2b79930b7159ce2f",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/search_snapshots/win32-setctime-1.2.1.source",
+      "bytes": 4736,
+      "sha256": "d26a88dcabea72f06b3f9d296f89655fd5d5d77a59b334421e7847c6a4f9d263",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/smoke_task.py",
+      "bytes": 7076,
+      "sha256": "f61c3218ccea3d80e714e2d3e79e2e65afde7315a4e4105cbb2034204e88c16a",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/sync_metadata.py",
+      "bytes": 3426,
+      "sha256": "6a5a8032990a31f8e28a5fe1f9e889af33005564c933b55cf97a7d6c863b81d7",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/tests/__init__.py",
+      "bytes": 35,
+      "sha256": "5384bfdb2df380b6557cc7a71d16891415bccaa87699406e236f752c6415389f",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/tests/test_continuity.py",
+      "bytes": 13025,
+      "sha256": "0f376b73eab389930ee15e11f9a6f20b152c60d9a17b6493b7e800a0ce90e7ca",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/tests/test_dependency_lock.py",
+      "bytes": 21906,
+      "sha256": "671da8070355ee5313264b933eef030845545efea2b3451f8777a8c65a0767c4",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/tests/test_diagnostic_capture.py",
+      "bytes": 4975,
+      "sha256": "1d5f1647643697aedd4259ca3b60ecf6a89a8c6442e3fdba5138664b8d076a20",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/tests/test_metadata.py",
+      "bytes": 4973,
+      "sha256": "7fd9500b8c8109a049a125355e2691f140420f0daae356a995b6cd9e95f3f5cf",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/tests/test_model_profile.py",
+      "bytes": 5966,
+      "sha256": "ba08d10858de2eaebf83abe807d2fbe9973ddb06c5be62836a29faff13881a15",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/tests/test_package_skill.py",
+      "bytes": 5785,
+      "sha256": "1816025b905f3a6dc659a078517a6b1833a5d48fe03d36efcc01fa4a5d88c60c",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/tests/test_process_workflow.py",
+      "bytes": 11835,
+      "sha256": "0c8087385b286169e8b682d399c4594d941110548850a4eaa3dc03477efd4eef",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/tests/test_release_verification.py",
+      "bytes": 13153,
+      "sha256": "f4e65991f00044d6f307e2aa1d3b75a1a89357a029513d5febc11a33f7422057",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/tests/test_review_baseline.py",
+      "bytes": 1031,
+      "sha256": "0d5de997f3c17d7f54f0e67f4eadce208064c65c9307ae3e69a0bdded264f787",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/tests/test_test_execution.py",
+      "bytes": 4629,
+      "sha256": "77709b79e68fcf85ba9c9aa1d6b3bad5be68e671cf37aa123c744b6cbbc14a2c",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/tests/test_validation_handoff.py",
+      "bytes": 3315,
+      "sha256": "54917bed01adaa6c09ffab9b96e05cb946b6dff63a6a1db606a4bb533a7c5087",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/tests/test_work_program.py",
+      "bytes": 2239,
+      "sha256": "47d0404c251ed266fcd0095d39cffe7f3b077d49e8dab553101cde5a57e4a48a",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/vendor/bagit-1.9.0/bagit-1.9.0+astrofairy.1-py3-none-any.whl",
+      "bytes": 35057,
+      "sha256": "3935bfcecc302823ed7204d37397f9eb167d6b526dd9a5cc9d7f429a7ff0ec80",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/vendor/bagit-1.9.0/bagit-1.9.0-py3-none-any.whl",
+      "bytes": 34677,
+      "sha256": "9a0a023f5012e567a99bf2714020c42f562fb550a9cd8d4ffe85cb2061f0a7b6",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/vendor/bagit-1.9.0/bagit-1.9.0.tar.gz",
+      "bytes": 23443,
+      "sha256": "9455006c2d1df88be95ec1fccabc5ea623389589ea4c85b3d85bd256f29d7656",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/vendor/bagit-1.9.0/manifest.json",
+      "bytes": 1712,
+      "sha256": "a632ad42d92ac521903709cabc78144c9b3e3ca6a2b4c0a2215caebbd35e1eaa",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/vendor/bagit-1.9.0/rfc8493-percent.patch",
+      "bytes": 1042,
+      "sha256": "b5c0b916ff75f931abf49ff62605ae200b9098af6c894090ce92775a898e1731",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/verify_model_recovery.py",
+      "bytes": 3878,
+      "sha256": "6b716c7d3b6fd09c9a90ba5530983cc9de538244684b7f48d484a497193d3541",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/verify_recovery.py",
+      "bytes": 8085,
+      "sha256": "e46615a3642806f74419ac39b2b23d125de798eab99a2f517295809bb5dfad57",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/viewer_sources/cytoscape-3.35.0.source",
+      "bytes": 5932,
+      "sha256": "4cc6298c7f26ff633f31e48d7013c82f67f21cc89e6d9bd28b652724da4a3a54",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/viewer_sources/cytoscape-3.35.0.tgz",
+      "bytes": 1406928,
+      "sha256": "058a81a7534777ea68dc737e9b77bd5b701e00acd9bee246245a576eeeac32e6",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/viewer_sources/manifest.json",
+      "bytes": 2435,
+      "sha256": "4e970d501e54a594700ffa86ddcd428590475d61480fa23be72a1effe6dbf0d3",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/viewer_sources/waitress-3.0.2-py3-none-any.whl",
+      "bytes": 56232,
+      "sha256": "c56d67fd6e87c2ee598b76abdd4e96cfad1f24cacdea5078d382b1f9d7b5ed2e",
+      "four_sides_match": true
+    },
+    {
+      "path": "dev/viewer_sources/waitress-3.0.2.source",
+      "bytes": 7876,
+      "sha256": "4d3aa52e4db9f141305b2336b4e58d8d1626e9a530c0237a8a71a02da184b89c",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/adr/0015-kernel-process-and-derived-views.md",
+      "bytes": 3771,
+      "sha256": "42ac0d59b33aa1cc9cd5c28431a5da8c1e7cd06adac3f3a630bdc037958caf92",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/adr/0016-unified-process-graph.md",
+      "bytes": 5161,
+      "sha256": "fb94fb914684cb9ff0d25c6f5405cb3a26795dfdca3e0d0414b9aa3dcb966f71",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/guides/architecture.md",
+      "bytes": 12171,
+      "sha256": "9dbaa5a66901e71abd2c49e07e2d0b14311321b33d0ca63ac830f9ec8707f73b",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/guides/operation.md",
+      "bytes": 24104,
+      "sha256": "f3256c29dbca56cdb24cdc796a5c20a1aaf24c34aaf8ec2942d2271b2befdbbb",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/guides/releasing.md",
+      "bytes": 7057,
+      "sha256": "093b3dd03e667360785c9dac860588bc7a0c56524bc83bc43a7c8e6182f2e8e4",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/guides/understanding-astrofairy.md",
+      "bytes": 39984,
+      "sha256": "53f8e78068ae7b63ad81135427cae7e37a646b3e26f2152335f2cab103a07102",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/README.md",
+      "bytes": 5121,
+      "sha256": "12cce91869307ef91216b7fc3d24548fddb9f8ac6492a07678f7b257610651b5",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/architecture.md",
+      "bytes": 22983,
+      "sha256": "aa10187d7f7260dfdb18d4481f7a64939f0673a39c3fddf3426f5d446a0efd4c",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/comparison.md",
+      "bytes": 8337,
+      "sha256": "501d754d83b81414e0542b786045e19c0d39964ab8e1602024fe05f982d58f24",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/consumers-and-verification.md",
+      "bytes": 10793,
+      "sha256": "5da19e6d1d4d6b6df838b9b158ceca78e3de253f15a90a4c8410c4bede3359b2",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/definitions.md",
+      "bytes": 9547,
+      "sha256": "38b7134fa73c6ff9e38bffab623d62f9bf78f7de73ff9d8abaec9af34aa89d26",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/limits.json",
+      "bytes": 1352,
+      "sha256": "063891ea638ac348f26a39b60aaf49e4cc74afbcb7b37f2a205db6ff27f7f099",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p3/worked-example.json",
+      "bytes": 13894,
+      "sha256": "9c6be6577eba1e604893985a286b6c0a913ebf94ca041e509b47ebf79c6b54e5",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/revisions.md",
+      "bytes": 7068,
+      "sha256": "70ee9ada9e28ecfea32579cc6c7cb99c51b7077aa72026a73061c6eabe47e432",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/README.md",
+      "bytes": 4803,
+      "sha256": "905df73c68f39d36e9c1b6570bbe883008a4f8cb43be3025ff5258aca4c71f4d",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/acceptance.md",
+      "bytes": 6303,
+      "sha256": "38672585c1dfe18305bdc3cb21a5fcbfcff3b5af72fb9c8314410ae76ecf4485",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/closure.md",
+      "bytes": 10630,
+      "sha256": "c7fa3f4a6c17614712a94d428d1d2d70ef3afa83583f69e8c805d9769086d23e",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p5/implementation-plan.md",
+      "bytes": 9755,
+      "sha256": "12513f210bf59bdca80177d2031619f23941f0e66d7d46ed022ffa868006f319",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence-v2/README.md",
+      "bytes": 4516,
+      "sha256": "b30c10ced5305365959fd528ca31dbf1992fc2a5e0a69cf5bdfa39c85e23ba90",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence-v2/execution-supply.json",
+      "bytes": 7590,
+      "sha256": "a91f31a293b569cc8a1893154f5425887127c6c4c1ad90ae9fc900fd9d04fdc4",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence-v2/execution-supply.md",
+      "bytes": 5840,
+      "sha256": "9ad0116e17d55969e90526fa863dd2332d1d266af523b76abea24cf53e4de29c",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence-v2/forward-coverage.json",
+      "bytes": 44702,
+      "sha256": "07e164d198172b0aef8cacd624f667d96769e194457b2ebe9b847eb3af6c57c0",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence-v2/forward-coverage.md",
+      "bytes": 4177,
+      "sha256": "4df7f2018420e281a8b426bf1f37ec4a19dc4b882810b0f1946e769b84c27a65",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence-v2/interfaces.json",
+      "bytes": 146098,
+      "sha256": "f61a2be01789e5118aef58af41416a1a9e6126791777fa6d05c5da843b3b48c4",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence-v2/interfaces.md",
+      "bytes": 14562,
+      "sha256": "4f4b597663a5a6faeab28cece687f455e1e3e508a345f7904c05ba6e7992a74f",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence-v2/obligations.json",
+      "bytes": 13188,
+      "sha256": "84dc384587a6809fe8d83254b4516e406b726b7ac555494380c5d9facf2a054b",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence-v2/obligations.md",
+      "bytes": 5133,
+      "sha256": "4c752b05aee9fd4308484d7b821c4c45e6bc54c213dd090125af9b2be2df25e8",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence-v2/reverse-anchors.json",
+      "bytes": 31192,
+      "sha256": "323a9178c408746a61b04ec53bf8706f70760695fa6a408706a111c74593ead8",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence-v2/reverse-anchors.md",
+      "bytes": 2747,
+      "sha256": "7a0b4c866c777a57c9a14ef952cea0690e97ee2c604e133937331f5e06235156",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/convergence-v2/task.md",
+      "bytes": 4598,
+      "sha256": "b2e1e43ed8541a57c7802e047f569e3d5253de2c0c60a5e726fade74ac634af2",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/executor-load.json",
+      "bytes": 2862,
+      "sha256": "2e5f2174624ab62d9196e7483c21fff6d432ee7f09615441ac2395f0b4eab986",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/README.md",
+      "bytes": 9021,
+      "sha256": "36cd21cbfc4c0bda350e3a7b0e304c6a7595f51a04133e830db19c5d62a107b4",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+      "bytes": 6436,
+      "sha256": "1385aa3fa59bf4e2cb36563cb1d771641f5f78e8c3a732b26ca76792acc6b652",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+      "bytes": 5969,
+      "sha256": "d5984b28bbfde2a94b3064a7b5b13ca04c09892eec4a5879be6f586cef8a70af",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+      "bytes": 6568,
+      "sha256": "24247d8e6af683a9fde42d0dca6e56ebb63dd10aba080a6a7c6ccf3b229c5a33",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+      "bytes": 5443,
+      "sha256": "9170d9467946fd0ce0a7cc93ebaacb3d9001871aafe6eeed345101763c89f8da",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+      "bytes": 5703,
+      "sha256": "fb428ef44bade1d2a0d62766fffd748dfd12798ad02b1d90f6b47082571911ea",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+      "bytes": 5913,
+      "sha256": "ce6e6c24784bbc1aad001295720d4aebaefafb846dbf56837914eb7131a969c6",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+      "bytes": 6348,
+      "sha256": "e2e84ecfe6b1425ab9d57bea25f0dce763cdb1299c26e24dc46dd2f4fb9f0ea9",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/command-fields.json",
+      "bytes": 7543,
+      "sha256": "a178825466b1d9c2f6e2aa179f3da6aac4c0eb63ec1a446f716d94af82952a63",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md",
+      "bytes": 27254,
+      "sha256": "7794cb0f5c093236c4c9f336c9766b833f86e3037901510d6d0bfab214fedb31",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/domain-fields.json",
+      "bytes": 23092,
+      "sha256": "b3ee5de42b5afe88bcd81762c783d1938a6376515f078276f37c5f73e01fb394",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/read-contract.json",
+      "bytes": 16772,
+      "sha256": "caafc7e8363fb4b988a7ece506c1fb14f94baf7196ab2862730b7d03f4bb0ae9",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/resources.json",
+      "bytes": 2777,
+      "sha256": "6a111eee9e5efc22bf1ebca10341687d7c4d9c33142a7f7316dc8ff6903df9ee",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/slice-index.json",
+      "bytes": 5475,
+      "sha256": "04da3c7ea64bb9bfa34dc41195839a30fa95eb51e3782960ba9cd542687fe019",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/test-tools.md",
+      "bytes": 3620,
+      "sha256": "27725ad9d4306dbb8f08716816f66845d9b41b48c86df77ea67a903b82899080",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-executor-load.json",
+      "bytes": 2371,
+      "sha256": "d418f44feb9f804c39a6ac8893cb405127ce4ae99e06f4da250bbfba50fe13f9",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-outputs.json",
+      "bytes": 15555,
+      "sha256": "63ff1faccba9ebc00895677094759d1168778aa265918840c080a6680ae846bb",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-traceability.json",
+      "bytes": 19451,
+      "sha256": "da55ff78a88b32f3467208749c92a8b17232bba94ba9f761ecbc64a6a6386144",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/plan-verifier-load.json",
+      "bytes": 5494,
+      "sha256": "460f2a6082218ba3db896de185bf6acaf403f182a0e4e1e956c8b4c9ef88f3af",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/recorder-load.json",
+      "bytes": 2766,
+      "sha256": "07356b2b9ba5b43707b26daa294ca995b0e5c18294b88102b207216c800c5dcf",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/role-appointment.json",
+      "bytes": 1245,
+      "sha256": "4dff04afaccb3437f1e9df705eeacee1ec8bb7f5fa748b3f4cfa58ee62ee41dc",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s0-verifier-recovery-load.json",
+      "bytes": 24050,
+      "sha256": "d8fe05b82666cbc3395b59dd2cfdc2032db9272d039a92cc1244a9baf9a8370c",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s2-gate-approval.json",
+      "bytes": 3019,
+      "sha256": "6c694bbf3a6ed177a2d59e7fd5f89fb3bb89b1351790393cdf19918a7c840452",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-component-current-load.json",
+      "bytes": 6425,
+      "sha256": "c2ad36b508850e00940cdd1da2e67e07b787467c5a6ab830fb2bc542cfe53a76",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-executor-load.json",
+      "bytes": 3861,
+      "sha256": "3cb8d5a9accf6f5a407d5d4f90b5ebad15606025d8e2b117824b15452174ab4b",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-freeze-input.py.source",
+      "bytes": 3696,
+      "sha256": "e3b00420ca1812a07f7ae3217fa68164999d906909f164b1d4ff3d35b0ef0307",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-loading-bindings.json",
+      "bytes": 19318,
+      "sha256": "32144ecab61b8b17f23f2630d2cb9f6f319d2eecef7b4e07032611d570510fc1",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-recorder-supply.json",
+      "bytes": 3654,
+      "sha256": "ffc2cb4e1abb5316249932a5eb92fb9f6e981756a37ccdcda3bda8f0caaed879",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-reference-bindings.json",
+      "bytes": 765,
+      "sha256": "f8723bc0fab3167d61c2fe6b021d9e7c5db262e546438d9be8365bf752b05d1e",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-regression-scope.json",
+      "bytes": 135797,
+      "sha256": "52b6344a1c2c211f4cdc8eefdbd56bdf0392912aa654c72607bae20091c6a1dd",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-review-task-r1-v2-supplement.md",
+      "bytes": 2394,
+      "sha256": "12ca437221d04bce49613c6371c10a82b0ef2706b0a3e79dbae12669b1f6ed84",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-review-task-r1.md",
+      "bytes": 4506,
+      "sha256": "d5911f6bab670f303ff91ca6a8a42e73e0ebccc55630bf2dcc522393852aac45",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-review-task-r2-v2-supplement.md",
+      "bytes": 3567,
+      "sha256": "4854439c56329f3b0f9da467752bbf3e887504b2f86981653a7cd71811b2daa5",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-review-task-r2-v3-supplement.md",
+      "bytes": 2855,
+      "sha256": "97fa87c5bdd3c18cb78803b5b819bd05e1bb0e84d1e2c2556e6c853b7463bc7e",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-review-task-r2-v4-supplement.md",
+      "bytes": 1350,
+      "sha256": "4562c14b9b6166d9d430f3fbdaf8c64ad0c2b53df07faf36fdc495d3d16cc1a5",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-review-task-r2-v5-supplement.md",
+      "bytes": 4038,
+      "sha256": "3de9d01b5c93b565e43c759bfdba4fe9c67bff586e6c04ce8944c1aae4931322",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-review-task-r2-v6-supplement.md",
+      "bytes": 2250,
+      "sha256": "4ced031e6f36fd75bb613e1f87ccea5b7d76e6f4dccd7c681b3869df50f3578d",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-review-task-r2.md",
+      "bytes": 4559,
+      "sha256": "e324c10cc35aaef47b8ce86b504fab88ca7b5958bd9916fd85a5b18d764b9579",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-source-delta-r1-v2.json",
+      "bytes": 1729,
+      "sha256": "e27e4c33f59bd986960982470304007d09e51493959713221f81e2d2bab5b92a",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-source-delta-r2-v2.json",
+      "bytes": 4035,
+      "sha256": "520e5759b14f331d189a7de0f74dc50ddb73abb170de88815eba56ba81c958b4",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-source-delta-r2-v3.json",
+      "bytes": 1735,
+      "sha256": "a88817d84eeaaa01096ce3927b1b944ebdbfd3ff9db7100cf47f3fb68350ff30",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-source-delta-r2-v4.json",
+      "bytes": 931,
+      "sha256": "67a9a4807ceaa7b97e0444c90ffeda66a1ce161839b3e123df8aba01054d31bd",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-source-delta-r2-v5.json",
+      "bytes": 4787,
+      "sha256": "d8ce2371e39f867a989af4800e8286b58a4105f7f889b3e8a22a939d3f941169",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-source-delta-r2-v6.json",
+      "bytes": 1790,
+      "sha256": "193600ce0df6a9ea6a6bfa722f244629d34a6f6de7272bd0b396cbf3545850d8",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-task.md",
+      "bytes": 2842,
+      "sha256": "3389e31fa5c8f2315181946f314f00c8160e9576a10578361e4833a539efe0e8",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-verifier-supply.json",
+      "bytes": 22453,
+      "sha256": "5c6a37d11cd1b596c41f34250e7f674fc5cd40c6898c26e9d05ad33a8601adcb",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/total-plan-v2.md",
+      "bytes": 22034,
+      "sha256": "b07655bd38bdb3c607028dd4172ad46fcc68bd9e6c98c828d450603b52c71216",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/verifier-load.json",
+      "bytes": 3272,
+      "sha256": "c15fa20d0a6d8dbabd77e947cd91b27a78df67985490e7a598398214ad52de6d",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v7/snapshots/243-_contracts.py.source",
+      "bytes": 29339,
+      "sha256": "6ed1145b99ab78f9e552f194aab49c1d97d83bf1b8cc6c0fbc4184314d623b6f",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v7/snapshots/249-_graph.py.source",
+      "bytes": 76342,
+      "sha256": "4e2e97bcbc406286b86ef6fdd9fe50edb1bf12e24108c2edeaa48a8bfa29d229",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v7/snapshots/252-_limits.py.source",
+      "bytes": 12821,
+      "sha256": "626d07f01dbe4266e99964a176b5688e0a398decd8a4e3ee9d7a5deb4361b6c0",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v7/snapshots/260-_store.py.source",
+      "bytes": 35570,
+      "sha256": "40637b9b1a01d42f40913e97fb611f67c1fd6dcc9d47350713e9b7fcea988792",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-original-value-_kernel.py.source",
+      "bytes": 23773,
+      "sha256": "4c227f32b64226838078efe990b70d05769448cc9d41c386fa7d94b280d6ab42",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-original-value-_runtime.py.source",
+      "bytes": 67868,
+      "sha256": "48f57619552eba4bf79a9146a0af3784d6b49bf32d2e72e8dae0b5b2f32d587a",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/000-architecture.md.source",
+      "bytes": 11693,
+      "sha256": "d5f276391bc583552a16640f65d451944c2164385b0af2b1c666c8fa150b7962",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/001-operation.md.source",
+      "bytes": 22248,
+      "sha256": "766bea8dbf2c699bbcc1fb16f2ab561cf16cd92e5a7272702097652eb4e6fd00",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/002-S3.md.source",
+      "bytes": 5443,
+      "sha256": "9170d9467946fd0ce0a7cc93ebaacb3d9001871aafe6eeed345101763c89f8da",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/003-S4.md.source",
+      "bytes": 5703,
+      "sha256": "fb428ef44bade1d2a0d62766fffd748dfd12798ad02b1d90f6b47082571911ea",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/004-command-fields.json.source",
+      "bytes": 7543,
+      "sha256": "a178825466b1d9c2f6e2aa179f3da6aac4c0eb63ec1a446f716d94af82952a63",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/005-contracts.md.source",
+      "bytes": 27254,
+      "sha256": "7794cb0f5c093236c4c9f336c9766b833f86e3037901510d6d0bfab214fedb31",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/006-domain-fields.json.source",
+      "bytes": 23092,
+      "sha256": "b3ee5de42b5afe88bcd81762c783d1938a6376515f078276f37c5f73e01fb394",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/007-read-contract.json.source",
+      "bytes": 16772,
+      "sha256": "caafc7e8363fb4b988a7ece506c1fb14f94baf7196ab2862730b7d03f4bb0ae9",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/008-resources.json.source",
+      "bytes": 2777,
+      "sha256": "6a111eee9e5efc22bf1ebca10341687d7c4d9c33142a7f7316dc8ff6903df9ee",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/009-governance.toml.source",
+      "bytes": 1291,
+      "sha256": "e665768b8e7f45a6963b0776c992c18d453575152490b0fb3f0073e1b44ec85d",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/010-SKILL.md.source",
+      "bytes": 17724,
+      "sha256": "e43cb3d5541e684c242b2f7e8709c0ca0a5339846e650cacb4143cb66e4543d5",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/011-__init__.py.source",
+      "bytes": 418,
+      "sha256": "f43916989e82d6e34d21c6b7790c32fdd3e78d44169894d69efd44942763a1df",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/012-__main__.py.source",
+      "bytes": 95,
+      "sha256": "db51a12d73fb365cc546905883ebbae3607a0a4aa31c5a31840e487dc8892b57",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/013-_capabilities.py.source",
+      "bytes": 19305,
+      "sha256": "d3e9a877ef441a309f747eae30fda11774fa8c2336c806cb48cae023b175cddf",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/014-_cli.py.source",
+      "bytes": 15366,
+      "sha256": "bb3614342a7c8e95023035502e3f2d96fa707c5cea8e43f8296607543c62fbdf",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/015-_contracts.py.source",
+      "bytes": 29339,
+      "sha256": "6ed1145b99ab78f9e552f194aab49c1d97d83bf1b8cc6c0fbc4184314d623b6f",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/016-_delivery.py.source",
+      "bytes": 26193,
+      "sha256": "16030bbaecc36da6a007d358f36f2a268fbc8d279aab7388e5dd94c4737d01bc",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/017-_delivery_dependency.json.source",
+      "bytes": 161,
+      "sha256": "9baef1eb93f1e3509b9356cc2a52839c4a13aa159a83e69c3792993434f8342e",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/018-_dependency_manifest.json.source",
+      "bytes": 5991,
+      "sha256": "5c49d4e79c5aa7c130681345586ed803ea918d31f8d56883aacbc0d6a8be6043",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/019-_documents.py.source",
+      "bytes": 27352,
+      "sha256": "da9476aa8b7f8ab9b41988a11d57115e26e1d0dedd8b77b9522656d01fe62fba",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/020-_errors.py.source",
+      "bytes": 2374,
+      "sha256": "c394a10c081969338c0b2d07d861b9b9170f9600a6ecfe7b06b24fc8cc5bf486",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/021-_graph.py.source",
+      "bytes": 83079,
+      "sha256": "87c0dd4d1a9d8c694653cc5b910b003a993cdd261507888bdf5c213ff93161d9",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/022-_kernel.py.source",
+      "bytes": 32916,
+      "sha256": "26da65c85907e6034f7b9179882c0b2baecc618cdfac6f96a32559fc4391848d",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/023-_library.py.source",
+      "bytes": 4477,
+      "sha256": "99a6cfb556444c9588ea568ee7c89fd9f9aa65c695685d203e2b1180bb4131d9",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/024-_limits.py.source",
+      "bytes": 12821,
+      "sha256": "626d07f01dbe4266e99964a176b5688e0a398decd8a4e3ee9d7a5deb4361b6c0",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/025-_maintenance.py.source",
+      "bytes": 14790,
+      "sha256": "750e3346653d4e6f3ac647d8586e29e3d1a905928c069f5ddf6375d00680ea4c",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/026-_pagination.py.source",
+      "bytes": 1810,
+      "sha256": "d5e8abe14971390a856f6e82e73c66174b16168680bba45f3ed7e0a352d1d332",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/027-_paths.py.source",
+      "bytes": 3103,
+      "sha256": "2b44ab9bd032d5c3a30998c352e62848fd306005daf42f2ffe3e7a18edfc2f49",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/028-_presentation.py.source",
+      "bytes": 5271,
+      "sha256": "2967362f38478546ed0bd5ec45b6b3870d949576d0840dffd53f36850835602b",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/029-_process_model.json.source",
+      "bytes": 129091,
+      "sha256": "60f1c3cbcf99dec28109131745c862575b135c451a910df2c4657c7473ffd00f",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/030-_record_codecs.py.source",
+      "bytes": 1307,
+      "sha256": "83b0a5ea3844c3be2196077f6b1c619849944fbbc0347be5a7b0dd148a324280",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/031-_runtime.py.source",
+      "bytes": 11300,
+      "sha256": "0285729b094e343ef32846c408eb4199daa5573319408ac2dfdcd1c4847179bf",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/032-_search.py.source",
+      "bytes": 45863,
+      "sha256": "c01e017003ee7ce551d8125022198685838056f0b8dc17be0f86bfc1f38286a1",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/033-_store.py.source",
+      "bytes": 36712,
+      "sha256": "d79320a10a2a6dfd7a64fbd494c1540d3c913407450d9c9c6e4e6de2e2ddacc8",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/034-_task_commands.py.source",
+      "bytes": 20197,
+      "sha256": "084409ee43d74e0248c6d1efe2e91e881b430910be9f31befd3f83da4f5b6721",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/035-_task_delivery.py.source",
+      "bytes": 6415,
+      "sha256": "698f0c898e88b60aba5b0b9f468512a0af8f11449c088624a73bf02eaeaf292a",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/036-_task_graph.py.source",
+      "bytes": 6561,
+      "sha256": "97de4a4b50fab29c43e02be7ed2120cb6bb6dd26f23ced1bfef1e9cff49b9ce5",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/037-_task_input.py.source",
+      "bytes": 1784,
+      "sha256": "6132a3c0469e6dced993fdf1caa6469957a0fbbbc240f37172c18f1d91c42ab6",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/038-_task_presentation.py.source",
+      "bytes": 18852,
+      "sha256": "931632ff9e5f1a539aede3cdc140323d9f1935a7cc0a98880f1fd910528f7aad",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/039-_task_work.py.source",
+      "bytes": 30768,
+      "sha256": "956cbf8f8c4542bb4c3201a2257797890869800ad2ee50abb75691156adfa048",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/040-_version.py.source",
+      "bytes": 60,
+      "sha256": "fa8b6e27d39faefa4e561a8181ade431abdaa71c29c613ab26ee30e8e2f69715",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/041-__init__.py.source",
+      "bytes": 35,
+      "sha256": "5384bfdb2df380b6557cc7a71d16891415bccaa87699406e236f752c6415389f",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/042-_process_support.py.source",
+      "bytes": 8880,
+      "sha256": "1c2b9450b1850c7a4378670276b79f5f5f211f8f86dd6560c21a15062ab1347e",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/043-_process_task_support.py.source",
+      "bytes": 2481,
+      "sha256": "03dc23562754d078298a83089049d885af0dd0a48e5e6db4a937084dff5f50d6",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/044-_support.py.source",
+      "bytes": 12598,
+      "sha256": "dedb1f4f6845d37b48da7a00d6f1ec4d13c519ca6d643571c15e2ad13667387a",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/045-test_admission.py.source",
+      "bytes": 7195,
+      "sha256": "284f341e8a599efdccea522e7e006b9be0b6697b21236b98dfa2c64e5b48cef9",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/046-test_available_actions.py.source",
+      "bytes": 8198,
+      "sha256": "5214dfdf8057daddffdccc515517f118a451f7d99ff1c3bc472eed5451d379e1",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/047-test_bag_delivery.py.source",
+      "bytes": 12926,
+      "sha256": "e5c98ea09bc3cc4866a7471f7e92b8396bf249a8586409f47931f072d95e967d",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/048-test_cli.py.source",
+      "bytes": 6262,
+      "sha256": "ec395620b9c8cfcab3c9ca9bdc3f5adb07748619c95727c5dc0cef3c596a51f7",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/049-test_delivery_boundaries.py.source",
+      "bytes": 8086,
+      "sha256": "8fc8f1653c24dc9a143261690d68f95088e49d2bb94bd9a2ef301b576f800c7d",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/050-test_delivery_hardening.py.source",
+      "bytes": 37687,
+      "sha256": "8fceb0fe4a5baa173dfda1bb247618d24649b3f96b8ad59e833fd45c171cac5f",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/051-test_delivery_native_io.py.source",
+      "bytes": 5889,
+      "sha256": "071d0fbc0cf4d87a3b1102888c1c212094b17fc69601aa6ea4a5679ff42d4447",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/052-test_delivery_recovery.py.source",
+      "bytes": 20461,
+      "sha256": "c09bb1e3cda7396048f8c84bf2257bad983c1e707394f1952a7d440e70c4729d",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/053-test_documents.py.source",
+      "bytes": 12666,
+      "sha256": "fced51d38427e5ca5ba1dba00d80e5cd3e546a3ca2b1b503975495511a45b423",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/054-test_fairy_stage_packets.py.source",
+      "bytes": 10819,
+      "sha256": "5af1786dd9a4b37b063a0c32cb133bac4855f6a78eb1b83c076765515e7587aa",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/055-test_initial_agreement.py.source",
+      "bytes": 4900,
+      "sha256": "01ae22db117bf00b9c7e5dd213a483b5e3bb93a00f0bcd2cdfc9860e9366ccd6",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/056-test_learning_admission.py.source",
+      "bytes": 7220,
+      "sha256": "338f7b50fdf87c63218834e18f048bd509102cf959b83d5233f28e4f34750c56",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/057-test_library.py.source",
+      "bytes": 7299,
+      "sha256": "ab98a95ea831b1aaaabeacc19405f876be3e049560c99761a49cfd1774e68af7",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/058-test_maintenance.py.source",
+      "bytes": 19521,
+      "sha256": "37666da8ccc7168f47f46e8c47bdf09c2c0b36461a431330ebe3bb5ce1eca1af",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/059-test_member_snapshot_contracts.py.source",
+      "bytes": 19542,
+      "sha256": "eca075320bc33e9a091ee6f6e1c912c2b5d77475ff4abfc03773143e7e4bce81",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/060-test_model_recovery.py.source",
+      "bytes": 7526,
+      "sha256": "0bee463c727df7d5f50fb56cd03637d7dab466ce67011cee0c40fb6b4bdf2028",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/061-test_presentation.py.source",
+      "bytes": 15180,
+      "sha256": "cffca3f11fdac03124281be772ac25e460795ae152c4442fa30a15afa2824c22",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/062-test_process_codecs.py.source",
+      "bytes": 3516,
+      "sha256": "e39146429cba0f668cacbaa50b9e1e50dee505e6e3adb98b4be6be77f4087f6d",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/063-test_process_contracts.py.source",
+      "bytes": 21425,
+      "sha256": "141a945bdea7ec08bead70010f60ba0eb7b4ff132a2908ee4c18c6f85f9dcffd",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/064-test_process_graph.py.source",
+      "bytes": 20719,
+      "sha256": "f73502d210130474474f72db44ffa8dba968363585e34a58b4deb3e1d26a7803",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/065-test_process_graph_read.py.source",
+      "bytes": 31732,
+      "sha256": "0a89a31e910d741e43fdf7cd58d8cc48b1f06136392aa9d184bd74577f8b5e2e",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/066-test_process_interaction.py.source",
+      "bytes": 5438,
+      "sha256": "2ee93670bf88d154e6a2bc4a6ae32e14c6bb28fa9d867dd287eab2d14e16b6ac",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/067-test_process_plan.py.source",
+      "bytes": 6501,
+      "sha256": "0da423f398c4c689e632aec019c4c54245480c798e692eba237d5e4456c9b3b4",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/068-test_process_validation.py.source",
+      "bytes": 2519,
+      "sha256": "b8b7792be6b9c839426f9dbd070c274400d9777e6d047067ad8152cf3de3d2cb",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/069-test_process_work.py.source",
+      "bytes": 10172,
+      "sha256": "a02ab2de3919e01ffb961636246e05c927b1098d6c9433377b6864262f0032db",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/070-test_receipt_golden.py.source",
+      "bytes": 3280,
+      "sha256": "fc4cc003ad9936506cea321f3f859d84a0088995eac9e764018b1bf970c1e9e4",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/071-test_reconciliation.py.source",
+      "bytes": 17258,
+      "sha256": "9753b4c8f98a5954a313c987e752f176517c042504d000f5323346ca7e2287ce",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/072-test_resource_limits.py.source",
+      "bytes": 3307,
+      "sha256": "da635677d346c4dec17c510f9fd7950ddca1c562c84d33dd1283b3a277806dd1",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/073-test_resource_policy.py.source",
+      "bytes": 10018,
+      "sha256": "35ec0cee60c99ff9afde20d65fad46efd7b1d5f118724dea35748f544fa3fb65",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/074-test_review_contracts.py.source",
+      "bytes": 11030,
+      "sha256": "976056738aa13f15b5abd27b0d188e77744b69b8ae677b2b56268366fddf2226",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/075-test_rework_contracts.py.source",
+      "bytes": 17750,
+      "sha256": "ecc1005e1f0a9928cbaca420604f6da8469d5f66b18657eeaa2d091e7f6f7f33",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/076-test_search_contracts.py.source",
+      "bytes": 11736,
+      "sha256": "7da8508707444b1928a23eca5eabede80a1fadb8d0c7f4041919db238a1b49db",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/077-test_search_preparation.py.source",
+      "bytes": 11232,
+      "sha256": "b980aa165a92edd5eec6cafe0625b357ec5b07ec2e8511b5705add2124975de6",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/078-test_sqlite_runtime.py.source",
+      "bytes": 5172,
+      "sha256": "97c75f6a0d72d8be3c7dcf4136c66375971b303446cca4218f96c6f2064c918b",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/079-test_storage_errors.py.source",
+      "bytes": 3859,
+      "sha256": "26790acc13e38945976d3d9834e39514c73d7832767f60fe31abf8fe368c85ae",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/080-test_store_admission.py.source",
+      "bytes": 4195,
+      "sha256": "95308dfc34c79482e72dfda82e80295c7db73ba8418c16e689201b2e7d5c45d6",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/081-test_tool_contracts.py.source",
+      "bytes": 20287,
+      "sha256": "ee3870bf5e5cb5981c61a6a2471033f7eaa73125b32e3484b0d77c39ef5a1240",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/082-test_workshop.py.source",
+      "bytes": 21028,
+      "sha256": "4cc2f024c18cd12bda8bdcd0bbf5de85358c68d83a8268756253cd20083965de",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-preimplementation/manifest.json",
+      "bytes": 20246,
+      "sha256": "8c8cc50b10dd0b04f1ab8c857e2a3bcb966f3820fbcb4051e0b34280c03ad6dc",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-review-input-r1/manifest.json",
+      "bytes": 102179,
+      "sha256": "d32af806ea78da3eb80a262c35ef6a8834b871920d3ecbcd5f0bbd643aeeac09",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r1/live-input-drift-01.json",
+      "bytes": 11106,
+      "sha256": "3c5d238deb86845e9276db30204268a2372dcc431d398455edbadcccacd28f06",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/F-EX-S3-01-open.json",
+      "bytes": 5654,
+      "sha256": "88d32bf93ef2c857302f3db7d1e85ad6c95364ca3a2454d774b3838d0bca32eb",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/compound-propose-failure-v4.json",
+      "bytes": 3397,
+      "sha256": "b87aa28b2d96151406ba8cf603bce2284e35ee3a92aae8f2c9504face15373f5",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/compound-propose-failure-v4.py.source",
+      "bytes": 3423,
+      "sha256": "f9fcaf08653e4ca7f7aaa0961295a4efccf968cd19309edfbd6a22a6549522ab",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v2/F-EX-S3-01-closure.json",
+      "bytes": 2111,
+      "sha256": "6eb787f7ed35dfaa9f0e7feed6f399f53bb99525de217527ad8a3d853e6be9c7",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v2/F-EX-S3-02-open.json",
+      "bytes": 8144,
+      "sha256": "444ee85c6259a49b1cc3d7072ed68a256e5494994ee2bfcc020b197b27efcd40",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v2/callback-control-boundary-v2.json",
+      "bytes": 5366,
+      "sha256": "0b7f7b977499df362d72aa2b52c70d7af664bd5588b83ac1fc2f179ae0645b1e",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v2/callback-control-boundary-v2.py.source",
+      "bytes": 3036,
+      "sha256": "d21b2429838a71cf46c4fe7998ee2ec9ed8e6b6cd276fe70d27bd49317204cd4",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v4/F-EX-S3-01-closure.json",
+      "bytes": 1349,
+      "sha256": "89a147f3c918f71ad1f563b13639dca632b67e55dd7c25b9546743e7b9d41eac",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v4/F-EX-S3-02-closure.json",
+      "bytes": 1374,
+      "sha256": "721d4b0a2a28dac4078219fe3d6bc499c7d026786ae852ba49258fcc01c140e4",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v4/F-EX-S3-03-open.json",
+      "bytes": 6733,
+      "sha256": "ec880ac6d0531d2348ab3624d9e869d90d853d0f389d828735bd552ad8f36e46",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v4/direct-validation-fallback.json",
+      "bytes": 4082,
+      "sha256": "42db9ee72ce80bbda4d551453b808810ae0785a9813128821a3cbb62c87dfaad",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v4/direct-validation-fallback.py.source",
+      "bytes": 3024,
+      "sha256": "b624921634642effdfa3394629ef47e7bfe4b663c5893ee490c75f2dbe01d2c9",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v5/F-EX-S3-01-closure.json",
+      "bytes": 1533,
+      "sha256": "262fd16330cf974f2717f6248fd8d1fad8730d9703bbaf6c31bd406e3dbd2ad1",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v5/F-EX-S3-02-closure.json",
+      "bytes": 1548,
+      "sha256": "754fab6bbb3b3e551c15145be6f1c4b3fbd295b0fbc25be508e33cd5b0e94028",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v5/F-EX-S3-03-closure.json",
+      "bytes": 1583,
+      "sha256": "d631bb076748f4501ea524041203b6c3d634b8405ed42261f88bc8839c7452d3",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v5/F-EX-S3-04-open.json",
+      "bytes": 8149,
+      "sha256": "89f44eac9c50d95cef763b91ef4f003b54ae4891313b0df18a1c17cf3737dead",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v5/context-call-reference-boundary.json",
+      "bytes": 5316,
+      "sha256": "f6d54d7484b4645b6a8600b96a24f745b274e814a6f33974866f09724e7ff41d",
+      "four_sides_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v5/context-call-reference-boundary.py.source",
+      "bytes": 2697,
+      "sha256": "6008cb32bb49dc4405b0e960ebe50deb3ae4226d5e578a8b344c08707e50b889",
+      "four_sides_match": true
+    },
+    {
+      "path": "governance.toml",
+      "bytes": 1593,
+      "sha256": "520e69363db685e454e88e554d926a47480d08b0d1ad8814ea5b2d6595f13e67",
+      "four_sides_match": true
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 3148,
+      "sha256": "7c468b05895852b06b693608ec0d3ee9ca77986d151aa13cb7cc5745e01da3a0",
+      "four_sides_match": true
+    },
+    {
+      "path": "requirements-dev.lock",
+      "bytes": 468,
+      "sha256": "d2a1324257b3e6bc79d2cbcb9c0898eb44f5d3439a690f84c41d66a47a0350ed",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/LICENSE",
+      "bytes": 11340,
+      "sha256": "e915b4040942f018b4e1086f236e9ef4a56181cdfe02c484d277f4389ba66018",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/SKILL.md",
+      "bytes": 17817,
+      "sha256": "ddf174c8a3289b733cdd54f7ad11c371cd1da6349836d9539aa4d2bc72ab4e37",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/agents/openai.yaml",
+      "bytes": 208,
+      "sha256": "e50be06f04b68ae63d392cb9dbcf1723908416316964a5993b3d9e33c4fc6471",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/references/host.md",
+      "bytes": 16968,
+      "sha256": "5d413f162aaefe3d9850f7d1a29bd1f29c7259fc72bf6985c78f9b108ec6b166",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/references/learning.md",
+      "bytes": 5497,
+      "sha256": "97c8d7eaf6c381e58dc482bd5212c1f264b3e24848ab42171bcaf2dc15c8032e",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/references/operation.md",
+      "bytes": 2208,
+      "sha256": "12cf450f9eb6a2c7b883324dfa39de0911c41df8a169759dd60b7524c27d4654",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/references/review.md",
+      "bytes": 5996,
+      "sha256": "ec93a684db80e35597c7f9369813303847db7cd14b952e0fd015d2976c8140e2",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/references/runtime.md",
+      "bytes": 6112,
+      "sha256": "23e6f5ce75891581b5c35ee5d569cd60062a04116050160f5817a15d90e17cb1",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/references/tools.md",
+      "bytes": 7100,
+      "sha256": "92e9d1625f5280cbf4b14834af392088d210cc437b5d0acc7a22875e1f9b2f95",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy.egg-info/PKG-INFO",
+      "bytes": 15367,
+      "sha256": "98574e590e7288e01220bda71c64404d31d3b660f8f27e6d5eac21487a042016",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy.egg-info/SOURCES.txt",
+      "bytes": 142953,
+      "sha256": "d78ad50d21641d98a8bbb9f1c426c6e319e0174c23f439f3038023e0e4f44c5a",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy.egg-info/dependency_links.txt",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy.egg-info/entry_points.txt",
+      "bytes": 52,
+      "sha256": "5dac551b4dcbdcb56a30187595ba6cf437e3c3dc2896840e1e57cf9c19eee28c",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy.egg-info/requires.txt",
+      "bytes": 218,
+      "sha256": "63d0a96eb947ac410cdac442463f1a7e820ce96593de613041d7453903dfbb62",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy.egg-info/top_level.txt",
+      "bytes": 11,
+      "sha256": "36bb8deb161e683d7805459b4df02ca463f52105586b45a7b37091b990e05081",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__init__.py",
+      "bytes": 418,
+      "sha256": "f43916989e82d6e34d21c6b7790c32fdd3e78d44169894d69efd44942763a1df",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__main__.py",
+      "bytes": 95,
+      "sha256": "db51a12d73fb365cc546905883ebbae3607a0a4aa31c5a31840e487dc8892b57",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_capabilities.py",
+      "bytes": 19437,
+      "sha256": "a92998f885087aff259ba348412de0f5e417c695732f4312fefa84c1b2078c81",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_cli.py",
+      "bytes": 17680,
+      "sha256": "c03347fa4f8a0be62d764a5881bdc6ee0435490c60bade8ef7ad09bc6e88fb7c",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_contracts.py",
+      "bytes": 29616,
+      "sha256": "8b937ae97770923be54c8165069f379fc457e52f24aa844e2edfa30cb2278763",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_delivery.py",
+      "bytes": 26193,
+      "sha256": "16030bbaecc36da6a007d358f36f2a268fbc8d279aab7388e5dd94c4737d01bc",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_delivery_dependency.json",
+      "bytes": 161,
+      "sha256": "9baef1eb93f1e3509b9356cc2a52839c4a13aa159a83e69c3792993434f8342e",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_dependency_manifest.json",
+      "bytes": 5991,
+      "sha256": "5c49d4e79c5aa7c130681345586ed803ea918d31f8d56883aacbc0d6a8be6043",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_diagnostics.py",
+      "bytes": 3842,
+      "sha256": "c538ab90e646b83b5bbc2fb4243b6b45a567b7f6b776ab6f4619c256b5072bc9",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_documents.py",
+      "bytes": 28312,
+      "sha256": "3bef8e81e9f062ebd3975614d0a0e35611176a712a657255ac7ab27c399632b9",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_errors.py",
+      "bytes": 2676,
+      "sha256": "9ed82985e600caa49fab8284356b9bdcc2783e9e750e850348188488d4068935",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_graph.py",
+      "bytes": 84723,
+      "sha256": "d8abac927d5252adad6fa5430346e4f413986be915de068b7ee9d66945fb9b85",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_graph_batch.py",
+      "bytes": 3917,
+      "sha256": "fe01f9b45fa61a491b18eacdf804f1f54bf4536ec174149e89f9d18ed7206211",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_kernel.py",
+      "bytes": 34164,
+      "sha256": "6f61a1236f571a31b3c2fc24e0872ac76ea610a3019a49e1e9a0a5e20465ad54",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_library.py",
+      "bytes": 10911,
+      "sha256": "873c8d6c1e4b200de46e8cabe54a769654f9e9a9ba540ded0d5e6fb0db0740e6",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_limits.py",
+      "bytes": 12821,
+      "sha256": "626d07f01dbe4266e99964a176b5688e0a398decd8a4e3ee9d7a5deb4361b6c0",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_maintenance.py",
+      "bytes": 14790,
+      "sha256": "750e3346653d4e6f3ac647d8586e29e3d1a905928c069f5ddf6375d00680ea4c",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_package_codec.py",
+      "bytes": 11114,
+      "sha256": "1dcaf2beaf048a177658938986b7110361609705ccd8e57b07df882caf5dc5e6",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_pagination.py",
+      "bytes": 1810,
+      "sha256": "d5e8abe14971390a856f6e82e73c66174b16168680bba45f3ed7e0a352d1d332",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_paths.py",
+      "bytes": 3103,
+      "sha256": "2b44ab9bd032d5c3a30998c352e62848fd306005daf42f2ffe3e7a18edfc2f49",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_presentation.py",
+      "bytes": 7178,
+      "sha256": "0c6f662e37046a0f7039c6f62cee87402bdb05bacc3c51a1f52d6cb325540b17",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_process_model.json",
+      "bytes": 129091,
+      "sha256": "60f1c3cbcf99dec28109131745c862575b135c451a910df2c4657c7473ffd00f",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_record_codecs.py",
+      "bytes": 2971,
+      "sha256": "660fa890f4ab95cc00d18bc59e0adf06bc13c87d67d69ef1563936d09bfd809f",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_runtime.py",
+      "bytes": 11832,
+      "sha256": "b4207ec56e023dd1e1515a4144ae45c963ff836194357d12828da0785095333e",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_search.py",
+      "bytes": 45863,
+      "sha256": "c01e017003ee7ce551d8125022198685838056f0b8dc17be0f86bfc1f38286a1",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_sources.py",
+      "bytes": 8847,
+      "sha256": "a06ea7c851fbbfff052287902133cd262166409cb66ad49f1601c8ea91b7b923",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_store.py",
+      "bytes": 38728,
+      "sha256": "b1fcc592d3f6c0e666f1295c0345022947c131f0aedc594239797f490bf271c3",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_task_commands.py",
+      "bytes": 20750,
+      "sha256": "f8d79d0117f0cb51aa7d766116a06209d0a67fa7b035e2ce1d3c5d0313b5e490",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_task_delivery.py",
+      "bytes": 6415,
+      "sha256": "698f0c898e88b60aba5b0b9f468512a0af8f11449c088624a73bf02eaeaf292a",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_task_graph.py",
+      "bytes": 5462,
+      "sha256": "d428b3346803325898e2c04a25b04e8829176d580fa66be100c3af7215630f3a",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_task_input.py",
+      "bytes": 1784,
+      "sha256": "6132a3c0469e6dced993fdf1caa6469957a0fbbbc240f37172c18f1d91c42ab6",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_task_learning.py",
+      "bytes": 13676,
+      "sha256": "a0506f2a2257c299277a8b286509258fd42a73f1845858ae8956c603b6eddb24",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_task_presentation.py",
+      "bytes": 19595,
+      "sha256": "e37b26c3a1de639a05df8ea15541644d2389ae0de37bc1a749b36b301699a21c",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_task_work.py",
+      "bytes": 31256,
+      "sha256": "5db1c3d8e642308991211cb1d03b486b0b40cea8c88597a040aa2f0ab8892f36",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_version.py",
+      "bytes": 60,
+      "sha256": "fa8b6e27d39faefa4e561a8181ade431abdaa71c29c613ab26ee30e8e2f69715",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__init__.py",
+      "bytes": 35,
+      "sha256": "5384bfdb2df380b6557cc7a71d16891415bccaa87699406e236f752c6415389f",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/_process_support.py",
+      "bytes": 8788,
+      "sha256": "5f8b50899179c233ec265988b7e1a9ee95bb40640986284d978d0ba609025c65",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/_process_task_support.py",
+      "bytes": 2481,
+      "sha256": "03dc23562754d078298a83089049d885af0dd0a48e5e6db4a937084dff5f50d6",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/_support.py",
+      "bytes": 12773,
+      "sha256": "dd77d85f2779501b6b5fdde6f8ff90ecfeaeb5e823fb97047d8f2626e850007b",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/fixtures/receipt-projection-2.json",
+      "bytes": 14869,
+      "sha256": "b5331ce876e140d37c0033eea29ac4cd1bace3d1816c38bb6d1df73bfe7d4e47",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/fixtures/receipt-projection-3-v2.json",
+      "bytes": 49963,
+      "sha256": "1549eb543eebf007939bffdff4cd07aec66e8c23093bbb9094dd1ba745526b30",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/fixtures/receipt-projection-3-v3.json",
+      "bytes": 51275,
+      "sha256": "3c6fffab0eb234df681c4cc7c63cf389f63a61b8080b497d5d7d5d0de3d662ef",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/fixtures/receipt-projection-3.json",
+      "bytes": 49139,
+      "sha256": "b706a4d9d830d5bec526b26d421501ada924b44bb7327ed8ed119d022e96646e",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_admission.py",
+      "bytes": 7195,
+      "sha256": "284f341e8a599efdccea522e7e006b9be0b6697b21236b98dfa2c64e5b48cef9",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_available_actions.py",
+      "bytes": 8198,
+      "sha256": "5214dfdf8057daddffdccc515517f118a451f7d99ff1c3bc472eed5451d379e1",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_bag_delivery.py",
+      "bytes": 12926,
+      "sha256": "e5c98ea09bc3cc4866a7471f7e92b8396bf249a8586409f47931f072d95e967d",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_cli.py",
+      "bytes": 23443,
+      "sha256": "69c303148f0f9085a909727d4eb19be3fce3fdc6b01665c2aaae04d99570afbb",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_delivery_boundaries.py",
+      "bytes": 8086,
+      "sha256": "8fc8f1653c24dc9a143261690d68f95088e49d2bb94bd9a2ef301b576f800c7d",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_delivery_hardening.py",
+      "bytes": 37687,
+      "sha256": "8fceb0fe4a5baa173dfda1bb247618d24649b3f96b8ad59e833fd45c171cac5f",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_delivery_native_io.py",
+      "bytes": 5889,
+      "sha256": "071d0fbc0cf4d87a3b1102888c1c212094b17fc69601aa6ea4a5679ff42d4447",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_delivery_recovery.py",
+      "bytes": 20461,
+      "sha256": "c09bb1e3cda7396048f8c84bf2257bad983c1e707394f1952a7d440e70c4729d",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_documents.py",
+      "bytes": 13460,
+      "sha256": "d0f30fde1c6407e0d3ab3086ddeb43c7dd53830dff41bcd233a0a3cca76405b5",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_fairy_stage_packets.py",
+      "bytes": 10819,
+      "sha256": "5af1786dd9a4b37b063a0c32cb133bac4855f6a78eb1b83c076765515e7587aa",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_initial_agreement.py",
+      "bytes": 4900,
+      "sha256": "01ae22db117bf00b9c7e5dd213a483b5e3bb93a00f0bcd2cdfc9860e9366ccd6",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_learning_admission.py",
+      "bytes": 7983,
+      "sha256": "dd133ab4bba0630d1b85371617c8a2bacff5b7d5e9e482d48c94380ae4cfdfa2",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_library.py",
+      "bytes": 7656,
+      "sha256": "2601648f58a6dcfbded797de4666788a6f3f86cdccdfe0a840fda5c4605c6239",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_maintenance.py",
+      "bytes": 19521,
+      "sha256": "37666da8ccc7168f47f46e8c47bdf09c2c0b36461a431330ebe3bb5ce1eca1af",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_member_snapshot_contracts.py",
+      "bytes": 19542,
+      "sha256": "eca075320bc33e9a091ee6f6e1c912c2b5d77475ff4abfc03773143e7e4bce81",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_model_recovery.py",
+      "bytes": 7526,
+      "sha256": "0bee463c727df7d5f50fb56cd03637d7dab466ce67011cee0c40fb6b4bdf2028",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_presentation.py",
+      "bytes": 15509,
+      "sha256": "53ba5c0a353d50678b6d2a45cd36a151c8abaa428090610ac89e026935b1bbb3",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_codecs.py",
+      "bytes": 3516,
+      "sha256": "e39146429cba0f668cacbaa50b9e1e50dee505e6e3adb98b4be6be77f4087f6d",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_contracts.py",
+      "bytes": 21425,
+      "sha256": "141a945bdea7ec08bead70010f60ba0eb7b4ff132a2908ee4c18c6f85f9dcffd",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_diagnosis.py",
+      "bytes": 4679,
+      "sha256": "8c9b7029136ca659823e35a81b7f4f50a38189d81290220fc5f3d4a05a576416",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_graph.py",
+      "bytes": 21208,
+      "sha256": "ca6076e6d882edbe0a7bc23e98e5168be1a26d282132bc2fd9dd267f76e9de78",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_graph_read.py",
+      "bytes": 32171,
+      "sha256": "555717389d23d70ceb79719f2f7d885229c24610b2b7cc4e5331c6c7518f343c",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_interaction.py",
+      "bytes": 5438,
+      "sha256": "2ee93670bf88d154e6a2bc4a6ae32e14c6bb28fa9d867dd287eab2d14e16b6ac",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_learning.py",
+      "bytes": 12777,
+      "sha256": "380a1ea6c2b2ec2ddab7c618cc9dca41adcda7215b677ece975a6540c5b06e77",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_package.py",
+      "bytes": 9574,
+      "sha256": "0ad2acf1d4b10c59d7dbfab9b441b6f45da3944388b111e523ef8cbcaee3de0f",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_plan.py",
+      "bytes": 6501,
+      "sha256": "0da423f398c4c689e632aec019c4c54245480c798e692eba237d5e4456c9b3b4",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_validation.py",
+      "bytes": 2519,
+      "sha256": "b8b7792be6b9c839426f9dbd070c274400d9777e6d047067ad8152cf3de3d2cb",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_work.py",
+      "bytes": 10172,
+      "sha256": "a02ab2de3919e01ffb961636246e05c927b1098d6c9433377b6864262f0032db",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_receipt_golden.py",
+      "bytes": 3280,
+      "sha256": "93fed0f35e6cdfab49105aa0ad48e534fa333e30bfa25291919d352c361d95d7",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_reconciliation.py",
+      "bytes": 17258,
+      "sha256": "9753b4c8f98a5954a313c987e752f176517c042504d000f5323346ca7e2287ce",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_resource_limits.py",
+      "bytes": 3307,
+      "sha256": "da635677d346c4dec17c510f9fd7950ddca1c562c84d33dd1283b3a277806dd1",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_resource_policy.py",
+      "bytes": 10018,
+      "sha256": "35ec0cee60c99ff9afde20d65fad46efd7b1d5f118724dea35748f544fa3fb65",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_review_contracts.py",
+      "bytes": 11198,
+      "sha256": "75c22d5034e804a7844a294ec15989694ac1555cdf603c37ca6ffe2639889de8",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_rework_contracts.py",
+      "bytes": 17865,
+      "sha256": "e6b92dd372c43c04915e2a9a0ce3734c1553c83502713a08ba976bebb0d0446e",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_search_contracts.py",
+      "bytes": 11768,
+      "sha256": "8c54eae6b25ae8d3f386b917f82f4140db5cf7ce763121fb52eae315c1d97c5b",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_search_preparation.py",
+      "bytes": 11264,
+      "sha256": "256927dea2cfe85817726bec78c76d0b2c71ca55b18296411208369f8471e723",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_sqlite_runtime.py",
+      "bytes": 5172,
+      "sha256": "97c75f6a0d72d8be3c7dcf4136c66375971b303446cca4218f96c6f2064c918b",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_storage_errors.py",
+      "bytes": 3859,
+      "sha256": "26790acc13e38945976d3d9834e39514c73d7832767f60fe31abf8fe368c85ae",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_store_admission.py",
+      "bytes": 4195,
+      "sha256": "95308dfc34c79482e72dfda82e80295c7db73ba8418c16e689201b2e7d5c45d6",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_tool_contracts.py",
+      "bytes": 20287,
+      "sha256": "ee3870bf5e5cb5981c61a6a2471033f7eaa73125b32e3484b0d77c39ef5a1240",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_workshop.py",
+      "bytes": 21028,
+      "sha256": "4cc2f024c18cd12bda8bdcd0bbf5de85358c68d83a8268756253cd20083965de",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/viewer_static/THIRD_PARTY_NOTICES.txt",
+      "bytes": 6327,
+      "sha256": "1a1c3c1d3e54cf195f2d2eb0572d1a2be94c06d2cf675b9f1c17570501bead87",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/viewer_static/cytoscape.min.js",
+      "bytes": 442752,
+      "sha256": "71fa9ebec21a7ca2c40cff6aacc30d1f6464e363662ad4b2c197e1adc770cd94",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/viewer_static/manifest.json",
+      "bytes": 1141,
+      "sha256": "387bf3530d3122b5e3e5ba164a7670818324bf34b6af360f7fcdbbaabcd57ec4",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/fairy.py",
+      "bytes": 190,
+      "sha256": "5217b70eaa4b2139e3d170ac03010153da340fbe9d26d2e1d3e8dcd7c9491e71",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/requirements-delivery.lock",
+      "bytes": 262,
+      "sha256": "ea79f5f8f9cee66da46d026e12a56ff501f0cf7249fad5e6db40cb6ed38a40cb",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/requirements-runtime.lock",
+      "bytes": 12251,
+      "sha256": "5c526e4488cc62bee721a71cf6c401e03eeb9186e19709446c56edd8f2dc97bd",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/requirements-search.lock",
+      "bytes": 77192,
+      "sha256": "a466f96a3b928c63173368cdf70e69f54226c980d6ce70d9b7ea6fa6ea484887",
+      "four_sides_match": true
+    },
+    {
+      "path": "skills/fairy/scripts/wheels/bagit-1.9.0+astrofairy.1-py3-none-any.whl",
+      "bytes": 35057,
+      "sha256": "3935bfcecc302823ed7204d37397f9eb167d6b526dd9a5cc9d7f429a7ff0ec80",
+      "four_sides_match": true
+    }
+  ],
+  "origin_logs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-10-3e6f9cdcf6d746d7967d94e57652bca0.json",
+      "sha256": "40d62674ec0bb2f4ae0ad1579c84e61d3337bb2279086b286a8fd39dc4593e87",
+      "events": 38
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-11-8e488094872f4e8693cc1ea2dc8af572.json",
+      "sha256": "b53b7550897e8bfc3beb67109cd3ecbc95900d844980ee157343d30e33409947",
+      "events": 31
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-12-3cd35b9e394d495a9c4e3afbf62579dc.json",
+      "sha256": "b53b7550897e8bfc3beb67109cd3ecbc95900d844980ee157343d30e33409947",
+      "events": 31
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-13-d79115391c404957bc804d3695bbb572.json",
+      "sha256": "390e36831eff656946b9a437bfe422b4a9093963f1dea87fe52b25190b1c587a",
+      "events": 32
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-14-93b561d45e8f4648a7a327b939150eab.json",
+      "sha256": "b53b7550897e8bfc3beb67109cd3ecbc95900d844980ee157343d30e33409947",
+      "events": 31
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-21-f872f44c0f864bbba74714d708ab13c8.json",
+      "sha256": "b53b7550897e8bfc3beb67109cd3ecbc95900d844980ee157343d30e33409947",
+      "events": 31
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-22-cd5842ff93b0451ea7923fe7b6155c22.json",
+      "sha256": "b53b7550897e8bfc3beb67109cd3ecbc95900d844980ee157343d30e33409947",
+      "events": 31
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-23-0d6478659ca94d14b6c71c51d06b1eee.json",
+      "sha256": "006c45e2cb301fe21ebb4dea3e7c8740c52558824497ade84d36b20063bf3185",
+      "events": 29
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-24-c3ae6f2f8e724406b621e8a297c5b6a6.json",
+      "sha256": "006c45e2cb301fe21ebb4dea3e7c8740c52558824497ade84d36b20063bf3185",
+      "events": 29
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-25-f82ef504ca264dbbbdb35c4ee389d397.json",
+      "sha256": "a5b85cc5d5930756870153b3331f58d002a577339d8e07661410ee5f79aa8768",
+      "events": 33
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-26-6285f3266200457dabdeb263c0dd502f.json",
+      "sha256": "b53b7550897e8bfc3beb67109cd3ecbc95900d844980ee157343d30e33409947",
+      "events": 31
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-27-1cc4219b85a6404e804d0073797d3ba0.json",
+      "sha256": "106e7ed85c8e543da5ca83944f7ae22af61cc500fe7a218dfc9aad4bd53ae7b9",
+      "events": 37
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-28-1cb39f8410374005a1f4fbd75f1a0e09.json",
+      "sha256": "e5b0cae1f521202023a7e9f3b7cc3568dc3022e3aaebcc28d28ed3caefa8eaf7",
+      "events": 33
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-29-4313b3fce182436ea1f0e984e433b950.json",
+      "sha256": "8f0e8356a4682b20d42ba5995ee9d309bfb52aba19595ee67edb005704f29b1f",
+      "events": 35
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-30-f8b4a9258c1741e4b8f8d7a50b59a55e.json",
+      "sha256": "b53b7550897e8bfc3beb67109cd3ecbc95900d844980ee157343d30e33409947",
+      "events": 31
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-31-83f4978bea724f8cab83c2bc0655585d.json",
+      "sha256": "9ea2402e02bffec3d57aab319a843968e0bd0fd984e14b01c33a7d3b83faff38",
+      "events": 33
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-33-5b05df0c6fa14d5da773bc2153723498.json",
+      "sha256": "cd6175deadfacc6c1aa0415f492258d681d0805557de1b84fe128e468db6873c",
+      "events": 37
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-34-51c51631786244e492bfdb0edfc67c1d.json",
+      "sha256": "dcee0ec2ed3222be07b493af1c0f92c7de078e9740f62cc51fa9680eeda37e52",
+      "events": 35
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-38-da668cff3081429fa65f41f3fe348fb8.json",
+      "sha256": "cd50fdb593e1f1a3284f1ad62ef2e1a5dc897cb4747506458e43cf9ce6e6d8a0",
+      "events": 33
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-39-40be33f8f2564ca2a8d991ab904aaf74.json",
+      "sha256": "03882a063f6026d213ac90e160f7a9ed5ccc7652dea3bda2b16570ec639c0728",
+      "events": 33
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-4-53162a29dc6a4df38fb9532599360752.json",
+      "sha256": "94ac3e95a6ff292d653852290289dc82b346976d5dfc3d474c187f9d78f0197d",
+      "events": 33
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-4-dc30d5945c8540a3a16b4c8d2c069a97.json",
+      "sha256": "d54b9933ad733263df5fa2cb46e9bfce3a02e13593603011ebf6df6b93975042",
+      "events": 50
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-4-e3b327f007f345f084629e52b8db96ca.json",
+      "sha256": "ec4b27202efc488290d0f32b968b4dbd7e8fea27d41321bd39826f8bf21d3c7b",
+      "events": 0
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-40-dad5ab31a7d94cb4be2fc339c49f4deb.json",
+      "sha256": "6e4e12c87487a1cefc685fd5e1617af719bf634b2e0136f72c63a8056f9911ab",
+      "events": 35
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-5-622c3e2bd07f433ebbe8dbdc318dfb01.json",
+      "sha256": "fde264fd574c1e52490efb37643320b05d030d83f992af5b8baa2503c28bd134",
+      "events": 32
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-5-c6a653b9db40498fba047a4562b9cc49.json",
+      "sha256": "b53b7550897e8bfc3beb67109cd3ecbc95900d844980ee157343d30e33409947",
+      "events": 31
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-5-cdbb77d3506e4db6b1ce4d1088eb69ff.json",
+      "sha256": "fde264fd574c1e52490efb37643320b05d030d83f992af5b8baa2503c28bd134",
+      "events": 32
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-6-e4e9085c3f9344afb4014b6c31ca5056.json",
+      "sha256": "94ac3e95a6ff292d653852290289dc82b346976d5dfc3d474c187f9d78f0197d",
+      "events": 33
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-6-ee0d7b0b350e4d20831796a2cff97ce2.json",
+      "sha256": "b53b7550897e8bfc3beb67109cd3ecbc95900d844980ee157343d30e33409947",
+      "events": 31
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-7-127d0a4a2fce4c539b41a23eec5409f6.json",
+      "sha256": "fde264fd574c1e52490efb37643320b05d030d83f992af5b8baa2503c28bd134",
+      "events": 32
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-7-4d3bdf6e478749749ec8f05da80c66db.json",
+      "sha256": "a5b85cc5d5930756870153b3331f58d002a577339d8e07661410ee5f79aa8768",
+      "events": 33
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/v6/origins-8-6e97b5b0e4d04f9ba0500e9bc12cb8bc.json",
+      "sha256": "fb42d81cc2750eb0da0a4402483fa36304523377d2bfb2ba4c3a0652bf5c380c",
+      "events": 31
+    }
+  ],
+  "origin_event_count": 1027,
+  "origin_events_all_allowed_current_bytes": true,
+  "original_methods": [
+    {
+      "identity": "router",
+      "bytes": 45685,
+      "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+      "read_level": "current identity; retained actual original full-read lineage"
+    },
+    {
+      "identity": "main",
+      "bytes": 7866,
+      "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+      "read_level": "current identity; retained actual original full-read lineage"
+    },
+    {
+      "identity": "protocol",
+      "bytes": 14511,
+      "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+      "read_level": "current identity; retained actual original full-read lineage"
+    },
+    {
+      "identity": "formats",
+      "bytes": 25477,
+      "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+      "read_level": "current identity; retained actual original full-read lineage"
+    },
+    {
+      "identity": "verifier",
+      "bytes": 4852,
+      "sha256": "8294ced8222c27691d5975e248181ea7625cc4143a9c7e0e5c7c89cca428939f",
+      "read_level": "current identity; retained actual original full-read lineage"
+    },
+    {
+      "identity": "template",
+      "bytes": 5434,
+      "sha256": "f8a26bda4361b1a3c7bdc26d55c3606e2ef2c4e47726258523e04c84437bb540",
+      "read_level": "current identity; retained actual original full-read lineage"
+    },
+    {
+      "identity": "convergence",
+      "bytes": 16458,
+      "sha256": "99bfda52aa40d72269d595c7ac44f2193fbe26190a3cc6f93ef30a28c4e7c997",
+      "read_level": "current identity; retained actual original full-read lineage"
+    }
+  ],
+  "scope_ast_check": {
+    "original394_methods": 380,
+    "current422_methods": 390,
+    "removed": [],
+    "added": [
+      [
+        "skills/fairy/scripts/astrofairy/tests/test_cli.py",
+        "CliTests",
+        "test_callback_call_reference_is_isolated_from_core_observation"
+      ],
+      [
+        "skills/fairy/scripts/astrofairy/tests/test_cli.py",
+        "CliTests",
+        "test_callback_diagnostics_cannot_supply_candidate_recovery_controls"
+      ],
+      [
+        "skills/fairy/scripts/astrofairy/tests/test_cli.py",
+        "CliTests",
+        "test_compound_proposal_failure_retains_candidate_and_retries_only_validation"
+      ],
+      [
+        "skills/fairy/scripts/astrofairy/tests/test_cli.py",
+        "CliTests",
+        "test_compound_proposal_partial_identity_survives_response_export_failure"
+      ],
+      [
+        "skills/fairy/scripts/astrofairy/tests/test_cli.py",
+        "CliTests",
+        "test_compound_proposal_preserves_unknown_child_commit_and_identity"
+      ],
+      [
+        "skills/fairy/scripts/astrofairy/tests/test_cli.py",
+        "CliTests",
+        "test_compound_proposal_workspace_failure_reports_both_committed_phases"
+      ],
+      [
+        "skills/fairy/scripts/astrofairy/tests/test_cli.py",
+        "CliTests",
+        "test_core_child_and_start_controls_survive_response_export_failure"
+      ],
+      [
+        "skills/fairy/scripts/astrofairy/tests/test_cli.py",
+        "CliTests",
+        "test_observation_failure_preserves_committed_call_in_fallback"
+      ],
+      [
+        "skills/fairy/scripts/astrofairy/tests/test_cli.py",
+        "CliTests",
+        "test_proposal_unknown_first_commit_retains_known_value_identity"
+      ],
+      [
+        "skills/fairy/scripts/astrofairy/tests/test_cli.py",
+        "CliTests",
+        "test_start_unknown_commit_retains_computed_identity_in_fallback"
+      ]
+    ],
+    "current_forward_case_declarations": 26,
+    "all_rows_resolve_to_real_class_method": true,
+    "limits": "AST existence/preservation only; scope classification not taken as a pass. Actual selected223 separately accounted."
+  },
+  "read_boundary": {
+    "allowed_product_sources": "Exact422 plus their exact snapshots, own same-R2 evidence/fixtures; original method roots",
+    "not_run": "No global structural scanner/dev.check/build; no parent selfcheck/results, old quality-report bodies, five records or navigation/audit/notes followups",
+    "identity_is_not_full_semantic_read": true,
+    "reverse_scan": "Own literal host tool ledger and actual Python origin paths compared with allowlist/own evidence/method roots; not an OS-wide syscall audit. Incidental list_agents administrative metadata contact disclosed in report.",
+    "no_runtime_absolute_identity_proof": true
+  },
+  "fixed_native_write_parent": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r2/source-image-v6/.test-runs",
+  "limits": "Sources matched after all independently executed v6 product tools; later external mutation still requires new admission. Hashes do not prove understanding, author, absolute execution provenance or perpetual supply."
+}

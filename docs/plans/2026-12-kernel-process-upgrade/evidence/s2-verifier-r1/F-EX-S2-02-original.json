@@ -1,0 +1,64 @@
+{
+  "finding_id": "F-EX-S2-02",
+  "created_at_utc": "2026-12-09T19:34:13.615466+00:00",
+  "severity": "light",
+  "status": "OPEN",
+  "classification": "current source authority/SSOT deviation; not demonstrated current numeric admission bypass",
+  "current_manifest_sha256": "5955ebf601aa8a6886447b5a51b8f80b6d3b503f25ac316a2927be4975ecd985",
+  "criteria": [
+    "MS-C04",
+    "MS-C08",
+    "MS-C11"
+  ],
+  "step": "S2.04",
+  "output": "O08",
+  "position": {
+    "path": "skills/fairy/scripts/astrofairy/_task_work.py",
+    "line": 142,
+    "sha256": "09e9fb4ac4b4ab7b3c0494adfd67b543998a0c364000d68b89b5afe1ab2b0242"
+  },
+  "description": "_call_links compares combined refs against literal 128 while the named call_link_refs resource authority already resides in LIMITS. MC4 section6 line213 requires resource parameters to be consumed from _limits/trusted configuration without scattered magic values. This new consumer duplicates the same approved bound instead of consuming its field.",
+  "norm": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md",
+    "line": 213,
+    "sha256": "7794cb0f5c093236c4c9f336c9766b833f86e3037901510d6d0bfab214fedb31"
+  },
+  "evidence": {
+    "literal": "len(intents) + len(responses) + len(command.get(\"refs\", [])) > 128",
+    "authority": {
+      "path": "skills/fairy/scripts/astrofairy/_limits.py",
+      "line": 99,
+      "field": "LIMITS.call_link_refs",
+      "current_value": 128,
+      "sha256": "626d07f01dbe4266e99964a176b5688e0a398decd8a4e3ee9d7a5deb4361b6c0"
+    },
+    "canonical_enforcement": {
+      "path": "skills/fairy/scripts/astrofairy/_graph.py",
+      "lines": [
+        675,
+        676,
+        677,
+        717
+      ],
+      "observation": "Canonical Call validation independently measures call_link_refs through Budget. Both values equal128 now, so this finding does not claim current over-limit acceptance or an effects bypass."
+    },
+    "actual_static_tool_receipts": [
+      "b0d6b6/exit0",
+      "442d40/exit0",
+      "9b7c14/exit0"
+    ]
+  },
+  "attack_start": "A future approved data-only resource change would leave this consumer silently pinned to the copied old bound. Current static authority violation is directly visible; no unauthorized production limit change was performed.",
+  "closure_path": "Consume the existing LIMITS.call_link_refs in the helper; keep the approved numeric value/semantic contract unchanged, and verify exact named-field use plus current reference-boundary behavior. Ordinary S2 implementation correction; no reslicing/new user authorization needed.",
+  "mechanization": {
+    "classification": "mechanizable",
+    "target": "source guard/runtime regression for the named ref-budget consumer; use existing limit field rather than a second value",
+    "status": "pending correction and independent recheck"
+  },
+  "limits": [
+    "Static source-authority finding, not a newly proved runtime incorrect-128 result.",
+    "Full native owner is still running on frozen v5; no source modification or owner result is asserted.",
+    "Existing F01 recheck remains separately closed."
+  ],
+  "user_gate": "pending; no arbiter signature"
+}

@@ -1,0 +1,17 @@
+{
+  "UTC": "2026-12-11T07:02:06.268765+00:00",
+  "object": "S4 verifier-requested installed project metadata closure supply",
+  "requested_by": "/root/awm_intake_verifier",
+  "current_exists": true,
+  "reason": "Actual workflow importlib.metadata.version must see PKG-INFO in the exact mirrored egg-info; empty source metadata directory must not shadow supplied installed version. Before-use supplemental supply, not retroactive original capture.",
+  "main_additions": [
+    {
+      "path": "skills/fairy/scripts/astrofairy.egg-info/PKG-INFO",
+      "bytes": 15367,
+      "sha256": "98574e590e7288e01220bda71c64404d31d3b660f8f27e6d5eac21487a042016",
+      "snapshot": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s4/metadata-input/PKG-INFO.source",
+      "snapshot_sha256": "98574e590e7288e01220bda71c64404d31d3b660f8f27e6d5eac21487a042016"
+    }
+  ],
+  "scope": "This current metadata only plus supply descriptor. No product/command/permission/model/source changes; no install/build/SOURCES writer. Earlier raw tests captured runtime versions but PKG-INFO bytes were not frozen before those original runs."
+}

@@ -1,0 +1,96 @@
+# 痕迹行
+
+format: v0.2
+
+本轮唯一规范记录写入者：`/root/awm_recorder`。本次为入口原件的初次转录，记录时点 `2026-12-08T19:48:54.937523+00:00`（UTC）。
+仅转录已存在的工件、令派与加载回执；技术语义、完整材料身份核验与用户裁定另由各岗位承接。
+
+## T-AFKG-IN-001-R1
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | 岗位令派发生＝2026-12-08（更精确未知），原录＝2026-12-08T19:46:34.349129+00:00；本次转录发生/记录＝`2026-12-08T19:48:54.937523+00:00`（UTC）。入口工件发生精确时刻原件未给，不补造。 |
+| 工具·模型版本 | 本轮工具观察 Git 2.20.1、Python 3.12.13；记录机 Linux 5.10.97-arm64-desktop-full aarch64（Python platform实测）；宿主/模型具体版本 unknown，无实测来源，不凭自述填入。 |
+| 锚（提交 SHA） | 工具观察 HEAD=`83e5806831068a8ad2e06ab599da65c134d3bb01`；本轮新增源/五件记录 **untracked（未锚）**，无提交/推送；原件身份见[items.md](items.md#本次转录原件身份)及 recorder-entry-r1-receipt.json。工作区SHA不作为已提交/冻结声明。 |
+| 修正链注记 | R1初次转录。v1筹备原件保持历史身份，v2落实实际四岗；本次不覆盖先前时点，不改用户裁定或独立结论（两者尚不存在）。 |
+| 消费·注销状态 | 未消费：待完整材料身份清单、独立入口核验及用户G-AFKG-IN-001裁定；未注销。 |
+| 对账·复审周期注记 | 当前建议owner＝维护者，节奏＝每门前、实现/环境变更及首次真实反馈；最终由本门确认。recorder每次收到新原件及重入前对账来源身份/规范转录/实际岗位供给，发现不一致即停线报调度与裁定侧。 |
+| 声明回注指针 | —（切换／降级未触发）；当前默认阻断见 gates.md G-AFKG-IN-001。 |
+| 入口核验结果 | 未核验/未通过声称：入口对象v2与令派可转录；完整材料manifest待补，独立技术/语义复核未开始、用户门未发生。不得先进入技术选型或产品实现。 |
+| 来源及覆盖限界 | 本轮五项原件由执行者指定；逐件SHA写入转录原回执。本次只校验转录来源字节与格式，不替技术/需求审查，不声明完整材料已交齐。 |
+
+## 本次原件身份
+
+- [artifacts/role-appointment.json](../artifacts/role-appointment.json)：`4dff04afaccb3437f1e9df705eeacee1ec8bb7f5fa748b3f4cfa58ee62ee41dc`。
+- [artifacts/intake-v2.md](../artifacts/intake-v2.md)：`b27b8eacba780d5094eddf793722b722486306c42670372ed9efe0b2789cf2d5`。
+- [run.md](../run.md)：`f59c79ae0d996a108f098e7b13f37599fc826c2de281bfb976686daa773216dd`。
+- [artifacts/recorder-load.json](../artifacts/recorder-load.json)：`07356b2b9ba5b43707b26daa294ca995b0e5c18294b88102b207216c800c5dcf`。
+- [artifacts/verifier-load.json](../artifacts/verifier-load.json)：`c15fa20d0a6d8dbabd77e947cd91b27a78df67985490e7a598398214ad52de6d`。
+
+
+## T-AFKG-IN-001-R1-POSTREVIEW
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | 原25件采集2026-12-08T19:49:52.752119+00:00；executor补证原录2026-12-08T19:52:22.658Z，单件清单采集2026-12-08T19:52:23.033096+00:00；独立复核`2026-12-08T19:50:31.887015+00:00`至`2026-12-08T19:55:37.052017+00:00`；记录`2026-12-08T19:59:32.887212+00:00`（UTC）。 |
+| 工具·模型版本 | 执行者producer原回执实测Git 2.20.1、Python 3.12.13（conda-forge/GCC14.3.0），仅转录其工具来源；本岗前次工具观察Git/Python同版。模型/宿主可独立验证版本unknown，不凭模型自述或同AI视角推定异模型。 |
+| 锚（提交 SHA） | 基础HEAD=83e5806831068a8ad2e06ab599da65c134d3bb01；新增产物untracked（未锚），无提交/推送。工作区SHA和snapshot只绑定观察字节，非Git blob/用户冻结门。 |
+| 修正链注记 | 保留初始五件全部字节，仅追加晚到manifest、executor加载补证和独立R1报告；原缺报告/未检验文字维持其当时时点。F-IN-01证据缺口已按独立报告闭合，B-IN-01检查backlog尚待后续门准备/总计划承接。 |
+| 消费·注销状态 | 本轮来源/补证由独立复核消费并出初判；本次报告由recorder消费转录至items/assignments/gates/reviews本追加节。当前G-AFKG-IN-001未消费为用户放行，门挂起仅待用户；未注销。 |
+| 对账·复审周期注记 | 每个后续门/重入重新核实际岗位供给、输入身份/加载覆盖及变更影响；B-IN-01建议下一门准备/总计划接入承接（源由executor供、规范由recorder转录），尚非已实现机制。风险/长尾owner最终确认仍由用户本门裁定；U01–U08完整保留。 |
+| 声明回注指针 | —（切换/降级未触发）；当前待门见gates.md本追加节。 |
+| 入口核验结果 | 按独立原件初判IN-C01–10=10/10；中等1项补证闭合，未闭合0；只限入口核面。用户裁定未发生，不进入技术选型、产品实施或落地。 |
+| 执行者回执限界 | [producer-entry-v2-receipt.json](../artifacts/producer-entry-v2-receipt.json)于2026-12-08T19:48:46.139779+00:00原录，声明23件上游当前匹配及工具元数据；属执行原回执，不是独立通过。此前未转入准读trace避免影响独立隔离；本次在独立报告完成后追加，未倒写。 |
+
+### 本次新增来源身份
+
+- [artifacts/entry-review-r1.md](../artifacts/entry-review-r1.md)：`1a309aeaf930d5d584ce88eaa8fe1c04fc562920c58900da42180b19b50f2bb3`。
+- [artifacts/entry-review-r1.json](../artifacts/entry-review-r1.json)：`328a37ef235b52271a4b81b1b680d077ec5e9040f1c9c122a52e17a6029a3041`。
+- [evidence/entry-r1-input/manifest.json](../evidence/entry-r1-input/manifest.json)：`ff62bf432f0205203eefac9e42f53768b54c7ab2070c4651a994b77f1c433111`。
+- [evidence/entry-r1-supplement/manifest.json](../evidence/entry-r1-supplement/manifest.json)：`791e0bd56ac29ce7e9fd86f830ef6604b71213820cb9de7376f4a8d67c5d84ce`。
+- [artifacts/executor-load.json](../artifacts/executor-load.json)：`2e5f2174624ab62d9196e7483c21fff6d432ee7f09615441ac2395f0b4eab986`。
+- [artifacts/producer-entry-v2-receipt.json](../artifacts/producer-entry-v2-receipt.json)：`0f30c7ea60114c28baa0a6d0568ecba93fbdad479edbcf91f58830d73786673b`。
+- [artifacts/recorder-entry-r1-receipt.json](../artifacts/recorder-entry-r1-receipt.json)：`d792ee4da540bf0f777e5aaa07176087a1b1b62e136b9923ae2bd06842bc8972`。
+- [evidence/recorder-initial-reviews.md.source](../evidence/recorder-initial-reviews.md.source)：`60f4923c9531954d01166ff20d585e149f1c516d452d24f2064d6d2867bf31e3`。
+
+
+## T-AFKG-IN-001-GATE
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | 用户原文发生日期2026-12-08（精确未知），执行者原录`2026-12-08T20:18:36.114339+00:00`；规范转录`2026-12-08T20:20:16.510987+00:00`（UTC）。 |
+| 工具·模型版本 | 本次用Python stdlib做18件source/snapshot/长度/SHA及追加前缀核；方法漂移核工具sha256sum，chunk a501b9/exit=0；解释器前次实测3.12.13、Git前次实测2.20.1；模型/宿主可独立验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD=83e5806831068a8ad2e06ab599da65c134d3bb01；新增产物仍untracked（未锚），未提交/推送；SHA与snapshot只标识本轮字节。 |
+| 修正链注记 | 本轮五件仅追加用户入口放行及当前记录供给；原待门/补证/独立初判字节、各旧时点保持。18件呈批源在本次追加前均与snapshot/SHA一致。 |
+| 消费·注销状态 | AFKG-IN-001已消费＋G-AFKG-IN-001用户裁定及下一AFKG-TS-001技术选型；原U01–U08、B-IN-01及后续门继续保留，未注销；技术选型尚无新对象/结论记录。 |
+| 对账·复审周期注记 | 每门/重入/环境或输入变更核身份/供给；当前recorder仍可承担AFKG-TS-001，Router/主件/PROTOCOL/FORMATS现值SHA与本岗原加载一致，未漂移。其余岗位与选型新对象/判据待根执行者实际供给。 |
+| 声明回注指针 | —（切换/降级未触发）；裁定单源=entry-gate-approval.json，规范门见gates.md。 |
+| 入口门效果与边界 | 高风险/完整深度全流程进入技术选型；不是后续门、全片汇合、产品编码/依赖安装/提交推送发布放行，不创建空TS结论。 |
+
+本次源：
+
+- [用户裁定原源](../artifacts/entry-gate-approval.json)：`1695496ef8ae0eca9d0897af90e8d9293e296830e52fbf29dbe9d8b1b7930ab4`。
+- [18件呈批清单](../evidence/entry-ready-input/manifest.json)：`87fcb02997412178cdbda6db7ca08af26535ed0033243ef9596b3216f4b041e9`。
+- [独立报告](../artifacts/entry-review-r1.md)：`1a309aeaf930d5d584ce88eaa8fe1c04fc562920c58900da42180b19b50f2bb3`。
+
+
+## T-AFKG-TS-001-INTAKE
+
+| 字段 | 值 |
+|---|---|
+| 双时戳（发生／记录） | 候选/来源原件标日期2026-12-08（更精确产出时刻未知）；verifier供给原录`2026-12-08T20:19:35.467787+00:00`；本次登记发生/记录`2026-12-08T20:30:48.759354+00:00`（UTC）。 |
+| 工具·模型版本 | 本岗此前实测Python3.12.13、Git2.20.1；当前仅文件读取/字节SHA及追加前缀检查。记录岗必需方法SHA上次核对见recorder-entry-gate-receipt及chunk a501b9；当前未重跑独立技术检查。模型/宿主可独立验证版本unknown。 |
+| 锚（提交 SHA） | 基础HEAD=83e5806831068a8ad2e06ab599da65c134d3bb01，新选型对象及本次追加untracked（未锚），未提交/推送；本节逐件工作区SHA不是Git冻结blob或已过用户门。 |
+| 修正链注记 | 在入口通过历史后追加AFKG-TS-001候选登记；五件旧字节保持。原件技术选择/采购静态观察仅按执行者来源说明标识，没有改对象或独立验证其结论。 |
+| 消费·注销状态 | AFKG-IN-001已按用户门消费进当前技术选型；AFKG-TS-001未消费为门通过，待正式任务/冻结清单、独立复核和用户裁定；未注销。 |
+| 对账·复审周期注记 | 每门/重入/输入变化重新核供给、源身份与影响面；B-IN-01要求本技术门送检准备核三角色加载并入清单，当前只登记其承接请求，待正式输入核对。U01–U08、TS-B01–06继续按原阶段/消费门保留，owner为执行/复核/用户各自岗位，不由记录岗代履行。 |
+| 声明回注指针 | —（切换/降级未触发）；当前默认待门见G-AFKG-TS-001记录。 |
+| 入口/相位核验限界 | 登记范围为技术选型，不是产品执行。正式review-task和冻结manifest未收到，独立复核尚未开始；缺项待补，不先记全材料齐备或复核通过。 |
+
+### 本次技术选型登记来源
+
+- [artifacts/technical-selection.md](../artifacts/technical-selection.md)：`6853399a6ebe795a92bd9658e567497b69c33a30eb308243c4fdda7040206497`。
+- [artifacts/selection-sources.md](../artifacts/selection-sources.md)：`17bfecc2097ff02b01cd417c51c16f041752993ff10f501e0143c8cb48019dd8`。
+- [artifacts/selection-verifier-load.json](../artifacts/selection-verifier-load.json)：`2862d6a16d12dac95847032e99c63d7049069c99fe2924835b40542b5dd44c1d`。
+- [artifacts/recorder-entry-gate-receipt.json](../artifacts/recorder-entry-gate-receipt.json)：`3194649fd7013fcec03bff2f9bf133eae99d61e30929e040012688685909bffc`。
+- [artifacts/entry-gate-approval.json](../artifacts/entry-gate-approval.json)：`1695496ef8ae0eca9d0897af90e8d9293e296830e52fbf29dbe9d8b1b7930ab4`。

@@ -1,0 +1,84 @@
+         8458476 function calls (8239015 primitive calls) in 6.149 seconds
+
+   Ordered by: cumulative time
+   List reduced from 385 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    6.195    6.195 contextlib.py:78(inner)
+        1    0.000    0.000    6.195    6.195 _library.py:420(prepare_share)
+        3    0.000    0.000    6.193    2.064 _graph.py:532(validate)
+        2    0.001    0.001    6.191    3.096 _graph.py:379(_validator)
+        2    0.033    0.017    6.180    3.090 _contracts.py:597(__init__)
+     1789    0.006    0.000    6.034    0.003 validators.py:306(check_schema)
+     1792    0.005    0.000    5.953    0.003 validators.py:349(iter_errors)
+7268/1789    0.045    0.000    5.931    0.003 _keywords.py:332(allOf)
+134122/12590    0.513    0.000    5.921    0.000 validators.py:396(descend)
+56293/12524    0.083    0.000    5.759    0.000 _keywords.py:274(ref)
+58147/14315    0.103    0.000    4.814    0.000 _keywords.py:290(properties)
+5479/2111    0.008    0.000    4.547    0.002 _keywords.py:278(dynamicRef)
+ 1748/876    0.012    0.000    3.880    0.004 _keywords.py:36(additionalProperties)
+        1    0.000    0.000    3.129    3.129 _graph.py:100(parse)
+        1    0.000    0.000    3.066    3.066 _store.py:375(graph)
+        1    0.000    0.000    3.065    3.065 _store.py:337(catalog)
+        1    0.000    0.000    3.065    3.065 _graph.py:612(parse_commit)
+    61772    0.052    0.000    2.734    0.000 validators.py:459(_validate_reference)
+    64405    0.238    0.000    2.726    0.000 _core.py:653(lookup)
+1577/1177    0.011    0.000    2.196    0.002 _keywords.py:59(items)
+   130782    0.364    0.000    1.414    0.000 validators.py:339(evolve)
+    56369    0.380    0.000    1.332    0.000 parse.py:559(urljoin)
+   132571    0.079    0.000    0.656    0.000 validators.py:1335(validator_for)
+   116288    0.061    0.000    0.532    0.000 _utils.py:19(__getitem__)
+   449009    0.398    0.000    0.525    0.000 parse.py:119(_coerce_args)
+   172657    0.229    0.000    0.493    0.000 parse.py:536(urlunsplit)
+   116288    0.086    0.000    0.472    0.000 _utils.py:12(normalize)
+   112738    0.248    0.000    0.441    0.000 parse.py:374(urlparse)
+    65424    0.143    0.000    0.427    0.000 _keywords.py:282(type)
+    64405    0.104    0.000    0.401    0.000 _core.py:716(_evolve)
+
+
+Traceback (most recent call last):
+  File "${PROJECT}/.evaluation/kernel-process/afkg-disclosure-s4-next/profile_share.py", line 22, in <module>
+    print(w.library.prepare_share(reference,'Controlled profiling',host.context()))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${STDLIB}/work/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/_library.py", line 426, in prepare_share
+    history = self.store.graph()
+              ^^^^^^^^^^^^^^^^^^
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/_store.py", line 381, in graph
+    commits = self.catalog(budget=budget, deadline=deadline)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/_store.py", line 356, in catalog
+    commit = parse_commit(payload[0], read_budget=budget)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/_graph.py", line 630, in parse_commit
+    validate("Commit", body)
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/_graph.py", line 553, in validate
+    errors = list(islice(_validator(name).iter_errors(value), 4))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${PROJECT}/.evaluation/kernel-process/afkg-20261209/env/lib/python3.12/site-packages/jsonschema/validators.py", line 383, in iter_errors
+    for error in errors:
+                 ^^^^^^
+  File "${PROJECT}/.evaluation/kernel-process/afkg-20261209/env/lib/python3.12/site-packages/jsonschema/_keywords.py", line 296, in properties
+    yield from validator.descend(
+  File "${PROJECT}/.evaluation/kernel-process/afkg-20261209/env/lib/python3.12/site-packages/jsonschema/validators.py", line 431, in descend
+    for error in errors:
+                 ^^^^^^
+  File "${PROJECT}/.evaluation/kernel-process/afkg-20261209/env/lib/python3.12/site-packages/jsonschema/_keywords.py", line 78, in items
+    yield from validator.descend(
+  File "${PROJECT}/.evaluation/kernel-process/afkg-20261209/env/lib/python3.12/site-packages/jsonschema/validators.py", line 431, in descend
+    for error in errors:
+                 ^^^^^^
+  File "${PROJECT}/.evaluation/kernel-process/afkg-20261209/env/lib/python3.12/site-packages/jsonschema/_keywords.py", line 275, in ref
+    yield from validator._validate_reference(ref=ref, instance=instance)
+  File "${PROJECT}/.evaluation/kernel-process/afkg-20261209/env/lib/python3.12/site-packages/jsonschema/validators.py", line 431, in descend
+    for error in errors:
+                 ^^^^^^
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/_graph.py", line 449, in one_of
+    yield from _typed_one_of(validator, alternatives, instance, schema, dispatches)
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/_graph.py", line 470, in _typed_one_of
+    _read_deadline(_READ_DEADLINE.get())
+  File "${PROJECT}/skills/fairy/scripts/astrofairy/_graph.py", line 868, in _read_deadline
+    raise FairyError("deadline", "History verification exceeded its read deadline")
+astrofairy._errors.FairyError: History verification exceeded its read deadline

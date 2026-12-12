@@ -1,0 +1,23 @@
+{
+  "step_id": "S4.01-06 affected component",
+  "name": "package",
+  "source_inventory": "sources.json",
+  "input_inventory": "commands.json; approved MC4/S4 in s3-preimplementation plus current task",
+  "argv": [
+    "<project>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "dev.run_tests",
+    "skills/fairy/scripts/astrofairy/tests",
+    "skills/fairy/scripts",
+    "test_package_protocol.py"
+  ],
+  "environment": "environment.json",
+  "started_at": "2026-12-10T09:17:03.162081+00:00",
+  "ended_at": "2026-12-10T09:17:03.423533+00:00",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Test collection mismatch: missing=[], foreign=[], cases=0\n",
+  "source_unchanged": true,
+  "limits": "Executor observation at exact source; not independent acceptance or user gate. Old failed/unknown observations remain."
+}

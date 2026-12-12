@@ -14,8 +14,11 @@ from astrofairy.tests.test_search_contracts import HashEmbedder
 
 class ReworkContractTests(WorkshopTest):
     def complete(self, task: str) -> dict:
-        self.workshop.submit(task, {"op": "check"})
-        return self.workshop.submit(task, {"op": "close", "outcome": "complete"})["delivery"]
+        self.workshop.submit(task, {"op": "check", "expected_context": self.workshop.state(task).context})
+        return self.workshop.submit(
+            task,
+            {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+        )["delivery"]
 
     def test_interrupted_prepare_keeps_full_plan_and_resume_uses_it(self) -> None:
         task = self.workshop.start(
@@ -31,32 +34,50 @@ class ReworkContractTests(WorkshopTest):
                 ]
             },
         )
+        self.prepare_task(task)
         workspace = Path(self.workshop.next(task)["workspace"])
         (workspace / "a.txt").write_text("first", encoding="utf-8")
         with self.assertRaises(FairyError) as caught:
             self.workshop.prepare_delivery(
                 task,
                 {"members": [{"path": "a.txt", "role": "main"}, {"path": "b.txt", "role": "main"}]},
+                expected_context=self.workshop.state(task).context,
             )
         self.assertEqual(caught.exception.details["remaining"], ["b.txt"])
         packet = self.workshop.next(task)
         self.assertEqual(packet["action"], "prepare_delivery")
         self.assertEqual([item["path"] for item in packet["payload"]["members"]], ["a.txt", "b.txt"])
         (workspace / "b.txt").write_text("second", encoding="utf-8")
-        result = self.workshop.prepare_delivery(task, {"members": [{"path": "b.txt", "role": "main"}]})
+        result = self.workshop.prepare_delivery(
+            task,
+            {"members": [{"path": "b.txt", "role": "main"}]},
+            expected_context=self.workshop.state(task).context,
+        )
         self.assertEqual([item["path"] for item in result["members"]], ["a.txt", "b.txt"])
-        delivery = self.workshop.submit(task, {"op": "close", "outcome": "complete"})["delivery"]
+        delivery = self.workshop.submit(
+            task,
+            {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+        )["delivery"]
         self.assertEqual(sorted(delivery["files"]), ["a.txt", "b.txt"])
         self.assertEqual(Path(delivery["files"]["a.txt"]).read_text(), "first")
 
     def test_changed_delivery_plan_is_rejected_explicitly(self) -> None:
         task = self.workshop.start("Plan stability")
+        self.prepare_task(task)
         workspace = Path(self.workshop.next(task)["workspace"])
         (workspace / "a.txt").write_text("a", encoding="utf-8")
         with self.assertRaises(FairyError):
-            self.workshop.prepare_delivery(task, {"members": [{"path": "missing.txt", "role": "main"}]})
+            self.workshop.prepare_delivery(
+                task,
+                {"members": [{"path": "missing.txt", "role": "main"}]},
+                expected_context=self.workshop.state(task).context,
+            )
         with self.assertRaises(FairyError) as caught:
-            self.workshop.prepare_delivery(task, {"members": [{"path": "other.txt", "role": "main"}]})
+            self.workshop.prepare_delivery(
+                task,
+                {"members": [{"path": "other.txt", "role": "main"}]},
+                expected_context=self.workshop.state(task).context,
+            )
         self.assertEqual(caught.exception.code, "conflict")
 
     def test_bagit_1_and_authoritative_payload_binding(self) -> None:
@@ -73,9 +94,13 @@ class ReworkContractTests(WorkshopTest):
                 ]
             },
         )
+        self.prepare_task(task)
         output = self.produce(task)
-        self.workshop.submit(task, {"op": "check"})
-        delivery = self.workshop.submit(task, {"op": "close", "outcome": "complete"})["delivery"]
+        self.workshop.submit(task, {"op": "check", "expected_context": self.workshop.state(task).context})
+        delivery = self.workshop.submit(
+            task,
+            {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+        )["delivery"]
         bag_root = Path(delivery["bag_path"])
         self.assertEqual((bag_root / "bagit.txt").read_text().splitlines()[0], "BagIt-Version: 1.0")
         receipt = parse_json((bag_root / "receipt.json").read_text(encoding="utf-8"))
@@ -103,9 +128,13 @@ class ReworkContractTests(WorkshopTest):
                 ]
             },
         )
+        self.prepare_task(task)
         self.produce(task)
-        self.workshop.submit(task, {"op": "check"})
-        delivery = self.workshop.submit(task, {"op": "close", "outcome": "complete"})["delivery"]
+        self.workshop.submit(task, {"op": "check", "expected_context": self.workshop.state(task).context})
+        delivery = self.workshop.submit(
+            task,
+            {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+        )["delivery"]
         bag_root = Path(delivery["bag_path"])
         extra = bag_root / "data" / "unselected.txt"
         extra.write_text("not selected\n", encoding="utf-8")
@@ -137,14 +166,19 @@ class ReworkContractTests(WorkshopTest):
             "scope": "content",
         }
         task = self.workshop.start("Repair a failed result", spec={"criteria": [criterion]})
+        self.prepare_task(task)
         good = self.produce(task, "X good")
-        self.workshop.submit(task, {"op": "check"})
+        self.workshop.submit(task, {"op": "check", "expected_context": self.workshop.state(task).context})
         self.produce(task, "bad")
-        self.workshop.submit(task, {"op": "check"})
+        self.workshop.submit(task, {"op": "check", "expected_context": self.workshop.state(task).context})
         self.publish(task, [good])
         before = self.workshop.state(task).seq
-        first = self.workshop.submit(task, {"op": "check"})
-        second = self.workshop.submit(task, {"op": "check"})
+        first = self.workshop.submit(
+            task, {"op": "check", "expected_context": self.workshop.state(task).context}
+        )
+        second = self.workshop.submit(
+            task, {"op": "check", "expected_context": self.workshop.state(task).context}
+        )
         after = self.workshop.state(task).seq
         self.assertGreater(after, before)
         self.assertEqual(len(first["checks"]), 1)
@@ -201,14 +235,15 @@ class ReworkContractTests(WorkshopTest):
 
     def test_deferred_todos_are_global_and_resolve_with_later_decision(self) -> None:
         task = self.workshop.start("Deferred learning")
+        self.prepare_task(task)
         self.produce(task)
         self.finish(task)
         self.workshop.submit(task, {"op": "learn", "decision": "defer", "note": "wait"})
-        self.assertEqual(len(self.workshop.next(task)["learning"]["todos"]), 1)
+        self.assertEqual(self.workshop.next(task)["learning"]["latest"]["decision"], "defer")
         self.assertEqual(len(self.workshop.todos()), 1)
         self.assertEqual(self.workshop.todos()[0]["task"], task)
         self.workshop.submit(task, {"op": "learn", "decision": "no_change", "note": "resolved"})
-        self.assertEqual(self.workshop.next(task)["learning"]["todos"], [])
+        self.assertEqual(self.workshop.next(task)["learning"]["latest"]["decision"], "no_change")
         self.assertEqual(self.workshop.todos(), [])
 
     def test_governance_scope_selects_adopted_constraints_without_topk(self) -> None:
@@ -220,7 +255,10 @@ class ReworkContractTests(WorkshopTest):
         }
         ref = self.workshop.library.propose(package)
         validation = self.workshop.validation_task(ref)
-        self.workshop.submit(validation, {"op": "check"})
+        self.prepare_task(validation)
+        self.workshop.submit(
+            validation, {"op": "check", "expected_context": self.workshop.state(validation).context}
+        )
         self.workshop.submit(
             validation,
             {
@@ -228,9 +266,17 @@ class ReworkContractTests(WorkshopTest):
                 "criterion": "asset-fitness",
                 "verdict": "pass",
                 "basis": "Governance scope fixture",
+                "expected_context": self.workshop.state(validation).context,
             },
         )
-        self.workshop.submit(validation, {"op": "close", "outcome": "complete"})
+        self.workshop.submit(
+            validation,
+            {
+                "op": "close",
+                "outcome": "complete",
+                "expected_context": self.workshop.state(validation).context,
+            },
+        )
         self.workshop.library.adopt(ref, validation, "stable")
         candidates = self.workshop.governance("personal")["assets"]
         self.assertEqual(candidates[0]["ref"], ref)
@@ -239,7 +285,8 @@ class ReworkContractTests(WorkshopTest):
             "Scoped governance",
             spec={"governance_scope": ["personal"]},
         )
-        self.assertEqual(self.workshop.next(task)["governance"], [ref])
+        self.prepare_task(task)
+        self.assertEqual(self.workshop.next(task)["acceptance"]["governance"], [ref])
 
     def test_structured_asset_fields_are_projected_and_learning_decisions_recorded(self) -> None:
         package = {
@@ -254,18 +301,22 @@ class ReworkContractTests(WorkshopTest):
         locators = {locator for _text, locator in chunks_from_package(stored)}
         self.assertTrue({"applicability", "dependencies", "invalidation"} <= locators)
         task = self.workshop.start("Deliver a learning source")
+        self.prepare_task(task)
         self.produce(task)
         self.finish(task)
         self.workshop.submit(task, {"op": "learn", "decision": "defer", "note": "wait for feedback"})
         packet = self.workshop.next(task)
-        self.assertTrue(packet["learning"]["decided"])
-        self.assertEqual(packet["learning"]["decision"]["decision"], "defer")
-        self.assertEqual(len(packet["learning"]["todos"]), 1)
+        self.assertEqual(packet["learning"]["state"], "recorded")
+        self.assertEqual(packet["learning"]["latest"]["decision"], "defer")
+        self.assertEqual(len(self.workshop.todos()), 1)
 
-    def test_governance_assets_are_fixed_references_and_must_be_pinned(self) -> None:
+    def test_governance_assets_are_pinned_at_birth_and_stay_exact(self) -> None:
         ref = self.workshop.library.propose(self.proposal())
         validation = self.workshop.validation_task(ref)
-        self.workshop.submit(validation, {"op": "check"})
+        self.prepare_task(validation)
+        self.workshop.submit(
+            validation, {"op": "check", "expected_context": self.workshop.state(validation).context}
+        )
         self.workshop.submit(
             validation,
             {
@@ -273,9 +324,17 @@ class ReworkContractTests(WorkshopTest):
                 "criterion": "asset-fitness",
                 "verdict": "pass",
                 "basis": "Governance fixture is usable",
+                "expected_context": self.workshop.state(validation).context,
             },
         )
-        self.workshop.submit(validation, {"op": "close", "outcome": "complete"})
+        self.workshop.submit(
+            validation,
+            {
+                "op": "close",
+                "outcome": "complete",
+                "expected_context": self.workshop.state(validation).context,
+            },
+        )
         self.workshop.library.adopt(ref, validation, "stable")
         task = self.workshop.start(
             "Use pinned governance",
@@ -291,14 +350,24 @@ class ReworkContractTests(WorkshopTest):
                 "governance": [ref],
             },
         )
-        self.assertEqual(self.workshop.next(task)["missing_governance"], [ref])
+        self.prepare_task(task)
+        self.assertEqual(self.workshop.next(task)["acceptance"]["missing_governance"], [])
+        self.assertIn(ref, self.workshop.state(task).assets)
         self.produce(task)
         with self.assertRaises(FairyError):
-            self.workshop.submit(task, {"op": "close", "outcome": "complete"})
-        self.workshop.invoke(task, "asset.read", {"ref": ref})
-        self.workshop.submit(task, {"op": "check"})
+            self.workshop.submit(
+                task,
+                {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+            )
+        self.workshop.invoke(
+            task, "asset.read", {"ref": ref}, expected_context=self.workshop.state(task).context
+        )
+        self.workshop.submit(task, {"op": "check", "expected_context": self.workshop.state(task).context})
         self.assertEqual(
-            self.workshop.submit(task, {"op": "close", "outcome": "complete"})["outcome"],
+            self.workshop.submit(
+                task,
+                {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+            )["outcome"],
             "complete",
         )
 

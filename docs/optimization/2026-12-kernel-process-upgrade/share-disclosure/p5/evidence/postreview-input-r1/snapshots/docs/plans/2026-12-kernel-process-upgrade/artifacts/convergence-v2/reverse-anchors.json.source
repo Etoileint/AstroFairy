@@ -1,0 +1,545 @@
+{
+  "format": 1,
+  "rows": [
+    {
+      "slice": "S0",
+      "accepted_plan": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+        "line": 10,
+        "literal": "- 意图锚：P5实施§2 S0：契约、计数、夹具、采购与权限；检验状态＝未检验，交本轮该片独立复核附证。"
+      },
+      "anchor_value": "P5实施§2 S0：契约、计数、夹具、采购与权限",
+      "intent_check_state": "已检验（七片v4原独立核验及当前用户七门批准）；本次汇合反向语义核尚待独立",
+      "check_evidence": [
+        "artifacts/slices-gate-approval.json",
+        "artifacts/recorder-slices-gate-receipt.json",
+        "records/items.md current v4 approval entries"
+      ],
+      "historical_literal_limit": "Plan原件仍写初始未检验，保留产出时字节；当前检验状态由追加原批准/记录证明，不倒写旧plan。",
+      "requirements": [
+        {
+          "id": "R01",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 79,
+          "text": "| R01 | 内核优雅清晰，职责与过程语义统一自洽，避免功能堆砌，核心不随场景经验线性膨胀 | I1 §1–3、I3、I4、I6 | 新增职责的必要性、归属、删除测试；共同机制单点定义，消费者无平行真相；可变方法留在资产的边界 |"
+        },
+        {
+          "id": "R02",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 80,
+          "text": "| R02 | 计划、执行、交互、返工、成果、检查和交付可按有含义的关系追踪 | I3 | 任一关联的来源、端点身份、含义和覆盖范围；缺失关联如何表达 |"
+        },
+        {
+          "id": "R03",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 81,
+          "text": "| R03 | 约定绑定、计划从属且可修订、事实保留来源；计划不负责执行调度或证明遵循 | I1 §1–2 | 三者的冲突、陈旧、替代及历史读取；与既有 delivery_plan 的区别 |"
+        },
+        {
+          "id": "R11",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 89,
+          "text": "| R11 | 可视化载体可替换，跨宿主有文本/静态降级，更新与生命周期明确 | I1 §5、I2 | 窗口能力、自动更新、启动/退出、故障与降级；显示故障不诱导重复已提交动作 |"
+        },
+        {
+          "id": "R12",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 90,
+          "text": "| R12 | 不可信内容、权限和个人数据边界明确 | I2、I4、D | 渲染/访问/分享的威胁与防护；派生图和学习不创造新的越权通道 |"
+        },
+        {
+          "id": "R13",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 91,
+          "text": "| R13 | 新功能的契约改动逐项论证，保留证据和执行安全语义 | I1 §8、I4 | 现有协议/回执/交付/学习/备份等消费者影响；无开发期旧接口兼容双轨 |"
+        },
+        {
+          "id": "R14",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 92,
+          "text": "| R14 | 资源、依赖、分发与大历史成本可说明、可测量 | I2、I4 | 首屏、增量读取、重放、存储和更新开销的验收口径；避免无依据的成本承诺 |"
+        },
+        {
+          "id": "R15",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 93,
+          "text": "| R15 | 方案有需求到检验和证据的追踪，诚实区分技术与实际效果 | I2、I4 | 正常/失败/恢复/并发/恶意输入的检验；真实宿主、平台和长期学习效果分别声明 |"
+        }
+      ],
+      "semantic_backlink": "用统一契约/预算/采购规范先定底座，给后片唯一机制接口与证据接线，避免临场堆功能。"
+    },
+    {
+      "slice": "S1",
+      "accepted_plan": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+        "line": 10,
+        "literal": "- 意图锚：P3§2/3/7：唯一Commit、前态、闭合cut与披露分离；检验状态＝未检验，交本轮该片独立复核附证。"
+      },
+      "anchor_value": "P3§2/3/7：唯一Commit、前态、闭合cut与披露分离",
+      "intent_check_state": "已检验（七片v4原独立核验及当前用户七门批准）；本次汇合反向语义核尚待独立",
+      "check_evidence": [
+        "artifacts/slices-gate-approval.json",
+        "artifacts/recorder-slices-gate-receipt.json",
+        "records/items.md current v4 approval entries"
+      ],
+      "historical_literal_limit": "Plan原件仍写初始未检验，保留产出时字节；当前检验状态由追加原批准/记录证明，不倒写旧plan。",
+      "requirements": [
+        {
+          "id": "R01",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 79,
+          "text": "| R01 | 内核优雅清晰，职责与过程语义统一自洽，避免功能堆砌，核心不随场景经验线性膨胀 | I1 §1–3、I3、I4、I6 | 新增职责的必要性、归属、删除测试；共同机制单点定义，消费者无平行真相；可变方法留在资产的边界 |"
+        },
+        {
+          "id": "R02",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 80,
+          "text": "| R02 | 计划、执行、交互、返工、成果、检查和交付可按有含义的关系追踪 | I3 | 任一关联的来源、端点身份、含义和覆盖范围；缺失关联如何表达 |"
+        },
+        {
+          "id": "R06",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 84,
+          "text": "| R06 | 进程视图由代码从权威事实派生，支持计划与实际的查看 | I1 §5、I3 | 重放/重启/并发的一致性，陈旧与未知提示；无事件不能推断失败 |"
+        },
+        {
+          "id": "R12",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 90,
+          "text": "| R12 | 不可信内容、权限和个人数据边界明确 | I2、I4、D | 渲染/访问/分享的威胁与防护；派生图和学习不创造新的越权通道 |"
+        },
+        {
+          "id": "R13",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 91,
+          "text": "| R13 | 新功能的契约改动逐项论证，保留证据和执行安全语义 | I1 §8、I4 | 现有协议/回执/交付/学习/备份等消费者影响；无开发期旧接口兼容双轨 |"
+        },
+        {
+          "id": "R14",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 92,
+          "text": "| R14 | 资源、依赖、分发与大历史成本可说明、可测量 | I2、I4 | 首屏、增量读取、重放、存储和更新开销的验收口径；避免无依据的成本承诺 |"
+        },
+        {
+          "id": "R15",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 93,
+          "text": "| R15 | 方案有需求到检验和证据的追踪，诚实区分技术与实际效果 | I2、I4 | 正常/失败/恢复/并发/恶意输入的检验；真实宿主、平台和长期学习效果分别声明 |"
+        }
+      ],
+      "semantic_backlink": "唯一事实、精确发生/值身份与历史/授权闭合，承担全系统共同正确性和恢复基础。"
+    },
+    {
+      "slice": "S2",
+      "accepted_plan": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+        "line": 10,
+        "literal": "- 意图锚：P3§4–6：Plan-local意图、用户控制、统一准入与原Call；检验状态＝未检验，交本轮该片独立复核附证。"
+      },
+      "anchor_value": "P3§4–6：Plan-local意图、用户控制、统一准入与原Call",
+      "intent_check_state": "已检验（七片v4原独立核验及当前用户七门批准）；本次汇合反向语义核尚待独立",
+      "check_evidence": [
+        "artifacts/slices-gate-approval.json",
+        "artifacts/recorder-slices-gate-receipt.json",
+        "records/items.md current v4 approval entries"
+      ],
+      "historical_literal_limit": "Plan原件仍写初始未检验，保留产出时字节；当前检验状态由追加原批准/记录证明，不倒写旧plan。",
+      "requirements": [
+        {
+          "id": "R02",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 80,
+          "text": "| R02 | 计划、执行、交互、返工、成果、检查和交付可按有含义的关系追踪 | I3 | 任一关联的来源、端点身份、含义和覆盖范围；缺失关联如何表达 |"
+        },
+        {
+          "id": "R03",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 81,
+          "text": "| R03 | 约定绑定、计划从属且可修订、事实保留来源；计划不负责执行调度或证明遵循 | I1 §1–2 | 三者的冲突、陈旧、替代及历史读取；与既有 delivery_plan 的区别 |"
+        },
+        {
+          "id": "R04",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 82,
+          "text": "| R04 | 变更影响可以解释，版本、检查有效性与晚到事实保持一致 | I1 §8、I4、D | 计划变更、约定修订、成果替换分别影响什么；并发、返工、关闭后事实的处理 |"
+        },
+        {
+          "id": "R05",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 83,
+          "text": "| R05 | 方案忠实呈现；默认执行前确认，可显式跳过，纠正回到任务记录 | I1 §4 | 呈现与记录一致；确认对象/版本、等待范围、跳过和改向的证据；沉默不能代替批准 |"
+        },
+        {
+          "id": "R06",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 84,
+          "text": "| R06 | 进程视图由代码从权威事实派生，支持计划与实际的查看 | I1 §5、I3 | 重放/重启/并发的一致性，陈旧与未知提示；无事件不能推断失败 |"
+        },
+        {
+          "id": "R08",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 86,
+          "text": "| R08 | 信息可按需展开，用户不承担拆解、维护进度和流程设计 | I1 §6、I2 | 默认必需动作、确认负担、可纠正性和多层视图；不能仅以图复杂度评体验 |"
+        },
+        {
+          "id": "R12",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 90,
+          "text": "| R12 | 不可信内容、权限和个人数据边界明确 | I2、I4、D | 渲染/访问/分享的威胁与防护；派生图和学习不创造新的越权通道 |"
+        },
+        {
+          "id": "R13",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 91,
+          "text": "| R13 | 新功能的契约改动逐项论证，保留证据和执行安全语义 | I1 §8、I4 | 现有协议/回执/交付/学习/备份等消费者影响；无开发期旧接口兼容双轨 |"
+        },
+        {
+          "id": "R15",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 93,
+          "text": "| R15 | 方案有需求到检验和证据的追踪，诚实区分技术与实际效果 | I2、I4 | 正常/失败/恢复/并发/恶意输入的检验；真实宿主、平台和长期学习效果分别声明 |"
+        }
+      ],
+      "semantic_backlink": "计划/局部返工/用户纠正与全部工作统一语义，保留实际与晚到事实，不把计划当调度器。"
+    },
+    {
+      "slice": "S3",
+      "accepted_plan": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+        "line": 10,
+        "literal": "- 意图锚：P5实施§2 S3及原消费者§3/4.1：普通诊断、固定source与child原子；检验状态＝未检验，交本轮该片独立复核附证。"
+      },
+      "anchor_value": "P5实施§2 S3及原消费者§3/4.1：普通诊断、固定source与child原子",
+      "intent_check_state": "已检验（七片v4原独立核验及当前用户七门批准）；本次汇合反向语义核尚待独立",
+      "check_evidence": [
+        "artifacts/slices-gate-approval.json",
+        "artifacts/recorder-slices-gate-receipt.json",
+        "records/items.md current v4 approval entries"
+      ],
+      "historical_literal_limit": "Plan原件仍写初始未检验，保留产出时字节；当前检验状态由追加原批准/记录证明，不倒写旧plan。",
+      "requirements": [
+        {
+          "id": "R01",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 79,
+          "text": "| R01 | 内核优雅清晰，职责与过程语义统一自洽，避免功能堆砌，核心不随场景经验线性膨胀 | I1 §1–3、I3、I4、I6 | 新增职责的必要性、归属、删除测试；共同机制单点定义，消费者无平行真相；可变方法留在资产的边界 |"
+        },
+        {
+          "id": "R02",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 80,
+          "text": "| R02 | 计划、执行、交互、返工、成果、检查和交付可按有含义的关系追踪 | I3 | 任一关联的来源、端点身份、含义和覆盖范围；缺失关联如何表达 |"
+        },
+        {
+          "id": "R06",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 84,
+          "text": "| R06 | 进程视图由代码从权威事实派生，支持计划与实际的查看 | I1 §5、I3 | 重放/重启/并发的一致性，陈旧与未知提示；无事件不能推断失败 |"
+        },
+        {
+          "id": "R07",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 85,
+          "text": "| R07 | 能定位相关问题节点、追溯依据并支持 AI 诊断 | I3、D | 机械事实、模型诊断、因果假设及影响推断可区分并回链；不冒称根因已证明 |"
+        },
+        {
+          "id": "R08",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 86,
+          "text": "| R08 | 信息可按需展开，用户不承担拆解、维护进度和流程设计 | I1 §6、I2 | 默认必需动作、确认负担、可纠正性和多层视图；不能仅以图复杂度评体验 |"
+        },
+        {
+          "id": "R09",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 87,
+          "text": "| R09 | 计划、纠正、实际和反馈成为可引用的学习材料 | I1 §7、I3 | 从具体过程证据到候选、验证、采用的闭环；沉默/重复不证明有效 |"
+        },
+        {
+          "id": "R10",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 88,
+          "text": "| R10 | 身份卡提供有来源、可纠正、可停用的跨任务经验视图 | I1 §7、I2 | 身份/偏好/任务事实/方法的范围及更新，停用/退役与历史删除的区别 |"
+        },
+        {
+          "id": "R12",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 90,
+          "text": "| R12 | 不可信内容、权限和个人数据边界明确 | I2、I4、D | 渲染/访问/分享的威胁与防护；派生图和学习不创造新的越权通道 |"
+        },
+        {
+          "id": "R13",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 91,
+          "text": "| R13 | 新功能的契约改动逐项论证，保留证据和执行安全语义 | I1 §8、I4 | 现有协议/回执/交付/学习/备份等消费者影响；无开发期旧接口兼容双轨 |"
+        }
+      ],
+      "semantic_backlink": "机械问题和模型诊断分开，以固定真实来源和原子child产生可验证学习材料。"
+    },
+    {
+      "slice": "S4",
+      "accepted_plan": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+        "line": 10,
+        "literal": "- 意图锚：P3§6/7与原消费者§4.2–4.4：质量、选择/本地激活和便携分享；检验状态＝未检验，交本轮该片独立复核附证。"
+      },
+      "anchor_value": "P3§6/7与原消费者§4.2–4.4：质量、选择/本地激活和便携分享",
+      "intent_check_state": "已检验（七片v4原独立核验及当前用户七门批准）；本次汇合反向语义核尚待独立",
+      "check_evidence": [
+        "artifacts/slices-gate-approval.json",
+        "artifacts/recorder-slices-gate-receipt.json",
+        "records/items.md current v4 approval entries"
+      ],
+      "historical_literal_limit": "Plan原件仍写初始未检验，保留产出时字节；当前检验状态由追加原批准/记录证明，不倒写旧plan。",
+      "requirements": [
+        {
+          "id": "R04",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 82,
+          "text": "| R04 | 变更影响可以解释，版本、检查有效性与晚到事实保持一致 | I1 §8、I4、D | 计划变更、约定修订、成果替换分别影响什么；并发、返工、关闭后事实的处理 |"
+        },
+        {
+          "id": "R05",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 83,
+          "text": "| R05 | 方案忠实呈现；默认执行前确认，可显式跳过，纠正回到任务记录 | I1 §4 | 呈现与记录一致；确认对象/版本、等待范围、跳过和改向的证据；沉默不能代替批准 |"
+        },
+        {
+          "id": "R09",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 87,
+          "text": "| R09 | 计划、纠正、实际和反馈成为可引用的学习材料 | I1 §7、I3 | 从具体过程证据到候选、验证、采用的闭环；沉默/重复不证明有效 |"
+        },
+        {
+          "id": "R10",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 88,
+          "text": "| R10 | 身份卡提供有来源、可纠正、可停用的跨任务经验视图 | I1 §7、I2 | 身份/偏好/任务事实/方法的范围及更新，停用/退役与历史删除的区别 |"
+        },
+        {
+          "id": "R12",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 90,
+          "text": "| R12 | 不可信内容、权限和个人数据边界明确 | I2、I4、D | 渲染/访问/分享的威胁与防护；派生图和学习不创造新的越权通道 |"
+        },
+        {
+          "id": "R13",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 91,
+          "text": "| R13 | 新功能的契约改动逐项论证，保留证据和执行安全语义 | I1 §8、I4 | 现有协议/回执/交付/学习/备份等消费者影响；无开发期旧接口兼容双轨 |"
+        }
+      ],
+      "semantic_backlink": "有证据的经验经过验证/选择/明确本地激活，当前任务与未来策略分开并可停用分享。"
+    },
+    {
+      "slice": "S5",
+      "accepted_plan": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+        "line": 10,
+        "literal": "- 意图锚：原消费者§1/2和O-TS-01/02：同cut只读、真实安全、单调退出和文本降级；检验状态＝未检验，交本轮该片独立复核附证。"
+      },
+      "anchor_value": "原消费者§1/2和O-TS-01/02：同cut只读、真实安全、单调退出和文本降级",
+      "intent_check_state": "已检验（七片v4原独立核验及当前用户七门批准）；本次汇合反向语义核尚待独立",
+      "check_evidence": [
+        "artifacts/slices-gate-approval.json",
+        "artifacts/recorder-slices-gate-receipt.json",
+        "records/items.md current v4 approval entries"
+      ],
+      "historical_literal_limit": "Plan原件仍写初始未检验，保留产出时字节；当前检验状态由追加原批准/记录证明，不倒写旧plan。",
+      "requirements": [
+        {
+          "id": "R02",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 80,
+          "text": "| R02 | 计划、执行、交互、返工、成果、检查和交付可按有含义的关系追踪 | I3 | 任一关联的来源、端点身份、含义和覆盖范围；缺失关联如何表达 |"
+        },
+        {
+          "id": "R06",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 84,
+          "text": "| R06 | 进程视图由代码从权威事实派生，支持计划与实际的查看 | I1 §5、I3 | 重放/重启/并发的一致性，陈旧与未知提示；无事件不能推断失败 |"
+        },
+        {
+          "id": "R07",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 85,
+          "text": "| R07 | 能定位相关问题节点、追溯依据并支持 AI 诊断 | I3、D | 机械事实、模型诊断、因果假设及影响推断可区分并回链；不冒称根因已证明 |"
+        },
+        {
+          "id": "R08",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 86,
+          "text": "| R08 | 信息可按需展开，用户不承担拆解、维护进度和流程设计 | I1 §6、I2 | 默认必需动作、确认负担、可纠正性和多层视图；不能仅以图复杂度评体验 |"
+        },
+        {
+          "id": "R11",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 89,
+          "text": "| R11 | 可视化载体可替换，跨宿主有文本/静态降级，更新与生命周期明确 | I1 §5、I2 | 窗口能力、自动更新、启动/退出、故障与降级；显示故障不诱导重复已提交动作 |"
+        },
+        {
+          "id": "R12",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 90,
+          "text": "| R12 | 不可信内容、权限和个人数据边界明确 | I2、I4、D | 渲染/访问/分享的威胁与防护；派生图和学习不创造新的越权通道 |"
+        },
+        {
+          "id": "R14",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 92,
+          "text": "| R14 | 资源、依赖、分发与大历史成本可说明、可测量 | I2、I4 | 首屏、增量读取、重放、存储和更新开销的验收口径；避免无依据的成本承诺 |"
+        }
+      ],
+      "semantic_backlink": "由同一内核事实派生可替换只读可视化与文本，让用户按需看问题/历史而不维护节点。"
+    },
+    {
+      "slice": "S6",
+      "accepted_plan": {
+        "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+        "line": 10,
+        "literal": "- 意图锚：P5实施§4/closure§2–3：真实整合证据、独立接受、后验与发布分开；检验状态＝未检验，交本轮该片独立复核附证。"
+      },
+      "anchor_value": "P5实施§4/closure§2–3：真实整合证据、独立接受、后验与发布分开",
+      "intent_check_state": "已检验（七片v4原独立核验及当前用户七门批准）；本次汇合反向语义核尚待独立",
+      "check_evidence": [
+        "artifacts/slices-gate-approval.json",
+        "artifacts/recorder-slices-gate-receipt.json",
+        "records/items.md current v4 approval entries"
+      ],
+      "historical_literal_limit": "Plan原件仍写初始未检验，保留产出时字节；当前检验状态由追加原批准/记录证明，不倒写旧plan。",
+      "requirements": [
+        {
+          "id": "R01",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 79,
+          "text": "| R01 | 内核优雅清晰，职责与过程语义统一自洽，避免功能堆砌，核心不随场景经验线性膨胀 | I1 §1–3、I3、I4、I6 | 新增职责的必要性、归属、删除测试；共同机制单点定义，消费者无平行真相；可变方法留在资产的边界 |"
+        },
+        {
+          "id": "R04",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 82,
+          "text": "| R04 | 变更影响可以解释，版本、检查有效性与晚到事实保持一致 | I1 §8、I4、D | 计划变更、约定修订、成果替换分别影响什么；并发、返工、关闭后事实的处理 |"
+        },
+        {
+          "id": "R05",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 83,
+          "text": "| R05 | 方案忠实呈现；默认执行前确认，可显式跳过，纠正回到任务记录 | I1 §4 | 呈现与记录一致；确认对象/版本、等待范围、跳过和改向的证据；沉默不能代替批准 |"
+        },
+        {
+          "id": "R06",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 84,
+          "text": "| R06 | 进程视图由代码从权威事实派生，支持计划与实际的查看 | I1 §5、I3 | 重放/重启/并发的一致性，陈旧与未知提示；无事件不能推断失败 |"
+        },
+        {
+          "id": "R08",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 86,
+          "text": "| R08 | 信息可按需展开，用户不承担拆解、维护进度和流程设计 | I1 §6、I2 | 默认必需动作、确认负担、可纠正性和多层视图；不能仅以图复杂度评体验 |"
+        },
+        {
+          "id": "R09",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 87,
+          "text": "| R09 | 计划、纠正、实际和反馈成为可引用的学习材料 | I1 §7、I3 | 从具体过程证据到候选、验证、采用的闭环；沉默/重复不证明有效 |"
+        },
+        {
+          "id": "R10",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 88,
+          "text": "| R10 | 身份卡提供有来源、可纠正、可停用的跨任务经验视图 | I1 §7、I2 | 身份/偏好/任务事实/方法的范围及更新，停用/退役与历史删除的区别 |"
+        },
+        {
+          "id": "R11",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 89,
+          "text": "| R11 | 可视化载体可替换，跨宿主有文本/静态降级，更新与生命周期明确 | I1 §5、I2 | 窗口能力、自动更新、启动/退出、故障与降级；显示故障不诱导重复已提交动作 |"
+        },
+        {
+          "id": "R12",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 90,
+          "text": "| R12 | 不可信内容、权限和个人数据边界明确 | I2、I4、D | 渲染/访问/分享的威胁与防护；派生图和学习不创造新的越权通道 |"
+        },
+        {
+          "id": "R13",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 91,
+          "text": "| R13 | 新功能的契约改动逐项论证，保留证据和执行安全语义 | I1 §8、I4 | 现有协议/回执/交付/学习/备份等消费者影响；无开发期旧接口兼容双轨 |"
+        },
+        {
+          "id": "R14",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 92,
+          "text": "| R14 | 资源、依赖、分发与大历史成本可说明、可测量 | I2、I4 | 首屏、增量读取、重放、存储和更新开销的验收口径；避免无依据的成本承诺 |"
+        },
+        {
+          "id": "R15",
+          "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+          "section": "§2.2",
+          "line": 93,
+          "text": "| R15 | 方案有需求到检验和证据的追踪，诚实区分技术与实际效果 | I2、I4 | 正常/失败/恢复/并发/恶意输入的检验；真实宿主、平台和长期学习效果分别声明 |"
+        }
+      ],
+      "semantic_backlink": "取得真实全链/成本/恢复/分发证据，审扩展与删除，独立技术接受与长期效果和发布分开。"
+    }
+  ],
+  "scope": "Original slice anchors immutable; current checked state from actual user gates and appended records; no previous opinion body needed as new convergence proof."
+}

@@ -1,0 +1,368 @@
+{
+  "format": 1,
+  "note_id": "2026-12-08-kernel-process-p4-recheck",
+  "baseline_commit": "83e5806831068a8ad2e06ab599da65c134d3bb01",
+  "captured_at": "2026-12-08T12:37:55+00:00",
+  "excluded": [
+    "docs/development/notes/"
+  ],
+  "changes": [
+    {
+      "path": "STATUS.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 5433,
+      "sha256": "9801e8f5c55a6ac6646dc864cf79ebdb584d6541d610c38be2bbfc1366c0797a"
+    },
+    {
+      "path": "docs/audit/INDEX.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 12931,
+      "sha256": "ea2ca71c28ddda27fd794820451d825b880722c666b1427ab1d399d929979902"
+    },
+    {
+      "path": "docs/audit/changes/2026-12-08_kernel-process-p2.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 2765,
+      "sha256": "e170376017b5d0b9243bed435bf3502a474a758673dd4f48892f540b0415f8d9"
+    },
+    {
+      "path": "docs/audit/changes/2026-12-08_kernel-process-p3.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 2999,
+      "sha256": "584b8dfbce78aa0a62bbdc17be451cc8f90fce0c0d6e6ea7ad6fc346e2a2b37f"
+    },
+    {
+      "path": "docs/audit/changes/2026-12-08_kernel-process-p4-recheck.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1941,
+      "sha256": "22b60baccd8669b273b759c6caf9cb389b49f4bc6c65f25d4049e6783590000c"
+    },
+    {
+      "path": "docs/audit/changes/2026-12-08_kernel-process-p4.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 2618,
+      "sha256": "74ba283c053dea77604c41fbb36ac4cb80dc1ee7e61a6ee6b72ab54eca867b9c"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/architecture.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 25723,
+      "sha256": "685573adab9842ed3f62a33ac2a57b948a4c9b86533d92cbae4d6c6aca489dd9"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/consumers.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 19625,
+      "sha256": "b303b12c2e4e588689ef02a91e43453aaea2a61e623cf3421313a6ce5392a0d3"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/decisions.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 9918,
+      "sha256": "c527a2aff459dfbd591baf07f458601626867764e2a7098f2eec1c4eaed72b83"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/design.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 15779,
+      "sha256": "443ad76358d989697ace41e9e8bffe9b70df0aa8698edebd719db1c4664314e1"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/README.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 6193,
+      "sha256": "73fb91afd4a9b183c4b1ca0367f0157673af75a2280c762c41421951de1171ba"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/focused-tests.log",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 2144,
+      "sha256": "b015226d484cb90215a860e253e72dfabbbd86eeed97a6d800106d842ac04108"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/observations.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 14018,
+      "sha256": "e02b888c3a7d9e7a9de49490e1bebb2f55b964ff56dda275702b00b578392ea7"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/p3-structure-check.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 2394,
+      "sha256": "d56ee1b92390602c5ef5438bce8daf0f663db8f21b56d601f2a3354d358c5286"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/p4-coverage.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 5632,
+      "sha256": "22d37a0660b1ee0b1bd25d323b046d575b23f2e6a51e6f4fdb37009c57195b6e"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/p4-input/architecture.md.source",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 22755,
+      "sha256": "e8415707ef0b5adbf824c10d3a00e353724fa74ed2890ea2a90e20c6cfbeb70d"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/p4-input/consumers.md.source",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 17174,
+      "sha256": "832f26132a9948d21c089df58892b8e7cac88beb7c7f71f97b61299478387fdc"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/p4-input/decisions.md.source",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 9311,
+      "sha256": "8576abc10cdb6c2a56639269abc8a2c5dcf5846330fa74f2d92564852237c5a0"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/p4-input/design.md.source",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 13837,
+      "sha256": "54161577a33aedffac8cb90408df70e392992c41f61a5679b2fff0e049b01aeb"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/p4-input/manifest.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1877,
+      "sha256": "72a2a3dbf34d1276d67a41fa81ad7e6c7f132313a8a8e7ca837d8967de145e0e"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/p4-input/references.md.source",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 8276,
+      "sha256": "1a0d56b3ba39b18aa397fb5efef149773ba9b8b91d9bc3a738e949cdd593e837"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/p4-input/research.md.source",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 19470,
+      "sha256": "2caa3288ac6fcd3924976d124ee2e87e7c1d2c72dbc8bdb0d9b6faf53ad7c010"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/p4-input/verification-plan.md.source",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 9086,
+      "sha256": "85a815786db6b5c811a6efa3d39ba6af4f6a20e36c6aab8f8a6351cef5de211f"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/p4-model-before-oracle.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 4679,
+      "sha256": "4fd51f3a7fc9515c262dd1efa85d1947157f043ebfe335b7a0163509a3f99770"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/p4-model-before-oracle.py.source",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 14241,
+      "sha256": "3e328bd1c2a453b2331af7c388748ae90232fb16eb04eb6dc3b93bc26a10a23f"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/p4-model-mutations.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1627,
+      "sha256": "ec427bfd3a393c2ae7edf8c65557d2aa0a92d0852b275b625d7c1ddb232698ee"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/p4-model-typecheck-attempt-1.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 492,
+      "sha256": "0d0d615e6c068c0691a1967ad05356aa8c37e2e53d8b9254b11474148504657d"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/p4-model.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 4679,
+      "sha256": "15203c708dcd65c98414bbe55f6ffcad8d406cc0cd9423b0599355c0c370b24d"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/p4-recheck-input/architecture.md.source",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 25723,
+      "sha256": "685573adab9842ed3f62a33ac2a57b948a4c9b86533d92cbae4d6c6aca489dd9"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/p4-recheck-input/consumers.md.source",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 19625,
+      "sha256": "b303b12c2e4e588689ef02a91e43453aaea2a61e623cf3421313a6ce5392a0d3"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/p4-recheck-input/decisions.md.source",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 9918,
+      "sha256": "c527a2aff459dfbd591baf07f458601626867764e2a7098f2eec1c4eaed72b83"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/p4-recheck-input/manifest.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1395,
+      "sha256": "5391f504f129d26ddf6cab1dc8a9a3305ede4e7e9d9bb7b2dce2a908b1419716"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/p4-recheck-input/p4-revisions.md.source",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 11133,
+      "sha256": "42c26a9b63c823bf87a8f454eae448ca53284981e0ae6af772439b0d2bd29987"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/p4-recheck-input/verification-plan.md.source",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 9986,
+      "sha256": "5f33b3dd14c598093c6d34573a901d38376382ec92f7ebb4951da0f8f2794fa6"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/p4-recheck-lint-attempt-1.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 493,
+      "sha256": "e83bf632cdec45ebbeae0e6fc5b32cc6b412d419cf8004beadd85fc528087aaf"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/p4-recheck-model.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 11648,
+      "sha256": "d65eb225b8ac5fc6251b8ade1989408407879fd405e20d3fd7bdb38443b2edad"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/p4-recheck-verification.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 3247,
+      "sha256": "d0b6d8d0476bfb27014d80bd9a4d8e696e5b8f8ec7081fd99b979fd686599d96"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/p4-replay-attempt-1.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 353,
+      "sha256": "53fda83bd69963234d9341d42b7f153446c21710d82eacd6cea190047421d8e7"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/p4-replay-baseline.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1606,
+      "sha256": "3b9369ecbde95f64b73d6ddfd02340503c992c938e31be390a3c2f905bb53b2a"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/p4-verification.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 888,
+      "sha256": "8e5c8111a73067340ead9f69d28ec6bfb1b9a2e12d4d0326169009abbde1317c"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/references.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 6915,
+      "sha256": "ad77df5b7697865f3c92e9fdec2213a0cb0e542ed84022281df338e7847898b4"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/evidence/verification.json",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 623,
+      "sha256": "2df04fb43a20751d34c433d6aab577ba2b5b0e7b05b839d823fee1fb7f920b23"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/model_check.py",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 14450,
+      "sha256": "fda0c9b5bb1e547e2668b974ceae7f5363ece85ac8b7fc6aa546d753bb3307ae"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/p4-recheck.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 10139,
+      "sha256": "e0a23a92a267441bec96c0cda9d2e1ab7c557f203b4e9378c9272cfbd12e8cee"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/p4-review.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 14231,
+      "sha256": "b7dabcb0300af375b0bb9d0eb2a5873b3af9ceb607b9029a573a6f9d3a8ceddb"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/p4-revisions.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 11133,
+      "sha256": "42c26a9b63c823bf87a8f454eae448ca53284981e0ae6af772439b0d2bd29987"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/recheck_model.py",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 9669,
+      "sha256": "b1be61db0591a8952789e6be81060f0cee2e7e483d6cf05bbacd9f3d8987bc6f"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/references.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 8276,
+      "sha256": "1a0d56b3ba39b18aa397fb5efef149773ba9b8b91d9bc3a738e949cdd593e837"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/research.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 19470,
+      "sha256": "2caa3288ac6fcd3924976d124ee2e87e7c1d2c72dbc8bdb0d9b6faf53ad7c010"
+    },
+    {
+      "path": "docs/optimization/2026-12-kernel-process-upgrade/verification-plan.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 9986,
+      "sha256": "5f33b3dd14c598093c6d34573a901d38376382ec92f7ebb4951da0f8f2794fa6"
+    },
+    {
+      "path": "docs/optimization/README.md",
+      "kind": "file",
+      "mode": "100644",
+      "bytes": 1896,
+      "sha256": "09801e9bc8bc07e716fa4e41b4a7528ba41d9715669cad85cea235fb08e6b2d9"
+    }
+  ]
+}

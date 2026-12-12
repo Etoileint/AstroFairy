@@ -1,0 +1,20 @@
+{
+  "artifact_type": "Actual independent command/session returned record; assembly excluded",
+  "object": "AFKG-EX-S1 v1 R1",
+  "index": 38,
+  "started_at_utc": "2026-12-09T11:48:18.372Z",
+  "ended_at_utc": "2026-12-09T11:48:18.507Z",
+  "time_limit_note": "Actual outer orchestration UTC and tool wall/session time; subprocess UTC lives in bound raw native JSON.",
+  "record": {
+    "command": "python3 - <<'PY'\nfrom pathlib import Path\nimport json\np=Path('docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v2');m=json.loads((p/'manifest.json').read_text());row=next(r for r in m['files'] if r['path']=='skills/fairy/scripts/astrofairy/_graph.py');lines=(p/row['snapshot']).read_text().splitlines();print('FROZEN_GRAPH_TOTAL_LINES',len(lines));print('REMAINING_AFTER_LAST_METHOD')\nfor i in range(1606,len(lines)):print(f'{i+1}: {lines[i]}')\nPY",
+    "workdir": "ASTROFAIRY_ROOT",
+    "started_at": "2026-12-09T11:48:18.372Z",
+    "ended_at": "2026-12-09T11:48:18.507Z",
+    "chunk_id": "9526bd",
+    "wall_time_seconds": 0.000059897,
+    "exit_code": 0,
+    "original_token_count": 213,
+    "output": "FROZEN_GRAPH_TOTAL_LINES 1632\nREMAINING_AFTER_LAST_METHOD\n1607: \n1608: \n1609: _LABEL_FIELDS = {\n1610:     \"task.created\": \"request\",\n1611:     \"agreement\": \"goal\",\n1612:     \"criterion\": \"description\",\n1613:     \"intent\": \"intention\",\n1614:     \"plan\": \"reason\",\n1615:     \"call\": \"capability\",\n1616:     \"observation\": \"status\",\n1617:     \"output\": \"path\",\n1618:     \"content\": \"ref\",\n1619:     \"member\": \"path\",\n1620:     \"snapshot\": \"ref\",\n1621:     \"question\": \"question\",\n1622:     \"question.control\": \"reason\",\n1623:     \"input\": \"text\",\n1624:     \"feedback\": \"text\",\n1625:     \"learning.decision\": \"decision\",\n1626:     \"delivery.progress\": \"status\",\n1627:     \"outcome\": \"outcome\",\n1628:     \"asset.package\": \"package_ref\",\n1629:     \"asset.quality\": \"status\",\n1630:     \"asset.choice\": \"text\",\n1631:     \"asset.activation\": \"text\",\n1632: }\n"
+  },
+  "command_representation": "Project/external roots use named aliases where present; exact original argv/workdir retained in host tool chunks. Returned text is exactly what tool returned; may have bounded/truncated output. Full child stdout/stderr is separately bound in own native JSON, not inferred from console tail."
+}

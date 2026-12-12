@@ -1,0 +1,475 @@
+unformatted: File would be reformatted
+  --> skills/fairy/scripts/astrofairy/__init__.py:11:12
+   |
+10 |
+   - __all__ = ["Capability", "Context", "FairyError", "GraphRead", "ResourcePolicy", "SharingContext", "SharingHost", "Workshop", "__version__"]
+11 + __all__ = [
+12 +     "Capability",
+13 +     "Context",
+14 +     "FairyError",
+15 +     "GraphRead",
+16 +     "ResourcePolicy",
+17 +     "SharingContext",
+18 +     "SharingHost",
+19 +     "Workshop",
+20 +     "__version__",
+21 + ]
+   |
+
+unformatted: File would be reformatted
+   --> skills/fairy/scripts/astrofairy/_cli.py:405:24
+    |
+404 |             data = library.export(decision, context)
+    -             binding = {"decision": decision, "bundle_ref": digest(data), "bundle": parse_json(data.decode("utf-8"))}
+405 +             binding = {
+406 +                 "decision": decision,
+407 +                 "bundle_ref": digest(data),
+408 +                 "bundle": parse_json(data.decode("utf-8")),
+409 +             }
+410 |             with sharing_host.output_permission(arguments.out, binding):
+    |
+
+unformatted: File would be reformatted
+   --> skills/fairy/scripts/astrofairy/_library.py:12:21
+    |
+11  | from astrofairy._graph import (
+    -     CommitAuthority, Owner, RecordRef, _read_operation, library_slot, model_identity, validate,
+12  +     CommitAuthority,
+13  +     Owner,
+14  +     RecordRef,
+15  +     _read_operation,
+16  +     library_slot,
+17  +     model_identity,
+18  +     validate,
+19  | )
+--------------------------------------------------------------------------------
+44  | class Library:
+    -     def __init__(self, store: Store, search: Any | None = None, *, sharing_host: SharingHost | None = None) -> None:
+45  +     def __init__(
+46  +         self, store: Store, search: Any | None = None, *, sharing_host: SharingHost | None = None
+47  +     ) -> None:
+48  |         self.store = store
+--------------------------------------------------------------------------------
+389 |         validate("DisclosureOffer", offer)
+    -         if canonical(offer) != raw or offer["store"] != self.store.store_id or offer["model"] != model_identity():
+    -             raise FairyError("integrity_failure", "Sharing Offer differs from its canonical store/model binding")
+390 +         if (
+391 +             canonical(offer) != raw
+392 +             or offer["store"] != self.store.store_id
+393 +             or offer["model"] != model_identity()
+394 +         ):
+395 +             raise FairyError(
+396 +                 "integrity_failure", "Sharing Offer differs from its canonical store/model binding"
+397 +             )
+398 |         return cast("dict[str, Any]", offer)
+--------------------------------------------------------------------------------
+411 |     def _binding(action: str, offer: dict[str, Any], bundle: dict[str, Any]) -> dict[str, Any]:
+    -         return {"action": action, "store": offer["store"], "model": offer["model"], "offer": offer, "bundle": bundle}
+412 +         return {
+413 +             "action": action,
+414 +             "store": offer["store"],
+415 +             "model": offer["model"],
+416 +             "offer": offer,
+417 +             "bundle": bundle,
+418 +         }
+419 |
+--------------------------------------------------------------------------------
+428 |         offer = {
+    -             "format": 1, "store": history.store_id, "model": model_identity(), "nonce": uuid.uuid4().hex,
+    -             "package": reference, "bundle_ref": digest(canonical(bundle)), "purpose": purpose,
+429 +             "format": 1,
+430 +             "store": history.store_id,
+431 +             "model": model_identity(),
+432 +             "nonce": uuid.uuid4().hex,
+433 +             "package": reference,
+434 +             "bundle_ref": digest(canonical(bundle)),
+435 +             "purpose": purpose,
+436 |         }
+--------------------------------------------------------------------------------
+443 |             offer_ref = self.store.put(raw)
+    -             review = freeze(self.store.home, {
+    -                 "offer_ref": offer_ref, "offer": offer, "bundle": bundle,
+    -                 "permission": "Only these exact bytes and this purpose; fresh read/privacy and current allow required. No human-read or file-success fact.",
+    -             })
+444 +             review = freeze(
+445 +                 self.store.home,
+446 +                 {
+447 +                     "offer_ref": offer_ref,
+448 +                     "offer": offer,
+449 +                     "bundle": bundle,
+450 +                     "permission": "Only these exact bytes and this purpose; fresh read/privacy and current allow required. No human-read or file-success fact.",
+451 +                 },
+452 +             )
+453 |         return {"offer_ref": offer_ref, "review": review, "expected_control": None}
+--------------------------------------------------------------------------------
+460 |         if digest(raw) != offer["bundle_ref"] or self.store.get(offer["bundle_ref"]) != raw:
+    -             raise FairyError("integrity_failure", "Current complete conversion differs from the frozen Bundle")
+461 +             raise FairyError(
+462 +                 "integrity_failure", "Current complete conversion differs from the frozen Bundle"
+463 +             )
+464 |         return bundle
+465 |
+466 |     @_read_operation()
+467 |     def disclosure(
+    -         self, value: dict[str, Any], relay: Callable[[str], dict[str, Any]], *,
+468 +         self,
+469 +         value: dict[str, Any],
+470 +         relay: Callable[[str], dict[str, Any]],
+471 +         *,
+472 |         context: SharingContext | Callable[[dict[str, Any]], SharingContext] | None = None,
+--------------------------------------------------------------------------------
+492 |                     if source != command:
+    -                         raise FairyError("conflict", "Message identity already binds a different original decision")
+    -                     result.update(record=prior["ref"], duplicate=True, current_effective=current == prior["ref"])
+493 +                         raise FairyError(
+494 +                             "conflict", "Message identity already binds a different original decision"
+495 +                         )
+496 +                     result.update(
+497 +                         record=prior["ref"], duplicate=True, current_effective=current == prior["ref"]
+498 +                     )
+499 |                     return history.commits()[prior["ref"]["commit"]]
+--------------------------------------------------------------------------------
+503 |                 if context is None or command["privacy"] != "clear":
+    -                     raise FairyError("permission", "Allow requires a separate fresh clear read/privacy context")
+504 +                     raise FairyError(
+505 +                         "permission", "Allow requires a separate fresh clear read/privacy context"
+506 +                     )
+507 |                 supplied = context if isinstance(context, SharingContext) else context(offer)
+--------------------------------------------------------------------------------
+511 |             raw = canonical(command)
+    -             source = batch.add(owner, "original-input", "content", {"ref": self.store.put(raw), "bytes": len(raw)})
+512 +             source = batch.add(
+513 +                 owner, "original-input", "content", {"ref": self.store.put(raw), "bytes": len(raw)}
+514 +             )
+515 |             encoded = canonical(offer)
+    -             content = batch.add(owner, "offer", "content", {"ref": self.store.put(encoded), "bytes": len(encoded)})
+    -             decision = batch.add(owner, "decision", "asset.disclosure", {
+    -                 key: command[key] for key in ("offer_ref", "decision", "privacy", "text")
+    -             })
+516 +             content = batch.add(
+517 +                 owner, "offer", "content", {"ref": self.store.put(encoded), "bytes": len(encoded)}
+518 +             )
+519 +             decision = batch.add(
+520 +                 owner,
+521 +                 "decision",
+522 +                 "asset.disclosure",
+523 +                 {key: command[key] for key in ("offer_ref", "decision", "privacy", "text")},
+524 +             )
+525 |             batch.link(decision, "based_on", source)
+--------------------------------------------------------------------------------
+529 |             commit = batch.seal()
+    -             result.update(record=commit.reference("decision").value(), duplicate=False, current_effective=True)
+530 +             result.update(
+531 +                 record=commit.reference("decision").value(), duplicate=False, current_effective=True
+532 +             )
+533 |             return commit
+534 |
+535 |         with ExitStack() as permissions:
+    -             self.store.commit(build, authority=CommitAuthority(frozenset({"capture", "disclose"}), frozenset(), frozenset({owner})))
+536 +             self.store.commit(
+537 +                 build,
+538 +                 authority=CommitAuthority(
+539 +                     frozenset({"capture", "disclose"}), frozenset(), frozenset({owner})
+540 +                 ),
+541 +             )
+542 |         return result
+--------------------------------------------------------------------------------
+557 |                 if original != command:
+    -                     raise FairyError("conflict", "Message identity already binds a different original decision")
+    -                 return {"record": record["ref"], "duplicate": True, "current_effective": current == record["ref"]}
+    -         raise FairyError("not_found", "No sealed occurrence matches this original input; no effect was retried")
+558 +                     raise FairyError(
+559 +                         "conflict", "Message identity already binds a different original decision"
+560 +                     )
+561 +                 return {
+562 +                     "record": record["ref"],
+563 +                     "duplicate": True,
+564 +                     "current_effective": current == record["ref"],
+565 +                 }
+566 +         raise FairyError(
+567 +             "not_found", "No sealed occurrence matches this original input; no effect was retried"
+568 +         )
+569 |
+--------------------------------------------------------------------------------
+579 |         record = history.record(reference)
+    -         if record["kind"] != "asset.disclosure" or record["value"]["decision"] != "allow" or record["value"]["privacy"] != "clear":
+580 +         if (
+581 +             record["kind"] != "asset.disclosure"
+582 +             or record["value"]["decision"] != "allow"
+583 +             or record["value"]["privacy"] != "clear"
+584 +         ):
+585 |             raise FairyError("permission", "Export requires an exact clear allow occurrence")
+586 |         offer = self._offer(record["value"]["offer_ref"])
+    -         current = history.semantic_heads(record["owner"]).get(library_slot("d", {"offer_ref": record["value"]["offer_ref"]}))
+587 +         current = history.semantic_heads(record["owner"]).get(
+588 +             library_slot("d", {"offer_ref": record["value"]["offer_ref"]})
+589 +         )
+590 |         if current != reference:
+--------------------------------------------------------------------------------
+596 |         with context.admit(self._binding("export", offer, bundle)), self.store.transaction():
+    -             if connection.execute("PRAGMA data_version").fetchone()[0] != version or connection.total_changes != changes:
+    -                 raise FairyError("stale", "Sharing source changed before final admission; inspect current control")
+597 +             if (
+598 +                 connection.execute("PRAGMA data_version").fetchone()[0] != version
+599 +                 or connection.total_changes != changes
+600 +             ):
+601 +                 raise FairyError(
+602 +                     "stale", "Sharing source changed before final admission; inspect current control"
+603 +                 )
+604 |             with _read_operation() as (budget, deadline):
+    |
+
+unformatted: File would be reformatted
+   --> skills/fairy/scripts/astrofairy/_package_codec.py:230:10
+    |
+229 |     result = bundle_value(
+    -         {"format": BUNDLE_FORMAT, "source_ref": source_ref, "ref": digest(canonical(transported)), "package": transported}
+230 +         {
+231 +             "format": BUNDLE_FORMAT,
+232 +             "source_ref": source_ref,
+233 +             "ref": digest(canonical(transported)),
+234 +             "package": transported,
+235 +         }
+236 |     )
+    |
+
+unformatted: File would be reformatted
+  --> skills/fairy/scripts/astrofairy/_runtime.py:46:14
+   |
+45 |     def __init__(
+   -         self, home: Path, capabilities: dict[str, Capability] | None = None, search: Any = None,
+   -         *, sharing_host: SharingHost | None = None,
+46 +         self,
+47 +         home: Path,
+48 +         capabilities: dict[str, Capability] | None = None,
+49 +         search: Any = None,
+50 +         *,
+51 +         sharing_host: SharingHost | None = None,
+52 |     ) -> None:
+   |
+
+unformatted: File would be reformatted
+   --> skills/fairy/scripts/astrofairy/_share_files.py:23:13
+    |
+22  | def _fingerprint(value: os.stat_result) -> tuple[int, ...]:
+    -     return (*_identity(value), value.st_mode, value.st_uid, value.st_gid, value.st_nlink, value.st_size, value.st_mtime_ns, value.st_ctime_ns)
+23  +     return (
+24  +         *_identity(value),
+25  +         value.st_mode,
+26  +         value.st_uid,
+27  +         value.st_gid,
+28  +         value.st_nlink,
+29  +         value.st_size,
+30  +         value.st_mtime_ns,
+31  +         value.st_ctime_ns,
+32  +     )
+33  |
+--------------------------------------------------------------------------------
+46  | def _parent(path: Path) -> Iterator[int]:
+    -     if os.name != "posix" or not all(hasattr(os, name) for name in ("O_NOFOLLOW", "O_NONBLOCK", "O_DIRECTORY")):
+47  +     if os.name != "posix" or not all(
+48  +         hasattr(os, name) for name in ("O_NOFOLLOW", "O_NONBLOCK", "O_DIRECTORY")
+49  +     ):
+50  |         raise FairyError("permission", "This platform cannot establish sharing output protection")
+--------------------------------------------------------------------------------
+61  |         if status.st_uid != os.geteuid() or stat.S_IMODE(status.st_mode) & 0o022:
+    -             raise FairyError("permission", "Sharing output requires an owned parent without shared write access")
+62  +             raise FairyError(
+63  +                 "permission", "Sharing output requires an owned parent without shared write access"
+64  +             )
+65  |         yield descriptor
+--------------------------------------------------------------------------------
+114 |             else:
+    -                 descriptor = os.open(path.name, os.O_RDWR | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600, dir_fd=parent)
+115 +                 descriptor = os.open(
+116 +                     path.name,
+117 +                     os.O_RDWR | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_NONBLOCK,
+118 +                     0o600,
+119 +                     dir_fd=parent,
+120 +                 )
+121 |                 created = True
+--------------------------------------------------------------------------------
+145 |             if created:
+    -                 return {"path": str(path), "status": "unknown", "recovery": "Inspect the existing file read-only against the exact admitted Bundle; do not overwrite, remove or resume it."}
+146 +                 return {
+147 +                     "path": str(path),
+148 +                     "status": "unknown",
+149 +                     "recovery": "Inspect the existing file read-only against the exact admitted Bundle; do not overwrite, remove or resume it.",
+150 +                 }
+151 |             raise
+    |
+
+unformatted: File would be reformatted
+  --> skills/fairy/scripts/astrofairy/_sharing.py:52:38
+   |
+51 |                 if digest(raw) != root:
+   -                     raise FairyError("integrity_failure", "Authorized evidence content differs from its identity")
+52 +                     raise FairyError(
+53 +                         "integrity_failure", "Authorized evidence content differs from its identity"
+54 +                     )
+55 |                 if time.monotonic() >= deadline:
+   |
+
+unformatted: File would be reformatted
+  --> skills/fairy/scripts/astrofairy/tests/_share_support.py:58:31
+   |
+57 |     def context(self, _request: dict[str, Any] | None = None) -> SharingContext:
+   -         return SharingContext(self.workshop.store.store_id, model_identity(), self.resolve, self.read, self.admission)
+58 +         return SharingContext(
+59 +             self.workshop.store.store_id, model_identity(), self.resolve, self.read, self.admission
+60 +         )
+61 |
+62 |     @contextmanager
+63 |     def output(self, path: Path, _binding: dict[str, Any]) -> Iterator[None]:
+   -         if not self.path_allowed or not path.absolute().is_relative_to(self.workshop.store.home.parent.absolute()):
+64 +         if not self.path_allowed or not path.absolute().is_relative_to(
+65 +             self.workshop.store.home.parent.absolute()
+66 +         ):
+67 |             raise FairyError("permission", "Controlled host does not authorize this output path")
+68 |         yield
+69 |
+   -     def command(self, offer: str, identity: str = "controlled-user", *, decision: str = "allow", expected: Any = None) -> dict[str, Any]:
+70 +     def command(
+71 +         self, offer: str, identity: str = "controlled-user", *, decision: str = "allow", expected: Any = None
+72 +     ) -> dict[str, Any]:
+73 |         command = {
+   -             "op": "assets.disclosure", "offer_ref": offer, "decision": decision,
+74 +             "op": "assets.disclosure",
+75 +             "offer_ref": offer,
+76 +             "decision": decision,
+77 |             "privacy": "clear" if decision == "allow" else "unknown",
+   -             "text": "Share these exact bytes for the reviewed purpose." if decision == "allow" else "Withdraw sharing.",
+   -             "message_id": identity, "expected_control": expected,
+78 +             "text": "Share these exact bytes for the reviewed purpose."
+79 +             if decision == "allow"
+80 +             else "Withdraw sharing.",
+81 +             "message_id": identity,
+82 +             "expected_control": expected,
+83 |         }
+   |
+
+unformatted: File would be reformatted
+   --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:86:24
+    |
+85  |         history = self.workshop.store.graph()
+    -         content = next(record for record in history.records() if record["kind"] == "content" and record["owner"] == Owner("task", task).value())
+86  +         content = next(
+87  +             record
+88  +             for record in history.records()
+89  +             if record["kind"] == "content" and record["owner"] == Owner("task", task).value()
+90  +         )
+91  |         proposal = self.proposal()
+    -         proposal["evidence"] = [{"id": "local", "type": "local", "records": [content["ref"]], "note": "Keep this note"}]
+    -         proposal.update(applicability={"use_when": ["Explicit condition"]}, dependencies=["Declared dependency"], invalidation=["Declared invalidation"])
+92  +         proposal["evidence"] = [
+93  +             {"id": "local", "type": "local", "records": [content["ref"]], "note": "Keep this note"}
+94  +         ]
+95  +         proposal.update(
+96  +             applicability={"use_when": ["Explicit condition"]},
+97  +             dependencies=["Declared dependency"],
+98  +             invalidation=["Declared invalidation"],
+99  +         )
+100 |         ref = self.library.propose(proposal)
+--------------------------------------------------------------------------------
+110 |         expected = copy.deepcopy(original)
+    -         expected["evidence"] = [{"id": "local", "type": "external", "note": "Keep this note", "source": canonical({
+    -             "format": 1, "claim": "sender-declared", "package_ref": ref, "evidence_id": "local",
+    -             "record_refs": [content["ref"]], "content_refs": [content["value"]["ref"]], "locally_verifiable": False,
+    -         }).decode("utf-8")}]
+    -         self.assertEqual(actual, {"format": 2, "source_ref": ref, "ref": digest(canonical(expected)), "package": expected})
+111 +         expected["evidence"] = [
+112 +             {
+113 +                 "id": "local",
+114 +                 "type": "external",
+115 +                 "note": "Keep this note",
+116 +                 "source": canonical(
+117 +                     {
+118 +                         "format": 1,
+119 +                         "claim": "sender-declared",
+120 +                         "package_ref": ref,
+121 +                         "evidence_id": "local",
+122 +                         "record_refs": [content["ref"]],
+123 +                         "content_refs": [content["value"]["ref"]],
+124 +                         "locally_verifiable": False,
+125 +                     }
+126 +                 ).decode("utf-8"),
+127 +             }
+128 +         ]
+129 +         self.assertEqual(
+130 +             actual, {"format": 2, "source_ref": ref, "ref": digest(canonical(expected)), "package": expected}
+131 +         )
+132 |         self.assertEqual(self.library.get(ref), original)
+--------------------------------------------------------------------------------
+136 |             self.library.export(decision, self.host.context())
+    -         revoke = self.host.command(prepared["offer_ref"], "revoke-unreadable", decision="revoke", expected=decision)
+137 +         revoke = self.host.command(
+138 +             prepared["offer_ref"], "revoke-unreadable", decision="revoke", expected=decision
+139 +         )
+140 |         self.assertTrue(self.library.disclosure(revoke, self.host.original)["current_effective"])
+--------------------------------------------------------------------------------
+153 |         with self.assertRaises(FairyError):
+    -             self.library.disclosure({**command, "text": "A model paraphrase"}, self.host.original, context=self.host.context())
+154 +             self.library.disclosure(
+155 +                 {**command, "text": "A model paraphrase"}, self.host.original, context=self.host.context()
+156 +             )
+157 |         self.assertEqual(self.workshop.store.graph().proof(), before)
+--------------------------------------------------------------------------------
+173 |         self.assertEqual(caught.exception.code, "conflict")
+    -         self.assertEqual(self.workshop.store.graph().semantic_heads(OWNER)["d." + prepared["offer_ref"]], current)
+174 +         self.assertEqual(
+175 +             self.workshop.store.graph().semantic_heads(OWNER)["d." + prepared["offer_ref"]], current
+176 +         )
+177 |
+--------------------------------------------------------------------------------
+185 |             package = json.loads(raw)["package"]
+    -             return current == decision and self.host.valid and self.host.privacy == "clear" and raw == expected and package == self.library.get(self.package)
+186 +             return (
+187 +                 current == decision
+188 +                 and self.host.valid
+189 +                 and self.host.privacy == "clear"
+190 +                 and raw == expected
+191 +                 and package == self.library.get(self.package)
+192 +             )
+193 |
+--------------------------------------------------------------------------------
+200 |             wrong = self.library.export(decision, self.host.context())
+    -             self.assertEqual(wrong, expected)  # The mutant really emits bytes; refusing submit is insufficient.
+201 +             self.assertEqual(
+202 +                 wrong, expected
+203 +             )  # The mutant really emits bytes; refusing submit is insufficient.
+204 |             self.assertFalse(oracle(wrong))
+--------------------------------------------------------------------------------
+237 |             with Workshop(self.home) as other:
+    -                 command = self.host.command(prepared["offer_ref"], "before-lp", decision="revoke", expected=decision)
+238 +                 command = self.host.command(
+239 +                     prepared["offer_ref"], "before-lp", decision="revoke", expected=decision
+240 +                 )
+241 |                 other.library.disclosure(command, self.host.original)
+--------------------------------------------------------------------------------
+255 |             with Workshop(self.home) as other:
+    -                 command = self.host.command(prepared["offer_ref"], "after-lp", decision="revoke", expected=decision)
+256 +                 command = self.host.command(
+257 +                     prepared["offer_ref"], "after-lp", decision="revoke", expected=decision
+258 +                 )
+259 |                 other.library.disclosure(command, self.host.original)
+--------------------------------------------------------------------------------
+362 |         def run(*arguments: str) -> subprocess.CompletedProcess[bytes]:
+    -             return subprocess.run([sys.executable, "-B", "-c", bootstrap, str(self.home), str(events), "assets", *arguments], capture_output=True, check=False, timeout=30, env={**os.environ, "ORT_DISABLE_TELEMETRY": "1", "PYTHONDONTWRITEBYTECODE": "1"})
+363 +             return subprocess.run(
+364 +                 [sys.executable, "-B", "-c", bootstrap, str(self.home), str(events), "assets", *arguments],
+365 +                 capture_output=True,
+366 +                 check=False,
+367 +                 timeout=30,
+368 +                 env={**os.environ, "ORT_DISABLE_TELEMETRY": "1", "PYTHONDONTWRITEBYTECODE": "1"},
+369 +             )
+370 |
+--------------------------------------------------------------------------------
+396 |             self.assertEqual(receiver.library.status(imported), "candidate")
+    -             self.assertFalse(any(record["kind"] == "asset.disclosure" for record in receiver.store.graph().records()))
+397 +             self.assertFalse(
+398 +                 any(record["kind"] == "asset.disclosure" for record in receiver.store.graph().records())
+399 +             )
+400 |
+    |
+
+9 files would be reformatted, 4 files already formatted

@@ -1,0 +1,21 @@
+{
+  "finding_id": "F-EX-S2-02",
+  "original_sha256": "d1611c542df160f06e6e68b113625e5af34d107b9791181f5744a98ea7b8783b",
+  "status": "OPEN confirmed consumer-field isolation",
+  "probe_path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v5/probe-named-ref-budget-recheck.json",
+  "probe_sha256": "a301d31bbb40cedded13729dbea173e8b0aee209e04d655efee13f24893676d6",
+  "actual": {
+    "case": "named-field-consumer-isolation",
+    "temporary_local_field": 1,
+    "unchanged_canonical_default": 128,
+    "declared_refs": 2,
+    "expected": "limit_before_persistent_Call",
+    "observed": "accepted",
+    "seq_before": 7,
+    "seq_after": 8,
+    "limits": "Only this helper module field was lowered in-process; default production128 not changed. This tests field consumption, not current default128 acceptance correctness."
+  },
+  "host_tool_chunk": "ede512",
+  "inner_exit": 0,
+  "limits": "Temporary lower cap affects only helper module instance, not production128/canonical global. First raw-put fixture permission refusal is inconclusive, retained unchanged. Severity remains light authority duplication, not default bound bypass."
+}

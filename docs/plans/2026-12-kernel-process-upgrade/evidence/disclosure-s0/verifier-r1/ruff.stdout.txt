@@ -1,0 +1,1780 @@
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+  --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:67:9
+   |
+65 |         budget.charge_once("read_commit_bytes", ("commit", "same-sealed-batch"), 2)
+66 |         budget.charge_once("read_commit_bytes", ("commit", "same-sealed-batch"), 2)
+67 |         self.assertEqual(budget.snapshot()["read_commit_bytes"], 2)
+   |         ^^^^^^^^^^^^^^^^
+68 |         with self.assertRaises(FairyError):
+69 |             budget.charge("read_commit_bytes", 2)
+   |
+help: Replace `assertEqual(...)` with `assert ...`
+   |
+66 |         budget.charge_once("read_commit_bytes", ("commit", "same-sealed-batch"), 2)
+   -         self.assertEqual(budget.snapshot()["read_commit_bytes"], 2)
+67 +         assert budget.snapshot()["read_commit_bytes"] == 2
+68 |         with self.assertRaises(FairyError):
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+  --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:68:14
+   |
+66 |         budget.charge_once("read_commit_bytes", ("commit", "same-sealed-batch"), 2)
+67 |         self.assertEqual(budget.snapshot()["read_commit_bytes"], 2)
+68 |         with self.assertRaises(FairyError):
+   |              ^^^^^^^^^^^^^^^^^
+69 |             budget.charge("read_commit_bytes", 2)
+70 |         for identity in ("same-sealed-batch", "new-sealed-batch"):
+   |
+help: Replace `assertRaises` with `pytest.raises`
+   |
+35 | from astrofairy._runtime import Workshop
+36 + import pytest
+37 |
+--------------------------------------------------------------------------------
+68 |         self.assertEqual(budget.snapshot()["read_commit_bytes"], 2)
+   -         with self.assertRaises(FairyError):
+69 +         with pytest.raises(FairyError):
+70 |             budget.charge("read_commit_bytes", 2)
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+  --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:71:51
+   |
+69 |             budget.charge("read_commit_bytes", 2)
+70 |         for identity in ("same-sealed-batch", "new-sealed-batch"):
+71 |             with self.subTest(identity=identity), self.assertRaises(FairyError):
+   |                                                   ^^^^^^^^^^^^^^^^^
+72 |                 budget.charge_once("read_commit_bytes", ("commit", identity), 0)
+   |
+help: Replace `assertRaises` with `pytest.raises`
+   |
+35 | from astrofairy._runtime import Workshop
+36 + import pytest
+37 |
+--------------------------------------------------------------------------------
+71 |         for identity in ("same-sealed-batch", "new-sealed-batch"):
+   -             with self.subTest(identity=identity), self.assertRaises(FairyError):
+72 +             with self.subTest(identity=identity), pytest.raises(FairyError):
+73 |                 budget.charge_once("read_commit_bytes", ("commit", identity), 0)
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+  --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:75:9
+   |
+74 |     def test_new_protocol_has_one_closed_definition_source(self) -> None:
+75 |         self.assertEqual((PROTOCOL_VERSION, STAGE_PACKET_VERSION, RECEIPT_PROJECTION_FORMAT), (13, 3, 3))
+   |         ^^^^^^^^^^^^^^^^
+76 |         model = model_manifest()
+77 |         self.assertEqual(set(model), {"format", "kinds", "relations", "heads", "commands", "policies"})
+   |
+help: Replace `assertEqual(...)` with `assert ...`
+   |
+74 |     def test_new_protocol_has_one_closed_definition_source(self) -> None:
+   -         self.assertEqual((PROTOCOL_VERSION, STAGE_PACKET_VERSION, RECEIPT_PROJECTION_FORMAT), (13, 3, 3))
+75 +         assert (PROTOCOL_VERSION, STAGE_PACKET_VERSION, RECEIPT_PROJECTION_FORMAT) == (13, 3, 3)
+76 |         model = model_manifest()
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+  --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:77:9
+   |
+75 |         self.assertEqual((PROTOCOL_VERSION, STAGE_PACKET_VERSION, RECEIPT_PROJECTION_FORMAT), (13, 3, 3))
+76 |         model = model_manifest()
+77 |         self.assertEqual(set(model), {"format", "kinds", "relations", "heads", "commands", "policies"})
+   |         ^^^^^^^^^^^^^^^^
+78 |         self.assertEqual(len(model["kinds"]["records"]), 27)
+79 |         self.assertEqual(set(COMMANDS), set(model["commands"]))
+   |
+help: Replace `assertEqual(...)` with `assert ...`
+   |
+76 |         model = model_manifest()
+   -         self.assertEqual(set(model), {"format", "kinds", "relations", "heads", "commands", "policies"})
+77 +         assert set(model) == {"format", "kinds", "relations", "heads", "commands", "policies"}
+78 |         self.assertEqual(len(model["kinds"]["records"]), 27)
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+  --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:78:9
+   |
+76 |         model = model_manifest()
+77 |         self.assertEqual(set(model), {"format", "kinds", "relations", "heads", "commands", "policies"})
+78 |         self.assertEqual(len(model["kinds"]["records"]), 27)
+   |         ^^^^^^^^^^^^^^^^
+79 |         self.assertEqual(set(COMMANDS), set(model["commands"]))
+80 |         identity = model_identity()
+   |
+help: Replace `assertEqual(...)` with `assert ...`
+   |
+77 |         self.assertEqual(set(model), {"format", "kinds", "relations", "heads", "commands", "policies"})
+   -         self.assertEqual(len(model["kinds"]["records"]), 27)
+78 +         assert len(model["kinds"]["records"]) == 27
+79 |         self.assertEqual(set(COMMANDS), set(model["commands"]))
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+  --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:79:9
+   |
+77 |         self.assertEqual(set(model), {"format", "kinds", "relations", "heads", "commands", "policies"})
+78 |         self.assertEqual(len(model["kinds"]["records"]), 27)
+79 |         self.assertEqual(set(COMMANDS), set(model["commands"]))
+   |         ^^^^^^^^^^^^^^^^
+80 |         identity = model_identity()
+81 |         model["kinds"]["records"].clear()
+   |
+help: Replace `assertEqual(...)` with `assert ...`
+   |
+78 |         self.assertEqual(len(model["kinds"]["records"]), 27)
+   -         self.assertEqual(set(COMMANDS), set(model["commands"]))
+79 +         assert set(COMMANDS) == set(model["commands"])
+80 |         identity = model_identity()
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+  --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:82:9
+   |
+80 |         identity = model_identity()
+81 |         model["kinds"]["records"].clear()
+82 |         self.assertEqual(model_identity(), identity)
+   |         ^^^^^^^^^^^^^^^^
+83 |         self.assertEqual(len(model_manifest()["kinds"]["records"]), 27)
+84 |         self.assertEqual(
+   |
+help: Replace `assertEqual(...)` with `assert ...`
+   |
+81 |         model["kinds"]["records"].clear()
+   -         self.assertEqual(model_identity(), identity)
+82 +         assert model_identity() == identity
+83 |         self.assertEqual(len(model_manifest()["kinds"]["records"]), 27)
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+  --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:83:9
+   |
+81 |         model["kinds"]["records"].clear()
+82 |         self.assertEqual(model_identity(), identity)
+83 |         self.assertEqual(len(model_manifest()["kinds"]["records"]), 27)
+   |         ^^^^^^^^^^^^^^^^
+84 |         self.assertEqual(
+85 |             set(schema_for("Record")["properties"]["kind"]["enum"]), set(model_manifest()["kinds"]["records"])
+   |
+help: Replace `assertEqual(...)` with `assert ...`
+   |
+82 |         self.assertEqual(model_identity(), identity)
+   -         self.assertEqual(len(model_manifest()["kinds"]["records"]), 27)
+83 +         assert len(model_manifest()["kinds"]["records"]) == 27
+84 |         self.assertEqual(
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+  --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:84:9
+   |
+82 |         self.assertEqual(model_identity(), identity)
+83 |         self.assertEqual(len(model_manifest()["kinds"]["records"]), 27)
+84 |         self.assertEqual(
+   |         ^^^^^^^^^^^^^^^^
+85 |             set(schema_for("Record")["properties"]["kind"]["enum"]), set(model_manifest()["kinds"]["records"])
+86 |         )
+   |
+help: Replace `assertEqual(...)` with `assert ...`
+   |
+83 |         self.assertEqual(len(model_manifest()["kinds"]["records"]), 27)
+   -         self.assertEqual(
+   -             set(schema_for("Record")["properties"]["kind"]["enum"]), set(model_manifest()["kinds"]["records"])
+   -         )
+84 +         assert set(schema_for("Record")["properties"]["kind"]["enum"]) == set(model_manifest()["kinds"]["records"])
+85 |
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+  --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:89:9
+   |
+88 |     def test_typed_references_and_owners_are_immutable_and_validated(self) -> None:
+89 |         self.assertEqual(Owner.parse(TASK).value(), TASK)
+   |         ^^^^^^^^^^^^^^^^
+90 |         self.assertEqual(Owner.parse({"type": "library", "scope": "team"}).key, "team")
+91 |         self.assertEqual(RecordRef.parse(REF).value(), REF)
+   |
+help: Replace `assertEqual(...)` with `assert ...`
+   |
+88 |     def test_typed_references_and_owners_are_immutable_and_validated(self) -> None:
+   -         self.assertEqual(Owner.parse(TASK).value(), TASK)
+89 +         assert Owner.parse(TASK).value() == TASK
+90 |         self.assertEqual(Owner.parse({"type": "library", "scope": "team"}).key, "team")
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+  --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:90:9
+   |
+88 |     def test_typed_references_and_owners_are_immutable_and_validated(self) -> None:
+89 |         self.assertEqual(Owner.parse(TASK).value(), TASK)
+90 |         self.assertEqual(Owner.parse({"type": "library", "scope": "team"}).key, "team")
+   |         ^^^^^^^^^^^^^^^^
+91 |         self.assertEqual(RecordRef.parse(REF).value(), REF)
+92 |         self.assertEqual(LocalRef("born").value(), {"local": "born"})
+   |
+help: Replace `assertEqual(...)` with `assert ...`
+   |
+89 |         self.assertEqual(Owner.parse(TASK).value(), TASK)
+   -         self.assertEqual(Owner.parse({"type": "library", "scope": "team"}).key, "team")
+90 +         assert Owner.parse({"type": "library", "scope": "team"}).key == "team"
+91 |         self.assertEqual(RecordRef.parse(REF).value(), REF)
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+  --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:91:9
+   |
+89 |         self.assertEqual(Owner.parse(TASK).value(), TASK)
+90 |         self.assertEqual(Owner.parse({"type": "library", "scope": "team"}).key, "team")
+91 |         self.assertEqual(RecordRef.parse(REF).value(), REF)
+   |         ^^^^^^^^^^^^^^^^
+92 |         self.assertEqual(LocalRef("born").value(), {"local": "born"})
+93 |         self.assertEqual(StreamHead("c" * 64, 1).seq, 1)
+   |
+help: Replace `assertEqual(...)` with `assert ...`
+   |
+90 |         self.assertEqual(Owner.parse({"type": "library", "scope": "team"}).key, "team")
+   -         self.assertEqual(RecordRef.parse(REF).value(), REF)
+91 +         assert RecordRef.parse(REF).value() == REF
+92 |         self.assertEqual(LocalRef("born").value(), {"local": "born"})
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+  --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:92:9
+   |
+90 |         self.assertEqual(Owner.parse({"type": "library", "scope": "team"}).key, "team")
+91 |         self.assertEqual(RecordRef.parse(REF).value(), REF)
+92 |         self.assertEqual(LocalRef("born").value(), {"local": "born"})
+   |         ^^^^^^^^^^^^^^^^
+93 |         self.assertEqual(StreamHead("c" * 64, 1).seq, 1)
+94 |         with self.assertRaises(FrozenInstanceError):
+   |
+help: Replace `assertEqual(...)` with `assert ...`
+   |
+91 |         self.assertEqual(RecordRef.parse(REF).value(), REF)
+   -         self.assertEqual(LocalRef("born").value(), {"local": "born"})
+92 +         assert LocalRef("born").value() == {"local": "born"}
+93 |         self.assertEqual(StreamHead("c" * 64, 1).seq, 1)
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+  --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:93:9
+   |
+91 |         self.assertEqual(RecordRef.parse(REF).value(), REF)
+92 |         self.assertEqual(LocalRef("born").value(), {"local": "born"})
+93 |         self.assertEqual(StreamHead("c" * 64, 1).seq, 1)
+   |         ^^^^^^^^^^^^^^^^
+94 |         with self.assertRaises(FrozenInstanceError):
+95 |             LocalRef("born").local = "other"
+   |
+help: Replace `assertEqual(...)` with `assert ...`
+   |
+92 |         self.assertEqual(LocalRef("born").value(), {"local": "born"})
+   -         self.assertEqual(StreamHead("c" * 64, 1).seq, 1)
+93 +         assert StreamHead("c" * 64, 1).seq == 1
+94 |         with self.assertRaises(FrozenInstanceError):
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+  --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:94:14
+   |
+92 |         self.assertEqual(LocalRef("born").value(), {"local": "born"})
+93 |         self.assertEqual(StreamHead("c" * 64, 1).seq, 1)
+94 |         with self.assertRaises(FrozenInstanceError):
+   |              ^^^^^^^^^^^^^^^^^
+95 |             LocalRef("born").local = "other"
+96 |         for structure, value in [
+   |
+help: Replace `assertRaises` with `pytest.raises`
+   |
+35 | from astrofairy._runtime import Workshop
+36 + import pytest
+37 |
+--------------------------------------------------------------------------------
+94 |         self.assertEqual(StreamHead("c" * 64, 1).seq, 1)
+   -         with self.assertRaises(FrozenInstanceError):
+95 +         with pytest.raises(FrozenInstanceError):
+96 |             LocalRef("born").local = "other"
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:108:66
+    |
+106 |             ("StreamHead", {"commit": "c" * 64, "seq": 1.0}),
+107 |         ]:
+108 |             with self.subTest(structure=structure, value=value), self.assertRaises(FairyError):
+    |                                                                  ^^^^^^^^^^^^^^^^^
+109 |                 validate(structure, value)
+110 |         with self.assertRaises(FairyError):
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+35  | from astrofairy._runtime import Workshop
+36  + import pytest
+37  |
+--------------------------------------------------------------------------------
+108 |         ]:
+    -             with self.subTest(structure=structure, value=value), self.assertRaises(FairyError):
+109 +             with self.subTest(structure=structure, value=value), pytest.raises(FairyError):
+110 |                 validate(structure, value)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:110:14
+    |
+108 |             with self.subTest(structure=structure, value=value), self.assertRaises(FairyError):
+109 |                 validate(structure, value)
+110 |         with self.assertRaises(FairyError):
+    |              ^^^^^^^^^^^^^^^^^
+111 |             StreamHead("c" * 64, seq=True)
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+35  | from astrofairy._runtime import Workshop
+36  + import pytest
+37  |
+--------------------------------------------------------------------------------
+110 |                 validate(structure, value)
+    -         with self.assertRaises(FairyError):
+111 +         with pytest.raises(FairyError):
+112 |             StreamHead("c" * 64, seq=True)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:121:9
+    |
+119 |         reordered = copy.deepcopy(original)
+120 |         reordered["records"].reverse()
+121 |         self.assertEqual(sealed.digest, parse_commit(reordered).digest)
+    |         ^^^^^^^^^^^^^^^^
+122 |         original["records"].clear()
+123 |         exposed = sealed.value()
+    |
+help: Replace `assertEqual(...)` with `assert ...`
+    |
+120 |         reordered["records"].reverse()
+    -         self.assertEqual(sealed.digest, parse_commit(reordered).digest)
+121 +         assert sealed.digest == parse_commit(reordered).digest
+122 |         original["records"].clear()
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:125:9
+    |
+123 |         exposed = sealed.value()
+124 |         exposed["records"].clear()
+125 |         self.assertEqual(len(sealed.value()["records"]), 2)
+    |         ^^^^^^^^^^^^^^^^
+126 |         self.assertEqual(sealed.reference("intent").commit, sealed.digest)
+127 |         with self.assertRaises(FairyError):
+    |
+help: Replace `assertEqual(...)` with `assert ...`
+    |
+124 |         exposed["records"].clear()
+    -         self.assertEqual(len(sealed.value()["records"]), 2)
+125 +         assert len(sealed.value()["records"]) == 2
+126 |         self.assertEqual(sealed.reference("intent").commit, sealed.digest)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:126:9
+    |
+124 |         exposed["records"].clear()
+125 |         self.assertEqual(len(sealed.value()["records"]), 2)
+126 |         self.assertEqual(sealed.reference("intent").commit, sealed.digest)
+    |         ^^^^^^^^^^^^^^^^
+127 |         with self.assertRaises(FairyError):
+128 |             sealed.reference("missing")
+    |
+help: Replace `assertEqual(...)` with `assert ...`
+    |
+125 |         self.assertEqual(len(sealed.value()["records"]), 2)
+    -         self.assertEqual(sealed.reference("intent").commit, sealed.digest)
+126 +         assert sealed.reference("intent").commit == sealed.digest
+127 |         with self.assertRaises(FairyError):
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:127:14
+    |
+125 |         self.assertEqual(len(sealed.value()["records"]), 2)
+126 |         self.assertEqual(sealed.reference("intent").commit, sealed.digest)
+127 |         with self.assertRaises(FairyError):
+    |              ^^^^^^^^^^^^^^^^^
+128 |             sealed.reference("missing")
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+35  | from astrofairy._runtime import Workshop
+36  + import pytest
+37  |
+--------------------------------------------------------------------------------
+127 |         self.assertEqual(sealed.reference("intent").commit, sealed.digest)
+    -         with self.assertRaises(FairyError):
+128 +         with pytest.raises(FairyError):
+129 |             sealed.reference("missing")
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:140:58
+    |
+138 |             candidate = batch()
+139 |             candidate[field] = value
+140 |             with self.subTest(field=field, value=value), self.assertRaises(FairyError):
+    |                                                          ^^^^^^^^^^^^^^^^^
+141 |                 parse_commit(candidate)
+142 |         candidate = batch()
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+35  | from astrofairy._runtime import Workshop
+36  + import pytest
+37  |
+--------------------------------------------------------------------------------
+140 |             candidate[field] = value
+    -             with self.subTest(field=field, value=value), self.assertRaises(FairyError):
+141 +             with self.subTest(field=field, value=value), pytest.raises(FairyError):
+142 |                 parse_commit(candidate)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:144:14
+    |
+142 |         candidate = batch()
+143 |         candidate["records"].append(copy.deepcopy(candidate["records"][0]))
+144 |         with self.assertRaises(FairyError):
+    |              ^^^^^^^^^^^^^^^^^
+145 |             parse_commit(candidate)
+146 |         for raw in [b'{"format":1,"format":1}', b"\xff", b'{"value":NaN}', b'{"value":Infinity}']:
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+35  | from astrofairy._runtime import Workshop
+36  + import pytest
+37  |
+--------------------------------------------------------------------------------
+144 |         candidate["records"].append(copy.deepcopy(candidate["records"][0]))
+    -         with self.assertRaises(FairyError):
+145 +         with pytest.raises(FairyError):
+146 |             parse_commit(candidate)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:147:41
+    |
+145 |             parse_commit(candidate)
+146 |         for raw in [b'{"format":1,"format":1}', b"\xff", b'{"value":NaN}', b'{"value":Infinity}']:
+147 |             with self.subTest(raw=raw), self.assertRaises(FairyError):
+    |                                         ^^^^^^^^^^^^^^^^^
+148 |                 parse_commit(raw)
+149 |         with self.assertRaises(FairyError):
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+35  | from astrofairy._runtime import Workshop
+36  + import pytest
+37  |
+--------------------------------------------------------------------------------
+147 |         for raw in [b'{"format":1,"format":1}', b"\xff", b'{"value":NaN}', b'{"value":Infinity}']:
+    -             with self.subTest(raw=raw), self.assertRaises(FairyError):
+148 +             with self.subTest(raw=raw), pytest.raises(FairyError):
+149 |                 parse_commit(raw)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:149:14
+    |
+147 |             with self.subTest(raw=raw), self.assertRaises(FairyError):
+148 |                 parse_commit(raw)
+149 |         with self.assertRaises(FairyError):
+    |              ^^^^^^^^^^^^^^^^^
+150 |             canonical({"bad": "\ud800"})
+151 |         with self.assertRaises(FairyError):
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+35  | from astrofairy._runtime import Workshop
+36  + import pytest
+37  |
+--------------------------------------------------------------------------------
+149 |                 parse_commit(raw)
+    -         with self.assertRaises(FairyError):
+150 +         with pytest.raises(FairyError):
+151 |             canonical({"bad": "\ud800"})
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:151:14
+    |
+149 |         with self.assertRaises(FairyError):
+150 |             canonical({"bad": "\ud800"})
+151 |         with self.assertRaises(FairyError):
+    |              ^^^^^^^^^^^^^^^^^
+152 |             parse_json('{"a":{"k":1,"k":2}}')
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+35  | from astrofairy._runtime import Workshop
+36  + import pytest
+37  |
+--------------------------------------------------------------------------------
+151 |             canonical({"bad": "\ud800"})
+    -         with self.assertRaises(FairyError):
+152 +         with pytest.raises(FairyError):
+153 |             parse_json('{"a":{"k":1,"k":2}}')
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:176:53
+    |
+174 |             else:
+175 |                 candidate["records"][0]["owner"] = {"type": "library", "scope": "team"}
+176 |             with self.subTest(operation=operation), self.assertRaises(FairyError):
+    |                                                     ^^^^^^^^^^^^^^^^^
+177 |                 parse_commit(candidate)
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+35  | from astrofairy._runtime import Workshop
+36  + import pytest
+37  |
+--------------------------------------------------------------------------------
+176 |                 candidate["records"][0]["owner"] = {"type": "library", "scope": "team"}
+    -             with self.subTest(operation=operation), self.assertRaises(FairyError):
+177 +             with self.subTest(operation=operation), pytest.raises(FairyError):
+178 |                 parse_commit(candidate)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:212:45
+    |
+210 |             wrong = copy.deepcopy(candidate)
+211 |             wrong["relations"][0][field] = value
+212 |             with self.subTest(field=field), self.assertRaises(FairyError):
+    |                                             ^^^^^^^^^^^^^^^^^
+213 |                 parse_commit(wrong)
+214 |         candidate["relations"][0]["target"] = {**REF, "store": "e" * 32}
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+35  | from astrofairy._runtime import Workshop
+36  + import pytest
+37  |
+--------------------------------------------------------------------------------
+212 |             wrong["relations"][0][field] = value
+    -             with self.subTest(field=field), self.assertRaises(FairyError):
+213 +             with self.subTest(field=field), pytest.raises(FairyError):
+214 |                 parse_commit(wrong)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:215:14
+    |
+213 |                 parse_commit(wrong)
+214 |         candidate["relations"][0]["target"] = {**REF, "store": "e" * 32}
+215 |         with self.assertRaises(FairyError):
+    |              ^^^^^^^^^^^^^^^^^
+216 |             parse_commit(candidate)
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+35  | from astrofairy._runtime import Workshop
+36  + import pytest
+37  |
+--------------------------------------------------------------------------------
+215 |         candidate["relations"][0]["target"] = {**REF, "store": "e" * 32}
+    -         with self.assertRaises(FairyError):
+216 +         with pytest.raises(FairyError):
+217 |             parse_commit(candidate)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:225:43
+    |
+223 |         for slot in ("task.plan", "task.unknown"):
+224 |             candidate["heads"][0]["slot"] = slot
+225 |             with self.subTest(slot=slot), self.assertRaises(FairyError):
+    |                                           ^^^^^^^^^^^^^^^^^
+226 |                 parse_commit(candidate)
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+35  | from astrofairy._runtime import Workshop
+36  + import pytest
+37  |
+--------------------------------------------------------------------------------
+225 |             candidate["heads"][0]["slot"] = slot
+    -             with self.subTest(slot=slot), self.assertRaises(FairyError):
+226 +             with self.subTest(slot=slot), pytest.raises(FairyError):
+227 |                 parse_commit(candidate)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:247:48
+    |
+245 |         for value in (0, -1, True, 1.0):
+246 |             record["value"]["revision"] = value
+247 |             with self.subTest(revision=value), self.assertRaises(FairyError):
+    |                                                ^^^^^^^^^^^^^^^^^
+248 |                 validate("Record", record)
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+35  | from astrofairy._runtime import Workshop
+36  + import pytest
+37  |
+--------------------------------------------------------------------------------
+247 |             record["value"]["revision"] = value
+    -             with self.subTest(revision=value), self.assertRaises(FairyError):
+248 +             with self.subTest(revision=value), pytest.raises(FairyError):
+249 |                 validate("Record", record)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:289:14
+    |
+287 |         parse_commit(candidate)
+288 |         candidate["heads"].append(copy.deepcopy(candidate["heads"][0]))
+289 |         with self.assertRaises(FairyError):
+    |              ^^^^^^^^^^^^^^^^^
+290 |             parse_commit(candidate)
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+35  | from astrofairy._runtime import Workshop
+36  + import pytest
+37  |
+--------------------------------------------------------------------------------
+289 |         candidate["heads"].append(copy.deepcopy(candidate["heads"][0]))
+    -         with self.assertRaises(FairyError):
+290 +         with pytest.raises(FairyError):
+291 |             parse_commit(candidate)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:294:9
+    |
+292 |     def test_commands_reject_obsolete_fields_bool_counters_and_untyped_refs(self) -> None:
+293 |         valid = {"op": "answer", "kind": "context", "message_id": "message", "text": "New context"}
+294 |         self.assertEqual(command_value(valid), valid)
+    |         ^^^^^^^^^^^^^^^^
+295 |         for extra in [
+296 |             {"expected_seq": True},
+    |
+help: Replace `assertEqual(...)` with `assert ...`
+    |
+293 |         valid = {"op": "answer", "kind": "context", "message_id": "message", "text": "New context"}
+    -         self.assertEqual(command_value(valid), valid)
+294 +         assert command_value(valid) == valid
+295 |         for extra in [
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:301:45
+    |
+299 |             {"kind": "decision"},
+300 |         ]:
+301 |             with self.subTest(extra=extra), self.assertRaises(FairyError):
+    |                                             ^^^^^^^^^^^^^^^^^
+302 |                 command_value({**valid, **extra})
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+35  | from astrofairy._runtime import Workshop
+36  + import pytest
+37  |
+--------------------------------------------------------------------------------
+301 |         ]:
+    -             with self.subTest(extra=extra), self.assertRaises(FairyError):
+302 +             with self.subTest(extra=extra), pytest.raises(FairyError):
+303 |                 command_value({**valid, **extra})
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:316:45
+    |
+314 |             {"kind": "neighborhood", "roots": [REF], "node_limit": LIMITS.node_page_max + 1},
+315 |         ]:
+316 |             with self.subTest(value=value), self.assertRaises(FairyError):
+    |                                             ^^^^^^^^^^^^^^^^^
+317 |                 validate("Query", value)
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+35  | from astrofairy._runtime import Workshop
+36  + import pytest
+37  |
+--------------------------------------------------------------------------------
+316 |         ]:
+    -             with self.subTest(value=value), self.assertRaises(FairyError):
+317 +             with self.subTest(value=value), pytest.raises(FairyError):
+318 |                 validate("Query", value)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:333:14
+    |
+331 |         }
+332 |         validate("Coverage", coverage)
+333 |         with self.assertRaises(FairyError):
+    |              ^^^^^^^^^^^^^^^^^
+334 |             validate("Coverage", {**coverage, "status": "complete"})
+335 |         complete = {**coverage, "status": "complete", "history": "full-required"}
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+35  | from astrofairy._runtime import Workshop
+36  + import pytest
+37  |
+--------------------------------------------------------------------------------
+333 |         validate("Coverage", coverage)
+    -         with self.assertRaises(FairyError):
+334 +         with pytest.raises(FairyError):
+335 |             validate("Coverage", {**coverage, "status": "complete"})
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:343:47
+    |
+341 |             {"scope": "global"},
+342 |         ]:
+343 |             with self.subTest(change=change), self.assertRaises(FairyError):
+    |                                               ^^^^^^^^^^^^^^^^^
+344 |                 validate("Coverage", {**complete, **change})
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+35  | from astrofairy._runtime import Workshop
+36  + import pytest
+37  |
+--------------------------------------------------------------------------------
+343 |         ]:
+    -             with self.subTest(change=change), self.assertRaises(FairyError):
+344 +             with self.subTest(change=change), pytest.raises(FairyError):
+345 |                 validate("Coverage", {**complete, **change})
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:374:14
+    |
+372 |         }
+373 |         validate("ProcessFrame", frame)
+374 |         with self.assertRaises(FairyError):
+    |              ^^^^^^^^^^^^^^^^^
+375 |             validate("ProcessFrame", {**frame, "assessment": {}})
+376 |         validate(
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+35  | from astrofairy._runtime import Workshop
+36  + import pytest
+37  |
+--------------------------------------------------------------------------------
+374 |         validate("ProcessFrame", frame)
+    -         with self.assertRaises(FairyError):
+375 +         with pytest.raises(FairyError):
+376 |             validate("ProcessFrame", {**frame, "assessment": {}})
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:438:70
+    |
+436 |                 else:
+437 |                     candidate["export_observations"][0][field] = timestamp
+438 |                 with self.subTest(field=field, timestamp=timestamp), self.assertRaises(FairyError):
+    |                                                                      ^^^^^^^^^^^^^^^^^
+439 |                     validate("Assessment", candidate)
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+35  | from astrofairy._runtime import Workshop
+36  + import pytest
+37  |
+--------------------------------------------------------------------------------
+438 |                     candidate["export_observations"][0][field] = timestamp
+    -                 with self.subTest(field=field, timestamp=timestamp), self.assertRaises(FairyError):
+439 +                 with self.subTest(field=field, timestamp=timestamp), pytest.raises(FairyError):
+440 |                     validate("Assessment", candidate)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertTrue`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:446:17
+    |
+444 |                 continue
+445 |             with self.subTest(field=declaration["field"]):
+446 |                 self.assertTrue(declaration["consumer"])
+    |                 ^^^^^^^^^^^^^^^
+447 |                 self.assertTrue(declaration["unit"])
+448 |                 counter = Budget()
+    |
+help: Replace `assertTrue(...)` with `assert ...`
+    |
+445 |             with self.subTest(field=declaration["field"]):
+    -                 self.assertTrue(declaration["consumer"])
+446 +                 assert declaration["consumer"]
+447 |                 self.assertTrue(declaration["unit"])
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertTrue`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:447:17
+    |
+445 |             with self.subTest(field=declaration["field"]):
+446 |                 self.assertTrue(declaration["consumer"])
+447 |                 self.assertTrue(declaration["unit"])
+    |                 ^^^^^^^^^^^^^^^
+448 |                 counter = Budget()
+449 |                 counter.measure(declaration["field"], declaration["value"])
+    |
+help: Replace `assertTrue(...)` with `assert ...`
+    |
+446 |                 self.assertTrue(declaration["consumer"])
+    -                 self.assertTrue(declaration["unit"])
+447 +                 assert declaration["unit"]
+448 |                 counter = Budget()
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:450:22
+    |
+448 |                 counter = Budget()
+449 |                 counter.measure(declaration["field"], declaration["value"])
+450 |                 with self.assertRaises(FairyError):
+    |                      ^^^^^^^^^^^^^^^^^
+451 |                     counter.measure(declaration["field"], declaration["value"] + 1)
+452 |                 self.assertTrue(counter.exhausted)
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+35  | from astrofairy._runtime import Workshop
+36  + import pytest
+37  |
+--------------------------------------------------------------------------------
+450 |                 counter.measure(declaration["field"], declaration["value"])
+    -                 with self.assertRaises(FairyError):
+451 +                 with pytest.raises(FairyError):
+452 |                     counter.measure(declaration["field"], declaration["value"] + 1)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertTrue`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:452:17
+    |
+450 |                 with self.assertRaises(FairyError):
+451 |                     counter.measure(declaration["field"], declaration["value"] + 1)
+452 |                 self.assertTrue(counter.exhausted)
+    |                 ^^^^^^^^^^^^^^^
+453 |                 with self.assertRaises(FairyError):
+454 |                     counter.measure(declaration["field"], 0)
+    |
+help: Replace `assertTrue(...)` with `assert ...`
+    |
+451 |                     counter.measure(declaration["field"], declaration["value"] + 1)
+    -                 self.assertTrue(counter.exhausted)
+452 +                 assert counter.exhausted
+453 |                 with self.assertRaises(FairyError):
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:453:22
+    |
+451 |                     counter.measure(declaration["field"], declaration["value"] + 1)
+452 |                 self.assertTrue(counter.exhausted)
+453 |                 with self.assertRaises(FairyError):
+    |                      ^^^^^^^^^^^^^^^^^
+454 |                     counter.measure(declaration["field"], 0)
+455 |         for value in (True, -1, float("nan"), float("inf")):
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+35  | from astrofairy._runtime import Workshop
+36  + import pytest
+37  |
+--------------------------------------------------------------------------------
+453 |                 self.assertTrue(counter.exhausted)
+    -                 with self.assertRaises(FairyError):
+454 +                 with pytest.raises(FairyError):
+455 |                     counter.measure(declaration["field"], 0)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:456:45
+    |
+454 |                     counter.measure(declaration["field"], 0)
+455 |         for value in (True, -1, float("nan"), float("inf")):
+456 |             with self.subTest(value=value), self.assertRaises(FairyError):
+    |                                             ^^^^^^^^^^^^^^^^^
+457 |                 Budget().measure("commit_records", value)
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+35  | from astrofairy._runtime import Workshop
+36  + import pytest
+37  |
+--------------------------------------------------------------------------------
+456 |         for value in (True, -1, float("nan"), float("inf")):
+    -             with self.subTest(value=value), self.assertRaises(FairyError):
+457 +             with self.subTest(value=value), pytest.raises(FairyError):
+458 |                 Budget().measure("commit_records", value)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertIsNone`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:464:17
+    |
+462 |             with Workshop(home) as workshop:
+463 |                 task = workshop.start("Synthetic current task")
+464 |                 self.assertIsNone(workshop.state(task).plan)
+    |                 ^^^^^^^^^^^^^^^^^
+465 |                 self.assertFalse(workshop.state(task).work_ready())
+466 |                 tables = {
+    |
+help: Replace `assertIsNone(...)` with `assert ...`
+    |
+463 |                 task = workshop.start("Synthetic current task")
+    -                 self.assertIsNone(workshop.state(task).plan)
+464 +                 assert workshop.state(task).plan is None
+465 |                 self.assertFalse(workshop.state(task).work_ready())
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertFalse`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:465:17
+    |
+463 |                 task = workshop.start("Synthetic current task")
+464 |                 self.assertIsNone(workshop.state(task).plan)
+465 |                 self.assertFalse(workshop.state(task).work_ready())
+    |                 ^^^^^^^^^^^^^^^^
+466 |                 tables = {
+467 |                     row[0]
+    |
+help: Replace `assertFalse(...)` with `assert ...`
+    |
+464 |                 self.assertIsNone(workshop.state(task).plan)
+    -                 self.assertFalse(workshop.state(task).work_ready())
+465 +                 assert not workshop.state(task).work_ready()
+466 |                 tables = {
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertIn`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:472:17
+    |
+470 |                     )
+471 |                 }
+472 |                 self.assertIn("graph_commits", tables)
+    |                 ^^^^^^^^^^^^^
+473 |                 self.assertFalse(tables.intersection({"events", "assets", "asset_events"}))
+    |
+help: Replace `assertIn(...)` with `assert ...`
+    |
+471 |                 }
+    -                 self.assertIn("graph_commits", tables)
+472 +                 assert "graph_commits" in tables
+473 |                 self.assertFalse(tables.intersection({"events", "assets", "asset_events"}))
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertFalse`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:473:17
+    |
+471 |                 }
+472 |                 self.assertIn("graph_commits", tables)
+473 |                 self.assertFalse(tables.intersection({"events", "assets", "asset_events"}))
+    |                 ^^^^^^^^^^^^^^^^
+474 |
+475 |     def test_public_cli_schema_diagnostic_and_start_never_create_an_old_store(self) -> None:
+    |
+help: Replace `assertFalse(...)` with `assert ...`
+    |
+472 |                 self.assertIn("graph_commits", tables)
+    -                 self.assertFalse(tables.intersection({"events", "assets", "asset_events"}))
+473 +                 assert not tables.intersection({"events", "assets", "asset_events"})
+474 |
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertLessEqual`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:492:21
+    |
+490 |                 result = json.loads(process.stdout)
+491 |                 with self.subTest(operation=operation):
+492 |                     self.assertLessEqual(len(process.stdout), LIMITS.response_bytes)
+    |                     ^^^^^^^^^^^^^^^^^^^^
+493 |                     self.assertNotIn("error", result)
+494 |                     if operation == "doctor":
+    |
+help: Replace `assertLessEqual(...)` with `assert ...`
+    |
+491 |                 with self.subTest(operation=operation):
+    -                     self.assertLessEqual(len(process.stdout), LIMITS.response_bytes)
+492 +                     assert len(process.stdout) <= LIMITS.response_bytes
+493 |                     self.assertNotIn("error", result)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertNotIn`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:493:21
+    |
+491 |                 with self.subTest(operation=operation):
+492 |                     self.assertLessEqual(len(process.stdout), LIMITS.response_bytes)
+493 |                     self.assertNotIn("error", result)
+    |                     ^^^^^^^^^^^^^^^^
+494 |                     if operation == "doctor":
+495 |                         self.assertEqual(process.returncode, 0 if result["ready"] else 1)
+    |
+help: Replace `assertNotIn(...)` with `assert ...`
+    |
+492 |                     self.assertLessEqual(len(process.stdout), LIMITS.response_bytes)
+    -                     self.assertNotIn("error", result)
+493 +                     assert "error" not in result
+494 |                     if operation == "doctor":
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:495:25
+    |
+493 |                     self.assertNotIn("error", result)
+494 |                     if operation == "doctor":
+495 |                         self.assertEqual(process.returncode, 0 if result["ready"] else 1)
+    |                         ^^^^^^^^^^^^^^^^
+496 |                         self.assertFalse(home.exists())
+497 |                     elif operation == "schema":
+    |
+help: Replace `assertEqual(...)` with `assert ...`
+    |
+494 |                     if operation == "doctor":
+    -                         self.assertEqual(process.returncode, 0 if result["ready"] else 1)
+495 +                         assert process.returncode == (0 if result["ready"] else 1)
+496 |                         self.assertFalse(home.exists())
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertFalse`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:496:25
+    |
+494 |                     if operation == "doctor":
+495 |                         self.assertEqual(process.returncode, 0 if result["ready"] else 1)
+496 |                         self.assertFalse(home.exists())
+    |                         ^^^^^^^^^^^^^^^^
+497 |                     elif operation == "schema":
+498 |                         self.assertEqual(process.returncode, 0)
+    |
+help: Replace `assertFalse(...)` with `assert ...`
+    |
+495 |                         self.assertEqual(process.returncode, 0 if result["ready"] else 1)
+    -                         self.assertFalse(home.exists())
+496 +                         assert not home.exists()
+497 |                     elif operation == "schema":
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:498:25
+    |
+496 |                         self.assertFalse(home.exists())
+497 |                     elif operation == "schema":
+498 |                         self.assertEqual(process.returncode, 0)
+    |                         ^^^^^^^^^^^^^^^^
+499 |                         self.assertEqual(result["protocol_version"], 13)
+500 |                         self.assertFalse(home.exists())
+    |
+help: Replace `assertEqual(...)` with `assert ...`
+    |
+497 |                     elif operation == "schema":
+    -                         self.assertEqual(process.returncode, 0)
+498 +                         assert process.returncode == 0
+499 |                         self.assertEqual(result["protocol_version"], 13)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:499:25
+    |
+497 |                     elif operation == "schema":
+498 |                         self.assertEqual(process.returncode, 0)
+499 |                         self.assertEqual(result["protocol_version"], 13)
+    |                         ^^^^^^^^^^^^^^^^
+500 |                         self.assertFalse(home.exists())
+501 |                     else:
+    |
+help: Replace `assertEqual(...)` with `assert ...`
+    |
+498 |                         self.assertEqual(process.returncode, 0)
+    -                         self.assertEqual(result["protocol_version"], 13)
+499 +                         assert result["protocol_version"] == 13
+500 |                         self.assertFalse(home.exists())
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertFalse`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:500:25
+    |
+498 |                         self.assertEqual(process.returncode, 0)
+499 |                         self.assertEqual(result["protocol_version"], 13)
+500 |                         self.assertFalse(home.exists())
+    |                         ^^^^^^^^^^^^^^^^
+501 |                     else:
+502 |                         self.assertEqual(process.returncode, 0)
+    |
+help: Replace `assertFalse(...)` with `assert ...`
+    |
+499 |                         self.assertEqual(result["protocol_version"], 13)
+    -                         self.assertFalse(home.exists())
+500 +                         assert not home.exists()
+501 |                     else:
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:502:25
+    |
+500 |                         self.assertFalse(home.exists())
+501 |                     else:
+502 |                         self.assertEqual(process.returncode, 0)
+    |                         ^^^^^^^^^^^^^^^^
+503 |                         self.assertEqual(result["action"], "refine")
+504 |                         with Workshop(home) as workshop:
+    |
+help: Replace `assertEqual(...)` with `assert ...`
+    |
+501 |                     else:
+    -                         self.assertEqual(process.returncode, 0)
+502 +                         assert process.returncode == 0
+503 |                         self.assertEqual(result["action"], "refine")
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:503:25
+    |
+501 |                     else:
+502 |                         self.assertEqual(process.returncode, 0)
+503 |                         self.assertEqual(result["action"], "refine")
+    |                         ^^^^^^^^^^^^^^^^
+504 |                         with Workshop(home) as workshop:
+505 |                             self.assertEqual(workshop.state(result["task"]).seq, 1)
+    |
+help: Replace `assertEqual(...)` with `assert ...`
+    |
+502 |                         self.assertEqual(process.returncode, 0)
+    -                         self.assertEqual(result["action"], "refine")
+503 +                         assert result["action"] == "refine"
+504 |                         with Workshop(home) as workshop:
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_contracts.py:505:29
+    |
+503 |                         self.assertEqual(result["action"], "refine")
+504 |                         with Workshop(home) as workshop:
+505 |                             self.assertEqual(workshop.state(result["task"]).seq, 1)
+    |                             ^^^^^^^^^^^^^^^^
+help: Replace `assertEqual(...)` with `assert ...`
+    |
+504 |                         with Workshop(home) as workshop:
+    -                             self.assertEqual(workshop.state(result["task"]).seq, 1)
+505 +                             assert workshop.state(result["task"]).seq == 1
+506 |
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:146:9
+    |
+144 |         model = model_manifest()
+145 |         registry = model["policies"]["library_user_controls"]
+146 |         self.assertEqual(control_kinds(), {"asset.choice", "asset.activation", "asset.disclosure"})
+    |         ^^^^^^^^^^^^^^^^
+147 |         self.assertTrue(control_kinds().issubset(codec_kinds()))
+148 |         self.assertEqual(control_operation("asset.disclosure"), "assets.disclosure")
+    |
+help: Replace `assertEqual(...)` with `assert ...`
+    |
+145 |         registry = model["policies"]["library_user_controls"]
+    -         self.assertEqual(control_kinds(), {"asset.choice", "asset.activation", "asset.disclosure"})
+146 +         assert control_kinds() == {"asset.choice", "asset.activation", "asset.disclosure"}
+147 |         self.assertTrue(control_kinds().issubset(codec_kinds()))
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertTrue`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:147:9
+    |
+145 |         registry = model["policies"]["library_user_controls"]
+146 |         self.assertEqual(control_kinds(), {"asset.choice", "asset.activation", "asset.disclosure"})
+147 |         self.assertTrue(control_kinds().issubset(codec_kinds()))
+    |         ^^^^^^^^^^^^^^^
+148 |         self.assertEqual(control_operation("asset.disclosure"), "assets.disclosure")
+149 |         self.assertTrue(registry["asset.disclosure"]["message_id_required"])
+    |
+help: Replace `assertTrue(...)` with `assert ...`
+    |
+146 |         self.assertEqual(control_kinds(), {"asset.choice", "asset.activation", "asset.disclosure"})
+    -         self.assertTrue(control_kinds().issubset(codec_kinds()))
+147 +         assert control_kinds().issubset(codec_kinds())
+148 |         self.assertEqual(control_operation("asset.disclosure"), "assets.disclosure")
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:148:9
+    |
+146 |         self.assertEqual(control_kinds(), {"asset.choice", "asset.activation", "asset.disclosure"})
+147 |         self.assertTrue(control_kinds().issubset(codec_kinds()))
+148 |         self.assertEqual(control_operation("asset.disclosure"), "assets.disclosure")
+    |         ^^^^^^^^^^^^^^^^
+149 |         self.assertTrue(registry["asset.disclosure"]["message_id_required"])
+150 |         self.assertFalse(registry["asset.choice"]["message_id_required"])
+    |
+help: Replace `assertEqual(...)` with `assert ...`
+    |
+147 |         self.assertTrue(control_kinds().issubset(codec_kinds()))
+    -         self.assertEqual(control_operation("asset.disclosure"), "assets.disclosure")
+148 +         assert control_operation("asset.disclosure") == "assets.disclosure"
+149 |         self.assertTrue(registry["asset.disclosure"]["message_id_required"])
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertTrue`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:149:9
+    |
+147 |         self.assertTrue(control_kinds().issubset(codec_kinds()))
+148 |         self.assertEqual(control_operation("asset.disclosure"), "assets.disclosure")
+149 |         self.assertTrue(registry["asset.disclosure"]["message_id_required"])
+    |         ^^^^^^^^^^^^^^^
+150 |         self.assertFalse(registry["asset.choice"]["message_id_required"])
+151 |         for role in ("based_on", "disclosure_offer", "package"):
+    |
+help: Replace `assertTrue(...)` with `assert ...`
+    |
+148 |         self.assertEqual(control_operation("asset.disclosure"), "assets.disclosure")
+    -         self.assertTrue(registry["asset.disclosure"]["message_id_required"])
+149 +         assert registry["asset.disclosure"]["message_id_required"]
+150 |         self.assertFalse(registry["asset.choice"]["message_id_required"])
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertFalse`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:150:9
+    |
+148 |         self.assertEqual(control_operation("asset.disclosure"), "assets.disclosure")
+149 |         self.assertTrue(registry["asset.disclosure"]["message_id_required"])
+150 |         self.assertFalse(registry["asset.choice"]["message_id_required"])
+    |         ^^^^^^^^^^^^^^^^
+151 |         for role in ("based_on", "disclosure_offer", "package"):
+152 |             definition = model["relations"]["asset.disclosure." + role]
+    |
+help: Replace `assertFalse(...)` with `assert ...`
+    |
+149 |         self.assertTrue(registry["asset.disclosure"]["message_id_required"])
+    -         self.assertFalse(registry["asset.choice"]["message_id_required"])
+150 +         assert not registry["asset.choice"]["message_id_required"]
+151 |         for role in ("based_on", "disclosure_offer", "package"):
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:153:13
+    |
+151 |         for role in ("based_on", "disclosure_offer", "package"):
+152 |             definition = model["relations"]["asset.disclosure." + role]
+153 |             self.assertEqual((definition["minimum"], definition["maximum"]), (1, 1))
+    |             ^^^^^^^^^^^^^^^^
+154 |         for field in model["policies"]["disclosure-control-v1"]["budget_consumers"]:
+155 |             self.assertGreater(getattr(LIMITS, field), 0)
+    |
+help: Replace `assertEqual(...)` with `assert ...`
+    |
+152 |             definition = model["relations"]["asset.disclosure." + role]
+    -             self.assertEqual((definition["minimum"], definition["maximum"]), (1, 1))
+153 +             assert (definition["minimum"], definition["maximum"]) == (1, 1)
+154 |         for field in model["policies"]["disclosure-control-v1"]["budget_consumers"]:
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertGreater`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:155:13
+    |
+153 |             self.assertEqual((definition["minimum"], definition["maximum"]), (1, 1))
+154 |         for field in model["policies"]["disclosure-control-v1"]["budget_consumers"]:
+155 |             self.assertGreater(getattr(LIMITS, field), 0)
+    |             ^^^^^^^^^^^^^^^^^^
+156 |         self.assertEqual(library_slot("d", {"offer_ref": "a" * 64}), "d." + "a" * 64)
+157 |         with self.assertRaises(FairyError):
+    |
+help: Replace `assertGreater(...)` with `assert ...`
+    |
+154 |         for field in model["policies"]["disclosure-control-v1"]["budget_consumers"]:
+    -             self.assertGreater(getattr(LIMITS, field), 0)
+155 +             assert getattr(LIMITS, field) > 0
+156 |         self.assertEqual(library_slot("d", {"offer_ref": "a" * 64}), "d." + "a" * 64)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:156:9
+    |
+154 |         for field in model["policies"]["disclosure-control-v1"]["budget_consumers"]:
+155 |             self.assertGreater(getattr(LIMITS, field), 0)
+156 |         self.assertEqual(library_slot("d", {"offer_ref": "a" * 64}), "d." + "a" * 64)
+    |         ^^^^^^^^^^^^^^^^
+157 |         with self.assertRaises(FairyError):
+158 |             library_slot("d", {"package_ref": "a" * 64})
+    |
+help: Replace `assertEqual(...)` with `assert ...`
+    |
+155 |             self.assertGreater(getattr(LIMITS, field), 0)
+    -         self.assertEqual(library_slot("d", {"offer_ref": "a" * 64}), "d." + "a" * 64)
+156 +         assert library_slot("d", {"offer_ref": "a" * 64}) == "d." + "a" * 64
+157 |         with self.assertRaises(FairyError):
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:157:14
+    |
+155 |             self.assertGreater(getattr(LIMITS, field), 0)
+156 |         self.assertEqual(library_slot("d", {"offer_ref": "a" * 64}), "d." + "a" * 64)
+157 |         with self.assertRaises(FairyError):
+    |              ^^^^^^^^^^^^^^^^^
+158 |             library_slot("d", {"package_ref": "a" * 64})
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+26  | from astrofairy._record_codecs import CodecContext, codec_kinds, verify_record
+27  + import pytest
+28  |
+--------------------------------------------------------------------------------
+157 |         self.assertEqual(library_slot("d", {"offer_ref": "a" * 64}), "d." + "a" * 64)
+    -         with self.assertRaises(FairyError):
+158 +         with pytest.raises(FairyError):
+159 |             library_slot("d", {"package_ref": "a" * 64})
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:163:9
+    |
+161 |         record, edges, context, command = fixture()
+162 |         references, blobs = disclosure_roots(record, edges, context)
+163 |         self.assertEqual(references, [PACKAGE])
+    |         ^^^^^^^^^^^^^^^^
+164 |         self.assertEqual(blobs, {digest(canonical(command)), command["offer_ref"], "e" * 64})
+165 |         self.assertNotIn("f" * 64, blobs)
+    |
+help: Replace `assertEqual(...)` with `assert ...`
+    |
+162 |         references, blobs = disclosure_roots(record, edges, context)
+    -         self.assertEqual(references, [PACKAGE])
+163 +         assert references == [PACKAGE]
+164 |         self.assertEqual(blobs, {digest(canonical(command)), command["offer_ref"], "e" * 64})
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:164:9
+    |
+162 |         references, blobs = disclosure_roots(record, edges, context)
+163 |         self.assertEqual(references, [PACKAGE])
+164 |         self.assertEqual(blobs, {digest(canonical(command)), command["offer_ref"], "e" * 64})
+    |         ^^^^^^^^^^^^^^^^
+165 |         self.assertNotIn("f" * 64, blobs)
+166 |         self.assertEqual(control_command("assets.disclosure", command), command)
+    |
+help: Replace `assertEqual(...)` with `assert ...`
+    |
+163 |         self.assertEqual(references, [PACKAGE])
+    -         self.assertEqual(blobs, {digest(canonical(command)), command["offer_ref"], "e" * 64})
+164 +         assert blobs == {digest(canonical(command)), command["offer_ref"], "e" * 64}
+165 |         self.assertNotIn("f" * 64, blobs)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertNotIn`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:165:9
+    |
+163 |         self.assertEqual(references, [PACKAGE])
+164 |         self.assertEqual(blobs, {digest(canonical(command)), command["offer_ref"], "e" * 64})
+165 |         self.assertNotIn("f" * 64, blobs)
+    |         ^^^^^^^^^^^^^^^^
+166 |         self.assertEqual(control_command("assets.disclosure", command), command)
+    |
+help: Replace `assertNotIn(...)` with `assert ...`
+    |
+164 |         self.assertEqual(blobs, {digest(canonical(command)), command["offer_ref"], "e" * 64})
+    -         self.assertNotIn("f" * 64, blobs)
+165 +         assert "f" * 64 not in blobs
+166 |         self.assertEqual(control_command("assets.disclosure", command), command)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:166:9
+    |
+164 |         self.assertEqual(blobs, {digest(canonical(command)), command["offer_ref"], "e" * 64})
+165 |         self.assertNotIn("f" * 64, blobs)
+166 |         self.assertEqual(control_command("assets.disclosure", command), command)
+    |         ^^^^^^^^^^^^^^^^
+167 |
+168 |     def test_original_command_is_closed_and_requires_explicit_identity(self) -> None:
+    |
+help: Replace `assertEqual(...)` with `assert ...`
+    |
+165 |         self.assertNotIn("f" * 64, blobs)
+    -         self.assertEqual(control_command("assets.disclosure", command), command)
+166 +         assert control_command("assets.disclosure", command) == command
+167 |
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:173:47
+    |
+171 |             candidate = copy.deepcopy(command)
+172 |             del candidate[field]
+173 |             with self.subTest(missing=field), self.assertRaises(FairyError):
+    |                                               ^^^^^^^^^^^^^^^^^
+174 |                 control_command("assets.disclosure", candidate)
+175 |         for field, value in [
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+26  | from astrofairy._record_codecs import CodecContext, codec_kinds, verify_record
+27  + import pytest
+28  |
+--------------------------------------------------------------------------------
+173 |             del candidate[field]
+    -             with self.subTest(missing=field), self.assertRaises(FairyError):
+174 +             with self.subTest(missing=field), pytest.raises(FairyError):
+175 |                 control_command("assets.disclosure", candidate)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:184:45
+    |
+182 |             ("text", ""),
+183 |         ]:
+184 |             with self.subTest(field=field), self.assertRaises(FairyError):
+    |                                             ^^^^^^^^^^^^^^^^^
+185 |                 control_command("assets.disclosure", {**command, field: value})
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+26  | from astrofairy._record_codecs import CodecContext, codec_kinds, verify_record
+27  + import pytest
+28  |
+--------------------------------------------------------------------------------
+184 |         ]:
+    -             with self.subTest(field=field), self.assertRaises(FairyError):
+185 +             with self.subTest(field=field), pytest.raises(FairyError):
+186 |                 control_command("assets.disclosure", {**command, field: value})
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:201:45
+    |
+199 |             ("purpose", ""),
+200 |         ]:
+201 |             with self.subTest(field=field), self.assertRaises(FairyError):
+    |                                             ^^^^^^^^^^^^^^^^^
+202 |                 validate("DisclosureOffer", {**offer, field: value})
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+26  | from astrofairy._record_codecs import CodecContext, codec_kinds, verify_record
+27  + import pytest
+28  |
+--------------------------------------------------------------------------------
+201 |         ]:
+    -             with self.subTest(field=field), self.assertRaises(FairyError):
+202 +             with self.subTest(field=field), pytest.raises(FairyError):
+203 |                 validate("DisclosureOffer", {**offer, field: value})
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:249:47
+    |
+247 |                     head["expected"] = PACKAGE
+248 |                 context = replace(context, commit_at=lambda _ref, body=body: Commit(canonical(body)))
+249 |             with self.subTest(defect=defect), self.assertRaises(FairyError):
+    |                                               ^^^^^^^^^^^^^^^^^
+250 |                 disclosure_roots(record, edges, context)
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+26  | from astrofairy._record_codecs import CodecContext, codec_kinds, verify_record
+27  + import pytest
+28  |
+--------------------------------------------------------------------------------
+249 |                 context = replace(context, commit_at=lambda _ref, body=body: Commit(canonical(body)))
+    -             with self.subTest(defect=defect), self.assertRaises(FairyError):
+250 +             with self.subTest(defect=defect), pytest.raises(FairyError):
+251 |                 disclosure_roots(record, edges, context)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:254:14
+    |
+252 |     def test_new_fact_and_adapter_fail_closed_until_domain_integration(self) -> None:
+253 |         record, edges, context, command = fixture()
+254 |         with self.assertRaises(FairyError) as caught:
+    |              ^^^^^^^^^^^^^^^^^
+255 |             verify_record(record, edges, context)
+256 |         self.assertEqual(caught.exception.code, "not_ready")
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+26  | from astrofairy._record_codecs import CodecContext, codec_kinds, verify_record
+27  + import pytest
+28  |
+--------------------------------------------------------------------------------
+254 |         record, edges, context, command = fixture()
+    -         with self.assertRaises(FairyError) as caught:
+255 +         with pytest.raises(FairyError) as caught:
+256 |             verify_record(record, edges, context)
+    -         self.assertEqual(caught.exception.code, "not_ready")
+257 +         self.assertEqual(caught.value.code, "not_ready")
+258 |         self.assertFalse(context.verified_library)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:256:9
+    |
+254 |         with self.assertRaises(FairyError) as caught:
+255 |             verify_record(record, edges, context)
+256 |         self.assertEqual(caught.exception.code, "not_ready")
+    |         ^^^^^^^^^^^^^^^^
+257 |         self.assertFalse(context.verified_library)
+258 |         self.assertFalse(context.verifying_library)
+    |
+help: Replace `assertEqual(...)` with `assert ...`
+    |
+255 |             verify_record(record, edges, context)
+    -         self.assertEqual(caught.exception.code, "not_ready")
+256 +         assert caught.exception.code == "not_ready"
+257 |         self.assertFalse(context.verified_library)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertFalse`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:257:9
+    |
+255 |             verify_record(record, edges, context)
+256 |         self.assertEqual(caught.exception.code, "not_ready")
+257 |         self.assertFalse(context.verified_library)
+    |         ^^^^^^^^^^^^^^^^
+258 |         self.assertFalse(context.verifying_library)
+259 |         with self.assertRaises(FairyError) as caught:
+    |
+help: Replace `assertFalse(...)` with `assert ...`
+    |
+256 |         self.assertEqual(caught.exception.code, "not_ready")
+    -         self.assertFalse(context.verified_library)
+257 +         assert not context.verified_library
+258 |         self.assertFalse(context.verifying_library)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertFalse`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:258:9
+    |
+256 |         self.assertEqual(caught.exception.code, "not_ready")
+257 |         self.assertFalse(context.verified_library)
+258 |         self.assertFalse(context.verifying_library)
+    |         ^^^^^^^^^^^^^^^^
+259 |         with self.assertRaises(FairyError) as caught:
+260 |             Library.__new__(Library).control("assets.disclosure", command)
+    |
+help: Replace `assertFalse(...)` with `assert ...`
+    |
+257 |         self.assertFalse(context.verified_library)
+    -         self.assertFalse(context.verifying_library)
+258 +         assert not context.verifying_library
+259 |         with self.assertRaises(FairyError) as caught:
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:259:14
+    |
+257 |         self.assertFalse(context.verified_library)
+258 |         self.assertFalse(context.verifying_library)
+259 |         with self.assertRaises(FairyError) as caught:
+    |              ^^^^^^^^^^^^^^^^^
+260 |             Library.__new__(Library).control("assets.disclosure", command)
+261 |         self.assertEqual(caught.exception.code, "not_ready")
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+26  | from astrofairy._record_codecs import CodecContext, codec_kinds, verify_record
+27  + import pytest
+28  |
+--------------------------------------------------------------------------------
+256 |             verify_record(record, edges, context)
+    -         self.assertEqual(caught.exception.code, "not_ready")
+257 +         self.assertEqual(caught.value.code, "not_ready")
+258 |         self.assertFalse(context.verified_library)
+259 |         self.assertFalse(context.verifying_library)
+    -         with self.assertRaises(FairyError) as caught:
+260 +         with pytest.raises(FairyError) as caught:
+261 |             Library.__new__(Library).control("assets.disclosure", command)
+    -         self.assertEqual(caught.exception.code, "not_ready")
+262 +         self.assertEqual(caught.value.code, "not_ready")
+263 |
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:261:9
+    |
+259 |         with self.assertRaises(FairyError) as caught:
+260 |             Library.__new__(Library).control("assets.disclosure", command)
+261 |         self.assertEqual(caught.exception.code, "not_ready")
+    |         ^^^^^^^^^^^^^^^^
+262 |
+263 |     def test_same_owner_message_collision_crosses_control_kinds_before_effect_checks(self) -> None:
+    |
+help: Replace `assertEqual(...)` with `assert ...`
+    |
+260 |             Library.__new__(Library).control("assets.disclosure", command)
+    -         self.assertEqual(caught.exception.code, "not_ready")
+261 +         assert caught.exception.code == "not_ready"
+262 |
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT027 Use `pytest.raises` instead of unittest-style `assertRaises`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:279:64
+    |
+277 |         store.commit.side_effect = lambda build, **_kwargs: build(history)
+278 |         library = Library(store)
+279 |         with patch.object(library, "view", return_value=view), self.assertRaises(FairyError) as caught:
+    |                                                                ^^^^^^^^^^^^^^^^^
+280 |             library.control("assets.choice", command)
+281 |         self.assertEqual(caught.exception.code, "conflict")
+    |
+help: Replace `assertRaises` with `pytest.raises`
+    |
+26  | from astrofairy._record_codecs import CodecContext, codec_kinds, verify_record
+27  + import pytest
+28  |
+--------------------------------------------------------------------------------
+279 |         library = Library(store)
+    -         with patch.object(library, "view", return_value=view), self.assertRaises(FairyError) as caught:
+280 +         with patch.object(library, "view", return_value=view), pytest.raises(FairyError) as caught:
+281 |             library.control("assets.choice", command)
+    -         self.assertEqual(caught.exception.code, "conflict")
+282 +         self.assertEqual(caught.value.code, "conflict")
+283 |         view.control.assert_not_called()
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:281:9
+    |
+279 |         with patch.object(library, "view", return_value=view), self.assertRaises(FairyError) as caught:
+280 |             library.control("assets.choice", command)
+281 |         self.assertEqual(caught.exception.code, "conflict")
+    |         ^^^^^^^^^^^^^^^^
+282 |         view.control.assert_not_called()
+    |
+help: Replace `assertEqual(...)` with `assert ...`
+    |
+280 |             library.control("assets.choice", command)
+    -         self.assertEqual(caught.exception.code, "conflict")
+281 +         assert caught.exception.code == "conflict"
+282 |         view.control.assert_not_called()
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+SLF001 Private member accessed: `_heads`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:292:9
+    |
+290 |         view = LibraryView.__new__(LibraryView)
+291 |         view.history = History()
+292 |         view._heads = {"personal": {"d." + "a" * 64: PACKAGE}}
+    |         ^^^^^^^^^^^
+293 |         view._scope = None
+294 |         view.packages = {}
+    |
+
+SLF001 Private member accessed: `_scope`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:293:9
+    |
+291 |         view.history = History()
+292 |         view._heads = {"personal": {"d." + "a" * 64: PACKAGE}}
+293 |         view._scope = None
+    |         ^^^^^^^^^^^
+294 |         view.packages = {}
+295 |         self.assertEqual(view.selection_records(), [])
+    |
+
+PT009 Use a regular `assert` instead of unittest-style `assertEqual`
+   --> .evaluation/kernel-process/afkg-disclosure-20261210/verifier-r1/source-image/skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:295:9
+    |
+293 |         view._scope = None
+294 |         view.packages = {}
+295 |         self.assertEqual(view.selection_records(), [])
+    |         ^^^^^^^^^^^^^^^^
+help: Replace `assertEqual(...)` with `assert ...`
+    |
+294 |         view.packages = {}
+    -         self.assertEqual(view.selection_records(), [])
+295 +         assert view.selection_records() == []
+296 |
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+Found 88 errors.
+86 unsafe fixes available with `--fix --unsafe-fixes`.

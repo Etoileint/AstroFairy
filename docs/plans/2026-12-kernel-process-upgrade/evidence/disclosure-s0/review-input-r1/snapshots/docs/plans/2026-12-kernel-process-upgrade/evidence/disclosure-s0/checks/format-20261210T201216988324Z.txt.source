@@ -1,0 +1,241 @@
+Public output projection: ${PROJECT} replaces project absolute path; raw output remains in task-owned ignored root.
+unformatted: File would be reformatted
+   --> skills/fairy/scripts/astrofairy/_library_codec.py:8:40
+    |
+7   | from astrofairy._graph import Owner, expand_reference, library_slot, model_identity, validate
+    - from astrofairy._library_policy import LibraryView, control_command, control_operation, validation_criteria, validation_state
+8   + from astrofairy._library_policy import (
+9   +     LibraryView,
+10  +     control_command,
+11  +     control_operation,
+12  +     validation_criteria,
+13  +     validation_state,
+14  + )
+15  | from astrofairy._limits import LIMITS
+--------------------------------------------------------------------------------
+217 |         raise FairyError("integrity_failure", "Library decision must select its exact control head")
+    -
+218 |
+    |
+
+unformatted: File would be reformatted
+   --> skills/fairy/scripts/astrofairy/_library_policy.py:272:48
+    |
+271 |             for ref in references.values()
+    -             if self.history.record(ref)["kind"] in {
+    -                 "asset.package", "asset.quality", "asset.choice", "asset.activation"
+    -             }
+272 +             if self.history.record(ref)["kind"]
+273 +             in {"asset.package", "asset.quality", "asset.choice", "asset.activation"}
+274 |         ]
+    |
+
+unformatted: File would be reformatted
+   --> skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py:12:31
+    |
+11  | from astrofairy._errors import FairyError
+    - from astrofairy._graph import Commit, expand_reference, library_slot, model_identity, model_manifest, parse_commit, validate
+12  + from astrofairy._graph import (
+13  +     Commit,
+14  +     expand_reference,
+15  +     library_slot,
+16  +     model_identity,
+17  +     model_manifest,
+18  +     parse_commit,
+19  +     validate,
+20  + )
+21  | from astrofairy._library import Library
+--------------------------------------------------------------------------------
+33  |     offer = {
+    -         "format": 1, "store": STORE, "model": model_identity(), "nonce": "d" * 32,
+    -         "package": PACKAGE, "bundle_ref": "e" * 64, "purpose": "Share this exact package",
+34  +         "format": 1,
+35  +         "store": STORE,
+36  +         "model": model_identity(),
+37  +         "nonce": "d" * 32,
+38  +         "package": PACKAGE,
+39  +         "bundle_ref": "e" * 64,
+40  +         "purpose": "Share this exact package",
+41  |     }
+42  |     offer_bytes = canonical(offer)
+43  |     command = {
+    -         "op": "assets.disclosure", "offer_ref": digest(offer_bytes), "decision": "allow",
+    -         "privacy": "clear", "text": "User text contains an unrelated hash " + "f" * 64,
+    -         "message_id": "original-message", "expected_control": None,
+44  +         "op": "assets.disclosure",
+45  +         "offer_ref": digest(offer_bytes),
+46  +         "decision": "allow",
+47  +         "privacy": "clear",
+48  +         "text": "User text contains an unrelated hash " + "f" * 64,
+49  +         "message_id": "original-message",
+50  +         "expected_control": None,
+51  |     }
+52  |     command_bytes = canonical(command)
+53  |     blobs = {digest(command_bytes): command_bytes, digest(offer_bytes): offer_bytes}
+54  |     records = [
+    -         {"key": "decision", "owner": OWNER, "kind": "asset.disclosure", "format": 1,
+    -          "value": {key: command[key] for key in ("offer_ref", "decision", "privacy", "text")}},
+    -         {"key": "input", "owner": OWNER, "kind": "content", "format": 1,
+    -          "value": {"ref": digest(command_bytes), "bytes": len(command_bytes)}},
+    -         {"key": "offer", "owner": OWNER, "kind": "content", "format": 1,
+    -          "value": {"ref": digest(offer_bytes), "bytes": len(offer_bytes)}},
+55  +         {
+56  +             "key": "decision",
+57  +             "owner": OWNER,
+58  +             "kind": "asset.disclosure",
+59  +             "format": 1,
+60  +             "value": {key: command[key] for key in ("offer_ref", "decision", "privacy", "text")},
+61  +         },
+62  +         {
+63  +             "key": "input",
+64  +             "owner": OWNER,
+65  +             "kind": "content",
+66  +             "format": 1,
+67  +             "value": {"ref": digest(command_bytes), "bytes": len(command_bytes)},
+68  +         },
+69  +         {
+70  +             "key": "offer",
+71  +             "owner": OWNER,
+72  +             "kind": "content",
+73  +             "format": 1,
+74  +             "value": {"ref": digest(offer_bytes), "bytes": len(offer_bytes)},
+75  +         },
+76  |     ]
+77  |     relations = [
+    -         {"key": role, "kind": "asset.disclosure." + role, "format": 1,
+    -          "anchor": {"local": "decision"}, "source": {"local": "decision"},
+    -          "target": target, "value": {}}
+    -         for role, target in [("based_on", {"local": "input"}),
+    -                              ("disclosure_offer", {"local": "offer"}), ("package", PACKAGE)]
+78  +         {
+79  +             "key": role,
+80  +             "kind": "asset.disclosure." + role,
+81  +             "format": 1,
+82  +             "anchor": {"local": "decision"},
+83  +             "source": {"local": "decision"},
+84  +             "target": target,
+85  +             "value": {},
+86  +         }
+87  +         for role, target in [
+88  +             ("based_on", {"local": "input"}),
+89  +             ("disclosure_offer", {"local": "offer"}),
+90  +             ("package", PACKAGE),
+91  +         ]
+92  |     ]
+93  |     body = {
+    -         "format": 1, "model": model_identity(), "store": STORE, "nonce": "a" * 32,
+94  +         "format": 1,
+95  +         "model": model_identity(),
+96  +         "store": STORE,
+97  +         "nonce": "a" * 32,
+98  |         "footprints": [{"owner": OWNER, "access": "write", "expected_head": None, "next_seq": 1}],
+    -         "records": records, "relations": relations,
+    -         "heads": [{"owner": OWNER, "slot": "d." + command["offer_ref"], "expected": None,
+    -                    "next": {"local": "decision"},
+    -                    "basis": [{"local": "input"}, {"local": "offer"}, PACKAGE]}],
+99  +         "records": records,
+100 +         "relations": relations,
+101 +         "heads": [
+102 +             {
+103 +                 "owner": OWNER,
+104 +                 "slot": "d." + command["offer_ref"],
+105 +                 "expected": None,
+106 +                 "next": {"local": "decision"},
+107 +                 "basis": [{"local": "input"}, {"local": "offer"}, PACKAGE],
+108 +             }
+109 +         ],
+110 |     }
+111 |     commit = parse_commit(body)
+112 |     expanded = {
+    -         record["key"]: {**record, "ref": commit.reference(record["key"]).value()}
+    -         for record in records
+113 +         record["key"]: {**record, "ref": commit.reference(record["key"]).value()} for record in records
+114 +     }
+115 +     expanded["package"] = {
+116 +         "kind": "asset.package",
+117 +         "owner": OWNER,
+118 +         "value": {"package_ref": "f" * 64},
+119 +         "ref": PACKAGE,
+120 |     }
+    -     expanded["package"] = {"kind": "asset.package", "owner": OWNER,
+    -                            "value": {"package_ref": "f" * 64}, "ref": PACKAGE}
+121 |     edges = [
+    -         {**edge, **{key: expand_reference(edge[key], STORE, commit.digest)
+    -                     for key in ("anchor", "source", "target")}}
+122 +         {
+123 +             **edge,
+124 +             **{
+125 +                 key: expand_reference(edge[key], STORE, commit.digest)
+126 +                 for key in ("anchor", "source", "target")
+127 +             },
+128 +         }
+129 |         for edge in relations
+130 |     ]
+    -     context = CodecContext(read=blobs.__getitem__, resolve=lambda ref: expanded[ref["key"]],
+    -                            home=Path("."), history_at=None, commit_at=lambda _identity: commit)
+131 +     context = CodecContext(
+132 +         read=blobs.__getitem__,
+133 +         resolve=lambda ref: expanded[ref["key"]],
+134 +         home=Path("."),
+135 +         history_at=None,
+136 +         commit_at=lambda _identity: commit,
+137 +     )
+138 |     return expanded["decision"], edges, context, command
+--------------------------------------------------------------------------------
+173 |                 control_command("assets.disclosure", candidate)
+    -         for field, value in [("extra", True), ("offer_ref", "legacy"), ("decision", "enable"),
+    -                              ("privacy", "safe"), ("message_id", "unstable identity"),
+    -                              ("expected_control", {"local": "prior"}), ("text", "")]:
+174 +         for field, value in [
+175 +             ("extra", True),
+176 +             ("offer_ref", "legacy"),
+177 +             ("decision", "enable"),
+178 +             ("privacy", "safe"),
+179 +             ("message_id", "unstable identity"),
+180 +             ("expected_control", {"local": "prior"}),
+181 +             ("text", ""),
+182 +         ]:
+183 |             with self.subTest(field=field), self.assertRaises(FairyError):
+--------------------------------------------------------------------------------
+189 |         validate("DisclosureOffer", offer)
+    -         for field, value in [("extra", True), ("format", True), ("store", "wrong"),
+    -                              ("model", "wrong"), ("nonce", "wrong"), ("bundle_ref", "wrong"),
+    -                              ("package", {"local": "package"}), ("purpose", "")]:
+190 +         for field, value in [
+191 +             ("extra", True),
+192 +             ("format", True),
+193 +             ("store", "wrong"),
+194 +             ("model", "wrong"),
+195 +             ("nonce", "wrong"),
+196 +             ("bundle_ref", "wrong"),
+197 +             ("package", {"local": "package"}),
+198 +             ("purpose", ""),
+199 +         ]:
+200 |             with self.subTest(field=field), self.assertRaises(FairyError):
+201 |                 validate("DisclosureOffer", {**offer, field: value})
+202 |
+203 |     def test_structural_binding_rejects_wrong_owner_roles_content_and_head(self) -> None:
+    -         for defect in ("owner", "package_owner", "package_kind", "role", "anchor", "source",
+    -                        "command_size", "command_hash", "value", "head", "basis", "expected"):
+204 +         for defect in (
+205 +             "owner",
+206 +             "package_owner",
+207 +             "package_kind",
+208 +             "role",
+209 +             "anchor",
+210 +             "source",
+211 +             "command_size",
+212 +             "command_hash",
+213 +             "value",
+214 +             "head",
+215 +             "basis",
+216 +             "expected",
+217 +         ):
+218 |             record, edges, context, _command = fixture()
+--------------------------------------------------------------------------------
+266 |                 return {"kind": "asset.disclosure", "value": {"decision": "allow"}}
+267 +
+268 |         view = LibraryView.__new__(LibraryView)
+    |
+
+3 files would be reformatted, 5 files already formatted

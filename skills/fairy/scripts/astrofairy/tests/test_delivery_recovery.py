@@ -12,23 +12,29 @@ from unittest.mock import patch
 from astrofairy import FairyError, Workshop
 from astrofairy._contracts import canonical, parse_json
 from astrofairy._delivery import _verify
+from astrofairy._task_commands import TaskCommands
+from astrofairy._task_graph import ref_key
 from astrofairy.tests._support import WorkshopTest
 
 
 class DeliveryRecoveryTests(WorkshopTest):
     def ready(self) -> str:
         task = self.workshop.start("Deliver with recovery")
+        self.prepare_task(task)
         self.produce(task)
         self.refine(task)
-        self.workshop.submit(task, {"op": "check"})
+        self.workshop.submit(task, {"op": "check", "expected_context": self.workshop.state(task).context})
         self.semantic(task)
         return task
 
     def complete(self, task: str) -> dict[str, Any]:
         self.refine(task)
-        self.workshop.submit(task, {"op": "check"})
+        self.workshop.submit(task, {"op": "check", "expected_context": self.workshop.state(task).context})
         self.semantic(task)
-        response = self.workshop.submit(task, {"op": "close", "outcome": "complete"})
+        response = self.workshop.submit(
+            task,
+            {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+        )
         delivery = response["delivery"]
         self.assertEqual(delivery["state"], "validated")
         return delivery
@@ -39,7 +45,10 @@ class DeliveryRecoveryTests(WorkshopTest):
             "astrofairy._runtime.deliver_bag",
             side_effect=FairyError("integrity", "controlled export failure"),
         ):
-            response = self.workshop.submit(task, {"op": "close", "outcome": "complete"})
+            response = self.workshop.submit(
+                task,
+                {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+            )
         self.assertEqual(response["seq"], self.workshop.state(task).seq)
         delivery = response["delivery"]
         self.assertEqual(delivery["state"], "failed")
@@ -57,11 +66,15 @@ class DeliveryRecoveryTests(WorkshopTest):
             recovered = reopened.deliver(task)
         self.assertEqual(recovered["state"], "validated")
         with self.assertRaises(FairyError) as caught:
-            self.workshop.submit(task, {"op": "close", "outcome": "complete"})
+            self.workshop.submit(
+                task,
+                {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+            )
         self.assertEqual(caught.exception.code, "closed")
 
     def test_late_feedback_export_failure_keeps_fact_and_old_bag(self) -> None:
         task = self.workshop.start("Late feedback")
+        self.prepare_task(task)
         self.produce(task)
         closed = self.complete(task)
         old_receipt = Path(closed["receipt_path"]).read_bytes()
@@ -87,6 +100,7 @@ class DeliveryRecoveryTests(WorkshopTest):
 
     def test_late_tool_observation_export_failure_preserves_observed_status(self) -> None:
         task = self.workshop.start("Late observation")
+        self.prepare_task(task)
         release = threading.Event()
         entered = threading.Event()
 
@@ -102,7 +116,7 @@ class DeliveryRecoveryTests(WorkshopTest):
             worker = Workshop(self.home, search=LiteralSearch(self.home))
             try:
                 worker.register("fixture.late", mock_capability("read", blocking))
-                return worker.invoke(task, "fixture.late", {})
+                return worker.invoke(task, "fixture.late", {}, expected_context=worker.state(task).context)
             finally:
                 worker.store.close()
 
@@ -121,29 +135,9 @@ class DeliveryRecoveryTests(WorkshopTest):
         self.assertEqual(observation["origin"], "tool")
         self.assertEqual(observation["delivery"]["state"], "failed")
         self.assertTrue(observation["delivery"]["committed"])
-        call = self.workshop.state(task).calls[observation["call"]]
+        call = self.workshop.state(task).calls[ref_key(observation["call"])]
         self.assertEqual(call["status"], "ok")
         self.assertEqual(self.workshop.next(task)["action"], "deliver")
-
-    def test_learn_export_failure_keeps_decision_and_child(self) -> None:
-        task = self.workshop.start("Learn late")
-        self.produce(task)
-        self.complete(task)
-        with patch(
-            "astrofairy._runtime.deliver_bag",
-            side_effect=FairyError("integrity", "learning export failure"),
-        ):
-            response = self.workshop.submit(task, {"op": "learn", "decision": "maintain"})
-        child = response["learning_task"]
-        self.assertEqual(response["delivery"]["state"], "failed")
-        self.assertTrue(response["delivery"]["committed"])
-        self.assertEqual(self.workshop.state(task).learning_decisions[-1]["learning_task"], child)
-        self.assertIn(child, self.workshop.store.tasks())
-        self.assertEqual(self.workshop.next(task)["action"], "deliver")
-        recovered = self.workshop.deliver(task)
-        receipt = parse_json(Path(recovered["receipt_path"]).read_text(encoding="utf-8"))
-        self.assertEqual(receipt["learning_decisions"][-1]["learning_task"], child)
-        self.assertEqual(self.workshop.state(task).learning_decisions[-1]["learning_task"], child)
 
     def test_next_probe_does_not_create_delivery_paths(self) -> None:
         task = self.ready()
@@ -151,7 +145,10 @@ class DeliveryRecoveryTests(WorkshopTest):
             "astrofairy._runtime.deliver_bag",
             side_effect=FairyError("integrity", "no export"),
         ):
-            self.workshop.submit(task, {"op": "close", "outcome": "complete"})
+            self.workshop.submit(
+                task,
+                {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+            )
         self.assertFalse((self.home / "deliveries").exists())
         packet = self.workshop.next(task)
         self.assertEqual(packet["action"], "deliver")
@@ -183,18 +180,18 @@ class DeliveryRecoveryTests(WorkshopTest):
         def writer(
             home: Path, state: Any, store: Any, inspection: dict[str, Any], *, repair: bool = False
         ) -> Any:
-            with store.transaction():
-                store.append(
-                    task,
-                    "feedback",
-                    {"text": "later writer", "kind": "observation", "origin": "user_report"},
-                    state.seq,
-                )
+            TaskCommands(store).apply(
+                task,
+                {"op": "feedback", "text": "later writer", "kind": "observation", "expected_seq": state.seq},
+            )
             frozen["seq"] = state.seq
             return real(home, state, store, inspection, repair=repair)
 
         with patch("astrofairy._runtime.deliver_bag", side_effect=writer):
-            response = self.workshop.submit(task, {"op": "close", "outcome": "complete"})
+            response = self.workshop.submit(
+                task,
+                {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+            )
         self.assertEqual(response["seq"], response["delivery"]["committed_seq"])
         self.assertEqual(response["delivery"]["seq"], frozen["seq"])
         self.assertLess(response["delivery"]["seq"], self.workshop.state(task).seq)
@@ -209,7 +206,10 @@ class DeliveryRecoveryTests(WorkshopTest):
             "astrofairy._runtime.deliver_bag",
             side_effect=FairyError("integrity", "no export"),
         ):
-            self.workshop.submit(task, {"op": "close", "outcome": "complete"})
+            self.workshop.submit(
+                task,
+                {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+            )
         external = Path(self.temporary.name) / "outside"
         external.mkdir()
         kind = self.directory_redirect(self.home / "deliveries", external)
@@ -221,6 +221,7 @@ class DeliveryRecoveryTests(WorkshopTest):
 
     def test_self_consistent_replacement_is_not_accepted_as_current(self) -> None:
         task = self.workshop.start("Tamper")
+        self.prepare_task(task)
         self.produce(task)
         closed = self.complete(task)
         bag = Path(closed["bag_path"])
@@ -237,6 +238,7 @@ class DeliveryRecoveryTests(WorkshopTest):
 
     def test_repair_quarantines_invalid_export_and_preserves_facts(self) -> None:
         task = self.workshop.start("Repair")
+        self.prepare_task(task)
         self.produce(task)
         closed = self.complete(task)
         bag = Path(closed["bag_path"])
@@ -246,24 +248,25 @@ class DeliveryRecoveryTests(WorkshopTest):
         receipt.pop("format", None)
         (bag / "receipt.json").write_text(canonical(receipt).decode(), encoding="utf-8")
         _write_bagit_1(bag)
-        events = canonical(self.workshop.store.events(task))
+        events = canonical(self.workshop.state(task).history())
         with self.assertRaises(FairyError) as caught:
             self.workshop.deliver(task)
         self.assertEqual(caught.exception.code, "version")
         repaired = self.workshop.deliver(task, repair=True)
         self.assertEqual(repaired["state"], "validated")
-        self.assertEqual(canonical(self.workshop.store.events(task)), events)
+        self.assertEqual(canonical(self.workshop.state(task).history()), events)
         quarantines = sorted((self.home / "deliveries" / task).glob(".quarantine-*"))
         self.assertEqual(len(quarantines), 1)
         self.assertTrue((quarantines[0] / "receipt.json").is_file())
         rewritten = parse_json(Path(repaired["receipt_path"]).read_text(encoding="utf-8"))
-        self.assertEqual(rewritten["format"], 2)
+        self.assertEqual(rewritten["format"], 3)
         again = self.workshop.deliver(task, repair=True)
         self.assertEqual(again["bag_path"], repaired["bag_path"])
         self.assertEqual(len(sorted((self.home / "deliveries" / task).glob(".quarantine-*"))), 1)
 
     def test_repair_interruption_keeps_old_object_and_recovery(self) -> None:
         task = self.workshop.start("Repair interruption")
+        self.prepare_task(task)
         self.produce(task)
         closed = self.complete(task)
         bag = Path(closed["bag_path"])
@@ -292,6 +295,7 @@ class DeliveryRecoveryTests(WorkshopTest):
 
     def test_valid_bag_is_reused_not_replaced_by_repair(self) -> None:
         task = self.workshop.start("Valid repair")
+        self.prepare_task(task)
         self.produce(task)
         closed = self.complete(task)
         digest = hashlib.sha256((Path(closed["bag_path"]) / "receipt.json").read_bytes()).hexdigest()
@@ -304,6 +308,7 @@ class DeliveryRecoveryTests(WorkshopTest):
 
     def test_checker_registry_change_keeps_receipt_and_updates_assessment(self) -> None:
         task = self.workshop.start("Receipt stability")
+        self.prepare_task(task)
         self.produce(task)
         closed = self.complete(task)
         receipt = Path(closed["receipt_path"]).read_bytes()
@@ -336,8 +341,12 @@ class DeliveryRecoveryTests(WorkshopTest):
             "Pre-commit",
             spec={"criteria": [{"id": "goal", "description": "Relevant", "checker": "semantic"}]},
         )
+        self.prepare_task(task)
         with self.assertRaises(FairyError) as caught:
-            self.workshop.submit(task, {"op": "close", "outcome": "complete"})
+            self.workshop.submit(
+                task,
+                {"op": "close", "outcome": "complete", "expected_context": self.workshop.state(task).context},
+            )
         self.assertNotIn("committed", caught.exception.as_dict())
         self.assertIsNone(self.workshop.state(task).outcome)
 
@@ -345,6 +354,7 @@ class DeliveryRecoveryTests(WorkshopTest):
         from astrofairy._presentation import encode_response  # noqa: PLC0415
 
         task = self.workshop.start("Deferred")
+        self.prepare_task(task)
         packet = {
             "action": "deliver",
             "task": task,
@@ -373,6 +383,7 @@ class DeliveryRecoveryTests(WorkshopTest):
 
     def test_concurrent_delivery_after_deletion_serializes(self) -> None:
         task = self.workshop.start("Concurrent")
+        self.prepare_task(task)
         self.produce(task)
         closed = self.complete(task)
         shutil.rmtree(closed["bag_path"])
@@ -393,6 +404,7 @@ class DeliveryRecoveryTests(WorkshopTest):
         from astrofairy._maintenance import backup_state, restore_state  # noqa: PLC0415
 
         task = self.workshop.start("Restore")
+        self.prepare_task(task)
         self.produce(task)
         self.complete(task)
         backup = Path(self.temporary.name) / "backup"
@@ -409,6 +421,7 @@ class DeliveryRecoveryTests(WorkshopTest):
 
     def test_short_lived_staging_cleanup_does_not_touch_quarantine(self) -> None:
         task = self.workshop.start("Staging cleanup")
+        self.prepare_task(task)
         self.produce(task)
         closed = self.complete(task)
         root = Path(closed["bag_path"]).parent

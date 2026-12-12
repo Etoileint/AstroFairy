@@ -1,0 +1,170 @@
+{
+  "cases": [
+    {
+      "case": "closed baseline structural positive",
+      "observed": "accepted or assertion satisfied",
+      "result": "pass"
+    },
+    {
+      "case": "typed roots never resolve free-text hashes",
+      "result": "pass"
+    },
+    {
+      "case": "same-Offer previous control positive",
+      "observed": "accepted or assertion satisfied",
+      "result": "pass"
+    },
+    {
+      "case": "valid syntax but wrong Offer model",
+      "observed": "integrity_failure",
+      "expected": [
+        "integrity_failure"
+      ],
+      "result": "pass"
+    },
+    {
+      "case": "valid syntax but wrong Offer store",
+      "observed": "integrity_failure",
+      "expected": [
+        "integrity_failure"
+      ],
+      "result": "pass"
+    },
+    {
+      "case": "valid syntax but wrong Offer package",
+      "observed": "integrity_failure",
+      "expected": [
+        "integrity_failure"
+      ],
+      "result": "pass"
+    },
+    {
+      "case": "wrong previous control kind",
+      "observed": "integrity_failure",
+      "expected": [
+        "integrity_failure"
+      ],
+      "result": "pass"
+    },
+    {
+      "case": "wrong previous control owner",
+      "observed": "integrity_failure",
+      "expected": [
+        "integrity_failure"
+      ],
+      "result": "pass"
+    },
+    {
+      "case": "wrong previous control offer_ref",
+      "observed": "integrity_failure",
+      "expected": [
+        "integrity_failure"
+      ],
+      "result": "pass"
+    },
+    {
+      "case": "noncanonical but semantically equal command",
+      "observed": "integrity_failure",
+      "expected": [
+        "integrity_failure"
+      ],
+      "result": "pass"
+    },
+    {
+      "case": "foreign birth content",
+      "observed": "integrity_failure",
+      "expected": [
+        "integrity_failure"
+      ],
+      "result": "pass"
+    },
+    {
+      "case": "duplicate role",
+      "observed": "integrity_failure",
+      "expected": [
+        "integrity_failure"
+      ],
+      "result": "pass"
+    },
+    {
+      "case": "extra role",
+      "observed": "integrity_failure",
+      "expected": [
+        "integrity_failure"
+      ],
+      "result": "pass"
+    },
+    {
+      "case": "blob_bytes exact structural envelope boundary",
+      "observed": "accepted or assertion satisfied",
+      "result": "pass"
+    },
+    {
+      "case": "blob_bytes one byte excess",
+      "observed": "limit",
+      "expected": [
+        "limit"
+      ],
+      "result": "pass"
+    },
+    {
+      "case": "command_json_bytes exact structural envelope boundary",
+      "observed": "accepted or assertion satisfied",
+      "result": "pass"
+    },
+    {
+      "case": "command_json_bytes one byte excess",
+      "observed": "limit",
+      "expected": [
+        "limit"
+      ],
+      "result": "pass"
+    },
+    {
+      "case": "valid structural record cannot enter domain codec",
+      "observed": "not_ready",
+      "expected": [
+        "not_ready"
+      ],
+      "result": "pass"
+    },
+    {
+      "case": "public Library control cannot enable disclosure early",
+      "observed": "not_ready",
+      "expected": [
+        "not_ready"
+      ],
+      "result": "pass"
+    },
+    {
+      "case": "whole Offer identity changes for purpose",
+      "observed": "accepted or assertion satisfied",
+      "result": "pass"
+    },
+    {
+      "case": "whole Offer identity changes for bundle_ref",
+      "observed": "accepted or assertion satisfied",
+      "result": "pass"
+    },
+    {
+      "case": "whole Offer identity changes for nonce",
+      "observed": "accepted or assertion satisfied",
+      "result": "pass"
+    },
+    {
+      "case": "unknown control kind rejects despite cached registry",
+      "observed": "invalid",
+      "expected": [
+        "invalid"
+      ],
+      "result": "pass"
+    },
+    {
+      "case": "cached registry is immutable and external manifest copy cannot mutate trusted data",
+      "result": "pass"
+    }
+  ],
+  "count": 24,
+  "model_identity": "faae59ed1045455c64c1fd15b12997224c4572c252fa1674eb341a977b7fe3ba",
+  "scope": "Independent synthetic structural/current not_ready probes only; no real user, grant, history admission, full Bundle/backup or S1/S4 implementation proof."
+}

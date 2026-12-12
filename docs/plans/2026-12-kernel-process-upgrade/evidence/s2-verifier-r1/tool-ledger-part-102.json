@@ -1,0 +1,14 @@
+{
+  "number": 102,
+  "host_tool_receipt": {
+    "purpose": "v5 F02 actual in-process named-field isolation counter; production/default128 unmodified; fresh own home",
+    "cmd": "python3 -B - <<'PY'\nimport runpy\nfrom pathlib import Path\nr=runpy.run_path('.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v5/run_tool_v5.py');r['run']('probe-named-ref-budget',[str(Path.cwd()/'.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/v5/probe_named_ref_budget.py')],timeout=60)\nPY",
+    "workdir": "<PROJECT>",
+    "chunk_id": "04f969",
+    "wall_time_seconds": 6.656398413,
+    "exit_code": 0,
+    "original_token_count": 197,
+    "output": "{\"name\": \"probe-named-ref-budget\", \"exit_code\": 0, \"elapsed_seconds\": 6.611983531969599, \"stdout_tail\": \"{\\\"case\\\": \\\"named-field-consumer-isolation\\\", \\\"temporary_local_field\\\": 1, \\\"unchanged_canonical_default\\\": 128, \\\"declared_refs\\\": 2, \\\"expected\\\": \\\"limit_before_persistent_Call\\\", \\\"observed\\\": \\\"permission\\\", \\\"seq_before\\\": 3, \\\"seq_after\\\": 3, \\\"limits\\\": \\\"Only this helper module field was lowered in-process; default production128 not changed. This tests field consumption, not current default128 acceptance correctness.\\\"}\\n\", \"stderr_tail\": \"\", \"origin_logs\": [{\"path\": \"docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/v5/origins-4-01767e527f6345fdbea5b65a5eb11ebe.json\", \"sha256\": \"09313fe71ecf142f3626a7dcc6c3169d82b0237710af7cf0bbcc8dd0e150f027\"}]}\n"
+  },
+  "limits": "Actual host receipt. Truncated output and uncaptured host UTC are not inferred; product dual-time/env/output originals are separately bound. Private method text is not copied."
+}

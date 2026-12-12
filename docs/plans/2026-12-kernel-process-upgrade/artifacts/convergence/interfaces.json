@@ -1,0 +1,2116 @@
+{
+  "format": 1,
+  "object": "AFKG-CV-001 v1",
+  "created_at_utc": "2026-12-09T00:25:00.344049+00:00",
+  "kind": "five-face actual mechanical-plan interface comparison, producer candidate",
+  "rows": [
+    {
+      "id": "P01",
+      "facet": "共享产物",
+      "source_locations": [
+        {
+          "slice": "S0",
+          "step": "S0.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+          "line": 18,
+          "text": "| S0.02 落实MC类型/封闭定义/契约版本 | 在_graph与_contracts落实MC4联合Ref/Owner/Commit、26kind及role/slot/command字段（含reconciler独立blob根/恢复目标及传输来源），协议12/packet3/receipt3；将未整合业务入口明确not_ready且不创建旧事实库。store11与schema在S1同时落；不先把旧schema标成11。 | 未知字段/模型/角色、bool-int、重复键/NaN/UTF8/批内键正反解析；schema/入口版本对账。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S1",
+          "step": "S1.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+          "line": 17,
+          "text": "| S1.01 替换事实schema并初始化新身份 | _store一次替换为store11 metadata/graph_commits及可重建owner/record/relation/head索引；保留内容/可靠事务，删除events/assets/asset_events权威写入接口，不迁移旧库。 | 新home仅新schema；旧10库/伪metadata/错model拒绝且旧文件字节不改。 |"
+        },
+        {
+          "slice": "S1",
+          "step": "S1.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+          "line": 18,
+          "text": "| S1.02 实现封存与精确Ref | _graph按MC排序/hash/local-key封存；同正文nonce区分发生；校全部Record/Relation实体、anchor新生、kind/owner/writer和value/blob关系。 | 真实提交与跨批解析：局部互引、错store/digest/key、未来Ref、旧anchor补边、重复本地键/未知定义整批拒绝。 |"
+        },
+        {
+          "slice": "S2",
+          "step": "S2.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 18,
+          "text": "| S2.02 实现Plan与局部修订 | 按命令表实现plan/patch和Intent复用/Plan-local AND DAG，expected_agreement/base_plan、显式revises拓扑映射/完整新Plan/原文呈现，超限整批拒绝。 | 最大256成员/4096边组合、环/错owner/重key/假复用、只改B、同Intent前置变/旧Call不转移。 |"
+        },
+        {
+          "slice": "S2",
+          "step": "S2.03",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 19,
+          "text": "| S2.03 实现用户输入/问题/确认控制 | InputCodec保留完整规范输入与typed图角色，answer的context/decision、task/brief目标、epoch、幂等；ask open/replace/withdraw按原问题，混合context+task控制同批。 | 无pending主动纠正、有pending不清除、历史晚答、旧目标/旧epoch、task同一但Agreement或Plan已变、mixed控制不得贴新头、新id同文/同id异输入、require后旧确认及无Plan task控制均有真实submit反例。 |"
+        },
+        {
+          "slice": "S2",
+          "step": "S2.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 20,
+          "text": "| S2.04 接通所有work与冻结合同 | Capability.admission、所有request/invoke/check/publish/review/prepare-delivery/complete同expected_context/ready；先落Call再效果，Observation/report取原Call；按MC4固定writer.reconciler独立合同/operation和恢复Call.reconciles、原上下文及精确最终证明。 | 初次/复合每入口、context仅read/no formal output、closed不新Call；效果前失败与效果后Observation失败、晚到/unknown/reconciler均不盲重做；同名合同漂移/错Task/错目标/模型伪证明/错误输出多重集/closed恢复/新头重贴来源应拒绝，未ready精确恢复与final=false保留原未知须真测。 |"
+        },
+        {
+          "slice": "S3",
+          "step": "S3.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 17,
+          "text": "| S3.01 先接共享PackageCodec/Library质量底座 | _library用MC package2/bundle2/profile1及typed evidence生成同图Package/来源/验证/必要质量事实；唯一codec核字节和关系，保留同规范值身份，不建临时资产格式。 | 错typed refs/owner/字节/ID/unknown字段、candidate未验证不能采用、同包不同发生不改值ref；禁止旧asset_events写。 |"
+        },
+        {
+          "slice": "S4",
+          "step": "S4.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+          "line": 17,
+          "text": "| S4.01 完成同一LibraryView质量生命周期 | 复用O12底座补trial/stable/retire/base/validation cut与包头规则，当前查询从同图/定义解释，不以搜索投影为质量真相。 | 真实候选/验证/采用链、base冲突/晚到来源、质量记录可回源；采用不产用户激活。 |"
+        },
+        {
+          "slice": "S5",
+          "step": "S5.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 17,
+          "text": "| S5.01 接GraphRead帧/文本/HTTP白名单 | _viewer和CLI新增MC路由/view/graph/identity，固定cut/coverage/历史与当前assessment/ETag，node/edge页/原文认证读取；无库读不初始化。 | 相同cut图/text/CLI一致、错游标/换grant/缺图/陈旧显示明确；无任意SQL/path/upload/业务写。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 22,
+          "text": "| S6.06 更新现行事实文档和范围 | 联动双语README/SKILL/references/architecture/operation/schema与support事实；列原生宿主/平台/真实用户/长期N/T的实际范围，不把未验新增UI能力或老a4证据泛化成支持。 | 版本/命令/归档/恢复与指南消费者对账；旧报告/发布记录保持历史，外部方法/环境不是运行依赖。 |"
+        }
+      ],
+      "contract_pointer": "MC4§1/2, command-fields/domain-fields",
+      "content": "O01规范Ref/Commit/可信定义与protocol12/packet3/receipt3；S1才同时落实store11/schema，值身份/档案节点不因包装改变",
+      "total_plan_interfaces": [
+        "IF01",
+        "IF02"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "P02",
+      "facet": "共享产物",
+      "source_locations": [
+        {
+          "slice": "S0",
+          "step": "S0.03",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+          "line": 19,
+          "text": "| S0.03 统一预算与测试/文档门接线 | 将P3批准11值和MC viewer/http值转入_limits唯一实现，声明单位和消费点；_graph入core_files，owner测试归既有面。实现可复用B-IN加载清单/回执/冻结覆盖检查及B-PL规范节号存在性检查；新dev helper加入mypy.files/owner测试，公开普通检查不得硬依赖私有方法源。 | 每预算有消费点及超限反例；缺角色回执/漏模板/清单外回执/不存在节号应红；语义充分性仍独立人工。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S1",
+          "step": "S1.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+          "line": 20,
+          "text": "| S1.04 构造依赖闭合读取 | 实现GraphRead上下文/resolve/neighborhood/heads、显式cut、read前提/共享批/出生批最小历史前缀、grant裁剪/coverage/游标和预算。 | 矛盾显式头拒绝、内部不追最新、缺历史/分叉/扇出/深度超限、单Ref局部认证与完整历史声明分开。 |"
+        },
+        {
+          "slice": "S2",
+          "step": "S2.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 18,
+          "text": "| S2.02 实现Plan与局部修订 | 按命令表实现plan/patch和Intent复用/Plan-local AND DAG，expected_agreement/base_plan、显式revises拓扑映射/完整新Plan/原文呈现，超限整批拒绝。 | 最大256成员/4096边组合、环/错owner/重key/假复用、只改B、同Intent前置变/旧Call不转移。 |"
+        },
+        {
+          "slice": "S3",
+          "step": "S3.03",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 19,
+          "text": "| S3.03 原子学习决定与child | learn/learning_task/validation_task只在合适原生命周期入口构造跨范围Commit，固定实际read前提，不推进read-only源流；文档先存孤儿可容忍但主源决定/child不半提交。 | 各主库写点/COMMIT失败、源并发变化、参与范围缺失；maintain/defer/no_change、child仍同Plan/确认/新work准入。 |"
+        },
+        {
+          "slice": "S5",
+          "step": "S5.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 22,
+          "text": "| S5.06 记录首次体验与多读者成本 | 同cut定位问题/局部返工演示、图与text理解成本按实际N/场景记录；轮询退避/锁/构帧/布局/内存CPU与32客户端由真实输入测量，S6再组合。 | test_process_viewer_http.py/test_process_viewer_lifecycle.py及实际browser报告，完整O14/O15独立核/用户门，无窗口批准通道。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.03",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 19,
+          "text": "| S6.03 组合资源和故障/恢复 | 新增dev/check_process_integration.py，以11参数+继承+HTTP同时测最大可接受Plan/source+child/资产应用/全历史/32clients，注入事务/记录/进程故障并backup/restore。 | 逐项和组合应红必红，Observation后失败未决不重做，缺参与者/分叉/丢边Review/档案根拒绝；实际墙钟/worker/退出与资源测量，不冒称断电已测。 |"
+        }
+      ],
+      "contract_pointer": "resources.json + accepted P3 limits.json",
+      "content": "O01/O03按原11参数与新增viewer/http预算唯一实现；逐消费点和组合超限，不复制常量/跳验/拆原子",
+      "total_plan_interfaces": [
+        "IF09"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "P03",
+      "facet": "共享产物",
+      "source_locations": [
+        {
+          "slice": "S0",
+          "step": "S0.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+          "line": 20,
+          "text": "| S0.04 采购锁与原样静态制品 | pyproject加入Waitress3.0.2，沿现有lock_dependencies --update生成并审每项delta/官方快照/完整许可；固定Cytoscape3.35.0原min.js及主/内嵌通知到viewer_static，更新package_data/打包清单。 | registry→原件→所选文件字节/许可/元数据链、O-TS-01全部通知、--check离线门；无安装前漂移/省略。 |"
+        },
+        {
+          "slice": "S0",
+          "step": "S0.05",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+          "line": 21,
+          "text": "| S0.05 核定外部浏览器测试供应 | 只读核显式BROWSER_TEST_PYTHON的Playwright1.61.0、pyee/greenlet闭包及官方发行/许可；获准后以新PLAYWRIGHT_BROWSERS_PATH执行官方install chromium --only-shell，不用--with-deps/不改全局；留headless-shell1228版本/字节/许可证/资源。 | 工具或浏览器不可得/OS库缺失则停相应验证，不伪造支持。下载/安装只在执行授权明确覆盖后，当前不执行。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S5",
+          "step": "S5.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 17,
+          "text": "| S5.01 接GraphRead帧/文本/HTTP白名单 | _viewer和CLI新增MC路由/view/graph/identity，固定cut/coverage/历史与当前assessment/ETag，node/edge页/原文认证读取；无库读不初始化。 | 相同cut图/text/CLI一致、错游标/换grant/缺图/陈旧显示明确；无任意SQL/path/upload/业务写。 |"
+        },
+        {
+          "slice": "S5",
+          "step": "S5.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 20,
+          "text": "| S5.04 安装本地固定图前端 | viewer_static固定Cytoscape原件与完整通知，原文安全textContent/canvas，Plan只取其anchor依赖，一般图有环；内置布局不代业务和完成判定。 | 恶意HTML/URL/标签/模型文本、strict CSP不加unsafe-eval、Function后备触发则保留失败回技术门；分页/范围明确，不拉全home。 |"
+        },
+        {
+          "slice": "S5",
+          "step": "S5.05",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 21,
+          "text": "| S5.05 运行真实浏览器和HTTP攻击夹具 | 新增dev/check_process_viewer.py及私有参数传递的browser helper，以获准BROWSER_TEST_PYTHON/固定headless-shell执行真实DOM/CSP/fragment/请求；运行包test_process_viewer_http.py覆盖原始HTTP。 | 实际浏览器版本/源码/页面/结果、无秘密输出、Host-Origin/坏请求/短响应/断线/重启/fallback；受限无权限只text且对应真实项未验，不能默认通过。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.05",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 21,
+          "text": "| S6.05 构建并隔离核三制品 | 用现有build --no-isolation在新outdir产wheel/sdist，dev/package_skill.py补显式--out新文件/拒覆盖，skill ZIP按当前规范目录；fresh环境和copied布局/实际skills CLI验证。 | wheel/sdist/ZIP源码/静态JS/全部通知/依赖/资源均与本次inventory相符；dev/check_installation.py按现有--node/--skills-cli/--python/--source/--out实际工具，缺渠道证据阻相应声称。 |"
+        }
+      ],
+      "contract_pointer": "TT1 + technical-selection采购身份",
+      "content": "O02 Waitress3.0.2/Cytoscape3.35.0固定min.js/完整内嵌通知及独立Playwright供给；S5用已核字节，S6三制品同源",
+      "total_plan_interfaces": [
+        "IF08",
+        "IF11"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "P04",
+      "facet": "共享产物",
+      "source_locations": [
+        {
+          "slice": "S1",
+          "step": "S1.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+          "line": 18,
+          "text": "| S1.02 实现封存与精确Ref | _graph按MC排序/hash/local-key封存；同正文nonce区分发生；校全部Record/Relation实体、anchor新生、kind/owner/writer和value/blob关系。 | 真实提交与跨批解析：局部互引、错store/digest/key、未来Ref、旧anchor补边、重复本地键/未知定义整批拒绝。 |"
+        },
+        {
+          "slice": "S1",
+          "step": "S1.03",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+          "line": 19,
+          "text": "| S1.03 同事务前提和头合成 | 同BEGIN IMMEDIATE中取得实际read/write前态并核领域变更，预算按并集；expected同时核，重复slot拒绝，只前移write，写失败/COMMIT不确定保持原机制。 | 两连接并发/每插入点故障/重复槽/跨范围冲突/只读源流不写；不把中间头当后项expected。 |"
+        },
+        {
+          "slice": "S1",
+          "step": "S1.05",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+          "line": 21,
+          "text": "| S1.05 验证并重建索引 | 完整状态读从已核Commit史构图，索引只定位；增加显式重建/一致性核，先构造再替换派生索引，不静默修损坏事实。 | 删一边/Review/头行/索引表、陈旧/错索引不能产生假完整或假绿；重建后等于相同cut规范图。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S2",
+          "step": "S2.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 17,
+          "text": "| S2.01 用纯TaskView替换State/replay链 | _kernel从获准图解Agreement/criteria/Plan/输入/调用/Review/交付/关闭；保留旧价值目标适用/失败处置算法，禁止另存State或消费者各算ready。 | 删改/局部图与完整图覆盖区分；同cut多入口状态相同；未知事实/缺史不绿。 |"
+        },
+        {
+          "slice": "S2",
+          "step": "S2.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 20,
+          "text": "| S2.04 接通所有work与冻结合同 | Capability.admission、所有request/invoke/check/publish/review/prepare-delivery/complete同expected_context/ready；先落Call再效果，Observation/report取原Call；按MC4固定writer.reconciler独立合同/operation和恢复Call.reconciles、原上下文及精确最终证明。 | 初次/复合每入口、context仅read/no formal output、closed不新Call；效果前失败与效果后Observation失败、晚到/unknown/reconciler均不盲重做；同名合同漂移/错Task/错目标/模型伪证明/错误输出多重集/closed恢复/新头重贴来源应拒绝，未ready精确恢复与final=false保留原未知须真测。 |"
+        },
+        {
+          "slice": "S3",
+          "step": "S3.03",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 19,
+          "text": "| S3.03 原子学习决定与child | learn/learning_task/validation_task只在合适原生命周期入口构造跨范围Commit，固定实际read前提，不推进read-only源流；文档先存孤儿可容忍但主源决定/child不半提交。 | 各主库写点/COMMIT失败、源并发变化、参与范围缺失；maintain/defer/no_change、child仍同Plan/确认/新work准入。 |"
+        },
+        {
+          "slice": "S4",
+          "step": "S4.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+          "line": 17,
+          "text": "| S4.01 完成同一LibraryView质量生命周期 | 复用O12底座补trial/stable/retire/base/validation cut与包头规则，当前查询从同图/定义解释，不以搜索投影为质量真相。 | 真实候选/验证/采用链、base冲突/晚到来源、质量记录可回源；采用不产用户激活。 |"
+        },
+        {
+          "slice": "S4",
+          "step": "S4.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+          "line": 18,
+          "text": "| S4.02 实现有来源的选择和条目激活 | choice enable/disable精确版本/家族，activation/revoke精确已采用profile entry/本地用户/控制前提；任务require覆盖，导入/新版本不继承激活。 | 停最新版露旧头/家族含新版本/按已知ref绕过/enable不重建撤销、非standing内容/模型候选不得激活。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 18,
+          "text": "| S6.02 全量语义与架构扩展复验 | 按plan-traceability R/T/X/K/F/G逐项取得真实接口结果；X01描述kind如需局部命令如实计成本，X02–06实际扩展/删除审查，无平行ready/SQL/关系/State或移文件规避。 | 原例与修复反例同测，18输出未漏/无额外未锚产物；缺观测不靠ID计数或旧模型补绿。 |"
+        }
+      ],
+      "contract_pointer": "MC4§2/domain-fields",
+      "content": "O04唯一Commit入口、同批local引用/新anchor、read/write足迹和同前态唯一槽；各领域不另写事实表/State",
+      "total_plan_interfaces": [
+        "IF01",
+        "IF02"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "P05",
+      "facet": "共享产物",
+      "source_locations": [
+        {
+          "slice": "S1",
+          "step": "S1.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+          "line": 20,
+          "text": "| S1.04 构造依赖闭合读取 | 实现GraphRead上下文/resolve/neighborhood/heads、显式cut、read前提/共享批/出生批最小历史前缀、grant裁剪/coverage/游标和预算。 | 矛盾显式头拒绝、内部不追最新、缺历史/分叉/扇出/深度超限、单Ref局部认证与完整历史声明分开。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S2",
+          "step": "S2.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 17,
+          "text": "| S2.01 用纯TaskView替换State/replay链 | _kernel从获准图解Agreement/criteria/Plan/输入/调用/Review/交付/关闭；保留旧价值目标适用/失败处置算法，禁止另存State或消费者各算ready。 | 删改/局部图与完整图覆盖区分；同cut多入口状态相同；未知事实/缺史不绿。 |"
+        },
+        {
+          "slice": "S2",
+          "step": "S2.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 22,
+          "text": "| S2.06 联动公开消费者和移除旧调度入口 | Workshop/CLI/schema/packet3/receipt3/main skill与host/learning指引同新图；移除S0阶段未整合拒绝路径中的已实现任务入口和旧State调用，不留old协议别名。 | CLI/Python/next/inspect/历史回执同cut；完整原文/大文档预算；旧接口/旧store显式拒绝，现有未变行为反例继续。 |"
+        },
+        {
+          "slice": "S3",
+          "step": "S3.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 18,
+          "text": "| S3.02 冻结来源文档和验证上下文 | _documents/_runtime从单一已核源cut形成历史和单列当前assessment，生成固定source文档和声明关系；内部证明不披露未授权域/源未来史。 | 缺史/错scope/认证块损坏/跨范围内部正文、捕获后源再变、局部认证vs全审分别验。 |"
+        },
+        {
+          "slice": "S3",
+          "step": "S3.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 20,
+          "text": "| S3.04 统一机械问题与普通诊断 | _presentation/TaskView仅派生确定问题/依据，诊断仍普通Call/模型报告；查看/解释不产生根因或解决事实，responds_to不解除失败。 | 无关联/错误目标/模型猜测/老失败/拒绝权限调查；同cut文本/图问题来源一致，不新建issue状态表。 |"
+        },
+        {
+          "slice": "S4",
+          "step": "S4.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+          "line": 20,
+          "text": "| S4.04 统一检索/身份卡/资产读取 | _search从GraphRead已核cut建立可丢弃投影；所有新选择同selectable函数，历史固定材料保持可读；identity区分当前经验和task已固定来源。 | 删/损搜索投影不可改变质量/选择，分数不代用户指示；prepared真实E5若受影响记录实际推理，未运行不得宣称。 |"
+        },
+        {
+          "slice": "S5",
+          "step": "S5.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 17,
+          "text": "| S5.01 接GraphRead帧/文本/HTTP白名单 | _viewer和CLI新增MC路由/view/graph/identity，固定cut/coverage/历史与当前assessment/ETag，node/edge页/原文认证读取；无库读不初始化。 | 相同cut图/text/CLI一致、错游标/换grant/缺图/陈旧显示明确；无任意SQL/path/upload/业务写。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 18,
+          "text": "| S6.02 全量语义与架构扩展复验 | 按plan-traceability R/T/X/K/F/G逐项取得真实接口结果；X01描述kind如需局部命令如实计成本，X02–06实际扩展/删除审查，无平行ready/SQL/关系/State或移文件规避。 | 原例与修复反例同测，18输出未漏/无额外未锚产物；缺观测不靠ID计数或旧模型补绿。 |"
+        }
+      ],
+      "contract_pointer": "MC4§3/RC2",
+      "content": "O05 GraphRead只读、全必需历史闭合/最小前缀、grant不随proof扩展；后片共同纯查询",
+      "total_plan_interfaces": [
+        "IF03",
+        "IF07"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "P06",
+      "facet": "共享产物",
+      "source_locations": [
+        {
+          "slice": "S1",
+          "step": "S1.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+          "line": 22,
+          "text": "| S1.06 接管理备份恢复 | _maintenance format2固定管理cut/Commit/内容/文件清单，主cut后文档备份，恢复新目录/restore.pending，保留所有参与闭包；不把viewer派生资源加入。 | 跨范围一参与历史缺失/分叉/丢blob/错文件/中断拒绝；无外锚回滚检测限界明示，S6做全链再验。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S6",
+          "step": "S6.03",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 19,
+          "text": "| S6.03 组合资源和故障/恢复 | 新增dev/check_process_integration.py，以11参数+继承+HTTP同时测最大可接受Plan/source+child/资产应用/全历史/32clients，注入事务/记录/进程故障并backup/restore。 | 逐项和组合应红必红，Observation后失败未决不重做，缺参与者/分叉/丢边Review/档案根拒绝；实际墙钟/worker/退出与资源测量，不冒称断电已测。 |"
+        }
+      ],
+      "contract_pointer": "MC4§2 backup2/原认证档案1",
+      "content": "O06备份管理cut/全部Commit参与者与内容根；恢复新目录，排viewer凭据；无外锚不声称完整回滚检测",
+      "total_plan_interfaces": [
+        "IF10"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "P07",
+      "facet": "共享产物",
+      "source_locations": [
+        {
+          "slice": "S2",
+          "step": "S2.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 17,
+          "text": "| S2.01 用纯TaskView替换State/replay链 | _kernel从获准图解Agreement/criteria/Plan/输入/调用/Review/交付/关闭；保留旧价值目标适用/失败处置算法，禁止另存State或消费者各算ready。 | 删改/局部图与完整图覆盖区分；同cut多入口状态相同；未知事实/缺史不绿。 |"
+        },
+        {
+          "slice": "S2",
+          "step": "S2.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 18,
+          "text": "| S2.02 实现Plan与局部修订 | 按命令表实现plan/patch和Intent复用/Plan-local AND DAG，expected_agreement/base_plan、显式revises拓扑映射/完整新Plan/原文呈现，超限整批拒绝。 | 最大256成员/4096边组合、环/错owner/重key/假复用、只改B、同Intent前置变/旧Call不转移。 |"
+        },
+        {
+          "slice": "S2",
+          "step": "S2.03",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 19,
+          "text": "| S2.03 实现用户输入/问题/确认控制 | InputCodec保留完整规范输入与typed图角色，answer的context/decision、task/brief目标、epoch、幂等；ask open/replace/withdraw按原问题，混合context+task控制同批。 | 无pending主动纠正、有pending不清除、历史晚答、旧目标/旧epoch、task同一但Agreement或Plan已变、mixed控制不得贴新头、新id同文/同id异输入、require后旧确认及无Plan task控制均有真实submit反例。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S3",
+          "step": "S3.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 18,
+          "text": "| S3.02 冻结来源文档和验证上下文 | _documents/_runtime从单一已核源cut形成历史和单列当前assessment，生成固定source文档和声明关系；内部证明不披露未授权域/源未来史。 | 缺史/错scope/认证块损坏/跨范围内部正文、捕获后源再变、局部认证vs全审分别验。 |"
+        },
+        {
+          "slice": "S3",
+          "step": "S3.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 20,
+          "text": "| S3.04 统一机械问题与普通诊断 | _presentation/TaskView仅派生确定问题/依据，诊断仍普通Call/模型报告；查看/解释不产生根因或解决事实，responds_to不解除失败。 | 无关联/错误目标/模型猜测/老失败/拒绝权限调查；同cut文本/图问题来源一致，不新建issue状态表。 |"
+        },
+        {
+          "slice": "S4",
+          "step": "S4.03",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+          "line": 19,
+          "text": "| S4.03 接通并回验S2非空创建 | Task.created在同准入里固定有效选择/本地激活/条目来源，仅read Library不推进源流；历史created不随后来的选择变化重算。 | 真实非空Package到新任务skip/require、冲突/停用/撤销/新版本/import/重import相同值；同id事实不伪造新用户决定。 |"
+        },
+        {
+          "slice": "S5",
+          "step": "S5.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 17,
+          "text": "| S5.01 接GraphRead帧/文本/HTTP白名单 | _viewer和CLI新增MC路由/view/graph/identity，固定cut/coverage/历史与当前assessment/ETag，node/edge页/原文认证读取；无库读不初始化。 | 相同cut图/text/CLI一致、错游标/换grant/缺图/陈旧显示明确；无任意SQL/path/upload/业务写。 |"
+        },
+        {
+          "slice": "S5",
+          "step": "S5.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 20,
+          "text": "| S5.04 安装本地固定图前端 | viewer_static固定Cytoscape原件与完整通知，原文安全textContent/canvas，Plan只取其anchor依赖，一般图有环；内置布局不代业务和完成判定。 | 恶意HTML/URL/标签/模型文本、strict CSP不加unsafe-eval、Function后备触发则保留失败回技术门；分页/范围明确，不拉全home。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 18,
+          "text": "| S6.02 全量语义与架构扩展复验 | 按plan-traceability R/T/X/K/F/G逐项取得真实接口结果；X01描述kind如需局部命令如实计成本，X02–06实际扩展/删除审查，无平行ready/SQL/关系/State或移文件规避。 | 原例与修复反例同测，18输出未漏/无额外未锚产物；缺观测不靠ID计数或旧模型补绿。 |"
+        }
+      ],
+      "contract_pointer": "MC4§4/domain-fields/command-fields",
+      "content": "O07同一TaskView/Plan-local AND/用户目标epoch与完整输入；窗口/诊断/新Task不再各算批准条件",
+      "total_plan_interfaces": [
+        "IF04",
+        "IF06"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "P08",
+      "facet": "共享产物",
+      "source_locations": [
+        {
+          "slice": "S2",
+          "step": "S2.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 20,
+          "text": "| S2.04 接通所有work与冻结合同 | Capability.admission、所有request/invoke/check/publish/review/prepare-delivery/complete同expected_context/ready；先落Call再效果，Observation/report取原Call；按MC4固定writer.reconciler独立合同/operation和恢复Call.reconciles、原上下文及精确最终证明。 | 初次/复合每入口、context仅read/no formal output、closed不新Call；效果前失败与效果后Observation失败、晚到/unknown/reconciler均不盲重做；同名合同漂移/错Task/错目标/模型伪证明/错误输出多重集/closed恢复/新头重贴来源应拒绝，未ready精确恢复与final=false保留原未知须真测。 |"
+        },
+        {
+          "slice": "S2",
+          "step": "S2.05",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 21,
+          "text": "| S2.05 统一正式目标/交付/关闭 | 保留content/member/collection值精度和grounded Review的独立snapshot值/发生、checker身份、Agreement修订序号/producer/旧失败处置，交付计划不同于IntentPlan；outcome提交和BagIt导出分开，关闭后合法晚到仍显现。 | 同C在不同snapshot的Review分别绑定、model-vs-tool/换checker/错Agreement拒绝，同值不同来源/同快照重复发布不抹失败，partial/failed/cancelled无假Plan批准，complete加新旧条件，export失败deliver恢复。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S3",
+          "step": "S3.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 20,
+          "text": "| S3.04 统一机械问题与普通诊断 | _presentation/TaskView仅派生确定问题/依据，诊断仍普通Call/模型报告；查看/解释不产生根因或解决事实，responds_to不解除失败。 | 无关联/错误目标/模型猜测/老失败/拒绝权限调查；同cut文本/图问题来源一致，不新建issue状态表。 |"
+        },
+        {
+          "slice": "S3",
+          "step": "S3.05",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 21,
+          "text": "| S3.05 接来源供学习真实入口 | 用已有runtime公开命令从任务纠正/结果到source+child/candidate，Package验证任务可创建；S4补完选择/激活与完整采用后再回测，不包装成现已全链可用。 | test_process_learning.py/test_process_diagnosis.py/test_process_package.py及既有library/文档/恢复组件，固定证据独立核/用户门。 |"
+        },
+        {
+          "slice": "S5",
+          "step": "S5.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 17,
+          "text": "| S5.01 接GraphRead帧/文本/HTTP白名单 | _viewer和CLI新增MC路由/view/graph/identity，固定cut/coverage/历史与当前assessment/ETag，node/edge页/原文认证读取；无库读不初始化。 | 相同cut图/text/CLI一致、错游标/换grant/缺图/陈旧显示明确；无任意SQL/path/upload/业务写。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 18,
+          "text": "| S6.02 全量语义与架构扩展复验 | 按plan-traceability R/T/X/K/F/G逐项取得真实接口结果；X01描述kind如需局部命令如实计成本，X02–06实际扩展/删除审查，无平行ready/SQL/关系/State或移文件规避。 | 原例与修复反例同测，18输出未漏/无额外未锚产物；缺观测不靠ID计数或旧模型补绿。 |"
+        }
+      ],
+      "contract_pointer": "MC4§4 Call/Review",
+      "content": "O08原Call/原reconciler合同目标、实际观测、独立snapshot/checker/值target及旧失败；晚到不重贴当前头",
+      "total_plan_interfaces": [
+        "IF04",
+        "IF07"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "P09",
+      "facet": "共享产物",
+      "source_locations": [
+        {
+          "slice": "S2",
+          "step": "S2.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 22,
+          "text": "| S2.06 联动公开消费者和移除旧调度入口 | Workshop/CLI/schema/packet3/receipt3/main skill与host/learning指引同新图；移除S0阶段未整合拒绝路径中的已实现任务入口和旧State调用，不留old协议别名。 | CLI/Python/next/inspect/历史回执同cut；完整原文/大文档预算；旧接口/旧store显式拒绝，现有未变行为反例继续。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S3",
+          "step": "S3.05",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 21,
+          "text": "| S3.05 接来源供学习真实入口 | 用已有runtime公开命令从任务纠正/结果到source+child/candidate，Package验证任务可创建；S4补完选择/激活与完整采用后再回测，不包装成现已全链可用。 | test_process_learning.py/test_process_diagnosis.py/test_process_package.py及既有library/文档/恢复组件，固定证据独立核/用户门。 |"
+        },
+        {
+          "slice": "S4",
+          "step": "S4.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+          "line": 22,
+          "text": "| S4.06 交完整资产闭环回归 | test_process_library.py/test_process_identity.py及S2创建/学习全链回测，S4实际源/包/选择/激活/历史证据独立核后呈用户。 | O13、X05/F05/F06与T09/T11/T13，任何非空创建未验不得沿用S2空库绿灯。 |"
+        },
+        {
+          "slice": "S5",
+          "step": "S5.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 22,
+          "text": "| S5.06 记录首次体验与多读者成本 | 同cut定位问题/局部返工演示、图与text理解成本按实际N/场景记录；轮询退避/锁/构帧/布局/内存CPU与32客户端由真实输入测量，S6再组合。 | test_process_viewer_http.py/test_process_viewer_lifecycle.py及实际browser报告，完整O14/O15独立核/用户门，无窗口批准通道。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 20,
+          "text": "| S6.04 执行规范测试链 | CANDIDATE_PYTHON -B dev/check.py及owner全部测试、locks/vendor/metadata/notes、Ruff/mypy/skill检查；适用真实E5/recovery/browser与已声明平台/宿主分别记证据。 | 任何失败分设计/实现/环境保留，不能降级检查/跳hooks/删除反例；不同环境不默认等价。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 22,
+          "text": "| S6.06 更新现行事实文档和范围 | 联动双语README/SKILL/references/architecture/operation/schema与support事实；列原生宿主/平台/真实用户/长期N/T的实际范围，不把未验新增UI能力或老a4证据泛化成支持。 | 版本/命令/归档/恢复与指南消费者对账；旧报告/发布记录保持历史，外部方法/环境不是运行依赖。 |"
+        }
+      ],
+      "contract_pointer": "MC4§1/3/4, RC2",
+      "content": "O09 Python/CLI/schema/主skill/历史receipt同图同格式，当前assessment/导出观察单列；删旧State/replay和旧协议别名",
+      "total_plan_interfaces": [
+        "IF04",
+        "IF07",
+        "IF11"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "P10",
+      "facet": "共享产物",
+      "source_locations": [
+        {
+          "slice": "S3",
+          "step": "S3.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 17,
+          "text": "| S3.01 先接共享PackageCodec/Library质量底座 | _library用MC package2/bundle2/profile1及typed evidence生成同图Package/来源/验证/必要质量事实；唯一codec核字节和关系，保留同规范值身份，不建临时资产格式。 | 错typed refs/owner/字节/ID/unknown字段、candidate未验证不能采用、同包不同发生不改值ref；禁止旧asset_events写。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S3",
+          "step": "S3.03",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 19,
+          "text": "| S3.03 原子学习决定与child | learn/learning_task/validation_task只在合适原生命周期入口构造跨范围Commit，固定实际read前提，不推进read-only源流；文档先存孤儿可容忍但主源决定/child不半提交。 | 各主库写点/COMMIT失败、源并发变化、参与范围缺失；maintain/defer/no_change、child仍同Plan/确认/新work准入。 |"
+        },
+        {
+          "slice": "S4",
+          "step": "S4.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+          "line": 17,
+          "text": "| S4.01 完成同一LibraryView质量生命周期 | 复用O12底座补trial/stable/retire/base/validation cut与包头规则，当前查询从同图/定义解释，不以搜索投影为质量真相。 | 真实候选/验证/采用链、base冲突/晚到来源、质量记录可回源；采用不产用户激活。 |"
+        },
+        {
+          "slice": "S4",
+          "step": "S4.05",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+          "line": 21,
+          "text": "| S4.05 实现安全外部编解码/分享 | 落实MC4§5：本地证据显式转发送者声明，原包/传输包/本地候选身份分列；原内容/evidence id不变、转换重算hash、本地base/version独立构造、重复import映射原子去重；默认不带Task/附件/私人profile/凭据并逐字段核隐私，未转换foreign local拒绝。 | 本地证据包真实导出/跨新home导入为external不可本地核验、内容/条目身份保持而包hash差异显式；本地验证/采用/激活独立；重复/并发import与base变化不重置质量，篡摘要/私有provenance/越权来源/超限应拒绝；分享/退役/备份/删除分开。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 18,
+          "text": "| S6.02 全量语义与架构扩展复验 | 按plan-traceability R/T/X/K/F/G逐项取得真实接口结果；X01描述kind如需局部命令如实计成本，X02–06实际扩展/删除审查，无平行ready/SQL/关系/State或移文件规避。 | 原例与修复反例同测，18输出未漏/无额外未锚产物；缺观测不靠ID计数或旧模型补绿。 |"
+        }
+      ],
+      "contract_pointer": "MC4§5/domain-fields资产根",
+      "content": "O12先必要Package/验证/质量和唯一codec，再O11学习；S4完成余下功能，不造临时资产格式",
+      "total_plan_interfaces": [
+        "IF05"
+      ],
+      "comparison": "差异—非未决",
+      "difference_reason": "必要Library底座在S3先行，S4复用完成；总计划已明定，不产生S3依赖S4的执行环",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "P11",
+      "facet": "共享产物",
+      "source_locations": [
+        {
+          "slice": "S3",
+          "step": "S3.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 18,
+          "text": "| S3.02 冻结来源文档和验证上下文 | _documents/_runtime从单一已核源cut形成历史和单列当前assessment，生成固定source文档和声明关系；内部证明不披露未授权域/源未来史。 | 缺史/错scope/认证块损坏/跨范围内部正文、捕获后源再变、局部认证vs全审分别验。 |"
+        },
+        {
+          "slice": "S3",
+          "step": "S3.03",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 19,
+          "text": "| S3.03 原子学习决定与child | learn/learning_task/validation_task只在合适原生命周期入口构造跨范围Commit，固定实际read前提，不推进read-only源流；文档先存孤儿可容忍但主源决定/child不半提交。 | 各主库写点/COMMIT失败、源并发变化、参与范围缺失；maintain/defer/no_change、child仍同Plan/确认/新work准入。 |"
+        },
+        {
+          "slice": "S3",
+          "step": "S3.05",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 21,
+          "text": "| S3.05 接来源供学习真实入口 | 用已有runtime公开命令从任务纠正/结果到source+child/candidate，Package验证任务可创建；S4补完选择/激活与完整采用后再回测，不包装成现已全链可用。 | test_process_learning.py/test_process_diagnosis.py/test_process_package.py及既有library/文档/恢复组件，固定证据独立核/用户门。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S4",
+          "step": "S4.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+          "line": 22,
+          "text": "| S4.06 交完整资产闭环回归 | test_process_library.py/test_process_identity.py及S2创建/学习全链回测，S4实际源/包/选择/激活/历史证据独立核后呈用户。 | O13、X05/F05/F06与T09/T11/T13，任何非空创建未验不得沿用S2空库绿灯。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 18,
+          "text": "| S6.02 全量语义与架构扩展复验 | 按plan-traceability R/T/X/K/F/G逐项取得真实接口结果；X01描述kind如需局部命令如实计成本，X02–06实际扩展/删除审查，无平行ready/SQL/关系/State或移文件规避。 | 原例与修复反例同测，18输出未漏/无额外未锚产物；缺观测不靠ID计数或旧模型补绿。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.03",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 19,
+          "text": "| S6.03 组合资源和故障/恢复 | 新增dev/check_process_integration.py，以11参数+继承+HTTP同时测最大可接受Plan/source+child/资产应用/全历史/32clients，注入事务/记录/进程故障并backup/restore。 | 逐项和组合应红必红，Observation后失败未决不重做，缺参与者/分叉/丢边Review/档案根拒绝；实际墙钟/worker/退出与资源测量，不冒称断电已测。 |"
+        }
+      ],
+      "contract_pointer": "MC4 source.captured/CapturedCut",
+      "content": "O11固定source/显式学习决定+child同Commit，文档先写孤儿不成主事实半提交；捕获不授源未来历史",
+      "total_plan_interfaces": [
+        "IF03",
+        "IF05",
+        "IF10"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "P12",
+      "facet": "共享产物",
+      "source_locations": [
+        {
+          "slice": "S4",
+          "step": "S4.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+          "line": 17,
+          "text": "| S4.01 完成同一LibraryView质量生命周期 | 复用O12底座补trial/stable/retire/base/validation cut与包头规则，当前查询从同图/定义解释，不以搜索投影为质量真相。 | 真实候选/验证/采用链、base冲突/晚到来源、质量记录可回源；采用不产用户激活。 |"
+        },
+        {
+          "slice": "S4",
+          "step": "S4.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+          "line": 18,
+          "text": "| S4.02 实现有来源的选择和条目激活 | choice enable/disable精确版本/家族，activation/revoke精确已采用profile entry/本地用户/控制前提；任务require覆盖，导入/新版本不继承激活。 | 停最新版露旧头/家族含新版本/按已知ref绕过/enable不重建撤销、非standing内容/模型候选不得激活。 |"
+        },
+        {
+          "slice": "S4",
+          "step": "S4.03",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+          "line": 19,
+          "text": "| S4.03 接通并回验S2非空创建 | Task.created在同准入里固定有效选择/本地激活/条目来源，仅read Library不推进源流；历史created不随后来的选择变化重算。 | 真实非空Package到新任务skip/require、冲突/停用/撤销/新版本/import/重import相同值；同id事实不伪造新用户决定。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S2",
+          "step": "S2.07",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 23,
+          "text": "| S2.07 验证S2与Library接口边界 | 真实空Library图验证正常创建+默认确认，保留MC冻结的LibraryView消费接口；不伪造空返回，不先称非空资产/常设应用已验，留S4/S6回测。 | test_process_plan.py/test_process_interaction.py/test_process_work.py与现有admission/reconciliation/delivery/receipt/CLI回归，独立核后呈S2用户门。 |"
+        },
+        {
+          "slice": "S5",
+          "step": "S5.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 17,
+          "text": "| S5.01 接GraphRead帧/文本/HTTP白名单 | _viewer和CLI新增MC路由/view/graph/identity，固定cut/coverage/历史与当前assessment/ETag，node/edge页/原文认证读取；无库读不初始化。 | 相同cut图/text/CLI一致、错游标/换grant/缺图/陈旧显示明确；无任意SQL/path/upload/业务写。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 18,
+          "text": "| S6.02 全量语义与架构扩展复验 | 按plan-traceability R/T/X/K/F/G逐项取得真实接口结果；X01描述kind如需局部命令如实计成本，X02–06实际扩展/删除审查，无平行ready/SQL/关系/State或移文件规避。 | 原例与修复反例同测，18输出未漏/无额外未锚产物；缺观测不靠ID计数或旧模型补绿。 |"
+        }
+      ],
+      "contract_pointer": "MC4§5/LibraryView",
+      "content": "O13质量/选择/本地精确激活不同；S4对S2真实非空创建回验、task require优先、重复import不重置质量/激活",
+      "total_plan_interfaces": [
+        "IF06"
+      ],
+      "comparison": "差异—非未决",
+      "difference_reason": "这是S4完成后的接通/回测边，S2先验真实空Library与默认确认；不要求S2实施前已有S4，也不返回假空库",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "P13",
+      "facet": "共享产物",
+      "source_locations": [
+        {
+          "slice": "S5",
+          "step": "S5.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 17,
+          "text": "| S5.01 接GraphRead帧/文本/HTTP白名单 | _viewer和CLI新增MC路由/view/graph/identity，固定cut/coverage/历史与当前assessment/ETag，node/edge页/原文认证读取；无库读不初始化。 | 相同cut图/text/CLI一致、错游标/换grant/缺图/陈旧显示明确；无任意SQL/path/upload/业务写。 |"
+        },
+        {
+          "slice": "S5",
+          "step": "S5.03",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 19,
+          "text": "| S5.03 独立单调租期和退出 | 有效鉴权lease而非socket活跃续期；单调监视器与worker独立，idle300s工程上界内收口，不以Waitress墙钟shutdown作证明；只终止本方viewer/已核spawn句柄。 | 可控墙钟后退/busy worker/慢连接/未知任务永久pending/无有效client/单监听close，实际进程/线程/descriptor观察；退出不取消Task。 |"
+        },
+        {
+          "slice": "S5",
+          "step": "S5.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 20,
+          "text": "| S5.04 安装本地固定图前端 | viewer_static固定Cytoscape原件与完整通知，原文安全textContent/canvas，Plan只取其anchor依赖，一般图有环；内置布局不代业务和完成判定。 | 恶意HTML/URL/标签/模型文本、strict CSP不加unsafe-eval、Function后备触发则保留失败回技术门；分页/范围明确，不拉全home。 |"
+        },
+        {
+          "slice": "S5",
+          "step": "S5.05",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 21,
+          "text": "| S5.05 运行真实浏览器和HTTP攻击夹具 | 新增dev/check_process_viewer.py及私有参数传递的browser helper，以获准BROWSER_TEST_PYTHON/固定headless-shell执行真实DOM/CSP/fragment/请求；运行包test_process_viewer_http.py覆盖原始HTTP。 | 实际浏览器版本/源码/页面/结果、无秘密输出、Host-Origin/坏请求/短响应/断线/重启/fallback；受限无权限只text且对应真实项未验，不能默认通过。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S6",
+          "step": "S6.03",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 19,
+          "text": "| S6.03 组合资源和故障/恢复 | 新增dev/check_process_integration.py，以11参数+继承+HTTP同时测最大可接受Plan/source+child/资产应用/全历史/32clients，注入事务/记录/进程故障并backup/restore。 | 逐项和组合应红必红，Observation后失败未决不重做，缺参与者/分叉/丢边Review/档案根拒绝；实际墙钟/worker/退出与资源测量，不冒称断电已测。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 20,
+          "text": "| S6.04 执行规范测试链 | CANDIDATE_PYTHON -B dev/check.py及owner全部测试、locks/vendor/metadata/notes、Ruff/mypy/skill检查；适用真实E5/recovery/browser与已声明平台/宿主分别记证据。 | 任何失败分设计/实现/环境保留，不能降级检查/跳hooks/删除反例；不同环境不默认等价。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.05",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 21,
+          "text": "| S6.05 构建并隔离核三制品 | 用现有build --no-isolation在新outdir产wheel/sdist，dev/package_skill.py补显式--out新文件/拒覆盖，skill ZIP按当前规范目录；fresh环境和copied布局/实际skills CLI验证。 | wheel/sdist/ZIP源码/静态JS/全部通知/依赖/资源均与本次inventory相符；dev/check_installation.py按现有--node/--skills-cli/--python/--source/--out实际工具，缺渠道证据阻相应声称。 |"
+        }
+      ],
+      "contract_pointer": "RC2/TT1/resources",
+      "content": "O14/O15真实HTTP/DOM/CSP/lease与同cut text/browser；S6消费真实S5报告并核三制品，不以JS元数据代浏览器证明",
+      "total_plan_interfaces": [
+        "IF03",
+        "IF08",
+        "IF09",
+        "IF11"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "P14",
+      "facet": "共享产物",
+      "source_locations": [
+        {
+          "slice": "S0",
+          "step": "S0.07",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+          "line": 23,
+          "text": "| S0.07 交S0组件回执 | 固定所有改动源、生成清单/锁/规格/新测试结果及未知面；由独立岗复核后呈用户组件门，之后S1才消费。 | O01–03与每步原工具绑定，无用户门不进S1；此组件门不是整版可用。 |"
+        },
+        {
+          "slice": "S1",
+          "step": "S1.07",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+          "line": 23,
+          "text": "| S1.07 交机制组件证据 | 增加test_process_graph.py/test_process_graph_read.py及恢复组件反例，固定源/输入/实际工具后独立复核/用户组件门。 | O04–06和G01/G02、K1/K2/K8原证据；S1不称完整任务产品可用，S1/S2同分支。 |"
+        },
+        {
+          "slice": "S2",
+          "step": "S2.07",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 23,
+          "text": "| S2.07 验证S2与Library接口边界 | 真实空Library图验证正常创建+默认确认，保留MC冻结的LibraryView消费接口；不伪造空返回，不先称非空资产/常设应用已验，留S4/S6回测。 | test_process_plan.py/test_process_interaction.py/test_process_work.py与现有admission/reconciliation/delivery/receipt/CLI回归，独立核后呈S2用户门。 |"
+        },
+        {
+          "slice": "S3",
+          "step": "S3.05",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 21,
+          "text": "| S3.05 接来源供学习真实入口 | 用已有runtime公开命令从任务纠正/结果到source+child/candidate，Package验证任务可创建；S4补完选择/激活与完整采用后再回测，不包装成现已全链可用。 | test_process_learning.py/test_process_diagnosis.py/test_process_package.py及既有library/文档/恢复组件，固定证据独立核/用户门。 |"
+        },
+        {
+          "slice": "S4",
+          "step": "S4.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+          "line": 22,
+          "text": "| S4.06 交完整资产闭环回归 | test_process_library.py/test_process_identity.py及S2创建/学习全链回测，S4实际源/包/选择/激活/历史证据独立核后呈用户。 | O13、X05/F05/F06与T09/T11/T13，任何非空创建未验不得沿用S2空库绿灯。 |"
+        },
+        {
+          "slice": "S5",
+          "step": "S5.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 22,
+          "text": "| S5.06 记录首次体验与多读者成本 | 同cut定位问题/局部返工演示、图与text理解成本按实际N/场景记录；轮询退避/锁/构帧/布局/内存CPU与32客户端由真实输入测量，S6再组合。 | test_process_viewer_http.py/test_process_viewer_lifecycle.py及实际browser报告，完整O14/O15独立核/用户门，无窗口批准通道。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S6",
+          "step": "S6.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 17,
+          "text": "| S6.01 冻结实际候选源码/制品输入 | 核S0–S5实际输出/修正链，固定HEAD+全部未提交源码/锁/资产/测试/环境，创建全新staging；a5候选_version单源及元数据同步，不宣称已发布或调用release的旧commit当新源码。 | 新源码inventory可定位到每项测试/制品，旧a4/原FDP/全部未提交设计保留，生成物只到本次新目录。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 18,
+          "text": "| S6.02 全量语义与架构扩展复验 | 按plan-traceability R/T/X/K/F/G逐项取得真实接口结果；X01描述kind如需局部命令如实计成本，X02–06实际扩展/删除审查，无平行ready/SQL/关系/State或移文件规避。 | 原例与修复反例同测，18输出未漏/无额外未锚产物；缺观测不靠ID计数或旧模型补绿。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 20,
+          "text": "| S6.04 执行规范测试链 | CANDIDATE_PYTHON -B dev/check.py及owner全部测试、locks/vendor/metadata/notes、Ruff/mypy/skill检查；适用真实E5/recovery/browser与已声明平台/宿主分别记证据。 | 任何失败分设计/实现/环境保留，不能降级检查/跳hooks/删除反例；不同环境不默认等价。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.05",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 21,
+          "text": "| S6.05 构建并隔离核三制品 | 用现有build --no-isolation在新outdir产wheel/sdist，dev/package_skill.py补显式--out新文件/拒覆盖，skill ZIP按当前规范目录；fresh环境和copied布局/实际skills CLI验证。 | wheel/sdist/ZIP源码/静态JS/全部通知/依赖/资源均与本次inventory相符；dev/check_installation.py按现有--node/--skills-cli/--python/--source/--out实际工具，缺渠道证据阻相应声称。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.07",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 23,
+          "text": "| S6.07 独立产品验收与用户接受 | 固定实际源码/制品/环境/全部回执后交独立岗；每项义务已履行/未履行/后验保管逐条核，用户作技术接受，提交推送发布另行授权。 | O16–18、所有已承诺出口证据/差异/限界，维护者接U07评估触发/N/T与发布责任；未得接受不宣告整版已落地/终止。 |"
+        }
+      ],
+      "contract_pointer": "O16–18/TT1",
+      "content": "各片实际组件结果/修正链/源码交S6全链、资源恢复、三制品与独立技术接受；不把文档门/分件合取当整版产品",
+      "total_plan_interfaces": [
+        "IF10",
+        "IF11"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "E01",
+      "facet": "证据格式",
+      "source_locations": [
+        {
+          "slice": "S0",
+          "step": "S0.03",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+          "line": 19,
+          "text": "| S0.03 统一预算与测试/文档门接线 | 将P3批准11值和MC viewer/http值转入_limits唯一实现，声明单位和消费点；_graph入core_files，owner测试归既有面。实现可复用B-IN加载清单/回执/冻结覆盖检查及B-PL规范节号存在性检查；新dev helper加入mypy.files/owner测试，公开普通检查不得硬依赖私有方法源。 | 每预算有消费点及超限反例；缺角色回执/漏模板/清单外回执/不存在节号应红；语义充分性仍独立人工。 |"
+        },
+        {
+          "slice": "S0",
+          "step": "S0.07",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+          "line": 23,
+          "text": "| S0.07 交S0组件回执 | 固定所有改动源、生成清单/锁/规格/新测试结果及未知面；由独立岗复核后呈用户组件门，之后S1才消费。 | O01–03与每步原工具绑定，无用户门不进S1；此组件门不是整版可用。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S1",
+          "step": "S1.07",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+          "line": 23,
+          "text": "| S1.07 交机制组件证据 | 增加test_process_graph.py/test_process_graph_read.py及恢复组件反例，固定源/输入/实际工具后独立复核/用户组件门。 | O04–06和G01/G02、K1/K2/K8原证据；S1不称完整任务产品可用，S1/S2同分支。 |"
+        },
+        {
+          "slice": "S2",
+          "step": "S2.07",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 23,
+          "text": "| S2.07 验证S2与Library接口边界 | 真实空Library图验证正常创建+默认确认，保留MC冻结的LibraryView消费接口；不伪造空返回，不先称非空资产/常设应用已验，留S4/S6回测。 | test_process_plan.py/test_process_interaction.py/test_process_work.py与现有admission/reconciliation/delivery/receipt/CLI回归，独立核后呈S2用户门。 |"
+        },
+        {
+          "slice": "S3",
+          "step": "S3.05",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 21,
+          "text": "| S3.05 接来源供学习真实入口 | 用已有runtime公开命令从任务纠正/结果到source+child/candidate，Package验证任务可创建；S4补完选择/激活与完整采用后再回测，不包装成现已全链可用。 | test_process_learning.py/test_process_diagnosis.py/test_process_package.py及既有library/文档/恢复组件，固定证据独立核/用户门。 |"
+        },
+        {
+          "slice": "S4",
+          "step": "S4.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+          "line": 22,
+          "text": "| S4.06 交完整资产闭环回归 | test_process_library.py/test_process_identity.py及S2创建/学习全链回测，S4实际源/包/选择/激活/历史证据独立核后呈用户。 | O13、X05/F05/F06与T09/T11/T13，任何非空创建未验不得沿用S2空库绿灯。 |"
+        },
+        {
+          "slice": "S5",
+          "step": "S5.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 22,
+          "text": "| S5.06 记录首次体验与多读者成本 | 同cut定位问题/局部返工演示、图与text理解成本按实际N/场景记录；轮询退避/锁/构帧/布局/内存CPU与32客户端由真实输入测量，S6再组合。 | test_process_viewer_http.py/test_process_viewer_lifecycle.py及实际browser报告，完整O14/O15独立核/用户门，无窗口批准通道。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 17,
+          "text": "| S6.01 冻结实际候选源码/制品输入 | 核S0–S5实际输出/修正链，固定HEAD+全部未提交源码/锁/资产/测试/环境，创建全新staging；a5候选_version单源及元数据同步，不宣称已发布或调用release的旧commit当新源码。 | 新源码inventory可定位到每项测试/制品，旧a4/原FDP/全部未提交设计保留，生成物只到本次新目录。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.07",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 23,
+          "text": "| S6.07 独立产品验收与用户接受 | 固定实际源码/制品/环境/全部回执后交独立岗；每项义务已履行/未履行/后验保管逐条核，用户作技术接受，提交推送发布另行授权。 | O16–18、所有已承诺出口证据/差异/限界，维护者接U07评估触发/N/T与发布责任；未得接受不宣告整版已落地/终止。 |"
+        }
+      ],
+      "contract_pointer": "共同面§2 step receipt",
+      "content": "step_id/source_inventory/input_inventory/argv/environment/started_at/ended_at/exit_code/observations/artifacts/limits，原工具与模型报告分列，未提交字节逐件绑定",
+      "total_plan_interfaces": [
+        "IF11"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "E02",
+      "facet": "证据格式",
+      "source_locations": [
+        {
+          "slice": "S1",
+          "step": "S1.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+          "line": 20,
+          "text": "| S1.04 构造依赖闭合读取 | 实现GraphRead上下文/resolve/neighborhood/heads、显式cut、read前提/共享批/出生批最小历史前缀、grant裁剪/coverage/游标和预算。 | 矛盾显式头拒绝、内部不追最新、缺历史/分叉/扇出/深度超限、单Ref局部认证与完整历史声明分开。 |"
+        },
+        {
+          "slice": "S2",
+          "step": "S2.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 22,
+          "text": "| S2.06 联动公开消费者和移除旧调度入口 | Workshop/CLI/schema/packet3/receipt3/main skill与host/learning指引同新图；移除S0阶段未整合拒绝路径中的已实现任务入口和旧State调用，不留old协议别名。 | CLI/Python/next/inspect/历史回执同cut；完整原文/大文档预算；旧接口/旧store显式拒绝，现有未变行为反例继续。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S3",
+          "step": "S3.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 18,
+          "text": "| S3.02 冻结来源文档和验证上下文 | _documents/_runtime从单一已核源cut形成历史和单列当前assessment，生成固定source文档和声明关系；内部证明不披露未授权域/源未来史。 | 缺史/错scope/认证块损坏/跨范围内部正文、捕获后源再变、局部认证vs全审分别验。 |"
+        },
+        {
+          "slice": "S4",
+          "step": "S4.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+          "line": 20,
+          "text": "| S4.04 统一检索/身份卡/资产读取 | _search从GraphRead已核cut建立可丢弃投影；所有新选择同selectable函数，历史固定材料保持可读；identity区分当前经验和task已固定来源。 | 删/损搜索投影不可改变质量/选择，分数不代用户指示；prepared真实E5若受影响记录实际推理，未运行不得宣称。 |"
+        },
+        {
+          "slice": "S5",
+          "step": "S5.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 17,
+          "text": "| S5.01 接GraphRead帧/文本/HTTP白名单 | _viewer和CLI新增MC路由/view/graph/identity，固定cut/coverage/历史与当前assessment/ETag，node/edge页/原文认证读取；无库读不初始化。 | 相同cut图/text/CLI一致、错游标/换grant/缺图/陈旧显示明确；无任意SQL/path/upload/业务写。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 18,
+          "text": "| S6.02 全量语义与架构扩展复验 | 按plan-traceability R/T/X/K/F/G逐项取得真实接口结果；X01描述kind如需局部命令如实计成本，X02–06实际扩展/删除审查，无平行ready/SQL/关系/State或移文件规避。 | 原例与修复反例同测，18输出未漏/无额外未锚产物；缺观测不靠ID计数或旧模型补绿。 |"
+        }
+      ],
+      "contract_pointer": "RC2 PublicCut/Frame/Coverage/Integrity/Assessment",
+      "content": "同cut+query+grant+格式分页；birth-only/局部/完整必需历史不混，当前registry/Library/file观察身份独立于固定帧",
+      "total_plan_interfaces": [
+        "IF03",
+        "IF07"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "E03",
+      "facet": "证据格式",
+      "source_locations": [
+        {
+          "slice": "S3",
+          "step": "S3.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 17,
+          "text": "| S3.01 先接共享PackageCodec/Library质量底座 | _library用MC package2/bundle2/profile1及typed evidence生成同图Package/来源/验证/必要质量事实；唯一codec核字节和关系，保留同规范值身份，不建临时资产格式。 | 错typed refs/owner/字节/ID/unknown字段、candidate未验证不能采用、同包不同发生不改值ref；禁止旧asset_events写。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S4",
+          "step": "S4.05",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+          "line": 21,
+          "text": "| S4.05 实现安全外部编解码/分享 | 落实MC4§5：本地证据显式转发送者声明，原包/传输包/本地候选身份分列；原内容/evidence id不变、转换重算hash、本地base/version独立构造、重复import映射原子去重；默认不带Task/附件/私人profile/凭据并逐字段核隐私，未转换foreign local拒绝。 | 本地证据包真实导出/跨新home导入为external不可本地核验、内容/条目身份保持而包hash差异显式；本地验证/采用/激活独立；重复/并发import与base变化不重置质量，篡摘要/私有provenance/越权来源/超限应拒绝；分享/退役/备份/删除分开。 |"
+        },
+        {
+          "slice": "S4",
+          "step": "S4.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+          "line": 22,
+          "text": "| S4.06 交完整资产闭环回归 | test_process_library.py/test_process_identity.py及S2创建/学习全链回测，S4实际源/包/选择/激活/历史证据独立核后呈用户。 | O13、X05/F05/F06与T09/T11/T13，任何非空创建未验不得沿用S2空库绿灯。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.05",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 21,
+          "text": "| S6.05 构建并隔离核三制品 | 用现有build --no-isolation在新outdir产wheel/sdist，dev/package_skill.py补显式--out新文件/拒覆盖，skill ZIP按当前规范目录；fresh环境和copied布局/实际skills CLI验证。 | wheel/sdist/ZIP源码/静态JS/全部通知/依赖/资源均与本次inventory相符；dev/check_installation.py按现有--node/--skills-cli/--python/--source/--out实际工具，缺渠道证据阻相应声称。 |"
+        }
+      ],
+      "contract_pointer": "MC4§5 bundle2/package2/profile1",
+      "content": "本地证据显式转发送者声明，原/传输/bundle/本地候选身份分列；本地base/version与transport映射幂等，不继承质量/激活",
+      "total_plan_interfaces": [
+        "IF05",
+        "IF06",
+        "IF11"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "E04",
+      "facet": "证据格式",
+      "source_locations": [
+        {
+          "slice": "S1",
+          "step": "S1.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+          "line": 22,
+          "text": "| S1.06 接管理备份恢复 | _maintenance format2固定管理cut/Commit/内容/文件清单，主cut后文档备份，恢复新目录/restore.pending，保留所有参与闭包；不把viewer派生资源加入。 | 跨范围一参与历史缺失/分叉/丢blob/错文件/中断拒绝；无外锚回滚检测限界明示，S6做全链再验。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S6",
+          "step": "S6.03",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 19,
+          "text": "| S6.03 组合资源和故障/恢复 | 新增dev/check_process_integration.py，以11参数+继承+HTTP同时测最大可接受Plan/source+child/资产应用/全历史/32clients，注入事务/记录/进程故障并backup/restore。 | 逐项和组合应红必红，Observation后失败未决不重做，缺参与者/分叉/丢边Review/档案根拒绝；实际墙钟/worker/退出与资源测量，不冒称断电已测。 |"
+        }
+      ],
+      "contract_pointer": "MC4§2 backup manifest2",
+      "content": "恢复消费者同manifest键/cut/Commit及content/doc根清单；旧format拒绝，新目录/restore.pending，不扩到viewer运行资源",
+      "total_plan_interfaces": [
+        "IF10"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "E05",
+      "facet": "证据格式",
+      "source_locations": [
+        {
+          "slice": "S0",
+          "step": "S0.05",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+          "line": 21,
+          "text": "| S0.05 核定外部浏览器测试供应 | 只读核显式BROWSER_TEST_PYTHON的Playwright1.61.0、pyee/greenlet闭包及官方发行/许可；获准后以新PLAYWRIGHT_BROWSERS_PATH执行官方install chromium --only-shell，不用--with-deps/不改全局；留headless-shell1228版本/字节/许可证/资源。 | 工具或浏览器不可得/OS库缺失则停相应验证，不伪造支持。下载/安装只在执行授权明确覆盖后，当前不执行。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S5",
+          "step": "S5.05",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 21,
+          "text": "| S5.05 运行真实浏览器和HTTP攻击夹具 | 新增dev/check_process_viewer.py及私有参数传递的browser helper，以获准BROWSER_TEST_PYTHON/固定headless-shell执行真实DOM/CSP/fragment/请求；运行包test_process_viewer_http.py覆盖原始HTTP。 | 实际浏览器版本/源码/页面/结果、无秘密输出、Host-Origin/坏请求/短响应/断线/重启/fallback；受限无权限只text且对应真实项未验，不能默认通过。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.03",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 19,
+          "text": "| S6.03 组合资源和故障/恢复 | 新增dev/check_process_integration.py，以11参数+继承+HTTP同时测最大可接受Plan/source+child/资产应用/全历史/32clients，注入事务/记录/进程故障并backup/restore。 | 逐项和组合应红必红，Observation后失败未决不重做，缺参与者/分叉/丢边Review/档案根拒绝；实际墙钟/worker/退出与资源测量，不冒称断电已测。 |"
+        }
+      ],
+      "contract_pointer": "TT1 viewer/integration exit0/1/2",
+      "content": "工具/真实browser/source/cut与用例status可定位，私有stdin/0600配置，无HAR/trace/token回显；缺S5必需报告=不完整，不整体exit0",
+      "total_plan_interfaces": [
+        "IF08",
+        "IF09",
+        "IF11"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "E06",
+      "facet": "证据格式",
+      "source_locations": [
+        {
+          "slice": "S2",
+          "step": "S2.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 22,
+          "text": "| S2.06 联动公开消费者和移除旧调度入口 | Workshop/CLI/schema/packet3/receipt3/main skill与host/learning指引同新图；移除S0阶段未整合拒绝路径中的已实现任务入口和旧State调用，不留old协议别名。 | CLI/Python/next/inspect/历史回执同cut；完整原文/大文档预算；旧接口/旧store显式拒绝，现有未变行为反例继续。 |"
+        },
+        {
+          "slice": "S5",
+          "step": "S5.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 17,
+          "text": "| S5.01 接GraphRead帧/文本/HTTP白名单 | _viewer和CLI新增MC路由/view/graph/identity，固定cut/coverage/历史与当前assessment/ETag，node/edge页/原文认证读取；无库读不初始化。 | 相同cut图/text/CLI一致、错游标/换grant/缺图/陈旧显示明确；无任意SQL/path/upload/业务写。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S6",
+          "step": "S6.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 20,
+          "text": "| S6.04 执行规范测试链 | CANDIDATE_PYTHON -B dev/check.py及owner全部测试、locks/vendor/metadata/notes、Ruff/mypy/skill检查；适用真实E5/recovery/browser与已声明平台/宿主分别记证据。 | 任何失败分设计/实现/环境保留，不能降级检查/跳hooks/删除反例；不同环境不默认等价。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 22,
+          "text": "| S6.06 更新现行事实文档和范围 | 联动双语README/SKILL/references/architecture/operation/schema与support事实；列原生宿主/平台/真实用户/长期N/T的实际范围，不把未验新增UI能力或老a4证据泛化成支持。 | 版本/命令/归档/恢复与指南消费者对账；旧报告/发布记录保持历史，外部方法/环境不是运行依赖。 |"
+        }
+      ],
+      "contract_pointer": "RC2 + metadata/版本单源",
+      "content": "schema/packet/receipt/历史/文档格式一致；当前产品版本仍a4，a5候选只由S6单源同步，不修改旧发布证据",
+      "total_plan_interfaces": [
+        "IF07",
+        "IF11"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "N01",
+      "facet": "命名",
+      "source_locations": [
+        {
+          "slice": "S0",
+          "step": "S0.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+          "line": 18,
+          "text": "| S0.02 落实MC类型/封闭定义/契约版本 | 在_graph与_contracts落实MC4联合Ref/Owner/Commit、26kind及role/slot/command字段（含reconciler独立blob根/恢复目标及传输来源），协议12/packet3/receipt3；将未整合业务入口明确not_ready且不创建旧事实库。store11与schema在S1同时落；不先把旧schema标成11。 | 未知字段/模型/角色、bool-int、重复键/NaN/UTF8/批内键正反解析；schema/入口版本对账。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S1",
+          "step": "S1.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+          "line": 18,
+          "text": "| S1.02 实现封存与精确Ref | _graph按MC排序/hash/local-key封存；同正文nonce区分发生；校全部Record/Relation实体、anchor新生、kind/owner/writer和value/blob关系。 | 真实提交与跨批解析：局部互引、错store/digest/key、未来Ref、旧anchor补边、重复本地键/未知定义整批拒绝。 |"
+        },
+        {
+          "slice": "S2",
+          "step": "S2.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 20,
+          "text": "| S2.04 接通所有work与冻结合同 | Capability.admission、所有request/invoke/check/publish/review/prepare-delivery/complete同expected_context/ready；先落Call再效果，Observation/report取原Call；按MC4固定writer.reconciler独立合同/operation和恢复Call.reconciles、原上下文及精确最终证明。 | 初次/复合每入口、context仅read/no formal output、closed不新Call；效果前失败与效果后Observation失败、晚到/unknown/reconciler均不盲重做；同名合同漂移/错Task/错目标/模型伪证明/错误输出多重集/closed恢复/新头重贴来源应拒绝，未ready精确恢复与final=false保留原未知须真测。 |"
+        },
+        {
+          "slice": "S3",
+          "step": "S3.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 17,
+          "text": "| S3.01 先接共享PackageCodec/Library质量底座 | _library用MC package2/bundle2/profile1及typed evidence生成同图Package/来源/验证/必要质量事实；唯一codec核字节和关系，保留同规范值身份，不建临时资产格式。 | 错typed refs/owner/字节/ID/unknown字段、candidate未验证不能采用、同包不同发生不改值ref；禁止旧asset_events写。 |"
+        },
+        {
+          "slice": "S4",
+          "step": "S4.05",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+          "line": 21,
+          "text": "| S4.05 实现安全外部编解码/分享 | 落实MC4§5：本地证据显式转发送者声明，原包/传输包/本地候选身份分列；原内容/evidence id不变、转换重算hash、本地base/version独立构造、重复import映射原子去重；默认不带Task/附件/私人profile/凭据并逐字段核隐私，未转换foreign local拒绝。 | 本地证据包真实导出/跨新home导入为external不可本地核验、内容/条目身份保持而包hash差异显式；本地验证/采用/激活独立；重复/并发import与base变化不重置质量，篡摘要/私有provenance/越权来源/超限应拒绝；分享/退役/备份/删除分开。 |"
+        },
+        {
+          "slice": "S5",
+          "step": "S5.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 17,
+          "text": "| S5.01 接GraphRead帧/文本/HTTP白名单 | _viewer和CLI新增MC路由/view/graph/identity，固定cut/coverage/历史与当前assessment/ETag，node/edge页/原文认证读取；无库读不初始化。 | 相同cut图/text/CLI一致、错游标/换grant/缺图/陈旧显示明确；无任意SQL/path/upload/业务写。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 18,
+          "text": "| S6.02 全量语义与架构扩展复验 | 按plan-traceability R/T/X/K/F/G逐项取得真实接口结果；X01描述kind如需局部命令如实计成本，X02–06实际扩展/删除审查，无平行ready/SQL/关系/State或移文件规避。 | 原例与修复反例同测，18输出未漏/无额外未锚产物；缺观测不靠ID计数或旧模型补绿。 |"
+        }
+      ],
+      "contract_pointer": "MC4§2/domain-fields",
+      "content": "Owner/RecordRef/localRef/slot/Role与值H分开；type/字段/模型未知拒绝，不从普通文本猜关系/内容读权",
+      "total_plan_interfaces": [
+        "IF01",
+        "IF02"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "N02",
+      "facet": "命名",
+      "source_locations": [
+        {
+          "slice": "S2",
+          "step": "S2.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 18,
+          "text": "| S2.02 实现Plan与局部修订 | 按命令表实现plan/patch和Intent复用/Plan-local AND DAG，expected_agreement/base_plan、显式revises拓扑映射/完整新Plan/原文呈现，超限整批拒绝。 | 最大256成员/4096边组合、环/错owner/重key/假复用、只改B、同Intent前置变/旧Call不转移。 |"
+        },
+        {
+          "slice": "S2",
+          "step": "S2.05",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 21,
+          "text": "| S2.05 统一正式目标/交付/关闭 | 保留content/member/collection值精度和grounded Review的独立snapshot值/发生、checker身份、Agreement修订序号/producer/旧失败处置，交付计划不同于IntentPlan；outcome提交和BagIt导出分开，关闭后合法晚到仍显现。 | 同C在不同snapshot的Review分别绑定、model-vs-tool/换checker/错Agreement拒绝，同值不同来源/同快照重复发布不抹失败，partial/failed/cancelled无假Plan批准，complete加新旧条件，export失败deliver恢复。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S3",
+          "step": "S3.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 20,
+          "text": "| S3.04 统一机械问题与普通诊断 | _presentation/TaskView仅派生确定问题/依据，诊断仍普通Call/模型报告；查看/解释不产生根因或解决事实，responds_to不解除失败。 | 无关联/错误目标/模型猜测/老失败/拒绝权限调查；同cut文本/图问题来源一致，不新建issue状态表。 |"
+        },
+        {
+          "slice": "S4",
+          "step": "S4.03",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+          "line": 19,
+          "text": "| S4.03 接通并回验S2非空创建 | Task.created在同准入里固定有效选择/本地激活/条目来源，仅read Library不推进源流；历史created不随后来的选择变化重算。 | 真实非空Package到新任务skip/require、冲突/停用/撤销/新版本/import/重import相同值；同id事实不伪造新用户决定。 |"
+        },
+        {
+          "slice": "S5",
+          "step": "S5.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 20,
+          "text": "| S5.04 安装本地固定图前端 | viewer_static固定Cytoscape原件与完整通知，原文安全textContent/canvas，Plan只取其anchor依赖，一般图有环；内置布局不代业务和完成判定。 | 恶意HTML/URL/标签/模型文本、strict CSP不加unsafe-eval、Function后备触发则保留失败回技术门；分页/范围明确，不拉全home。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 18,
+          "text": "| S6.02 全量语义与架构扩展复验 | 按plan-traceability R/T/X/K/F/G逐项取得真实接口结果；X01描述kind如需局部命令如实计成本，X02–06实际扩展/删除审查，无平行ready/SQL/关系/State或移文件规避。 | 原例与修复反例同测，18输出未漏/无额外未锚产物；缺观测不靠ID计数或旧模型补绿。 |"
+        }
+      ],
+      "contract_pointer": "MC4§4 + 原P3 definitions",
+      "content": "意图Plan/Intent不同于delivery.plan，工作关联不赋步骤status/调度；Review值target与snapshot发生/精确Agreement分列",
+      "total_plan_interfaces": [
+        "IF04"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "N03",
+      "facet": "命名",
+      "source_locations": [
+        {
+          "slice": "S0",
+          "step": "S0.03",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+          "line": 19,
+          "text": "| S0.03 统一预算与测试/文档门接线 | 将P3批准11值和MC viewer/http值转入_limits唯一实现，声明单位和消费点；_graph入core_files，owner测试归既有面。实现可复用B-IN加载清单/回执/冻结覆盖检查及B-PL规范节号存在性检查；新dev helper加入mypy.files/owner测试，公开普通检查不得硬依赖私有方法源。 | 每预算有消费点及超限反例；缺角色回执/漏模板/清单外回执/不存在节号应红；语义充分性仍独立人工。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S1",
+          "step": "S1.07",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+          "line": 23,
+          "text": "| S1.07 交机制组件证据 | 增加test_process_graph.py/test_process_graph_read.py及恢复组件反例，固定源/输入/实际工具后独立复核/用户组件门。 | O04–06和G01/G02、K1/K2/K8原证据；S1不称完整任务产品可用，S1/S2同分支。 |"
+        },
+        {
+          "slice": "S2",
+          "step": "S2.07",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 23,
+          "text": "| S2.07 验证S2与Library接口边界 | 真实空Library图验证正常创建+默认确认，保留MC冻结的LibraryView消费接口；不伪造空返回，不先称非空资产/常设应用已验，留S4/S6回测。 | test_process_plan.py/test_process_interaction.py/test_process_work.py与现有admission/reconciliation/delivery/receipt/CLI回归，独立核后呈S2用户门。 |"
+        },
+        {
+          "slice": "S3",
+          "step": "S3.05",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 21,
+          "text": "| S3.05 接来源供学习真实入口 | 用已有runtime公开命令从任务纠正/结果到source+child/candidate，Package验证任务可创建；S4补完选择/激活与完整采用后再回测，不包装成现已全链可用。 | test_process_learning.py/test_process_diagnosis.py/test_process_package.py及既有library/文档/恢复组件，固定证据独立核/用户门。 |"
+        },
+        {
+          "slice": "S4",
+          "step": "S4.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+          "line": 22,
+          "text": "| S4.06 交完整资产闭环回归 | test_process_library.py/test_process_identity.py及S2创建/学习全链回测，S4实际源/包/选择/激活/历史证据独立核后呈用户。 | O13、X05/F05/F06与T09/T11/T13，任何非空创建未验不得沿用S2空库绿灯。 |"
+        },
+        {
+          "slice": "S5",
+          "step": "S5.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 22,
+          "text": "| S5.06 记录首次体验与多读者成本 | 同cut定位问题/局部返工演示、图与text理解成本按实际N/场景记录；轮询退避/锁/构帧/布局/内存CPU与32客户端由真实输入测量，S6再组合。 | test_process_viewer_http.py/test_process_viewer_lifecycle.py及实际browser报告，完整O14/O15独立核/用户门，无窗口批准通道。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.07",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 23,
+          "text": "| S6.07 独立产品验收与用户接受 | 固定实际源码/制品/环境/全部回执后交独立岗；每项义务已履行/未履行/后验保管逐条核，用户作技术接受，提交推送发布另行授权。 | O16–18、所有已承诺出口证据/差异/限界，维护者接U07评估触发/N/T与发布责任；未得接受不宣告整版已落地/终止。 |"
+        }
+      ],
+      "contract_pointer": "冻结O01–18/index/步骤ID",
+      "content": "输出ID/owner/步骤不增删换名；本清单逐条承接另列18行，数量不能代语义",
+      "total_plan_interfaces": [
+        "IF11"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "N04",
+      "facet": "命名",
+      "source_locations": [
+        {
+          "slice": "S0",
+          "step": "S0.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+          "line": 22,
+          "text": "| S0.06 准备候选env并核合同行为 | 按README原流程在新env安装已审hash runtime/delivery/search和requirements-dev.lock，--no-deps --no-build-isolation editable本工作区；不更新全局pip。创建test_process_contracts.py及dev/tests/test_process_workflow.py。 | 运行两owner目标测试、Ruff/mypy及lock/metadata --check；not_ready的中间组件不称完整产品。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S1",
+          "step": "S1.07",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+          "line": 23,
+          "text": "| S1.07 交机制组件证据 | 增加test_process_graph.py/test_process_graph_read.py及恢复组件反例，固定源/输入/实际工具后独立复核/用户组件门。 | O04–06和G01/G02、K1/K2/K8原证据；S1不称完整任务产品可用，S1/S2同分支。 |"
+        },
+        {
+          "slice": "S2",
+          "step": "S2.07",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 23,
+          "text": "| S2.07 验证S2与Library接口边界 | 真实空Library图验证正常创建+默认确认，保留MC冻结的LibraryView消费接口；不伪造空返回，不先称非空资产/常设应用已验，留S4/S6回测。 | test_process_plan.py/test_process_interaction.py/test_process_work.py与现有admission/reconciliation/delivery/receipt/CLI回归，独立核后呈S2用户门。 |"
+        },
+        {
+          "slice": "S3",
+          "step": "S3.05",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 21,
+          "text": "| S3.05 接来源供学习真实入口 | 用已有runtime公开命令从任务纠正/结果到source+child/candidate，Package验证任务可创建；S4补完选择/激活与完整采用后再回测，不包装成现已全链可用。 | test_process_learning.py/test_process_diagnosis.py/test_process_package.py及既有library/文档/恢复组件，固定证据独立核/用户门。 |"
+        },
+        {
+          "slice": "S4",
+          "step": "S4.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+          "line": 22,
+          "text": "| S4.06 交完整资产闭环回归 | test_process_library.py/test_process_identity.py及S2创建/学习全链回测，S4实际源/包/选择/激活/历史证据独立核后呈用户。 | O13、X05/F05/F06与T09/T11/T13，任何非空创建未验不得沿用S2空库绿灯。 |"
+        },
+        {
+          "slice": "S5",
+          "step": "S5.05",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 21,
+          "text": "| S5.05 运行真实浏览器和HTTP攻击夹具 | 新增dev/check_process_viewer.py及私有参数传递的browser helper，以获准BROWSER_TEST_PYTHON/固定headless-shell执行真实DOM/CSP/fragment/请求；运行包test_process_viewer_http.py覆盖原始HTTP。 | 实际浏览器版本/源码/页面/结果、无秘密输出、Host-Origin/坏请求/短响应/断线/重启/fallback；受限无权限只text且对应真实项未验，不能默认通过。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 20,
+          "text": "| S6.04 执行规范测试链 | CANDIDATE_PYTHON -B dev/check.py及owner全部测试、locks/vendor/metadata/notes、Ruff/mypy/skill检查；适用真实E5/recovery/browser与已声明平台/宿主分别记证据。 | 任何失败分设计/实现/环境保留，不能降级检查/跳hooks/删除反例；不同环境不默认等价。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.05",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 21,
+          "text": "| S6.05 构建并隔离核三制品 | 用现有build --no-isolation在新outdir产wheel/sdist，dev/package_skill.py补显式--out新文件/拒覆盖，skill ZIP按当前规范目录；fresh环境和copied布局/实际skills CLI验证。 | wheel/sdist/ZIP源码/静态JS/全部通知/依赖/资源均与本次inventory相符；dev/check_installation.py按现有--node/--skills-cli/--python/--source/--out实际工具，缺渠道证据阻相应声称。 |"
+        }
+      ],
+      "contract_pointer": "TT1/共同面§2",
+      "content": "CANDIDATE_PYTHON/新home/cache/out与两个owner测试面一致；新增helper/--out新文件适配在所属片实现，不假称现有CLI已有新行为",
+      "total_plan_interfaces": [
+        "IF11"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "X01",
+      "facet": "跨片引用",
+      "source_locations": [
+        {
+          "slice": "S0",
+          "step": "S0.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+          "line": 18,
+          "text": "| S0.02 落实MC类型/封闭定义/契约版本 | 在_graph与_contracts落实MC4联合Ref/Owner/Commit、26kind及role/slot/command字段（含reconciler独立blob根/恢复目标及传输来源），协议12/packet3/receipt3；将未整合业务入口明确not_ready且不创建旧事实库。store11与schema在S1同时落；不先把旧schema标成11。 | 未知字段/模型/角色、bool-int、重复键/NaN/UTF8/批内键正反解析；schema/入口版本对账。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S1",
+          "step": "S1.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+          "line": 18,
+          "text": "| S1.02 实现封存与精确Ref | _graph按MC排序/hash/local-key封存；同正文nonce区分发生；校全部Record/Relation实体、anchor新生、kind/owner/writer和value/blob关系。 | 真实提交与跨批解析：局部互引、错store/digest/key、未来Ref、旧anchor补边、重复本地键/未知定义整批拒绝。 |"
+        },
+        {
+          "slice": "S1",
+          "step": "S1.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+          "line": 22,
+          "text": "| S1.06 接管理备份恢复 | _maintenance format2固定管理cut/Commit/内容/文件清单，主cut后文档备份，恢复新目录/restore.pending，保留所有参与闭包；不把viewer派生资源加入。 | 跨范围一参与历史缺失/分叉/丢blob/错文件/中断拒绝；无外锚回滚检测限界明示，S6做全链再验。 |"
+        },
+        {
+          "slice": "S2",
+          "step": "S2.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 20,
+          "text": "| S2.04 接通所有work与冻结合同 | Capability.admission、所有request/invoke/check/publish/review/prepare-delivery/complete同expected_context/ready；先落Call再效果，Observation/report取原Call；按MC4固定writer.reconciler独立合同/operation和恢复Call.reconciles、原上下文及精确最终证明。 | 初次/复合每入口、context仅read/no formal output、closed不新Call；效果前失败与效果后Observation失败、晚到/unknown/reconciler均不盲重做；同名合同漂移/错Task/错目标/模型伪证明/错误输出多重集/closed恢复/新头重贴来源应拒绝，未ready精确恢复与final=false保留原未知须真测。 |"
+        },
+        {
+          "slice": "S3",
+          "step": "S3.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 18,
+          "text": "| S3.02 冻结来源文档和验证上下文 | _documents/_runtime从单一已核源cut形成历史和单列当前assessment，生成固定source文档和声明关系；内部证明不披露未授权域/源未来史。 | 缺史/错scope/认证块损坏/跨范围内部正文、捕获后源再变、局部认证vs全审分别验。 |"
+        },
+        {
+          "slice": "S4",
+          "step": "S4.05",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+          "line": 21,
+          "text": "| S4.05 实现安全外部编解码/分享 | 落实MC4§5：本地证据显式转发送者声明，原包/传输包/本地候选身份分列；原内容/evidence id不变、转换重算hash、本地base/version独立构造、重复import映射原子去重；默认不带Task/附件/私人profile/凭据并逐字段核隐私，未转换foreign local拒绝。 | 本地证据包真实导出/跨新home导入为external不可本地核验、内容/条目身份保持而包hash差异显式；本地验证/采用/激活独立；重复/并发import与base变化不重置质量，篡摘要/私有provenance/越权来源/超限应拒绝；分享/退役/备份/删除分开。 |"
+        },
+        {
+          "slice": "S5",
+          "step": "S5.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 17,
+          "text": "| S5.01 接GraphRead帧/文本/HTTP白名单 | _viewer和CLI新增MC路由/view/graph/identity，固定cut/coverage/历史与当前assessment/ETag，node/edge页/原文认证读取；无库读不初始化。 | 相同cut图/text/CLI一致、错游标/换grant/缺图/陈旧显示明确；无任意SQL/path/upload/业务写。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.03",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 19,
+          "text": "| S6.03 组合资源和故障/恢复 | 新增dev/check_process_integration.py，以11参数+继承+HTTP同时测最大可接受Plan/source+child/资产应用/全历史/32clients，注入事务/记录/进程故障并backup/restore。 | 逐项和组合应红必红，Observation后失败未决不重做，缺参与者/分叉/丢边Review/档案根拒绝；实际墙钟/worker/退出与资源测量，不冒称断电已测。 |"
+        }
+      ],
+      "contract_pointer": "domain-fields blob_fields/authenticated_document_fields",
+      "content": "reconciler.contract_ref、InputCodec根、snapshot/ref、import_source.bundle_ref与source.document按登记类别核；无泛用hash扫描/知H即授权",
+      "total_plan_interfaces": [
+        "IF01",
+        "IF03",
+        "IF05",
+        "IF10"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "X02",
+      "facet": "跨片引用",
+      "source_locations": [
+        {
+          "slice": "S2",
+          "step": "S2.03",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 19,
+          "text": "| S2.03 实现用户输入/问题/确认控制 | InputCodec保留完整规范输入与typed图角色，answer的context/decision、task/brief目标、epoch、幂等；ask open/replace/withdraw按原问题，混合context+task控制同批。 | 无pending主动纠正、有pending不清除、历史晚答、旧目标/旧epoch、task同一但Agreement或Plan已变、mixed控制不得贴新头、新id同文/同id异输入、require后旧确认及无Plan task控制均有真实submit反例。 |"
+        },
+        {
+          "slice": "S2",
+          "step": "S2.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 20,
+          "text": "| S2.04 接通所有work与冻结合同 | Capability.admission、所有request/invoke/check/publish/review/prepare-delivery/complete同expected_context/ready；先落Call再效果，Observation/report取原Call；按MC4固定writer.reconciler独立合同/operation和恢复Call.reconciles、原上下文及精确最终证明。 | 初次/复合每入口、context仅read/no formal output、closed不新Call；效果前失败与效果后Observation失败、晚到/unknown/reconciler均不盲重做；同名合同漂移/错Task/错目标/模型伪证明/错误输出多重集/closed恢复/新头重贴来源应拒绝，未ready精确恢复与final=false保留原未知须真测。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S3",
+          "step": "S3.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 20,
+          "text": "| S3.04 统一机械问题与普通诊断 | _presentation/TaskView仅派生确定问题/依据，诊断仍普通Call/模型报告；查看/解释不产生根因或解决事实，responds_to不解除失败。 | 无关联/错误目标/模型猜测/老失败/拒绝权限调查；同cut文本/图问题来源一致，不新建issue状态表。 |"
+        },
+        {
+          "slice": "S4",
+          "step": "S4.03",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+          "line": 19,
+          "text": "| S4.03 接通并回验S2非空创建 | Task.created在同准入里固定有效选择/本地激活/条目来源，仅read Library不推进源流；历史created不随后来的选择变化重算。 | 真实非空Package到新任务skip/require、冲突/停用/撤销/新版本/import/重import相同值；同id事实不伪造新用户决定。 |"
+        },
+        {
+          "slice": "S5",
+          "step": "S5.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 20,
+          "text": "| S5.04 安装本地固定图前端 | viewer_static固定Cytoscape原件与完整通知，原文安全textContent/canvas，Plan只取其anchor依赖，一般图有环；内置布局不代业务和完成判定。 | 恶意HTML/URL/标签/模型文本、strict CSP不加unsafe-eval、Function后备触发则保留失败回技术门；分页/范围明确，不拉全home。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 18,
+          "text": "| S6.02 全量语义与架构扩展复验 | 按plan-traceability R/T/X/K/F/G逐项取得真实接口结果；X01描述kind如需局部命令如实计成本，X02–06实际扩展/删除审查，无平行ready/SQL/关系/State或移文件规避。 | 原例与修复反例同测，18输出未漏/无额外未锚产物；缺观测不靠ID计数或旧模型补绿。 |"
+        }
+      ],
+      "contract_pointer": "MC4§4 control/recovery",
+      "content": "所有new work同expected_context/ready；task target含旧Agreement/Plan/epoch且mixed先核旧态；精确恢复例外绑定原writer，不造新work或用户批准",
+      "total_plan_interfaces": [
+        "IF04",
+        "IF06"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "X03",
+      "facet": "跨片引用",
+      "source_locations": [
+        {
+          "slice": "S1",
+          "step": "S1.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+          "line": 20,
+          "text": "| S1.04 构造依赖闭合读取 | 实现GraphRead上下文/resolve/neighborhood/heads、显式cut、read前提/共享批/出生批最小历史前缀、grant裁剪/coverage/游标和预算。 | 矛盾显式头拒绝、内部不追最新、缺历史/分叉/扇出/深度超限、单Ref局部认证与完整历史声明分开。 |"
+        },
+        {
+          "slice": "S3",
+          "step": "S3.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 18,
+          "text": "| S3.02 冻结来源文档和验证上下文 | _documents/_runtime从单一已核源cut形成历史和单列当前assessment，生成固定source文档和声明关系；内部证明不披露未授权域/源未来史。 | 缺史/错scope/认证块损坏/跨范围内部正文、捕获后源再变、局部认证vs全审分别验。 |"
+        },
+        {
+          "slice": "S3",
+          "step": "S3.03",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 19,
+          "text": "| S3.03 原子学习决定与child | learn/learning_task/validation_task只在合适原生命周期入口构造跨范围Commit，固定实际read前提，不推进read-only源流；文档先存孤儿可容忍但主源决定/child不半提交。 | 各主库写点/COMMIT失败、源并发变化、参与范围缺失；maintain/defer/no_change、child仍同Plan/确认/新work准入。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S4",
+          "step": "S4.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+          "line": 22,
+          "text": "| S4.06 交完整资产闭环回归 | test_process_library.py/test_process_identity.py及S2创建/学习全链回测，S4实际源/包/选择/激活/历史证据独立核后呈用户。 | O13、X05/F05/F06与T09/T11/T13，任何非空创建未验不得沿用S2空库绿灯。 |"
+        },
+        {
+          "slice": "S5",
+          "step": "S5.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 17,
+          "text": "| S5.01 接GraphRead帧/文本/HTTP白名单 | _viewer和CLI新增MC路由/view/graph/identity，固定cut/coverage/历史与当前assessment/ETag，node/edge页/原文认证读取；无库读不初始化。 | 相同cut图/text/CLI一致、错游标/换grant/缺图/陈旧显示明确；无任意SQL/path/upload/业务写。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.03",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 19,
+          "text": "| S6.03 组合资源和故障/恢复 | 新增dev/check_process_integration.py，以11参数+继承+HTTP同时测最大可接受Plan/source+child/资产应用/全历史/32clients，注入事务/记录/进程故障并backup/restore。 | 逐项和组合应红必红，Observation后失败未决不重做，缺参与者/分叉/丢边Review/档案根拒绝；实际墙钟/worker/退出与资源测量，不冒称断电已测。 |"
+        }
+      ],
+      "contract_pointer": "RC2/CapturedCut/source捕获",
+      "content": "内部闭包可核私有出生批但public只授权heads+opaque proof；child只持固定source文档，不得读源Task未来；备份用管理grant另入口",
+      "total_plan_interfaces": [
+        "IF03",
+        "IF05",
+        "IF10"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "X04",
+      "facet": "跨片引用",
+      "source_locations": [
+        {
+          "slice": "S2",
+          "step": "S2.05",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 21,
+          "text": "| S2.05 统一正式目标/交付/关闭 | 保留content/member/collection值精度和grounded Review的独立snapshot值/发生、checker身份、Agreement修订序号/producer/旧失败处置，交付计划不同于IntentPlan；outcome提交和BagIt导出分开，关闭后合法晚到仍显现。 | 同C在不同snapshot的Review分别绑定、model-vs-tool/换checker/错Agreement拒绝，同值不同来源/同快照重复发布不抹失败，partial/failed/cancelled无假Plan批准，complete加新旧条件，export失败deliver恢复。 |"
+        },
+        {
+          "slice": "S2",
+          "step": "S2.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 22,
+          "text": "| S2.06 联动公开消费者和移除旧调度入口 | Workshop/CLI/schema/packet3/receipt3/main skill与host/learning指引同新图；移除S0阶段未整合拒绝路径中的已实现任务入口和旧State调用，不留old协议别名。 | CLI/Python/next/inspect/历史回执同cut；完整原文/大文档预算；旧接口/旧store显式拒绝，现有未变行为反例继续。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S3",
+          "step": "S3.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 18,
+          "text": "| S3.02 冻结来源文档和验证上下文 | _documents/_runtime从单一已核源cut形成历史和单列当前assessment，生成固定source文档和声明关系；内部证明不披露未授权域/源未来史。 | 缺史/错scope/认证块损坏/跨范围内部正文、捕获后源再变、局部认证vs全审分别验。 |"
+        },
+        {
+          "slice": "S5",
+          "step": "S5.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 17,
+          "text": "| S5.01 接GraphRead帧/文本/HTTP白名单 | _viewer和CLI新增MC路由/view/graph/identity，固定cut/coverage/历史与当前assessment/ETag，node/edge页/原文认证读取；无库读不初始化。 | 相同cut图/text/CLI一致、错游标/换grant/缺图/陈旧显示明确；无任意SQL/path/upload/业务写。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 22,
+          "text": "| S6.06 更新现行事实文档和范围 | 联动双语README/SKILL/references/architecture/operation/schema与support事实；列原生宿主/平台/真实用户/长期N/T的实际范围，不把未验新增UI能力或老a4证据泛化成支持。 | 版本/命令/归档/恢复与指南消费者对账；旧报告/发布记录保持历史，外部方法/环境不是运行依赖。 |"
+        }
+      ],
+      "contract_pointer": "MC4 Review / RC2 assessment",
+      "content": "历史Review snapshot/criterion/checker/Agreement不随当前注册/导出状态重写；source与viewer可显示独立当前评估身份",
+      "total_plan_interfaces": [
+        "IF04",
+        "IF07"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "X05",
+      "facet": "跨片引用",
+      "source_locations": [
+        {
+          "slice": "S1",
+          "step": "S1.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+          "line": 20,
+          "text": "| S1.04 构造依赖闭合读取 | 实现GraphRead上下文/resolve/neighborhood/heads、显式cut、read前提/共享批/出生批最小历史前缀、grant裁剪/coverage/游标和预算。 | 矛盾显式头拒绝、内部不追最新、缺历史/分叉/扇出/深度超限、单Ref局部认证与完整历史声明分开。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S2",
+          "step": "S2.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 22,
+          "text": "| S2.06 联动公开消费者和移除旧调度入口 | Workshop/CLI/schema/packet3/receipt3/main skill与host/learning指引同新图；移除S0阶段未整合拒绝路径中的已实现任务入口和旧State调用，不留old协议别名。 | CLI/Python/next/inspect/历史回执同cut；完整原文/大文档预算；旧接口/旧store显式拒绝，现有未变行为反例继续。 |"
+        },
+        {
+          "slice": "S5",
+          "step": "S5.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 17,
+          "text": "| S5.01 接GraphRead帧/文本/HTTP白名单 | _viewer和CLI新增MC路由/view/graph/identity，固定cut/coverage/历史与当前assessment/ETag，node/edge页/原文认证读取；无库读不初始化。 | 相同cut图/text/CLI一致、错游标/换grant/缺图/陈旧显示明确；无任意SQL/path/upload/业务写。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.02",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 18,
+          "text": "| S6.02 全量语义与架构扩展复验 | 按plan-traceability R/T/X/K/F/G逐项取得真实接口结果；X01描述kind如需局部命令如实计成本，X02–06实际扩展/删除审查，无平行ready/SQL/关系/State或移文件规避。 | 原例与修复反例同测，18输出未漏/无额外未锚产物；缺观测不靠ID计数或旧模型补绿。 |"
+        }
+      ],
+      "contract_pointer": "RC2 derived_cache / 原consumers§1.2",
+      "content": "纯GraphRead零写与展示适配器已有认证派生缓存分位；只在源核后写派生档案，不建主源/源档案，不跳源核/不改Task",
+      "total_plan_interfaces": [
+        "IF03",
+        "IF07"
+      ],
+      "comparison": "差异—非未决",
+      "difference_reason": "“只读内核读取”与“既有派生文档缓存”责任不同，RC2已明确，非可写第二State",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "D00",
+      "facet": "依赖声明",
+      "source_locations": [
+        {
+          "slice": "S0",
+          "step": "S0.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+          "line": 17,
+          "text": "| S0.01 固定工作基准与准备隔离执行面 | 保留现有未提交文件，记录HEAD/全源码字节/锁/已批输入；全片汇合且执行授权到位后才建立本工作分支及全新实验根/候选env，不改既有.venv或兄弟仓。 | 源/输入清单、分支和路径所有权原回执；任何未核现有目标拒绝。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S0",
+          "step": "S0.07",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+          "line": 23,
+          "text": "| S0.07 交S0组件回执 | 固定所有改动源、生成清单/锁/规格/新测试结果及未知面；由独立岗复核后呈用户组件门，之后S1才消费。 | O01–03与每步原工具绑定，无用户门不进S1；此组件门不是整版可用。 |"
+        }
+      ],
+      "contract_pointer": "七用户计划门 + 本汇合门 + 执行供应",
+      "content": "当前七片计划已批准；本汇合门和S0执行授权仍待用户。不得先执行S0求接口；此门只编制/独立核，不生成产品",
+      "total_plan_interfaces": [
+        "IF11"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "D01",
+      "facet": "依赖声明",
+      "source_locations": [
+        {
+          "slice": "S0",
+          "step": "S0.07",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+          "line": 23,
+          "text": "| S0.07 交S0组件回执 | 固定所有改动源、生成清单/锁/规格/新测试结果及未知面；由独立岗复核后呈用户组件门，之后S1才消费。 | O01–03与每步原工具绑定，无用户门不进S1；此组件门不是整版可用。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S1",
+          "step": "S1.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+          "line": 17,
+          "text": "| S1.01 替换事实schema并初始化新身份 | _store一次替换为store11 metadata/graph_commits及可重建owner/record/relation/head索引；保留内容/可靠事务，删除events/assets/asset_events权威写入接口，不迁移旧库。 | 新home仅新schema；旧10库/伪metadata/错model拒绝且旧文件字节不改。 |"
+        }
+      ],
+      "contract_pointer": "slice-index execution_dependencies + 片§1/5",
+      "content": "前片实际组件产出/独立复核/用户门后才消费；当前计划门不是该未来组件接受。每片再确认实际角色供给与输入身份",
+      "total_plan_interfaces": [
+        "IF11"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "D02",
+      "facet": "依赖声明",
+      "source_locations": [
+        {
+          "slice": "S1",
+          "step": "S1.07",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+          "line": 23,
+          "text": "| S1.07 交机制组件证据 | 增加test_process_graph.py/test_process_graph_read.py及恢复组件反例，固定源/输入/实际工具后独立复核/用户组件门。 | O04–06和G01/G02、K1/K2/K8原证据；S1不称完整任务产品可用，S1/S2同分支。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S2",
+          "step": "S2.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 17,
+          "text": "| S2.01 用纯TaskView替换State/replay链 | _kernel从获准图解Agreement/criteria/Plan/输入/调用/Review/交付/关闭；保留旧价值目标适用/失败处置算法，禁止另存State或消费者各算ready。 | 删改/局部图与完整图覆盖区分；同cut多入口状态相同；未知事实/缺史不绿。 |"
+        }
+      ],
+      "contract_pointer": "slice-index execution_dependencies + 片§1/5",
+      "content": "前片实际组件产出/独立复核/用户门后才消费；当前计划门不是该未来组件接受。每片再确认实际角色供给与输入身份",
+      "total_plan_interfaces": [
+        "IF11"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "D03",
+      "facet": "依赖声明",
+      "source_locations": [
+        {
+          "slice": "S2",
+          "step": "S2.07",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 23,
+          "text": "| S2.07 验证S2与Library接口边界 | 真实空Library图验证正常创建+默认确认，保留MC冻结的LibraryView消费接口；不伪造空返回，不先称非空资产/常设应用已验，留S4/S6回测。 | test_process_plan.py/test_process_interaction.py/test_process_work.py与现有admission/reconciliation/delivery/receipt/CLI回归，独立核后呈S2用户门。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S3",
+          "step": "S3.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 17,
+          "text": "| S3.01 先接共享PackageCodec/Library质量底座 | _library用MC package2/bundle2/profile1及typed evidence生成同图Package/来源/验证/必要质量事实；唯一codec核字节和关系，保留同规范值身份，不建临时资产格式。 | 错typed refs/owner/字节/ID/unknown字段、candidate未验证不能采用、同包不同发生不改值ref；禁止旧asset_events写。 |"
+        }
+      ],
+      "contract_pointer": "slice-index execution_dependencies + 片§1/5",
+      "content": "前片实际组件产出/独立复核/用户门后才消费；当前计划门不是该未来组件接受。每片再确认实际角色供给与输入身份",
+      "total_plan_interfaces": [
+        "IF11"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "D04",
+      "facet": "依赖声明",
+      "source_locations": [
+        {
+          "slice": "S3",
+          "step": "S3.05",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S3.md",
+          "line": 21,
+          "text": "| S3.05 接来源供学习真实入口 | 用已有runtime公开命令从任务纠正/结果到source+child/candidate，Package验证任务可创建；S4补完选择/激活与完整采用后再回测，不包装成现已全链可用。 | test_process_learning.py/test_process_diagnosis.py/test_process_package.py及既有library/文档/恢复组件，固定证据独立核/用户门。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S4",
+          "step": "S4.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+          "line": 17,
+          "text": "| S4.01 完成同一LibraryView质量生命周期 | 复用O12底座补trial/stable/retire/base/validation cut与包头规则，当前查询从同图/定义解释，不以搜索投影为质量真相。 | 真实候选/验证/采用链、base冲突/晚到来源、质量记录可回源；采用不产用户激活。 |"
+        }
+      ],
+      "contract_pointer": "slice-index execution_dependencies + 片§1/5",
+      "content": "前片实际组件产出/独立复核/用户门后才消费；当前计划门不是该未来组件接受。每片再确认实际角色供给与输入身份",
+      "total_plan_interfaces": [
+        "IF11"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "D05",
+      "facet": "依赖声明",
+      "source_locations": [
+        {
+          "slice": "S4",
+          "step": "S4.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+          "line": 22,
+          "text": "| S4.06 交完整资产闭环回归 | test_process_library.py/test_process_identity.py及S2创建/学习全链回测，S4实际源/包/选择/激活/历史证据独立核后呈用户。 | O13、X05/F05/F06与T09/T11/T13，任何非空创建未验不得沿用S2空库绿灯。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S5",
+          "step": "S5.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 17,
+          "text": "| S5.01 接GraphRead帧/文本/HTTP白名单 | _viewer和CLI新增MC路由/view/graph/identity，固定cut/coverage/历史与当前assessment/ETag，node/edge页/原文认证读取；无库读不初始化。 | 相同cut图/text/CLI一致、错游标/换grant/缺图/陈旧显示明确；无任意SQL/path/upload/业务写。 |"
+        }
+      ],
+      "contract_pointer": "slice-index execution_dependencies + 片§1/5",
+      "content": "前片实际组件产出/独立复核/用户门后才消费；当前计划门不是该未来组件接受。每片再确认实际角色供给与输入身份",
+      "total_plan_interfaces": [
+        "IF11"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "D06",
+      "facet": "依赖声明",
+      "source_locations": [
+        {
+          "slice": "S5",
+          "step": "S5.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 22,
+          "text": "| S5.06 记录首次体验与多读者成本 | 同cut定位问题/局部返工演示、图与text理解成本按实际N/场景记录；轮询退避/锁/构帧/布局/内存CPU与32客户端由真实输入测量，S6再组合。 | test_process_viewer_http.py/test_process_viewer_lifecycle.py及实际browser报告，完整O14/O15独立核/用户门，无窗口批准通道。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S6",
+          "step": "S6.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 17,
+          "text": "| S6.01 冻结实际候选源码/制品输入 | 核S0–S5实际输出/修正链，固定HEAD+全部未提交源码/锁/资产/测试/环境，创建全新staging；a5候选_version单源及元数据同步，不宣称已发布或调用release的旧commit当新源码。 | 新源码inventory可定位到每项测试/制品，旧a4/原FDP/全部未提交设计保留，生成物只到本次新目录。 |"
+        }
+      ],
+      "contract_pointer": "slice-index execution_dependencies + 片§1/5",
+      "content": "前片实际组件产出/独立复核/用户门后才消费；当前计划门不是该未来组件接受。每片再确认实际角色供给与输入身份",
+      "total_plan_interfaces": [
+        "IF11"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "D07",
+      "facet": "依赖声明",
+      "source_locations": [
+        {
+          "slice": "S1",
+          "step": "S1.07",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S1.md",
+          "line": 23,
+          "text": "| S1.07 交机制组件证据 | 增加test_process_graph.py/test_process_graph_read.py及恢复组件反例，固定源/输入/实际工具后独立复核/用户组件门。 | O04–06和G01/G02、K1/K2/K8原证据；S1不称完整任务产品可用，S1/S2同分支。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S2",
+          "step": "S2.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S2.md",
+          "line": 17,
+          "text": "| S2.01 用纯TaskView替换State/replay链 | _kernel从获准图解Agreement/criteria/Plan/输入/调用/Review/交付/关闭；保留旧价值目标适用/失败处置算法，禁止另存State或消费者各算ready。 | 删改/局部图与完整图覆盖区分；同cut多入口状态相同；未知事实/缺史不绿。 |"
+        },
+        {
+          "slice": "S6",
+          "step": "S6.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S6.md",
+          "line": 17,
+          "text": "| S6.01 冻结实际候选源码/制品输入 | 核S0–S5实际输出/修正链，固定HEAD+全部未提交源码/锁/资产/测试/环境，创建全新staging；a5候选_version单源及元数据同步，不宣称已发布或调用release的旧commit当新源码。 | 新源码inventory可定位到每项测试/制品，旧a4/原FDP/全部未提交设计保留，生成物只到本次新目录。 |"
+        }
+      ],
+      "contract_pointer": "总计划§2/3 IF01–04",
+      "content": "S1/S2同一整合分支连续构建；S1只称机制组件，未整合明确not_ready，不用旧库fallback凑可交付",
+      "total_plan_interfaces": [
+        "IF01",
+        "IF04"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    },
+    {
+      "id": "D08",
+      "facet": "依赖声明",
+      "source_locations": [
+        {
+          "slice": "S0",
+          "step": "S0.04",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+          "line": 20,
+          "text": "| S0.04 采购锁与原样静态制品 | pyproject加入Waitress3.0.2，沿现有lock_dependencies --update生成并审每项delta/官方快照/完整许可；固定Cytoscape3.35.0原min.js及主/内嵌通知到viewer_static，更新package_data/打包清单。 | registry→原件→所选文件字节/许可/元数据链、O-TS-01全部通知、--check离线门；无安装前漂移/省略。 |"
+        },
+        {
+          "slice": "S0",
+          "step": "S0.05",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S0.md",
+          "line": 21,
+          "text": "| S0.05 核定外部浏览器测试供应 | 只读核显式BROWSER_TEST_PYTHON的Playwright1.61.0、pyee/greenlet闭包及官方发行/许可；获准后以新PLAYWRIGHT_BROWSERS_PATH执行官方install chromium --only-shell，不用--with-deps/不改全局；留headless-shell1228版本/字节/许可证/资源。 | 工具或浏览器不可得/OS库缺失则停相应验证，不伪造支持。下载/安装只在执行授权明确覆盖后，当前不执行。 |"
+        },
+        {
+          "slice": "S4",
+          "step": "S4.06",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S4.md",
+          "line": 22,
+          "text": "| S4.06 交完整资产闭环回归 | test_process_library.py/test_process_identity.py及S2创建/学习全链回测，S4实际源/包/选择/激活/历史证据独立核后呈用户。 | O13、X05/F05/F06与T09/T11/T13，任何非空创建未验不得沿用S2空库绿灯。 |"
+        }
+      ],
+      "target_locations": [
+        {
+          "slice": "S5",
+          "step": "S5.01",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 17,
+          "text": "| S5.01 接GraphRead帧/文本/HTTP白名单 | _viewer和CLI新增MC路由/view/graph/identity，固定cut/coverage/历史与当前assessment/ETag，node/edge页/原文认证读取；无库读不初始化。 | 相同cut图/text/CLI一致、错游标/换grant/缺图/陈旧显示明确；无任意SQL/path/upload/业务写。 |"
+        },
+        {
+          "slice": "S5",
+          "step": "S5.05",
+          "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/S5.md",
+          "line": 21,
+          "text": "| S5.05 运行真实浏览器和HTTP攻击夹具 | 新增dev/check_process_viewer.py及私有参数传递的browser helper，以获准BROWSER_TEST_PYTHON/固定headless-shell执行真实DOM/CSP/fragment/请求；运行包test_process_viewer_http.py覆盖原始HTTP。 | 实际浏览器版本/源码/页面/结果、无秘密输出、Host-Origin/坏请求/短响应/断线/重启/fallback；受限无权限只text且对应真实项未验，不能默认通过。 |"
+        }
+      ],
+      "contract_pointer": "总计划§2 S5 / TT1",
+      "content": "S5还需S0真实锁/静态/工具采购与S1–S4实际领域出口；OS库/权限/真实browser缺失阻对应出口，不甩给长期后验",
+      "total_plan_interfaces": [
+        "IF08",
+        "IF09",
+        "IF11"
+      ],
+      "comparison": "一致",
+      "difference_reason": "双方消费同一已批准MC4/RC2/TT1；无新字段/权限/状态解释",
+      "unresolved": false,
+      "producer_judgement": "候选可汇合；待独立实质对表"
+    }
+  ],
+  "unresolved_interface_decisions": [],
+  "scope": "No implementation convergence proof; independent review still required. Prior IF table is constraint, not substitute for these row locations."
+}

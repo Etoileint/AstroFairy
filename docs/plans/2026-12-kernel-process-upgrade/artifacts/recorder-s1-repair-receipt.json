@@ -1,0 +1,486 @@
+{
+  "artifact_type": "sole recorder S1 F01 independent observation and in-slice repair/supplement pending recheck",
+  "unit_identity": "/root/awm_recorder",
+  "recorded_at_utc": "2026-12-09T11:45:32.668379+00:00",
+  "object": "AFKG-EX-S1 v1",
+  "gate": "G-AFKG-EX-S1",
+  "record_family": "v0.2",
+  "source_binding": {
+    "artifacts/s1-repair-r1-v3.json": {
+      "sha256": "4150c2cc7e727cc3af3f3414cced5c98d873f978660c3852768ecaf805481fd4",
+      "bytes": 2135
+    },
+    "artifacts/s1-executor-receipt-r2.json": {
+      "sha256": "1e93ea34729bbb6dfc04ff2836989fcbdd8b25b01329603eacd0eff291034995",
+      "bytes": 2651
+    },
+    "evidence/s1-review-input-r1-v3/manifest.json": {
+      "sha256": "4637c00e2fd8cf350de4347efccec56490e23f947736f9d9f36442da7846c263",
+      "bytes": 70725
+    },
+    "artifacts/s1-review-task-r1-v3-supplement.md": {
+      "sha256": "5dca1cb406413e86b038fa2c117eb5da3a8b57d0bcb4bb3eed3716c2e3602683",
+      "bytes": 1227
+    },
+    "evidence/s1-dispatch-check-r1-v3.json": {
+      "sha256": "dcc30b6eabdefaa0c9bb6bcbd739dafc49440f41e523cf6aad043ff65a8b5bf9",
+      "bytes": 350
+    },
+    "evidence/s1-verifier-r1/probe-local-budget.json": {
+      "sha256": "40869d2ce24663de272ec6b77774512900dbe97425d5e2fd44f89192b78e2436",
+      "bytes": 1812
+    },
+    "artifacts/recorder-s1-execution-receipt.json": {
+      "sha256": "b89139a9682ad5b4aa1c1b037ff02a3c1cbffa40858f76cd605264cfc0bc23da",
+      "bytes": 33581
+    },
+    "artifacts/s1-recorder-component-supply.json": {
+      "sha256": "bb3dc8d54c9eaee294734ede4ab6197855131998c214c31d9e812e4680bdde40",
+      "bytes": 7553
+    },
+    "evidence/s1-selfcheck-r3/environment.json": {
+      "sha256": "a75ba65ab81021f0b4651c377831d93f439de65f32ab70cc638f32110a1b066a",
+      "bytes": 3645
+    },
+    "evidence/s1-selfcheck-r3/format.json": {
+      "sha256": "24496e11ebdf3ab5f187a40875798c177a62f56c6bf68384df3325b8bc745dc7",
+      "bytes": 810
+    },
+    "evidence/s1-selfcheck-r3/maintenance-components.json": {
+      "sha256": "dcfa6dd606c5b0a996eb24bb907382d951553e8d8900738130573857d24d4f0a",
+      "bytes": 3704
+    },
+    "evidence/s1-selfcheck-r3/mypy.json": {
+      "sha256": "9050be494e75254431c92244138ebb6874adabb817165c7c8c4ce2e444d007f7",
+      "bytes": 786
+    },
+    "evidence/s1-selfcheck-r3/process-components.json": {
+      "sha256": "cb4f9d3b448b711d77dc1e73063baeab1e18117eac7472ac4a0c486875fc093a",
+      "bytes": 11080
+    },
+    "evidence/s1-selfcheck-r3/ruff.json": {
+      "sha256": "67cd01e80143e964b43256ba411e2a19b1dcdb808ec0df17ad374c55da91730c",
+      "bytes": 783
+    },
+    "evidence/s1-selfcheck-r3/sources.json": {
+      "sha256": "2798439234e02268cbcd977e4bb67379d38f8f764e16d5c3300c41e490e9123d",
+      "bytes": 17830
+    },
+    "evidence/s1-selfcheck-r3/summary.json": {
+      "sha256": "118978e3f26f22e9a4002a593bf9acfa7576fb6857ab6102766b7d6142e39f2b",
+      "bytes": 630
+    }
+  },
+  "current_recording_supply": {
+    "available_now": true,
+    "four_originals": [
+      {
+        "identity": "router",
+        "document": "CLAUDE.md",
+        "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+        "current_identity_matches_original": true,
+        "current_reading_level": "SHA256 identity recheck; original full-text loading trajectory retained; no new full-read claim this supply turn",
+        "original_full_read_receipt": "artifacts/recorder-load.json",
+        "recovery_lineage": "artifacts/s0-recorder-recovery-load.json"
+      },
+      {
+        "identity": "main",
+        "document": ".claude/skills/awm/SKILL.md",
+        "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+        "current_identity_matches_original": true,
+        "current_reading_level": "SHA256 identity recheck; original full-text loading trajectory retained; no new full-read claim this supply turn",
+        "original_full_read_receipt": "artifacts/recorder-load.json",
+        "recovery_lineage": "artifacts/s0-recorder-recovery-load.json"
+      },
+      {
+        "identity": "protocol",
+        "document": ".claude/skills/awm/PROTOCOL.md",
+        "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+        "current_identity_matches_original": true,
+        "current_reading_level": "SHA256 identity recheck; original full-text loading trajectory retained; no new full-read claim this supply turn",
+        "original_full_read_receipt": "artifacts/recorder-load.json",
+        "recovery_lineage": "artifacts/s0-recorder-recovery-load.json"
+      },
+      {
+        "identity": "formats",
+        "document": ".claude/skills/awm/FORMATS.md",
+        "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+        "current_identity_matches_original": true,
+        "current_reading_level": "SHA256 identity recheck; original full-text loading trajectory retained; no new full-read claim this supply turn",
+        "original_full_read_receipt": "artifacts/recorder-load.json",
+        "recovery_lineage": "artifacts/s0-recorder-recovery-load.json",
+        "later_full_reread_chunks": [
+          "f8b6ab",
+          "684268"
+        ]
+      }
+    ],
+    "current_identity_chunk": "b661b1",
+    "exit_code": 0,
+    "all_unchanged": true,
+    "read_level": "current SHA recheck with retained original full trajectory and prior FORMATS full reread; no new full read claim",
+    "lineage": [
+      "artifacts/recorder-load.json",
+      "artifacts/s0-recorder-recovery-load.json",
+      "artifacts/s1-recorder-component-supply.json",
+      "artifacts/recorder-s1-execution-receipt.json"
+    ],
+    "scope": "factual recorder only, not product/technical review/user arbiter"
+  },
+  "actual_reads": {
+    "full_text": [
+      "artifacts/s1-repair-r1-v3.json",
+      "artifacts/s1-review-task-r1-v3-supplement.md",
+      "artifacts/s1-executor-receipt-r2.json",
+      "evidence/s1-dispatch-check-r1-v3.json",
+      "evidence/s1-verifier-r1/probe-local-budget.json"
+    ],
+    "structured_metadata": [
+      "v3 manifest header/count and whole-artifact SHA",
+      "s1-selfcheck-r3 actual JSON time/exit/summary/limits fields, summary/environment and source inventory byte identities",
+      "own prior receipts/loading metadata and records prefix identity"
+    ],
+    "product_source_or_product_snapshot_read": false,
+    "independent_recheck_report_received": false
+  },
+  "finding": {
+    "id": "F-EX-S1-01",
+    "severity": "中等",
+    "severity_source": "actual independent-side message relayed in root assignment; no final overall report yet",
+    "location": "GraphRead local resolve/authentication operation Budget consumption; no exact line supplied/invented",
+    "original_tool": "673f6a",
+    "original_probe": {
+      "path": "evidence/s1-verifier-r1/probe-local-budget.json",
+      "sha256": "40869d2ce24663de272ec6b77774512900dbe97425d5e2fd44f89192b78e2436",
+      "bytes": 1812
+    },
+    "actual_results": {
+      "healthy_kind": "agreement",
+      "results": [
+        {
+          "limit": "read_scopes",
+          "operation": "resolve-local",
+          "outcome": "accepted",
+          "returned_keys": [
+            "ref",
+            "owner",
+            "kind",
+            "format",
+            "value",
+            "relations"
+          ]
+        },
+        {
+          "limit": "read_scopes",
+          "operation": "query-record-full-cut",
+          "outcome": "refused",
+          "code": "read_budget"
+        },
+        {
+          "limit": "read_ref_total",
+          "operation": "resolve-local",
+          "outcome": "accepted",
+          "returned_keys": [
+            "ref",
+            "owner",
+            "kind",
+            "format",
+            "value",
+            "relations"
+          ]
+        },
+        {
+          "limit": "read_ref_total",
+          "operation": "query-record-full-cut",
+          "outcome": "refused",
+          "code": "read_budget"
+        },
+        {
+          "limit": "read_commit_bytes",
+          "operation": "resolve-local",
+          "outcome": "refused",
+          "code": "read_budget"
+        },
+        {
+          "limit": "read_commit_bytes",
+          "operation": "query-record-full-cut",
+          "outcome": "refused",
+          "code": "read_budget"
+        }
+      ]
+    },
+    "raw_probe_exit": 0,
+    "raw_probe_time": [
+      "2026-12-09T11:29:58.430018+00:00",
+      "2026-12-09T11:30:03.960707+00:00"
+    ],
+    "probe_limit": "healthy zero scope/ref counterexamples; not default large-sample exploit or all-budget failure",
+    "closure_state": "implementation repair submitted, independent closure not delivered",
+    "mechanization": "existing operation budget consumption and owner read zero/positive/cross-owner/birth-only regression, executor owner; independent effect recheck pending"
+  },
+  "repair_binding": {
+    "changes": [
+      {
+        "path": "skills/fairy/scripts/astrofairy/_graph.py",
+        "old_sha256": "2c98997c8a2a1bbc0a4cf969d1841c0b134933b1c6fc0ea51be29c9b30980ef1",
+        "old_snapshot": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v2/snapshots/216-_graph.py.source",
+        "new_sha256": "e4c61369a14e540d5a78232070bad562b76f3cfbcf654c99c6f4d0e4d58d2138",
+        "new_bytes": 73616
+      },
+      {
+        "path": "skills/fairy/scripts/astrofairy/tests/test_process_graph_read.py",
+        "old_sha256": "5529fd1a7310a869be4e4e0867d991c7339a2357990544cb8b68d50cdf7a6eb1",
+        "old_snapshot": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v2/snapshots/251-test_process_graph_read.py.source",
+        "new_sha256": "d53a875d1acb0bd56670ac1fc728633e262e3340e0ae6c249f82381cfdd4e57f",
+        "new_bytes": 24123
+      }
+    ],
+    "mechanism": "Pass the same operation Budget into local authentication. Count unique context/decoded endpoint owners and unique actually resolved immutable references; account direct cross-birth hops and deadline at lookup. Existing catalog byte/work accounting retained. No history completeness assertion added.",
+    "regression_scope": "Local/cut/full-query zero scope/ref/byte rejection, exact one-reference positive boundary, cross-owner fixed-input scope accounting, local birth remains usable without derived index completeness.",
+    "accepted_contract_or_numeric_budget_changed": false,
+    "grant_changed": false,
+    "full_history_forced_on_local_birth": false
+  },
+  "administrative_sequence": {
+    "source": "root actual delegation message relaying independent confirmation; no standalone exact UTC supplied",
+    "events": [
+      "root paused live product new reads/runs after original independent finding",
+      "independent side confirmed all old tools ended",
+      "executor then made two-path ordinary implementation fix",
+      "v3 supplement actually sent to original verifier by collaboration.send_message; identity check required before permitted resumption"
+    ],
+    "actual_independent_recheck_completed": false,
+    "no_fabricated_pause_or_resume_timestamps": true
+  },
+  "current_input": {
+    "manifest": "evidence/s1-review-input-r1-v3/manifest.json",
+    "sha256": "4637c00e2fd8cf350de4347efccec56490e23f947736f9d9f36442da7846c263",
+    "files": 278,
+    "created_at": "2026-12-09T11:35:36.484339+00:00",
+    "predecessor": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v2/manifest.json",
+      "sha256": "944295604628bd84b63b5ad311360e0ebe0ba333c6a1802e3140f5cfaf7a7ae9"
+    },
+    "TT1_verified": true,
+    "TT1_exit": 0,
+    "TT1_tool": "10e08a",
+    "TT1_limits": "Byte identities and recorded loading claims only; not proof of reading, understanding, semantic sufficiency or human identity. Section meaning and coverage completeness remain independently reviewed.",
+    "recorder_identity_scope": "manifest artifact only; no product current/snapshot SHA check by recorder"
+  },
+  "executor_R3_observations": {
+    "format": {
+      "name": "format",
+      "started_at": "2026-12-09T11:35:29.331501+00:00",
+      "ended_at": "2026-12-09T11:35:29.392085+00:00",
+      "exit_code": 0,
+      "summary_lines": [],
+      "observations": {
+        "source_unchanged": true
+      },
+      "limits": "Executor self-check only. Canonical intermediate status may expose unintegrated S2-S6 business APIs; it is never reported as a complete product pass."
+    },
+    "maintenance-components": {
+      "name": "maintenance-components",
+      "started_at": "2026-12-09T11:35:07.972512+00:00",
+      "ended_at": "2026-12-09T11:35:29.239036+00:00",
+      "exit_code": 0,
+      "summary_lines": [
+        "Ran 15 tests in 20.907s",
+        "OK"
+      ],
+      "observations": {
+        "source_unchanged": true
+      },
+      "limits": "Executor self-check only. Canonical intermediate status may expose unintegrated S2-S6 business APIs; it is never reported as a complete product pass."
+    },
+    "mypy": {
+      "name": "mypy",
+      "started_at": "2026-12-09T11:35:29.404444+00:00",
+      "ended_at": "2026-12-09T11:35:30.942807+00:00",
+      "exit_code": 0,
+      "summary_lines": [],
+      "observations": {
+        "source_unchanged": true
+      },
+      "limits": "Executor self-check only. Canonical intermediate status may expose unintegrated S2-S6 business APIs; it is never reported as a complete product pass."
+    },
+    "process-components": {
+      "name": "process-components",
+      "started_at": "2026-12-09T11:34:34.829324+00:00",
+      "ended_at": "2026-12-09T11:35:07.959344+00:00",
+      "exit_code": 0,
+      "summary_lines": [
+        "Ran 51 tests in 32.758s",
+        "OK"
+      ],
+      "observations": {
+        "source_unchanged": true
+      },
+      "limits": "Executor self-check only. Canonical intermediate status may expose unintegrated S2-S6 business APIs; it is never reported as a complete product pass."
+    },
+    "ruff": {
+      "name": "ruff",
+      "started_at": "2026-12-09T11:35:29.256224+00:00",
+      "ended_at": "2026-12-09T11:35:29.319394+00:00",
+      "exit_code": 0,
+      "summary_lines": [],
+      "observations": {
+        "source_unchanged": true
+      },
+      "limits": "Executor self-check only. Canonical intermediate status may expose unintegrated S2-S6 business APIs; it is never reported as a complete product pass."
+    }
+  },
+  "current_source_inventory_sha256": "2798439234e02268cbcd977e4bb67379d38f8f764e16d5c3300c41e490e9123d",
+  "source_match_basis": "executor original and root8f11f6 actual result relayed; recorder did not read/hash product",
+  "historical_whole_product_checks": {
+    "receipt": "artifacts/s1-executor-receipt-r1.json",
+    "actual_round": "evidence/s1-selfcheck-r2",
+    "limits": "Pre-budget-fix actual source. Canonical249 not_ready errors/1 conditional skip and development2 business-start failures remain recorded; not rerun or relabelled against v3 source. No complete product pass."
+  },
+  "outputs": {
+    "items": {
+      "path": "records/items.md",
+      "sha256": "4d917615eee760b2ff5f5295430ce2880d7b1aba08b536b645a6722921a248d0",
+      "bytes": 122536,
+      "previous_sha256": "a5affe48b1bb4cb43884cd80092084e3760ec0106a0685c39d18c77f92571b3f",
+      "previous_bytes": 118912,
+      "old_prefix_unchanged": true,
+      "added_bytes": 3624,
+      "format_marker_count": 1
+    },
+    "assignments": {
+      "path": "records/assignments.md",
+      "sha256": "135b48a65be0c9a0acf94c67525a48670b47abfb62c39693c999c12f902aea12",
+      "bytes": 76720,
+      "previous_sha256": "1810f59e5ab8be1299c7d5d4bcd83f7bf5e7a8e169f8de07b1711479c4e35f59",
+      "previous_bytes": 73606,
+      "old_prefix_unchanged": true,
+      "added_bytes": 3114,
+      "format_marker_count": 1
+    },
+    "gates": {
+      "path": "records/gates.md",
+      "sha256": "ff7844db275c627ec74be4e514dad5bf1cef39d69d7efb7d140ce2422bad9884",
+      "bytes": 96917,
+      "previous_sha256": "18a41edc82c02bdefdcd8d32f2aa426b7eb3dd37ff66265f73d17a60e1c45a88",
+      "previous_bytes": 94457,
+      "old_prefix_unchanged": true,
+      "added_bytes": 2460,
+      "format_marker_count": 1
+    },
+    "reviews": {
+      "path": "records/reviews.md",
+      "sha256": "65ddcc0ea45ef037ef31760222ecd4442062dd25027b55ed6e55c685f1e3cd41",
+      "bytes": 145731,
+      "previous_sha256": "572120bb29bd6065315a826028073b14941d4c0032a1c4beaed306f5c5bcfcad",
+      "previous_bytes": 140568,
+      "old_prefix_unchanged": true,
+      "added_bytes": 5163,
+      "format_marker_count": 1
+    },
+    "trace": {
+      "path": "records/trace.md",
+      "sha256": "2f3c272a3e89c56b4c3229fd376ad8190fe1bd7ef6572536f2ce5087d5a920df",
+      "bytes": 133168,
+      "previous_sha256": "55bd7f7bba9d5b9bf3c0a8bb50b7be4ef54fe321f0b43c05fc26f8d7c0f7d601",
+      "previous_bytes": 127229,
+      "old_prefix_unchanged": true,
+      "added_bytes": 5939,
+      "format_marker_count": 1
+    }
+  },
+  "all_five_old_prefixes_unchanged": true,
+  "all_five_single_format_marker": true,
+  "transcription_line_index": {
+    "items": {
+      "append_start_line": 971,
+      "append_end_line": 992,
+      "sections": [
+        {
+          "line": 973,
+          "heading": "## S1独立F-EX-S1-01／片内修复与v3补面待回验 · 2026-12-09T11:45:32.668379+00:00"
+        }
+      ]
+    },
+    "assignments": {
+      "append_start_line": 584,
+      "append_end_line": 602,
+      "sections": [
+        {
+          "line": 586,
+          "heading": "## S1独立F-EX-S1-01／片内修复与v3补面待回验 · 2026-12-09T11:45:32.668379+00:00"
+        }
+      ]
+    },
+    "gates": {
+      "append_start_line": 917,
+      "append_end_line": 936,
+      "sections": [
+        {
+          "line": 919,
+          "heading": "## S1独立F-EX-S1-01／片内修复与v3补面待回验 · 2026-12-09T11:45:32.668379+00:00"
+        }
+      ]
+    },
+    "reviews": {
+      "append_start_line": 1220,
+      "append_end_line": 1272,
+      "sections": [
+        {
+          "line": 1222,
+          "heading": "## S1独立F-EX-S1-01／片内修复与v3补面待回验 · 2026-12-09T11:45:32.668379+00:00"
+        },
+        {
+          "line": 1240,
+          "heading": "### 原局部预算探针结果"
+        },
+        {
+          "line": 1263,
+          "heading": "### R3执行观察（非独立回验）"
+        }
+      ]
+    },
+    "trace": {
+      "append_start_line": 990,
+      "append_end_line": 1027,
+      "sections": [
+        {
+          "line": 992,
+          "heading": "## S1独立F-EX-S1-01／片内修复与v3补面待回验 · 2026-12-09T11:45:32.668379+00:00"
+        },
+        {
+          "line": 996,
+          "heading": "### T-AFKG-EX-S1-F01-REPAIR-V3"
+        },
+        {
+          "line": 1009,
+          "heading": "### 本次原源身份"
+        }
+      ]
+    }
+  },
+  "state": {
+    "F_independently_closed": false,
+    "formal_independent_S1_report_received": false,
+    "user_S1_gate": "pending/default suspended, not user rejection",
+    "S2_executed": false,
+    "whole_product_accepted_or_landed": false,
+    "execution_selfchecks_sent_to_verifier_by_recorder": false
+  },
+  "limits": [
+    "当前仅已报中等实现缺口及两路径片内修复／受影响自检／v3补面。没有新S1全量独立结论、F核闭或用户放行；旧S2–S6领域／全链／browser／HTTP／model／安装平台／资源／恢复义务与S0 READ-TIMING-01、同AI／历史上下文限界保留。原r1/r2成功和开发2失败／canonical249 errors+1skip各绑修复前源码，未重跑或贴到v3，未整版接受／落地。",
+    "No product/spec/old script/old source/original receipt/report/navigation/audit/notes edit, no technical execution/test/install/browser/HTTP/model/SQL/service/new agent by recorder",
+    "Only five records appended plus this new receipt; private method bodies/machine paths not copied",
+    "Worktree SHA versions only, no Git blob freeze/commit/push/release"
+  ],
+  "model_version": "unknown",
+  "python": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:39:32) [GCC 14.3.0]",
+  "write_scope": [
+    "records/items.md",
+    "records/assignments.md",
+    "records/gates.md",
+    "records/reviews.md",
+    "records/trace.md",
+    "artifacts/recorder-s1-repair-receipt.json"
+  ]
+}

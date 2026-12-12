@@ -1,0 +1,48 @@
+{
+  "artifact_type": "Independent mypy explicit-cache argv verification; no new test score",
+  "permission_path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s1-review-type-cache-supplement.md",
+  "permission_sha256": "c3ee7e2cbdc5f53154ac93ee3117ba095213cead6068c7f8131b30a8f136326f",
+  "actual_original_receipts": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-verifier-r1/mypy.json",
+      "sha256": "c1c70a1027af8dce4d9a66329ca29618176fbac85265f5d7a9df28ff1faccaf9",
+      "argv": [
+        "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "mypy",
+        "--no-incremental",
+        "--cache-dir",
+        ".evaluation/kernel-process/afkg-20261209/s1/verifier-r1/mypy-cache"
+      ],
+      "input_manifest_sha256": "944295604628bd84b63b5ad311360e0ebe0ba333c6a1802e3140f5cfaf7a7ae9",
+      "exit_code": 0,
+      "cache_boundary": "explicit new own experiment cache; no inherited default cache assertion needed"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-verifier-r1/v5/mypy.json",
+      "sha256": "7ecc83ef98ba3875866580b4c63e54c996fc29c40e52790da8cf5f88e5a7cb81",
+      "argv": [
+        "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        "-m",
+        "mypy",
+        "--no-incremental",
+        "--cache-dir",
+        ".evaluation/kernel-process/afkg-20261209/s1/verifier-r1/v5/mypy-cache"
+      ],
+      "input_manifest_sha256": "5d5840ea19975f69ec5cfbb580e5aa9c8d44a4752ca0e01278a24b4a977dab94",
+      "exit_code": 0,
+      "cache_boundary": "explicit new own experiment cache; no inherited default cache assertion needed"
+    }
+  ],
+  "current_env_metadata": {
+    "is_set": false,
+    "value_alias": null,
+    "meaning": "current observation only; original explicit CLI cache-dir is the actual binding, not inferred from current env"
+  },
+  "conclusion": "Both actual rounds already --no-incremental plus separate own cache directories. Final v5 actual29-source success949dc8 is bound; no repeat required or performed. Do not apply Ruff default-cache ambiguity to these explicit argv.",
+  "old_cache_body_read": false,
+  "extra_external_cache_access": false,
+  "recorded_at_utc": "2026-12-09T12:18:55.758799+00:00"
+}

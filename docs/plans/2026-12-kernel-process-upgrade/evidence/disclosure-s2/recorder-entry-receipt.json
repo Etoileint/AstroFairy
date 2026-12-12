@@ -1,0 +1,666 @@
+{
+  "artifact_type": "sole recorder actual limited S1 component acceptance and exact S2v2 execution entry",
+  "unit_identity": "/root/awm_recorder",
+  "current_supply_available": true,
+  "recorded_at_utc": "2026-12-10T22:56:59.521693+00:00",
+  "user_original": "批准",
+  "user_occurrence_UTC": null,
+  "administrative_recorded_at_utc": "2026-12-10T22:53:29.151869+00:00",
+  "actual_gate_decisions": [
+    {
+      "id": "G-AFKG-EX-DISCLOSURE-S1-ACCEPT-001",
+      "user_decision": "PASS",
+      "scope": "Actual bounded S1 component; one finite R1 and3observations/identity/ambient/raw-loss limits retained; no N2 or full S4 acceptance."
+    },
+    {
+      "id": "G-AFKG-EX-DISCLOSURE-S2-001",
+      "user_decision": "PASS",
+      "scope": "Only concrete next-execution-request-v2 affected S2 revalidation and authorized fixture preparation."
+    }
+  ],
+  "object": "AFKG-EX-DISCLOSURE-S2-001",
+  "component_intent_anchor_status": "未检验",
+  "criteria": "S2-C01–08 frozen by2254B current task SHA; eight untested, no product review score",
+  "phase": "execution entry only; before product/test implementation, fixture/CLI/golden preparations authorized but not claimed completed",
+  "manifest": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/entry-input/manifest.json",
+    "bytes": 4938,
+    "sha256": "93fc5f63af7f2d016f18affd8ae74bcfec0d46b28f2c5f6b05c3bc123385a770"
+  },
+  "source_snapshot_checks": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/user-approval.json",
+      "bytes": 2105,
+      "sha256": "ee57b6d7115df35689a6415ac6fe150e029dc4c0b328d5000cebc5c2b567cafb",
+      "snapshot": "snapshots/docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/user-approval.json.source",
+      "source_match": true,
+      "snapshot_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/task.md",
+      "bytes": 2254,
+      "sha256": "64088b86b75eb41beca68c083cfab390a6a0b840bab0f3ea8de1749ece954018",
+      "snapshot": "snapshots/docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/task.md.source",
+      "source_match": true,
+      "snapshot_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/executor-load.json",
+      "bytes": 2451,
+      "sha256": "aebde7085c7473453e8637ad716f4b17b90bafd0da1d4ea164a994298535addc",
+      "snapshot": "snapshots/docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/executor-load.json.source",
+      "source_match": true,
+      "snapshot_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-supply.json",
+      "bytes": 8192,
+      "sha256": "354b3b17928574331bf6b77823a18c7f8bbc7749367b0167a3745007a5ccd7e0",
+      "snapshot": "snapshots/docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-supply.json.source",
+      "source_match": true,
+      "snapshot_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/recorder-supply.json",
+      "bytes": 9484,
+      "sha256": "b7d2890cd17a957983f4ad09bb375437a7b9489f584aee25d57f0ce7258b6803",
+      "snapshot": "snapshots/docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/recorder-supply.json.source",
+      "source_match": true,
+      "snapshot_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/environment.json",
+      "bytes": 677,
+      "sha256": "e073644fbae0eee5bc53e5012710fbdc115117ce3213c045554b9b89d9791499",
+      "snapshot": "snapshots/docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/environment.json.source",
+      "source_match": true,
+      "snapshot_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/before-sources.json",
+      "bytes": 18003,
+      "sha256": "a6a7d571a93aa48c5f5aec61fc015d8a1716764ea4abce4bb771ac542e95b0e8",
+      "snapshot": "snapshots/docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/before-sources.json.source",
+      "source_match": true,
+      "snapshot_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/execution-attempts.json",
+      "bytes": 781,
+      "sha256": "1310539cfce8b88077d855f36e5fc4469d3c044c7a538226e2f7b6444e591499",
+      "snapshot": "snapshots/docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/execution-attempts.json.source",
+      "source_match": true,
+      "snapshot_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/gate-request.md",
+      "bytes": 1471,
+      "sha256": "fb36ed2ff80a05491396cd7b6ecb17c07279de5ae949de6a899c7998d1954ead",
+      "snapshot": "snapshots/docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/gate-request.md.source",
+      "source_match": true,
+      "snapshot_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/gate-objects.json",
+      "bytes": 2525,
+      "sha256": "2399bbd4feb1cd251f81c513e7ee14a0ee65516d6b7b0b28e0d61114b0917a81",
+      "snapshot": "snapshots/docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/gate-objects.json.source",
+      "source_match": true,
+      "snapshot_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/next-execution-request-v2.json",
+      "bytes": 7165,
+      "sha256": "bd7d642b1e49ee4adfb6b733db8e4ec051f032c4df06a95d876139cbc07c026e",
+      "snapshot": "snapshots/docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/next-execution-request-v2.json.source",
+      "source_match": true,
+      "snapshot_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/recorder-postreview-receipt.json",
+      "bytes": 53656,
+      "sha256": "847f89abe1aa4e741d0a57099e46b2c7e294150fad91195f021a24395543164c",
+      "snapshot": "snapshots/docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/recorder-postreview-receipt.json.source",
+      "source_match": true,
+      "snapshot_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/disclosure-s1-review-r1.json",
+      "bytes": 22643,
+      "sha256": "8718dfcf0e57daba3451196b256a3e8ea2be821c56cc1a794fe67fdad2112e38",
+      "snapshot": "snapshots/docs/plans/2026-12-kernel-process-upgrade/artifacts/disclosure-s1-review-r1.json.source",
+      "source_match": true,
+      "snapshot_match": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/S2.md",
+      "bytes": 8465,
+      "sha256": "f9dc55003915c7878ea83b2b402f2010a2c73cb4b23ca597ed26c0e43347ef6e",
+      "snapshot": "snapshots/docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/S2.md.source",
+      "source_match": true,
+      "snapshot_match": true
+    }
+  ],
+  "all14_source_snapshot_match_before_and_after_append": true,
+  "approval_bindings_finite_read_checks": [
+    {
+      "name": "presentation",
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/gate-request.md",
+      "bytes": 1471,
+      "sha256": "fb36ed2ff80a05491396cd7b6ecb17c07279de5ae949de6a899c7998d1954ead",
+      "current_identity_match": true
+    },
+    {
+      "name": "objects",
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/gate-objects.json",
+      "bytes": 2525,
+      "sha256": "2399bbd4feb1cd251f81c513e7ee14a0ee65516d6b7b0b28e0d61114b0917a81",
+      "current_identity_match": true
+    },
+    {
+      "name": "request",
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/next-execution-request-v2.json",
+      "bytes": 7165,
+      "sha256": "bd7d642b1e49ee4adfb6b733db8e4ec051f032c4df06a95d876139cbc07c026e",
+      "current_identity_match": true
+    },
+    {
+      "name": "formal_S1_report",
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/disclosure-s1-review-r1.json",
+      "bytes": 22643,
+      "sha256": "8718dfcf0e57daba3451196b256a3e8ea2be821c56cc1a794fe67fdad2112e38",
+      "current_identity_match": true
+    },
+    {
+      "name": "custody",
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/review-delivery-custody.json",
+      "bytes": 1304,
+      "sha256": "d513fd8ad384665af89bf4f49d7bbe71dc061031bc35a771c28c88f7e482b487",
+      "not_opened": "Outside finite14 allowlist; prior delivered identity retained, no recursive read/current certification."
+    }
+  ],
+  "previous_sole_postreview": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/recorder-postreview-receipt.json",
+    "bytes": 53656,
+    "sha256": "847f89abe1aa4e741d0a57099e46b2c7e294150fad91195f021a24395543164c"
+  },
+  "current_supply": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/recorder-supply.json",
+    "bytes": 9484,
+    "sha256": "b7d2890cd17a957983f4ad09bb375437a7b9489f584aee25d57f0ce7258b6803"
+  },
+  "current_eight_method_identities": [
+    {
+      "document": "CLAUDE.md",
+      "bytes": 45685,
+      "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+      "current_matches_retained": true,
+      "current_actual_read_level": "byte identity only; no new full semantic reread"
+    },
+    {
+      "document": ".claude/skills/awm/SKILL.md",
+      "bytes": 7866,
+      "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+      "current_matches_retained": true,
+      "current_actual_read_level": "byte identity only; no new full semantic reread"
+    },
+    {
+      "document": ".claude/skills/awm/PROTOCOL.md",
+      "bytes": 14511,
+      "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+      "current_matches_retained": true,
+      "current_actual_read_level": "byte identity only; no new full semantic reread"
+    },
+    {
+      "document": ".claude/skills/awm/FORMATS.md",
+      "bytes": 25477,
+      "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+      "current_matches_retained": true,
+      "current_actual_read_level": "byte identity only; no new full semantic reread"
+    },
+    {
+      "document": ".claude/skills/fdp/SKILL.md",
+      "bytes": 9301,
+      "sha256": "7ee5c321a4d35e1bc64d40c842b2741ae4fa97cc2f22d7010c5ce6fca2254d2b",
+      "current_matches_retained": true,
+      "current_actual_read_level": "byte identity only; no new full semantic reread"
+    },
+    {
+      "document": ".claude/skills/fdp/METHOD.md",
+      "bytes": 33438,
+      "sha256": "42659d870d42cb5d77268dce92c17d42480f36773e677f590dc63d02404cd657",
+      "current_matches_retained": true,
+      "current_actual_read_level": "byte identity only; no new full semantic reread"
+    },
+    {
+      "document": ".claude/skills/fdp/CHANGELOG.md",
+      "bytes": 8861,
+      "sha256": "174f16b0f00f604b9df81d6b8d21e3434711ee90bd97297f979e032e74bef012",
+      "current_matches_retained": true,
+      "current_actual_read_level": "byte identity only; no new full semantic reread"
+    },
+    {
+      "document": ".claude/skills/fdp/REFERENCES.md",
+      "bytes": 1207,
+      "sha256": "2a64b4fb15c3d379ffab0f01679c4ced7de2929a77971fe0fa170323ff637932",
+      "current_matches_retained": true,
+      "current_actual_read_level": "byte identity only; no new full semantic reread"
+    }
+  ],
+  "current8_match": true,
+  "retained_complete_loading_source": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-replan/recorder-supply.json",
+    "bytes": 7737,
+    "sha256": "0895bce1b1557f32cbb4dea6f1066348aeb8176e9052054eec3147f041b1da2f"
+  },
+  "retained_loading_level": "Original Router/AWM main/PROTOCOL/FORMATS full actual reads and recovery/later field increments retained. FDP SKILL/METHOD/REFERENCES full; CHANGELOG top1-55 only. Current action eight identity-only, not a fresh full load or hash-as-understanding proof.",
+  "roles": {
+    "executor": "/root",
+    "verifier": "/root/awm_intake_verifier",
+    "sole_recorder": "/root/awm_recorder",
+    "arbiter": "user"
+  },
+  "current_role_sources": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/executor-load.json",
+      "bytes": 2451,
+      "sha256": "aebde7085c7473453e8637ad716f4b17b90bafd0da1d4ea164a994298535addc"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-supply.json",
+      "bytes": 8192,
+      "sha256": "354b3b17928574331bf6b77823a18c7f8bbc7749367b0167a3745007a5ccd7e0"
+    }
+  ],
+  "verifier_current_state": {
+    "current_supply_available": true,
+    "formal_product_review_started": false,
+    "recorded_at_utc": "2026-12-10T22:53:00.495Z"
+  },
+  "actual_read_level": "Full finite approval/task/executor/verifier/S2plan/environment/attempts; before-sources95 metadata only. Exact next-v2 retained full prior actual reading000d6b/current identity-only; predecessor formalS1 report identity-only, not old quality body rereview. All14 live/snapshot bytes match. Prior own postreview and current methods/five baselines for identity. No product/test or snapshots beyond allowed carrier14, no parent selfscores, no recursive unlisted custody/body read.",
+  "actual_recorder_tools": [
+    {
+      "chunk": "bf52f1",
+      "exit_code": 0,
+      "scope": "14 dual-side identity; actual approval/task/executor/verifier full"
+    },
+    {
+      "chunk": "05397f",
+      "exit_code": 0,
+      "scope": "S2plan/env/attempt and baseline metadata; current8/postreview5prefix/format"
+    }
+  ],
+  "own_errors": [],
+  "write_tool": "This stdlib append/source recheck/oldprefix/format/relative-link and exclusive new receipt action; actual returned chunk reported separately, not invented before completion.",
+  "records": {
+    "items": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/items.md",
+      "before_bytes": 280310,
+      "before_sha256": "94bc20424ee07f00e8a7378d4969734b214e50d7b3fc8afde5b4380facc865dc",
+      "after_bytes": 284194,
+      "after_sha256": "d76e469d7276b264f422006d63bb1d60a894cc6ccb52e531aa11926fc41fbf3d",
+      "old_prefix_preserved": true,
+      "prefix_sha256": "94bc20424ee07f00e8a7378d4969734b214e50d7b3fc8afde5b4380facc865dc",
+      "added_lines": [
+        1885,
+        1903
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "assignments": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/assignments.md",
+      "before_bytes": 228986,
+      "before_sha256": "15b992d3b73851a7813e54f40c3b3fa7896c2e2d26de272d2dc9f337f9e58429",
+      "after_bytes": 232360,
+      "after_sha256": "7bc429126dd5010d085d8c099eb68fa8e65199c21aab1e51fbe9be6b64da291c",
+      "old_prefix_preserved": true,
+      "prefix_sha256": "15b992d3b73851a7813e54f40c3b3fa7896c2e2d26de272d2dc9f337f9e58429",
+      "added_lines": [
+        1412,
+        1428
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "gates": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/gates.md",
+      "before_bytes": 228287,
+      "before_sha256": "a768bf013b1ce5d180173c595275cece89877c59d3683134938ac6e858445343",
+      "after_bytes": 232061,
+      "after_sha256": "b09937d867f43073f5a26661389fbbf81b7e89221b79d252636b91d7a0b8e739",
+      "old_prefix_preserved": true,
+      "prefix_sha256": "a768bf013b1ce5d180173c595275cece89877c59d3683134938ac6e858445343",
+      "added_lines": [
+        1744,
+        1761
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "reviews": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/reviews.md",
+      "before_bytes": 471165,
+      "before_sha256": "c18be8613b0744ae123d273dce8755a4df25b1e24f5646c9ead7e7ac4d53dde0",
+      "after_bytes": 473970,
+      "after_sha256": "a379a05fb21aec58b15460fe9d6c0b12097c065b5101ae24c47cb289a4f09cc9",
+      "old_prefix_preserved": true,
+      "prefix_sha256": "c18be8613b0744ae123d273dce8755a4df25b1e24f5646c9ead7e7ac4d53dde0",
+      "added_lines": [
+        3022,
+        3037
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "trace": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/trace.md",
+      "before_bytes": 383826,
+      "before_sha256": "ca51451e857bb3b87af4b3016eff16e868b019240a897a4f1ee2904cd78bc292",
+      "after_bytes": 389917,
+      "after_sha256": "8107df1076adf484c0d84ee321f2dd6c82a8330e5c2fbe90e950227b97f4cc69",
+      "old_prefix_preserved": true,
+      "prefix_sha256": "ca51451e857bb3b87af4b3016eff16e868b019240a897a4f1ee2904cd78bc292",
+      "added_lines": [
+        2446,
+        2480
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    }
+  },
+  "all_old_prefixes_preserved": true,
+  "unique_format_and_new_markers": true,
+  "new_relative_links_checked": [
+    {
+      "record": "items",
+      "target": "../evidence/disclosure-s2/user-approval.json"
+    },
+    {
+      "record": "items",
+      "target": "../evidence/disclosure-s2/task.md"
+    },
+    {
+      "record": "items",
+      "target": "../evidence/disclosure-s2/executor-load.json"
+    },
+    {
+      "record": "items",
+      "target": "../evidence/disclosure-s2/verifier-supply.json"
+    },
+    {
+      "record": "items",
+      "target": "../evidence/disclosure-s2/recorder-supply.json"
+    },
+    {
+      "record": "items",
+      "target": "../evidence/disclosure-s1/next-execution-request-v2.json"
+    },
+    {
+      "record": "items",
+      "target": "../evidence/disclosure-s1/gate-objects.json"
+    },
+    {
+      "record": "items",
+      "target": "../artifacts/mechanical-v5/S2.md"
+    },
+    {
+      "record": "items",
+      "target": "../evidence/disclosure-s2/entry-input/manifest.json"
+    },
+    {
+      "record": "assignments",
+      "target": "../evidence/disclosure-s2/user-approval.json"
+    },
+    {
+      "record": "assignments",
+      "target": "../evidence/disclosure-s2/task.md"
+    },
+    {
+      "record": "assignments",
+      "target": "../evidence/disclosure-s2/executor-load.json"
+    },
+    {
+      "record": "assignments",
+      "target": "../evidence/disclosure-s2/verifier-supply.json"
+    },
+    {
+      "record": "assignments",
+      "target": "../evidence/disclosure-s2/recorder-supply.json"
+    },
+    {
+      "record": "assignments",
+      "target": "../evidence/disclosure-s1/next-execution-request-v2.json"
+    },
+    {
+      "record": "assignments",
+      "target": "../evidence/disclosure-s1/gate-objects.json"
+    },
+    {
+      "record": "assignments",
+      "target": "../artifacts/mechanical-v5/S2.md"
+    },
+    {
+      "record": "assignments",
+      "target": "../evidence/disclosure-s2/entry-input/manifest.json"
+    },
+    {
+      "record": "gates",
+      "target": "../evidence/disclosure-s2/user-approval.json"
+    },
+    {
+      "record": "gates",
+      "target": "../evidence/disclosure-s2/task.md"
+    },
+    {
+      "record": "gates",
+      "target": "../evidence/disclosure-s2/executor-load.json"
+    },
+    {
+      "record": "gates",
+      "target": "../evidence/disclosure-s2/verifier-supply.json"
+    },
+    {
+      "record": "gates",
+      "target": "../evidence/disclosure-s2/recorder-supply.json"
+    },
+    {
+      "record": "gates",
+      "target": "../evidence/disclosure-s1/next-execution-request-v2.json"
+    },
+    {
+      "record": "gates",
+      "target": "../evidence/disclosure-s1/gate-objects.json"
+    },
+    {
+      "record": "gates",
+      "target": "../artifacts/mechanical-v5/S2.md"
+    },
+    {
+      "record": "gates",
+      "target": "../evidence/disclosure-s2/entry-input/manifest.json"
+    },
+    {
+      "record": "gates",
+      "target": "../evidence/disclosure-s2/user-approval.json"
+    },
+    {
+      "record": "reviews",
+      "target": "../evidence/disclosure-s2/user-approval.json"
+    },
+    {
+      "record": "reviews",
+      "target": "../evidence/disclosure-s2/task.md"
+    },
+    {
+      "record": "reviews",
+      "target": "../evidence/disclosure-s2/executor-load.json"
+    },
+    {
+      "record": "reviews",
+      "target": "../evidence/disclosure-s2/verifier-supply.json"
+    },
+    {
+      "record": "reviews",
+      "target": "../evidence/disclosure-s2/recorder-supply.json"
+    },
+    {
+      "record": "reviews",
+      "target": "../evidence/disclosure-s1/next-execution-request-v2.json"
+    },
+    {
+      "record": "reviews",
+      "target": "../evidence/disclosure-s1/gate-objects.json"
+    },
+    {
+      "record": "reviews",
+      "target": "../artifacts/mechanical-v5/S2.md"
+    },
+    {
+      "record": "reviews",
+      "target": "../evidence/disclosure-s2/entry-input/manifest.json"
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/disclosure-s2/user-approval.json"
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/disclosure-s2/task.md"
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/disclosure-s2/executor-load.json"
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/disclosure-s2/verifier-supply.json"
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/disclosure-s2/recorder-supply.json"
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/disclosure-s1/next-execution-request-v2.json"
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/disclosure-s1/gate-objects.json"
+    },
+    {
+      "record": "trace",
+      "target": "../artifacts/mechanical-v5/S2.md"
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/disclosure-s2/entry-input/manifest.json"
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/disclosure-s2/user-approval.json"
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/disclosure-s2/task.md"
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/disclosure-s2/executor-load.json"
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/disclosure-s2/verifier-supply.json"
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/disclosure-s2/recorder-supply.json"
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/disclosure-s2/environment.json"
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/disclosure-s2/before-sources.json"
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/disclosure-s2/execution-attempts.json"
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/disclosure-s1/gate-request.md"
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/disclosure-s1/gate-objects.json"
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/disclosure-s1/next-execution-request-v2.json"
+    },
+    {
+      "record": "trace",
+      "target": "../evidence/disclosure-s1/recorder-postreview-receipt.json"
+    },
+    {
+      "record": "trace",
+      "target": "../artifacts/disclosure-s1-review-r1.json"
+    },
+    {
+      "record": "trace",
+      "target": "../artifacts/mechanical-v5/S2.md"
+    }
+  ],
+  "new_relative_link_count": 60,
+  "preparation_metadata": {
+    "before_source_count": 95,
+    "recorded_at_utc": "2026-12-10T22:53:29.151869+00:00",
+    "branch_declared": "dev/kernel-process-graph-20261209",
+    "head_declared": "83e5806831068a8ad2e06ab599da65c134d3bb01",
+    "no95_product_hash_recheck_by_recorder": true,
+    "environment_declared": {
+      "recorded_at_utc": "2026-12-10T22:54:02.944954+00:00",
+      "invocation": [
+        ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+        "-B",
+        ".evaluation/kernel-process/afkg-disclosure-s2-next/check_environment.py"
+      ],
+      "python": "3.12.13",
+      "sqlite": "3.53.0",
+      "platform": "Linux",
+      "machine": "aarch64",
+      "provider_binary_sha256": "c80c9a46fe45ce2d59494029216bbb0e19935b2640e51978ffd7573137067194",
+      "versions": {
+        "astrofairy": "0.1.0a4",
+        "ruff": "0.17.3",
+        "mypy": "2.4.0",
+        "jsonschema": "4.26.0"
+      },
+      "scope": "Existing provider only; no install/network/model/browser/HTTP/service/business data; metadata is not zero ambient proof."
+    },
+    "execution_attempts": {
+      "recorded_at_utc": "2026-12-10T22:53:29.151869+00:00",
+      "attempts": [
+        {
+          "tool_chunk": "b95d9d",
+          "operation": "git branch --show-current (read-only)",
+          "exit_code": 129,
+          "observation": "Installed Git lacks option; same command process had already created owned scratch/evidence and verified S1 source pairs. No product mutation.",
+          "recovery": "git rev-parse --abbrev-ref HEAD and rev-parse HEAD succeeded at162fdd; existing root preserved.",
+          "availability": "Conversation tool receipt only; standalone full raw not saved."
+        }
+      ],
+      "reading": "Initial combined output truncated; no claim current full read of omitted method/fixture lines. Retained previous full load and separately bounded current reads declared in executor-load."
+    },
+    "not_product_results": true
+  },
+  "preserved_prior_S1_limits": "Finite singleR1/currentv3 8/8+7/7,1medium independently closed/open0,3observations accepted as presented. Priorraw loss/collector/API/projection/ambient/identity/host/rollback/SOURCES limits unchanged; acceptance is not N2/sampling-stop or currentS2 proof.",
+  "S2_scope": "Only exact7165B v2 Task-consumer revalidation and authorized TMPDIR fixture/CLI-B-timeout30/currentmodel independently-oracled golden preparation; eleven targets current component not yet executed/accepted.",
+  "no_component_acceptance_or_other_slice_authority": true,
+  "preserved_global": "Original23/U01-U08/H custody/actual responsibilities, mainS4 unfinished/old WIP/acceptance/failures retained; no seven-stage restart, no S3S5S6/newS4/install/network/model/browser/HTTP/service/business/outbound/fullbuildSOURCES/Git permission.",
+  "unanchored": "untracked; no recorder Git/product/test/SQL/network/install/model/browser/newagent or sibling writes.",
+  "python_actual": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:39:32) [GCC 14.3.0]",
+  "model_version": "unknown"
+}

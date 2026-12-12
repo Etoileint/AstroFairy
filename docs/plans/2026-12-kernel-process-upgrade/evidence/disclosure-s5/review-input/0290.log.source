@@ -1,0 +1,322 @@
+RUF022 [*] `__all__` is not sorted
+  --> skills/fairy/scripts/astrofairy/__init__.py:12:11
+   |
+10 |   from astrofairy._viewer_runtime import ViewerHost
+11 |
+12 |   __all__ = [
+   |  ___________^
+13 | |     "Capability",
+14 | |     "Context",
+15 | |     "FairyError",
+16 | |     "GraphRead",
+17 | |     "ResourcePolicy",
+18 | |     "SharingContext",
+19 | |     "SharingHost",
+20 | |     "Workshop",
+21 | |     "ViewerHost",
+22 | |     "__version__",
+23 | | ]
+   | |_^
+help: Apply an isort-style sorting to `__all__`
+   |
+19 |     "SharingHost",
+20 +     "ViewerHost",
+21 |     "Workshop",
+   -     "ViewerHost",
+22 |     "__version__",
+   |
+
+E501 Line too long (118 > 110)
+   --> skills/fairy/scripts/astrofairy/_cli.py:280:111
+    |
+279 |         with GraphRead.open(arguments.home, task=arguments.task) as reader:
+280 |             return reader.query(_input(arguments.query), cut=None if arguments.cut is None else _input(arguments.cut),
+    |                                                                                                               ^^^^^^^^
+281 |                                 cursor=arguments.cursor)
+282 |     if arguments.command == "view":
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> skills/fairy/scripts/astrofairy/_cli.py:373:24
+    |
+371 |                 try:
+372 |                     result["viewer"] = present(arguments.home, task, host=viewer_host)
+373 |                 except Exception:
+    |                        ^^^^^^^^^
+374 |                     result["viewer"] = {"mode": "text", "reason": "Local viewer is unavailable",
+375 |                                         "recovery": "view " + task}
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> skills/fairy/scripts/astrofairy/_viewer.py:1:1
+   |
+ 1 | / from __future__ import annotations
+ 2 | |
+ 3 | | import hashlib
+ 4 | | import hmac
+ 5 | | import queue
+ 6 | | import re
+ 7 | | import secrets
+ 8 | | import threading
+ 9 | | import time
+10 | | from collections import OrderedDict
+11 | | from concurrent.futures import Future, TimeoutError as FutureTimeout
+12 | | from dataclasses import dataclass, field
+13 | | from http import HTTPStatus
+14 | | from pathlib import Path
+15 | | from typing import TYPE_CHECKING, Any
+16 | | from urllib.parse import unquote_to_bytes
+17 | |
+18 | | from astrofairy._contracts import canonical, content_ref, digest, object_value, parse_json
+19 | | from astrofairy._documents import freeze
+20 | | from astrofairy._errors import FairyError
+21 | | from astrofairy._graph import GraphRead, _read_operation, validate
+22 | | from astrofairy._limits import LIMITS
+23 | | from astrofairy._presentation import _read_document_fragment
+   | |____________________________________________________________^
+24 |
+25 |   if TYPE_CHECKING:
+   |
+help: Organize imports
+   |
+10 | from collections import OrderedDict
+   - from concurrent.futures import Future, TimeoutError as FutureTimeout
+11 + from concurrent.futures import Future
+12 + from concurrent.futures import TimeoutError as FutureTimeout
+13 | from dataclasses import dataclass, field
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> skills/fairy/scripts/astrofairy/_viewer.py:182:28
+    |
+180 |                     try:
+181 |                         future.set_result(operation())
+182 |                     except Exception as exc:
+    |                            ^^^^^^^^^
+183 |                         future.set_exception(exc)
+184 |         finally:
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> skills/fairy/scripts/astrofairy/_viewer.py:381:16
+    |
+379 |         try:
+380 |             status, data, media, etag_allowed = self._dispatch(environment)
+381 |         except Exception as exc:
+    |                ^^^^^^^^^
+382 |             code = exc.code if isinstance(exc, FairyError) and exc.code in _STATUS else "view_unavailable"
+383 |             status, media, etag_allowed = _STATUS[code], "application/json; charset=utf-8", False
+    |
+
+E501 Line too long (151 > 110)
+   --> skills/fairy/scripts/astrofairy/_viewer.py:396:111
+    |
+394 | …
+395 | …
+396 | …nd environment.get("PATH_INFO") == "/v1/record" and not etag_allowed and status == 200
+    |                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+397 | …
+398 | …
+    |
+
+SIM105 Use `contextlib.suppress(FileExistsError)` instead of `try`-`except`-`pass`
+  --> skills/fairy/scripts/astrofairy/_viewer_runtime.py:40:13
+   |
+38 |           self.path = home.absolute() / "viewer_runtime"
+39 |           with _parent(self.path) as parent:
+40 | /             try:
+41 | |                 os.mkdir(self.path.name, mode=0o700, dir_fd=parent)
+42 | |             except FileExistsError:
+43 | |                 pass
+   | |____________________^
+44 |               self.fd = os.open(self.path.name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
+45 |           try:
+   |
+help: Replace `try`-`except`-`pass` with `with contextlib.suppress(FileExistsError): ...`
+   |
+11 | import time
+   - from contextlib import contextmanager
+12 + from contextlib import contextmanager, suppress
+13 | from dataclasses import dataclass
+--------------------------------------------------------------------------------
+39 |         with _parent(self.path) as parent:
+   -             try:
+40 +             with suppress(FileExistsError):
+41 |                 os.mkdir(self.path.name, mode=0o700, dir_fd=parent)
+   -             except FileExistsError:
+   -                 pass
+42 |             self.fd = os.open(self.path.name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+E501 Line too long (119 > 110)
+   --> skills/fairy/scripts/astrofairy/_viewer_runtime.py:172:111
+    |
+170 |     try:
+171 |         process = subprocess.Popen(
+172 |             [sys.executable, "-B", "-c", "from astrofairy._viewer_runtime import main; main()"], stdin=subprocess.PIPE,
+    |                                                                                                               ^^^^^^^^^
+173 |             stdout=subprocess.DEVNULL, stderr=error_fd, env=environment, start_new_session=True,
+174 |         )
+    |
+
+E501 Line too long (111 > 110)
+   --> skills/fairy/scripts/astrofairy/_viewer_runtime.py:184:111
+    |
+182 |         process.stdin.close()
+183 |     except OSError as exc:
+184 |         raise FairyError("view_unavailable", "Viewer startup is unconfirmed; inspect before retrying") from exc
+    |                                                                                                               ^
+185 |     threading.Thread(target=process.wait, name="astrofairy-view-reaper", daemon=True).start()
+186 |     return process
+    |
+
+E501 Line too long (118 > 110)
+   --> skills/fairy/scripts/astrofairy/_viewer_runtime.py:219:111
+    |
+217 |                     raise FairyError("deadline", "Viewer startup is unconfirmed; inspect before retrying")
+218 |                 time.sleep(LIMITS.watchdog_tick_seconds)
+219 |             if descriptor is None or descriptor["store"] != source["store"] or descriptor["model"] != source["model"]:
+    |                                                                                                               ^^^^^^^^
+220 |                 raise FairyError("view_unavailable", "Viewer source identity differs")
+221 |             registration = _control(descriptor, "/control/register", {"instance": descriptor["instance"], "task": task})
+    |
+
+E501 Line too long (120 > 110)
+   --> skills/fairy/scripts/astrofairy/_viewer_runtime.py:221:111
+    |
+219 |             if descriptor is None or descriptor["store"] != source["store"] or descriptor["model"] != source["model"]:
+220 |                 raise FairyError("view_unavailable", "Viewer source identity differs")
+221 |             registration = _control(descriptor, "/control/register", {"instance": descriptor["instance"], "task": task})
+    |                                                                                                               ^^^^^^^^^^
+222 |             if set(registration) != {"format", "instance", "client", "token", "task"} or (
+223 |                 registration["task"] != task or type(registration["format"]) is not int
+    |
+
+E501 Line too long (116 > 110)
+   --> skills/fairy/scripts/astrofairy/_viewer_runtime.py:250:111
+    |
+248 |                     if descriptor is None:
+249 |                         return {"mode": "text", "task": task, "status": "not_running"}
+250 |                     if descriptor["store"] != frame["cut"]["store"] or descriptor["model"] != frame["cut"]["model"]:
+    |                                                                                                               ^^^^^^
+251 |                         raise FairyError("permission", "Viewer runtime belongs to another source")
+252 |                     _control(descriptor, "/control/stop")
+    |
+
+E501 Line too long (119 > 110)
+   --> skills/fairy/scripts/astrofairy/_viewer_runtime.py:264:111
+    |
+262 |                             "recovery": "view " + task + " --no-open"}
+263 |                 if not no_open and host.opener is not None:
+264 |                     url = "http://" + LIMITS.http_host + ":" + str(descriptor["port"]) + "/#" + urlencode(registration)
+    |                                                                                                               ^^^^^^^^^
+265 |                     host.opener(url)
+266 |                     observed["opened"] = True
+    |
+
+E501 Line too long (112 > 110)
+   --> skills/fairy/scripts/astrofairy/_viewer_runtime.py:300:111
+    |
+298 |             if runtime.read() is not None:
+299 |                 raise FairyError("view_unavailable", "Existing descriptor requires verified recovery")
+300 |             application = ViewerApplication(home, instance=secrets.token_hex(16), control=secrets.token_hex(32),
+    |                                                                                                               ^^
+301 |                                             store=store, model=model)
+302 |             socket_map: dict[Any, Any] = {}
+    |
+
+PYI034 `__enter__` methods in classes like `LiveViewer` usually return `self` at runtime
+  --> skills/fairy/scripts/astrofairy/tests/_viewer_support.py:27:9
+   |
+25 |         self.client: dict[str, str] = {}
+26 |
+27 |     def __enter__(self) -> LiveViewer:
+   |         ^^^^^^^^^
+28 |         def observed(*args: Any, **kwargs: Any) -> subprocess.Popen[bytes]:
+29 |             process = _spawn(*args, **kwargs)
+   |
+help: Use `Self` as return type
+   |
+6  | from contextlib import nullcontext
+   - from typing import TYPE_CHECKING, Any
+7  + from typing import TYPE_CHECKING, Any, Self
+8  | from unittest.mock import patch
+--------------------------------------------------------------------------------
+26 |
+   -     def __enter__(self) -> LiveViewer:
+27 +     def __enter__(self) -> Self:
+28 |         def observed(*args: Any, **kwargs: Any) -> subprocess.Popen[bytes]:
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+S106 Possible hardcoded password assigned to argument: "token"
+  --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py:53:65
+   |
+51 |         self.assertEqual((status, raw, warm["ETag"]), (200, b"", headers["ETag"]))
+52 |         self.assertEqual(warm["Content-Length"], headers["Content-Length"])
+53 |         status, _h, raw = self.live.request("/v1/record", args, token="wrong",
+   |                                                                 ^^^^^^^^^^^^^
+54 |                                            headers={"If-None-Match": headers["ETag"]})
+55 |         self.assertEqual(status, 401)
+   |
+
+E501 Line too long (111 > 110)
+   --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py:127:111
+    |
+125 |                         {"Origin": "http://evil.invalid"}, {"Sec-Fetch-Site": "cross-site"},
+126 |                         {"Host": "localhost:" + str(self.live.descriptor["port"])}]:
+127 |             status, response, _raw = self.live.request("/v1/frame", {"q": {"kind": "issues"}}, headers=headers)
+    |                                                                                                               ^
+128 |             self.assertEqual(status, 403)
+129 |             self.assertNotIn("Access-Control-Allow-Origin", response)
+    |
+
+S106 Possible hardcoded password assigned to argument: "token"
+   --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py:152:61
+    |
+150 |     def test_static_whitelist_csp_and_data_bounds_do_not_expose_runtime(self) -> None:
+151 |         for path in ("/", "/static/app.js", "/static/settings.js", "/static/cytoscape.min.js"):
+152 |             status, headers, _raw = self.live.request(path, token="irrelevant")
+    |                                                             ^^^^^^^^^^^^^^^^^^
+153 |             self.assertEqual(status, 200)
+154 |             self.assertIn("script-src 'self'", headers["Content-Security-Policy"])
+    |
+
+PERF401 Use `list.extend` to create a transformed list
+   --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py:177:13
+    |
+175 |           registrations = [self.live.client]
+176 |           for _ in range(31):
+177 | /             registrations.append(_control(self.live.descriptor, "/control/register",
+178 | |                 {"instance": self.live.descriptor["instance"], "task": self.task}))
+    | |___________________________________________________________________________________^
+179 |           with ThreadPoolExecutor(max_workers=4) as pool:
+180 |               results = list(pool.map(lambda c: self.live.request("/v1/frame", {"q": {"kind": "issues"}},
+    |
+help: Replace for loop with list.extend
+
+B017 Do not assert blind exception: `Exception`
+   --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py:183:14
+    |
+181 |                                                                  token=c["token"])[0], registrations))
+182 |         self.assertEqual(results, [200] * 32)
+183 |         with self.assertRaises(Exception):
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+184 |             _control(self.live.descriptor, "/control/register",
+185 |                      {"instance": self.live.descriptor["instance"], "task": self.task})
+    |
+
+E501 Line too long (115 > 110)
+   --> skills/fairy/scripts/astrofairy/tests/test_process_viewer_http.py:203:111
+    |
+201 |             self.assertNotIn(b'"nodes"', raw)
+202 |         value = {"instance": self.live.descriptor["instance"], "task": self.task, "scope": "team"}
+203 |         status, _, _ = self.live.request("/control/register", method="POST", token=self.live.descriptor["control"],
+    |                                                                                                               ^^^^^
+204 |             body=canonical(value), headers={"Content-Type": "application/json"})
+205 |         self.assertEqual(status, 401)
+    |
+
+Found 22 errors.
+[*] 2 fixable with `--fix` (2 unsafe fixes available with `--fix --unsafe-fixes`).

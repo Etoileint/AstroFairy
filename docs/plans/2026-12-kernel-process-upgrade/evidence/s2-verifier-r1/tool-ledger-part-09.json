@@ -1,0 +1,14 @@
+{
+  "artifact_type": "Independent S2 actual host tool capture; bounded/truncated stdout remains marked, not full-read proof",
+  "record": {
+    "command": "python - <<'PY'\nfrom pathlib import Path\nimport importlib.util\nq=Path('.evaluation/kernel-process/afkg-20261209/s2/verifier-r1/run_tool.py');s=importlib.util.spec_from_file_location('s2_independent_runner',q);r=importlib.util.module_from_spec(s);s.loader.exec_module(r);r.run('formal-loading',['dev/check_process_plan_evidence.py','--input','docs/plans/2026-12-kernel-process-upgrade/evidence/s2-review-input-r1/manifest.json','--role-loads','docs/plans/2026-12-kernel-process-upgrade/artifacts/s2-loading-bindings.json','--references','docs/plans/2026-12-kernel-process-upgrade/artifacts/s2-reference-bindings.json','--method-source','<AUTHORIZED_EXTERNAL_METHOD_ROOT>','--require-original','--out','docs/plans/2026-12-kernel-process-upgrade/evidence/s2-verifier-r1/formal-loading-result.json'])\nPY",
+    "workdir": "$PROJECT",
+    "started_at": "2026-12-09T18:21:26.959Z",
+    "ended_at": "2026-12-09T18:21:27.603Z",
+    "chunk_id": "0f82c6",
+    "wall_time_seconds": 0.451903097,
+    "exit_code": 0,
+    "original_token_count": 42,
+    "output": "{\"name\": \"formal-loading\", \"exit_code\": 0, \"elapsed_seconds\": 0.4025071900105104, \"stdout_tail\": \"{\\\"status\\\": \\\"verified\\\", \\\"exit_code\\\": 0}\\n\", \"stderr_tail\": \"\"}\n"
+  }
+}

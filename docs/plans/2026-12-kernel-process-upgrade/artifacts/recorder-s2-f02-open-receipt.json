@@ -1,0 +1,323 @@
+{
+  "artifact_type": "sole recorder S2 F02 light source-authority OPEN transcription, no repair/closure or final opinion",
+  "unit_identity": "/root/awm_recorder",
+  "recorded_at_utc": "2026-12-09T19:37:19.811949+00:00",
+  "object": "AFKG-EX-S2 v1",
+  "gate": "G-AFKG-EX-S2",
+  "record_family": "v0.2",
+  "source_binding": {
+    "evidence/s2-verifier-r1/F-EX-S2-02-original.json": {
+      "sha256": "d1611c542df160f06e6e68b113625e5af34d107b9791181f5744a98ea7b8783b",
+      "bytes": 3176
+    },
+    "evidence/s2-review-input-r1-v5/manifest.json": {
+      "sha256": "5955ebf601aa8a6886447b5a51b8f80b6d3b503f25ac316a2927be4975ecd985",
+      "bytes": 87818
+    },
+    "artifacts/s2-review-task-r1-v5-supply-supplement.md": {
+      "sha256": "0e0283bc575e82ce998ca9cf0ae12c11359c19daf2eba548d22cdcd4bd2cf13a",
+      "bytes": 876
+    },
+    "artifacts/recorder-s2-f01-receipt.json": {
+      "sha256": "cb1cab3f5966f8172f2c321aa4a06e178bb6cf9168d0c5d19a88a996eeb18c54",
+      "bytes": 19304
+    },
+    "artifacts/s2-recorder-current-supply.json": {
+      "sha256": "d57a085be036ced390f295f0409cdeb46d58f5d30c5ab27127cc20962bb0cd78",
+      "bytes": 4767
+    }
+  },
+  "current_recording_supply": {
+    "available_now": true,
+    "original_methods": [
+      {
+        "identity": "router",
+        "document": "CLAUDE.md",
+        "sha256": "4b3ca7031ceed2c79b827faf23446d540a64c74e406036a8dcfb9a8afa530bd6",
+        "current_identity_matches_original": true,
+        "current_reading_level": "SHA256 identity recheck; original full-text loading trajectory retained; no new full-read claim this supply turn",
+        "original_full_read_receipt": "artifacts/recorder-load.json",
+        "recovery_lineage": "artifacts/s0-recorder-recovery-load.json"
+      },
+      {
+        "identity": "main",
+        "document": ".claude/skills/awm/SKILL.md",
+        "sha256": "bbf07383fe1e3d072791824636410398789f62b14bd515285cc75fc480851297",
+        "current_identity_matches_original": true,
+        "current_reading_level": "SHA256 identity recheck; original full-text loading trajectory retained; no new full-read claim this supply turn",
+        "original_full_read_receipt": "artifacts/recorder-load.json",
+        "recovery_lineage": "artifacts/s0-recorder-recovery-load.json"
+      },
+      {
+        "identity": "protocol",
+        "document": ".claude/skills/awm/PROTOCOL.md",
+        "sha256": "811c66a92460404bba576bbfe7c8acbbfaebd2b7ff2e5ad515959ce4c8fcbb06",
+        "current_identity_matches_original": true,
+        "current_reading_level": "SHA256 identity recheck; original full-text loading trajectory retained; no new full-read claim this supply turn",
+        "original_full_read_receipt": "artifacts/recorder-load.json",
+        "recovery_lineage": "artifacts/s0-recorder-recovery-load.json"
+      },
+      {
+        "identity": "formats",
+        "document": ".claude/skills/awm/FORMATS.md",
+        "sha256": "f268d879fa3ce2e92d4ad3db061a2cd7cc26bc4f4fea3626630144e791735fce",
+        "current_identity_matches_original": true,
+        "current_reading_level": "SHA256 identity recheck; original full-text loading trajectory retained; no new full-read claim this supply turn",
+        "original_full_read_receipt": "artifacts/recorder-load.json",
+        "recovery_lineage": "artifacts/s0-recorder-recovery-load.json",
+        "later_full_reread_chunks": [
+          "f8b6ab",
+          "684268"
+        ]
+      }
+    ],
+    "current_identity_chunk": "8d5146",
+    "identity_exit_code": 0,
+    "four_originals_unchanged": true,
+    "read_level": "identity recheck plus retained complete original/recovery/FORMATS full-read lineage; no fresh full method reread claimed",
+    "existing_current_supply_receipt": "artifacts/s2-recorder-current-supply.json",
+    "current_capability": "shell/stdlib UTF8 JSON/hash and factual append-only records",
+    "no_permanent_supply_or_actor_authentication_claim": true
+  },
+  "actual_read_scope": {
+    "full_text": [
+      "evidence/s2-verifier-r1/F-EX-S2-02-original.json",
+      "artifacts/s2-review-task-r1-v5-supply-supplement.md"
+    ],
+    "metadata": [
+      "v5 manifest identity/header/count",
+      "own current supply and prior record prefix metadata"
+    ],
+    "product_or_test_source_read": false,
+    "snapshot_scan": false,
+    "executor_selfcheck_read": false,
+    "prior_quality_opinion_body_read": false,
+    "product_testing_or_quality_judgment": false
+  },
+  "finding": {
+    "finding_id": "F-EX-S2-02",
+    "created_at_utc": "2026-12-09T19:34:13.615466+00:00",
+    "severity": "light",
+    "status": "OPEN",
+    "classification": "current source authority/SSOT deviation; not demonstrated current numeric admission bypass",
+    "current_manifest_sha256": "5955ebf601aa8a6886447b5a51b8f80b6d3b503f25ac316a2927be4975ecd985",
+    "criteria": [
+      "MS-C04",
+      "MS-C08",
+      "MS-C11"
+    ],
+    "step": "S2.04",
+    "output": "O08",
+    "position": {
+      "path": "skills/fairy/scripts/astrofairy/_task_work.py",
+      "line": 142,
+      "sha256": "09e9fb4ac4b4ab7b3c0494adfd67b543998a0c364000d68b89b5afe1ab2b0242"
+    },
+    "description": "_call_links compares combined refs against literal 128 while the named call_link_refs resource authority already resides in LIMITS. MC4 section6 line213 requires resource parameters to be consumed from _limits/trusted configuration without scattered magic values. This new consumer duplicates the same approved bound instead of consuming its field.",
+    "norm": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v4/contracts.md",
+      "line": 213,
+      "sha256": "7794cb0f5c093236c4c9f336c9766b833f86e3037901510d6d0bfab214fedb31"
+    },
+    "evidence": {
+      "literal": "len(intents) + len(responses) + len(command.get(\"refs\", [])) > 128",
+      "authority": {
+        "path": "skills/fairy/scripts/astrofairy/_limits.py",
+        "line": 99,
+        "field": "LIMITS.call_link_refs",
+        "current_value": 128,
+        "sha256": "626d07f01dbe4266e99964a176b5688e0a398decd8a4e3ee9d7a5deb4361b6c0"
+      },
+      "canonical_enforcement": {
+        "path": "skills/fairy/scripts/astrofairy/_graph.py",
+        "lines": [
+          675,
+          676,
+          677,
+          717
+        ],
+        "observation": "Canonical Call validation independently measures call_link_refs through Budget. Both values equal128 now, so this finding does not claim current over-limit acceptance or an effects bypass."
+      },
+      "actual_static_tool_receipts": [
+        "b0d6b6/exit0",
+        "442d40/exit0",
+        "9b7c14/exit0"
+      ]
+    },
+    "attack_start": "A future approved data-only resource change would leave this consumer silently pinned to the copied old bound. Current static authority violation is directly visible; no unauthorized production limit change was performed.",
+    "closure_path": "Consume the existing LIMITS.call_link_refs in the helper; keep the approved numeric value/semantic contract unchanged, and verify exact named-field use plus current reference-boundary behavior. Ordinary S2 implementation correction; no reslicing/new user authorization needed.",
+    "mechanization": {
+      "classification": "mechanizable",
+      "target": "source guard/runtime regression for the named ref-budget consumer; use existing limit field rather than a second value",
+      "status": "pending correction and independent recheck"
+    },
+    "limits": [
+      "Static source-authority finding, not a newly proved runtime incorrect-128 result.",
+      "Full native owner is still running on frozen v5; no source modification or owner result is asserted.",
+      "Existing F01 recheck remains separately closed."
+    ],
+    "user_gate": "pending; no arbiter signature"
+  },
+  "strict_interpretation": {
+    "severity": "light",
+    "state": "OPEN",
+    "current_literal": 128,
+    "current_named_LIMITS_value": 128,
+    "canonical_enforcement_already_named_budget": true,
+    "current_numeric_bypass_proved": false,
+    "effect_bypass_proved": false,
+    "unauthorized_production_limit_change": false,
+    "future_data_only_change_silent_drift_risk": "as original source-authority finding, not actual observed future event",
+    "closure_path": "existing LIMITS.call_link_refs consumer, unchanged approved value/semantics; named-field and boundary source/runtime regression then independent recheck",
+    "repair_performed_or_submitted": false,
+    "independent_closure_received": false
+  },
+  "v5_supply": {
+    "manifest": "evidence/s2-review-input-r1-v5/manifest.json",
+    "sha256": "5955ebf601aa8a6886447b5a51b8f80b6d3b503f25ac316a2927be4975ecd985",
+    "bytes": 87818,
+    "files": 338,
+    "created_at": "2026-12-09T19:21:58.174038+00:00",
+    "supplement": "artifacts/s2-review-task-r1-v5-supply-supplement.md",
+    "scope": "existing search-requirements.in supply-only; no product/test/spec/lock/dependency/permission change or installation",
+    "freeze_status": "full independent owner still running, root explicitly reports frozen source unchanged; no completion outcome by recorder"
+  },
+  "outputs": {
+    "items": {
+      "path": "records/items.md",
+      "sha256": "9c87c6e5d55afd8a4bdb972dfa85dc6ecea8dbf36f5d6fff8573eaaf1092b624",
+      "bytes": 147363,
+      "previous_sha256": "6e4c6ca4e4df0dd486821a24414c38bc28da60e3ebc2fb5183f5da7d4a1d437d",
+      "previous_bytes": 144715,
+      "old_prefix_unchanged": true,
+      "added_bytes": 2648,
+      "format_marker_count": 1
+    },
+    "assignments": {
+      "path": "records/assignments.md",
+      "sha256": "3f64f949eab0aafe8070b634e8cd66fd9e1e7d1ccf8d1d347768aa6af54ba20b",
+      "bytes": 96098,
+      "previous_sha256": "7edcf11ed5c0c1aabe3c8166e4a1c74fac0d8cf3883cab65923b5ccceb9f4880",
+      "previous_bytes": 93701,
+      "old_prefix_unchanged": true,
+      "added_bytes": 2397,
+      "format_marker_count": 1
+    },
+    "gates": {
+      "path": "records/gates.md",
+      "sha256": "a390563111f8716ccb60dba7b18504a844f600076905f3fb3b0e2af1ab2b0606",
+      "bytes": 113612,
+      "previous_sha256": "00a5e3f68182261f96914d0223a57f6c549e83f19c7f87df1deb4626f6310674",
+      "previous_bytes": 111639,
+      "old_prefix_unchanged": true,
+      "added_bytes": 1973,
+      "format_marker_count": 1
+    },
+    "reviews": {
+      "path": "records/reviews.md",
+      "sha256": "49b26efe029c1d3debfdbeccf7760134163077a0573423d3d6b39290f9a813d0",
+      "bytes": 187580,
+      "previous_sha256": "4a8f52b676693c3a0fad98cce30874f0fb9f47e93632c66efa515a49e3b4f787",
+      "previous_bytes": 184529,
+      "old_prefix_unchanged": true,
+      "added_bytes": 3051,
+      "format_marker_count": 1
+    },
+    "trace": {
+      "path": "records/trace.md",
+      "sha256": "7eb8ce956606a88e5b68516ca5d667870ca1c98e5497b7e2031615a5379f8335",
+      "bytes": 174760,
+      "previous_sha256": "9e21b96318ffbb315b8e3e63aa1a08af796fd206aeaa78f2bdc5e6c23b142901",
+      "previous_bytes": 171316,
+      "old_prefix_unchanged": true,
+      "added_bytes": 3444,
+      "format_marker_count": 1
+    }
+  },
+  "all_five_old_prefixes_unchanged": true,
+  "all_five_single_format_marker": true,
+  "transcription_line_index": {
+    "items": {
+      "append_start_line": 1127,
+      "append_end_line": 1144,
+      "sections": [
+        {
+          "line": 1129,
+          "heading": "## S2 F02轻微原OPEN／v5供料与待修正回核 · 2026-12-09T19:37:19.811949+00:00"
+        }
+      ]
+    },
+    "assignments": {
+      "append_start_line": 713,
+      "append_end_line": 731,
+      "sections": [
+        {
+          "line": 715,
+          "heading": "## S2 F02轻微原OPEN／v5供料与待修正回核 · 2026-12-09T19:37:19.811949+00:00"
+        }
+      ]
+    },
+    "gates": {
+      "append_start_line": 1056,
+      "append_end_line": 1074,
+      "sections": [
+        {
+          "line": 1058,
+          "heading": "## S2 F02轻微原OPEN／v5供料与待修正回核 · 2026-12-09T19:37:19.811949+00:00"
+        }
+      ]
+    },
+    "reviews": {
+      "append_start_line": 1495,
+      "append_end_line": 1515,
+      "sections": [
+        {
+          "line": 1497,
+          "heading": "## S2 F02轻微原OPEN／v5供料与待修正回核 · 2026-12-09T19:37:19.811949+00:00"
+        }
+      ]
+    },
+    "trace": {
+      "append_start_line": 1264,
+      "append_end_line": 1290,
+      "sections": [
+        {
+          "line": 1266,
+          "heading": "## S2 F02轻微原OPEN／v5供料与待修正回核 · 2026-12-09T19:37:19.811949+00:00"
+        },
+        {
+          "line": 1270,
+          "heading": "### T-AFKG-EX-S2-F02-OPEN-V5"
+        },
+        {
+          "line": 1283,
+          "heading": "### 本次原件身份"
+        }
+      ]
+    }
+  },
+  "current_state": {
+    "F01_independent_local_closure": "retained",
+    "F02": "OPEN_pending_original_contract_correction_and_independent_recheck",
+    "S2_formal_full_report_received": false,
+    "S2_user_gate": "pending/default suspended, not user denial",
+    "S3_authorized": false,
+    "whole_product_accepted_or_landed": false
+  },
+  "limits": [
+    "原发现为源码权威/SSOT消费偏差，非新证实运行时incorrect-128/越限或效果旁路。原canonical Call验证独立按Budget测具名字段，当前同值128。独立整包仍运行冻结v5/338，root未改冻源；本通知不报owner结果/全片分数。本岗不读产品/测试/source-snapshot/自检/既有质量意见，不跑产品测试。",
+    "No execution selfcheck/opinion forwarded to verifier; no new agent/role or technical command",
+    "Only five formal records appended plus this new receipt; no product/spec/original report/old artifact/navigation/audit/notes write",
+    "Worktree byte identity, not Git blob freeze/commit/push/release"
+  ],
+  "write_scope": [
+    "records/items.md",
+    "records/assignments.md",
+    "records/gates.md",
+    "records/reviews.md",
+    "records/trace.md",
+    "artifacts/recorder-s2-f02-open-receipt.json"
+  ],
+  "python": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:39:32) [GCC 14.3.0]",
+  "model_version": "unknown"
+}

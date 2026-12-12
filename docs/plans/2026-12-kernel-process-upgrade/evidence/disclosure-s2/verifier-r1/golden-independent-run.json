@@ -1,0 +1,32 @@
+{
+  "label": "golden-independent",
+  "argv": [
+    ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/golden_independent_probe.py"
+  ],
+  "host_cwd": "AstroFairy",
+  "input_manifest_sha256": "5ba282451db12b5a56bda025ae8f64af7651b677ebb4614fb0459bde779a3f81",
+  "source_image": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/verifier-r1/source-image.json",
+  "source_image_sha256": "9a7c46cd275c9d0637af9e221aa32731382709d5acf092e1d384be95f60037ee",
+  "started_at_utc": "2026-12-10T23:22:22.442935+00:00",
+  "ended_at_utc": "2026-12-10T23:22:22.495552+00:00",
+  "elapsed_seconds": 0.05353798100259155,
+  "exit": 0,
+  "timeout": false,
+  "timeout_seconds": 600,
+  "environment_overrides": {
+    "TMPDIR": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "ORT_DISABLE_TELEMETRY": "1",
+    "ASTROFAIRY_MODEL_CACHE": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/model-cache",
+    "MYPYPATH": "<PROJECT_ROOT>/.evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/source-image/skills/fairy/scripts:<PROJECT_ROOT>/.evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/source-image"
+  },
+  "removed_flag_presence": {
+    "ASTROFAIRY_TEST_E5": false
+  },
+  "raw_private_prefix": ".evaluation/kernel-process/afkg-disclosure-s2-next/verifier-r1/golden-independent",
+  "stdout_sha256": "6e1ad106992f99928f7f7c8599528812d5cda4399507a0502b14aa77ba7d11a6",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "public_projection": "Project/provider/stdlib aliases; full raw saved before projection; no arbitrary full environment values captured"
+}

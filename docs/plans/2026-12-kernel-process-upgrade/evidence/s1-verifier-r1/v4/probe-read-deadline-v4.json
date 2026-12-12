@@ -1,0 +1,18 @@
+{
+  "name": "probe-read-deadline-v4",
+  "argv": "[\"<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python\", \"-B\", \".evaluation/kernel-process/afkg-20261209/s1/verifier-r1/v4/probe_read_deadline_v4.py\"]",
+  "cwd": "ASTROFAIRY_ROOT",
+  "environment": {
+    "TMPDIR": ".evaluation/kernel-process/afkg-20261209/s1/verifier-r1/v4/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "interpreter": ".evaluation/kernel-process/afkg-20261209/env/bin/python"
+  },
+  "input_manifest_sha256": "08966ddcced38d884c29a2cd74253eb1d8f63a1f20eb2a277d722456bf94e096",
+  "source_inventory": "Current manifest-bound sources; actual selected argv/closure only. Live test_maintenance paused and not imported by directed v4 probes.",
+  "started_at_utc": "2026-12-09T11:54:45.764189+00:00",
+  "ended_at_utc": "2026-12-09T11:54:55.149874+00:00",
+  "elapsed_seconds": 9.386267586960457,
+  "exit_code": 0,
+  "stdout": "{\"results\": [{\"case\": \"warm1s-after0.7s-work\", \"elapsed_seconds\": 1.0023267520591617, \"code\": \"deadline\", \"consumer_observed\": [{\"busy_timeout_ms\": 299, \"remaining_seconds\": 0.2997301450232044}], \"timeout_trace\": [\"PRAGMA busy_timeout = 999\", \"PRAGMA busy_timeout = 299\", \"PRAGMA busy_timeout\", \"PRAGMA busy_timeout = 299\"]}, {\"case\": \"main-early-transient-lock\", \"code\": \"source_unavailable\"}, {\"case\": \"opening-early-transient-lock\", \"code\": \"source_unavailable\"}, {\"case\": \"document-shared-deadline\", \"code\": \"deadline\", \"elapsed_seconds\": 1.0048907609889284}, {\"case\": \"document-early-lock\", \"code\": \"source_unavailable\", \"elapsed_seconds\": 0.0688606749754399}, {\"case\": \"release-reuse-and-read-purity\", \"all_existing_files_identical\": true, \"no_new_source_sidecars\": true}], \"scope\": \"real synthetic SQLite/archives, process-only bounded deadline injection, no production/model/HTTP/browser\", \"limits\": \"No hardOS scheduling or default5s production worst-case claim\"}\n",
+  "stderr": ""
+}

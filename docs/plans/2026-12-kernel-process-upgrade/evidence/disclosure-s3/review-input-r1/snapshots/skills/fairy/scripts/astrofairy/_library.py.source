@@ -1,0 +1,375 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any, cast
+
+from astrofairy._contracts import canonical, digest, parse_json
+from astrofairy._errors import FairyError, _CoreError
+from astrofairy._graph import CommitAuthority, Owner, RecordRef, _read_operation, library_slot
+from astrofairy._graph_batch import GraphBatch
+from astrofairy._library_policy import LibraryView, control_command, control_kinds, validation_state
+from astrofairy._limits import LIMITS
+from astrofairy._package_codec import (
+    PACKAGE_FORMAT,
+    bundle_value,
+    local_references,
+    package_value,
+    proposal_value,
+)
+
+if TYPE_CHECKING:
+    from astrofairy._graph import Commit, GraphHistory
+    from astrofairy._store import Store
+
+ASSET_STATES = frozenset({"candidate", "trial", "stable", "retired"})
+MAX_SEARCH_RESULTS = LIMITS.search_max_results
+
+
+class Library:
+    def __init__(self, store: Store, search: Any | None = None) -> None:
+        self.store = store
+        self.search_index = search
+
+    def view(self, history: GraphHistory | None = None) -> LibraryView:
+        with _read_operation() as (budget, deadline):
+            return LibraryView(
+                self.store.graph() if history is None else history,
+                lambda ref: self.store.read_blob(ref, budget=budget, deadline=deadline),
+            )
+
+    def status(self, ref: str) -> str:
+        return self.view().status(ref)
+
+    def head(self, scope: str, name: str) -> str | None:
+        return self.view().head(scope, name)
+
+    def get(self, ref: str) -> dict[str, Any]:
+        return self.view().get(ref)
+
+    def governance(self, scope: str | None = None, kind: str | None = "constraint") -> list[dict[str, Any]]:
+        return self.view().governance(scope, kind)
+
+    @_read_operation()
+    def propose(self, value: dict[str, Any]) -> str:
+        return self._candidate(proposal_value(value))
+
+    def _candidate(self, normalized: dict[str, Any], bundle: dict[str, Any] | None = None) -> str:
+        owner = Owner("library", normalized["scope"])
+        citations = local_references(normalized)
+        result: dict[str, str] = {}
+
+        def build(history: GraphHistory) -> Commit:
+            view = self.view(history)
+            if bundle is not None:
+                existing = (
+                    bundle["ref"]
+                    if bundle["ref"] in view.packages
+                    else next(
+                        (
+                            record["value"]["package_ref"]
+                            for record in history.records()
+                            if record["kind"] == "asset.package"
+                            and record["owner"] == owner.value()
+                            and record["value"].get("import_source", {}).get("transport_ref") == bundle["ref"]
+                        ),
+                        None,
+                    )
+                )
+                if existing is not None:
+                    result["ref"] = existing
+                    # Replay its original package birth, never its later quality transition.
+                    occurrence = view.occurrences[existing][0]
+                    return history.commits()[occurrence["commit"]]
+            versions = [
+                item["version"]
+                for item in view.packages.values()
+                if item["scope"] == normalized["scope"] and item["name"] == normalized["name"]
+            ]
+            base = view.head(normalized["scope"], normalized["name"])
+            package = package_value(
+                {
+                    **normalized,
+                    "format": PACKAGE_FORMAT,
+                    "version": max(versions, default=0) + 1,
+                    "base": base,
+                }
+            )
+            data = canonical(package)
+            ref = self.store.put(data)
+            batch = GraphBatch(history, writes=(owner,))
+            content = batch.add(owner, "package-content", "content", {"ref": ref, "bytes": len(data)})
+            occurrence = batch.add(
+                owner,
+                "package",
+                "asset.package",
+                {
+                    "package_ref": ref,
+                    "origin": "proposed" if bundle is None else "imported",
+                    **(
+                        {
+                            "import_source": {
+                                "source_ref": bundle["source_ref"],
+                                "transport_ref": bundle["ref"],
+                                "bundle_ref": self.store.put(canonical(bundle)),
+                            }
+                        }
+                        if bundle is not None
+                        else {}
+                    ),
+                },
+            )
+            batch.link(occurrence, "package_content", content)
+            if base is not None:
+                batch.link(occurrence, "base", view.record(base)["ref"])
+            for citation in citations:
+                history.record(citation)
+                batch.link(occurrence, "cites", citation)
+            quality = batch.add(owner, "quality", "asset.quality", {"status": "candidate"})
+            batch.link(quality, "package", occurrence)
+            batch.select(owner, library_slot("q", {"package_ref": ref}), quality, basis=[occurrence])
+            result["ref"] = ref
+            return batch.seal()
+
+        try:
+            self.store.commit(
+                build,
+                authority=CommitAuthority(
+                    frozenset({"package"}),
+                    frozenset(),
+                    frozenset({owner}),
+                    records=frozenset(RecordRef.parse(ref) for ref in citations),
+                ),
+            )
+        except FairyError as exc:
+            if "ref" not in result:
+                raise
+            details = dict(exc.details or {})
+            details.setdefault("committed", False)
+            details.update(
+                ref=result["ref"],
+                operation="propose",
+                recovery={
+                    "command": "assets inspect " + result["ref"],
+                    "inspect_before_retry": True,
+                    "repropose": False,
+                },
+            )
+            raise _CoreError(
+                exc.code,
+                exc.message,
+                details=details,
+                controls={
+                    "ref": result["ref"],
+                    "committed": exc.controls.get("committed", False)
+                    if isinstance(exc, _CoreError)
+                    else False,
+                    "recovery": details["recovery"],
+                },
+            ) from exc
+        return result["ref"]
+
+    @_read_operation()
+    def adopt(self, ref: str, task: str, status: str = "trial") -> None:
+        if status not in {"trial", "stable"}:
+            raise FairyError("invalid", "Adoption status must be trial or stable")
+        owner = Owner("library", self.get(ref)["scope"])
+        task_owner = Owner("task", task)
+
+        def build(history: GraphHistory) -> Commit:
+            from astrofairy._capabilities import builtins  # noqa: PLC0415 - current checker identity comes from the registered builtin contract.
+
+            view = self.view(history)
+            package = view.get(ref)
+            head = view.head(package["scope"], package["name"])
+            if head not in {ref, package["base"]}:
+                raise FairyError("conflict", "Package base changed; rebase and validate a new candidate")
+            selected = [{"owner": task_owner.value(), "head": history.head(task_owner.value())}]
+            fixed = history.close(selected, history.budget)
+            capabilities = builtins()
+            contracts = {
+                name: digest(canonical(capabilities[name].definition(name)))
+                for name in ("content.check", "snapshot.check")
+            }
+            state, evidence = validation_state(fixed, self.store.get, task, ref, contracts)
+            batch = GraphBatch(history, writes=(owner,), reads=(task_owner,))
+            package_record = view.record(ref)["ref"]
+            validation = batch.add(
+                owner,
+                "validation",
+                "asset.validation",
+                {"validation_cut": {"heads": selected, "proof": fixed.proof()}},
+            )
+            batch.link(validation, "package", package_record)
+            batch.link(validation, "task", state.created)
+            for review in sorted({canonical(item): item for item in evidence}.values(), key=canonical):
+                batch.link(validation, "evidence", review)
+            quality = batch.add(owner, "quality", "asset.quality", {"status": status})
+            batch.link(quality, "package", package_record)
+            batch.link(quality, "validated_by", validation)
+            batch.select(owner, library_slot("q", {"package_ref": ref}), quality, basis=[validation])
+            return batch.seal()
+
+        self.store.commit(
+            build,
+            authority=CommitAuthority(
+                frozenset({"adopt", "validation"}), frozenset({task_owner}), frozenset({owner})
+            ),
+        )
+
+    @_read_operation()
+    def retire(self, ref: str) -> None:
+        owner = Owner("library", self.get(ref)["scope"])
+
+        def build(history: GraphHistory) -> Commit:
+            view = self.view(history)
+            batch = GraphBatch(history, writes=(owner,))
+            package = view.record(ref)["ref"]
+            quality = batch.add(owner, "quality", "asset.quality", {"status": "retired"})
+            batch.link(quality, "package", package)
+            batch.select(owner, library_slot("q", {"package_ref": ref}), quality, basis=[package])
+            return batch.seal()
+
+        self.store.commit(
+            build, authority=CommitAuthority(frozenset({"retire"}), frozenset(), frozenset({owner}))
+        )
+
+    @_read_operation()
+    def control(self, operation: str, value: dict[str, Any]) -> dict[str, Any]:
+        command = control_command(operation, value)
+        if operation == "assets.disclosure":
+            raise FairyError("not_ready", "Disclosure requires the trusted domain admission integration")
+        result: dict[str, Any] = {}
+        initial = self.view()
+        target = command.get("target", {"package_ref": command.get("package")})
+        scope = initial.get(target["package_ref"])["scope"] if "package_ref" in target else target["scope"]
+        owner = Owner("library", scope)
+        entry_key = command.get("entry_key")
+
+        def build(history: GraphHistory) -> Commit:
+            view = self.view(history)
+            if "message_id" in command:
+                for record in history.records():
+                    if record["owner"] != owner.value() or record["kind"] not in control_kinds():
+                        continue
+                    original = view.source_command(record["ref"])
+                    if original.get("message_id") != command["message_id"]:
+                        continue
+                    if original != command:
+                        raise FairyError(
+                            "conflict", "Message identity already binds a different original decision"
+                        )
+                    result.update(
+                        record=record["ref"],
+                        duplicate=True,
+                        original_effective=view.control(target, entry_key) == record["ref"],
+                    )
+                    return history.commits()[record["ref"]["commit"]]
+            if view.control(target, entry_key) != command["expected_control"]:
+                raise FairyError("stale", "Library control differs from the exact original precondition")
+            if entry_key is not None:
+                package = view.get(command["package"])
+                entries = package["content"]["entries"] if package["kind"] == "profile" else []
+                if not any(
+                    e["key"] == entry_key and e["nature"] == "standing_user_instruction" for e in entries
+                ):
+                    raise FairyError(
+                        "invalid", "Activation requires an exact standing user instruction entry"
+                    )
+                if command["decision"] == "activate" and not view.selectable(command["package"]):
+                    raise FairyError("not_ready", "Activation requires a locally selectable adopted package")
+            batch = GraphBatch(history, writes=(owner,))
+            raw = canonical(command)
+            source = batch.add(
+                owner, "original-input", "content", {"ref": self.store.put(raw), "bytes": len(raw)}
+            )
+            if entry_key is None:
+                kind = "asset.choice"
+                decision = {key: command[key] for key in ("decision", "target", "text")}
+                prefix = "c.v" if "package_ref" in target else "c.f"
+                selector = target
+            else:
+                kind = "asset.activation"
+                decision = {key: command[key] for key in ("decision", "entry_key", "value", "text")}
+                decision["scope"] = "future_tasks"
+                prefix, selector = "a", {**target, "entry_key": entry_key}
+            record = batch.add(owner, "decision", kind, decision)
+            batch.link(record, "based_on", source)
+            if "package_ref" in target:
+                batch.link(record, "package", view.record(target["package_ref"])["ref"])
+            batch.select(owner, library_slot(prefix, selector), record, basis=[source])
+            commit = batch.seal()
+            result.update(
+                record={"store": history.store_id, "commit": commit.digest, "key": "decision"},
+                duplicate=False,
+                original_effective=True,
+            )
+            return commit
+
+        self.store.commit(
+            build,
+            authority=CommitAuthority(
+                frozenset({"capture", "choice" if entry_key is None else "activate", "revoke"}),
+                frozenset(),
+                frozenset({owner}),
+            ),
+        )
+        return result
+
+    def _search_backend(self) -> Any:
+        if self.search_index is None:
+            from astrofairy._search import SearchIndex  # noqa: PLC0415 - lazy optional retrieval backend.
+
+            self.search_index = SearchIndex(self.store)
+        return self.search_index
+
+    def prepare(self) -> dict[str, Any]:
+        prepare = getattr(self._search_backend(), "prepare", None)
+        if not callable(prepare):
+            raise FairyError(
+                "search_not_ready", "The configured search backend does not implement explicit preparation"
+            )
+        return cast("dict[str, Any]", prepare())
+
+    def search_page(
+        self,
+        query: str,
+        limit: int = LIMITS.search_default_limit,
+        scope: str | None = None,
+        kind: str | None = None,
+        cursor: str | None = None,
+        *,
+        refresh: bool = False,
+    ) -> dict[str, Any]:
+        if not isinstance(query, str) or type(limit) is not int or not 1 <= limit <= MAX_SEARCH_RESULTS:
+            raise FairyError("invalid", "Search requires text and a bounded result limit")
+        self.view().governance(scope, kind)
+        return cast(
+            "dict[str, Any]",
+            self._search_backend().page(query, limit, scope, kind, cursor=cursor, refresh=refresh),
+        )
+
+    def search(
+        self,
+        query: str,
+        limit: int = LIMITS.search_default_limit,
+        scope: str | None = None,
+        kind: str | None = None,
+        *,
+        refresh: bool = False,
+    ) -> list[dict[str, Any]]:
+        return cast(
+            "list[dict[str, Any]]", self.search_page(query, limit, scope, kind, refresh=refresh)["matches"]
+        )
+
+    def export(self, ref: str) -> bytes:
+        self.get(ref)
+        raise FairyError("not_ready", "Sharing is waiting for an explicit field-level disclosure contract")
+
+    @_read_operation()
+    def import_bundle(self, data: bytes) -> str:
+        if len(data) > LIMITS.command_json_bytes:
+            raise FairyError("limit", "Imported bundle exceeds its byte budget")
+        bundle = bundle_value(parse_json(data.decode("utf-8")))
+        proposal = {
+            key: value for key, value in bundle["package"].items() if key not in {"format", "version", "base"}
+        }
+        return self._candidate(proposal_value(proposal), bundle)

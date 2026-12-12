@@ -1,0 +1,25 @@
+[
+  [
+    "structure",
+    [
+      "-c",
+      "from dev.check import structural_checks; import json; errors=structural_checks(); print(json.dumps(errors)); raise SystemExit(bool(errors))"
+    ]
+  ],
+  [
+    "evidence",
+    [
+      "-m",
+      "dev.evidence",
+      "check"
+    ]
+  ],
+  [
+    "notes",
+    [
+      "-m",
+      "dev.notes",
+      "check"
+    ]
+  ]
+]

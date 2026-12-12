@@ -1,0 +1,518 @@
+{
+  "name": "format",
+  "argv": [
+    ".evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "-m",
+    "ruff",
+    "format",
+    "--check",
+    "--no-cache",
+    "skills/fairy/scripts/astrofairy/tests/_support.py",
+    "skills/fairy/scripts/astrofairy/tests/test_cli.py",
+    "skills/fairy/scripts/astrofairy/tests/test_receipt_golden.py"
+  ],
+  "cwd": "AstroFairy project root",
+  "started_at_utc": "2026-12-10T23:34:11.694178+00:00",
+  "ended_at_utc": "2026-12-10T23:34:11.737881+00:00",
+  "exit_code": 0,
+  "env_overrides": {
+    "TMPDIR": ".evaluation/kernel-process/afkg-disclosure-s2-next/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "ORT_DISABLE_TELEMETRY": "1"
+  },
+  "source_files": [
+    {
+      "path": "skills/fairy/scripts/astrofairy/_delivery.py",
+      "bytes": 26193,
+      "sha256": "16030bbaecc36da6a007d358f36f2a268fbc8d279aab7388e5dd94c4737d01bc"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_task_learning.py",
+      "bytes": 13758,
+      "sha256": "e5b15e467870813c060b54bce4b03186d6a4830302e81ed87e3e4a13ddac2a43"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_task_presentation.py",
+      "bytes": 19595,
+      "sha256": "e37b26c3a1de639a05df8ea15541644d2389ae0de37bc1a749b36b301699a21c"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_pagination.py",
+      "bytes": 1810,
+      "sha256": "d5e8abe14971390a856f6e82e73c66174b16168680bba45f3ed7e0a352d1d332"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_task_work.py",
+      "bytes": 32222,
+      "sha256": "b52f3cc85be55cb632dcfe0680e80fdf4bf14e5517963a314bcd4fa09c366e9b"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_documents.py",
+      "bytes": 28368,
+      "sha256": "c2d7889b896fe9f66c1b724b40eb363d19f07d33536efa3f5079226be7d36826"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_maintenance.py",
+      "bytes": 15402,
+      "sha256": "f4b210e28a724132bfb210ce5da6f5c23603690a47ba024a31d6dd141b3a1838"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_library.py",
+      "bytes": 16422,
+      "sha256": "1ec3ca9500787922020448fb6ecebad37ed9ac142c9feb3cc3c6cf9d07474da5"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_task_commands.py",
+      "bytes": 22129,
+      "sha256": "2d05243eb97db309ff52ad8e883d0cbdc2c720a6cc86dd1480016389f5b45a82"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_kernel.py",
+      "bytes": 34439,
+      "sha256": "16c6d7863a59a45d31ef4664b1d98131845c67c27acc841e54e61d77567c3d7b"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_version.py",
+      "bytes": 60,
+      "sha256": "fa8b6e27d39faefa4e561a8181ade431abdaa71c29c613ab26ee30e8e2f69715"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_library_codec.py",
+      "bytes": 26262,
+      "sha256": "f6acf03e330330a090cdbc6e1637453dd407c55a862162e4ac8d509838f1e7c6"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_library_policy.py",
+      "bytes": 17848,
+      "sha256": "fbfd8a83455bc83a8c41dbf73b5eb1481dd3f061f3510d876f5234bdd3578a5c"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_search.py",
+      "bytes": 45969,
+      "sha256": "0384df2b25dc2b55a1c8f36b14b56baa414898afc244354eed1d833a44653fe1"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_record_codecs.py",
+      "bytes": 3565,
+      "sha256": "24484d6aafdc1792e3e8fb7f05cc07683026e9509ef3c3299a1a88953d22b8c7"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_diagnostics.py",
+      "bytes": 3842,
+      "sha256": "c538ab90e646b83b5bbc2fb4243b6b45a567b7f6b776ab6f4619c256b5072bc9"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_limits.py",
+      "bytes": 12821,
+      "sha256": "626d07f01dbe4266e99964a176b5688e0a398decd8a4e3ee9d7a5deb4361b6c0"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_graph_batch.py",
+      "bytes": 3917,
+      "sha256": "fe01f9b45fa61a491b18eacdf804f1f54bf4536ec174149e89f9d18ed7206211"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_task_input.py",
+      "bytes": 1784,
+      "sha256": "6132a3c0469e6dced993fdf1caa6469957a0fbbbc240f37172c18f1d91c42ab6"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_capabilities.py",
+      "bytes": 19462,
+      "sha256": "d3565b7c84b32bb03fa0d08eae192ecb535cb2e716ae9ae264ef88781b9c3964"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_cli.py",
+      "bytes": 18714,
+      "sha256": "d728459492f70733114492c82c37c16edd175e653b8619dc44761acda362d401"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__init__.py",
+      "bytes": 418,
+      "sha256": "f43916989e82d6e34d21c6b7790c32fdd3e78d44169894d69efd44942763a1df"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_task_graph.py",
+      "bytes": 5462,
+      "sha256": "d428b3346803325898e2c04a25b04e8829176d580fa66be100c3af7215630f3a"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_presentation.py",
+      "bytes": 7178,
+      "sha256": "0c6f662e37046a0f7039c6f62cee87402bdb05bacc3c51a1f52d6cb325540b17"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_sources.py",
+      "bytes": 8847,
+      "sha256": "a06ea7c851fbbfff052287902133cd262166409cb66ad49f1601c8ea91b7b923"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/__main__.py",
+      "bytes": 95,
+      "sha256": "db51a12d73fb365cc546905883ebbae3607a0a4aa31c5a31840e487dc8892b57"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_errors.py",
+      "bytes": 2676,
+      "sha256": "9ed82985e600caa49fab8284356b9bdcc2783e9e750e850348188488d4068935"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_paths.py",
+      "bytes": 3103,
+      "sha256": "2b44ab9bd032d5c3a30998c352e62848fd306005daf42f2ffe3e7a18edfc2f49"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_contracts.py",
+      "bytes": 29939,
+      "sha256": "29eb8204776b5b7e76817a6e09c5ab34437ccb21ae409ea54d1c68f3db8bb661"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_store.py",
+      "bytes": 41207,
+      "sha256": "1b665c61ebbf77d84af3b7b3fc73a904349172d645d5dd39a48db383b15ceabb"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_package_codec.py",
+      "bytes": 11114,
+      "sha256": "1dcaf2beaf048a177658938986b7110361609705ccd8e57b07df882caf5dc5e6"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_runtime.py",
+      "bytes": 13908,
+      "sha256": "f185e615fbbe939c29842277644ae93404392a67cef2285191c7006f2d3b593a"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_graph.py",
+      "bytes": 90079,
+      "sha256": "5afd6acbfaf1bc4f8f9ce1df2e4142bea28c0ac8dad97cc3e11c9b38e5f897da"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_task_delivery.py",
+      "bytes": 6415,
+      "sha256": "698f0c898e88b60aba5b0b9f468512a0af8f11449c088624a73bf02eaeaf292a"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_process_model.json",
+      "bytes": 135777,
+      "sha256": "dc657fbedcc00a9b41329fe06aa005eb56cd76419ea3de789a500982ed74affe"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_delivery_dependency.json",
+      "bytes": 161,
+      "sha256": "9baef1eb93f1e3509b9356cc2a52839c4a13aa159a83e69c3792993434f8342e"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/_dependency_manifest.json",
+      "bytes": 5991,
+      "sha256": "5c49d4e79c5aa7c130681345586ed803ea918d31f8d56883aacbc0d6a8be6043"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_maintenance.py",
+      "bytes": 19521,
+      "sha256": "37666da8ccc7168f47f46e8c47bdf09c2c0b36461a431330ebe3bb5ce1eca1af"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_rework_contracts.py",
+      "bytes": 17946,
+      "sha256": "f48706779ba77e5fe90c82ddcd1df7eb413f72c6eeedc032ec1bbe81dc45982c"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_storage_errors.py",
+      "bytes": 3859,
+      "sha256": "26790acc13e38945976d3d9834e39514c73d7832767f60fe31abf8fe368c85ae"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_initial_agreement.py",
+      "bytes": 4900,
+      "sha256": "01ae22db117bf00b9c7e5dd213a483b5e3bb93a00f0bcd2cdfc9860e9366ccd6"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_resource_policy.py",
+      "bytes": 10018,
+      "sha256": "35ec0cee60c99ff9afde20d65fad46efd7b1d5f118724dea35748f544fa3fb65"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_interaction.py",
+      "bytes": 5438,
+      "sha256": "2ee93670bf88d154e6a2bc4a6ae32e14c6bb28fa9d867dd287eab2d14e16b6ac"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_contracts.py",
+      "bytes": 21425,
+      "sha256": "5f1461d87a9874ccb7e1a5e4bef154ce2fcbb55d0fbb69608e69281fe04470b1"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_identity.py",
+      "bytes": 3652,
+      "sha256": "df0e218815996234fffcdb4fee77fbf3566cf34230a45d343d485f7b05b18c1c"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/_process_task_support.py",
+      "bytes": 2481,
+      "sha256": "03dc23562754d078298a83089049d885af0dd0a48e5e6db4a937084dff5f50d6"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_model_recovery.py",
+      "bytes": 7526,
+      "sha256": "0bee463c727df7d5f50fb56cd03637d7dab466ce67011cee0c40fb6b4bdf2028"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_graph.py",
+      "bytes": 21208,
+      "sha256": "ca6076e6d882edbe0a7bc23e98e5168be1a26d282132bc2fd9dd267f76e9de78"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_sqlite_runtime.py",
+      "bytes": 5172,
+      "sha256": "97c75f6a0d72d8be3c7dcf4136c66375971b303446cca4218f96c6f2064c918b"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_documents.py",
+      "bytes": 13460,
+      "sha256": "d0f30fde1c6407e0d3ab3086ddeb43c7dd53830dff41bcd233a0a3cca76405b5"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_search_contracts.py",
+      "bytes": 11768,
+      "sha256": "8c54eae6b25ae8d3f386b917f82f4140db5cf7ce763121fb52eae315c1d97c5b"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_delivery_recovery.py",
+      "bytes": 20461,
+      "sha256": "c09bb1e3cda7396048f8c84bf2257bad983c1e707394f1952a7d440e70c4729d"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_graph_read.py",
+      "bytes": 32166,
+      "sha256": "d1ce287cf8fbdda21bebe7af545c6ffd4bdc4c46aa2eba9f52acaee724ff5be3"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_bag_delivery.py",
+      "bytes": 12926,
+      "sha256": "e5c98ea09bc3cc4866a7471f7e92b8396bf249a8586409f47931f072d95e967d"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_member_snapshot_contracts.py",
+      "bytes": 19542,
+      "sha256": "eca075320bc33e9a091ee6f6e1c912c2b5d77475ff4abfc03773143e7e4bce81"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_fairy_stage_packets.py",
+      "bytes": 10819,
+      "sha256": "5af1786dd9a4b37b063a0c32cb133bac4855f6a78eb1b83c076765515e7587aa"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_search_preparation.py",
+      "bytes": 11264,
+      "sha256": "256927dea2cfe85817726bec78c76d0b2c71ca55b18296411208369f8471e723"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_learning.py",
+      "bytes": 12777,
+      "sha256": "380a1ea6c2b2ec2ddab7c618cc9dca41adcda7215b677ece975a6540c5b06e77"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_library.py",
+      "bytes": 8829,
+      "sha256": "aa5f1320b535d355e70290dd77b7a2fc4535b799543d1fa3714435f7ab52a9dd"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_plan.py",
+      "bytes": 6501,
+      "sha256": "0da423f398c4c689e632aec019c4c54245480c798e692eba237d5e4456c9b3b4"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_admission.py",
+      "bytes": 7195,
+      "sha256": "284f341e8a599efdccea522e7e006b9be0b6697b21236b98dfa2c64e5b48cef9"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/_support.py",
+      "bytes": 12082,
+      "sha256": "9fad2cf89268fcbfe4f0649bae791061e6327354ffcacf6953e322ad6be58eea"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_available_actions.py",
+      "bytes": 8198,
+      "sha256": "5214dfdf8057daddffdccc515517f118a451f7d99ff1c3bc472eed5451d379e1"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_workshop.py",
+      "bytes": 21028,
+      "sha256": "4cc2f024c18cd12bda8bdcd0bbf5de85358c68d83a8268756253cd20083965de"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_receipt_golden.py",
+      "bytes": 5451,
+      "sha256": "08497005949efb56a5cdb8c5109221e7c0b6605e4c4466213e5122ae8f6c34f9"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_delivery_native_io.py",
+      "bytes": 5889,
+      "sha256": "071d0fbc0cf4d87a3b1102888c1c212094b17fc69601aa6ea4a5679ff42d4447"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/_process_support.py",
+      "bytes": 8788,
+      "sha256": "5f8b50899179c233ec265988b7e1a9ee95bb40640986284d978d0ba609025c65"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/__init__.py",
+      "bytes": 35,
+      "sha256": "5384bfdb2df380b6557cc7a71d16891415bccaa87699406e236f752c6415389f"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_tool_contracts.py",
+      "bytes": 20287,
+      "sha256": "ee3870bf5e5cb5981c61a6a2471033f7eaa73125b32e3484b0d77c39ef5a1240"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_disclosure.py",
+      "bytes": 31179,
+      "sha256": "2871639ba3fa6551cf518e9971c5144b9b8249aacde3ced713fd20c8ab9b5334"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_review_contracts.py",
+      "bytes": 11198,
+      "sha256": "75c22d5034e804a7844a294ec15989694ac1555cdf603c37ca6ffe2639889de8"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_package.py",
+      "bytes": 9574,
+      "sha256": "0ad2acf1d4b10c59d7dbfab9b441b6f45da3944388b111e523ef8cbcaee3de0f"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_resource_limits.py",
+      "bytes": 3307,
+      "sha256": "da635677d346c4dec17c510f9fd7950ddca1c562c84d33dd1283b3a277806dd1"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_codecs.py",
+      "bytes": 3516,
+      "sha256": "e39146429cba0f668cacbaa50b9e1e50dee505e6e3adb98b4be6be77f4087f6d"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_delivery_boundaries.py",
+      "bytes": 8086,
+      "sha256": "8fc8f1653c24dc9a143261690d68f95088e49d2bb94bd9a2ef301b576f800c7d"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_cli.py",
+      "bytes": 23653,
+      "sha256": "92147b2ee63eeb499ffd97648221c774c29bb2df0f4177c4f2928e5b61c9eae0"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_validation.py",
+      "bytes": 2519,
+      "sha256": "b8b7792be6b9c839426f9dbd070c274400d9777e6d047067ad8152cf3de3d2cb"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_learning_admission.py",
+      "bytes": 7983,
+      "sha256": "dd133ab4bba0630d1b85371617c8a2bacff5b7d5e9e482d48c94380ae4cfdfa2"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_work.py",
+      "bytes": 10172,
+      "sha256": "a02ab2de3919e01ffb961636246e05c927b1098d6c9433377b6864262f0032db"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_delivery_hardening.py",
+      "bytes": 37687,
+      "sha256": "8fceb0fe4a5baa173dfda1bb247618d24649b3f96b8ad59e833fd45c171cac5f"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_diagnosis.py",
+      "bytes": 4679,
+      "sha256": "8c9b7029136ca659823e35a81b7f4f50a38189d81290220fc5f3d4a05a576416"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_reconciliation.py",
+      "bytes": 17258,
+      "sha256": "9753b4c8f98a5954a313c987e752f176517c042504d000f5323346ca7e2287ce"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_store_admission.py",
+      "bytes": 4195,
+      "sha256": "95308dfc34c79482e72dfda82e80295c7db73ba8418c16e689201b2e7d5c45d6"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_process_library.py",
+      "bytes": 14126,
+      "sha256": "433935a26940c7eef5c2657e8e0a561452105a75b41658add0b9a5c0a3cad01e"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/test_presentation.py",
+      "bytes": 15509,
+      "sha256": "53ba5c0a353d50678b6d2a45cd36a151c8abaa428090610ac89e026935b1bbb3"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/fixtures/receipt-projection-3-v3.json",
+      "bytes": 51275,
+      "sha256": "3c6fffab0eb234df681c4cc7c63cf389f63a61b8080b497d5d7d5d0de3d662ef"
+    },
+    {
+      "path": "dev/run_tests.py",
+      "bytes": 545,
+      "sha256": "e19a5521214e1da3809b614d4c0cae094c796a6e1a8c5f15ad6d307d6d869f8c"
+    },
+    {
+      "path": "dev/_testing.py",
+      "bytes": 1820,
+      "sha256": "5002d2e4cf1c2513b45354b3725fc4ad3382eb60ad4f2cb56585f86f975d19c6"
+    },
+    {
+      "path": "dev/tests/test_process_workflow.py",
+      "bytes": 11835,
+      "sha256": "0c8087385b286169e8b682d399c4594d941110548850a4eaa3dc03477efd4eef"
+    },
+    {
+      "path": "dev/__init__.py",
+      "bytes": 35,
+      "sha256": "5384bfdb2df380b6557cc7a71d16891415bccaa87699406e236f752c6415389f"
+    },
+    {
+      "path": "dev/tests/__init__.py",
+      "bytes": 35,
+      "sha256": "5384bfdb2df380b6557cc7a71d16891415bccaa87699406e236f752c6415389f"
+    },
+    {
+      "path": "governance.toml",
+      "bytes": 1700,
+      "sha256": "01d2ba6b319e4c95273cbd8c0b5dcf6b5108d0366ce4186823e7e18e7500f467"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 3148,
+      "sha256": "7c468b05895852b06b693608ec0d3ee9ca77986d151aa13cb7cc5745e01da3a0"
+    },
+    {
+      "path": "requirements-dev.lock",
+      "bytes": 468,
+      "sha256": "d2a1324257b3e6bc79d2cbcb9c0898eb44f5d3439a690f84c41d66a47a0350ed"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy.egg-info/SOURCES.txt",
+      "bytes": 142953,
+      "sha256": "d78ad50d21641d98a8bbb9f1c426c6e319e0174c23f439f3038023e0e4f44c5a"
+    },
+    {
+      "path": "skills/fairy/scripts/astrofairy/tests/fixtures/receipt-projection-3-v4.json",
+      "bytes": 53838,
+      "sha256": "cf1df82f9218cf58a58d85f701e8629916c5d2709e84990159b340f6fdaabedc"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/rebase_receipt_fixture.py",
+      "bytes": 4648,
+      "sha256": "96b5af1d18a7fcedcc64f80744f3c59616127f65526b37f71ca482c316039610"
+    }
+  ],
+  "raw_output": {
+    "path": ".evaluation/kernel-process/afkg-disclosure-s2-next/format-20261210T233411690596Z.log",
+    "bytes": 26,
+    "sha256": "eee76f865de5a9f2456950f710ae5d5f9b5bd0ea02aa54f614c5eed6642a0bfd"
+  },
+  "public_output": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s2/checks/format-20261210T233411690596Z.txt",
+  "effect_boundary": "targeted current owner tests/static/lock/metadata only; actual fixtures not proof of ambient absence"
+}

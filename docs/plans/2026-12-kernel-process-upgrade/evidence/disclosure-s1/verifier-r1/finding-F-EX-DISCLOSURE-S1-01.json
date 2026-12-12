@@ -1,0 +1,69 @@
+{
+  "format": "independent-finding-r1",
+  "id": "F-EX-DISCLOSURE-S1-01",
+  "severity": "medium",
+  "status": "OPEN",
+  "component": "Actual bounded disclosure S1 R1",
+  "criterion": "S1-C04",
+  "discovered_at_utc": "2026-12-10T22:02:01.567169+00:00",
+  "unit_identity": "/root/awm_intake_verifier",
+  "executor": "/root",
+  "arbiter": "user",
+  "input_manifest_sha256": "85ec1bb0d51be525891861f0d6d5af584241f56b37452d5bd57c6ca425c189e9",
+  "source": {
+    "path": "skills/fairy/scripts/astrofairy/_library.py",
+    "sha256": "d285351b1ad5158447eb7f4faa714784a756eafcaef55e558f97e6ffcefe7355",
+    "lines": [
+      237,
+      303
+    ]
+  },
+  "norm": "review-task-r1.md C04 requires one operation Budget/deadline across source refs/direct blobs/recompute with no reset; actual public Library.control preflight view and commit each create separate read operation.",
+  "counterexample": {
+    "operation": "Library.control assets.choice disable on valid existing Package",
+    "fixtures": "Four fresh synthetic DisclosureMechanismTests fixture constructions, before any Budget patch; actual fixture helper reused, no test assertion substituted for oracle",
+    "measurement": "Default real Budget captures read G11 values 94 and336 in public call; explicit single read-operation control captures430. Fresh tightened process-local G11=336 allows public control to commit, but identical single-operation control rejects limit and reports rollback rolled_back.",
+    "changed_product_source": false,
+    "production_limits_changed": false,
+    "cap_mutation": "Only process-local Budget constructor patched with dataclasses.replace(LIMITS,read_records_and_relations=336). No increased cap; other caps unchanged.",
+    "impact": "Public control accounting depends on caller wrapping an internal operation context; work can exceed declared one-operation bound and each stage can receive a new deadline. No default-scale timeout or exploit size claimed."
+  },
+  "evidence": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/verifier-r1/control_operation_budget_probe.py",
+      "bytes": 2353,
+      "sha256": "281d2a4ee1e4ff48407e464b9459d6af91239ef606f2fde6c10ea1d5beaec5d0"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/verifier-r1/control-operation-budget-run.json",
+      "bytes": 1132,
+      "sha256": "8ebb43a139efa882d2ddec91fa7417dbedee1b022913a2ae651a01510a328647"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/verifier-r1/control-operation-budget.stdout.txt",
+      "bytes": 13855,
+      "sha256": "b4edd2580942570aed9aff375164d9f61eb6f16b3e3bb52d4c3a516256bfa5fb"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s1/verifier-r1/control-operation-budget.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "tool_receipts": [
+    "8655be/exit0 probe source",
+    "6593ae/exit0 supervisor; actual probe exit0 with positive and negative outcomes"
+  ],
+  "mechanical_transfer": {
+    "destination": "Existing relevant Library/control owner and shared-operation regression",
+    "proposal": "Make actual public operation encompass preflight through transactional recheck under one budget/deadline, preserve existing CAS and transaction certainty; lock counterexample with reduced process-local G11 and atomic no-write rejection. Do not change approved resource values."
+  },
+  "independence_limits": [
+    "Same original AI context and historical review role.",
+    "This budget probe independently arose from static operation-boundary inspection; parent provided a separate reverse-order privacy coverage hint, not this budget counterexample.",
+    "The reused supervisor run metadata prompt string incorrectly repeats that privacy hint. This finding and source clarify the true provenance; original run record remains unchanged.",
+    "Supplied fixture builder used to form valid actual mechanism state; not a production host/relay/privacy implementation."
+  ],
+  "current_product_tool_state": "No active independent product tool; live reads/imports paused pending executor coordination.",
+  "user_gate": "pending user adjudication; verifier does not approve gate"
+}

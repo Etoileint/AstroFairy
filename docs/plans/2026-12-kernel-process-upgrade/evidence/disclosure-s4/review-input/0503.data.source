@@ -1,0 +1,24 @@
+from __future__ import annotations
+import cProfile
+import json
+import pstats
+import sys
+from pathlib import Path
+from astrofairy import Workshop
+from astrofairy.tests._share_support import ControlledSharing
+
+home=Path('.evaluation/kernel-process/afkg-disclosure-s4-next/profile-home')
+if sys.argv[1]=='setup':
+    if home.exists():raise RuntimeError('No reset of profiling home')
+    with Workshop(home) as w:
+        ref=w.library.propose({'name':'profile-test','scope':'personal','kind':'guide','summary':'Synthetic','tags':[],'content':'Synthetic content','evidence':[{'id':'e','type':'external','source':'Synthetic','note':'Synthetic'}]})
+        (home.parent/'profile-reference.json').write_text(json.dumps(w.library.view().record(ref)['ref']),encoding='utf-8')
+else:
+    with Workshop(home) as w:
+        host=ControlledSharing(w)
+        reference=json.loads((home.parent/'profile-reference.json').read_text(encoding='utf-8'))
+        profiler=cProfile.Profile();profiler.enable()
+        try:
+            print(w.library.prepare_share(reference,'Controlled profiling',host.context()))
+        finally:
+            profiler.disable();pstats.Stats(profiler).strip_dirs().sort_stats('cumtime').print_stats(30)

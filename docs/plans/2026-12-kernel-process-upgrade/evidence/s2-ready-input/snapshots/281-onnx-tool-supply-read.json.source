@@ -1,0 +1,86 @@
+{
+  "manifest_sha256": "84b2e8eded5e7d54d5bc09548782e2364711d3532ca1b13fd9d3a88b9db375b0",
+  "rows": [
+    {
+      "installed_path": ".evaluation/kernel-process/afkg-20261209/env/lib/python3.12/site-packages/onnxruntime/Privacy.md",
+      "sha256": "ea592b16d154ff2de759ba5210350c64593c378c1bbd0a2aa4ddef777edbf358",
+      "bytes": 6571,
+      "match": true,
+      "read_level": "full text"
+    },
+    {
+      "installed_path": ".evaluation/kernel-process/afkg-20261209/env/lib/python3.12/site-packages/onnxruntime/LICENSE",
+      "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+      "bytes": 1073,
+      "match": true,
+      "read_level": "full text"
+    },
+    {
+      "installed_path": ".evaluation/kernel-process/afkg-20261209/env/lib/python3.12/site-packages/onnxruntime/__init__.py",
+      "sha256": "39ccaea9b85c4f9e2e5bc0abf01d97de57ffec751fec684db4fe76561f2588cb",
+      "bytes": 21768,
+      "match": true,
+      "read_level": "selected import/telemetry/version lines"
+    },
+    {
+      "installed_path": ".evaluation/kernel-process/afkg-20261209/env/lib/python3.12/site-packages/onnxruntime/capi/_pybind_state.py",
+      "sha256": "9f0392aee0402506fd8da1b58398aea6a77896743cce8abab0739b9aac9e3c00",
+      "bytes": 1500,
+      "match": true,
+      "read_level": "full text"
+    },
+    {
+      "installed_path": ".evaluation/kernel-process/afkg-20261209/env/lib/python3.12/site-packages/onnxruntime-1.31.1.dist-info/METADATA",
+      "sha256": "82f146c3aad08fd55eadf57e410022535697a858bd6bf760320b2328301d41cf",
+      "bytes": 5839,
+      "match": true,
+      "read_level": "selected distribution identity/dependency metadata"
+    },
+    {
+      "installed_path": ".evaluation/kernel-process/afkg-20261209/env/lib/python3.12/site-packages/onnxruntime-1.31.1.dist-info/WHEEL",
+      "sha256": "3ad2fa1be0f83e939daf703ab368ca510d454fb1b59852b8b32c0b2af7beeefe",
+      "bytes": 114,
+      "match": true,
+      "read_level": "full text"
+    },
+    {
+      "installed_path": ".evaluation/kernel-process/afkg-20261209/env/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_shared.so",
+      "sha256": "3b6be288fbfb7dff8770d08a23defdde18e8f7e0f5a2b344a0e5e238c999ea88",
+      "bytes": 198792,
+      "match": true,
+      "read_level": "byte identity plus bounded matching strings"
+    },
+    {
+      "installed_path": ".evaluation/kernel-process/afkg-20261209/env/lib/python3.12/site-packages/onnxruntime/capi/onnxruntime_pybind11_state.cpython-312-aarch64-linux-gnu.so",
+      "sha256": "bf19c0eb7bb73a4ddf7687744c77cf41619eecbb1bccdc1f2fb27ccc07d3eb53",
+      "bytes": 26314416,
+      "match": true,
+      "read_level": "byte identity plus bounded matching strings"
+    }
+  ],
+  "bounded_strings": [
+    {
+      "file": "libonnxruntime_providers_shared.so",
+      "matches": [],
+      "limit": "bounded printable strings, no C++ implementation/behavior proof"
+    },
+    {
+      "file": "onnxruntime_pybind11_state.cpython-312-aarch64-linux-gnu.so",
+      "matches": [
+        "Device Id.",
+        "cuda_device_id",
+        "Invalid device_id value '",
+        "' with device_id=",
+        "Unsupported device id in the memory arena shrink list: ",
+        ", device_id=",
+        "XDG_CACHE_HOME",
+        "/onnxruntime_src/onnxruntime/core/platform/posix/device_id.cc",
+        "Failed to persist telemetry device ID; using an in-memory identifier",
+        "ORT_DISABLE_TELEMETRY",
+        ", device_id:0x"
+      ],
+      "limit": "bounded printable strings, no C++ implementation/behavior proof"
+    }
+  ],
+  "limits": "No imports/execution/network or home/cache/sysfs contents read. Missing native C++ implementation and no syscall trace leave prior ambient persistence/network attempts unknown; warning retained."
+}

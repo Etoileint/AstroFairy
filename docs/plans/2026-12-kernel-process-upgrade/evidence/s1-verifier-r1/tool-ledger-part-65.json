@@ -1,0 +1,14 @@
+{
+  "artifact_type": "Actual independent host tool return; original UTC absent where not captured; native full raw separately bound",
+  "record": {
+    "command": "python - <<'PY'\nfrom pathlib import Path\np=Path('.evaluation/kernel-process/afkg-20261209/s1/verifier-r1');print([q.name for q in (p/'v5').glob('*.py')]);print([q.name for q in p.glob('*.py')])\nPY",
+    "workdir": "$PROJECT",
+    "started_at": "2026-12-09T13:09:14.273Z",
+    "ended_at": "2026-12-09T13:09:14.401Z",
+    "chunk_id": "1c17cf",
+    "wall_time_seconds": 0.000111448,
+    "exit_code": 0,
+    "original_token_count": 23,
+    "output": "['run_native_v5.py', 'probe_backup_clock_v5.py']\n['run_native.py', 'probe_local_budget.py']\n"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "object": "AFKG-EX-S3 v1 R2 F01 repair recheck",
+  "gate": "G-AFKG-EX-S3",
+  "recorded_at_utc": "2026-12-10T01:20:20.638665+00:00",
+  "event": "F01 actual independent finding received; repair supplied for same-wave recheck",
+  "roles": {
+    "executor": "/root",
+    "verifier": "/root/awm_intake_verifier",
+    "sole_recorder": "/root/awm_recorder",
+    "arbiter": "user"
+  },
+  "inputs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/F-EX-S3-01-open.json",
+      "bytes": 5654,
+      "sha256": "88d32bf93ef2c857302f3db7d1e85ad6c95364ca3a2454d774b3838d0bca32eb"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r2/compound-propose-failure-v4.json",
+      "bytes": 3397,
+      "sha256": "b87aa28b2d96151406ba8cf603bce2284e35ee3a92aae8f2c9504face15373f5"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-review-input-r2-v2/manifest.json",
+      "bytes": 105255,
+      "sha256": "09a1c42b61e7a0e88c8ce4595ca65f1da32f3965a12435c24ad1eb154d925f5b"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-review-task-r2-v2-supplement.md",
+      "bytes": 3567,
+      "sha256": "4854439c56329f3b0f9da467752bbf3e887504b2f86981653a7cd71811b2daa5"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-source-delta-r2-v2.json",
+      "bytes": 4035,
+      "sha256": "520e5759b14f331d189a7de0f74dc50ddb73abb170de88815eba56ba81c958b4"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s3-send-check-r2-v2.json",
+      "bytes": 350,
+      "sha256": "ba77bfaf971473770e9333aa43066d304651e29705095bfea7360699bbe0fe74"
+    }
+  ],
+  "finding_state": "F-EX-S3-01 medium OPEN until independent actual recheck; implementation is not closure",
+  "input_files": 399,
+  "delta": "9 of old394 changed (4 production modules/CLI owner/public consumers/scope), 385 unchanged; actual full impact independently checked. Adds5 exact supplement/finding/probe inputs.",
+  "invariants": "MC4/RC2/model/Limits unchanged. Same two commits, no new atomicity/permission/lifecycle; S4 import same-shape consumer not claimed implemented.",
+  "repair_delivery": "Known candidate identity and prior success separate from child rollback/unknown/post-commit failure; response control/recovery preserves actual known facts. First proposal Commit uncertainty retains computed value identity without asserting existence.",
+  "independence": "No executor selfcheck scores/results sent; original OPEN/probe/old input/sessions retained. R2 repair is not another wave or zero-cluster reset.",
+  "tool_receipts": {
+    "freeze_delta": {
+      "chunk": "d8cc9a",
+      "exit_code": 0
+    },
+    "TT1_original_r2_v2": {
+      "chunk": "2ac1de",
+      "exit_code": 0
+    }
+  },
+  "state": "Original verifier redispatched exact399, awaiting actual independent closure and R2 formal originals; S3 user gate/S4 implementation pending."
+}

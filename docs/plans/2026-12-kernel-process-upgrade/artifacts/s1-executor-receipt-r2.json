@@ -1,0 +1,75 @@
+{
+  "recorded_at": "2026-12-09T11:36:15.407789+00:00",
+  "object": "AFKG-EX-S1 v1",
+  "role": "executor",
+  "unit": "/root",
+  "predecessor": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/artifacts/s1-executor-receipt-r1.json",
+    "sha256": "9ce27daebf26bc2984704d8fb714492a63a740aad2a98802b5cbfa5983f144de"
+  },
+  "source_inventory": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-selfcheck-r3/sources.json",
+  "source_inventory_sha256": "2798439234e02268cbcd977e4bb67379d38f8f764e16d5c3300c41e490e9123d",
+  "tested_sources_still_match": true,
+  "actual_tools": {
+    "results": [
+      {
+        "name": "process-components",
+        "exit_code": 0,
+        "source_unchanged": true
+      },
+      {
+        "name": "maintenance-components",
+        "exit_code": 0,
+        "source_unchanged": true
+      },
+      {
+        "name": "ruff",
+        "exit_code": 0,
+        "source_unchanged": true
+      },
+      {
+        "name": "format",
+        "exit_code": 0,
+        "source_unchanged": true
+      },
+      {
+        "name": "mypy",
+        "exit_code": 0,
+        "source_unchanged": true
+      }
+    ],
+    "source_unchanged": true,
+    "limits": "Observed statuses, not independent review or user acceptance. Original failures preserved."
+  },
+  "observed_test_summaries": {
+    "process-components": {
+      "exit_code": 0,
+      "unittest_summary": [
+        "Ran 51 tests in 32.758s",
+        "OK"
+      ]
+    },
+    "maintenance-components": {
+      "exit_code": 0,
+      "unittest_summary": [
+        "Ran 15 tests in 20.907s",
+        "OK"
+      ]
+    }
+  },
+  "repair": "artifacts/s1-repair-r1-v3.json",
+  "historical_whole_product_checks": {
+    "receipt": "artifacts/s1-executor-receipt-r1.json",
+    "actual_round": "evidence/s1-selfcheck-r2",
+    "limits": "Pre-budget-fix actual source. Canonical249 not_ready errors/1 conditional skip and development2 business-start failures remain recorded; not rerun or relabelled against v3 source. No complete product pass."
+  },
+  "current_independent_input": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s1-review-input-r1-v3/manifest.json",
+    "files": 278,
+    "sha256": "4637c00e2fd8cf350de4347efccec56490e23f947736f9d9f36442da7846c263",
+    "TT1_actual_exit": 0,
+    "tool": "10e08a"
+  },
+  "state": "Fix submitted for independent recheck; no independent closure or user S1 gate yet",
+  "limits": "Only impacted mechanism suites/style/type rerun after two-path budget fix. Earlier successful checks retain original source binding. No accepted spec/limits/model changed or new domain implementation, services/models/install/commit/release."
+}

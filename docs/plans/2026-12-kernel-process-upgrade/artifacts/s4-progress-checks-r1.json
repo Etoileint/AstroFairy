@@ -1,0 +1,164 @@
+{
+  "recorded_at_utc": "2026-12-10T09:46:08.666635+00:00",
+  "purpose": "Actual executor component observations and still-running native status; different source scopes stay separate, no overall/independent acceptance. Initial failures retained in their own directories.",
+  "checks": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s4-quality-r4/summary.json",
+      "sha256": "ad70d86e43bff56e86bbc564c378eb0c8d42e43c21acd6f169caa2fd68bd3029",
+      "results": [
+        {
+          "name": "package",
+          "exit_code": 0,
+          "source_unchanged": true
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s4-integration-r1/summary.json",
+      "sha256": "81e1e3e2ce34fd8ae26753628d15672436dc67679ab451790897d46ffa3c77ae",
+      "results": [
+        {
+          "name": "library",
+          "exit_code": 1,
+          "source_unchanged": true
+        },
+        {
+          "name": "learning",
+          "exit_code": 0,
+          "source_unchanged": true
+        },
+        {
+          "name": "mypy",
+          "exit_code": 1,
+          "source_unchanged": true
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s4-integration-r2/summary.json",
+      "sha256": "9b2b15417322f1750a0f4982edc5d1ebc6fd75fef11371e2d10dead2b746385a",
+      "results": [
+        {
+          "name": "library",
+          "exit_code": 1,
+          "source_unchanged": true
+        },
+        {
+          "name": "mypy",
+          "exit_code": 0,
+          "source_unchanged": true
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s4-controls-r1/summary.json",
+      "sha256": "16209f1bcc7bdaffdb6e80df45a1ed59aa12c160fb40d934cd01956e0a812eb5",
+      "results": [
+        {
+          "name": "controls",
+          "exit_code": 0,
+          "source_unchanged": true
+        },
+        {
+          "name": "identity",
+          "exit_code": 0,
+          "source_unchanged": true
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s4-regress-r1/summary.json",
+      "sha256": "efc298fbf73238eeadc83999b580484ac040e74932832084fefaec7642eb46b6",
+      "results": [
+        {
+          "name": "mypy",
+          "exit_code": 0,
+          "source_unchanged": true
+        },
+        {
+          "name": "search",
+          "exit_code": 0,
+          "source_unchanged": true
+        },
+        {
+          "name": "rework",
+          "exit_code": 1,
+          "source_unchanged": true
+        },
+        {
+          "name": "graph-read",
+          "exit_code": 0,
+          "source_unchanged": true
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s4-regression-r2/summary.json",
+      "sha256": "faa96894324946bfb09d73b3f3c24332cbfe5e7e811ae900e975e9dbd528e42f",
+      "results": [
+        {
+          "name": "rework",
+          "exit_code": 0,
+          "source_unchanged": true
+        },
+        {
+          "name": "controls",
+          "exit_code": 0,
+          "source_unchanged": true
+        },
+        {
+          "name": "mypy",
+          "exit_code": 0,
+          "source_unchanged": true
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s4-static-r1/summary.json",
+      "sha256": "950154aee2d9be57bbf06005298f3a90d4f9acedceae11ae8b8a0d0dac18b4ef",
+      "results": [
+        {
+          "name": "process-assets",
+          "exit_code": 0,
+          "source_unchanged": true
+        },
+        {
+          "name": "locks",
+          "exit_code": 0,
+          "source_unchanged": true
+        },
+        {
+          "name": "metadata",
+          "exit_code": 0,
+          "source_unchanged": true
+        },
+        {
+          "name": "program",
+          "exit_code": 0,
+          "source_unchanged": true
+        },
+        {
+          "name": "vendor",
+          "exit_code": 0,
+          "source_unchanged": true
+        },
+        {
+          "name": "profile",
+          "exit_code": 0,
+          "source_unchanged": true
+        }
+      ],
+      "source_unchanged": true
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s4-native-r2",
+      "status": "still_running_at_record_time; no pass/count inferred"
+    }
+  ]
+}

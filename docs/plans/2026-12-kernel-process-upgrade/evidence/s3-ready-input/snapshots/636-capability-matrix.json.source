@@ -1,0 +1,43 @@
+{
+  "name": "capability-matrix",
+  "argv": [
+    "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/env/bin/python",
+    "-B",
+    "<ASTROFAIRY_ROOT>/docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/capability-matrix.py.source"
+  ],
+  "cwd": ".evaluation/kernel-process/afkg-20261209/s3/verifier-r3/source-image",
+  "environment": {
+    "TMPDIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPYCACHEPREFIX": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/python-cache",
+    "RUFF_CACHE_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/ruff-cache",
+    "PYTHONPATH": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/origin-hooks:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/source-image/skills/fairy/scripts:<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/source-image",
+    "AFKG_VERIFIER_SOURCE_IMAGE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/source-image",
+    "AFKG_VERIFIER_ORIGIN_DIR": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/origin-logs",
+    "AFKG_VERIFIER_RUN_ROOT": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3",
+    "ORT_DISABLE_TELEMETRY": "1",
+    "ASTROFAIRY_MODEL_CACHE": "<ASTROFAIRY_ROOT>/.evaluation/kernel-process/afkg-20261209/s3/verifier-r3/no-real-model"
+  },
+  "real_model_opt_in_removed": false,
+  "started_at_utc": "2026-12-10T02:37:11.734940+00:00",
+  "ended_at_utc": "2026-12-10T02:37:39.435479+00:00",
+  "elapsed_seconds": 27.70053390506655,
+  "timeout_seconds": 600,
+  "timed_out": false,
+  "exit_code": 0,
+  "stdout": "{\"status\": \"verified\", \"matrix\": [{\"task_kind\": \"source\", \"document_read\": true, \"typed_record_resolve\": false, \"has_captured_sources\": false}, {\"task_kind\": \"learning\", \"document_read\": true, \"typed_record_resolve\": true, \"has_captured_sources\": true}, {\"task_kind\": \"validation-typed\", \"document_read\": true, \"typed_record_resolve\": true, \"has_captured_sources\": true}, {\"task_kind\": \"ordinary-locator\", \"document_read\": false, \"typed_record_resolve\": false, \"has_captured_sources\": false}, {\"task_kind\": \"validation-birth\", \"document_read\": false, \"typed_record_resolve\": false, \"has_captured_sources\": false}, {\"task_kind\": \"validation-external\", \"document_read\": false, \"typed_record_resolve\": false, \"has_captured_sources\": false}], \"public_tool_calls\": [{\"task_kind\": \"learning\", \"locator_blob_allowed\": true, \"root_hash_not_a_blob_grant\": true, \"actual_call\": {\"store\": \"ba4fbe2b220243f1bda449e80f2f35ac\", \"commit\": \"5ef14f2f529a3b1f641827aa01b686a40c2512b2fab86d076aae4b26e35a3d1c\", \"key\": \"call\"}, \"actual_observation\": {\"store\": \"ba4fbe2b220243f1bda449e80f2f35ac\", \"commit\": \"a5851c8bf02383fbeb193e73a586b44b706bde11cadda86f44abaaef32d1bfca\", \"key\": \"observation\"}}, {\"task_kind\": \"ordinary-locator\", \"locator_blob_allowed\": true, \"root_hash_not_a_blob_grant\": true, \"actual_call\": {\"store\": \"ba4fbe2b220243f1bda449e80f2f35ac\", \"commit\": \"4816a803bc52b175300158e11a153b6c9cfd9fc17fd5836a9ca9d993556c723e\", \"key\": \"call\"}, \"actual_observation\": {\"store\": \"ba4fbe2b220243f1bda449e80f2f35ac\", \"commit\": \"271b305ac9d04ee81beb03eb48ccf4384f3fd262d3e18cc69c2b60603c85a225\", \"key\": \"observation\"}}, {\"task_kind\": \"validation-typed\", \"locator_blob_allowed\": false, \"root_hash_not_a_blob_grant\": true, \"actual_call\": {\"store\": \"ba4fbe2b220243f1bda449e80f2f35ac\", \"commit\": \"87a282218581bd91a6e676750a53675bc7057eb2d25f4b8fe66597ca16b4e22c\", \"key\": \"call\"}, \"actual_observation\": {\"store\": \"ba4fbe2b220243f1bda449e80f2f35ac\", \"commit\": \"6abf85b58e3c931234c5a0b47ba130c1a28926d378d32990dc0082fa1188641a\", \"key\": \"observation\"}}], \"future_boundaries\": [{\"task_kind\": \"learning\", \"local_and_full_future_ref_denied\": true, \"uncaptured_documents_denied\": true}, {\"task_kind\": \"validation-typed\", \"local_and_full_future_ref_denied\": true, \"uncaptured_documents_denied\": true}, {\"task_kind\": \"ordinary-locator\", \"local_and_full_future_ref_denied\": true, \"uncaptured_documents_denied\": true}, {\"task_kind\": \"validation-birth\", \"local_and_full_future_ref_denied\": true, \"uncaptured_documents_denied\": true}, {\"task_kind\": \"validation-external\", \"local_and_full_future_ref_denied\": true, \"uncaptured_documents_denied\": true}], \"byte_identical_locator_not_document_grant\": true, \"equal_body_owner_roots_differ\": true, \"queries_no_fact_writes\": true, \"source_head_unchanged_by_child_tools\": true, \"boundary\": \"Actual public Workshop/GraphRead/read_document/content.read; no product return mocked. content.read legitimately grants captured blob bytes, distinct from typed source/document authority; calls produce their own real Call/Observation.\"}\n",
+  "stderr": "",
+  "input": {
+    "manifest_sha256": "130a5eaba025c263b68ad6ee776b5d08ee98a2081b76f210b2d72876e2eb5a5b",
+    "sources": 428,
+    "snapshots": 428,
+    "four_sided_preflight": true
+  },
+  "module_origin_logs": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/s3-verifier-r3/origins-31-fb920a71d83d4daf8b17c3e96786aff3.json",
+      "sha256": "5d6a0a1e0869a006474dc71377daae718e6c3b94984dd10c3a59ea120f110644"
+    }
+  ],
+  "limits": "Python source/origin guard not absolute native execution or host syscall audit. Prospective ORT flag does not prove historical ambient effects absent. Own image .test-runs distinct from TMPDIR."
+}

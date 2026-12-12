@@ -1,0 +1,99 @@
+{
+  "format": 1,
+  "kind": "executor-g2-p4-evidence-check",
+  "recorded_at": "2026-12-08T16:27:53.092735+00:00",
+  "baseline_commit": "83e5806831068a8ad2e06ab599da65c134d3bb01",
+  "p3_exit": "Maintainer explicitly approved the P3 candidate and entry to new P4; recorded in P4 README.",
+  "frozen_p3_files": 6,
+  "p3_subjects_unchanged": true,
+  "old_p5_files_unchanged": 14,
+  "supplement_p2_files_unchanged": 6,
+  "prior_source_files_match": 57,
+  "supplement_source_files_match": 18,
+  "input_manifest_sha256": "471cecb71741d1873df5b0c32861d98f7be7be1c7c218edf110e4a072088b194",
+  "output_manifest_sha256": "de566aded454eff39344deefc459725172fc9b0ce8a81ddb4aa435b01920a724",
+  "model_source_sha256": "d9f209f36f1ea6c6fcadc53ee5900aa68dbab7a01012d2c184dedbacaecb8864",
+  "model_receipt_sha256": "4bccccc6787774a78cf883fadbc506904af61e857a94d0f9561d3d4ca85a90ff",
+  "calibration_source_sha256": "c1af5c459ffbc214579bdd9d49c91007dc0fa8bcb98ae8092d965c3c6a83804f",
+  "calibration_receipt_sha256": "181dabef5f42417e2c082f99be9d1a980077989109139c35192ca34e26c39e06",
+  "limits_sha256": "adda1a23021691e2ac6999087a5dd90375a499954057a0e709e81c6b49d2fbc2",
+  "report_sha256": "6e6daf176730d45f2e83d4c13ca79b27a70d105d87598537a1a4b70e869d774b",
+  "model_observations": 30,
+  "joint_cut_combinations": 16,
+  "read_cut_combinations": 9,
+  "directed_graphs": 4096,
+  "DAGs": 543,
+  "weakened_predicates_detected": 13,
+  "sqlite_fixture_runs": 8,
+  "retained_guard_observations": 25,
+  "retained_guard_combinations": 960,
+  "retained_guard_judgments": 20160,
+  "calibration_groups": 3,
+  "requirements_mapped": 15,
+  "checks": [
+    {
+      "name": "ruff",
+      "command": ".venv/bin/python -B -m ruff check docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/model.py docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/calibration.py",
+      "exit_code": 0,
+      "output": "All checks passed!\n"
+    },
+    {
+      "name": "format",
+      "command": ".venv/bin/python -B -m ruff format --check docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/model.py docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/calibration.py",
+      "exit_code": 0,
+      "output": "2 files already formatted\n"
+    },
+    {
+      "name": "mypy",
+      "command": ".venv/bin/python -B -m mypy docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/model.py docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/calibration.py",
+      "exit_code": 0,
+      "output": "Success: no issues found in 2 source files\n"
+    },
+    {
+      "name": "model",
+      "command": ".venv/bin/python -B docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/model.py",
+      "exit_code": 0,
+      "output": "{\"cases\": 30, \"cuts\": 16, \"directed_graphs\": 4096, \"sqlite_runs\": 8}\n"
+    },
+    {
+      "name": "calibration",
+      "command": ".venv/bin/python -B docs/optimization/2026-12-kernel-process-upgrade/graph-reconsideration/p4/calibration.py",
+      "exit_code": 0,
+      "output": "{\"samples\": 3, \"repeats\": 3}\n"
+    },
+    {
+      "name": "structure",
+      "command": ".venv/bin/python -B -c 'from dev.check import structural_checks; errors = structural_checks(); print(errors); raise SystemExit(bool(errors))'",
+      "exit_code": 0,
+      "output": "[]\n"
+    },
+    {
+      "name": "notes",
+      "command": ".venv/bin/python -B -m dev.notes check",
+      "exit_code": 0,
+      "output": "Developer notes and derived index agree\n"
+    },
+    {
+      "name": "diff",
+      "command": "git diff --check",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "name": "identity",
+      "command": ".venv/bin/python -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\nroot=Path('docs/optimization/2026-12-kernel-process-upgrade');p=root/'graph-reconsideration/p4';e=p/'evidence'\ndef digest(f):return hashlib.sha256(f.read_bytes()).hexdigest()\ndef load(f):return json.loads(f.read_text(encoding='utf-8'))\nfor folder in [e/'input',e/'output',root/'evidence/p5-final-input',root/'graph-reconsideration/evidence/p2-input']:\n for i in load(folder/'manifest.json')['files']:\n  assert digest(Path(i['path']))==i['sha256'] and digest(folder/i['snapshot'])==i['sha256']\nv=load(e/'verification.json')\nfor key,f in [('model_source_sha256',p/'model.py'),('model_receipt_sha256',e/'model.json'),('calibration_source_sha256',p/'calibration.py'),('calibration_receipt_sha256',e/'calibration.json'),('limits_sha256',p/'limits.json'),('report_sha256',p/'review.md')]:assert digest(f)==v[key]\nassert not v['p4_gate_passed'] and not v['p5_entered'] and not v['revisions_merged']\nassert v['findings_pending']==['G01','G02']\nassert all(i['pass'] for i in load(e/'model.json')['cases'])\nassert all(i['detected'] for i in load(e/'model.json')['mutation_sensitivity'])\nprint('Frozen candidates, report, final model/calibration and pending findings match.')\nPY",
+      "exit_code": 0,
+      "output": "Frozen candidates, report, final model/calibration and pending findings match.\n"
+    }
+  ],
+  "findings_pending": [
+    "G01",
+    "G02"
+  ],
+  "revisions_merged": false,
+  "p4_gate_passed": false,
+  "p5_entered": false,
+  "independent_ai_verification": false,
+  "product_and_existing_dev_status": "",
+  "limits": "Executor design/model/mechanism checks only. No product, complete domain/permission implementation, general read-closure proof, crash/platform/GUI/performance SLO or independent acceptance. Candidate remains unchanged; revisions await user."
+}
