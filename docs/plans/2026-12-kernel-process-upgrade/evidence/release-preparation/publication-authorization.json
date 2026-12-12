@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-12",
+  "scope": "RP-1",
+  "instruction": "请正式推送并发布吧",
+  "context": "User response to the reviewed 0.2.0a1 candidate and request for version adoption and publication authorization",
+  "version": "0.2.0a1",
+  "target": "GitHub prerelease",
+  "commit": "feccac8dd5263b20b093aad3b8a07ade29a2576c",
+  "review_sha256": "22165550c305d849f64a4034966d178204004e1edae6a5ab14fbdfe60670f58b",
+  "observations": [
+    {
+      "chunk": "3d5434",
+      "exit": 128,
+      "failure": "HTTPS Git credential helper required for push"
+    },
+    {
+      "chunk": "fcaa57",
+      "exit": 0,
+      "output": "To https://github.com/Etoileint/AstroFairy.git\n   83e5806..feccac8  feccac8dd5263b20b093aad3b8a07ade29a2576c -> main\n"
+    },
+    {
+      "chunk": "6d02d3",
+      "exit": 0,
+      "output": "feccac8dd5263b20b093aad3b8a07ade29a2576c\trefs/heads/main\n"
+    },
+    {
+      "chunk": "5f41f3",
+      "exit": 0,
+      "output": [
+        {
+          "conclusion": "",
+          "databaseId": 48959838436,
+          "event": "push",
+          "headBranch": "main",
+          "headSha": "feccac8dd5263b20b093aad3b8a07ade29a2576c",
+          "status": "queued",
+          "url": "https://github.com/Etoileint/AstroFairy/actions/runs/48959838436"
+        }
+      ]
+    },
+    {
+      "chunk": "4057b2",
+      "exit": 0,
+      "status": "in_progress",
+      "jobs": [
+        "ubuntu-latest",
+        "windows-latest"
+      ]
+    }
+  ],
+  "limit": "User authorization and initial pushed source only. Publication outcome recorded separately."
+}

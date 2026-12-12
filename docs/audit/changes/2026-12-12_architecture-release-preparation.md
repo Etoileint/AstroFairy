@@ -61,3 +61,66 @@ structural check independently discovers those surfaces and checks effective Git
 including higher-priority overrides. Two owner methods prove real index-byte identity, ordinary authored
 LF behavior and rejection controls. Six affected owners and all non-test gates passed (753 format files,
 59 typed sources); independent repair review and complete index verification remain separate.
+
+
+## Frozen local candidate and actual preparation results
+
+The later local commit is `feccac8dd5263b20b093aad3b8a07ade29a2576c`, tree
+`d15b708396af9fbd7e24643c093e028ad21f1ec1`. All 29615 reviewed index files were compared with
+source bytes before committing (4798 unique Git blobs). The complete configured hooks were not
+bypassed: 512 runtime cases collected (510 passed, two conditional skips), all 103 developer cases,
+753 format files, 59 typed sources and the remaining canonical gates passed. The earlier unchanged
+native helper test failed when the tool environment used a wheel without owner tests; normal editable
+installation repaired that environment, the same owner passed, and the full hooks were rerun successfully.
+The first failure remains a failed observation; runtime wheels did not gain test helpers.
+
+The dated preparation checkpoint was separately checked against this exact commit using the repository
+note tool. Repository-owned frozen build, verification, three fresh offline artifact installations, five
+source-copy layouts and report completed. Each copy had 118 matching files and actual CLI/BagIt delivery.
+The source manifest and 3802 artifact/source mappings bind the four attachments listed in the
+[local candidate](../../plans/2026-12-kernel-process-upgrade/evidence/release-preparation/local-candidate.md).
+The initial source-install receipt failed with zero commands because its temporary directory was inside
+the checkout. A separate retained retry used an owned external temporary directory and passed all 75
+layout-probe commands plus one Node version observation (76 commands in the official receipt). This is scripted installation coverage on Linux aarch64, not native application or Windows CI.
+
+The candidate is committed locally only. Subsequent final-review, recorder and handoff documents are
+administrative working-tree additions, separate from the frozen release source; they do not move the
+candidate commit or change the verified attachment bytes. Source push, remote branch/tag CI, actual
+fixed-tag installation, draft/public downloads and publication remain unexecuted and require the
+maintainer publication decision. The original R1 final review and sole-recorder transcription follow
+as separate evidence rather than executor acceptance.
+
+The original R1 [final finite review](../../plans/2026-12-kernel-process-upgrade/evidence/release-preparation/final-review-r1.md)
+supports all eight RP-1 criteria for presenting this local candidate, with zero current preparation blockers.
+Its 34389-byte formal JSON has SHA256 `22165550c305d849f64a4034966d178204004e1edae6a5ab14fbdfe60670f58b`.
+The same-model/history and partial-isolation limits remain; this is no new wave or user gate.
+It independently recomputed source/archive/profile/mapping and raw receipt closures, and attributes
+full hooks and installation runs to their actual producer observations rather than claiming a rerun.
+
+A [sealed transfer receipt](../../plans/2026-12-kernel-process-upgrade/evidence/release-preparation/transfer-seal.json)
+registers the exact local evidence capsule through the existing maintainer-transfer catalog.
+All archived input member hashes were re-read and recomputed by the executor from the completed ZIP; its source bundle
+was verified and names the frozen branch/commit. No contents were executed for acquisition.
+Catalog, note and post-seal audit additions are intentionally outside this capsule; they remain
+administrative worktree records rather than a claim that the candidate was recommitted or published.
+
+The final capsule includes all five post-candidate canonical record files, checked against the sole
+recorder receipt. The initial narrower verified seal remains retained separately; its explicit revision
+adds those record bytes without altering the product or earlier successful observations. Existing
+`dev.evidence fetch --from-file` actually copied and verified the registered ZIP offline (580625/exit0);
+this checks the maintainer-transfer route, not public acquisition or archive execution.
+
+## Clean checkout correction after authorization
+
+The maintainer [authorized publication](../../plans/2026-12-kernel-process-upgrade/evidence/release-preparation/publication-authorization.json)
+of 0.2.0a1. The [first main run](https://github.com/Etoileint/AstroFairy/actions/runs/48959838436)
+failed on both Ubuntu and Windows. Eight links in the five historical records pointed to three
+ignored local files. These files existed on the preparation machine, so existence checks alone hid
+the problem. A check using Git's tracked and nonignored file inventory reproduced all eight failures
+and exposed seven more such links in later local records. The regression fixture keeps a local-only
+file and a shareable file with identical contents and checks both the files and their directories.
+
+The records retain local locations as text alongside repository navigation. Their earlier identities
+remain bound to the original versions. The corrected candidate requires new Git, CI, build, smoke,
+installation and download evidence. The old prepared checksums and release body are superseded for
+publication. The version, runtime, skill contents and product contracts are unchanged.

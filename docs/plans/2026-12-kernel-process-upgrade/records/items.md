@@ -2093,7 +2093,7 @@ AFKG-EX-S3 v1 R1现已收到producer交件，状态声明producer_delivered_pend
 | F01／机械化出口 | canonical dispatcher子Python argv未显式-B，即使继承PYWBD1也不满足task字面要求，-I相邻caller忽略PYWBD环境需分核；未证明实际cache写或live源变化。可机械化为dispatcher/native开发owner及packaging-I调用点断言-B、另冻源/实际argv/受影响回核；producer称已修字节码调用，未有独立具体closure。 |
 | F02／受影响义务 | 原O16/S6.03要求联合校准仍缺：历史owner过滤重复拷贝大Plan anchor，后续派生索引候选减少真实无用工作。只读独立认为已审history/index修复属原语义内普通实现，无新权限/模型H/数值保证选择；不等实际原联合成功。producer后改文档重复块/源编码Budget转接仍待独立影响评估，最大Plan本身作source的冷联合仍deadline。 |
 | 范围／未履行 | 原23/U01–U08/H及S6 C02/C03/C04/C05受影响整体证据继续；实际失败和原OPEN保留，局部14文档/14学习通过只是producer痕迹不证闭合/全绿/制品现源接受。 |
-| 原件／时点 | [F-EX-DISCLOSURE-S6-01-open.json](../../../../.evaluation/kernel-process/afkg-disclosure-s6-next/verifier-r1/F-EX-DISCLOSURE-S6-01-open.json)；[verifier-projection-assessment.json](../evidence/disclosure-s6/verifier-projection-assessment.json)；[verifier-projection-index-assessment.json](../evidence/disclosure-s6/verifier-projection-index-assessment.json)；本次转录UTC=2026-12-11T19:55:08.951673+00:00，用户发生UTC仍未知，无本轮新用户裁定。原件记录UTC分别2026-12-11T18:18:01.492156+00:00、2026-12-11T19:13:27.738029+00:00、2026-12-11T19:35:59.441532+00:00，不把工具/记录时刻当用户批准时刻。 |
+| 原件／时点 | F-EX-DISCLOSURE-S6-01-open.json `../../../../.evaluation/kernel-process/afkg-disclosure-s6-next/verifier-r1/F-EX-DISCLOSURE-S6-01-open.json`（仅本地原件；[仓内证据导航](../evidence/disclosure-s6/verifier-final-review-r1.json)）；[verifier-projection-assessment.json](../evidence/disclosure-s6/verifier-projection-assessment.json)；[verifier-projection-index-assessment.json](../evidence/disclosure-s6/verifier-projection-index-assessment.json)；本次转录UTC=2026-12-11T19:55:08.951673+00:00，用户发生UTC仍未知，无本轮新用户裁定。原件记录UTC分别2026-12-11T18:18:01.492156+00:00、2026-12-11T19:13:27.738029+00:00、2026-12-11T19:35:59.441532+00:00，不把工具/记录时刻当用户批准时刻。 |
 
 ### I-S6-F01-LITERAL-SOURCE-CLOSED-F02-OPEN-SAME-SEMANTICS-SCOPE-20261211
 
@@ -2214,3 +2214,32 @@ AFKG-EX-S3 v1 R1现已收到producer交件，状态声明producer_delivered_pend
 | 新增影响／机制 | 当前.gitattributes对任意lowercase.source和7语义权威root执行text/eol/ident/filter/working-tree-encoding五traitunset恒等保护；dev.check.structural_checks调用独立root/suffix重发现＋真实effectiveattrs全覆盖guard，dev/check.py入mypy。按修复归类runtime/model/budget/permission未变，非外部完整治理框架整体导入。 |
 | 实际有限效果／未完成项 | 2owner＋3独立=5不同方法0fail/error/skip，真实7pair坏blob复算、ownsyntheticindex保CRLF/普通LF、namespace、info/nested5traitoverride和NUL完整覆盖反控通过。原21snapshot/owncopy5保H，root最终restage精确index/blob、commit/hooks/最终制品安装/C08接受/发布尚待，不能以本limitedclosed代完成。 |
 | 原件／时点 | [正式byte-identity有限回验](../evidence/release-preparation/precommit-byte-identity-review-r1.json)19249 B/SHA256 69fd0aab322524f5af2a506ef434ef81881efe3695737dc2627d28cfc77a3603，原报告UTC=2026-12-12T03:06:43.603849+00:00；首失败记录UTC=2026-12-12T02:58:08.703406+00:00，本次sole转录UTC=2026-12-12T03:11:02.521719+00:00；user_occurrence_utc=null，无新接受/发布裁定。 |
+
+### I-RP1-FINAL-FINITE-LOCAL-PREPARATION-FECC-CANDIDATE-USER-DECISION-PENDING-20261212
+
+| 字段 | 值 |
+|---|---|
+| 当前件／有限技术建议 | EX-AFKG-RELEASE-PREP-001，RP-1 C01–08有限支持8/8，结论PASS_FINITE_LOCAL_RELEASE_PREPARATION_FOR_USER_DECISION；当前已审准备范围0阻断/本增量0新productfinding，可呈维护者裁定具体候选。不是用户通过/发布/终止/新波或N2。 |
+| 精确候选／意图锚 | 意图锚已检验（仅本地发布准备声明面），原task维护者“正式发布前所有准备/架构版本”由本正式R1有限证据支持。candidate0.2.0a1为executor披露准备选择，用户采用待决。唯一源commit feccac8dd5263b20b093aad3b8a07ade29a2576c、tree d15b708396af9fbd7e24643c093e028ad21f1ec1，29615源/4798uniqueblob，不能以后置adminworkspace或新HEAD替换。 |
+| 本地成果／落地待决 | 本地必要commit/hook及repo-ownedbuild/verify/smoke/install/report已具实际回执，产物见[本地候选说明](../evidence/release-preparation/local-candidate.md)；不可变候选metadata `../../../../.evaluation/release-0.2.0a1-20261212/candidate.json`（仅本地原件；[仓内证据导航](../evidence/release-preparation/transfer-seal.json)）。正式门后候选采用/远端发布落地仍未发生，用户待裁；本地准备文件实际存在不代签门后落地。未push，不把仅localcommit当提交＋推送完整锚；后置soleappend只fecc后行政增补，不改候选源码/旧历史/其tree。 |
+| 版本与原义务 | C01单源/plugin0.2.0-alpha.1/artifact/fresh输出一致且规范alpha准备合理，不是维护者特定版本或stable/compat认证。Odoc/RP-INTAKE-F01/RP-SOURCE-F01各finiteclosed保原Gitbyte桥/旧失败；原23/U/H、N0T0/H05/H06、sameAIhistorypartial隔离/现实hostplatform/E5/ambient外锚义务与trigger不注销。 |
+| 正式原件／本次时间 | [正式R1 JSON](../evidence/release-preparation/final-review-r1.json)34389B/SHA256 22165550c305d849f64a4034966d178204004e1edae6a5ab14fbdfe60670f58b；[正式R1 MD](../evidence/release-preparation/final-review-r1.md)2779B/SHA256 838dee0513bf5d0c3462636f5084c7b8fcc157d27f0e4b5cb33c7c0e0d7f6eba；原报告UTC=2026-12-12T04:22:00.337271+00:00，本次sole转录UTC=2026-12-12T04:28:08.554621+00:00，user_occurrence_utc=null，无新用户具体版本采用或发布批准。 |
+
+### I-RP1-USER-ADOPT-020A1-AUTHORIZE-PRERELEASE-SOURCE-PUSH-20261212
+
+| 字段 | 值 |
+|---|---|
+| 原件／当前状态 | EX-AFKG-RELEASE-PREP-001／RP-1 C01–08有限准备由用户确认APPROVED_BY_USER；用户原话“请正式推送并发布吧”，在获知准确0.2.0a1结果及版本采用/发布待放行后作答，采用0.2.0a1并授权按项目指南正式公开为GitHub prerelease（非stable）。原R1 8/8有限技术支持及原PENDING历史不改。 |
+| 意图锚／输入输出 | 原task维护者完整发布准备及版本决策短语，检验状态=已检验＋[最终有限R1](../evidence/release-preparation/final-review-r1.json)；本[用户批准与首次推送原件](../evidence/release-preparation/publication-authorization.json)消费最终建议为用户决定。输出为准确候选推进与本次五表门后事实，未替换候选源。 |
+| 落地状态／锚 | 准确commit feccac8dd5263b20b093aad3b8a07ade29a2576c/tree d15b708396af9fbd7e24643c093e028ad21f1ec1保持。原件记录source已推GitHub main并远端同OID，可记该不可变源提交＋推送锚；标签/附件公开尚未在本源证成，发布落地未完成。本次后置行政五表/receipt本身未声称已提交推送。 |
+| 风险／范围与未改义务 | 沿原高风险/完整深度/全流程；无新模糊版本选择，现实host/rights/E5及sameAI/history/partial隔离仍按原限界。原23/U/H/N0T0/H05/H06/具名owner触发不注销，不推断N2/收敛/whole终止。 |
+| 来源／双时点 | [用户批准与首次推送原件](../evidence/release-preparation/publication-authorization.json)1563B/SHA256 86cf6b2d6ce34d405b1060e5f31057d893cc7b0d7fa4e4408cd65002735e8ad0；原件date=2026-12-12，未给精确user发生UTC，user_occurrence_utc=null；本次sole recorded_at_utc=2026-12-12T09:52:40.514378+00:00。仅转录本原件时点，后续CI/标签/发布另回执，不以本次记录时间代用户发生。 |
+
+### I-RP1-CI-LOCAL-ONLY-LINK-REPRESENTATION-CORRECTION-20261212
+
+| 字段 | 值 |
+|---|---|
+| 明示修正授权／原因 | 本轮root明确授权sole recorder修正旧行中指向ignored `.evaluation/` 的Markdown链接表示。Ubuntu CI48959838436/job150586251773据原503370工具报8断链；后置本地转录另有同类7项。本次总15处仅将本地超链接改为原label＋原路径代码文字＋仓内证据导航，不改任何原结论/其他旧文本。CI失败与旧发布状态保历史，不以表示修正宣称后续CI/新候选/发布已通过。 |
+| 原版本／当前版本保真 | 本件改前完整原字节另存本地代码路径 `.evaluation/publication-0.2.0a1-20261212/records-before/items.md`，349406B/SHA256 `f8e8273a532b2e10e3ced7badc727e255b23f7d41e3297a09e0b908d062f1192`；旧报告/sole回执的H仍绑定该原版本，不追改为本修正版H。仅2个精确链接span例外修改，其余历史bytes由逐span逆变换核同；此末尾事件独立追加，不冒整个旧文件仍前缀不变。 |
+| 仓内导航／本地证据限界 | [S5正式报告](../artifacts/disclosure-s5-review-r1.json)、[S6正式报告](../evidence/disclosure-s6/verifier-final-review-r1.json)、[准备证据transfer-seal](../evidence/release-preparation/transfer-seal.json)均为仓内可解析导航；它们提供出处/保管线索，不把ignored原件宣称为干净检出自带文件。原路径/H及可找回原字节不删，发布后续由root重冻验证并单独记录。 |
+| 本次时点／边界 | sole recorded_at_utc=2026-12-12T09:54:18.740824+00:00，此为发布表示修正时间，非用户批准发生UTC；无新技术复核波、无N2/终止/发布成功声明。本岗不提交、不运行产品/CI/Git，仅记录表示与静态链接检查。 |

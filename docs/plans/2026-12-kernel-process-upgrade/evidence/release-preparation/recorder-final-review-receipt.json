@@ -1,0 +1,709 @@
+{
+  "artifact_type": "sole_RP1_final_finite_local_release_preparation_transcription_post_candidate_admin_addendum",
+  "unit_identity": "/root/awm_recorder",
+  "current_supply_available": true,
+  "recorded_at_utc": "2026-12-12T04:28:08.554621+00:00",
+  "user_occurrence_utc": null,
+  "object": "EX-AFKG-RELEASE-PREP-001",
+  "criteria_version": "RP-1 C01-C08",
+  "exact_named_original_identity_checks": [
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/final-review-r1.json",
+      "bytes": 34389,
+      "sha256": "22165550c305d849f64a4034966d178204004e1edae6a5ab14fbdfe60670f58b",
+      "read_level": "exact report/finite manifest metadata/local candidate original; no full source/archive/member/DB replay"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/final-review-r1.md",
+      "bytes": 2779,
+      "sha256": "838dee0513bf5d0c3462636f5084c7b8fcc157d27f0e4b5cb33c7c0e0d7f6eba",
+      "read_level": "exact report/finite manifest metadata/local candidate original; no full source/archive/member/DB replay"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/final-review-input-r1.json",
+      "bytes": 156734,
+      "sha256": "ff04afed6eccfcd6e38eceba40f423fb728820ce698beb3707a3225ecf744ad4",
+      "read_level": "exact report/finite manifest metadata/local candidate original; no full source/archive/member/DB replay"
+    },
+    {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/local-candidate.md",
+      "bytes": 4521,
+      "sha256": "335531e34138c55058113678c7f3fb10ae7c305c6af5533185898584a1fc58a9",
+      "read_level": "exact report/finite manifest metadata/local candidate original; no full source/archive/member/DB replay"
+    },
+    {
+      "path": ".evaluation/release-0.2.0a1-20261212/candidate.json",
+      "bytes": 872,
+      "sha256": "c5508c3ecdf0078db8023c1345baf3ab86e9c388785d1aa1b11a6279c5393021",
+      "read_level": "candidate identity metadata only; values equal formal report candidate"
+    },
+    {
+      "path": ".evaluation/release-0.2.0a1-20261212/runs/build-4de2ae0b22ae4573a7429d3aa8fc102a/receipt.json",
+      "bytes": 4552,
+      "sha256": "8407d519785c424784a356719b73872117e06a218437bb8976844d0e50233e28",
+      "read_level": "exact named primary receipt identity and only stage/state/count/source/necessary result metadata"
+    },
+    {
+      "path": ".evaluation/release-0.2.0a1-20261212/runs/artifacts-3f6e6af504514af390e6acd9d875bcd1/receipt.json",
+      "bytes": 28186,
+      "sha256": "3c9abe5ebf7c666a2fdcd5c7f6fc26f68e372c9b468b068d6e7a46cb17d2d681",
+      "read_level": "exact named primary receipt identity and only stage/state/count/source/necessary result metadata"
+    },
+    {
+      "path": ".evaluation/release-0.2.0a1-20261212/runs/source-install-22b32d9b695440958e9527c687a387d6/receipt.json",
+      "bytes": 98963,
+      "sha256": "7a69acb1bbd08d964ecedc093b87831c077959b3586746b6bc68baed003b0f71",
+      "read_level": "exact named primary receipt identity and only stage/state/count/source/necessary result metadata"
+    },
+    {
+      "path": ".evaluation/release-0.2.0a1-20261212/runs/source-install-a7f5c60f11314df18c535af181097049/receipt.json",
+      "bytes": 225,
+      "sha256": "07b98b8de5d45cd474f6f2bb4f42d95ae016af7210f9a0f5a31bbac934a1865a",
+      "read_level": "exact named primary receipt identity and only stage/state/count/source/necessary result metadata"
+    },
+    {
+      "path": ".evaluation/release-preparation-20261212/local-commit-r2/receipt.json",
+      "bytes": 1360,
+      "sha256": "ac906cab6396021dc2c5bec382dda62bf1d741cb66041f1bfa0748608ef9030c",
+      "read_level": "exact named primary receipt identity and only stage/state/count/source/necessary result metadata"
+    }
+  ],
+  "formal_report_recorded_at_utc": "2026-12-12T04:22:00.337271+00:00",
+  "report_original_readback_as_dispatched": {
+    "chunk_id": "a73337",
+    "attribution": "Parent original MD/JSON readback; not recorder tool"
+  },
+  "report_manifest_candidate_bindings": {
+    "final_input_manifest_H_matched": true,
+    "report_candidate_equals_workspace_metadata": true,
+    "commit_tree_match_input_and_report": true,
+    "four_artifact_H_in_local_candidate_and_report_metadata_match": true,
+    "five_primary_receipts_match_exact_manifest_rows": true
+  },
+  "candidate": {
+    "format": 1,
+    "source_commit": "feccac8dd5263b20b093aad3b8a07ade29a2576c",
+    "name": "astrofairy",
+    "version": "0.2.0a1",
+    "source_manifest_sha256": "57998f635e304b049986976b2f5d60d40a476d1f349fd0e0194d7cd03e92dba5",
+    "artifacts": [
+      {
+        "name": "astrofairy-0.2.0a1-py3-none-any.whl",
+        "bytes": 343464,
+        "sha256": "a0c1224713a9f3b451ad8c8f52048d2e492f34df243697eba00b4e9e055462d3"
+      },
+      {
+        "name": "astrofairy-0.2.0a1.tar.gz",
+        "bytes": 35202202,
+        "sha256": "b9089da4e5f4e20a9fa0ba75db73e8927f79682da14ffff5c966d96f171e96b6"
+      },
+      {
+        "name": "fairy.zip",
+        "bytes": 443610,
+        "sha256": "2ee3d572e26881e8de887630c4bb273e139ca2a627e271beebf1d626f6266f99"
+      },
+      {
+        "name": "SHA256SUMS",
+        "bytes": 270,
+        "sha256": "b87798aa0649a7a08fd59fccaf90c9fd898a4a2051ba706c7e20724035cfc20d"
+      }
+    ]
+  },
+  "source_identity_as_original_R1": {
+    "commit": "feccac8dd5263b20b093aad3b8a07ade29a2576c",
+    "tree": "d15b708396af9fbd7e24643c093e028ad21f1ec1",
+    "files": 29615,
+    "source_bytes": 686900261,
+    "unique_blobs": 4798,
+    "tar_all_file_bytes_sha256_gitblob_equal": true,
+    "all_tar_executable_modes_equal": true,
+    "publication_inventory_equals_source_json": true,
+    "source_manifest": {
+      "path": ".evaluation/release-0.2.0a1-20261212/source.json",
+      "bytes": 10170877,
+      "sha256": "57998f635e304b049986976b2f5d60d40a476d1f349fd0e0194d7cd03e92dba5"
+    },
+    "source_archive": {
+      "path": ".evaluation/release-0.2.0a1-20261212/source.tar",
+      "bytes": 711270400,
+      "sha256": "8cec08190535d8c914329cc188e615f15413c198e39292bb0cb8af9f76b60ee5"
+    },
+    "read_only_git_commands": "Actual rev-parse commit^{tree} and ls-tree -rz --full-tree; raw commands/doubleUTC/output identity in private archive-audit ledger. No mutable HEAD or working-tree body substituted for Git source."
+  },
+  "decision": {
+    "recommendation": "PASS_FINITE_LOCAL_RELEASE_PREPARATION_FOR_USER_DECISION",
+    "criteria_supported": 8,
+    "current_open_blocking_defects_in_reviewed_preparation_scope": 0,
+    "new_product_findings_this_final_increment": 0,
+    "prior_repairs": "O-S6-DOC01,RP-INTAKE-F01,RP-SOURCE-F01 remain finite closed with actual current Git byte bridges; original observations/errors retained.",
+    "version_adoption": "USER_PENDING; executor preparation choice0.2.0a1",
+    "publication": "NOT_AUTHORIZED_OR_EXECUTED_BY_THIS_REVIEW",
+    "termination": "NOT_DECLARED",
+    "suggested_user_decision": "Consider adoption of exact candidate feccac8dd5263b20b093aad3b8a07ade29a2576c/version0.2.0a1 and separately authorize only the concrete ordered remote publication steps if desired; retain all stated conditions/observations.",
+    "line": "EX-AFKG-RELEASE-PREP-001：RP-1 C01–C08 有限本地准备证据支持；技术初判通过，提交feccac8d、版本0.2.0a1待维护者采用。远端CI、标签、实装、下载与正式发布未执行，不代签用户门。"
+  },
+  "criteria": [
+    {
+      "id": "C01",
+      "criterion": "Explicit version choice and one version source",
+      "judgment": "SUPPORTED_FOR_LOCAL_PREPARATION; USER_ADOPTION_PENDING",
+      "evidence": "Task preparation-version update explicitly records executor selection0.2.0a1 under preparation authorization, not elapsed-time approval. Frozen source literal, Profile0.2.0a1, generated plugin0.2.0-alpha.1, all final artifact metadata and actual fresh import outputs agree. Recorded remote inspection found no0.2 tag at its timestamp; must recheck immediately before publication.",
+      "limit": "No user signature adopting this exact version or granting publication exists in this review."
+    },
+    {
+      "id": "C02",
+      "criterion": "Permanent operation interface guard",
+      "judgment": "SUPPORTED",
+      "evidence": "Current Git blob hashes bridge the earlier independently exercised five-surface check_interface_docs and owner bytes exactly. Operation current four declarations match actual constants; wrong/missing/duplicate/restoration cases and original four-file-gap counterfactual were already exercised in sameR1.",
+      "limit": "Five declared surfaces, not every possible future interface declaration. O-S6-DOC01 finite closure retained, not a new product wave."
+    },
+    {
+      "id": "C03",
+      "criterion": "Accurate bilingual documentation/release text",
+      "judgment": "SUPPORTED_WITH_PUBLICATION_LIMITS",
+      "evidence": "Current README primary0.2 tag instructions explicitly await publication and offer local/a4 fallback; history remains appended. Current format13/3/3/11 and new-home/no-migration claims align. Frozen release note separates historical S6 observations,11HTTP+1direct deadline refusal/12waits, platform/native/E5 limits and pending final/remote checks. Proposed body matches actual four hashes and fecc commit; handoff requires authorization, exact CI/tag/draft/public acquisition.",
+      "limit": "README/release excerpts and current proposed content inspected; old guide only approved opening banner, not all old prose. No remote visibility inferred."
+    },
+    {
+      "id": "C04",
+      "criterion": "Exact intended distributable source",
+      "judgment": "SUPPORTED_WITH_BOUNDED_DISCLOSURE",
+      "evidence": "Read-only actual Git tree listing equals source.json29615 paths/modes/object IDs. Every source.tar file matches declared size,SHA256,Git blob SHA1 and executable mode; publication inventory matches same bytes. All548 finite inputs match admission/end hashes. Byte-identity repair source/owner/attrs bridge matches current Git. Bounded independent raw-byte scan over29615files found zero matches under four recorded external-machine-prefix/key/token patterns.",
+      "limit": "Not an exhaustive sensitive-data, legal-rights or identity certificate. Frozen historical records intentionally included; non-secret local project paths/public upstream examples are disclosed in publication-surface, not silently removed. Inventories do not authorize old opinion-body reading."
+    },
+    {
+      "id": "C05",
+      "criterion": "Current checks/hooks and workflow preparation",
+      "judgment": "SUPPORTED_BY_SOURCE_BOUND_PRIMARY_RUNS",
+      "evidence": "Actual final local-commit-r2 raw has512runtime/2conditional skips plus103dev OK; exact git commit command has no bypass and source inventory before/after unchanged. Frozen hook invokes canonical dev/check. Actual current mypy raw reports59 sourcefiles; current Ruff/format/non-test chain present. Earlier independent13 and5method results bridge only their exact repair files. Workflow exact3-line Windows-only longpaths addition and pinned-source HOME copying were independently read; producer actionlint exit0 separately attributed.",
+      "limit": "Verifier did not rerun full canonical/hooks or real Windows CI. First metadata failure and missing-tests wheel environment hook failure remain failed. The provisional mixed-source canonical is not final candidate evidence."
+    },
+    {
+      "id": "C06",
+      "criterion": "Immutable Git candidate and complete artifacts",
+      "judgment": "SUPPORTED",
+      "evidence": "Actual commitfeccac8dd5263b20b093aad3b8a07ade29a2576c resolves to treed15b708396af9fbd7e24643c093e028ad21f1ec1. Independent full Profile member, metadata,license,entry-point,dependency,SOURCES,RECORD and source-hash audit passed for wheel/sdist/fairy ZIP and SHA256SUMS. All3802 source-map entries rederived. Source member count29615/4798unique blobs.",
+      "limit": "Local identity, not a signature, public remote commit/tag or fresh rerun of historical product guarantees. Source archive and package contents differ deliberately by profile."
+    },
+    {
+      "id": "C07",
+      "criterion": "Fresh artifacts and source-copy delivery",
+      "judgment": "SUPPORTED_BY_RAW_EXECUTION_AND_FROZEN_PROBE_SOURCE",
+      "evidence": "Three actual fresh receipts bind exact candidate/source. Each12-command native trace exits0, final verify_delivery matches validated close; actual import command stdout matches receipt origin/runtime0.2 and wheel/sdist metadata0.2, portable metadataNone. All five layouts retain118copied source files, matching actual source skill inventory, outside-checkout cwd, copied launcher, validated exactclose stdout and upstream BagIt1payload result. Raw command/evidence closure rederived.",
+      "limit": "These are retained actual execution observations, not verifier reruns. Temporary installed trees/Bag databases were not reopened independently. Source-copy118 includes source tests, unlike61portable members; no claim that all hosts/models/platforms or real-user behavior were exercised."
+    },
+    {
+      "id": "C08",
+      "criterion": "Independent review/handoff and concrete remaining decisions",
+      "judgment": "SUPPORTED_FOR_PRESENTING_LOCAL_PREPARATION",
+      "evidence": "Same originally selected verifier completed source admission, independent archive/Git/metadata/receipt checks and earlier finite negative controls; original failures and partial isolation disclosed. Proposed handoff separates exact-candidate adoption/publication authorization, push/CI, annotated tag, fixed-tag install, draft acquisition/download comparison, prerelease publication and public download checks.",
+      "limit": "Recorder transfer is subsequent administration; no permanent role availability, user gate, process termination, publication permission or remote success signed by this verifier."
+    }
+  ],
+  "independent_archive_audit_as_original_R1": {
+    "source_commit": "feccac8dd5263b20b093aad3b8a07ade29a2576c",
+    "tree": "d15b708396af9fbd7e24643c093e028ad21f1ec1",
+    "source_files": 29615,
+    "source_bytes": 686900261,
+    "unique_blobs": 4798,
+    "source_tar_all_members_gitblob_sha256_exact": true,
+    "wheel_members": 53,
+    "wheel_runtime": 47,
+    "wheel_RECORD_rows": 53,
+    "skill_members": 61,
+    "sdist_members": 3702,
+    "sdist_declared": 3694,
+    "source_mappings": 3802,
+    "profile_full_sets_and_metadata_checked": true,
+    "opaque_historical_members_not_decoded": true,
+    "single_member_mutant_rejected_by_hash": true,
+    "UTC_end": "2026-12-12T04:13:32.149952+00:00"
+  },
+  "independent_receipt_audit_as_original_R1": {
+    "runs": [
+      {
+        "receipt": ".evaluation/release-0.2.0a1-20261212/runs/artifacts-3f6e6af504514af390e6acd9d875bcd1/receipt.json",
+        "stage": "artifacts",
+        "state": "passed",
+        "commands": 21,
+        "evidence": 45
+      },
+      {
+        "receipt": ".evaluation/release-0.2.0a1-20261212/runs/build-4de2ae0b22ae4573a7429d3aa8fc102a/receipt.json",
+        "stage": "build",
+        "state": "passed",
+        "commands": 3,
+        "evidence": 6
+      },
+      {
+        "receipt": ".evaluation/release-0.2.0a1-20261212/runs/source-install-22b32d9b695440958e9527c687a387d6/receipt.json",
+        "stage": "source-install",
+        "state": "passed",
+        "commands": 76,
+        "evidence": 157
+      },
+      {
+        "receipt": ".evaluation/release-0.2.0a1-20261212/runs/source-install-a7f5c60f11314df18c535af181097049/receipt.json",
+        "stage": "source-install",
+        "state": "failed",
+        "commands": 0,
+        "evidence": 0
+      }
+    ],
+    "fresh_artifacts": [
+      {
+        "kind": "wheel",
+        "trace_commands": 12,
+        "actual_import_stdout_matched": true,
+        "runtime_version": "0.2.0a1",
+        "metadata_version": "0.2.0a1",
+        "delivery": "validated"
+      },
+      {
+        "kind": "sdist",
+        "trace_commands": 12,
+        "actual_import_stdout_matched": true,
+        "runtime_version": "0.2.0a1",
+        "metadata_version": "0.2.0a1",
+        "delivery": "validated"
+      },
+      {
+        "kind": "skill",
+        "trace_commands": 12,
+        "actual_import_stdout_matched": true,
+        "runtime_version": "0.2.0a1",
+        "metadata_version": null,
+        "delivery": "validated"
+      }
+    ],
+    "five_layouts": [
+      {
+        "agent": "codex",
+        "files": 118,
+        "bag_validation": {
+          "valid": true,
+          "members": 1
+        },
+        "delivery": "validated",
+        "actual_close_stdout_matched": true,
+        "runtime_cwd_outside_checkout": true
+      },
+      {
+        "agent": "claude-code",
+        "files": 118,
+        "bag_validation": {
+          "valid": true,
+          "members": 1
+        },
+        "delivery": "validated",
+        "actual_close_stdout_matched": true,
+        "runtime_cwd_outside_checkout": true
+      },
+      {
+        "agent": "cursor",
+        "files": 118,
+        "bag_validation": {
+          "valid": true,
+          "members": 1
+        },
+        "delivery": "validated",
+        "actual_close_stdout_matched": true,
+        "runtime_cwd_outside_checkout": true
+      },
+      {
+        "agent": "github-copilot",
+        "files": 118,
+        "bag_validation": {
+          "valid": true,
+          "members": 1
+        },
+        "delivery": "validated",
+        "actual_close_stdout_matched": true,
+        "runtime_cwd_outside_checkout": true
+      },
+      {
+        "agent": "gemini-cli",
+        "files": 118,
+        "bag_validation": {
+          "valid": true,
+          "members": 1
+        },
+        "delivery": "validated",
+        "actual_close_stdout_matched": true,
+        "runtime_cwd_outside_checkout": true
+      }
+    ],
+    "artifact_stage_commands": 21,
+    "source_install_commands": 76,
+    "source_copy_skill_files": 118,
+    "method": "Required stdout/stderr set, unique declared evidence, actual bytes/H, candidate/source bindings, exit/state/doubleUTC and actual output semantics checked. Did not use passed flags as sufficient proof.",
+    "metadata_and_origins": "Actual fresh import stdout matched source-bound result, checked outside checkout/expected runtime subtree/version and portableN/A. Not a per-installed-module byte census or independent provider syscall attestation."
+  },
+  "named_primary_receipt_metadata_actually_checked": [
+    {
+      "path": ".evaluation/release-0.2.0a1-20261212/runs/build-4de2ae0b22ae4573a7429d3aa8fc102a/receipt.json",
+      "bytes": 4552,
+      "sha256": "8407d519785c424784a356719b73872117e06a218437bb8976844d0e50233e28",
+      "stage": "build",
+      "state_or_exit": "passed",
+      "commands": 3,
+      "evidence_rows": 6,
+      "source_commit": "feccac8dd5263b20b093aad3b8a07ade29a2576c",
+      "source_changes": null
+    },
+    {
+      "path": ".evaluation/release-0.2.0a1-20261212/runs/artifacts-3f6e6af504514af390e6acd9d875bcd1/receipt.json",
+      "bytes": 28186,
+      "sha256": "3c9abe5ebf7c666a2fdcd5c7f6fc26f68e372c9b468b068d6e7a46cb17d2d681",
+      "stage": "artifacts",
+      "state_or_exit": "passed",
+      "commands": 21,
+      "evidence_rows": 45,
+      "source_commit": "feccac8dd5263b20b093aad3b8a07ade29a2576c",
+      "source_changes": null
+    },
+    {
+      "path": ".evaluation/release-0.2.0a1-20261212/runs/source-install-22b32d9b695440958e9527c687a387d6/receipt.json",
+      "bytes": 98963,
+      "sha256": "7a69acb1bbd08d964ecedc093b87831c077959b3586746b6bc68baed003b0f71",
+      "stage": "source-install",
+      "state_or_exit": "passed",
+      "commands": 76,
+      "evidence_rows": 157,
+      "source_commit": "feccac8dd5263b20b093aad3b8a07ade29a2576c",
+      "source_changes": null
+    },
+    {
+      "path": ".evaluation/release-0.2.0a1-20261212/runs/source-install-a7f5c60f11314df18c535af181097049/receipt.json",
+      "bytes": 225,
+      "sha256": "07b98b8de5d45cd474f6f2bb4f42d95ae016af7210f9a0f5a31bbac934a1865a",
+      "stage": "source-install",
+      "state_or_exit": "failed",
+      "commands": 0,
+      "evidence_rows": null,
+      "source_commit": "feccac8dd5263b20b093aad3b8a07ade29a2576c",
+      "source_changes": null
+    },
+    {
+      "path": ".evaluation/release-preparation-20261212/local-commit-r2/receipt.json",
+      "bytes": 1360,
+      "sha256": "ac906cab6396021dc2c5bec382dda62bf1d741cb66041f1bfa0748608ef9030c",
+      "stage": "local-commit-r2 full hook",
+      "state_or_exit": 0,
+      "commands": null,
+      "evidence_rows": null,
+      "source_commit": null,
+      "source_changes": 0
+    }
+  ],
+  "exact_source_install_count": {
+    "commands": 76,
+    "layout_probe_commands": 75,
+    "Node_version_read": 1,
+    "old75_not_total": true,
+    "first_refused_sourceinstall_commands": 0,
+    "first_refused_receipt_retained": true
+  },
+  "full_hook_evidence": {
+    "path": ".evaluation/release-preparation-20261212/local-commit-r2/receipt.json",
+    "exit": 0,
+    "actual_primary_counts": {
+      "runtime_collected": 512,
+      "runtime_pass": 510,
+      "runtime_skip": 2,
+      "dev_methods": 103,
+      "exit": 0,
+      "source_inventory_unchanged": true
+    },
+    "format_files": 753,
+    "mypy_files": 59,
+    "not_a_new_verifier_or_recorder_fullsuite_run": true
+  },
+  "original_failure_dispositions": [
+    {
+      "attempt": "canonical-precommit01:52",
+      "state": "FAILED_RETAINED",
+      "detail": "512runtime OK/2skips then101dev with stale installed0.1.0a4 versus runtime0.2 failure. Source changed during provisional run, including release helper/docs; not final candidate current-source success."
+    },
+    {
+      "attempt": "first exact staging",
+      "state": "FAILED_RETAINED",
+      "detail": "Seven CRLF originals projected to LF in index; source originals unchanged. RP-SOURCE-F01 repaired via effective-attribute guard and independent5methods; current actual source.tar/Git bytes independently equal."
+    },
+    {
+      "attempt": "local-commit03:12",
+      "state": "FAILED_RETAINED",
+      "detail": "512runtime includes1native CLI owner failure because installed wheel correctly excludes astrofairy.tests. No dev chain reached. Source inventory unchanged; environment was unsuitable for owner development tests, not a reason to ship tests or weaken assertions."
+    },
+    {
+      "attempt": "editable environment correction",
+      "state": "EXPLICIT_SETUP_CORRECTION",
+      "detail": "Recorded normal no-index/no-deps/no-build-isolation editable install into prepared/hook environments, actual metadata/runtime0.2 and runtime/test origins in checkout; SOURCES original/current hash preserved. Original failed hook not relabeled. Final unchanged-source full hook separately exit0."
+    },
+    {
+      "attempt": "source-install first",
+      "state": "FAILED_RETAINED",
+      "detail": "Temporary fixture was inside checkout, outside-checkout guard raised ValueError before any recorded install command. Failed stage has0commands. Same candidate retake with new external /tmp root actually executed76commands and passed; not a product success silently replacing original refusal."
+    },
+    {
+      "attempt": "verifier previous13-method repair",
+      "state": "HISTORICAL_LIMIT_RETAINED",
+      "detail": "First9PASS/4missing-LICENSE setupERROR; exact license supply and only4metadata retake yielded13distinctpass over17invocations. Not re-executed or rewritten in final review."
+    }
+  ],
+  "reuse_boundaries": {
+    "repair_bridges": [
+      {
+        "source": "dev/_release.py",
+        "sha256": "aef00f81f5ec72db6ae14c674dd8786bf6abec10bddb6dbea8374200e63344bd",
+        "same": true
+      },
+      {
+        "source": "dev/check_interface_docs.py",
+        "sha256": "00534b9853bfe1dbf953d358a17dc407bc184e024e2d79544756ce718ea5e893",
+        "same": true
+      },
+      {
+        "source": "dev/tests/test_interface_docs.py",
+        "sha256": "afc42a96dd197d3162d807d847b7aa7116bba5115dd1b2281b7d94891f2f028d",
+        "same": true
+      },
+      {
+        "source": "dev/tests/test_release_verification.py",
+        "sha256": "54e2be173df75e2dde77fce305efafd98c9755f28c37e969d86bc5a7db3f4928",
+        "same": true
+      },
+      {
+        "source": ".gitattributes",
+        "sha256": "fe7090ced83980f8d5677585e50e4bf557bea9bf644cfad32032b6049f1aaeed",
+        "same": true
+      },
+      {
+        "source": "dev/check.py",
+        "sha256": "5ec4b47c0833e917ec8c2e64b721eb236b319a7b187b18ea7d58a3d199e65ba5",
+        "same": true
+      },
+      {
+        "source": "dev/tests/test_byte_attributes.py",
+        "sha256": "98b41fa6cc4de600bd45f624b0c0e11c5420a1f8d45b19734a9fc1501229b27a",
+        "same": true
+      },
+      {
+        "source": ".github/workflows/check.yml",
+        "sha256": "057ffb15e5e10c56c1060b8729a8dacf8f7f78484a462ccb3c7bb2a94bf83e34",
+        "same": true
+      }
+    ],
+    "stage21_active_reverse_delta": [
+      {
+        "path": "dev/_release.py",
+        "change": "modified"
+      },
+      {
+        "path": "dev/check.py",
+        "change": "modified"
+      },
+      {
+        "path": "dev/check_interface_docs.py",
+        "change": "modified"
+      },
+      {
+        "path": "dev/tests/test_byte_attributes.py",
+        "change": "new"
+      },
+      {
+        "path": "dev/tests/test_interface_docs.py",
+        "change": "modified"
+      },
+      {
+        "path": "dev/tests/test_release_verification.py",
+        "change": "modified"
+      },
+      {
+        "path": "skills/fairy/scripts/astrofairy/_version.py",
+        "change": "modified"
+      }
+    ],
+    "interpretation": "Full reverse active dev/runtime domain has only listed release/version/guard changes. Historical accepted S6 product observations remain historical with exact source identity limits. Earlier13distinct/17invocations+4setupERROR and later5attribute methods support only their identical repair bytes; neither substitutes for new artifact/install evidence. Current final candidate full hook is separately actual512runtime/103dev, not a claimed new verifier runtime run."
+  },
+  "source_publication_scope": {
+    "declared_surface": "Current maintained implementation/tools/locks/docs and preserved project design/review/source records; ignored environment/cache/model/Git administration and private raw not selected.",
+    "whole_source_size": 686900261,
+    "sdist_bytes": 35202202,
+    "wheel_bytes": 343464,
+    "portable_bytes": 443610,
+    "path_disclosure": "Historical native project cwd/interpreter paths and published upstream examples intentionally remain in full Git source. This is not promised path-free. External-organization clause is not generalized into a new blanket ban on every project-native path.",
+    "independent_bounded_pattern_scan": {
+      "files": 29615,
+      "four_pattern_matching_file_counts": {
+        "external_organization_machine_prefix": 0,
+        "private_key_block": 0,
+        "github_token_shape": 0,
+        "aws_access_key_shape": 0
+      },
+      "limit": "No exhaustive arbitrary secret/sensitive-content/legal-rights or private-method absence certificate; precise patterns and results retained privately."
+    }
+  },
+  "original_R1_custody": {
+    "UTC": "2026-12-12T04:19:03.379564+00:00",
+    "input_548_all_end_hashes_match": true,
+    "own_current_image270_unchanged": true,
+    "archive_auditor_exit": 0,
+    "receipt_auditor_exit": 0,
+    "all_owned_candidate_processes_reaped": true,
+    "active_owned_effect_session": false,
+    "root_git_worktree_index_workspace_artifacts_unmodified_by_verifier": true,
+    "window_ended": true,
+    "limits": "Read-only Git metadata and archive/receipt audits only; no build/install/browser/native/resource/model rerun."
+  },
+  "tool_errors_and_limits": {
+    "original_R1_tool_errors": [
+      {
+        "chunk": "c37257",
+        "exit": 1,
+        "classification": "Own static reader assumed artifact map dict; actual schema list. Corrected explicit list handling, no candidate source change."
+      },
+      {
+        "chunk": "d0fe5b",
+        "exit": 1,
+        "classification": "Own receipt bridge incorrectly included old v1 dev/check despite later supplied byte-identity replacement. Exact mismatch pinpointed08f8a1; v2 selects each actual admitted repair version. Not product drift."
+      },
+      {
+        "chunk": "09cd7f",
+        "exit": 1,
+        "classification": "Own v2 script was written, then metadata hash-print NameError because host helper omitted hashlib import. Saved script identity recovered and actual candidate run separately exit0 in572d09. Not a partial candidate test credited as success."
+      }
+    ],
+    "limits_and_unperformed_steps": [
+      "Same AI/partial isolation and single originalR1. Finite technical review is not independent N2, unlimited adversarial exhaustion or an absolute no-defect guarantee.",
+      "Final local source/property/archive/member/receipt checks were actually performed; three fresh and five-layout runtime/BagIt evidence was independently read/recomputed, not independently replayed. Temporary installed files or delivered Bag database were not reopened.",
+      "No user adoption of exact0.2.0a1 or publication approval is inferred. Local preparation choice is explicit; remote branch/tags/releases must be freshly rechecked before publication.",
+      "No push, remote tag, annotated-tag CI, actual fixed-tag installation, draft API download, upload, prerelease publish or public download/visibility check performed. Currentbody/handoff state these as future authorized steps.",
+      "No new native Windows/macOS/all-host/real-user rights/model adherence/E5 effect, resourceSLO/zero-refusal promise, actual origin legal identity or external trust/rollback guarantee. Original23/U/H owners/triggers/N0/T0 and posterior obligations remain unchanged; no process termination.",
+      "Main source/archive includes frozen historical records deliberately. Git snapshots remain immutable; no old results rewritten and no raw/private provider path projected into this public report.",
+      "Recorder custody/transfer/seal is subsequent administration and is not an AI user signature. No perpetual supply commitment or publish authorization follows from technical readiness."
+    ]
+  },
+  "actual_completed_recorder_tools": [
+    {
+      "chunk_id": "d075c3",
+      "exit_code": 0,
+      "scope": "Prior preparation readiness: own five prefix/format/task/role metadata only, no writes"
+    },
+    {
+      "chunk_id": "c7b472",
+      "exit_code": 0,
+      "scope": "Final report/input/local candidate/metadata identities and selected report fields; oversized output truncated, not claimed all unseen read"
+    },
+    {
+      "chunk_id": "c769c6",
+      "exit_code": 0,
+      "scope": "Targeted report limits/failed channels and five exact named primary receipt metadata/manifest identities"
+    },
+    {
+      "chunk_id": "42dd1b",
+      "exit_code": 0,
+      "scope": "76 command schema count75+1Node; report/input/candidate binding and current five prefix/format"
+    }
+  ],
+  "write_tool": "This exact-source-guarded append/exclusive own final receipt action; actual returned chunk reported separately, not invented before completion.",
+  "previous_five_baseline": {
+    "path": "docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/recorder-byte-identity-repair-receipt.json",
+    "bytes": 17040,
+    "sha256": "968d0bd8cbd327bf9843d90642ea9e7d146e55bfd07ab38d8fb74e84eb042369"
+  },
+  "current_role_method_lineage": "Original sole selected unit and retained actual full/incremental/recovery/identity lineage. No new external method reading/hash or fresh context certification claimed in this bounded task.",
+  "landing_and_anchor": {
+    "local_preparation_artifacts_actually_generated": true,
+    "formal_candidate_adoption_remote_publication_landing": "Pending/not recorded",
+    "local_commit": "feccac8dd5263b20b093aad3b8a07ade29a2576c",
+    "tree": "d15b708396af9fbd7e24643c093e028ad21f1ec1",
+    "pushed": false,
+    "submission_plus_push_anchor_satisfied": false,
+    "five_records_this_action": "Post-fecc administrative working-tree addendum only; do not replace candidate source or retarget source to later HEAD."
+  },
+  "new_user_version_adoption_publication_termination": false,
+  "same_original_R1_not_N2_new_wave": true,
+  "original23_U_H_N0T0_and_realworld_limits_preserved": true,
+  "root_later_actions": "After sole finish: maintainer-transfer evidence capsule and note/index/check; not executed or pre-certified by recorder.",
+  "recorder_effect_scope": "Only named JSON/Markdown original/metadata reads, five append and own receipt. No product/native/test/SQL/browser/Git/archive/build/install/network/provider execution. No linked548-body/source traversal or historical opinion audit.",
+  "model_version": "unknown",
+  "records": {
+    "items": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/items.md",
+      "before_bytes": 345168,
+      "before_sha256": "b934730e4d896abfdd1776cbffc2a6484b3cf9a542a86756140cd76a21d60893",
+      "after_bytes": 347458,
+      "after_sha256": "4da7e56813e09f083b38eb01fd1954ece1e1bf2e933eaae8c388a8e2211c4fee",
+      "old_prefix_preserved": true,
+      "added_lines": [
+        2217,
+        2226
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "assignments": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/assignments.md",
+      "before_bytes": 291315,
+      "before_sha256": "61722e30d1a0cc0a79b11f116ecaf7402fc5a4625f6217dc27d25bd89cfc235c",
+      "after_bytes": 293366,
+      "after_sha256": "77ead2da400e14a074a2b0c0741ed03b37051f3cd43d5fd195c9d84d978fd2d8",
+      "old_prefix_preserved": true,
+      "added_lines": [
+        1731,
+        1740
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "gates": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/gates.md",
+      "before_bytes": 285973,
+      "before_sha256": "8d1f208d877f74a5688a6a36db216ced9c1464a860353f9a510bfda0ed13f004",
+      "after_bytes": 288066,
+      "after_sha256": "4400c28dca11ec00430444bc7dc75b46c123f632184f15361d91ce3f523905b4",
+      "old_prefix_preserved": true,
+      "added_lines": [
+        2052,
+        2061
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "reviews": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/reviews.md",
+      "before_bytes": 585522,
+      "before_sha256": "362cad700df9096f301267d19c36bfc2789e21e1361dab6ebca904e3161fb3b7",
+      "after_bytes": 591650,
+      "after_sha256": "c521d1a52916ed13f7f8099884c0ee0a376e2653af188875d1cef9bebdadffc7",
+      "old_prefix_preserved": true,
+      "added_lines": [
+        3494,
+        3510
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    },
+    "trace": {
+      "path": "docs/plans/2026-12-kernel-process-upgrade/records/trace.md",
+      "before_bytes": 470255,
+      "before_sha256": "aa9cf697507576bda195095bc122a623ed64716557f4c1f3e0ca7daaa7b8098e",
+      "after_bytes": 474274,
+      "after_sha256": "4715d5b5feae14e971e705e474446e4194038380467915c4b8ca914b5f311fb1",
+      "old_prefix_preserved": true,
+      "added_lines": [
+        2873,
+        2883
+      ],
+      "format_v0_2_line_count": 1,
+      "new_marker_count": 1
+    }
+  },
+  "all_old_prefixes_preserved": true,
+  "format_unique": true,
+  "new_marker_unique": true,
+  "new_relative_links_checked": true,
+  "new_relative_link_count": 26,
+  "stop_writing_after_finish": true
+}

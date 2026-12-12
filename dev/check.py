@@ -93,6 +93,23 @@ def project_files() -> list[Path]:
     return result
 
 
+def document_targets(root: Path) -> set[str]:
+    git_program = shutil.which("git")
+    if git_program is None:
+        raise FileNotFoundError("Git is required to verify document references")
+    paths = subprocess.check_output(
+        [git_program, "ls-files", "--cached", "--others", "--exclude-standard", "-z"], cwd=root
+    )
+    targets = {name.decode("utf-8") for name in paths.split(b"\0") if name}
+    for name in tuple(targets):
+        parent = name.rpartition("/")[0]
+        while parent and parent not in targets:
+            targets.add(parent)
+            parent = parent.rpartition("/")[0]
+    targets.add(".")
+    return targets
+
+
 def structural_checks() -> list[str]:
     config = tomllib.loads((ROOT / "governance.toml").read_text(encoding="utf-8"))
     errors = []
@@ -106,6 +123,7 @@ def structural_checks() -> list[str]:
     )
     files = project_files()
     errors.extend(byte_attribute_checks(ROOT, files))
+    targets = document_targets(ROOT)
     for path in files:
         if path.suffix == ".py":
             source = path.read_text(encoding="utf-8")
@@ -124,10 +142,14 @@ def structural_checks() -> list[str]:
                 target = raw_target.split("#", 1)[0].strip("<>")
                 if not target or "://" in target or target.startswith("mailto:"):
                     continue
-                if target.startswith("/") or not (path.parent / target).exists():
-                    errors.append(
-                        f"Broken or absolute document reference in {path.relative_to(ROOT)}: {target}"
-                    )
+                destination = (path.parent / target).resolve()
+                if (
+                    Path(target).is_absolute()
+                    or not destination.is_relative_to(ROOT)
+                    or destination.relative_to(ROOT).as_posix() not in targets
+                    or not destination.exists()
+                ):
+                    errors.append(f"Unavailable document reference in {path.relative_to(ROOT)}: {target}")
     return errors
 
 

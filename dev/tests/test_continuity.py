@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from dev import evidence, notes
+from dev import check, evidence, notes
 from dev._records import (
     ROOT,
     check_links,
@@ -61,6 +61,20 @@ class ContinuityTests(unittest.TestCase):
         )
         path.write_text(text, encoding="utf-8")
         return path
+
+    def test_document_targets_exclude_local_evidence_even_when_present(self) -> None:
+        private = self.root / ".evaluation/run.json"
+        private.parent.mkdir()
+        private.write_text("{}", encoding="utf-8")
+        public = self.root / "docs/run.json"
+        public.parent.mkdir()
+        public.write_bytes(private.read_bytes())
+        targets = check.document_targets(self.root)
+        self.assertIn("docs/run.json", targets)
+        self.assertIn("docs", targets)
+        self.assertIn("source.txt", targets)
+        self.assertNotIn(".evaluation/run.json", targets)
+        self.assertNotIn(".evaluation", targets)
 
     def test_checkpoint_binds_changed_bytes_and_reproducing_commit(self) -> None:
         path = self.note()

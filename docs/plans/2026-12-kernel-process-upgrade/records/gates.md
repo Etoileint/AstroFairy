@@ -1940,7 +1940,7 @@ G-AFKG-EX-S3仍PENDING_USER/默认挂起不放行，非用户否决；执行交�
 | 本轮性质／既有授权 | 本轮没有新用户批准或门裁定；原S5有限接受与原S6动作APPROVED历史保持。当前只是同R1发现/普通片内返工，不撤销既有动作、不把只读范围评估当用户新门。 |
 | 当前待决／不放行 | F01轻微OPEN、F02中等OPEN，S6完整接受仍待实际全片证据/独立出口/用户；没有本轮通过/终止/后验/发布结论。局部修复/局部通过不代闭合，不把原冷联合deadline贴绿；当前原S6全片重入继续。 |
 | 拒绝与质量区分 | 原deadline仍是显式fail-closed，不声称权限旁路/不安全越限；F02是可避免复制成本与必需联合校准未完成，不是所有工作负载必须5秒成功的新保证。若原合同仍不满足应具体回资源/结构裁定，不篡limits、漏预算/历史验证或降低判据。 |
-| 原件／时点 | [F-EX-DISCLOSURE-S6-01-open.json](../../../../.evaluation/kernel-process/afkg-disclosure-s6-next/verifier-r1/F-EX-DISCLOSURE-S6-01-open.json)；[verifier-projection-assessment.json](../evidence/disclosure-s6/verifier-projection-assessment.json)；[verifier-projection-index-assessment.json](../evidence/disclosure-s6/verifier-projection-index-assessment.json)；本次转录UTC=2026-12-11T19:55:08.951673+00:00，用户发生UTC仍未知，无本轮新用户裁定。原件记录UTC分别2026-12-11T18:18:01.492156+00:00、2026-12-11T19:13:27.738029+00:00、2026-12-11T19:35:59.441532+00:00，不把工具/记录时刻当用户批准时刻。 |
+| 原件／时点 | F-EX-DISCLOSURE-S6-01-open.json `../../../../.evaluation/kernel-process/afkg-disclosure-s6-next/verifier-r1/F-EX-DISCLOSURE-S6-01-open.json`（仅本地原件；[仓内证据导航](../evidence/disclosure-s6/verifier-final-review-r1.json)）；[verifier-projection-assessment.json](../evidence/disclosure-s6/verifier-projection-assessment.json)；[verifier-projection-index-assessment.json](../evidence/disclosure-s6/verifier-projection-index-assessment.json)；本次转录UTC=2026-12-11T19:55:08.951673+00:00，用户发生UTC仍未知，无本轮新用户裁定。原件记录UTC分别2026-12-11T18:18:01.492156+00:00、2026-12-11T19:13:27.738029+00:00、2026-12-11T19:35:59.441532+00:00，不把工具/记录时刻当用户批准时刻。 |
 
 ### G-S6-F01-LITERAL-SOURCE-CLOSED-F02-OPEN-SAME-SEMANTICS-SCOPE-20261211
 
@@ -2049,3 +2049,31 @@ G-AFKG-EX-S3仍PENDING_USER/默认挂起不放行，非用户否决；执行交�
 | 属性guard不替代消费点 | effective5traitcoverage/owner正反/本地Git样例只证明所列当前scope/该Git行为；真实最终gitadd/index/blob/committedtree/export/archive仍各要实际sourcebind核，不以attribute文本或workspacehash冒冻结blob。缺/duplicate/unknown/error/无法UTF8decode的Gitresponse应红，不为凑绿弱化。 |
 | 授权仍界定 | 当前全部准备授权允许必要本地commithooks按后继真实结果，不扩push/远程tag/upload/publish/realmodel获取推理/whole终止/N2。ordinaryauthoredLF与精确source恒等各有范围，不以修复覆盖旧源/全库统正规化或声称任意未来authority自动完整。 |
 | 原件／时点 | [正式byte-identity有限回验](../evidence/release-preparation/precommit-byte-identity-review-r1.json)19249 B/SHA256 69fd0aab322524f5af2a506ef434ef81881efe3695737dc2627d28cfc77a3603，原报告UTC=2026-12-12T03:06:43.603849+00:00；首失败记录UTC=2026-12-12T02:58:08.703406+00:00，本次sole转录UTC=2026-12-12T03:11:02.521719+00:00；user_occurrence_utc=null，无新接受/发布裁定。 |
+
+### G-RP1-FINAL-FINITE-LOCAL-PREPARATION-FECC-CANDIDATE-USER-DECISION-PENDING-20261212
+
+| 字段 | 值 |
+|---|---|
+| 技术建议／用户待决 | 原R1 finite local preparation 8/8支持，0当前准备blocker，可呈维护者裁定准确fecc/版本。当前没有新维护者采用/发布签批，不创建通过的用户门；原全部准备授权的本地commit和工具实物保持实际事实，不把本技术推荐当remote授权。 |
+| 本地提交与锚分位 | 本地源commit feccac8dd5263b20b093aad3b8a07ade29a2576c/tree d15b708396af9fbd7e24643c093e028ad21f1ec1明确，原hooks未绕且actualfullsource稳定；未push/未remoteanchor。仅本地OID不冒AWM提交＋推送锚满足，当前未公开。remote版本/tag/releases需正式发布前重新只读查碰撞，不把早时点无tag当将来无冲突。 |
+| 有序remote后继未执行 | 待用户具体授权后才可：推批准commit核Ubuntu/WindowsCI→同OID annotated v0.2.0a1/tagCI→真实fixedtagURL安装→draft上传精确四附件并实际下载H核→Alpha/prerelease且非lateststable公开→publicdownload/可见性复验。现在push/远端tag/upload/publish/这些CI下载均未发生；realmodel/nativehost实际user/过程终止/后验不从此产生。 |
+| 不可外推／候选不移动 | C08用户/sole/发布分位保持：fullhook和三制品/fresh/5layout通过不证真实host/model全平台/无人因问题或zeroambient，也不自动N2/wholeconvergence。maintainer-transfer及当前admin记录可独立携H交接，不重指fecc到后置新HEAD或重构候选以塞记录。 |
+| 正式原件／本次时间 | [正式R1 JSON](../evidence/release-preparation/final-review-r1.json)34389B/SHA256 22165550c305d849f64a4034966d178204004e1edae6a5ab14fbdfe60670f58b；[正式R1 MD](../evidence/release-preparation/final-review-r1.md)2779B/SHA256 838dee0513bf5d0c3462636f5084c7b8fcc157d27f0e4b5cb33c7c0e0d7f6eba；原报告UTC=2026-12-12T04:22:00.337271+00:00，本次sole转录UTC=2026-12-12T04:28:08.554621+00:00，user_occurrence_utc=null，无新用户具体版本采用或发布批准。 |
+
+### G-RP1-USER-ADOPT-020A1-AUTHORIZE-PRERELEASE-SOURCE-PUSH-20261212
+
+| 字段 | 值 |
+|---|---|
+| 用户门／裁定主体 | EX-AFKG-RELEASE-PREP-001 RP-1有限准备八项、准确fecc候选采用及0.2.0a1版本采用现APPROVED_BY_USER／放行；用户原话“请正式推送并发布吧”。裁定主语=原R1有限技术建议＋维护者本次确认，非AI代签；此前准备授权或执行选择不倒写为早时用户批准。 |
+| 发布动作授权／效果分离 | 具体权限为按项目指南推送并正式公开GitHub prerelease，非stable；准确源fecc/tree不变。当前原件只证明main成功推送与远端OID，CI运行中，未证明CI通过/annotated标签/上传/公开发布成功；用户批准动作不是这些效果已经完成。 |
+| 失效与残余分位 | 首次凭据helper缺失exit128保留，后续成功未改其历史。CI未完按发布指南等待对应后继，不由本岗提前补绿或取消门序。原独立范围/平台未知/23UH与realN0T0后验义务仍留；无whole终止、停止采样/N2或stable签批。 |
+| 来源／双时点 | [用户批准与首次推送原件](../evidence/release-preparation/publication-authorization.json)1563B/SHA256 86cf6b2d6ce34d405b1060e5f31057d893cc7b0d7fa4e4408cd65002735e8ad0；原件date=2026-12-12，未给精确user发生UTC，user_occurrence_utc=null；本次sole recorded_at_utc=2026-12-12T09:52:40.514378+00:00。仅转录本原件时点，后续CI/标签/发布另回执，不以本次记录时间代用户发生。 |
+
+### G-RP1-CI-LOCAL-ONLY-LINK-REPRESENTATION-CORRECTION-20261212
+
+| 字段 | 值 |
+|---|---|
+| 明示修正授权／原因 | 本轮root明确授权sole recorder修正旧行中指向ignored `.evaluation/` 的Markdown链接表示。Ubuntu CI48959838436/job150586251773据原503370工具报8断链；后置本地转录另有同类7项。本次总15处仅将本地超链接改为原label＋原路径代码文字＋仓内证据导航，不改任何原结论/其他旧文本。CI失败与旧发布状态保历史，不以表示修正宣称后续CI/新候选/发布已通过。 |
+| 原版本／当前版本保真 | 本件改前完整原字节另存本地代码路径 `.evaluation/publication-0.2.0a1-20261212/records-before/gates.md`，289591B/SHA256 `d70cc618b3255a1f1ea91334a6a64b24833eddef702ba492e6f1d377aa9adc1b`；旧报告/sole回执的H仍绑定该原版本，不追改为本修正版H。仅1个精确链接span例外修改，其余历史bytes由逐span逆变换核同；此末尾事件独立追加，不冒整个旧文件仍前缀不变。 |
+| 仓内导航／本地证据限界 | [S5正式报告](../artifacts/disclosure-s5-review-r1.json)、[S6正式报告](../evidence/disclosure-s6/verifier-final-review-r1.json)、[准备证据transfer-seal](../evidence/release-preparation/transfer-seal.json)均为仓内可解析导航；它们提供出处/保管线索，不把ignored原件宣称为干净检出自带文件。原路径/H及可找回原字节不删，发布后续由root重冻验证并单独记录。 |
+| 本次时点／边界 | sole recorded_at_utc=2026-12-12T09:54:18.740824+00:00，此为发布表示修正时间，非用户批准发生UTC；无新技术复核波、无N2/终止/发布成功声明。本岗不提交、不运行产品/CI/Git，仅记录表示与静态链接检查。 |

@@ -389,6 +389,41 @@
         "The catalog/audit/note seal is outside this capsule to avoid self-reference; their authority remains repository history.",
         "No native Windows/macOS or model-adherence certification; failed attempts remain failed observations."
       ]
+    },
+    {
+      "id": "architecture-02a1-preparation-transfer",
+      "title": "0.2.0a1 frozen local preparation evidence capsule",
+      "occurred_on": "2026-12-12",
+      "kind": "archive",
+      "source_commit": "feccac8dd5263b20b093aad3b8a07ade29a2576c",
+      "scope": "Exact local Git candidate, current canonical/frozen artifact/install originals, retained failed attempts, original R1 finite review, sole-recorder transcription and prepared publication handoff",
+      "availability": "maintainer-transfer",
+      "reports": [
+        "docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/local-candidate.md",
+        "docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/final-review-r1.md",
+        "docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/transfer-seal.json",
+        "docs/audit/changes/2026-12-12_architecture-release-preparation.md",
+        "docs/development/notes/2026-12-12-release-candidate-ready/README.md"
+      ],
+      "acquisition": {
+        "provider": "maintainer-transfer",
+        "request": "Request the sealed 0.2.0a1 preparation capsule from the maintainer through an approved channel; this is not a published Release.",
+        "local_hint": ".evaluation/release-preparation-transfer-20261212/astrofairy-0.2.0a1-preparation-evidence-complete.zip"
+      },
+      "artifacts": [
+        {
+          "name": "astrofairy-0.2.0a1-preparation-evidence-complete.zip",
+          "bytes": 121889121,
+          "sha256": "474101676c4f5ec0940beb680eb5f0481e776b44254d74d3499c8d081cc93381"
+        }
+      ],
+      "limits": [
+        "Local only, not uploaded or publicly downloadable. Exact version adoption and publication remain maintainer decisions.",
+        "Git bundle plus source manifest preserves source reconstruction inputs; the duplicate source.tar and exports are omitted.",
+        "Installed environments, temporary homes, caches, external tool binaries, model weights and original historical S6 bulk runs are excluded.",
+        "Post-seal catalog/audit/note additions remain separate administrative worktree records; included earlier files retain their manifest identities.",
+        "No remote CI/tag/draft/public-download, native-host, long-term or real-user certification is implied; failed runs stay failed."
+      ]
     }
   ]
 }

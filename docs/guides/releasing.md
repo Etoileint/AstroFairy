@@ -19,6 +19,8 @@ does not publish to PyPI or list a plugin in a marketplace.
    long-term validation objective.
 6. Run `python dev/check.py`. If a GitHub workflow changes, validate it with
    [actionlint](https://github.com/rhysd/actionlint) as well; Python tests do not validate workflow YAML.
+   Link to repository reports for supporting evidence. Show ignored local paths as code so that a
+   clean checkout has working links. Check the staged source from a clean Git export as well.
    Inspect the exact candidate diff and file list for unintended files,
    private data and credentials. Commit through the configured hooks; never bypass them.
 7. Preserve hash-bound inputs and frozen records as exact bytes. The canonical check recomputes

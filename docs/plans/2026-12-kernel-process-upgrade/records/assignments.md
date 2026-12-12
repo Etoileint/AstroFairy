@@ -1609,7 +1609,7 @@ producer=/root已交件；verifier=/root/awm_intake_verifier仍待实际独立�
 | 提示与三轴 | F01 dispatcher640475独立源检出，producer后提示3个-I包装caller，独立核当前AST，非新产品簇。F02由producer联合失败和精确源触发独立只读诊断；不能说独立执行了联合/造fresh波。原同AI历史/partial isolation/有限42和35准读、原提示/截断限界保留。 |
 | 返工／独立责任界 | producer称已修-B、history/派生index、文档重复块与源编码Budget；独立仅已审history与index候选的原语义边界，最后两类需精确另冻源和影响评估。发现由独立具体回核/正式原件闭合，执行岗或recorder不代签。 |
 | 后续承接／停分支 | 原executor负责精确最终source/受影响owner/native/CLI/GraphRead/document/Library/share/maintenance/browser/TT2及制品freshoffline绑定，原独立岗按准读墙回核；字段/root/权限/资源数值/可见性/事务保证新选择回设计/用户。当前不新策略/降低限额/跳完整验证/拆原子动作换成功。 |
-| 原件／时点 | [F-EX-DISCLOSURE-S6-01-open.json](../../../../.evaluation/kernel-process/afkg-disclosure-s6-next/verifier-r1/F-EX-DISCLOSURE-S6-01-open.json)；[verifier-projection-assessment.json](../evidence/disclosure-s6/verifier-projection-assessment.json)；[verifier-projection-index-assessment.json](../evidence/disclosure-s6/verifier-projection-index-assessment.json)；本次转录UTC=2026-12-11T19:55:08.951673+00:00，用户发生UTC仍未知，无本轮新用户裁定。原件记录UTC分别2026-12-11T18:18:01.492156+00:00、2026-12-11T19:13:27.738029+00:00、2026-12-11T19:35:59.441532+00:00，不把工具/记录时刻当用户批准时刻。 |
+| 原件／时点 | F-EX-DISCLOSURE-S6-01-open.json `../../../../.evaluation/kernel-process/afkg-disclosure-s6-next/verifier-r1/F-EX-DISCLOSURE-S6-01-open.json`（仅本地原件；[仓内证据导航](../evidence/disclosure-s6/verifier-final-review-r1.json)）；[verifier-projection-assessment.json](../evidence/disclosure-s6/verifier-projection-assessment.json)；[verifier-projection-index-assessment.json](../evidence/disclosure-s6/verifier-projection-index-assessment.json)；本次转录UTC=2026-12-11T19:55:08.951673+00:00，用户发生UTC仍未知，无本轮新用户裁定。原件记录UTC分别2026-12-11T18:18:01.492156+00:00、2026-12-11T19:13:27.738029+00:00、2026-12-11T19:35:59.441532+00:00，不把工具/记录时刻当用户批准时刻。 |
 
 ### A-S6-F01-LITERAL-SOURCE-CLOSED-F02-OPEN-SAME-SEMANTICS-SCOPE-20261211
 
@@ -1728,3 +1728,32 @@ producer=/root已交件；verifier=/root/awm_intake_verifier仍待实际独立�
 | 效果窗口／保管 | 原独立actual03:05:15.940081→03:05:16.232208 candidateexit0/capture0；WINDOW-END=03:05:32.202917＋00:00，candidate已reap/无activeownsession，报告后不新effect。21input、own5image/4moduleorigins保H；原sourcefailure/badblob不改。root随后restage必须独立精核真实candidate index/blob/export同源，本岗不代做Git。 |
 | root通道／结束边界 | parent通报r3六affectedowner＋所有nontestchecks exit0、753format/59mypy为producer本轮有限结果，raw源未在本两件面内给本岗另核，非独立fullhooks/Gitpassed。sole完成本次addendum即停写，root再commit准备/notes capture/精确清单；原23/H6/Odoc先前窄闭合及现实partial限界不扩或注销。 |
 | 原件／时点 | [正式byte-identity有限回验](../evidence/release-preparation/precommit-byte-identity-review-r1.json)19249 B/SHA256 69fd0aab322524f5af2a506ef434ef81881efe3695737dc2627d28cfc77a3603，原报告UTC=2026-12-12T03:06:43.603849+00:00；首失败记录UTC=2026-12-12T02:58:08.703406+00:00，本次sole转录UTC=2026-12-12T03:11:02.521719+00:00；user_occurrence_utc=null，无新接受/发布裁定。 |
+
+### A-RP1-FINAL-FINITE-LOCAL-PREPARATION-FECC-CANDIDATE-USER-DECISION-PENDING-20261212
+
+| 字段 | 值 |
+|---|---|
+| 原岗位／当前供给 | 原/root执行及行政/criterion调度，原awm_intake_verifier非producer同R1，原awm_recorder唯一五表，维护者user选派/裁定。当前sole可接并据落盘基线转录；d075c3先仅读prefix/task/原供给无写，此后仅本精确正式原件/回执。原实际full/increment/recovery/currentmethod谱系保持，不冒新fresh全读/永久身份供给。 |
+| 独立窗口／核验归属 | 原R1全部548输入首末H同、270owncopy保H，最终两auditor exit0/ownprocess已reap，WINDOW-ENDED04:19:03.379564＋00:00。最终独立只做Gitmetadata/sourcearchive/receipt/小反控，不重跑完整hook/native/resource/browser/install；producer原始运行作为data，独立复算不等其自己再执行原任务。 |
+| 本次行政／候选保管 | 报告04:22:00.337271＋00:00→roota73337回读H（派单归属）→现在soleappend/receipt。此为fecc之后工作区行政addendum，旧5表prefix/旧报告和fecc/tree不改；root后续maintainer-transfercapsule、note/index/check另做，不能以它们更换发布候选OID或声称本次已在候选冻结树内。 |
+| 后继权限／职责 | 维护者尚需决定准确fecc/0.2.0a1候选采用及具体有序remote动作权限；root只准备精确步骤，不usergate自签。原23/U/H及N0T0/真实hostrightsplatform长期等保管人/trigger不变，原S6技术接受不等本版公开发布/过程终止。 |
+| 正式原件／本次时间 | [正式R1 JSON](../evidence/release-preparation/final-review-r1.json)34389B/SHA256 22165550c305d849f64a4034966d178204004e1edae6a5ab14fbdfe60670f58b；[正式R1 MD](../evidence/release-preparation/final-review-r1.md)2779B/SHA256 838dee0513bf5d0c3462636f5084c7b8fcc157d27f0e4b5cb33c7c0e0d7f6eba；原报告UTC=2026-12-12T04:22:00.337271+00:00，本次sole转录UTC=2026-12-12T04:28:08.554621+00:00，user_occurrence_utc=null，无新用户具体版本采用或发布批准。 |
+
+### A-RP1-USER-ADOPT-020A1-AUTHORIZE-PRERELEASE-SOURCE-PUSH-20261212
+
+| 字段 | 值 |
+|---|---|
+| 原四岗／当前供给 | 原/root执行发布与行政调度，原/root/awm_intake_verifier负责原独立R1，原/root/awm_recorder独立唯一五表，维护者用户选派与裁定不变；本轮recorder当前可接并已核实际原方法身份。切分/判据供给/调度沿原root与项目发布规范，记录写入只本岗；没有新角色或新复核波。 |
+| 实读层级／身份限界 | 原Router/AWM主/PROTOCOL/FORMATS完整装载与恢复谱系保留，35b1f7本轮四原件bytes/SHA核同；d3d61a实际增读主21–73/协议54–88/格式13–52及102–167，非全方法fresh重读。AGENTS/CONTRIBUTING当前身份同原；同AI/历史/部分信息隔离、身份非绝对认证、模型版本unknown保持。 |
+| 执行权／唯一写面 | 用户现授权按指南推送准确候选并正式GitHub prerelease；root进行远端流程和后续结果留痕，不写五表。本岗只核批准/原报告/自有旧前缀并append记录及本岗receipt，不运行Git/CI查询/产品/环境/网络或代执行发布。 |
+| 时点与继续责任 | 原件记录初push失凭据后成功及远端确认，CI当时运行中；后续实际CI、同OID标签、精确附件上传/下载H与公开可见性由root按发布指南逐原件承接，不以授权替效果。记录完成即停写供后续行政收口。 |
+| 来源／双时点 | [用户批准与首次推送原件](../evidence/release-preparation/publication-authorization.json)1563B/SHA256 86cf6b2d6ce34d405b1060e5f31057d893cc7b0d7fa4e4408cd65002735e8ad0；原件date=2026-12-12，未给精确user发生UTC，user_occurrence_utc=null；本次sole recorded_at_utc=2026-12-12T09:52:40.514378+00:00。仅转录本原件时点，后续CI/标签/发布另回执，不以本次记录时间代用户发生。 |
+
+### A-RP1-CI-LOCAL-ONLY-LINK-REPRESENTATION-CORRECTION-20261212
+
+| 字段 | 值 |
+|---|---|
+| 明示修正授权／原因 | 本轮root明确授权sole recorder修正旧行中指向ignored `.evaluation/` 的Markdown链接表示。Ubuntu CI48959838436/job150586251773据原503370工具报8断链；后置本地转录另有同类7项。本次总15处仅将本地超链接改为原label＋原路径代码文字＋仓内证据导航，不改任何原结论/其他旧文本。CI失败与旧发布状态保历史，不以表示修正宣称后续CI/新候选/发布已通过。 |
+| 原版本／当前版本保真 | 本件改前完整原字节另存本地代码路径 `.evaluation/publication-0.2.0a1-20261212/records-before/assignments.md`，295248B/SHA256 `960b85067b2765fcd2bab4479fdf06ec83277428389c702774b604b6804335af`；旧报告/sole回执的H仍绑定该原版本，不追改为本修正版H。仅1个精确链接span例外修改，其余历史bytes由逐span逆变换核同；此末尾事件独立追加，不冒整个旧文件仍前缀不变。 |
+| 仓内导航／本地证据限界 | [S5正式报告](../artifacts/disclosure-s5-review-r1.json)、[S6正式报告](../evidence/disclosure-s6/verifier-final-review-r1.json)、[准备证据transfer-seal](../evidence/release-preparation/transfer-seal.json)均为仓内可解析导航；它们提供出处/保管线索，不把ignored原件宣称为干净检出自带文件。原路径/H及可找回原字节不删，发布后续由root重冻验证并单独记录。 |
+| 本次时点／边界 | sole recorded_at_utc=2026-12-12T09:54:18.740824+00:00，此为发布表示修正时间，非用户批准发生UTC；无新技术复核波、无N2/终止/发布成功声明。本岗不提交、不运行产品/CI/Git，仅记录表示与静态链接检查。 |
