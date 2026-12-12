@@ -28,7 +28,10 @@ class ArchiveTests(unittest.TestCase):
             with warnings.catch_warnings(), zipfile.ZipFile(buffer, "w") as archive:
                 warnings.simplefilter("ignore", UserWarning)
                 for name in names:
-                    archive.writestr(name, b"content")
+                    item = zipfile.ZipInfo(name)
+                    item.filename = name  # Preserve the wire spelling even on a Windows writer.
+                    archive.writestr(item, b"content")
+            self.assertIn(names[0].encode(), buffer.getvalue())
             with zipfile.ZipFile(buffer) as archive, self.assertRaises(ValueError):
                 zip_members(archive)
         buffer = io.BytesIO()
@@ -39,6 +42,15 @@ class ArchiveTests(unittest.TestCase):
             archive.writestr(item, b"target")
         with zipfile.ZipFile(buffer) as archive, self.assertRaisesRegex(ValueError, "entry type"):
             zip_members(archive)
+
+    def test_zip_rejects_names_normalized_by_the_reader(self) -> None:
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w") as archive:
+            archive.writestr("a/b", b"content")
+        with zipfile.ZipFile(buffer) as archive:
+            archive.infolist()[0].orig_filename = "a\\b"
+            with self.assertRaisesRegex(ValueError, "name changed"):
+                zip_members(archive)
 
     def test_tar_refuses_link_members_and_foreign_roots(self) -> None:
         for name, kind in (("package/link", tarfile.SYMTYPE), ("foreign/file", tarfile.REGTYPE)):

@@ -14,6 +14,7 @@ from dev._records import (
     ROOT,
     check_links,
     digest_bytes,
+    evaluation_path,
     git,
     json_bytes,
     json_value,
@@ -191,7 +192,11 @@ class ContinuityTests(unittest.TestCase):
 
     def test_new_outputs_never_reuse_or_escape_owned_workspace(self) -> None:
         path = self.root / ".evaluation/new"
-        new_output(path, root=self.root)
+        created = new_output(path, root=self.root)
+        self.assertEqual(evaluation_path(created, root=self.root), created)
+        self.assertEqual(evaluation_path(path, root=self.root), created)
+        with self.assertRaises(ValueError):
+            evaluation_path(created.parent, root=self.root)
         with self.assertRaises(FileExistsError):
             new_output(path, root=self.root)
         with self.assertRaises(ValueError):

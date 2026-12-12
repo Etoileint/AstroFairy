@@ -137,17 +137,19 @@ def atomic_write(path: Path, data: bytes) -> None:
 
 
 def evaluation_path(path: Path, *, root: Path = ROOT) -> Path:
-    allowed = root.resolve() / ".evaluation"
+    checkout = root.resolve()
+    native_checkout = native_path(checkout)
+    allowed = native_checkout / ".evaluation"
     lexical = path.absolute()
-    result = lexical.resolve()
+    result = native_path(lexical.resolve())
     if result == allowed or not result.is_relative_to(allowed):
         raise ValueError("New execution outputs belong below this checkout's .evaluation directory")
     for parent in (lexical, *lexical.parents):
-        if parent == root.resolve():
+        if parent in (checkout, native_checkout):
             break
         if parent.is_symlink() or parent.is_junction():
             raise ValueError("Execution evidence paths must not redirect")
-    return native_path(result)
+    return result
 
 
 def new_output(path: Path, *, root: Path = ROOT) -> Path:

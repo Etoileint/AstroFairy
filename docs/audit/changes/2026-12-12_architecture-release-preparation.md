@@ -160,3 +160,19 @@ browser run verified the prepared tools, then rendered eight nodes and ten edges
 zero external requests. These observations use a synthetic task. They do not cover native host
 integration or real-user comprehension. The runtime edits require a fresh build and installation
 checks at the final commit.
+
+## Windows release verifier
+
+On [d9d8c5d](https://github.com/Etoileint/AstroFairy/actions/runs/48966630749) the Windows runtime
+suite passed with 36 platform or opt-in skips. Two developer checks then failed. Windows ZIP handling
+can translate backslashes to slashes during writing and reading. The fixture now preserves the raw
+member spelling and verifies that it reached the archive. The reader rejects any difference between
+the original and decoded member names before accepting a member. A separate test exercises this
+reader check on every platform.
+
+Rechecking a created workspace also compared an extended Windows path with a plain path. Both
+resolved paths now use the native representation. The lexical ancestor checks for symlinks and
+junctions, the exclusion of the evaluation root and the refusal to reuse an existing output remain.
+The release and continuity tests passed locally (31 tests), as did the Windows mypy target.
+These changes affect development tools and tests only. The local build, three fresh installations
+and five source layouts at d9d8c5d passed. They remain separate from the next release candidate.

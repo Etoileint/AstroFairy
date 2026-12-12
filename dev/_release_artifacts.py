@@ -174,6 +174,8 @@ def zip_members(archive: zipfile.ZipFile) -> dict[str, bytes]:
     result = {}
     seen = set()
     for item in archive.infolist():
+        if item.orig_filename != item.filename:
+            raise ValueError("ZIP member name changed during decoding")
         name = relative_name(item.filename.rstrip("/"))
         if name in seen:
             raise ValueError("Duplicate ZIP member: " + name)
