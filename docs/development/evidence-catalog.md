@@ -3,7 +3,7 @@
 Generated from evidence-index.json by `python -m dev.evidence index --write`.
 Byte identity and acquisition routes; conclusions retain the scope and limits of their reports.
 
-Current published baseline: `v0.1.0a4`.
+Current published baseline: `v0.2.0a1`.
 
 | ID | Scope | Availability | Report |
 |---|---|---|---|
@@ -19,3 +19,5 @@ Current published baseline: `v0.1.0a4`.
 | `publication-a4-transfer` | Sealed a4 build/source mapping, isolated probes, tag installs, CI and draft/public readback originals | maintainer-transfer | [Record](../../docs/audit/changes/2026-12-03_v0.1.0a4-published.md) |
 | `development-continuity-transfer` | Development tools: final worktree snapshot, canonical checks and frozen a4 rehearsals; baseline is not the tested worktree | maintainer-transfer | [Record](../../docs/audit/changes/2026-12-03_development-continuity.md) |
 | `architecture-02a1-preparation-transfer` | Exact local Git candidate, current canonical/frozen artifact/install originals, retained failed attempts, original R1 finite review, sole-recorder transcription and prepared publication handoff | maintainer-transfer | [Record](../../docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/local-candidate.md) |
+| `release-02a1` | Published wheel, sdist, portable skill and SHA256SUMS for v0.2.0a1 | public | [Record](../../docs/audit/changes/2026-12-12_v0.2.0a1-published.md) |
+| `publication-02a1-transfer` | Corrected source verification records, CI, tag, scripted installations, draft and public release observations | maintainer-transfer | [Record](../../docs/audit/changes/2026-12-12_v0.2.0a1-published.md) |

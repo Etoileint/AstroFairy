@@ -2,8 +2,8 @@
 
 从[证据目录](evidence-catalog.md)选择对象，再按其源码、范围和限界复验。
 机器权威为 [evidence-index.json](evidence-index.json)，结构由
-[JSON Schema](../../dev/evidence.schema.json)约束。当前登记 a2、a3、a4 的发布附件、
-Windows 分轮回交，以及维护者持有的 Linux／历史验收／a4 发布原件和本批开发验证胶囊。
+[JSON Schema](../../dev/evidence.schema.json)约束。当前登记 0.1 系列和 0.2.0a1 的发布附件、
+Windows 分轮回交，以及维护者持有的 Linux、历史验收、发布准备及发布执行记录。
 旧的 a2 单包索引保存在[历史快照](history/2026-11-05-evidence-index.json)，不再充当当前目录。
 
 ## 三种取得方式
@@ -26,7 +26,7 @@ Windows 分轮回交，以及维护者持有的 Linux／历史验收／a4 发布
 ```sh
 python -m dev.evidence list
 python -m dev.evidence check
-python -m dev.evidence fetch release-a4 --out .evaluation/evidence/release-a4
+python -m dev.evidence fetch release-02a1 --out .evaluation/evidence/release-02a1
 python -m dev.evidence fetch windows-a4-repair --out .evaluation/evidence/windows-a4
 python -m dev.evidence fetch publication-a4-transfer --from-file /received/a4-publication-records.zip --out .evaluation/evidence/a4-records
 python -m dev.evidence verify windows-a4-repair --directory .evaluation/evidence/windows-a4

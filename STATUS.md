@@ -1,11 +1,13 @@
 # 当前开发状态
 
-核对日期：2026-12-12（维护者已授权正式推送并发布 0.2.0a1）。本页只保留当前接手需要的信息；实时 Issue 状态以 GitHub 为准，
+2026-12-12 已核对 0.2.0a1 的公开发布及下载结果。本页保留当前接手需要的信息。实时 Issue 状态以 GitHub 为准，
 版本事实以标签与对应源码为准，历史过程在[历史导航](docs/development/history/README.md)。
 
 当前主线：[原七片v5计划](docs/plans/2026-12-kernel-process-upgrade/artifacts/mechanical-v5/README.md)的本次实施技术交付已完成；维护者已[批准原S6有限技术接受](docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/technical-acceptance.md)，原S5／S6执行门保持各自历史。
-维护者已[确认发布](docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/publication-authorization.json) `0.2.0a1`，插件版本为 `0.2.0-alpha.1`。[双语说明](docs/releases/v0.2.0a1.md)列出新架构、格式变更与安装要求。公开状态及发行源码以 [GitHub Releases](https://github.com/Etoileint/AstroFairy/releases) 和对应标签为准。
-[初次本地准备](docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/local-candidate.md)及[独立复核](docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/final-review-r1.md)绑定 `feccac8`。[首次远端检查](https://github.com/Etoileint/AstroFairy/actions/runs/48959838436)发现本地原件掩盖了干净检出中的文档断链。[后续检查](https://github.com/Etoileint/AstroFairy/actions/runs/48961810442)发现测试使用了 Windows 临时目录短名和 POSIX 权限假设。Ubuntu 的便携包步骤也缺少输出路径。本轮补齐打包参数，修正测试和平台能力检查，并用真实 Chromium 复测查看器。[第三次检查](https://github.com/Etoileint/AstroFairy/actions/runs/48966630749)中 Windows 运行时测试通过，发布工具仍有两项路径校验失败。修正 ZIP 原始成员名与 Windows 长路径比对后重新构建、校验和安装，旧制品摘要仅供追溯。详见[准备审计](docs/audit/changes/2026-12-12_architecture-release-preparation.md)。
+[0.2.0a1 Alpha](https://github.com/Etoileint/AstroFairy/releases/tag/v0.2.0a1) 已发布，插件版本为 `0.2.0-alpha.1`。
+[发布审计](docs/audit/changes/2026-12-12_v0.2.0a1-published.md)记录了跨平台修正、重新构建、两平台 CI、固定标签安装及实际下载结果。
+Windows 标签作业首次有一项锁等待计时断言失败，原样重跑通过，确切成因待核实。本地查看器和受保护的文件分享需要 Linux。
+[初次本地准备](docs/plans/2026-12-kernel-process-upgrade/evidence/release-preparation/local-candidate.md)绑定早期提交 `feccac8`，请按发布审计中的提交和摘要核对公开附件。
 此前冻结stage20完整规范链通过512运行时测试（510通过、Native Windows与显式E5两项条件跳过）、97开发测试及全部规范／静态检查。原R1已在该源实际通过21 owner与8独立方法，有限闭合F03评审RecordRef消费者偏差；首次工具失败与所有旧产品／工具回执保留。
 新同库r13已实际完成256步／4096依赖应用、真实绑定资产读取与交付、允许分享／导出／跨库导入／撤销、32客户端各11页完整读取、不同客户端游标拒绝、33rd容量拒绝和审计／类型化备份恢复。实际352成功页、11次deadline拒绝和有限只读重试均留存；读取阶段约1747秒，不作零拒绝／延迟吞吐SLO或所有独立上限同时饱和保证。[r13实际回执](docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/joint-r13-20261211T235140462767Z.json)原R1已正式复算，F02在该有限O16联合反例范围闭合，整套S6有限技术接受已获维护者批准，具体独立范围继续保留。
 原R1[当前工具轻审](docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/verifier-s6-current-tools-assessment.json)确认F04导出错误判据、F05三制品精确清单两项检查器缺口。真实旧体反例已触发5个预期失败；当前修正2方法及原R1当前源5 owner＋3独立方法通过，F04/F05在当前检查器范围闭合。stage21的99开发／全静态、三制品3732映射、三种全新离线安装、真实浏览器／五布局脚本交付／TT2已通过；128运行时／owner／配置成员与stage20逐字相同，内核、模型和数值预算未因检查器修正改变。[最终原R1](docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/verifier-final-review-r1.md)在明确范围支持C01–08 8/8；[报告唯一转录](docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/recorder-final-review-receipt.json)及[维护者随后批准](docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/user-technical-acceptance.json)分别留痕，技术接受门已放行。
@@ -17,7 +19,7 @@ O-S6-DOC01已在发布准备触发消费：operation纳入既有格式声明守�
 S6已用实际sdist调用栈定位setuptools写SOURCES，隔离副本构建后live字节保持；已建立核过本地wheel的独占离线环境。
 首个SDK组合和一次性新描述kind定义实验通过；随后核心作纯派生索引／历史复制／文档有界复用及共享期限修复，原模型和数值上限保持。这些早期检查点保持原范围，当前整套技术接受按上述最终原件及用户批准成立。
 原23/U01–U08/H05/H06、同AI历史/部分隔离、真实E5/身份/原生宿主/其他平台/长期/ambient/无外锚回滚限界保留。
-运行证据从[本次S6入口](docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/entry-manifest.json)接续。S6技术接受时未提交；随后本地准备提交已推送，发布验证另行记录。本次没有执行真实模型推理。
+运行证据从[本次S6入口](docs/plans/2026-12-kernel-process-upgrade/evidence/disclosure-s6/entry-manifest.json)接续。S6 技术接受后已完成发布和下载验证。本次没有执行真实模型推理。
 
 ## 从这里接手
 
@@ -29,13 +31,9 @@ S6已用实际sdist调用栈定位setuptools写SOURCES，隔离副本构建后li
 
 ## 已发布基准
 
-- [0.1.0a4 Alpha](https://github.com/Etoileint/AstroFairy/releases/tag/v0.1.0a4)，2026-12-03公开。
-- 冻结源码 `2c2829d01dff487ea590dd54b3a7485d6ddad748`；目录／调用名为 fairy。
-- 协议11、阶段包2、回执2、存储10、归档1；开发期无旧库兼容承诺，使用获准的新 home。
-- [双语发布说明](docs/releases/v0.1.0a4.md)、[项目逻辑讲解](docs/guides/understanding-astrofairy.md)。
-- [发布原记录](docs/audit/changes/2026-12-03_v0.1.0a4-published.md)：冻结源的 main/tag
-  两平台 CI、三制品隔离安装、固定标签五目标复制、公开四附件下载已核验。
-  这些结果各自保留执行范围，不认证所有原生宿主或长期产品效果。
+- [v0.2.0a1 Alpha](https://github.com/Etoileint/AstroFairy/releases/tag/v0.2.0a1) 于 2026-12-12 公开，源提交为 `98987124798cdcc1c92a0cdda02d271d663e527f`。
+- 技能名为 `fairy`，协议 13、阶段包 3、回执 3、存储 11。请使用新状态目录，单独保留旧目录与备份。
+- [双语说明](docs/releases/v0.2.0a1.md) 和 [安装准备](skills/fairy/references/runtime.md) 列出安装步骤与验证边界。
 
 ## 当前收到的问题
 

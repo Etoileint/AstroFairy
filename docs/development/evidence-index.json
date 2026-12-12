@@ -1,7 +1,7 @@
 {
   "format": 2,
   "repository": "Etoileint/AstroFairy",
-  "current_release": "v0.1.0a4",
+  "current_release": "v0.2.0a1",
   "records": [
     {
       "id": "release-a2",
@@ -423,6 +423,75 @@
         "Installed environments, temporary homes, caches, external tool binaries, model weights and original historical S6 bulk runs are excluded.",
         "Post-seal catalog/audit/note additions remain separate administrative worktree records; included earlier files retain their manifest identities.",
         "No remote CI/tag/draft/public-download, native-host, long-term or real-user certification is implied; failed runs stay failed."
+      ]
+    },
+    {
+      "id": "release-02a1",
+      "title": "v0.2.0a1 published artifacts",
+      "occurred_on": "2026-12-12",
+      "kind": "release",
+      "source_commit": "98987124798cdcc1c92a0cdda02d271d663e527f",
+      "scope": "Published wheel, sdist, portable skill and SHA256SUMS for v0.2.0a1",
+      "availability": "public",
+      "reports": [
+        "docs/audit/changes/2026-12-12_v0.2.0a1-published.md"
+      ],
+      "acquisition": {
+        "provider": "github-release",
+        "tag": "v0.2.0a1"
+      },
+      "artifacts": [
+        {
+          "name": "astrofairy-0.2.0a1-py3-none-any.whl",
+          "bytes": 343655,
+          "sha256": "bb4f332d9e9da029a9b5ee331a12eccf9c7b5e96d8c1885e4fcc30a096401335"
+        },
+        {
+          "name": "astrofairy-0.2.0a1.tar.gz",
+          "bytes": 35285998,
+          "sha256": "349017218b65e1e2d6e15330916819c983483e54f25dea79e3a71edfeadb2b52"
+        },
+        {
+          "name": "fairy.zip",
+          "bytes": 443799,
+          "sha256": "2dd7f3bf950fb798bef1c2c23402fc7eb90d37c2b9092d7199f65780069f955b"
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 270,
+          "sha256": "9fc9d6e7842512f35f0e9eec4a1f3b2f93b1ddd523b793ec406d0ffbc1ab7d54"
+        }
+      ],
+      "limits": [
+        "Published bytes and source identity. Native applications and long-term use retain the report limits."
+      ]
+    },
+    {
+      "id": "publication-02a1-transfer",
+      "title": "0.2.0a1 publication evidence",
+      "occurred_on": "2026-12-12",
+      "kind": "archive",
+      "source_commit": "98987124798cdcc1c92a0cdda02d271d663e527f",
+      "scope": "Corrected source verification records, CI, tag, scripted installations, draft and public release observations",
+      "availability": "maintainer-transfer",
+      "reports": [
+        "docs/audit/changes/2026-12-12_v0.2.0a1-published.md"
+      ],
+      "acquisition": {
+        "provider": "maintainer-transfer",
+        "request": "Request the publication evidence from the maintainer through an approved channel.",
+        "local_hint": ".evaluation/publication-0.2.0a1-20261212/seal/astrofairy-0.2.0a1-publication.zip"
+      },
+      "artifacts": [
+        {
+          "name": "astrofairy-0.2.0a1-publication.zip",
+          "bytes": 4444670,
+          "sha256": "590cf60756e353360e794fc9457c976fe3b3be50fb6da3f7f8b0db7218d49c8b"
+        }
+      ],
+      "limits": [
+        "Private execution records. Public attachments, complete source, temporary environments and caches are excluded.",
+        "The first checkout failure is preserved. Source and attachment identities are distinct from the original local preparation."
       ]
     }
   ]
