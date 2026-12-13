@@ -1,0 +1,55 @@
+name: Linux ARM64 environment inventory
+
+on:
+  workflow_dispatch:
+    inputs:
+      reviewed_commit:
+        description: Only the reviewed public main SHA. Never enter secrets.
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  inventory:
+    if: >-
+      github.repository_id == '1436335160' &&
+      github.repository_owner_id == '226710856' &&
+      github.actor_id == github.repository_owner_id &&
+      github.ref == 'refs/heads/main' &&
+      github.event.repository.visibility == 'public' &&
+      toJSON(github.event.repository.private) == 'false' &&
+      github.run_attempt == '1' &&
+      github.workflow_sha == github.sha &&
+      inputs.reviewed_commit == github.sha
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 2
+    steps:
+      - name: Check hosted platform and scratch filesystem
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$GITHUB_REF" == refs/heads/main ]]
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted && "$RUNNER_OS" == Linux ]]
+          [[ "$RUNNER_ARCH" == ARM64 && "$(/usr/bin/uname -m)" == aarch64 ]]
+          [[ "$UID" == "$EUID" && "$EUID" != 0 ]]
+          /usr/bin/grep -Eq '^CapEff:[[:space:]]*0+$' /proc/self/status
+          [[ -d "$RUNNER_TEMP" && -O "$RUNNER_TEMP" && ! -L "$RUNNER_TEMP" ]]
+          [[ -w "$RUNNER_TEMP" && -x "$RUNNER_TEMP" ]]
+          [[ "$(/usr/bin/findmnt -nro FSTYPE --target "$RUNNER_TEMP")" == ext4 ]]
+          printf '%s\n' 'Hosted Linux ARM64, ordinary user, ext4 scratch directory.'
+
+      - name: Check system tool availability
+        shell: bash
+        run: |
+          set -euo pipefail
+          for tool in /usr/bin/{prlimit,timeout,setpriv,python3.12}; do
+            [[ -f "$tool" && -x "$tool" && ! -w "$tool" ]]
+            [[ ! -u "$tool" && ! -g "$tool" ]]
+          done
+          printf '%s\n' 'System tools present. No application code was run.'
+          if [[ -x "$RUNNER_TOOL_CACHE/Python/3.12.13/arm64/bin/python3" ]]; then
+            printf '%s\n' 'Python 3.12.13 ARM64 cache entry present.'
+          else
+            printf '%s\n' 'Python 3.12.13 ARM64 cache entry not confirmed.'
+          fi
